@@ -49,6 +49,8 @@ Give the FOG server and each storage node a DNS name. Add an A record and an AAA
 
 A literal IPv6 address also works. The name is recommended. It survives an address change, and it works for IPv4 clients.
 
+With `--dhcp-engine dnsmasq`, the `--dnsmasq-dns` option makes `fog-dnsmasq` serve both records for the FOG server name. DHCPv6 clients then get the FOG server as their DNS server. Any `--dhcp6-dns` servers become the servers FOG forwards other names to. This applies to FOG 1.6 dev-branch builds after 2026-11-28.
+
 ## The web certificate
 
 A new install creates the FOG Web CA with IPv6 coverage. The installer adds the IPv6 addresses of the server to the web certificate. These are the global and ULA addresses of the interface.

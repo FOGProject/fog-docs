@@ -74,6 +74,8 @@ The installer then does these things:
 
 FOG's dnsmasq serves no DNS and no TFTP. FOG's own TFTP server sends the boot files. Your existing DHCP server keeps handing out addresses.
 
+To let `fog-dnsmasq` serve DNS too, add `--dnsmasq-dns`. In proxy mode your DHCP server still names the DNS server for clients. The installer refuses while another DNS server, such as a system dnsmasq on a wildcard address, holds port 53 on FOG's interface. See [[1.6/installation/server/command-line-options|the installer command line options]].
+
 Add `--dhcp6-range START,END` to serve DHCPv6 from `fog-dnsmasq` as well. The proxy applies to IPv4 only: FOG hands out IPv6 addresses from that range. See [[kb/how-tos/ipv6-network-boot|Boot FOG over IPv6]].
 
 The installer saves both choices in `.fogsettings`, so every upgrade keeps them. To check the service, run `systemctl status fog-dnsmasq`. To watch clients boot, run `journalctl -u fog-dnsmasq -f`.
