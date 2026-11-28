@@ -4,7 +4,8 @@ aliases:
     - Could not get this host's key
     - Invalid Tasking hostgetkey
     - Deploy now reboots first after Full Registration
-description: What to do when FOS cannot get the host key, or a Full Registration with deploy image now reboots before it deploys
+    - Could not read the task settings from the server
+description: What to do when FOS cannot get the host key or the task settings, or a Full Registration with deploy image now reboots before it deploys
 context_id: hostgetkey-refused-invalid-tasking
 tags:
     - troubleshooting
@@ -68,6 +69,23 @@ On FOG 1.6.1 or later, if the host still reboots first:
 On FOG 1.6.1 with the Location plugin active, the reboot is expected. To deploy in the same boot, update to a dev-branch build after 2026-11-28, or to the next FOG 1.6 release.
 
 If a plugin changes the kernel, the init, or the kernel arguments for the host, the reboot is expected. No setting turns it off.
+
+## Could not read the task settings from the server
+
+On a PXE task boot, a newer FOS prints one of these lines before the task starts:
+
+```
+ * Task settings read from the server
+ * Could not read the task settings from the server; using the boot settings
+```
+
+FOS reads the task settings from `service/hostinfo.php` when the server asks it to. The server asks on a FOG 1.6 dev-branch build after 2026-11-28, and in the next FOG 1.6 release. An older FOS or an older server does not print either line.
+
+The second line is not an error. FOS runs the task on the settings from the kernel command line, as every earlier version did. The usual cause is **FOG_HOSTKEY_ALLOWED_SOURCES**: it has a value, and the imaging network is not in it. Then `status/hostgetkey.php` refuses the host key. To fix it, add the imaging network to the setting, as in step 2 above.
+
+On FOG 1.6.1, a host can also stay at "Host token is currently in use". This happens when a host gets a token and does not use it, for example because it lost power during the task. The token then stays locked until the task ends or someone cancels it. On FOG 1.6 dev-branch builds after 2026-11-28, a token works once and for 2 minutes, and a lock older than that clears on the next request.
+
+A future FOG release will stop sending the task settings on the kernel command line. On that release, this failure stops the task. Fix the setting now, so the change does not stop your tasks later.
 
 ## See also
 
