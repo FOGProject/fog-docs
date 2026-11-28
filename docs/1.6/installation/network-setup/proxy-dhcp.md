@@ -52,6 +52,34 @@ or off — see [Secure Boot and proxyDHCP](#secure-boot-and-proxydhcp) for why, 
 plain column names FOG's own builds, which under Secure Boot need this
 server's certificate enrolled before a client will load them at all.
 
+## Let the installer set it up
+
+>[!info] FOG 1.6 dev-branch builds after 2026-11-28
+>The installer can write and run the proxyDHCP for you. Older versions need
+>the manual setup in the rest of this page.
+
+Run the installer on the FOG server with these two options:
+
+```bash
+sudo ./installfog.sh --dhcp-engine dnsmasq --dhcp-proxy
+```
+
+The installer then does these things:
+
+- It installs dnsmasq: the `dnsmasq-base` package on Debian and Ubuntu, and `dnsmasq` on other distributions.
+- It writes `/etc/fog/dnsmasq.conf`, which holds the boot file for each client architecture from the table above.
+- It runs that file as its own service, `fog-dnsmasq`. The system `dnsmasq` service, `/etc/dnsmasq.conf` and `/etc/dnsmasq.d` do not change. A dnsmasq that you already run for DNS keeps working.
+- It checks the file with `dnsmasq --test` before it starts the service.
+- It opens 67/udp and 4011/udp in the firewall.
+
+FOG's dnsmasq serves no DNS and no TFTP. FOG's own TFTP server sends the boot files. Your existing DHCP server keeps handing out addresses.
+
+The installer saves both choices in `.fogsettings`, so every upgrade keeps them. To check the service, run `systemctl status fog-dnsmasq`. To watch clients boot, run `journalctl -u fog-dnsmasq -f`.
+
+The installer writes `/etc/fog/dnsmasq.conf` again on every run, so an edit there is lost. For a setting that the installer does not cover, use the manual setup below instead.
+
+To stop proxyDHCP, run the installer with `--no-dhcp-proxy`. See [[1.6/installation/server/command-line-options|the installer command line options]].
+
 ## dnsmasq's Roles in FOG
 
 **From the perspective of FOG**, dnsmasq is used when there is an existing DHCP service on the network that must continue to be used and cannot be altered to support FOG. dnsmasq is a form of Proxy DHCP. It listens for DHCP requests (from hosts) and responses (from dhcp service). When a request and response is heard, dnsmasq "adds to" the response. For it's role in fog, it adds the next-server and file name options. These are known in Windows as DHCP Options 066 and 067.

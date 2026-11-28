@@ -89,6 +89,9 @@ them can be given on its own.
 | `--boot-delay <0-120>` | Seconds a client waits before its first DHCP attempt, for switches slow to come out of STP or port power-save. `0` writes no delay. Any non-zero value gives BIOS clients exactly ten seconds, because that is the only pre-built BIOS binary |
 | `--uefi-bootfile <snponly\|ipxe>` | The UEFI loader that FOG's DHCP config hands out. `snponly` (the default) uses the firmware's own NIC driver. `ipxe` uses iPXE's built-in drivers. Use `ipxe` when clients load iPXE but never get a link, or hang at the handoff to the FOS kernel. The signed chain and the per-architecture names do not change: 64-bit UEFI gets `secureboot/ipxe-shimx64.efi` instead of `secureboot/snponly-shimx64.efi`. Remembered in `.fogsettings`. See [[1.6/installation/network-setup/dhcp-server-settings\|DHCP server settings]] |
 | `--dhcp6-range <START,END>` | Writes the Kea DHCPv6 configuration, `/etc/kea/kea-dhcp6.conf`, for IPv6 network boot. The server needs an IPv6 address in the same /64 as the range. The installer remembers the range as `DHCP6_range_start` and `DHCP6_range_end` in `.fogsettings`. It opens 547/udp in the firewall. The configuration sends no DNS servers. Without this option, the installer writes no DHCPv6 file. FOG does not send router advertisements. See [[kb/how-tos/ipv6-network-boot\|Boot FOG over IPv6]] |
+| `--dhcp-engine <isc\|kea\|dnsmasq>` | The DHCP server that FOG sets up when it hosts DHCP. Without this option, the installer picks Kea or ISC for you, keeps the engine of an existing install, and never picks dnsmasq. With `dnsmasq`, FOG runs its own `fog-dnsmasq` service from `/etc/fog/dnsmasq.conf`. It does not change the system `dnsmasq` service or `/etc/dnsmasq.d`, so a dnsmasq that you run for DNS keeps working. FOG's dnsmasq serves no DNS and no TFTP. `isc` is refused on Alpine, which has no ISC package. Remembered as `DHCP_engine` in `.fogsettings`. FOG 1.6 dev-branch builds after 2026-11-28. See [[1.6/installation/network-setup/proxy-dhcp\|Proxy DHCP with dnsmasq]] |
+| `--dhcp-proxy` | Needs `--dhcp-engine dnsmasq`. FOG answers PXE clients only (proxyDHCP) and hands out no addresses. Your existing DHCP server keeps doing that. The installer does not ask for a router or DNS server. It opens 4011/udp as well as 67/udp. Remembered as `DHCP_proxy` in `.fogsettings` |
+| `--no-dhcp-proxy` | Turns proxyDHCP off. FOG then stops hosting DHCP, unless the same run also gives `-s` and `-e` for a full DHCP pool |
 | `--reissue-web-ca` | Re-issues the FOG Web CA so it covers the IPv6 addresses of the server. It keeps the same root and the same key. With `--rebuild-ipxe-with-my-ca`, the installer rebuilds iPXE on the server in the same run. Then rebuild USB and ESP boot media. Needed only for clients that reach the server by a literal IPv6 address. It does not re-issue an admin-supplied CA. The installer does not save it to `.fogsettings`: it applies to this run. See [[kb/how-tos/ipv6-network-boot\|Boot FOG over IPv6]] |
 | `--no-public-web-cert`, `--no-rebuild-ipxe-with-my-ca` | Undo the corresponding option |
 
@@ -160,6 +163,17 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
               --dhcp6-dns              ADDR[,ADDR...]: IPv6 DNS servers that
                                         DHCPv6 clients receive (option 23).
                                         Needs --dhcp6-range. Kept across upgrades
+              --dhcp-engine            isc, kea or dnsmasq: the DHCP server FOG
+                                        sets up when it runs DHCP. Without it,
+                                        isc or kea is chosen for you and dnsmasq
+                                        is never chosen. dnsmasq runs as FOG's own
+                                        fog-dnsmasq service and leaves the system
+                                        dnsmasq alone. Kept across upgrades
+              --dhcp-proxy             With --dhcp-engine dnsmasq: answer PXE
+                                        clients only (proxyDHCP) and hand out no
+                                        addresses. Your existing DHCP server keeps
+                                        doing that. Kept across upgrades
+              --no-dhcp-proxy          Turn proxyDHCP off again
               --reissue-web-ca          Re-issue the FOG Web CA so it covers this
                                         server's IPv6 addresses. Needed only
                                         for clients that reach this server by
