@@ -117,6 +117,49 @@ Does the same thing that debug mode does, with the exception that the environmen
 
 	fog
 
+### SSH into a debug task
+
+>This section applies to FOG 1.6.2 and later. It needs a FOS release that includes debug SSH keys (FOGProject/fos#217).
+
+FOG can install your SSH public keys for root when a debug task starts. You can then log in to the machine over SSH. Nobody has to be at the console.
+
+To turn it on:
+
+- Go to **FOG Configuration**, then **FOG Settings**, then **Security**.
+- Paste your OpenSSH public keys into `FOG_DEBUG_SSH_KEYS`, one key on each line. For example, paste the contents of `~/.ssh/id_ed25519.pub`.
+- Click outside the box. The page saves the setting when it changes. It shows an error if a line is not a public key.
+
+When a debug task starts, the console shows the command to connect, for example:
+
+	 * SSH keys installed for root. Connect with:
+	     ssh root@192.0.2.10
+
+These tasks install the keys:
+
+- Debug
+- Capture - Unicast (Debug)
+- Send - Unicast (Debug)
+- Any task that has the **Debug** check box set when you create it
+
+Normal deploy, capture, and registration tasks never install the keys. The **Debug Mode** item on the FOG boot menu does not install them either, because it has no task. A debug task on a FOS that boots from USB does not install them, because FOS reads the task from the server only after the debug prompt.
+
+The rules:
+
+- FOG accepts only public keys of these types: `ssh-ed25519`, `ssh-rsa`, `ecdsa-sha2-nistp256`, `ecdsa-sha2-nistp384`, `ecdsa-sha2-nistp521`, `sk-ssh-ed25519@openssh.com`, and `sk-ecdsa-sha2-nistp256@openssh.com`.
+- FOG refuses a line with `authorized_keys` options such as `command=` or `from=`. It also refuses a private key and a password.
+- An empty setting turns the feature off. Empty is the default.
+- FOG writes each change to the audit log. The entry names the SHA256 fingerprint of each key that was added or removed.
+- Anyone who holds a matching private key can log in as root to every machine while it runs a debug task. Add only keys that you trust.
+- Anyone who can edit FOG settings can add a key. That gives no new access: the same people can already change `FOG_KERNEL_ARGS`, which controls every FOS boot. Give the settings permission only to people you trust with root on your clients.
+
+On an older FOG or FOS, add the key by hand at the debug prompt:
+
+	mkdir -p /root/.ssh
+	chmod 700 /root/.ssh
+	echo 'ssh-ed25519 AAAA... you@example' > /root/.ssh/authorized_keys
+	chmod 600 /root/.ssh/authorized_keys
+	ip addr
+
 ### Send - Unicast (Without Snapins)
 
 This task does a normal send task with the exception that if any snapins are associated with the host, they are not deployed to the host.
