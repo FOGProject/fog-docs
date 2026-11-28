@@ -92,6 +92,13 @@ necessarily leave them mounted — if your script needs to read or write files o
 the deployed OS, mount the partition yourself (for example
 `mount /dev/sda2 /mnt`) and unmount it when you're done.
 
+>[!info] Where the values come from (FOG 1.6 and later)
+>On a newer FOS and a newer FOG 1.6 server, FOS reads these values from
+>`service/hostinfo.php` at the start of the task. The values are the same as
+>the values on the kernel command line. If the request fails, FOS uses the
+>kernel command line, as before. See
+>[[kb/troubleshooting/hostgetkey-refused-invalid-tasking#Could not read the task settings from the server|Could not read the task settings from the server]].
+
 > [!tip]
 > The exact set of variables can differ between FOS versions. To see everything
 > that is available in your environment, temporarily add `printenv | sort` to
@@ -176,6 +183,11 @@ product key into the imaging environment. A script that writes them into an
 token from `status/hostgetkey.php`. It then posts that token to
 `service/hostinfo.php`, and the reply sets `$hostadpass` and
 `$hostproductkey`.
+
+>[!info] FOG 1.6 dev-branch builds after 2026-11-28
+>The host token works once, and for 2 minutes. Ask for it immediately before
+>you post it to `service/hostinfo.php`. Ask for a new token each time you need
+>one.
 
 >[!warning] FOG 1.6 releases after 1.6.0.14
 >`service/hostinfo.php` sends `$hostadpass` and `$hostproductkey` only when
