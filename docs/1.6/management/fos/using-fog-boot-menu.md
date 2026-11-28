@@ -119,6 +119,57 @@ entries and background on top of the built-in commands below.
 >             :   -   The image id will be in the Address/url bar in the
 >                     format of `&imageid=xx`.
 
+#### Asking only some questions
+
+> [!note] Needs a FOS release newer than 1.6.1
+> This needs a FOS init that includes FOGProject/fos#216. An older init
+> ignores `regfields=` and asks every question.
+
+Full registration can ask only the questions you name. For example, a
+classroom can register each computer with a hostname, a group, and an image,
+and nothing else. Name the questions in the `regfields=` boot option of an iPXE
+menu item:
+
+1. In the sidebar, open **iPXE Menu**, then create a menu item.
+2. Give it a name, for example `fog.classreg`, and a description, for example
+   `Classroom Registration`.
+3. Leave **Menu Parameters** empty, as the `fog.reginput` item does.
+4. Set **Boot Options** to `mode=manreg regfields=group,image`.
+5. Set **Menu Show with** to the same value as the `fog.reginput` item.
+
+The hostname is always asked. With `regfields=` set, a named question is asked
+directly, with no "Would you like to..." question first. Any other question is
+skipped. `deploy` and `domain` are the exceptions: when you name them, they
+still ask their yes/no question. Without `regfields=`, full registration asks
+every question, as before.
+
+You can name these questions, separated with commas:
+
+| Name | Question |
+|---|---|
+| `image` | The image to assign |
+| `location` | The location, when the server has locations |
+| `ou` | The OU, when the server has OUs |
+| `group` | The groups to join |
+| `snapin` | The snapins to assign |
+| `productkey` | The product key |
+| `domain` | Join the domain with the default settings. Asks for a FOG login |
+| `primaryuser` | The primary user |
+| `other1` | Other tag #1 |
+| `other2` | Other tag #2 |
+| `deploy` | Deploy the image now. Asks for a FOG login |
+
+With `regfields=` set, you pick a group, an image, a location, an OU, or a
+snapin from a list. Use the arrow keys to move and **Enter** to accept. In the
+group and snapin lists, **Space** marks an entry, so you can pick more than
+one. **Esc** leaves the field empty.
+
+Registration with `regfields=group,image` does not deploy an image. To image
+the whole classroom with one multicast stream, register every computer into the
+same group with the same image. Then open the group in
+[[1.6/management/web/groups|Group Management]] and start a **Multicast** task.
+All hosts in the group must have the same image.
+
 ### Deploy Image and Join Multicast Session
 
 > -   A machine that is not registered can pick **Deploy Image** or
