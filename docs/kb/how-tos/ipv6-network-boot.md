@@ -39,6 +39,8 @@ You have two choices for DHCPv6.
 
 The `--dhcp6-range` option writes `/etc/kea/kea-dhcp6.conf`. The server needs an IPv6 address in the same /64 as the range. The installer opens 547/udp.
 
+With `--dhcp-engine dnsmasq`, FOG's own `fog-dnsmasq` service serves the DHCPv6 range instead of Kea. The installer adds the range and the option 59 boot URLs to `/etc/fog/dnsmasq.conf`. It does not install Kea DHCPv6, and it stops a Kea DHCPv6 that an earlier install started. This applies to FOG 1.6 dev-branch builds after 2026-11-28.
+
 By default the configuration sends no DNS servers. An IPv6-only client then cannot look up a server name. Add `--dhcp6-dns` with one or more IPv6 DNS server addresses, for example `--dhcp6-dns fd00::53,fd00::54`. The installer adds them as DHCPv6 option 23. The installer keeps the value across upgrades.
 
 ## Name the FOG server in DNS
