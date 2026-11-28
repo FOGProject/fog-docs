@@ -56,6 +56,30 @@ The LAMP setup can also be easily adjusted for a "WAMP (Windows Apache
 MySQL PHP) system" though will require a bit more knowledge of what
 packages to use and how to integrate with the FOG system.
 
+### PHP versions
+
+> [!note]
+> This applies to FOG 1.6 and later.
+
+FOG needs PHP 7.4 or later. Every FOG pull request runs the test suite on
+the PHP versions in this table.
+
+| PHP version | Status |
+| --- | --- |
+| 7.4 | Minimum. Tested on every change. A failure blocks the change. |
+| 8.3 | Tested on every change. A failure blocks the change. |
+| 8.4 | Tested on every change. A failure shows as a warning and does not block the change. |
+| 8.5 | Tested on every change. A failure shows as a warning and does not block the change. |
+| 8.6 and later | Not tested yet. It may work. |
+
+FOG sets no maximum PHP version. The installer does not stop on a PHP that
+is newer than this table. If a newer PHP gives you an error, post it on the
+[forums](https://forums.fogproject.org). Include the output of `php -v` and
+the last lines of the PHP-FPM error log.
+
+The installer checks the minimum version before it changes anything. See
+[[1.6/installation/server/command-line-options#php-version-check|PHP version check]].
+
 ## Hardware Requirements
 
 FOG is designed to run on modest hardware. The only firm requirements are
