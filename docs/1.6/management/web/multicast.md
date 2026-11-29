@@ -284,6 +284,14 @@ not arrived. It will transmit when the wait period expires. Check the expected
 client count is right — if it is higher than the number of machines you are
 actually imaging, every session waits the full period.
 
+**Machines reboot after the deploy, but Session Shutdown was ticked.** The
+session's **Session Shutdown** box was not passed to the machines that joined
+it by name, so each one rebooted. FOG 1.6 `dev-branch` builds after
+2026-11-29 fix this, and `stable` gets the fix with its next monthly update
+on the 11th. On an older build, put the machines in a group and start a
+Multi-Cast task from the group with its shutdown option ticked. That option
+is stored on each machine's task, so it works on older builds too.
+
 **A machine is told the session has already started.** The transmission is
 already under way and it cannot be added. Start a new session for it.
 
