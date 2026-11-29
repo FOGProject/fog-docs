@@ -82,6 +82,8 @@ include:
 | `$hostname` | the host's name as registered in FOG |
 | `$mac` | the host's primary MAC address |
 | `$img` | the name of the image that was deployed |
+| `$imgid` | the numeric ID of the image that was deployed. Branch on this (or `$img`) to act on a particular image |
+| `$hostimageid` | the image assigned on the host's own record. A group deploy can send a different image, so do not use this to tell which image was deployed |
 | `$osid` | the numeric OS ID set on the image |
 | `$osfamily` | the OS family the server sends: `windows`, `linux`, `macos` or `other`. Empty on a server that does not send it |
 | `$osClass` | the OS class FOS resolved from `$osid` and `$osfamily`. See [Branch on the operating system](#branch-on-the-operating-system) |
