@@ -139,12 +139,57 @@ sender — and each site images at local network speed.
 >of this page. Keep multicast within the site holding the master and use
 >unicast elsewhere until you upgrade.
 
+## Multicast IP family
+
+>[!info] FOG 1.6 and later
+>This section applies to FOG 1.6 and later.
+
+An instant multicast deploy from a host or a group shows the **Multicast IP
+family** select. It sets the IP family of the session.
+
+| Choice | What it does |
+| --- | --- |
+| Auto | The session uses the address of the storage node, as in earlier builds. This is the default. |
+| IPv4 | The clients and the sender use an IPv4 address of the node. |
+| IPv6 | The clients and the sender use an IPv6 address of the node. |
+
+For IPv4 or IPv6, FOG picks the address of the node in this order:
+
+- The primary address, if it is an address of that family.
+- A host name primary address, resolved in that family.
+- The first extra address of that family from the **Addresses** tab. See
+  [[1.6/management/web/storage-node#Addresses (1.6)|Storage Node Management]].
+
+FOG never uses an address of the other family.
+
+If the node has no address in the family, the task fails to boot. The message
+is:
+
+```
+The storage node has no IPv6 address for this multicast session
+```
+
+The message shows `IPv4` when you chose IPv4. The sender does not start the
+session. Add an address of that family to the node, or choose Auto.
+
+A scheduled task must use Auto. FOG refuses another family with this message:
+
+```
+A scheduled task can only use the Auto multicast IP family
+```
+
+Other ways to start a multicast session also use Auto. These are the API, the
+task scheduler and the boot menu.
+
+A new deploy joins a queued session only if the session has the same IP
+family. A deploy with another family starts a new session.
+
 ## Multicast over IPv6
 
 >[!info] FOG 1.6 and later
 >This section applies to FOG 1.6 and later. It needs a FOS release that includes IPv6 multicast (FOGProject/fos#210).
 
-FOG runs an IPv6 multicast session when the IP Address of the storage node is an IPv6 literal, for example `fd00:f06:0:1::1`. A node that you enter by host name stays IPv4. Upper case, lower case, and brackets are all accepted. FOG compares the canonical form of the address.
+FOG runs an IPv6 multicast session when the IP Address of the storage node is an IPv6 literal, for example `fd00:f06:0:1::1`. A node that you enter by host name stays IPv4. To send a session in IPv6 from a node with an IPv4 primary address, add an IPv6 address on its **Addresses** tab and choose **IPv6** in [[1.6/management/web/multicast#Multicast IP family|Multicast IP family]]. Upper case, lower case, and brackets are all accepted. FOG compares the canonical form of the address.
 
 The session works the same way as an IPv4 session. It waits for the hosts in the task, as set by the session waiting time and the maximum wait. It drops a host that stops answering. It starts on the same signals. There is no new setting.
 
