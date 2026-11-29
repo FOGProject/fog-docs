@@ -124,12 +124,17 @@ What each change to the profile does to the entry:
 
 | Change on the profile | Change to the entry |
 | --- | --- |
-| Rename the profile | FOG updates the description. |
+| Rename the profile | FOG replaces the description with `Register: <profile name>`. |
 | Change the slug | FOG updates the name and the parameters. |
+| Any other change | FOG updates the name and the parameters. It keeps the description. |
 | Clear **Enabled** | FOG sets **Show with** to **Do not list on menu**. |
 | Tick **Enabled** | FOG sets **Show with** to **Not Registered Hosts**. |
 | Clear **Manage iPXE menu entry** | FOG deletes the entry. |
 | Delete the profile | FOG deletes the entry. |
+
+FOG writes the description when it creates the entry, and again only when you
+rename the profile. If you edit the description on the entry, a save that does
+not rename the profile keeps your text. A rename replaces it.
 
 FOG sets **Show with** only when you change **Enabled**. If you set **Show with**
 by hand on the entry, a save that does not change **Enabled** keeps your value.
