@@ -348,9 +348,9 @@ choose:
 
 | Choice | Result |
 |---|---|
-| **Cancel their queued tasks and include them** | FOG cancels each listed task that is still **Queued**, then tasks those hosts with the rest of the group. A task that is checked in or running is never cancelled, and its host is left out. |
+| **Cancel their queued tasks and include them** | FOG cancels each listed task that is still **Queued**, then tasks those hosts with the rest of the group. A task that is checked in or running is never canceled, and its host is left out. |
 | **Leave them out** | FOG tasks the other members only. The listed hosts keep their tasks. |
-| **Stop** | Nothing is created and nothing is cancelled. |
+| **Stop** | Nothing is created and nothing is canceled. |
 
 The cancel choice shows only when you may cancel tasks (the `task.task`
 permission, the same one the **Cancel** button in Task Management needs), and
