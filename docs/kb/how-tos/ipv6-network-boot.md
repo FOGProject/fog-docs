@@ -159,14 +159,14 @@ A server with no IPv6 address gets the same configuration as before. It gets no 
 On a dual-stack network, a client keeps the family that its firmware used for the PXE boot.
 
 - **PXE over IPv4:** iPXE runs `autoexec.ipxe`, which asks only DHCPv4. `default.ipxe` then chains to boot.php at the server's IPv4 address.
-- **PXE over IPv6:** iPXE does not run `autoexec.ipxe` after a PXEv6 boot. It configures IPv4 and IPv6 itself, and gets a DHCPv6 reply. `default.ipxe` sees that reply and chains to boot.php at the server's IPv6 address.
+- **PXE over IPv6:** iPXE does not run `autoexec.ipxe` after a PXEv6 boot. It configures IPv4 and IPv6 itself, and boots the file name from its own DHCPv4 answer. That file must be `default.ipxe`. `default.ipxe` sees a DHCPv6 reply, or an IPv6 configuration that iPXE made itself, and chains to boot.php at the server's IPv6 address. FOG's own DHCP configuration gives iPXE (user class `iPXE`) the file `default.ipxe`. An external DHCPv4 server needs the same rule. See [[ipv6-pxe-menu-loads-over-ipv4|UEFI IPv6 PXE boot loads the FOG menu over IPv4]].
 - **IPv6-only network:** the same as PXE over IPv6.
 
 `default.ipxe` tries the other family when the first one fails. HTTPS netboot uses the server's host name, so DNS picks the family there.
 
 To boot over IPv6 on a dual-stack network, select the UEFI PXE IPv6 entry in the firmware boot menu. Most firmware tries IPv4 first.
 
-This needs the installer from FOG 1.6 `dev-branch` after FOGProject/fogproject#2174. Run the installer again to rewrite `default.ipxe`.
+This needs the installer from FOG 1.6 `dev-branch` after FOGProject/fogproject#2174. The DHCP rule for iPXE needs FOG 1.6 `dev-branch` builds after 2026-11-29. Run the installer again to rewrite `default.ipxe` and the DHCP configuration.
 
 ## FOS
 
