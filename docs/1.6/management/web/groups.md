@@ -329,6 +329,52 @@ The API takes the same choice as `imageID` in the body of
 `POST /group/{id}/task`. Without it, the task sends the image with the lowest
 ID among the members, as before.
 
+The one-click **Deploy** and **Multi-Cast** buttons on the group's info card
+do not show the form. They send the image that every member has assigned. If
+the members do not all have the same image, FOG refuses with *The hosts in
+this group do not all have the same image. Open the task to choose the image
+to deploy.* Open the task from the **Tasks** menu to choose one.
+
+## Members that already have a task
+
+A host can have only one imaging task at a time. When you start a group task,
+FOG checks whether any member already has one, for example the *AutoRegTask*
+Deploy that registration creates when you answer **y** to *Would you like to
+deploy image to this computer now?*.
+
+If a member has a task, FOG creates nothing yet. It shows **Some hosts already
+have a task**, with a list of each host, its task, and the task's state. You
+choose:
+
+| Choice | Result |
+|---|---|
+| **Cancel their queued tasks and include them** | FOG cancels each listed task that is still **Queued**, then tasks those hosts with the rest of the group. A task that is checked in or running is never canceled, and its host is left out. |
+| **Leave them out** | FOG tasks the other members only. The listed hosts keep their tasks. |
+| **Stop** | Nothing is created and nothing is canceled. |
+
+The cancel choice shows only when you may cancel tasks (the `task.task`
+permission, the same one the **Cancel** button in Task Management needs), and
+only when at least one listed task is still queued. The success message names
+each host that was left out.
+
+The cancel happens only after every other check passes. If the group task is
+refused, for example because the image is disabled, the old tasks stay as
+they were.
+
+>[!note] Applies to FOG 1.6 and later: `dev-branch` now, and `stable` from its
+>next monthly update on the 11th. Before this change, a group task skipped a
+>member that already had a task without any warning. In a group multicast,
+>that host deployed by unicast on its own task, and could wait for an open
+>slot. (#2213)
+
+A scheduled group task does not ask. When it runs, it leaves out any member
+that has a task, as before.
+
+Through the API, `POST /group/{id}/task` takes an optional `conflicts` field:
+`exclude` (the default) leaves those hosts out, and `replace` cancels their
+queued tasks first and needs the `task.task` permission. Any other value is
+refused with 400. The API never asks.
+
 ## Modules have one extra rule: only a host can turn one off
 
 A snapin or a printer is a thing a host either has or does not. A **module** is
