@@ -219,6 +219,11 @@ poll, looks at who is logged in, and applies one rule:
 - A mix of shutdown and reboot reasons reboots. A shutdown would leave a
   machine that needed to come back, for an imaging task or a rename, sitting
   off.
+- While a hostname change or a domain join waits for its reboot, the agent
+  runs no software and no snapins on a host that has software assigned. An
+  unforced rename on a PC in use therefore holds them until the user logs
+  off. See
+  [[software#Software waits for a rename or a domain join|Software waits for a rename or a domain join]].
 
 The warning on Windows is the operating system's own shutdown countdown, so
 users see the standard dialog. On Linux the agent notifies terminal sessions;

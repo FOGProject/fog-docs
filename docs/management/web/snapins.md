@@ -164,6 +164,11 @@ runs before the host's software instead of after. See
 [[software#Software runs before snapins|Software runs before snapins]] and
 [[software#Snapins that must run before software|Snapins that must run before software]].
 
+On such a host, the snapins also wait while a rename or domain join waits for
+its restart. On a PC where a user stays logged in, no snapin runs until that
+restart. See
+[[software#Software waits for a rename or a domain join|Software waits for a rename or a domain join]].
+
 On a dual-boot host with the FOG Agent in each OS, the snapin's **Run on**
 field picks the OS that runs it: Any, Windows, Linux or macOS. A snapin set
 to an OS with no agent on the host stays queued and never runs. See

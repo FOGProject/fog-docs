@@ -454,6 +454,12 @@ lists only the entries the host gets now. A row for an entry the host no
 longer gets (removed, its group left, or replaced by another entry for the
 same package) stays in the database but is not shown.
 
+An image deploy clears the host's Software Status rows. The rows describe
+the machine that the deploy overwrote, so the tab is empty until the agent on
+the new install reports. Nothing installs again because of this. The agent
+decides what to install from the package manager, not from these rows. A FOG
+server released before this change keeps the old rows after a deploy.
+
 | Status | Meaning |
 |---|---|
 | `converged` | Already in the desired state; nothing was done |
@@ -473,6 +479,54 @@ queue with snapins so two installers never run at once from FOG's side. A
 host that is converged and stays converged reports once per check, which is
 also the heartbeat the Software Status tab shows. Keep the interval in hours:
 every check runs the package manager against every entry.
+
+### Software waits for a rename or a domain join
+
+A freshly deployed host usually gets a new name and a domain join, and both
+finish at a restart. The agent does not run software while that restart is
+pending. The snapins wait with it. Its log says
+`software: deferred; a rename or domain join is waiting for its restart`.
+After the restart, the first check-in runs the software set under the new
+name, in the new domain. It does not wait for the **Re-check Interval**.
+
+The wait protects two kinds of installer:
+
+- An installer that keeps working after it exits. For example, an antivirus
+  MSI can return in seconds and then download the real product. A restart in
+  that window leaves the install half done, while the result still says it
+  succeeded.
+- An installer that registers the machine name with a management console.
+  Before the restart, it would register the image's name.
+
+The join runs before the software for the same reason: its restart is then
+known before the software runs. A join that fails asks for no restart, so the
+software runs as usual.
+
+> [!warning] A renamed PC in use gets no software and no snapins until it restarts
+> The wait and the restart come together. The agent cannot install safely
+> before the rename or join restart, so it installs nothing until that
+> restart happens.
+>
+> - On a fresh deploy nobody is logged in. The restart happens at once, and
+>   the software runs on the next check-in.
+> - On a PC that someone uses, the restart waits for every user to log off.
+>   Until then, the agent installs no software and runs no snapins on that
+>   PC. That includes an urgent package or snapin you assign meanwhile.
+> - The agent log shows the wait on each check-in:
+>   `software: deferred; a rename or domain join is waiting for its restart`.
+>
+> To end the wait, do one of these:
+>
+> - Restart the PC, or have its user log off.
+> - Turn on **Enforce Hostname | AD Join Reboots** on the host. The agent
+>   then warns the logged-in user and restarts after the grace period
+>   (`FOG_GRACE_TIMEOUT`).
+>
+> A host with no software assigned is not affected. Its snapins run as
+> before.
+
+The FOG Agent carries this rule. An older agent runs the software before the
+rename and join restart.
 
 ## Software runs before snapins
 
