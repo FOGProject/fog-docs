@@ -100,6 +100,8 @@ them can be given on its own.
 | `--no-dhcp6-stateless` | Turns stateless DHCPv6 off again |
 | `--dhcp6-ra <prefix\|router>` | Needs `--dhcp-engine dnsmasq`, and `--dhcp6-range` or `--dhcp6-stateless`. `fog-dnsmasq` also sends IPv6 router advertisements. With a pool they carry the managed (M) flag; with `--dhcp6-stateless`, the A and O flags. `prefix` sends router lifetime 0: clients learn the prefix and get no route through FOG. `router` offers the FOG server as the IPv6 default route, so use it only where FOG routes, or on an isolated network. The installer refuses while another router advertises on FOG's interface, or while `radvd` runs on the FOG server for that interface. A router that the server does not hear, for example with `accept_ra` off, is not detected. Remembered as `DHCP6_ra` in `.fogsettings`. FOG 1.6 dev-branch builds after 2026-11-29 |
 | `--no-dhcp6-ra` | Stops the router advertisements |
+| `--dhcp6-slaac` | Needs `--dhcp-engine dnsmasq`, a stateful `--dhcp6-range`, and `--dhcp6-ra`. The router advertisement also carries the address (A) flag. Clients then take a DHCPv6 address and a SLAAC address. The installer refuses it with `--dhcp6-stateless`, which already uses SLAAC. A saved setting that can no longer work is dropped with a note. Remembered as `DHCP6_slaac` in `.fogsettings`. FOG 1.6 dev-branch builds after 2026-11-29. See [[kb/how-tos/ipv6-network-boot\|Boot FOG over IPv6]] |
+| `--no-dhcp6-slaac` | Turns the SLAAC address off again |
 | `--reissue-web-ca` | Re-issues the FOG Web CA so it covers the IPv6 addresses of the server. It keeps the same root and the same key. With `--rebuild-ipxe-with-my-ca`, the installer rebuilds iPXE on the server in the same run. Then rebuild USB and ESP boot media. Needed only for clients that reach the server by a literal IPv6 address. It does not re-issue an admin-supplied CA. The installer does not save it to `.fogsettings`: it applies to this run. See [[kb/how-tos/ipv6-network-boot\|Boot FOG over IPv6]] |
 | `--no-public-web-cert`, `--no-rebuild-ipxe-with-my-ca` | Undo the corresponding option |
 
@@ -209,6 +211,12 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
                                         Refused while another router advertises
                                         on FOG's interface. Kept across upgrades
               --no-dhcp6-ra            Stop sending router advertisements
+              --dhcp6-slaac            With --dhcp6-range and --dhcp6-ra: the
+                                        router advertisement also carries the A
+                                        flag, so clients take a DHCPv6 address
+                                        and a SLAAC address. Not with
+                                        --dhcp6-stateless. Kept across upgrades
+              --no-dhcp6-slaac         Turn the SLAAC address off again
               --reissue-web-ca          Re-issue the FOG Web CA so it covers this
                                         server's IPv6 addresses. Needed only
                                         for clients that reach this server by
