@@ -29,12 +29,13 @@ If a Secure Boot client waits for DHCP or stops on the wrong NIC, read [[secure-
 
 Two services must run on the client network.
 
-- **Router advertisements.** Use `radvd` or the router. FOG does not send them.
+- **Router advertisements.** Use `radvd` or the router. With `--dhcp-engine dnsmasq`, FOG can send them itself with `--dhcp6-ra` (FOG 1.6 dev-branch builds after 2026-11-29).
 - **DHCPv6 with the boot file URL.** The server sends the URL in option 59.
 
 You have two choices for DHCPv6.
 
 - Use FOG's own server. Pass `--dhcp6-range START,END` to the installer. See [[1.6/installation/server/command-line-options|Fog installer command line options]].
+- With `--dhcp-engine dnsmasq`, pass `--dhcp6-stateless` instead for DHCPv6 with no address pool. Clients take their address from SLAAC and get the boot file URL from FOG. Many UEFI firmwares ask DHCPv6 for an address before they boot, so test your clients before you rely on it.
 - Use the DHCPv6 server of your site. Configure it to send option 59.
 
 The `--dhcp6-range` option writes `/etc/kea/kea-dhcp6.conf`. The server needs an IPv6 address in the same /64 as the range. The installer opens 547/udp.
