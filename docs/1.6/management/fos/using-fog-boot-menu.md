@@ -247,3 +247,35 @@ All hosts in the group must have the same image.
 > -   The full procedure, including what to do if you would rather sign
 >     with your own key, is in
 >     [[1.6/kb/how-tos/secure-boot-signing| Secure Boot: signing FOS with your own key]].
+
+## Setting the order of the menu items
+
+>[!info] FOG 1.6 dev-branch builds after 2026-11-29
+>Menu item order needs a FOG 1.6 dev-branch build after 2026-11-29. Before that, the menu shows the items in the order that you created them.
+
+You choose the order in which the boot menu shows its items. There are two ways to do it: the **Display Order** field of one item, or the **Order Boot Menu** page for all items.
+
+### The Display Order field
+
+The add and edit forms of an iPXE menu item have a **Display Order** field. Open **iPXE Menu** in the sidebar, then create or edit an item.
+
+- A lower number shows first.
+- Items with the same number show in the order that you created them.
+- A blank field shows the item after every numbered item.
+- The number must be a whole number from 0 up. FOG refuses any other value.
+
+### The Order Boot Menu page
+
+Use this page to set the order of all the items at one time.
+
+1. In the sidebar, open **iPXE Menu**, then **Order Boot Menu**.
+2. Drag a row to a new place. Or click the up arrow (**Move up**) or the down arrow (**Move down**) in the row.
+3. Click **Save order**.
+
+Saving numbers the items 1, 2, 3 in the order shown. Items that had the same number get different numbers. Items that had a blank number get a number too.
+
+The **Order Boot Menu** page needs the iPXE edit permission. A role with only the iPXE view permission does not see the page. See [[management/web/roles|Roles]].
+
+### After an upgrade
+
+An upgrade numbers each existing item with its own ID. The menu that you see after the upgrade is the menu that you saw before it. A new item with a blank **Display Order** shows after the numbered items.
