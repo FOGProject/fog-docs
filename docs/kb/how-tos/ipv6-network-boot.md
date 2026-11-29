@@ -73,6 +73,22 @@ With `--dhcp-engine dnsmasq` and `--dhcp6-ra`, you choose how clients get an IPv
 
 The installer refuses a `--dhcp6-slaac` that cannot work. A saved setting that can no longer work is dropped, and the installer prints a note. To go back to stateful DHCPv6 only, run the installer with `--no-dhcp6-slaac`. See [[1.6/installation/server/command-line-options|Fog installer command line options]].
 
+### Stateless DHCPv6 and PXE
+
+Pure stateless DHCPv6 (`--dhcp6-stateless`) cannot PXE boot on some UEFI firmware. A tester reported this on a Lenovo desktop with an Intel I219-LM Ethernet adapter, UEFI Secure Boot on, and dnsmasq 2.90:
+
+- The firmware sends a DHCPv6 Solicit with an IA_NA and asks for the boot file URL (option 59).
+- dnsmasq has no address pool in this mode. It answers `NoAddrsAvail`, and the Advertise has no option 59.
+- The firmware then sends an Information-request for DNS information, and the PXE boot stops. No TFTP transfer starts.
+
+Windows 11 works in this mode on the same network. Other firmware can behave differently, so test your client models.
+
+For PXE, use stateful DHCPv6 (`--dhcp6-range START,END`) or stateful DHCPv6 with `--dhcp6-slaac`. The same tester booted PXE with a stateful pool on the same hardware.
+
+### DNS search list
+
+With `--dnsmasq-dns` and `--dnsmasq-domain D`, fog-dnsmasq also sends D as the DHCPv6 DNS search list (option 24) when DHCPv6 is on. Windows asks for this option. Without `--dnsmasq-domain`, FOG sends no search list. This applies to FOG 1.6 dev-branch builds after 2026-11-29.
+
 ## Add your own dnsmasq settings
 
 The installer writes `/etc/fog/dnsmasq.conf` again on every run. An edit in that file is lost. For your own settings, use the include directory `/etc/fog/dnsmasq.d/`. This applies to FOG 1.6 dev-branch builds after 2026-11-29.
