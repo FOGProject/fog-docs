@@ -55,7 +55,8 @@ Association** tab.
 | Collect BIOS Product Key | Stores the BIOS product key of each new host. |
 | Deploy after registration | Starts imaging the host after it registers. |
 | Enabled | A disabled profile refuses registrations. See [[#Unknown or disabled profiles|Unknown or disabled profiles]]. |
-| Boot options | Shown on the edit page only. It is the line to paste into the iPXE menu item. |
+| Manage iPXE menu entry | On by default. FOG keeps one iPXE menu entry for the profile. See [[#The menu entry|The menu entry]]. |
+| Boot options | Shown on the edit page only. It is the line for the iPXE menu entry. FOG puts it in the entry when **Manage iPXE menu entry** is on. |
 
 On the **Group Association** tab, select the groups that new hosts join. Each
 group must exist.
@@ -102,8 +103,63 @@ the page, and set the number again.
 >A `PUT` to a profile that sends `nextNumber` is accepted, and FOG ignores the
 >value. Change the counter on the profile page.
 
-## Use a profile from an iPXE menu item
+## The menu entry
 
+When **Manage iPXE menu entry** is on, FOG creates one iPXE menu entry for the
+profile and keeps it current. You do not edit the **iPXE Menu** page to use the
+profile. The box is on by default, on the create page and on the edit page.
+
+FOG creates the entry when you save the profile. A profile that existed before
+this feature gets its entry the next time you save it.
+
+| Entry field | Value |
+| --- | --- |
+| Menu Name | `fog.reg.<slug>` |
+| Menu Description | `Register: <profile name>` |
+| Menu Parameters | `mode=autoreg regprofile=<slug>` |
+| Show with | **Not Registered Hosts** while the profile is enabled. **Do not list on menu** while the profile is disabled. |
+| Display Order | Directly after **Quick Registration and Inventory** (`fog.reg`) |
+
+What each change to the profile does to the entry:
+
+| Change on the profile | Change to the entry |
+| --- | --- |
+| Rename the profile | FOG updates the description. |
+| Change the slug | FOG updates the name and the parameters. |
+| Clear **Enabled** | FOG sets **Show with** to **Do not list on menu**. |
+| Tick **Enabled** | FOG sets **Show with** to **Not Registered Hosts**. |
+| Clear **Manage iPXE menu entry** | FOG deletes the entry. |
+| Delete the profile | FOG deletes the entry. |
+
+FOG sets **Show with** only when you change **Enabled**. If you set **Show with**
+by hand on the entry, a save that does not change **Enabled** keeps your value.
+FOG sets the display order once, when it creates the entry. It never changes the
+order again, so you can move the entry on the **Boot Menu Order** page.
+
+FOG refuses to save the profile if another menu entry already has the name
+`fog.reg.<slug>`. The message names the entry. Rename or delete that entry, or
+change the slug. FOG never takes over or changes an entry that it did not
+create.
+
+FOG changes only the entry that it created for the profile. A menu entry that
+you made by hand is never changed or deleted, even if it has the same
+parameters.
+
+On the **iPXE Menu** page, the edit page of a managed entry shows the name and
+the parameters as read-only, with the note "Managed by registration profile".
+Change them on the profile. You can still change the description, **Show with**,
+the hot key, the default choice and the display order. To delete a managed
+entry, delete the profile or clear **Manage iPXE menu entry**. The **iPXE Menu**
+page refuses to delete it.
+
+>[!note] REST API
+>The field `manageMenu` turns the entry on or off. The field `menuID` holds the
+>id of the entry. FOG maintains it. A `PUT` that sends `menuID` is accepted, and
+>FOG ignores the value.
+
+## Use a profile from a menu entry you make by hand
+
+Clear **Manage iPXE menu entry** if you want to build the menu entry yourself.
 The default **Quick Registration and Inventory** menu item (`fog.reg`) has the
 menu parameter `mode=autoreg`. To use a profile, add `regprofile=<slug>` next
 to it:
