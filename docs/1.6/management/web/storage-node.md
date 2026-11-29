@@ -321,6 +321,37 @@ node can reject requests for that time after the change.
 >check only the IP address of the caller, not the key. A node that is its own
 >FOG server shows **Access Denied** there even with the key set. The image,
 >snapin, and log file listings use the key in those releases.
+
+## Trusted Node CIDRs (1.6)
+
+A storage node answers two status requests without a sign-in: its disk usage
+(`status/freespace.php`) and its server information (`status/hw.php`). The
+master and the dashboard use them. A node answers a caller in these cases:
+
+- The caller's address is the IP Address of a storage node in **Storage
+  Management**, on any group.
+- The caller is the node itself (`127.0.0.1` or `::1`).
+- The caller's address is in **Trusted Node CIDRs** on the node's own storage
+  group.
+
+**Trusted Node CIDRs** is a field on the storage group. Put one address or
+CIDR range per line, or separate them with commas, for example
+`192.168.0.10` or `fd71:6a85:f038:1::/64`.
+
+You need an entry only when a FOG server that is not in **Storage
+Management** must read a node's status. An example is a server whose node
+entry holds a different address from the one its requests come from. A single
+FOG server needs no entry.
+
+>[!warning]
+>Do not put your client networks here. Every address in a range can read the
+>node's disk usage and server information.
+
+A node finds its own storage group by its addresses. In FOG 1.6 dev-branch
+builds before 2026-11-29, only its IPv4 addresses counted. So a node with an
+IPv6 address in its IP Address field ignored its group's **Trusted Node
+CIDRs**. Later builds match its IPv6 addresses too, in any written form, for
+example `[fd71:6a85:f038:1::1]`.
  
 ## Master Node Status 
  
