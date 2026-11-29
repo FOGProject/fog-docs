@@ -91,6 +91,9 @@ Hosts](http://freeghost.sourceforge.net/videotutorials/hostinfo.html)
         image and the **FOG_QUICKREG_SYS_NUMBER** will incremented
         by 1.
 
+-   To give each lab its own mask, counter, image and groups, use
+    [[management/web/registration-profiles|Quick Registration Profiles]].
+
 ### Method 3: Manually Adding
 
 [Add Host Video
