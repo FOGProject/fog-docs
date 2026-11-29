@@ -66,6 +66,10 @@ entries and background on top of the built-in commands below.
 >
 > -   fog.reg is the command used to reference this action in pxe menu
 >     settings
+>
+> -   To register with a named set of settings, add `regprofile=<slug>`
+>     to the menu parameters next to `mode=autoreg`. See
+>     [[management/web/registration-profiles|Quick Registration Profiles]].
 
 ### Perform Full Registration and Inventory
 
