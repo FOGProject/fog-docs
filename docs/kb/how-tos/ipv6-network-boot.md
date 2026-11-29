@@ -52,6 +52,58 @@ A literal IPv6 address also works. The name is recommended. It survives an addre
 
 With `--dhcp-engine dnsmasq`, the `--dnsmasq-dns` option makes `fog-dnsmasq` serve both records for the FOG server name. DHCPv6 clients then get the FOG server as their DNS server. Any `--dhcp6-dns` servers become the servers FOG forwards other names to. This applies to FOG 1.6 dev-branch builds after 2026-11-28.
 
+With `--dnsmasq-domain D`, the domain name D itself also resolves to the FOG server. Before, only the host names under D resolved. This applies to FOG 1.6 dev-branch builds after 2026-11-29.
+
+## IPv6 address modes with fog-dnsmasq
+
+With `--dhcp-engine dnsmasq` and `--dhcp6-ra`, you choose how clients get an IPv6 address. The mode sets the flags in the router advertisement. These modes apply to FOG 1.6 dev-branch builds after 2026-11-29.
+
+| Mode | Installer options | Router advertisement flags | Client addresses |
+|---|---|---|---|
+| Stateful DHCPv6 | `--dhcp6-range START,END` | M (managed) | A DHCPv6 address |
+| Stateless + SLAAC | `--dhcp6-stateless` | A (autonomous) and O (other) | A SLAAC address. FOG sends the boot file URL and DNS servers. |
+| Stateful + SLAAC | `--dhcp6-range START,END` and `--dhcp6-slaac` | M, O and A | A DHCPv6 address and a SLAAC address |
+
+`--dhcp6-slaac` has these requirements:
+
+- It needs `--dhcp-engine dnsmasq`.
+- It needs a stateful `--dhcp6-range`.
+- It needs `--dhcp6-ra`, because it only changes the router advertisement that FOG sends.
+- It does not work with `--dhcp6-stateless`. Stateless mode already uses SLAAC.
+
+The installer refuses a `--dhcp6-slaac` that cannot work. A saved setting that can no longer work is dropped, and the installer prints a note. To go back to stateful DHCPv6 only, run the installer with `--no-dhcp6-slaac`. See [[1.6/installation/server/command-line-options|Fog installer command line options]].
+
+## Add your own dnsmasq settings
+
+The installer writes `/etc/fog/dnsmasq.conf` again on every run. An edit in that file is lost. For your own settings, use the include directory `/etc/fog/dnsmasq.d/`. This applies to FOG 1.6 dev-branch builds after 2026-11-29.
+
+`fog-dnsmasq` reads every file in the directory whose name ends in `.conf`. Use it for extra `host-record`, `cname` and `server` lines, or for DNSSEC settings.
+
+Example `/etc/fog/dnsmasq.d/local.conf`:
+
+```
+host-record=fogmobile.test,192.168.0.1,fd71:6a85:f038:1::1
+server=192.168.1.53
+```
+
+These rules apply to the directory:
+
+- FOG creates the directory when it is missing. The service start also creates it again.
+- FOG never edits, moves or deletes a file in it.
+- The files are your responsibility.
+- The installer runs `dnsmasq --test` on the configuration, and the service runs it at every start. The test also reads the files in the directory.
+- A bad line in one file stops `fog-dnsmasq`. Then DHCP and DNS from FOG both stop.
+
+After every edit, and before you reboot the server, run this command:
+
+```
+sudo dnsmasq --test --conf-file=/etc/fog/dnsmasq.conf
+```
+
+The command prints `syntax check OK` when the files are valid. Fix any error that it prints before you restart the service.
+
+When the check fails during an install, the installer puts the previous configuration back. The running service and the next restart keep the last good file. If a file in the directory caused the failure, the installer says so. Fix the file, and run the installer again.
+
 ## The web certificate
 
 A new install creates the FOG Web CA with IPv6 coverage. The installer adds the IPv6 addresses of the server to the web certificate. These are the global and ULA addresses of the interface.

@@ -80,7 +80,7 @@ Add `--dhcp6-range START,END` to serve DHCPv6 from `fog-dnsmasq` as well. The pr
 
 The installer saves both choices in `.fogsettings`, so every upgrade keeps them. To check the service, run `systemctl status fog-dnsmasq`. To watch clients boot, run `journalctl -u fog-dnsmasq -f`.
 
-The installer writes `/etc/fog/dnsmasq.conf` again on every run, so an edit there is lost. For a setting that the installer does not cover, use the manual setup below instead.
+The installer writes `/etc/fog/dnsmasq.conf` again on every run, so an edit there is lost. For a setting that the installer does not cover, put a `.conf` file in `/etc/fog/dnsmasq.d/` (FOG 1.6 dev-branch builds after 2026-11-29). The installer never changes the files there. See [[kb/how-tos/ipv6-network-boot#Add your own dnsmasq settings|Add your own dnsmasq settings]]. On older builds, use the manual setup below instead.
 
 To stop proxyDHCP, run the installer with `--no-dhcp-proxy`. See [[1.6/installation/server/command-line-options|the installer command line options]].
 
