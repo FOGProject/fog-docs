@@ -44,6 +44,15 @@ the **Associated** heading. Click it again to put the associated rows back on
 top. So a row you remove moves into the dissociated block as soon as the list
 refreshes. This applies to FOG 1.6 and later.
 
+**The count on the info card follows the tab.** The card at the top of the
+page shows how many items are associated, such as a group's **Members**. When
+you add or remove items on the tab, that count changes as soon as the list
+refreshes. You do not have to reload the page. A search inside the list does
+not change it, because it is the total, not the rows shown. On a group, the
+one-click **Deploy** and **Multi-Cast** confirmation also uses the new count.
+This applies to group Members, site Hosts, Users and Groups, and user group
+Members and Roles, in FOG 1.6 and later.
+
 **Rows per page.** The selector above the list.
 
 ## What FOG remembers
