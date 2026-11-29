@@ -240,8 +240,9 @@ there is no second step, and no button to press afterwards.
   all it holds now; everything else that used to be on this card is in the
   table above.
 - **Tasks** — deploy, capture, multicast, wake, and the rest, run across every
-  current member. Tasking is unchanged: it acts on the membership at the
-  moment you start the task, which is what you want from a task.
+  current member. Tasking acts on the membership at the moment you start the
+  task, which is what you want from a task. A deploy or a multicast asks which
+  image to send; see [[#Deploying an image to a group]].
 - **Associations → Host Associations** — who is in the group. Add and remove
   members here, or from the Hosts list as above.
 - **Associations → Printer Associations** — the group's printers, plus which
@@ -301,6 +302,32 @@ there is no second step, and no button to press afterwards.
 >power schedules that quietly stopped happening, this is why. Wake schedules
 >were never affected — those are sent by the server, which never ran that
 >comparison.
+
+## Deploying an image to a group
+
+A group **Deploy** or **Multi-Cast** task asks which image to send, in the
+**Image to deploy** field. Every member receives that image. If all members
+already have the same image assigned, the field starts on that image.
+Otherwise you must choose one.
+
+The task carries the image. Each host keeps its own assigned image, so a
+later deploy from the host's own page still sends the host's image. The
+hosts do not need the same image assigned first, and a host with no image
+assigned can be tasked.
+
+A scheduled group deploy stores the image you chose and sends it when it
+runs.
+
+>[!note] Applies to FOG 1.6 and later: `dev-branch` now, and `stable` from its
+>next monthly update on the 11th. Before this change, a group multicast refused to start unless every member
+>had the same image assigned, with the message *All hosts must have the same
+>image assigned*. Through the API, it sent the image with the lowest
+>ID among the members. A multicast also showed the session image as each
+>host's image while the host booted.
+
+The API takes the same choice as `imageID` in the body of
+`POST /group/{id}/task`. Without it, the task sends the image with the lowest
+ID among the members, as before.
 
 ## Modules have one extra rule: only a host can turn one off
 
