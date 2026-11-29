@@ -43,7 +43,7 @@ Run the installer again. The installer changes these files:
 
 - `default.ipxe` also picks IPv6 when iPXE configured IPv6 itself. This covers a router advertisement that has no M or O flag, where iPXE never runs DHCPv6.
 - FOG's own DHCP configuration (`fog-dnsmasq`, ISC dhcpd or Kea) gives a client with user class `iPXE` the file `default.ipxe`. A firmware client keeps its boot binary.
-- FOG in proxy DHCP mode (`--dhcp-proxy`, with `fog-dnsmasq`) does the same. Its proxy offer gives iPXE `default.ipxe`. Each `pxe-service` line also excludes iPXE. A `pxe-service` line that matches iPXE makes dnsmasq answer it with the firmware binary.
+- FOG in proxy DHCP mode (`--dhcp-proxy`, with `fog-dnsmasq`) does the same. FOG's UEFI iPXE does not show the PXE menu, so it boots a file name. Its proxy offer gives iPXE `default.ipxe`. Each `pxe-service` line also excludes iPXE. A `pxe-service` line that matches iPXE makes dnsmasq answer it with the firmware binary.
 
 If a DHCP server of your site also sends a boot file name to iPXE, give iPXE `default.ipxe` there too. See the workaround below.
 
