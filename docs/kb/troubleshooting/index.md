@@ -31,3 +31,4 @@ or github issues to report the problem and get help.
 - [[certificate-helper-not-installed|FOG Installed Under a Restrictive umask]] — FOG 1.6 and later
 - [[hostgetkey-refused-invalid-tasking|Host Key Refused — Could not get this host's key]] — FOG 1.6 and later
 - [[oidc-issuer-trailing-slash|OIDC Sign-in Fails — Configuration for a Different Issuer]] — FOG 1.6 and later
+- [[quick-registration-duplicate-host-names|Two hosts get the same name with Quick Registration]] — fixed in FOG 1.6 dev-branch builds after 2026-11-29
