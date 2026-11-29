@@ -322,6 +322,53 @@ node can reject requests for that time after the change.
 >FOG server shows **Access Denied** there even with the key set. The image,
 >snapin, and log file listings use the key in those releases.
 
+## Addresses (1.6)
+
+>[!info] FOG 1.6 and later
+>This section applies to FOG 1.6 and later.
+
+A storage node can have more than one IP address. A dual-stack node has an
+IPv4 address and an IPv6 address, for example. The **Addresses** tab of the
+node lists the extra addresses. Each row shows the **Address**, the
+**Family** (`IPv4` or `IPv6`) and an optional **Interface**. An empty list
+shows **No more addresses**.
+
+The **IP Address** field on the **General** tab stays the primary address.
+The extra addresses do not replace it. FOG uses an extra address when a
+multicast task asks for an IP family that the primary address does not have.
+See [[1.6/management/web/multicast#Multicast IP family|Multicast IP family]].
+
+To add an address:
+
+1. Open the storage node and select the **Addresses** tab.
+2. Enter the address in **New Address**, for example `2001:db8::10`.
+3. Enter the **Interface** if you want to record it. It is optional.
+4. Click **Add**.
+
+To remove addresses, select their rows and click **Remove selected**. The tab
+needs the `storagenode.edit` permission.
+
+FOG refuses these addresses. Each refusal shows a message.
+
+| Refused | Message |
+| --- | --- |
+| A host name | The address must be an IPv4 or IPv6 address, not a hostname |
+| A loopback address | A loopback address cannot be a storage node address |
+| An unspecified address | An unspecified address cannot be a storage node address |
+| A multicast address | A multicast address cannot be a storage node address |
+| A link-local address | A link-local address cannot be a storage node address |
+| An IPv4-mapped IPv6 address | Enter an IPv4-mapped address as plain IPv4 |
+| An address the node already has | This storage node already has that address |
+
+An empty address shows **An address is required**.
+
+An extra address is trusted like the primary address. A node that calls
+another node for a status request from one of its extra addresses is trusted
+the same way as from its primary address. See
+[Trusted Node CIDRs](#trusted-node-cidrs-16). A server that has the address
+on one of its own interfaces also finds its own node and group by that
+address.
+
 ## Trusted Node CIDRs (1.6)
 
 A storage node answers two status requests without a sign-in: its disk usage
@@ -329,7 +376,8 @@ A storage node answers two status requests without a sign-in: its disk usage
 master and the dashboard use them. A node answers a caller in these cases:
 
 - The caller's address is the IP Address of a storage node in **Storage
-  Management**, on any group.
+  Management**, on any group. An extra address from the **Addresses** tab
+  counts the same way.
 - The caller is the node itself (`127.0.0.1` or `::1`).
 - The caller's address is in **Trusted Node CIDRs** on the node's own storage
   group.
