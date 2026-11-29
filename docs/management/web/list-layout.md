@@ -36,6 +36,14 @@ you never read makes the rest wider and stops the table scrolling sideways.
 
 **Sort.** Click a heading to sort by it; click again to reverse it.
 
+**Association tabs always sort by the Associated column first.** On a tab such
+as Group → Host Associations, the associated rows stay together and the
+dissociated rows stay together. A click on another heading, such as the name,
+sorts the rows inside each block. To put the dissociated rows on top, click
+the **Associated** heading. Click it again to put the associated rows back on
+top. So a row you remove moves into the dissociated block as soon as the list
+refreshes. This applies to FOG 1.6 and later.
+
 **Rows per page.** The selector above the list.
 
 ## What FOG remembers
