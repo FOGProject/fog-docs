@@ -27,15 +27,15 @@ You select the UEFI IPv6 PXE entry in the firmware boot menu. The FOG menu still
 The network has IPv4 and IPv6 (dual-stack). The client boots with the UEFI PXE IPv6 entry. These signs show the problem:
 
 - The FOG menu loads, but the Apache access log shows an IPv4 client address for the `boot.php` request.
-- The client never reaches the menu. The client loads `snponly.efi` again and again. This happens when FOG's own DHCP server (`fog-dnsmasq`) answers DHCPv4.
+- The client never reaches the menu. The client loads the same boot file (`snponly.efi`) again and again.
 
 ## Cause
 
-The firmware boots iPXE over IPv6. iPXE does not get the DHCP packet of the firmware. So iPXE cannot find the folder that it loaded from, and it does not read `autoexec.ipxe`. iPXE then configures its own network and boots the file name from its own DHCPv4 answer.
+The firmware boots iPXE over IPv6. iPXE does not get the DHCP packet of the firmware. So iPXE has no folder to load `autoexec.ipxe` from, and it does not read it. iPXE then configures its own network, and boots the file name from its own DHCPv4 answer.
 
-The old DHCP configuration gave iPXE a boot binary (`snponly.efi`) as that file name. iPXE then started a second iPXE with no IPv6 state, and the second iPXE booted over IPv4. With `fog-dnsmasq`, the second iPXE found the same state and loaded the binary again.
+iPXE asks for that answer with user class `iPXE`. It also sends the firmware vendor class (`PXEClient:Arch:00007`). The old DHCP configuration of FOG (`fog-dnsmasq`, ISC dhcpd and Kea) matched the vendor class, so iPXE got a boot binary as its file name. That starts a new iPXE with no IPv6 state, and the new iPXE boots the same binary again. This is the loop. On a network where the binary is not repeated, the new iPXE boots over IPv4.
 
-iPXE asks for its boot file with user class `iPXE`. It also sends the firmware vendor class (`PXEClient:Arch:00007`). The old DHCP configuration matched only the vendor class, so iPXE got a binary.
+The menu also loads over IPv4 when the DHCPv4 answer for iPXE is already `default.ipxe`. `default.ipxe` chose IPv6 only when iPXE had run DHCPv6. When the router advertisement has no M or O flag, iPXE never runs DHCPv6, so it had no sign of IPv6 and used IPv4.
 
 ## Fix
 
@@ -43,8 +43,9 @@ Run the installer again. The installer changes these files:
 
 - `default.ipxe` also picks IPv6 when iPXE configured IPv6 itself. This covers a router advertisement that has no M or O flag, where iPXE never runs DHCPv6.
 - FOG's own DHCP configuration (`fog-dnsmasq`, ISC dhcpd or Kea) gives a client with user class `iPXE` the file `default.ipxe`. A firmware client keeps its boot binary.
+- FOG in proxy DHCP mode (`--dhcp-proxy`, with `fog-dnsmasq`) does the same in its `pxe-service` lines. iPXE reads the PXE menu before it reads the file name, so each firmware entry excludes iPXE, and iPXE gets its own entry with `default.ipxe`.
 
-FOG in proxy DHCP mode (`--dhcp-proxy`, with `fog-dnsmasq`) keeps its `pxe-service` lines as they were. The DHCP server of your site answers the iPXE request there. Use the workaround below on that server.
+If a DHCP server of your site also sends a boot file name to iPXE, give iPXE `default.ipxe` there too. See the workaround below.
 
 See [[kb/how-tos/ipv6-network-boot#How default.ipxe picks the family|How default.ipxe picks the family]].
 
