@@ -85,6 +85,8 @@ Windows 11 works in this mode on the same network. Other firmware can behave dif
 
 For PXE, use stateful DHCPv6 (`--dhcp6-range START,END`) or stateful DHCPv6 with `--dhcp6-slaac`. The same tester booted PXE with a stateful pool on the same hardware.
 
+FOS inits before 2026-11-30 also stop at network setup in stateless mode. See [[fos-stops-at-dhcpv6-nak|FOS stops at network setup with "received DHCP NAK"]].
+
 ### DNS search list
 
 With `--dnsmasq-dns` and `--dnsmasq-domain D`, fog-dnsmasq also sends D as the DHCPv6 DNS search list (option 24) when DHCPv6 is on. Windows asks for this option. Without `--dnsmasq-domain`, FOG sends no search list. This applies to FOG 1.6 dev-branch builds after 2026-11-29.
