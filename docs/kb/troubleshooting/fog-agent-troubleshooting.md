@@ -269,6 +269,12 @@ with a stuck task never updated. Agent v0.1.33 and later update anyway. On
 an older agent, cancel the queued task. The agent updates at its next poll.
 Then queue the task again.
 
+The same line also showed up to agent v0.1.33 when a reboot was waiting for
+a signed-in user to leave, for example after a software install. A PC where
+someone stayed signed in got no agent updates. Agent v0.1.34 and later
+update while the reboot waits. On an older agent, sign the user out or
+restart the PC once. The agent updates at its next poll.
+
 **The machine reboots for a task, comes back to Windows, and the task is
 still queued.** A BIOS machine, or a UEFI machine where arming succeeded
 but the firmware ignored `BootNext`. The agent does not reboot a second
