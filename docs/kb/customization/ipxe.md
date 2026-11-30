@@ -29,6 +29,43 @@ Place the file in the following directory: `/var/www/fog/service/ipxe`
 
 And use a resolution of 800x600.
 
+## Submenus
+
+>[!info] Applies to FOG 1.6 and later.
+
+A submenu is a menu item that holds other menu items. A submenu can hold
+another submenu, to any depth.
+
+To make a submenu:
+
+1. In **iPXE Management**, create a menu item and select **Submenu**.
+2. For each item that goes in it, set **Parent menu** to that submenu.
+
+An item with no parent shows on the top menu. The **Parameters** of a
+submenu are not used.
+
+When a client chooses a submenu, the boot menu asks the FOG server for
+that submenu's items. So the top menu stays small, however many items the
+submenus hold. Each submenu ends with a **Back** item, which goes to the
+menu one level up.
+
+**Display With** applies at every level. A client sees a submenu's items
+only when it can see the submenu and every submenu above it.
+
+You cannot save these:
+
+- A parent that is not a submenu.
+- A parent that makes a loop, for example a submenu inside itself.
+- A cleared **Submenu** setting on a submenu that still holds items.
+- An item more than 31 submenus deep.
+- An item named `MENU`, `bootme` or `fog.back`. The boot menu uses these
+  labels itself.
+
+When you delete a submenu, its items move to the level above.
+
+Inside an item in a submenu, `goto MENU` returns to that submenu.
+Submenus that you wrote by hand in an item's **Parameters** keep working.
+
 ## Checking a menu item's labels
 
 >[!info] Applies to FOG 1.6 and later.
@@ -46,7 +83,7 @@ A `goto` to a label that is not in the item is not always a mistake. The
 item runs inside the whole boot menu, so it can jump to a label that the
 menu defines. FOG knows these labels and does not warn about them:
 
-- `MENU`, `bootme` and `back`.
+- `MENU`, `bootme` and `fog.back`.
 - The label of every menu item. The label is the item's name, with each run
   of spaces replaced by `_`.
 
