@@ -11,6 +11,7 @@ tags:
     - import
     - export
     - csv
+    - json
     - configuration
     - management
 ---
@@ -46,6 +47,7 @@ as CSV files from each object's **Import** / **Export** page — see
 ## Table of contents
 
 - [Exporting](#exporting)
+- [JSON files](#json-files)
 - [Header row vs. positional](#header-row-vs-positional)
 - [General format rules](#general-format-rules)
 - [The associations column](#the-associations-column)
@@ -73,20 +75,66 @@ Each object type has an **Export** page (for example *Hosts
   exports **every** item that matches the current search, server-side, as a CSV
   download — not just the rows visible on screen. The file always begins with a
   header row of column names, so it re-imports **by name** with no reordering.
+- **JSON (All)** — the same items and columns as **CSV (All)**, as a JSON
+  file. See [JSON files](#json-files).
 - **Copy**, **Excel**, **Print** — these act only on the rows **currently loaded
   in the browser** (the on-screen page, or what you have scrolled through). They
   are handy for quick, partial grabs rather than a full export.
 - **Column Visibility** — show/hide columns in the on-screen table. It does not
-  change the **CSV (All)** output, which always contains the full canonical
+  change the **CSV (All)** or **JSON (All)** output, which always contains the full canonical
   column set for the class (the per-class layouts below).
 
 >[!tip]
 >Type in the table's **search box first** to scope the export. **CSV (All)**
->honors the active search, so you can export just the matching subset — for
+>and **JSON (All)** honor the active search, so you can export just the matching subset — for
 >example, every host whose name contains `lab`.
 
 The exported columns — and the optional trailing `associations` column — are
 described per class below.
+
+---
+
+## JSON files
+
+>[!info] Applies to FOG 1.6 and later.
+
+Every page with **Export** and **Import** also reads and writes JSON. A JSON
+file holds the same columns and the same values as the CSV. Only the wrapper
+is different, so every rule on this page applies to both.
+
+**JSON (All)** writes this shape:
+
+```json
+{
+  "format": "fog-export",
+  "version": 1,
+  "type": "host",
+  "exported": "2026-11-30T22:30:00+00:00",
+  "rows": [
+    {"primac": "00:11:22:33:44:55", "name": "lab-01", "description": ""}
+  ]
+}
+```
+
+The **Import** page takes a `.json` file as well as a `.csv` file. It reads
+either the full shape above or a plain list of row objects:
+
+```json
+[
+  {"primac": "00:11:22:33:44:56", "name": "lab-02"}
+]
+```
+
+The import rules:
+
+- Each key is a column name from the per-class tables below. An unknown key
+  is ignored, with a warning.
+- A key that a row leaves out keeps its default for that row. A key set to
+  `""` sets the field to empty.
+- A value is text or a number. `true` and `false` import as `1` and `0`, and
+  `null` imports as empty. A list or an object fails that row only.
+- When `type` is present, it must match the page. A host export does not
+  import on the Images page.
 
 ---
 
