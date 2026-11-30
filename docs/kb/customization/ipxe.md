@@ -64,6 +64,13 @@ You cannot save these:
 When you delete a submenu, its items move to the level above.
 
 Inside an item in a submenu, `goto MENU` returns to that submenu.
+
+A submenu screen holds only its own items. So a `goto` from an item in a
+submenu reaches only the items in that same submenu, plus `MENU`, `bootme`
+and `fog.back`. A `goto fog.local` from inside a submenu fails at boot,
+because `fog.local` is on the top menu. Before you move an item into a
+submenu, check its `goto` lines. When you save the item, FOG warns about
+any `goto` whose target is not on the item's own menu screen.
 Submenus that you wrote by hand in an item's **Parameters** keep working.
 
 ## Checking a menu item's labels
@@ -84,8 +91,9 @@ item runs inside the whole boot menu, so it can jump to a label that the
 menu defines. FOG knows these labels and does not warn about them:
 
 - `MENU`, `bootme` and `fog.back`.
-- The label of every menu item. The label is the item's name, with each run
-  of spaces replaced by `_`.
+- The label of every menu item on the same menu screen: the top menu, or the
+  same submenu. The label is the item's name, with each run of spaces
+  replaced by `_`.
 
 A plugin can add labels to the boot menu that FOG cannot see when you
 save. A warning for one of those labels is safe to ignore.
