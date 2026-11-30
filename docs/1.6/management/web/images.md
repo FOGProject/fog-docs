@@ -216,8 +216,9 @@ a disabled image.
    `task.task` permission.
 3. Click **Request PIN**. A window opens.
 4. Optional: in **Expires after (minutes)**, type how long the PIN works, from
-   1 to 1440 minutes. Leave the box empty to use the default. The window shows
-   the default, for example **Default expiry is: 60 minutes**.
+   1 minute to the maximum that `FOG_BOOT_PIN_MAX_MINUTES` sets. Leave the box
+   empty to use the default. The window shows both, for example
+   **Default expiry is: 60 minutes** and **Maximum: 1440 minutes**.
 5. Click **Request PIN** in the window.
 6. Read the PIN and its expiry time. Give the PIN to the technician.
 

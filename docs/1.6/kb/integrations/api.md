@@ -333,15 +333,15 @@ POST /fog/multicastsession/<id>/pin
 ```
 
 The body is optional. To set how long the PIN works, send `minutes`, from 1 to
-1440:
+the value of `FOG_BOOT_PIN_MAX_MINUTES` (default 1440):
 
 ```json
 {"minutes": 480}
 ```
 
 With no body, or no `minutes`, the PIN expires after `FOG_BOOT_PIN_MINUTES`
-minutes. A `minutes` value that is not a whole number from 1 to 1440 answers
-`400`, and FOG issues no PIN.
+minutes, capped at the maximum. A `minutes` value that is not a whole number in
+that range answers `400`, and FOG issues no PIN.
 
 A successful request answers `201`:
 
@@ -372,7 +372,7 @@ assigned image of the host does not change.
 | Answer | Cause |
 |---|---|
 | `404` | The image does not exist, or it is outside the scope of the caller |
-| `400` | `minutes` is not a whole number from 1 to 1440 |
+| `400` | `minutes` is not a whole number from 1 to `FOG_BOOT_PIN_MAX_MINUTES` |
 | `409` | The image is disabled |
 | `403` | The caller does not hold the Deploy task type |
 

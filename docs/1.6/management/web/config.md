@@ -49,7 +49,8 @@ needs the `task.task` permission. See
 The **Created** and **Expires** times show in your display time zone. The length
 of a PIN and its default lifetime are set by `FOG_BOOT_PIN_LENGTH` and
 `FOG_BOOT_PIN_MINUTES` under **FOG Settings → Multicast Settings**. The person
-who requests a PIN can give it a different lifetime, from 1 to 1440 minutes.
+who requests a PIN can give it a different lifetime, up to
+`FOG_BOOT_PIN_MAX_MINUTES` (default 1440).
 
 ## Email Settings
 
