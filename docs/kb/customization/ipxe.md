@@ -72,11 +72,28 @@ because `fog.local` is on the top menu. Before you move an item into a
 submenu, check its `goto` lines. When you save the item, FOG warns about
 any `goto` whose target is not on the item's own menu screen.
 
+Every item on one menu screen goes into one iPXE script. So a label that
+one item defines is defined for every item on that screen. A `goto` to it
+works from any item there. If a second item defines the same label, every
+`goto` jumps to the first one. FOG warns when you save an item that defines
+a label another item on its screen already defines. A clone of an item that
+defines a label gets this warning: rename the clone's labels.
+
 The default item must be a plain item on the top menu. The countdown runs
 only on the top menu, and a submenu has no countdown. So FOG refuses to
 make an item inside a submenu the default, to make a submenu the default,
 and to move the default item into a submenu. If an older record breaks this
-rule, the countdown boots `fog.local` instead.
+rule, or when the default item is hidden from a host, the countdown boots
+`fog.local` instead. If `fog.local` is not on the top menu either, the
+countdown boots the first plain item there. It never opens a submenu.
+
+When you save an item, FOG checks the whole menu as it will be after the
+save. A move or a rename can break a `goto` in an item you did not touch.
+The warning then names that item.
+
+You cannot delete a submenu that still holds items. Deleting it would put
+its items on the top menu, where `goto fog.back` fails. Move or delete the
+items first, or delete the submenu and all its items together.
 Submenus that you wrote by hand in an item's **Parameters** keep working.
 
 ## Checking a menu item's labels
