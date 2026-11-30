@@ -97,6 +97,59 @@ imaging use:
 >have that file yet. Run `installfog.sh` or `updatefog.sh` once, and the DHCP,
 >DNS and RA rows show the real value.
 
+## DHCP Leases
+
+**FOG Configuration → DHCP Leases** lists the leases of the DHCP service that
+FOG's installer manages: fog-dnsmasq, Kea or ISC DHCP. It shows a lease from a
+DHCP server that FOG did not set up only if that server is also one of these
+three. The page needs the `settings.view` permission.
+
+Each row shows the address, the MAC address (IPv4) or DUID (IPv6), the
+hostname the client sent, when the lease expires, and the FOG host:
+
+- **A host name** is the FOG host that has that MAC address. Click it to open
+  the host.
+- **Unregistered** means no FOG host has that MAC address.
+- **Not in your sites** means a FOG host has that MAC address, but it is not
+  in a site you can see.
+
+IPv6 leases show a DUID, not a MAC address, so they never match a host.
+
+### Where the leases come from
+
+The web server often cannot read the lease files. Kea keeps its directory
+closed to other users, and SELinux stops the web server from reading the DHCP
+state files. So the **FOGNetworkServices** service reads the files as root and
+copies the leases into the database. The page reads the database.
+
+| Setting | Meaning |
+|---|---|
+| `FOGNETSERVICESSLEEPTIME` | Seconds between reads. The default is 60. |
+| `FOGNETSERVICESLOGFILENAME` | The service log, `fognetworkservices.log` by default. |
+| `FOGNETSERVICESLASTREAD` | When the service last finished a read. The service writes it. Do not change it. |
+
+The page shows **Last read** from `FOGNETSERVICESLASTREAD`. The settings cache
+can make that time up to five minutes old.
+
+- The service runs on the master FOG server only. A storage node does not read
+  its leases.
+- For Kea, the service also reads the `.2` and `.1` files that Kea's hourly
+  lease cleanup leaves, so a lease that did not change since the cleanup still
+  shows.
+- ISC DHCPv6 leases (`dhcpd6.leases`) are not read.
+- The page shows at most 20,000 leases, the ones that expire last. Above that
+  it says "Showing the first 20,000 of N leases."
+
+>[!note] The page is empty
+>Check these in order:
+>
+>- **Network Services** must show DHCP as managed by FOG.
+>- The FOGNetworkServices service must be running:
+>  `systemctl status FOGNetworkServices`.
+>- The service log, under **Logging → Log Viewer → Network Services**, says
+>  why a read failed. For example, it names a file over the
+>  32 MB limit.
+
 ## Email Settings
 
 FOG can send an email when an image task completes. The settings are in:
