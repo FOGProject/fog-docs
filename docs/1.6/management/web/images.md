@@ -214,14 +214,19 @@ a disabled image.
 1. Go to **Image Management** and open the image.
 2. Open the **Boot PIN** tab. The tab shows only for a user with the
    `task.task` permission.
-3. Click **Request PIN**.
-4. Read the PIN in the window that opens. Give it to the technician.
+3. Click **Request PIN**. A window opens.
+4. Optional: in **Expires after (minutes)**, type how long the PIN works, from
+   1 minute to the maximum that `FOG_BOOT_PIN_MAX_MINUTES` sets. Leave the box
+   empty to use the default. The window shows both, for example
+   **Default expiry is: 60 minutes** and **Maximum: 1440 minutes**.
+5. Click **Request PIN** in the window.
+6. Read the PIN and its expiry time. Give the PIN to the technician.
 
 FOG shows the PIN one time. FOG stores only a SHA-256 hash of it, so FOG cannot
 show it again. Request a new PIN if you lose it.
 
-The PIN expires after `FOG_BOOT_PIN_MINUTES` minutes. The window shows the
-expiry time.
+The PIN expires after the minutes you typed. With an empty box, it expires
+after `FOG_BOOT_PIN_MINUTES` minutes. The window shows the expiry time.
 
 ### Use the PIN at the boot menu
 
