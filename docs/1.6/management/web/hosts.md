@@ -478,6 +478,26 @@ rather than picking one of them to show you.
 >an immediate shut down, restart or wake is still a one-time push, because
 >that is a task and a task acts on who is a member right now.
 
+### Multi-Cast from the host list
+
+>[!note] Applies to FOG 1.6 and later: `dev-branch` now, and `stable` from its
+>next monthly update on the 11th.
+
+A multicast sends one image to every selected host, so you choose that image.
+Tick two or more hosts and press **Multi-Cast**, or pick **Multi-Cast** from
+**Queue Task**. Both open the task form with **Image to deploy** first.
+
+- The image is preselected when every selected host has the same image
+  assigned. With more than 200 hosts selected, nothing is preselected.
+- Hosts with a different image, or with no image, still join the multicast.
+  Each host keeps its own assigned image.
+- A request with no image is refused with *Select an image to deploy*.
+
+Before this change, a multicast from the host list started without the form
+and refused with *All hosts must have the same image assigned* when the
+selected hosts had different images. **Deploy** and **Capture** still start
+in one click, because each host uses its own assigned image.
+
 ### Shutting down, restarting and waking hosts
 
 Shut down, restart and wake are on the **Queue Task** list, in a **Power**
