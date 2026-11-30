@@ -222,8 +222,9 @@ a disabled image.
 5. Click **Request PIN** in the window.
 6. Read the PIN and its expiry time. Give the PIN to the technician.
 
-FOG shows the PIN one time. FOG stores only a SHA-256 hash of it, so FOG cannot
-show it again. Request a new PIN if you lose it.
+FOG checks the PIN against a SHA-256 hash. FOG also keeps an encrypted copy of
+an image PIN, so a user with the `bootpin.reveal` permission can show it again.
+See [[#Show a PIN again|Show a PIN again]].
 
 The PIN expires after the minutes you typed. With an empty box, it expires
 after `FOG_BOOT_PIN_MINUTES` minutes. The window shows the expiry time.
@@ -278,6 +279,33 @@ The two kinds of PIN share one budget:
 
 A PIN that is right but refused does not count as a wrong PIN. See
 [[1.6/management/web/multicast#Lockout|Lockout]] for more.
+
+### Show a PIN again
+
+You need the `bootpin.reveal` permission. A role with full access (`*`) has it.
+You can give it to other roles. See [[roles|Roles & Permissions]].
+
+1. Go to **FOG Configuration → Boot PINs**.
+2. Find the image PIN. Click **Reveal** in its **PIN** column.
+3. Read the PIN in the window.
+
+FOG shows a PIN again only when all of these are true:
+
+- The PIN is for an image. A multicast session PIN is stored only as a hash,
+  so FOG cannot show it again.
+- The PIN is active. FOG does not show an expired or revoked PIN. When you
+  revoke a PIN, FOG erases its encrypted copy.
+- FOG kept a copy. It keeps one only for a PIN requested after the update that
+  added Reveal. An older PIN shows **Not recoverable**. Revoke it and request a
+  new PIN.
+
+The audit log records each reveal as `bootpin.revealed`. The row names the PIN
+and the user. It never holds the PIN itself.
+
+The key is `secrets/bootpin.key` in the FOG PKI directory (`/etc/fog/pki` by
+default). The installer creates it and never replaces it. If you delete or
+replace the key, FOG cannot show any PIN that it encrypted with the old key.
+Those PINs still work at the boot menu.
 
 ### Revoke a PIN
 
