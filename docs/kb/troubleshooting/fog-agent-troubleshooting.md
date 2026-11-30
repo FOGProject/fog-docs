@@ -254,6 +254,14 @@ achieve nothing. Enable network boot in the firmware. The task stays queued
 and runs at the next poll after you do. VirtualBox guests behave this way by
 design and cannot be netbooted from an agent-armed entry.
 
+Lenovo ThinkPads showed this line up to agent v0.1.31 even with network boot
+enabled. Their firmware has one generic `PXE BOOT` entry, and those agent
+versions did not recognize it. Agent v0.1.32 and later arm it. On an older
+agent, update the agent. As a one-time workaround, set the next boot from an
+elevated prompt in Windows, then restart:
+`bcdedit /set {fwbootmgr} bootsequence {<id of the PXE BOOT entry>}`.
+`bcdedit /enum firmware` lists the entry and its id.
+
 **The machine reboots for a task, comes back to Windows, and the task is
 still queued.** A BIOS machine, or a UEFI machine where arming succeeded
 but the firmware ignored `BootNext`. The agent does not reboot a second
