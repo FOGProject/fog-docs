@@ -178,6 +178,13 @@ How it works:
   `winget install --manifest`, and WinGet checks the SHA-256 again before it
   installs.
 
+**The FOG Agent Release Sync service must be on.** The cache step runs inside
+that service, on the master node of the storage group. When the service is
+off (the global setting `AGENTRELEASESYNCGLOBALENABLED` is 0), the server
+caches nothing. The host does not fall back to the internet. It reports
+"Waiting for the FOG server to cache this package" until the service runs.
+The entry's edit page says when the service is off.
+
 **Use it only for public packages.** The server shares cached installers over
 plain HTTP at `http://<fog-server>/fog/softwarecache/`, with no sign-in. Any
 device on the network can download them. That is safe for packages from the
