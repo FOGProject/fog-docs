@@ -37,6 +37,15 @@ lines — it is not something that distinguishes them.)
 These are documented in full, with their upgrade implications, on the
 [Multicast Sessions](multicast.md) page.
 
+## Boot PINs
+
+**FOG Configuration → Boot PINs** lists every PIN requested for a multicast
+session. It shows the scope, the session, who requested the PIN, when it was
+created and expires, and its state. You can revoke PINs here. The page needs the
+`task.task` permission. See [[1.6/management/web/multicast#Join by PIN|Join by PIN]].
+The length and the lifetime of a PIN are set by `FOG_BOOT_PIN_LENGTH` and
+`FOG_BOOT_PIN_MINUTES` under **FOG Settings → Multicast Settings**.
+
 ## Email Settings
 
 FOG can send an email when an image task completes. The settings are in:

@@ -78,6 +78,129 @@ If you typo the session name, FOG offers to create a session with that name
 rather than dropping you out of the menu. Answer `0` to the expected-clients
 prompt to go back and re-enter the name instead.
 
+## Join by PIN
+
+>[!info]
+>Applies to FOG 1.6 and later.
+
+A boot PIN lets a technician join one multicast session at the iPXE boot menu
+without a username and password. An administrator requests the PIN. The
+technician types only the PIN. The join by session name, with a username and
+password, does not change.
+
+### Request a PIN
+
+You need the `task.task` permission and the **Multi-Cast** task type. See
+[[roles|Roles & Permissions]].
+
+1. Go to **Task Management → Active Multicast Tasks**.
+2. Find the session. Click **Request PIN** in its row.
+3. Read the PIN in the window that opens. Give it to the technician.
+
+FOG shows the PIN one time. FOG stores only a SHA-256 hash of it, so FOG cannot
+show it again. Request a new PIN if you lose it.
+
+A PIN opens that one session only. It expires after `FOG_BOOT_PIN_MINUTES`
+minutes. The window shows the expiry time.
+
+### Use the PIN at the boot menu
+
+1. At the iPXE boot menu, choose **Join Multicast Session by PIN**.
+2. Type the PIN at the prompt.
+3. Read the confirm screen. It shows the multicast session, the image, and the
+   action after the deploy (Reboot or Shutdown).
+4. Choose **Join** to join the session. Choose **Back** to return to the boot
+   menu.
+
+The task is owned by the administrator who requested the PIN. The task and the
+session show that account, not the technician.
+
+An unregistered host follows the same rule as **Join Multicast Session**. The
+**Menu Show with** setting of the **Join Multicast Session by PIN** item starts
+with the value of the **Join Multicast Session** item. If the item is set to
+**Registered Hosts**, FOG refuses an unregistered host before it reads the PIN:
+
+```
+This host must be registered before it can be imaged.
+```
+
+### When a PIN stops working
+
+A PIN stops working when any of these happens:
+
+- It expires.
+- An administrator revokes it.
+- The session can no longer be joined. The session started, finished, or was
+  canceled.
+- The administrator who requested it loses the `task.task` permission or the
+  Multi-Cast task type.
+- The account of that administrator is deleted.
+
+FOG checks all of this when the technician uses the PIN, not only when the PIN
+is requested.
+
+The boot menu shows these messages:
+
+| Case | Message |
+|---|---|
+| The technician sends an empty PIN | `Enter the PIN.` |
+| The PIN is wrong, expired, or revoked | `That PIN is not valid.` |
+| The client is locked out | `Too many wrong PINs. Wait a few minutes and try again.` |
+| The PIN is right, but the session can no longer be joined | `That session can no longer be joined.` |
+| The PIN is right, but the requester lost the permission | `The account that requested this PIN may no longer start multicast tasks.` |
+
+An empty PIN, and a PIN that is right but refused, do not count as a wrong PIN.
+
+### Lockout
+
+FOG counts each wrong PIN. It counts the client IP address, the client MAC
+address, and the whole server.
+
+| Limit | What happens |
+|---|---|
+| 5 wrong PINs from one IP address in 5 minutes | That IP address is locked for 5 minutes |
+| 5 wrong PINs from one MAC address in 5 minutes | That MAC address is locked for 5 minutes |
+| 50 wrong PINs on the whole server in 5 minutes | PIN entry is paused for every client for 5 minutes |
+
+A locked client gets the lockout message, even when it sends the right PIN. The
+lockout affects PIN entry only. The join by username and password is not
+affected.
+
+### Revoke a PIN
+
+Go to **FOG Configuration → Boot PINs**. Select the PINs. Click **Revoke
+selected**, then confirm. The PIN stops working at once.
+
+The list has these columns:
+
+| Column | Meaning |
+|---|---|
+| Scope | What the PIN opens. Today this is **Multicast session**. |
+| Session | The name of the session. An ended session shows `(ended) #<id>`. |
+| Requested By | The administrator who requested the PIN. |
+| Created | When the PIN was requested. |
+| Expires | When the PIN stops working. |
+| State | **Active**, **Expired**, or **Revoked**. |
+
+The list cannot show a PIN. You need the `task.task` permission to see it and
+to revoke.
+
+### Audit log
+
+FOG writes these audit entries. None of them holds the PIN.
+
+| Entry | When |
+|---|---|
+| `bootpin.issued` | An administrator requests a PIN |
+| `bootpin.revoked` | An administrator revokes a PIN |
+| `bootpin.used` | A technician joins a session with a PIN. The entry names the host MAC address. |
+| `bootpin.rejected` | A wrong PIN, a locked-out client, or a right PIN that FOG refuses |
+
+### API
+
+Request and revoke a PIN with the API. See
+[[1.6/kb/integrations/api#Boot PINs|Boot PINs in the API page]].
+
 ## Watching a session
 
 Active sessions appear under **Task Management → Active
@@ -276,6 +399,16 @@ what keeps two sessions from colliding.
 
 The port FOG starts from when no port pool is configured. FOG moves this along
 by itself as sessions are created; you do not normally need to touch it.
+
+### FOG_BOOT_PIN_LENGTH
+
+The number of digits in a new boot PIN. Valid values are 4 to 8. The default is
+6. See [[#Join by PIN]].
+
+### FOG_BOOT_PIN_MINUTES
+
+The number of minutes a boot PIN works after you request it. Valid values are 1
+to 1440. The default is 60. A change applies to new PINs only.
 
 ## Troubleshooting
 
