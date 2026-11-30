@@ -122,8 +122,9 @@ To set a password:
 3. Click **Update**.
 
 Leave **Password** empty to keep the current password. To remove the
-password, select **Remove password**, then click **Update**. You need the
-iPXE edit permission to set or remove a password.
+password, click **Remove password**. The button shows only when the item
+has a password. You need the iPXE edit permission to set or remove a
+password.
 
 FOG stores only a hash of the password. The FOG server checks the
 password. The client never receives the password or its hash.
