@@ -15,8 +15,9 @@ tags:
 
 # Interface Languages
 
-The FOG web interface can show its text in several languages. Each user picks
-a language on the login page. The language stays for that user's session.
+The FOG web interface can show its text in several languages. Each user sets
+their own language in **Preferences**. Users who set none, and the login page,
+use the install's default language.
 
 ## The languages FOG offers
 
@@ -42,10 +43,19 @@ translate shows in English.
 
 ## Choosing a language
 
-- **On the login page:** pick the language in the **Language** list, then sign
-  in.
-- **The default for the login page:** set `FOG_DEFAULT_LOCALE` under **FOG
-  Configuration → FOG Settings**. The login page selects this language first.
+- **Your language:** open the user menu, select **Preferences**, and pick a
+  language under **Language**. Then select **Save**. FOG applies it at once,
+  and at each sign-in after that. This works for every sign-in method:
+  password, LDAP, OIDC, and **Remember Me**.
+- **The install's default:** set `FOG_DEFAULT_LOCALE` under **FOG
+  Configuration → FOG Settings**. The login page uses this language. So does
+  every user who leaves **Language** at **Server default**.
+
+Each user's language applies to their own account only.
+
+>[!note] FOG 1.6 and later
+>The language in **Preferences** is new in FOG 1.6. Earlier versions put a
+>language list on the login page instead, which an OIDC sign-in never shows.
 
 ## Contributing a translation
 
