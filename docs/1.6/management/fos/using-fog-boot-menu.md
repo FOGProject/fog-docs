@@ -278,6 +278,20 @@ Use this page to set the order of all the items at one time.
 
 Saving numbers the items 1, 2, 3 in the order shown. Items that had the same number get different numbers. Items that had a blank number get a number too.
 
+>[!info] Applies to FOG 1.6 and later.
+
+The page shows the menu as a tree. A submenu has a folder icon, and the items in it are indented under it. See [[kb/customization/ipxe#Submenus|Submenus]].
+
+- Click the right arrow (**Move into the submenu above**) to put an item into the submenu just above it.
+- Click the left arrow (**Move out of this submenu**) to move an item up one level.
+- Drag a row to just under a submenu to make it the first item in that submenu. Drag a row to just under another item to put it at that item's level.
+
+A submenu moves with all the items in it. The page does not let you put a submenu inside itself.
+
+When you save, FOG applies the same rules as the edit form. If one move breaks a rule, for example it moves the default item into a submenu, FOG saves nothing and shows the reason. Fix the tree and save again.
+
+FOG also checks the labels on each menu screen after the moves. A warning names the item. For example, an item with `goto fog.local` that moves into a submenu gets a warning, because `fog.local` is on the top menu. The order is saved with the warning.
+
 The **Order Boot Menu** page needs the iPXE edit permission. A role with only the iPXE view permission does not see the page. See [[management/web/roles|Roles]].
 
 ### After an upgrade
