@@ -226,8 +226,30 @@ shows the number of hosts tasked in the session.
 >[!info]
 >Applies to FOG 1.6 and later.
 
-Click the **joined / expected** number in a session's row. A window opens with
-one row for each host in the session:
+Click the **joined / expected** number in a session's row. The session page
+opens. The page refreshes every 5 seconds. To go back, click **Active
+Multicast Tasks** at the top of the page.
+
+The tiles at the top count the hosts in the session:
+
+| Tile | What it counts |
+|---|---|
+| Expected | The hosts that the session waits for. |
+| Waiting | The hosts that are `Queued` or `Checked In`. They have not started to receive the image. |
+| Active | The hosts that are `In-Progress`. |
+| Complete | The hosts that have written the full image. |
+| Failed | The hosts that stopped with an error. The tile turns red when this count is more than 0. |
+
+The session card shows the image, the start time, the maximum wait, the port,
+the interface, and whether the hosts shut down after the deploy.
+
+The progress bar shows the progress of the whole session. All hosts receive one
+stream, so the session moves at the speed of its slowest host. The bar shows
+the lowest percent of the hosts that are `In-Progress`. Failed and canceled
+hosts are not counted. Below the bar, FOG shows how many hosts are complete, and
+the average speed of the hosts that receive data.
+
+The table has one row for each host in the session:
 
 | Column | What it shows |
 |---|---|
@@ -237,12 +259,14 @@ one row for each host in the session:
 | Speed | The transfer rate that the host reports. |
 | Data | The data copied, of the total. |
 
-The line above the table counts the hosts in each state, against the expected
-count. The window refreshes every 5 seconds until you close it.
+Use the page to find the host that holds up a session. A host that stays
+**Queued** has not booted into the task. A host that shows **Failed** stopped
+during the transfer.
 
-Use it to find the host that holds up a session. A host that stays **Queued**
-has not booted into the task. A host that shows **Failed** stopped during the
-transfer.
+To stop the session, click **Cancel session**, then confirm. This cancels the
+task of every host in the session. The button shows only for a user with the
+`task.task` permission. A user with `task.view` can open the page but cannot
+cancel.
 
 More detail is available on the client itself with [ctl]+[alt]+f2, and the
 server keeps a per-session log under `/opt/fog/log`.
