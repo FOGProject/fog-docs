@@ -316,6 +316,45 @@ Edit a host: `/fog/host/<id>/edit`. Example body:
 
 A successful edit returns the full JSON of the updated host object.
 
+## Boot PINs
+
+>[!info]
+>Applies to FOG 1.6 and later.
+
+A boot PIN lets a technician join one multicast session at the iPXE boot menu
+with only a PIN. See [[1.6/management/web/multicast#Join by PIN|Join by PIN]]
+for the whole feature. Both routes need the `task.task` permission. The request
+also needs the Multi-Cast task type.
+
+Request a PIN for a session:
+
+```
+POST /fog/multicastsession/<id>/pin
+```
+
+A successful request answers `201`:
+
+```json
+{"id": 12, "pin": "483920", "expires": "2026-11-29 14:30:00"}
+```
+
+The server shows the PIN in this answer only. It stores a SHA-256 hash. The
+`expires` value is in the server storage time zone. The PIN expires after
+`FOG_BOOT_PIN_MINUTES` minutes. The task that a join creates is owned by the
+user who made this request.
+
+An id that does not exist answers `404`. A session that was canceled, finished,
+or started answers `409`.
+
+Revoke a PIN with the `id` from the answer above:
+
+```
+DELETE /fog/bootpin/<id>
+```
+
+An id that does not exist answers `404`. `bootpin` is not a class. It has no
+generic list, get, or edit route.
+
 ## Fields you leave out of a create
 
 When you create an object, a field that the request leaves out takes the
