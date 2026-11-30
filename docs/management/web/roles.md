@@ -73,6 +73,16 @@ and `GET /api/system/export` answers 403.
 >unaffected. Deny-by-default is deliberate: a new permission that quietly
 >arrives already granted is not a permission.
 
+### Boot PIN → Reveal
+
+>[!info]
+>Applies to FOG 1.6 and later.
+
+`bootpin.reveal` lets a user show an active image boot PIN again, from
+**FOG Configuration → Boot PINs**. A full-access role has it. No other role
+gets it by default. Each reveal is recorded in the audit log. See
+[[1.6/management/web/images#Show a PIN again|Show a PIN again]].
+
 **Users** also has an **Export** action. It does not control the user export
 itself: **Users → View** is enough to download the user list, because that
 file holds nothing a viewer cannot already see. **Users → Export** adds an

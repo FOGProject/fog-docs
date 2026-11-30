@@ -43,7 +43,9 @@ These are documented in full, with their upgrade implications, on the
 session or for an image. It shows the scope (**Multicast session** or
 **Image**), the target (the session or the image), who requested the PIN, when
 it was created and expires, and its state. You can revoke PINs here. The page
-needs the `task.task` permission. See
+needs the `task.task` permission. A user with the `bootpin.reveal` permission
+can also click **Reveal** to show an active image PIN again. See
+[[1.6/management/web/images#Show a PIN again|Show a PIN again]]. See
 [[1.6/management/web/multicast#Join by PIN|Join by PIN]] and
 [[1.6/management/web/images#Deploy Image by PIN|Deploy Image by PIN]].
 The **Created** and **Expires** times show in your display time zone. The length
