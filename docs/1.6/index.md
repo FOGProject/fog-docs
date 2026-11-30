@@ -46,6 +46,7 @@ apply to you as written — [[index|start there]].
 - [[1.6/management/web/config|Fog Configuration]]
 - [[1.6/management/web/images|Image Management]]
 - [[1.6/management/web/multicast|Multicast Sessions]]
+- [[1.6/management/web/languages|Interface Languages]]
 - [[1.6/management/server/install-fogsettings|.fogsettings]]
 - [[1.6/management/fos/using-fog-boot-menu|Using the FOG Boot Menu]]
 
