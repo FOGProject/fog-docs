@@ -257,6 +257,14 @@ chooses **Deploy**. A PIN stops working when any of these happens:
 If FOG refuses a right PIN because the image is gone, the boot menu shows
 `That image is no longer available.`
 
+When an image is deleted, FOG also revokes its PINs. **Boot PINs** shows them
+as revoked, and the audit log records each one with `image deleted`.
+
+A PIN belongs to the image, not to the captured files. When you capture a new
+version into the same image, the PIN keeps working and keeps its expiry, and
+it deploys the latest capture. A new image with the same name and path is a
+different image, so the old PIN does not work for it.
+
 ### Lockout
 
 A wrong PIN counts toward the same lockout as a wrong multicast session PIN.
