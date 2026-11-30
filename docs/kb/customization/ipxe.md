@@ -84,12 +84,24 @@ only on the top menu, and a submenu has no countdown. So FOG refuses to
 make an item inside a submenu the default, to make a submenu the default,
 and to move the default item into a submenu. If an older record breaks this
 rule, or when the default item is hidden from a host, the countdown boots
-`fog.local` instead. If `fog.local` is not on the top menu either, the
-countdown boots the first plain item there. It never opens a submenu.
+`fog.local` instead. If `fog.local` is not on the top menu either, there
+is no countdown: the client waits on the top menu until a person picks an
+item. FOG does not guess another item, because an item such as Quick
+Registration would then run on a client that nobody is watching. The
+countdown never opens a submenu.
 
 When you save an item, FOG checks the whole menu as it will be after the
 save. A move or a rename can break a `goto` in an item you did not touch.
 The warning then names that item.
+
+To move items into and out of submenus, use the **Order Boot Menu** page.
+See [[1.6/management/fos/using-fog-boot-menu#The Order Boot Menu page|The Order Boot Menu page]].
+
+To copy an item, open it and click **Clone**. FOG saves a copy of the
+stored item with a new name, for example `fog.memtest_copy`, and opens the
+copy. Changes that you did not save are not copied. The copy defines the
+same labels as the original, so FOG warns about each one: rename the
+copy's labels.
 
 You cannot delete a submenu that still holds items. Deleting it would put
 its items on the top menu, where `goto fog.back` fails. Move or delete the
