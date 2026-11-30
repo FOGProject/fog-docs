@@ -29,6 +29,36 @@ Place the file in the following directory: `/var/www/fog/service/ipxe`
 
 And use a resolution of 800x600.
 
+## Checking a menu item's labels
+
+>[!info] Applies to FOG 1.6 and later.
+
+When you save a menu item in **iPXE Management**, FOG reads its
+**Parameters** as an iPXE script and checks its labels and `goto` lines.
+The REST API runs the same check when it creates or updates a menu item.
+
+| What FOG finds | What happens |
+|---|---|
+| A `:label` that is defined twice | FOG refuses the save. The message gives both line numbers. iPXE always jumps to the first copy, so the second copy can never run. |
+| A `goto` to a label that the item does not define | FOG saves the item and shows a warning with the line number. |
+
+A `goto` to a label that is not in the item is not always a mistake. The
+item runs inside the whole boot menu, so it can jump to a label that the
+menu defines. FOG knows these labels and does not warn about them:
+
+- `MENU`, `bootme` and `back`.
+- The label of every menu item. The label is the item's name, with each run
+  of spaces replaced by `_`.
+
+A plugin can add labels to the boot menu that FOG cannot see when you
+save. A warning for one of those labels is safe to ignore.
+
+FOG skips a `goto` target that holds an iPXE variable, for example
+`goto ${choice}`. iPXE sets the value at boot, so FOG cannot check it when
+you save.
+
+The check does not find other iPXE syntax errors.
+
 ## Prelude for adding IPXE boot entries
 
 If you have a lot of files for customboot entries i highly reccomend you
