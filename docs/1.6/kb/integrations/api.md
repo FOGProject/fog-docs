@@ -323,8 +323,8 @@ A successful edit returns the full JSON of the updated host object.
 
 A boot PIN lets a technician join one multicast session at the iPXE boot menu
 with only a PIN. See [[1.6/management/web/multicast#Join by PIN|Join by PIN]]
-for the whole feature. Both routes need the `task.task` permission. The request
-also needs the Multi-Cast task type.
+for the whole feature. Both routes need the `task.task` permission. The session
+request also needs the Multi-Cast task type.
 
 Request a PIN for a session:
 
@@ -346,7 +346,25 @@ user who made this request.
 An id that does not exist answers `404`. A session that was canceled, finished,
 or started answers `409`.
 
-Revoke a PIN with the `id` from the answer above:
+Request a PIN for an image. See
+[[1.6/management/web/images#Deploy Image by PIN|Deploy Image by PIN]]. The
+request needs the Deploy task type, not Multi-Cast:
+
+```
+POST /fog/image/<id>/pin
+```
+
+A successful request answers `201` with the same body as above. The PIN
+deploys that image only, to any host that uses it before it expires. The
+assigned image of the host does not change.
+
+| Answer | Cause |
+|---|---|
+| `404` | The image does not exist, or it is outside the scope of the caller |
+| `409` | The image is disabled |
+| `403` | The caller does not hold the Deploy task type |
+
+Revoke a PIN with the `id` from either answer above:
 
 ```
 DELETE /fog/bootpin/<id>

@@ -191,6 +191,88 @@ a great option to save image space and network transfer volume.
     -   Drop your image file into the folder (be sure it's named
         the same as image name above)
 
+## Deploy Image by PIN
+
+>[!info]
+>Applies to FOG 1.6 and later.
+
+A boot PIN lets a technician deploy one image at the iPXE boot menu without a
+username and password. An administrator requests the PIN for the image. The
+technician types only the PIN.
+
+One PIN is for one image. It works for any number of hosts until it expires or
+an administrator revokes it. The deploy does not change the assigned image of
+the host. The task carries the image of the PIN, and the host keeps its own
+assigned image.
+
+### Request a PIN
+
+You need the `task.task` permission and the **Deploy** task type. See
+[[roles|Roles & Permissions]]. The image must be enabled. FOG refuses a PIN for
+a disabled image.
+
+1. Go to **Image Management** and open the image.
+2. Open the **Boot PIN** tab. The tab shows only for a user with the
+   `task.task` permission.
+3. Click **Request PIN**.
+4. Read the PIN in the window that opens. Give it to the technician.
+
+FOG shows the PIN one time. FOG stores only a SHA-256 hash of it, so FOG cannot
+show it again. Request a new PIN if you lose it.
+
+The PIN expires after `FOG_BOOT_PIN_MINUTES` minutes. The window shows the
+expiry time.
+
+### Use the PIN at the boot menu
+
+1. At the iPXE boot menu, choose **Deploy Image by PIN**.
+2. Type the PIN at the prompt.
+3. Read the confirm screen. It shows the **Image**, the **OS**, and the action
+   **After the deploy** (Reboot or Shutdown).
+4. Choose **Deploy** to start the task. Choose **Back** to return to the boot
+   menu.
+
+The task is owned by the administrator who requested the PIN.
+
+Only a registered host can use this item. If the host is not registered, FOG
+refuses it before it reads the PIN.
+
+### When a PIN stops working
+
+FOG checks the PIN when the technician types it, and again when the technician
+chooses **Deploy**. A PIN stops working when any of these happens:
+
+- It expires.
+- An administrator revokes it.
+- The image is deleted or disabled.
+- The administrator who requested it loses the `task.task` permission or the
+  **Deploy** task type.
+- The account of that administrator is deleted.
+
+If FOG refuses a right PIN because the image is gone, the boot menu shows
+`That image is no longer available.`
+
+### Lockout
+
+A wrong PIN counts toward the same lockout as a wrong multicast session PIN.
+The two kinds of PIN share one budget:
+
+| Limit | What happens |
+|---|---|
+| 5 wrong PINs from one IP address in 5 minutes | That IP address is locked for 5 minutes |
+| 5 wrong PINs from one MAC address in 5 minutes | That MAC address is locked for 5 minutes |
+| 50 wrong PINs on the whole server in 5 minutes | PIN entry is paused for every client for 5 minutes |
+
+A PIN that is right but refused does not count as a wrong PIN. See
+[[1.6/management/web/multicast#Lockout|Lockout]] for more.
+
+### Revoke a PIN
+
+Go to **FOG Configuration → Boot PINs**. Select the PINs. Click **Revoke
+selected**, then confirm. See
+[[1.6/management/web/config#Boot PINs|Boot PINs]]. You can also revoke with the
+API. See [[1.6/kb/integrations/api#Boot PINs|Boot PINs in the API page]].
+
 ## Deleting an Image object (1.6)
 
 >[!info] FOG 1.6
