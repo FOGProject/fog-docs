@@ -329,11 +329,9 @@ The API takes the same choice as `imageID` in the body of
 `POST /group/{id}/task`. Without it, the task sends the image with the lowest
 ID among the members, as before.
 
-The one-click **Deploy** and **Multi-Cast** buttons on the group's info card
-do not show the form. They send the image that every member has assigned. If
-the members do not all have the same image, FOG refuses with *The hosts in
-this group do not all have the same image. Open the task to choose the image
-to deploy.* Open the task from the **Tasks** menu to choose one.
+The **Deploy** and **Multi-Cast** buttons on the group's info card open the
+same form as the **Tasks** menu, so you always choose the image. A request
+that sends no image is refused with *Select an image to deploy*.
 
 ## Members that already have a task
 
