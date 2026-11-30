@@ -60,3 +60,4 @@ Documentation related to how to use the web management ui.
 - [[config|Fog Configuration]] — differs between FOG 1.5 and 1.6
 - [[certificates|The Certificates Page]] — FOG 1.6 and later
 - [[plugins|Plugins]] — differs between FOG 1.5 and 1.6
+- [[languages|Interface Languages]]
