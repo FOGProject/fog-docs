@@ -71,6 +71,12 @@ and `fog.back`. A `goto fog.local` from inside a submenu fails at boot,
 because `fog.local` is on the top menu. Before you move an item into a
 submenu, check its `goto` lines. When you save the item, FOG warns about
 any `goto` whose target is not on the item's own menu screen.
+
+The default item must be a plain item on the top menu. The countdown runs
+only on the top menu, and a submenu has no countdown. So FOG refuses to
+make an item inside a submenu the default, to make a submenu the default,
+and to move the default item into a submenu. If an older record breaks this
+rule, the countdown boots `fog.local` instead.
 Submenus that you wrote by hand in an item's **Parameters** keep working.
 
 ## Checking a menu item's labels
