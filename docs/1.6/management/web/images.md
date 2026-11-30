@@ -307,6 +307,19 @@ default). The installer creates it and never replaces it. If you delete or
 replace the key, FOG cannot show any PIN that it encrypted with the old key.
 Those PINs still work at the boot menu.
 
+>[!warning] Back up the key with the database
+>The database holds only the encrypted copies. A database backup without the
+>key cannot reveal a PIN. That is deliberate, so a leaked backup gives away no
+>PINs. But it means:
+>
+>- Back up `bootpin.key` too, and keep that copy apart from the database
+>  backup.
+>- When you move FOG to a new server, copy `bootpin.key` to the same path on
+>  the new server before you run the installer. Keep its owner and mode
+>  (`0640`, owner `root`, group the web server user). If the file is not
+>  there, the installer creates a new key, and every PIN issued before the move
+>  shows **Not recoverable**.
+
 ### Revoke a PIN
 
 Go to **FOG Configuration → Boot PINs**. Select the PINs. Click **Revoke
