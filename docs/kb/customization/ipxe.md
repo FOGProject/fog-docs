@@ -108,6 +108,67 @@ its items on the top menu, where `goto fog.back` fails. Move or delete the
 items first, or delete the submenu and all its items together.
 Submenus that you wrote by hand in an item's **Parameters** keep working.
 
+## Menu passwords
+
+>[!info] Applies to FOG 1.6 and later.
+
+A menu item or a submenu can have a password. The technician types the
+password at the boot menu before the item runs or the submenu opens.
+
+To set a password:
+
+1. In **iPXE Management**, open the menu item.
+2. Type the password in **Password**. It can be up to 72 bytes.
+3. Click **Update**.
+
+Leave **Password** empty to keep the current password. To remove the
+password, select **Remove password**, then click **Update**. You need the
+iPXE edit permission to set or remove a password.
+
+FOG stores only a hash of the password. The FOG server checks the
+password. The client never receives the password or its hash.
+
+A password on a submenu protects every item in it, at every level. If a
+submenu and an item in it each have a password, the technician types both.
+
+### HTTPS boot is necessary
+
+A password protects an item only when the client boots the menu over
+HTTPS. Over HTTP, a password crosses the network as plain text. So on a
+menu served over HTTP, a protected item shows
+`This menu item needs HTTPS boot. Ask your FOG administrator.` and does
+not run.
+
+### Built-in items
+
+The password also protects what the server does for a built-in item. For
+example, a password on `fog.deployimage` protects the Deploy Image request
+itself, not only its menu entry. This applies to:
+
+- `fog.advanced` and `fog.advancedlogin`
+- `fog.deployimage` and `fog.multijoin`
+- `fog.keyreg` and `fog.debug`
+- `fog.deployimagepin` and `fog.multijoinpin`
+- `fog.enrollsecureboot`
+
+An item with no password works as before.
+
+### Wrong passwords
+
+The boot menu shows `That password is not valid.` for a wrong password.
+After 5 wrong passwords in 5 minutes from one client address or one MAC
+address, that client is locked out for 5 minutes. After 50 wrong passwords
+in 5 minutes from all clients together, every client is locked out for 5
+minutes. The boot menu then shows
+`Too many wrong passwords. Wait a few minutes and try again.`
+
+These counts are separate from the boot PIN counts. An empty password is
+refused but is not counted.
+
+Each try is in the audit log: `ipxemenu.unlocked` for a right password and
+`ipxemenu.rejected` for a refused one. A change to a password is
+`ipxemenu.password.set` or `ipxemenu.password.cleared`.
+
 ## Checking a menu item's labels
 
 >[!info] Applies to FOG 1.6 and later.
