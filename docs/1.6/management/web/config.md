@@ -46,8 +46,10 @@ it was created and expires, and its state. You can revoke PINs here. The page
 needs the `task.task` permission. See
 [[1.6/management/web/multicast#Join by PIN|Join by PIN]] and
 [[1.6/management/web/images#Deploy Image by PIN|Deploy Image by PIN]].
-The length and the lifetime of a PIN are set by `FOG_BOOT_PIN_LENGTH` and
-`FOG_BOOT_PIN_MINUTES` under **FOG Settings → Multicast Settings**.
+The **Created** and **Expires** times show in your display time zone. The length
+of a PIN and its default lifetime are set by `FOG_BOOT_PIN_LENGTH` and
+`FOG_BOOT_PIN_MINUTES` under **FOG Settings → Multicast Settings**. The person
+who requests a PIN can give it a different lifetime, from 1 to 1440 minutes.
 
 ## Email Settings
 

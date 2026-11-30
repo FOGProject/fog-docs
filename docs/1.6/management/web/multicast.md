@@ -94,14 +94,19 @@ You need the `task.task` permission and the **Multi-Cast** task type. See
 [[roles|Roles & Permissions]].
 
 1. Go to **Task Management → Active Multicast Tasks**.
-2. Find the session. Click **Request PIN** in its row.
-3. Read the PIN in the window that opens. Give it to the technician.
+2. Find the session. Click **Request PIN** in its row. A window opens.
+3. Optional: in **Expires after (minutes)**, type how long the PIN works, from
+   1 to 1440 minutes. Leave the box empty to use the default. The window shows
+   the default, for example **Default expiry is: 60 minutes**.
+4. Click **Request PIN** in the window.
+5. Read the PIN and its expiry time. Give the PIN to the technician.
 
 FOG shows the PIN one time. FOG stores only a SHA-256 hash of it, so FOG cannot
 show it again. Request a new PIN if you lose it.
 
-A PIN opens that one session only. It expires after `FOG_BOOT_PIN_MINUTES`
-minutes. The window shows the expiry time.
+A PIN opens that one session only. It expires after the minutes you typed.
+With an empty box, it expires after `FOG_BOOT_PIN_MINUTES` minutes. The window
+shows the expiry time.
 
 ### Use the PIN at the boot menu
 
@@ -410,8 +415,10 @@ The number of digits in a new boot PIN. Valid values are 4 to 8. The default is
 
 ### FOG_BOOT_PIN_MINUTES
 
-The number of minutes a boot PIN works after you request it. Valid values are 1
-to 1440. The default is 60. A change applies to new PINs only.
+The number of minutes a boot PIN works after you request it, when the request
+gives no lifetime. Valid values are 1 to 1440. The default is 60. A change
+applies to new PINs only. A request can set its own lifetime, from 1 to 1440
+minutes.
 
 ## Troubleshooting
 

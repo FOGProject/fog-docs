@@ -332,6 +332,17 @@ Request a PIN for a session:
 POST /fog/multicastsession/<id>/pin
 ```
 
+The body is optional. To set how long the PIN works, send `minutes`, from 1 to
+1440:
+
+```json
+{"minutes": 480}
+```
+
+With no body, or no `minutes`, the PIN expires after `FOG_BOOT_PIN_MINUTES`
+minutes. A `minutes` value that is not a whole number from 1 to 1440 answers
+`400`, and FOG issues no PIN.
+
 A successful request answers `201`:
 
 ```json
@@ -339,8 +350,7 @@ A successful request answers `201`:
 ```
 
 The server shows the PIN in this answer only. It stores a SHA-256 hash. The
-`expires` value is in the server storage time zone. The PIN expires after
-`FOG_BOOT_PIN_MINUTES` minutes. The task that a join creates is owned by the
+`expires` value is in the server storage time zone. The task that a join creates is owned by the
 user who made this request.
 
 An id that does not exist answers `404`. A session that was canceled, finished,
@@ -354,13 +364,15 @@ request needs the Deploy task type, not Multi-Cast:
 POST /fog/image/<id>/pin
 ```
 
-A successful request answers `201` with the same body as above. The PIN
+It takes the same optional `minutes` body. A successful request answers `201`
+with the same body as above. The PIN
 deploys that image only, to any host that uses it before it expires. The
 assigned image of the host does not change.
 
 | Answer | Cause |
 |---|---|
 | `404` | The image does not exist, or it is outside the scope of the caller |
+| `400` | `minutes` is not a whole number from 1 to 1440 |
 | `409` | The image is disabled |
 | `403` | The caller does not hold the Deploy task type |
 
