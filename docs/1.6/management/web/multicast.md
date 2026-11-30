@@ -162,6 +162,9 @@ address, and the whole server.
 | 5 wrong PINs from one MAC address in 5 minutes | That MAC address is locked for 5 minutes |
 | 50 wrong PINs on the whole server in 5 minutes | PIN entry is paused for every client for 5 minutes |
 
+A wrong PIN for **Deploy Image by PIN** counts in the same budget. See
+[[1.6/management/web/images#Deploy Image by PIN|Deploy Image by PIN]].
+
 A locked client gets the lockout message, even when it sends the right PIN. The
 lockout affects PIN entry only. The join by username and password is not
 affected.
@@ -175,8 +178,8 @@ The list has these columns:
 
 | Column | Meaning |
 |---|---|
-| Scope | What the PIN opens. Today this is **Multicast session**. |
-| Session | The name of the session. An ended session shows `(ended) #<id>`. |
+| Scope | What the PIN opens: **Multicast session** or **Image**. |
+| Target | The name of the session or the image. An ended session shows `(ended) #<id>`. A deleted image shows `(deleted image) #<id>`. |
 | Requested By | The administrator who requested the PIN. |
 | Created | When the PIN was requested. |
 | Expires | When the PIN stops working. |
