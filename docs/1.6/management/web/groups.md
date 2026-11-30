@@ -236,9 +236,11 @@ there is no second step, and no button to press afterwards.
 
 ## The rest of the group page
 
-- **General** — the group's own name, description and *Group Order*. That is
-  all it holds now; everything else that used to be on this card is in the
-  table above.
+- **General** — the group's own name, description, *Group Order* and
+  *Expected Hosts*. That is all it holds now; everything else that used to be
+  on this card is in the table above.
+- **Overview** — the state of the group's members on one card. See
+  [[#The Overview tab]].
 - **Tasks** — deploy, capture, multicast, wake, and the rest, run across every
   current member. Tasking acts on the membership at the moment you start the
   task, which is what you want from a task. A deploy or a multicast asks which
@@ -302,6 +304,32 @@ there is no second step, and no button to press afterwards.
 >power schedules that quietly stopped happening, this is why. Wake schedules
 >were never affected — those are sent by the server, which never ran that
 >comparison.
+
+## The Overview tab
+
+>[!info]
+>Applies to FOG 1.6 and later.
+
+The **Overview** tab shows the state of the group's members on one card. Use it
+to check a classroom or a lab before you deploy to it. The card refreshes every
+10 seconds.
+
+| Section | What it shows |
+|---|---|
+| Members | The member count against **Expected Hosts**, for example `38 / 40 expected`. A badge shows how many hosts are missing, or how many are over. When Expected Hosts is 0, only the member count shows. |
+| Online State | How many members are `Online`, `Offline`, and `Not checked`. A host that FOG has not pinged yet is `Not checked`. When `FOG_HOST_LOOKUP` is off, FOG does not ping hosts, and the card says that the online state is unknown. |
+| Active Tasks | How many members have a task that is `Queued` (not started) or `Running`. |
+| Images | Each image assigned to members, with the number of hosts. `No image` counts hosts with no image. The `Mixed images` badge shows when the members do not all have the same image. |
+
+To set **Expected Hosts**, open the **General** tab and type the number of
+hosts the group should hold, such as the seats in a classroom. 0 means not set.
+
+>[!tip]
+>Fix the members before you deploy. A missing host is one that was never
+>registered or never added to the group. A host with an active task is left
+>out of a group task, or must be canceled first (see
+>[[#Members that already have a task]]). A `Mixed images` badge means the
+>group deploy asks which image to send.
 
 ## Deploying an image to a group
 
