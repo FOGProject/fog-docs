@@ -131,6 +131,9 @@ password. The client never receives the password or its hash.
 A password on a submenu protects every item in it, at every level. If a
 submenu and an item in it each have a password, the technician types both.
 
+**Clone** copies the password with the item, so the copy is protected too.
+If FOG cannot copy the password, it removes the copy and shows an error.
+
 ### HTTPS boot is necessary
 
 A password protects an item only when the client boots the menu over
