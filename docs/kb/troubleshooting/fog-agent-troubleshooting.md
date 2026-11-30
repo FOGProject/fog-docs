@@ -262,6 +262,13 @@ elevated prompt in Windows, then restart:
 `bcdedit /set {fwbootmgr} bootsequence {<id of the PXE BOOT entry>}`.
 `bcdedit /enum firmware` lists the entry and its id.
 
+**"update: deferred, a reboot is pending" on every poll, next to the line
+above.** Up to agent v0.1.32, the agent deferred its self-update while a
+task reboot was pending, even a task reboot it refused to do. So a host
+with a stuck task never updated. Agent v0.1.33 and later update anyway. On
+an older agent, cancel the queued task. The agent updates at its next poll.
+Then queue the task again.
+
 **The machine reboots for a task, comes back to Windows, and the task is
 still queued.** A BIOS machine, or a UEFI machine where arming succeeded
 but the firmware ignored `BootNext`. The agent does not reboot a second
