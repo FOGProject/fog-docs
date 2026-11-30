@@ -217,9 +217,32 @@ Multicast Tasks**, and under **Image Management →
 Multicast** for named sessions.
 
 The client column reads **joined / expected** — for example `7 / 30` means seven
-machines have checked in of the thirty the session is waiting for. A dash in
-place of the expected number means the session was created without one, which is
-normal for host and group sessions.
+machines have checked in of the thirty the session is waiting for. A session
+created from a host or a group has no expected count of its own, so the column
+shows the number of hosts tasked in the session.
+
+### See the clients of a session
+
+>[!info]
+>Applies to FOG 1.6 and later.
+
+Click the **joined / expected** number in a session's row. A window opens with
+one row for each host in the session:
+
+| Column | What it shows |
+|---|---|
+| Host | The host name. A task whose host was deleted shows its MAC address. |
+| State | The task state, as Active Tasks shows it: `Queued`, `Checked In`, `In-Progress`, `Complete`, `Failed`, or `Cancelled`. |
+| Progress | The percent of the image that the host has written. |
+| Speed | The transfer rate that the host reports. |
+| Data | The data copied, of the total. |
+
+The line above the table counts the hosts in each state, against the expected
+count. The window refreshes every 5 seconds until you close it.
+
+Use it to find the host that holds up a session. A host that stays **Queued**
+has not booted into the task. A host that shows **Failed** stopped during the
+transfer.
 
 More detail is available on the client itself with [ctl]+[alt]+f2, and the
 server keeps a per-session log under `/opt/fog/log`.
