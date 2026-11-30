@@ -155,6 +155,63 @@ Windows components, such as App Installer itself. The agent cannot tell
 which of those FOG may remove. See
 [[#Software management level|Software management level]].
 
+#### Caching the installer on the FOG server
+
+>[!info] Applies to FOG 1.6 and later
+>The host side needs a fog-agent release with cache support
+>([fog-agent#62](https://github.com/FOGProject/fog-agent/issues/62)). An older
+>agent ignores the cache and installs from the internet, as before.
+
+Turn on **Cache on this server** for a WinGet entry to download its installer
+once, on the FOG server. Each host then downloads the installer from the FOG
+server, not from the internet.
+
+How it works:
+
+- The FOG Agent Release Sync service checks the WinGet source on its normal
+  schedule. It reads Microsoft's WinGet index, finds the version the entry
+  asks for, and downloads every installer that version lists.
+- The server checks each file against the SHA-256 in the package manifest.
+  It keeps only a file that matches.
+- The host gets the manifest over the agent's authenticated connection. The
+  installer links in it point at the FOG server. The host runs
+  `winget install --manifest`, and WinGet checks the SHA-256 again before it
+  installs.
+
+**Use it only for public packages.** The server shares cached installers over
+plain HTTP at `http://<fog-server>/fog/softwarecache/`, with no sign-in. Any
+device on the network can download them. That is safe for packages from the
+public `winget` source, which anyone can download anyway. Do not cache a
+package that holds a license key or other private data. The cache reads only
+the public source: an entry whose Source is not empty or `winget` is not
+cached, and installs from its own source as before. Its edit page says so.
+
+**It keeps every installer variant.** A package often lists 32-bit, 64-bit and
+ARM installers, or both an `.exe` and an `.msi`. WinGet picks one on each host.
+So the server keeps all of them, and disk use can be several times the size of
+one installer.
+
+**Where the files go.** The server stores the files in
+`/opt/fog/softwarecache`, which is usually on the root disk. The server starts
+a new download only when that disk has 5 GiB or more free. Otherwise the entry
+fails with "Less than 5 GiB is free on the disk that holds ...". To use a bigger
+disk, mount it at `/opt/fog/softwarecache`, then run the installer again so it
+sets the owner and the permissions on the new mount. The check counts free
+space before each new download, so one large installer can still take the
+disk below 5 GiB.
+
+**When a check fails**, for example when the server cannot reach Microsoft,
+hosts keep the last version the server cached. The agent shows a warning that
+the server could not check for a newer version. The edit page shows the state,
+the cached package and version, the message and the time of the last check.
+
+A package that lists dependencies on other packages cannot be cached yet. The
+entry fails with "has package dependencies; caching is not supported for it
+yet". Install it without the cache.
+
+The installer adds the PHP `pdo_sqlite` and `zip` extensions, which the server
+needs to read the WinGet index.
+
 #### Doing it by hand
 
 These commands give the same result without FOG. Run them from an elevated
@@ -316,6 +373,7 @@ snap list
 | Return Codes | Which exit codes mean success, retry, reboot required, or failure, in the same `code=class` form as snapins. Chocolatey's `350` (pending reboot) and the MSI `1618` (another installer running) are handled by default |
 | Enabled | Disabled entries are not sent to any host |
 | Stop snapins if this fails | Off by default. When it is on and this entry fails, the host's snapins wait until the entry succeeds. See [[#Software runs before snapins]] |
+| Cache on this server | WinGet only, off by default. The FOG server downloads the installer once, and hosts download it from the FOG server. Public `winget` packages only. See [[#Caching the installer on the FOG server]] |
 
 ## Assigning it
 
