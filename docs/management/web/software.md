@@ -158,9 +158,8 @@ which of those FOG may remove. See
 #### Caching the installer on the FOG server
 
 >[!info] Applies to FOG 1.6 and later
->The host side needs a fog-agent release with cache support
->([fog-agent#62](https://github.com/FOGProject/fog-agent/issues/62)). An older
->agent ignores the cache and installs from the internet, as before.
+>The host side needs FOG Agent 0.1.31 or later. An older agent ignores the
+>cache and installs from the internet, as before.
 
 Turn on **Cache on this server** for a WinGet entry to download its installer
 once, on the FOG server. Each host then downloads the installer from the FOG
