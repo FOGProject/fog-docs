@@ -79,6 +79,17 @@ Windows image without the Intel RST/VMD storage driver stops at boot with
 `INACCESSIBLE_BOOT_DEVICE`. Put the driver in the image before you capture
 it, or set the BIOS to AHCI on the reference machine and on every target.
 
+### Linux installed on an Intel RAID volume
+
+A deploy keeps the filesystem, partition, swap, and LVM UUIDs, so an
+`fstab` that mounts by UUID still works. The RAID array's own UUID is
+different on every machine, because each machine's BIOS created its own
+array. If the image's `/etc/mdadm.conf` names the source array with an
+`ARRAY ... UUID=` line, the initramfs on the target can fail to start the
+array, and the machine does not boot. Before you capture, remove the `ARRAY`
+lines from `/etc/mdadm.conf` and rebuild the initramfs. Then the initramfs
+assembles the array it finds.
+
 ## The mdraid kernel argument
 
 Set it in **Host Kernel Arguments** on the host, or in the group.
