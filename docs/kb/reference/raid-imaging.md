@@ -1,0 +1,98 @@
+---
+title: RAID and Imaging
+aliases:
+    - RAID and Imaging
+    - RAID
+    - Intel RST
+    - Intel VMD
+    - RAID On
+    - mdraid
+description: How FOS handles Intel firmware RAID (BIOS "RAID On", RST, VMD), Linux software RAID, and hardware RAID, and when you need the mdraid kernel argument
+context_id: raid-imaging
+tags:
+    - imaging
+    - raid
+    - fos
+    - reference
+---
+
+# RAID and Imaging
+
+FOS images the disk that the Linux kernel shows it. A RAID setup changes what
+the kernel shows. This page tells you what FOS does for each kind of RAID, and
+when you must set the `mdraid` kernel argument.
+
+## Summary
+
+| Storage setup | What FOS does | Kernel argument |
+|---|---|---|
+| AHCI, or plain NVMe | Images the disk. | None |
+| BIOS "RAID On" (Intel VMD) with one SSD and no RAID volume | The VMD driver shows a normal `/dev/nvme0n1`. FOS images it. | None |
+| BIOS "RAID On" with an Intel RST RAID volume (IMSM) | Assembles the volume by itself and images the volume, for example `/dev/md126`. | None |
+| Linux software RAID (mdadm native metadata) | Images the member disks or partitions one at a time. | `mdraid=true` to assemble and image the array |
+| Hardware RAID controller (Dell PERC, HPE Smart Array, LSI) | The controller shows one logical disk. FOS images it. | None |
+
+## Intel firmware RAID ("RAID On")
+
+Many Dell, HP, and Lenovo machines ship with the BIOS storage mode set to
+**RAID On**. That mode turns on Intel VMD. With one SSD and no RAID volume,
+nothing special happens: FOS sees a normal NVMe disk.
+
+When you create a RAID volume in the BIOS RAID utility, the disks carry Intel
+metadata (IMSM). The BIOS boots the volume, not a single disk. FOS now
+assembles that volume at boot, with no kernel argument. This works for a host
+that is not registered, because the check runs inside FOS.
+
+FOS assembles an Intel volume only when both of these are true:
+
+- The machine reports Intel RAID support. A machine switched to AHCI with old
+  RAID metadata on its disks is not assembled.
+- Every member disk is present and healthy.
+
+FOS never images a single member disk of an Intel volume.
+
+> [!note]
+> **FOS version.** This applies to FOS builds that include fogproject#2269.
+> Older builds image the member disks unless you set `mdraid=true`.
+
+### A degraded or incomplete volume
+
+When a member disk is missing or failed, FOS does not start the volume. A
+capture or a deploy then stops with this message, even when the machine has
+another disk or a USB stick:
+
+```
+These disks are members of a RAID array that is not running: /dev/nvme0n1 /dev/nvme1n1
+   Repair the array in the BIOS RAID utility, or add the kernel argument mdraid=false to image the disks one at a time.
+```
+
+Registration, inventory, and wipe tasks still run.
+
+To fix it, repair the volume in the BIOS RAID utility. Or, if you want to
+image the disks one at a time, add `mdraid=false` to the host's kernel
+arguments.
+
+### Windows needs the Intel driver
+
+FOS can image a "RAID On" machine whether or not Windows can boot it. A
+Windows image without the Intel RST/VMD storage driver stops at boot with
+`INACCESSIBLE_BOOT_DEVICE`. Put the driver in the image before you capture
+it, or set the BIOS to AHCI on the reference machine and on every target.
+
+## The mdraid kernel argument
+
+Set it in **Host Kernel Arguments** on the host, or in the group.
+
+| Value | Effect |
+|---|---|
+| not set | Intel firmware RAID volumes assemble. Linux software RAID does not. |
+| `mdraid=true` | Every RAID array assembles, Linux software RAID included. |
+| `mdraid=false` | No array assembles. FOS images the member disks one at a time. |
+
+Do not put `mdraid=true` in the global FOG kernel arguments. It applies to
+every machine that boots, and it assembles Linux software RAID that you may
+want to image by partition.
+
+When an array is running, FOS never chooses one of its member disks as the
+imaging target. It chooses the array, for example `/dev/md126`. To choose
+the disk yourself, set **Host Primary Disk**.
