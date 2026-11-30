@@ -239,7 +239,7 @@ there is no second step, and no button to press afterwards.
 - **General** — the group's own name, description, *Group Order* and
   *Expected Hosts*. That is all it holds now; everything else that used to be
   on this card is in the table above.
-- **Overview** — the state of the group's members on one card. See
+- **Overview** — a dashboard of the group's members and their tasks. See
   [[#The Overview tab]].
 - **Tasks** — deploy, capture, multicast, wake, and the rest, run across every
   current member. Tasking acts on the membership at the moment you start the
@@ -310,16 +310,52 @@ there is no second step, and no button to press afterwards.
 >[!info]
 >Applies to FOG 1.6 and later.
 
-The **Overview** tab shows the state of the group's members on one card. Use it
-to check a classroom or a lab before you deploy to it. The card refreshes every
-10 seconds.
+The **Overview** tab is a dashboard for the group. Use it to check a classroom
+or a lab before you deploy to it, and to watch the deploy. The tab refreshes
+every 10 seconds.
 
-| Section | What it shows |
+The tiles at the top count the members:
+
+| Tile | What it shows |
 |---|---|
-| Members | The member count against **Expected Hosts**, for example `38 / 40 expected`. A badge shows how many hosts are missing, or how many are over. When Expected Hosts is 0, only the member count shows. |
-| Online State | How many members are `Online`, `Offline`, and `Not checked`. A host that FOG has not pinged yet is `Not checked`. When `FOG_HOST_LOOKUP` is off, FOG does not ping hosts, and the card says that the online state is unknown. |
-| Active Tasks | How many members have a task that is `Queued` (not started) or `Running`. |
-| Images | Each image assigned to members, with the number of hosts. `No image` counts hosts with no image. The `Mixed images` badge shows when the members do not all have the same image. |
+| Members | The member count against **Expected Hosts**, for example `38 / 40`. The tile turns red when hosts are missing. When Expected Hosts is 0, only the member count shows. |
+| Online | How many members answer a ping. |
+| Offline | How many members do not answer a ping. The tile turns red when this count is more than 0. |
+| Active tasks | How many members have a task that is queued or running. |
+
+A host that FOG has not pinged yet counts as neither online nor offline. When
+`FOG_HOST_LOOKUP` is off, FOG does not ping hosts. The Online and Offline tiles
+then show `—`, and a note says that host lookup is off.
+
+The **Group Details** card shows:
+
+- **Image**: the image of the members. `Mixed images (N)` means the members have
+  N different images.
+- **Expected Hosts**: the number you set, with a badge for missing or extra
+  hosts.
+- **Registration Profiles**: each registration profile that adds hosts to this
+  group, with its hostname mask. Click a name to open the profile.
+
+The buttons below the card act on every member:
+
+| Button | What it does |
+|---|---|
+| Wake Up, Inventory | Create that task for the group, as the buttons at the top of the page do. |
+| Restart all | Restarts every member now, after you confirm. |
+| Shutdown all | Shuts down every member now, after you confirm. |
+
+**Restart all** and **Shutdown all** use the immediate action of the **Power
+Management** tab. They show only for a user with the `group.edit` permission.
+The Deploy and Multi-Cast buttons are at the top of the page, above the tabs.
+
+The **Hosts** table has one row for each member: the host name, the primary
+MAC, the IP address, the online state, the image, the current task, and the
+last deploy. A running imaging task shows a progress bar. The table keeps your
+sort and search when it refreshes.
+
+The **Recent Tasks** card lists the last 5 tasks of the members that finished
+as `Complete`, `Failed`, or `Canceled`, newest first. It shows every task type,
+such as a deploy, a capture, a Wake Up, or an Inventory.
 
 To set **Expected Hosts**, open the **General** tab and type the number of
 hosts the group should hold, such as the seats in a classroom. 0 means not set.
