@@ -87,7 +87,7 @@ gets it by default. Each reveal is recorded in the audit log. See
 itself: **Users → View** is enough to download the user list, because that
 file holds nothing a viewer cannot already see. **Users → Export** adds an
 **Include password hashes** box to the export page. When it is ticked,
-**CSV (All)** includes each user's password hash, so the file can move the
+**CSV (All)** and **JSON (All)** include each user's password hash, so the file can move the
 accounts to another FOG server with their passwords intact.
 
 A hash is not the password. But anyone who holds the file can try to crack

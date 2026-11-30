@@ -135,13 +135,14 @@ them on one line.
 ## Exporting what you filtered
 
 On the pages that offer a **CSV (All)** button, the export follows the filter.
+**JSON (All)**, beside it, follows the filter the same way.
 Whatever the list is showing when you click it is what the file contains —
 every matching row, not just the page on screen.
 
 >[!note]
 >The other toolbar buttons — Copy, CSV, Excel, Print — are the browser's own
 >and can only see the rows it is currently holding, which on a long list is one
->page. **CSV (All)** is the one that asks the server for the whole result.
+>page. **CSV (All)** and **JSON (All)** ask the server for the whole result.
 
 ## Wildcards
 
