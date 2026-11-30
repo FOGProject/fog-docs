@@ -54,6 +54,49 @@ of a PIN and its default lifetime are set by `FOG_BOOT_PIN_LENGTH` and
 who requests a PIN can give it a different lifetime, up to
 `FOG_BOOT_PIN_MAX_MINUTES` (default 1440).
 
+## Network Services
+
+**FOG Configuration → Network Services** shows the network state of this FOG
+server. The page is read-only. It changes no setting and restarts no service.
+The page needs the `settings.view` permission.
+
+The **Network Interfaces** table lists each interface with its MAC address,
+its state (up or down), and its IPv4 and IPv6 addresses with the prefix length.
+A **FOG interface** badge marks the interface that the installer configured.
+
+The **Services** table has one row for each network service that PXE boot and
+imaging use:
+
+| Service | Port |
+|---|---|
+| DHCPv4 | UDP 67 |
+| PXE proxy (boot server) | UDP 4011 |
+| DHCPv6 | UDP 547 |
+| DNS | UDP 53 |
+| TFTP | UDP 69 |
+| HTTP | TCP 80 |
+| HTTPS | TCP 443 |
+| IPv6 Router Advertisement | none |
+
+- **Status** shows whether a program on this server has the port open now.
+  The status comes from the sockets the server holds. A program other than
+  FOG's can hold the port, for example a second DHCP server.
+- **Listening on** shows the addresses that the port is open on. `0.0.0.0`
+  and `::` mean all addresses.
+- **Managed by** shows whether FOG's installer configured the service, and
+  with which engine (dnsmasq, Kea, or ISC DHCP). "Not managed by FOG" means
+  the installer did not set up that service. An external DHCP server is an
+  example.
+- A router advertisement is not a socket, so its row shows no status. Its
+  **Managed by** column shows whether fog-dnsmasq sends router advertisements,
+  and in which mode.
+
+>[!note] "Unknown — re-run the installer"
+>The installer writes the settings that this page reads to
+>`/opt/fog/.fognetwork.pub`. A server updated only by a web-tree copy does not
+>have that file yet. Run `installfog.sh` or `updatefog.sh` once, and the DHCP,
+>DNS and RA rows show the real value.
+
 ## Email Settings
 
 FOG can send an email when an image task completes. The settings are in:
