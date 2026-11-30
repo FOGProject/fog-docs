@@ -281,6 +281,12 @@ but the firmware ignored `BootNext`. The agent does not reboot a second
 time for the same task in the same boot. Set the firmware boot order to
 network first, as the legacy client always required.
 
+On an IPv6-only network, agents up to v0.1.34 also did this. They always
+armed the IPv4 network boot entry, which finds no DHCPv4 server there.
+Agent v0.1.35 and later arm the IPv6 entry when the machine has no usable
+IPv4 address. On an older agent, turn off the UEFI IPv4 network stack in
+firmware setup, so that only the IPv6 entry remains.
+
 **Auto log out never fires on a Linux desktop.** The desktop environment
 is not telling logind it is idle, so the agent cannot know and does
 nothing, which is the safe direction. Check `loginctl show-session <id> -p
