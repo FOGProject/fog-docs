@@ -34,6 +34,7 @@ These all differ between FOG 1.5 and 1.6; each page links to both versions.
 **Imaging internals**
 
 - [[lvm-imaging|LVM and Imaging]]
+- [[raid-imaging|RAID and Imaging]]
 - [[sector-size-imaging|Sector Sizes and Imaging]]
 
 **1.6-only features**
