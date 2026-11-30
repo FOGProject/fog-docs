@@ -40,8 +40,9 @@ none, use the install's default language.
 | `zh` | 中文 | `zh_CN.UTF-8` |
 
 A catalog does not have to be complete. Any text that a catalog does not
-translate shows in English. The Polish catalog starts empty, so Polski shows
-English until the translation is added.
+translate shows in English. The full Polish translation ships in the first
+release after FOG 1.6.1. On FOG 1.6.1 and earlier, the Polish catalog is
+empty, so Polski shows English.
 
 ## Choosing a language
 
