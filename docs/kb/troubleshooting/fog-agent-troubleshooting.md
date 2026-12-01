@@ -246,6 +246,22 @@ The PC joins at its next agent poll. A PC that is already in a domain is not
 affected, because the join also requires that the PC reports no domain. If a
 PC deployed later shows the same line, run the statement again.
 
+**Snapin: a large snapin never runs, and the log shows "fetch: context
+deadline exceeded (Client.Timeout or context cancellation while reading
+body); will retry next poll".** Up to agent v0.1.35, the agent gave a whole
+snapin download 30 seconds. A large file, such as a Microsoft Office
+installer, takes longer than that, so the download stopped part of the way
+and started again at every poll. Small snapins were not affected. Agent
+v0.1.36 and later have no limit on the total download time. They stop a
+download only when the server sends no data for two minutes. On an older
+agent, make the snapin file smaller, for example an installer that
+downloads its own payload, or update the agent.
+
+**Snapin or update: "payload: the FOG server at ... sent no data for 2m0s".**
+Agent v0.1.36 and later show this line when a download starts and then the
+server stops sending. Check the network between the machine and the server,
+and the load on the server. The agent tries again at its next poll.
+
 **Task reboot: "the firmware lists no network boot entry to arm".** The
 machine's UEFI has a boot manager with no network boot option, usually
 because PXE or network boot is disabled in firmware setup. The agent refuses
