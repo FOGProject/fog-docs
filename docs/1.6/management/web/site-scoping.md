@@ -209,6 +209,23 @@ endpoints, and is denied out-of-scope objects on single-object
 requests. Scripts and integrations that need to see everything should
 authenticate as a user holding a full-access role.
 
+The same applies to the objects a request *names*. A create, edit or
+join request can name another object by id: a `hostID`, a `groupID`, a
+`userID`, a `usergroupID`, a `taskID`, or a `hosts` or `groups` list.
+Each id must be an object the token's user can see. If one id is out of
+scope, FOG refuses the whole request with `404` and the message
+`A referenced object does not exist.`, and it writes nothing. For a
+site-scoped user, each id must also be a whole number; any other value
+gets `400` and `A referenced id must be a whole number.`
+
+An edit that sends a `hosts` or `groups` list sets the whole membership,
+but it removes only members the user can see. Members in another site
+stay where they are.
+
+>[!info] Changed in FOG 1.6 by fogproject#2295
+>Earlier builds did not check the ids a request named. The check is on
+>the Patches channel now, and reaches stable with the next monthly release.
+
 ## Removing scoping
 
 - **Change what one user sees** — unassign them from their site(s), and
