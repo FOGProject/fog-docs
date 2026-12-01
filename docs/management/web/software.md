@@ -376,7 +376,7 @@ snap list
 | Source | Optional. For Chocolatey, passed verbatim as `--source`, for an internal feed or a folder. The community feed rate-limits fleets, so a shop with more than a handful of machines wants its own. For Flatpak, the remote name. For Snap, the channel |
 | Extra arguments | Extra switches for the backend command, for example `--classic` for Snap |
 | Timeout | Seconds before the agent gives up on one operation. 0 for none |
-| Return Codes | Which exit codes mean success, retry, reboot required, or failure, in the same `code=class` form as snapins. Chocolatey's `350` (pending reboot) and the MSI `1618` (another installer running) are handled by default. The snapin-only class `reboot_rerun` has no effect here, see [[management/web/snapins#Installers that reboot mid-install\|Installers that reboot mid-install]] |
+| Return Codes | Which exit codes mean success, retry, reboot required, or failure, in the same `code=class` form as snapins. Chocolatey's `350` (pending reboot) and the MSI `1618` (another installer running) are handled by default. A Windows exit code above `2147483647` can be written either way: `4294967295=failed` and `-1=failed` are the same code. The snapin-only class `reboot_rerun` has no effect here, see [[management/web/snapins#Installers that reboot mid-install\|Installers that reboot mid-install]] |
 | Enabled | Disabled entries are not sent to any host |
 | Stop snapins if this fails | Off by default. When it is on and this entry fails, the host's snapins wait until the entry succeeds. See [[#Software runs before snapins]] |
 | Cache on this server | WinGet only, off by default. The FOG server downloads the installer once, and hosts download it from the FOG server. Public `winget` packages only. See [[#Caching the installer on the FOG server]] |
@@ -566,6 +566,13 @@ The join runs before the software for the same reason: its restart is then
 known before the software runs. A join that fails asks for no restart, so the
 software runs as usual.
 
+The software also waits before the join starts. The FOG server can hold a
+join for a few check-ins, for example while it waits for the agent's fresh
+view of the domain. During that hold, if the machine's name is not yet the
+host's name, the agent knows a rename is coming. It logs
+`software: deferred; the server has not renamed this machine yet` and runs
+nothing. A host whose name already matches is never held this way.
+
 > [!warning] A renamed PC in use gets no software and no snapins until it restarts
 > The wait and the restart come together. The agent cannot install safely
 > before the rename or join restart, so it installs nothing until that
@@ -578,6 +585,13 @@ software runs as usual.
 >   PC. That includes an urgent package or snapin you assign meanwhile.
 > - The agent log shows the wait on each check-in:
 >   `software: deferred; a rename or domain join is waiting for its restart`.
+> - A PC whose name is not yet the host's name, and whose join the server
+>   holds, also waits. An example is a PC that cannot reach a domain
+>   controller. Its log says
+>   `software: deferred; the server has not renamed this machine yet`. It
+>   waits until the join can run. This wait has no time limit: an off-site
+>   laptop gets no software and no snapins until it reaches a domain
+>   controller and is renamed.
 >
 > To end the wait, do one of these:
 >
@@ -590,7 +604,8 @@ software runs as usual.
 > before.
 
 The FOG Agent carries this rule. An older agent runs the software before the
-rename and join restart.
+rename and join restart. FOG Agent 0.1.30 waits for the restart. The wait
+before a held join needs a later agent, 0.1.37 or newer.
 
 ## Software runs before snapins
 
