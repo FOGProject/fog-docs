@@ -38,3 +38,4 @@ or github issues to report the problem and get help.
 - [[installer-checking-package-php-pecl-zip-failed|Installer Stops at "Checking package: php-pecl-zip ... Failed!"]] — FOG 1.6 and later
 - [[import-does-nothing-for-a-non-csv-file|Import Does Nothing for a File That Is Not CSV or JSON]] — fixed in FOG 1.6 dev-branch builds after 2026-11-30
 - [[export-import-missing-in-non-english-ui|Export and Import Menu Entries Missing When the UI Language Is Not English]] — fixed in FOG 1.6 dev-branch builds after 2026-11-30
+- [[sudo-requiretty-blocks-web-helpers|Kernel Signing Fails — sudo: sorry, you must have a tty to run sudo]] — fixed in FOG 1.6 dev-branch builds after 2026-12-01
