@@ -146,6 +146,93 @@ The optional **Template** drop-down on the create form is a convenience only: pi
 >setting up to be useful, so they have their own page:
 >[[chocolatey-snapins|Install software with Chocolatey snapins]].
 
+## Return Codes
+
+>[!info] FOG 1.6 and later
+>The **Return Codes** table and the `reboot_rerun` class apply to FOG 1.6 and
+>later. The `reboot_rerun` class needs a FOG 1.6 server with schema 492 or
+>later, and fog-agent 0.1.38 or later.
+
+Each snapin has a **Return Codes** table. The table tells FOG what each exit
+code of the snapin means. Write one `code=class` pair on each line. A code can
+be negative.
+
+| Class | Meaning |
+|---|---|
+| `success` | The snapin finished. |
+| `reboot` | The snapin installed. The computer must reboot to finish. |
+| `reboot_rerun` | Reboot the computer, then run this snapin again. |
+| `retry` | Try the snapin again at the next check-in. |
+| `failed` | The snapin failed. |
+
+An empty table uses these defaults:
+
+```
+0=success
+1707=success
+3010=reboot
+1641=reboot
+1618=retry
+```
+
+A non-zero code that is not in the table is `failed`.
+
+### Installers that reboot mid-install
+
+Some installers need more than one reboot. They exit with their own code that
+means "not finished, reboot needed". Examples are Siemens TIA Portal (11641
+`NotCompleteReboot` and 13010 `NotCompleteRebootRequired`) and NI Package
+Manager (-125071, a system reboot is needed to complete the transaction).
+
+Map these codes to `reboot_rerun`:
+
+```
+0=success
+3010=reboot
+11641=reboot_rerun
+13010=reboot_rerun
+```
+
+When the snapin exits with a `reboot_rerun` code, this happens:
+
+- The server puts the snapin task back in the queue.
+- The agent reboots the computer. The reboot is forced. A signed-in user gets
+  the usual warning first.
+- The agent skips the rest of the snapin queue for that check-in.
+- After the reboot, the agent runs the same snapin task again.
+
+The agent does not run any snapin on that computer until the reboot happens.
+If someone cancels the reboot, the snapins wait for the next reboot. They also
+start again if you cancel the snapin task.
+
+One task can run again this way at most 5 times. The sixth `reboot_rerun`
+answer marks the task failed. The task details say "Reboot and run again limit
+(5) reached." The snapin task keeps the exit code of the last run. The agent
+result audit log keeps the exit code of every run.
+
+Follow these rules when you write the snapin:
+
+- Pass the installer's exit code through as the exit code of the script.
+- Stop the installer from rebooting by itself. FOG does the reboot. The agent
+  must report the result first.
+- Do not tick **Reboot after install** for this snapin. The agent already
+  reboots.
+- Make the snapin safe to run again. It starts from the beginning each time.
+  The installer must resume its own stages.
+
+On Linux and macOS, the exit status keeps only the low 8 bits (0 to 255). Map
+a code that the program can return.
+
+The `reboot_rerun` class is for snapins only. The return-code table of a
+[[software|Software]] entry ignores it.
+
+An older agent does not know the class. It runs the task again at its next
+check-in and does not reboot. It does this until the limit of 5 fails the
+task. The legacy FOG Client also does not reboot for this class.
+
+If a snapin that reboots in the middle of an install does not run again, see
+[[kb/troubleshooting/fog-agent-troubleshooting|the FOG Agent troubleshooting page]].
+
 ## Linking the Snapin to Hosts
 
 In order for a snapin to be deployed it must be linked with a host. To do this perform the following:

@@ -376,7 +376,7 @@ snap list
 | Source | Optional. For Chocolatey, passed verbatim as `--source`, for an internal feed or a folder. The community feed rate-limits fleets, so a shop with more than a handful of machines wants its own. For Flatpak, the remote name. For Snap, the channel |
 | Extra arguments | Extra switches for the backend command, for example `--classic` for Snap |
 | Timeout | Seconds before the agent gives up on one operation. 0 for none |
-| Return Codes | Which exit codes mean success, retry, reboot required, or failure, in the same `code=class` form as snapins. Chocolatey's `350` (pending reboot) and the MSI `1618` (another installer running) are handled by default |
+| Return Codes | Which exit codes mean success, retry, reboot required, or failure, in the same `code=class` form as snapins. Chocolatey's `350` (pending reboot) and the MSI `1618` (another installer running) are handled by default. The snapin-only class `reboot_rerun` has no effect here, see [[management/web/snapins#Installers that reboot mid-install\|Installers that reboot mid-install]] |
 | Enabled | Disabled entries are not sent to any host |
 | Stop snapins if this fails | Off by default. When it is on and this entry fails, the host's snapins wait until the entry succeeds. See [[#Software runs before snapins]] |
 | Cache on this server | WinGet only, off by default. The FOG server downloads the installer once, and hosts download it from the FOG server. Public `winget` packages only. See [[#Caching the installer on the FOG server]] |
