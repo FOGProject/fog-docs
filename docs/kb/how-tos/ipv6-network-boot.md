@@ -180,7 +180,7 @@ FOS tries the address families in this order:
 - On any other boot: IPv4 first, as before, then IPv6.
 - When both fail, FOS shows the network error and reboots.
 
-An attempt succeeds only when FOS reaches the FOG web server at the `web=` address on its boot line. So the second family can help only if that address works over it. Set the FOG server address to a DNS name with an A record and an AAAA record. With an IPv4 address such as `10.0.0.5`, the IPv6 attempt cannot reach the server. It only adds a wait before the same network error.
+An attempt succeeds only when FOS reaches the FOG web server at the `web=` address on its boot line. So the second family can help only if that address works over it. Set the FOG server address to a DNS name with an A record and an AAAA record. With an IPv4 address such as `10.0.0.5`, an IPv6 attempt cannot reach the server. So after an IPv6 boot, FOS skips its IPv6 attempts and uses IPv4 at once. It shows `The FOG server address in http://10.0.0.5/fog/ is an IPv4 address, so FOS uses IPv4.` An older FOS makes the three IPv6 attempts first. See [[fos-ipv6-boot-tests-ipv4-address|After an IPv6 boot, FOS tests the FOG server at its IPv4 address]].
 
 FOS keeps IPv6 off until an IPv6 attempt turns it on for one network card. So a boot that IPv4 serves takes no IPv6 address.
 
