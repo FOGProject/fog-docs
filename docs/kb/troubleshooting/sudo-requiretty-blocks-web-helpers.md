@@ -49,6 +49,8 @@ Defaults!/opt/fog/bin/fog-sign-kernel !requiretty
 
 The line removes the terminal check for that one helper. It gives the web server user no new command. `requiretty` still applies to every other command.
 
+The installer leaves the line out when the server uses `sudo-rs`, the default sudo on Ubuntu 26.04. `sudo-rs` has no `requiretty` setting and never asks for a terminal, so it does not need the line.
+
 ## Workaround on older FOG 1.6 builds
 
 Run these commands as root. They add the same lines by hand:
@@ -60,7 +62,7 @@ echo 'Defaults!/opt/fog/bin/fog-pki-admin !requiretty' >> /etc/sudoers.d/fog-pki
 visudo -c
 ```
 
-Skip a line if its file does not exist on your server. If FOG is installed in a folder other than `/opt/fog`, change the paths to match. `visudo -c` must report every file as `parsed OK`.
+Skip a line if its file does not exist on your server. Do not add these lines on a server that uses `sudo-rs`: it rejects them, and it does not have this problem. If FOG is installed in a folder other than `/opt/fog`, change the paths to match. `visudo -c` must report every file as `parsed OK`.
 
 Do not use `Defaults:apache !requiretty`. That line removes the terminal check from every command the web server user runs, not only from the FOG helpers.
 
