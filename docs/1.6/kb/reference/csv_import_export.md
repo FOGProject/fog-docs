@@ -90,6 +90,12 @@ Each object type has an **Export** page (for example *Hosts
 >and **JSON (All)** honor the active search, so you can export just the matching subset — for
 >example, every host whose name contains `lab`.
 
+A role limited to some sites sees and exports only the items in its sites.
+The Export table, **CSV (All)** and **JSON (All)** hold the same rows as the
+object's list page. Earlier 1.6 builds showed and exported every item on the
+Export page, whatever the role's sites
+([#2282](https://github.com/FOGProject/fogproject/issues/2282)).
+
 The exported columns — and the optional trailing `associations` column — are
 described per class below.
 
