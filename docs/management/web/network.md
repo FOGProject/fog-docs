@@ -176,6 +176,15 @@ delete one, you need the `settings.edit` permission.
 - **Reserve**, on a lease row of the **DHCP Leases** page, opens the form filled
   from that lease: the MAC address for IPv4, the DUID for IPv6, the address, and
   the FOG host's name.
+- On ISC DHCP, a lease address is always inside the DHCP range, and ISC DHCP
+  does not allow a reservation there. So **Reserve** fills in the free address
+  nearest the range instead: the first one after the range end, or else the
+  last one before the range start. "Free" means no reservation or lease has it,
+  and it is not the FOG server or the router. FOG cannot see a machine that set
+  its own static address, so check that nothing uses the address before you
+  save. The client moves to the new address when it renews its lease. For
+  example, with the range 192.168.1.100 to 192.168.1.200, Reserve fills in
+  192.168.1.201.
 - An IPv4 reservation is keyed by MAC address. An IPv6 reservation is keyed by
   DUID. A Kea IPv6 lease also records a MAC address, but FOG never uses it for an
   IPv6 reservation.
