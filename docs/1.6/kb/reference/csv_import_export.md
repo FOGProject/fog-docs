@@ -134,7 +134,13 @@ The import rules:
 - A value is text or a number. `true` and `false` import as `1` and `0`, and
   `null` imports as empty. A list or an object fails that row only.
 - When `type` is present, it must match the page. A host export does not
-  import on the Images page.
+  import on the Images page. The iPXE page's type is `ipxe`; see
+  [[kb/customization/ipxe#importing-the-boot-menu|Importing the boot menu]]
+  for its own rules.
+
+The Import page takes only a CSV or JSON file: a `.csv` or `.json` name, or
+a CSV or JSON type from the browser. Any other file stops with
+`Only a CSV or JSON file can be imported.`
 
 ---
 
