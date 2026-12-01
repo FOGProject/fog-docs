@@ -92,10 +92,12 @@ imaging use:
   and in which mode.
 
 >[!note] "Unknown — re-run the installer"
->The installer writes the settings that this page reads to
->`/opt/fog/.fognetwork.pub`. A server updated only by a web-tree copy does not
->have that file yet. Run `installfog.sh` or `updatefog.sh` once, and the DHCP,
->DNS and RA rows show the real value.
+>This page reads the DHCP, DNS and RA settings from `/opt/fog/.fognetwork`,
+>which the installer writes. (FOG 1.6.1 used `/opt/fog/.fognetwork.pub`; the
+>installer removes that file now.) A server updated only by a web-tree copy does
+>not have the file yet. Run `installfog.sh` or `updatefog.sh` once, and the
+>DHCP, DNS and RA rows show the real value. See
+>[[1.6/management/server/install-fogsettings#`DHCP_` — FOG acting as a DHCP server|the DHCP settings]].
 
 ## DHCP Leases
 
@@ -130,6 +132,11 @@ copies the leases into the database. The page reads the database.
 
 The page shows **Last read** from `FOGNETSERVICESLASTREAD`. The settings cache
 can make that time up to five minutes old.
+
+If `/opt/fog/.fognetwork` is missing or holds no valid setting, the service
+keeps the leases it has and logs "The network settings file is missing or gives
+no settings, so the leases are not updated". Run the installer once to write the
+file.
 
 - The service runs on the master FOG server only. A storage node does not read
   its leases.
