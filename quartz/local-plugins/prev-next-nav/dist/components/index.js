@@ -73,6 +73,7 @@ const EXPLICIT_ORDER = {
     "dashboard",
     "service",
     "config",
+    "network",
     "certificates",
     "plugins",
     "fog-agent",
