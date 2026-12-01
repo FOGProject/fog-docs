@@ -4,8 +4,9 @@ aliases:
     - Network
     - Network Services
     - DHCP Leases
+    - Reservations
     - Network Settings
-description: The Network menu in the web UI, with the Services, DHCP Leases and Settings pages for the DHCP, DNS and router advertisement services that FOG manages
+description: The Network menu in the web UI, with the Services, DHCP Leases, Reservations and Settings pages for the DHCP, DNS and router advertisement services that FOG manages
 context_id: network-menu
 tags:
     - 1_6-changes
@@ -22,7 +23,7 @@ tags:
 >The Network menu is new in FOG 1.6.2. FOG 1.5 has no Network menu and no
 >equivalent.
 
-The **Network** menu holds three pages: **Services**, **DHCP Leases** and
+The **Network** menu holds four pages: **Services**, **DHCP Leases**, **Reservations** and
 **Settings**. Earlier 1.6 builds had these pages under **FOG Configuration**.
 The old links redirect to the new pages. The same permissions as before decide
 who can open them.
@@ -159,16 +160,22 @@ file.
 >  why a read failed. For example, it names a file over the
 >  32 MB limit.
 
-### Reservations
+The **Reserve** button on a lease row opens the reservation form on this page.
+The form is filled from the lease, and it saves from here. The reservations
+themselves are on the Reservations page. See [[management/web/network#Reservations|Reservations]].
+
+## Reservations
 
 >[!info] Applies to FOG 1.6.2 and later
 
-A **reservation** gives one client the same address every time. The
-**Reservations** card on this page lists them. To add, edit, enable, disable or
+**Network → Reservations** lists the reservations. A **reservation** gives one
+client the same address every time. The page has the reservations table, and
+**Add**, **Edit**, **Delete** and **Enable**/**Disable** for each reservation. To add, edit, enable, disable or
 delete one, you need the `settings.edit` permission.
 
-- **Reserve**, on a lease row, opens the form filled from that lease: the MAC
-  address for IPv4, the DUID for IPv6, the address, and the FOG host's name.
+- **Reserve**, on a lease row of the **DHCP Leases** page, opens the form filled
+  from that lease: the MAC address for IPv4, the DUID for IPv6, the address, and
+  the FOG host's name.
 - An IPv4 reservation is keyed by MAC address. An IPv6 reservation is keyed by
   DUID. A Kea IPv6 lease also records a MAC address, but FOG never uses it for an
   IPv6 reservation.
@@ -188,7 +195,7 @@ IPv6 address must be in the /64 of the DHCPv6 range. Two reservations cannot
 share a client or an address. With dnsmasq in proxy DHCP mode, nothing can be
 reserved.
 
-#### What happens when you save
+### What happens when you save a reservation
 
 The web server never writes a DHCP file. On each pass, the FOGNetworkServices
 service:
