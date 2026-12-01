@@ -184,8 +184,9 @@ and `1618=retry`. A non-zero code that is not in the table is `failed`.
 | `failed` | Marks the task failed |
 
 `reboot_rerun` needs a FOG 1.6 server with schema 492 or later, and fog-agent
-0.1.38 or later. One task runs again at most 5 times. The sixth `reboot_rerun`
-answer marks the task failed with "Reboot and run again limit (5) reached." in
+0.1.38 or later. One task runs again at most the snapin's **Max reboot
+re-runs** times: 1 to 20, default 5 (schema 493). The next `reboot_rerun`
+answer marks the task failed with "Reboot and run again limit (N) reached." in
 its details. The snapin task keeps the last exit code. The agent result audit
 log keeps the exit code of every run. An older agent runs the task again at its
 next check-in without a reboot, until the limit fails it. A Software entry

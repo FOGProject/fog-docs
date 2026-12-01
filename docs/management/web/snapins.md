@@ -150,7 +150,8 @@ The optional **Template** drop-down on the create form is a convenience only: pi
 
 >[!info] FOG 1.6 and later
 >The **Return Codes** table and the `reboot_rerun` class apply to FOG 1.6 and
->later. The `reboot_rerun` class needs a FOG 1.6 server with schema 492 or
+>later. The **Max reboot re-runs** field needs schema 493 or later. The
+>`reboot_rerun` class needs a FOG 1.6 server with schema 492 or
 >later, and fog-agent 0.1.38 or later.
 
 Each snapin has a **Return Codes** table. The table tells FOG what each exit
@@ -205,9 +206,11 @@ The agent does not run any snapin on that computer until the reboot happens.
 If someone cancels the reboot, the snapins wait for the next reboot. They also
 start again if you cancel the snapin task.
 
-One task can run again this way at most 5 times. The sixth `reboot_rerun`
-answer marks the task failed. The task details say "Reboot and run again limit
-(5) reached." The snapin task keeps the exit code of the last run. The agent
+The **Max reboot re-runs** field on the snapin sets how many times one task can
+run again this way. The default is 5. The range is 1 to 20. Some installers
+need more reboots: TIA Portal can need up to 8. The `reboot_rerun` answer after
+the limit marks the task failed. The task details say "Reboot and run again
+limit (5) reached.", with the snapin's own limit in the brackets. The snapin task keeps the exit code of the last run. The agent
 result audit log keeps the exit code of every run.
 
 Follow these rules when you write the snapin:
@@ -217,6 +220,7 @@ Follow these rules when you write the snapin:
   must report the result first.
 - Do not tick **Reboot after install** for this snapin. The agent already
   reboots.
+- Set **Max reboot re-runs** to the most reboots the installer can need.
 - Make the snapin safe to run again. It starts from the beginning each time.
   The installer must resume its own stages.
 
@@ -227,7 +231,7 @@ The `reboot_rerun` class is for snapins only. The return-code table of a
 [[software|Software]] entry ignores it.
 
 An older agent does not know the class. It runs the task again at its next
-check-in and does not reboot. It does this until the limit of 5 fails the
+check-in and does not reboot. It does this until the snapin's limit fails the
 task. The legacy FOG Client also does not reboot for this class.
 
 If a snapin that reboots in the middle of an install does not run again, see
