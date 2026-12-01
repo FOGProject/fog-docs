@@ -204,6 +204,30 @@ you save.
 
 The check does not find other iPXE syntax errors.
 
+### The Parameters editor
+
+>[!info] Applies to FOG 1.6 and later.
+
+The **Parameters** field is a script editor with line numbers. It is on the
+edit page, the create page, and the create window of the menu item list.
+
+FOG runs the label and `goto` check while you type. The editor does not
+wait for **Update** or **Create**. A panel under the editor lists each
+problem:
+
+- An error is red. FOG refuses the save until you correct it.
+- A warning is yellow. FOG saves the item.
+- **Go to line** moves the cursor to the problem line.
+- For a label that is defined twice, FOG marks both lines.
+  **First definition** moves the cursor to the first copy.
+- The up and down arrows move to the previous or the next problem.
+
+The panel stays until the script is correct. Then it shows
+**No problems found.**
+
+A submenu does not use its **Parameters**, so the panel shows only errors
+for a submenu.
+
 ## Exporting the boot menu
 
 >[!info] Applies to FOG 1.6 and later.
