@@ -50,7 +50,7 @@ cancelled, so skipping components doesn't block the release.
 
 The release it publishes is deliberately marked as **not** the "real" one:
 
-- Tag: `EXP_<UTC timestamp>` (e.g. `EXP_20260730-141502`).
+- Tag: `EXP_<UTC timestamp>` (e.g. `EXP_20260730-141502`). The tag goes on the commit that the run built (`github.sha`), not on the branch head at release time. So a merge during the build does not move it. **Create Latest/Official Release** tags the same way.
 - Name: `Experimental release from <UTC date/time>`.
 - `prerelease: true`, and the body is prefixed with an explicit backup warning.
 
