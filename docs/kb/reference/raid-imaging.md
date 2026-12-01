@@ -28,7 +28,6 @@ when you must set the `mdraid` kernel argument.
 |---|---|---|
 | AHCI, or plain NVMe | Images the disk. | None |
 | BIOS "RAID On" (Intel VMD) with one SSD and no RAID volume | The VMD driver shows a normal `/dev/nvme0n1`. FOS images it. | None |
-| BIOS "RAID On" on a 10th-gen or older Intel chipset (remapped NVMe) | The remap driver shows the SSD as a normal `/dev/nvme0n1`. FOS images it. | None |
 | BIOS "RAID On" with an Intel RST RAID volume (IMSM) | Assembles the volume by itself and images the volume, for example `/dev/md126`. | None |
 | Linux software RAID (mdadm native metadata) | Images the member disks or partitions one at a time. | `mdraid=true` to assemble and image the array |
 | Hardware RAID controller (Dell PERC, HPE Smart Array, LSI) | The controller shows one logical disk. FOS images it. | None |
@@ -36,10 +35,8 @@ when you must set the `mdraid` kernel argument.
 ## Intel firmware RAID ("RAID On")
 
 Many Dell, HP, and Lenovo machines ship with the BIOS storage mode set to
-**RAID On**. On 11th-gen Intel chipsets and later, that mode turns on Intel
-VMD. With one SSD and no RAID volume, nothing special happens: FOS sees a
-normal NVMe disk. 10th-gen and older chipsets use NVMe remapping instead. See
-[[#Remapped NVMe on 10th-gen and older chipsets]].
+**RAID On**. That mode turns on Intel VMD. With one SSD and no RAID volume,
+nothing special happens: FOS sees a normal NVMe disk.
 
 When you create a RAID volume in the BIOS RAID utility, the disks carry Intel
 metadata (IMSM). The BIOS boots the volume, not a single disk. FOS now
@@ -74,38 +71,6 @@ Registration, inventory, and wipe tasks still run.
 To fix it, repair the volume in the BIOS RAID utility. Or, if you want to
 image the disks one at a time, add `mdraid=false` to the host's kernel
 arguments.
-
-### Remapped NVMe on 10th-gen and older chipsets
-
-On Intel chipsets before 11th gen, for example the Comet Lake chipset in a
-Dell Precision 3640, "RAID On" hides each NVMe SSD inside the SATA
-controller. The standard Linux kernel cannot see a hidden SSD. It logs this
-line instead:
-
-```
-ahci 0000:00:17.0: Found 1 remapped NVMe devices.
-```
-
-The FOS kernel includes a driver for this. The driver shows each hidden SSD
-as a normal NVMe disk, and FOS images it with no kernel argument. In
-`lspci`, the SSD appears on PCI domain `10000`, as `Intel Corporation Device
-[8086:0000]`.
-
-Two limits apply:
-
-- The SSD shares one interrupt with the SATA controller. A deploy can be
-  slower than the same deploy in AHCI mode.
-- The driver does not come from the standard Linux kernel. If a machine does
-  not boot FOS with it, set the BIOS storage mode to AHCI.
-
-When FOS finds no disk and the Intel storage controller is in RAID mode, the
-error names the controller and tells you to set the BIOS to AHCI. See
-[[no-disk-intel-raid-mode|FOS finds no disk on an Intel machine in RAID mode]].
-
-> [!note]
-> **FOS version.** The remap driver is in FOS kernels built after 2026-12-01
-> (fogproject#2269). An older kernel cannot see a remapped SSD. Set the BIOS
-> storage mode to AHCI instead.
 
 ### Windows needs the Intel driver
 
