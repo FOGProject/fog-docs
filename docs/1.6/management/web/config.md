@@ -157,6 +157,120 @@ file.
 >  why a read failed. For example, it names a file over the
 >  32 MB limit.
 
+## Network Settings
+
+>[!info] Applies to FOG 1.6.2 and later
+
+**FOG Configuration → Network Settings** changes the DHCP, DNS and IPv6 router
+advertisement settings that FOG's installer manages. You do not have to run the
+installer again to change a pool, a router or a DNS server.
+
+To see the page, you need the `settings.view` permission. To save it, you need
+`settings.edit`.
+
+### What you can change
+
+The **Set by the installer** box shows three values that you cannot change on
+this page: whether FOG manages DHCP, the DHCP engine (dnsmasq, Kea or ISC DHCP),
+and the FOG interface. To change them, run the installer.
+
+The form shows only the fields that the DHCP engine on this server uses:
+
+| Field | dnsmasq | Kea | ISC DHCP |
+|---|---|---|---|
+| DHCP range start and end (IPv4) | yes | yes | yes |
+| Router (IPv4) | yes | yes | yes |
+| DNS server for DHCP clients (IPv4) | yes | yes | yes |
+| DHCPv6 range start and end | yes | yes | no |
+| DHCPv6 DNS servers | yes | yes | no |
+| Stateless DHCPv6 | yes | no | no |
+| IPv6 router advertisements | yes | no | no |
+| FOG DNS (dnsmasq) and Local domain | yes | no | no |
+
+With dnsmasq in proxy DHCP mode, FOG gives out no IPv4 addresses. So the
+IPv4 range, router and DNS fields do not show.
+
+The page cannot be used in these cases:
+
+- FOG does not manage DHCP on this server.
+- The server is a storage node. Change the settings on the master node.
+- `/opt/fog/.fognetwork` is missing. Run the installer once to write it.
+
+### What the page checks
+
+Each field accepts only its own type: an IPv4 address, an IPv6 address, a list
+of IPv6 addresses, yes or no, or a domain name. The page refuses a value with a
+quote, a space or another character that the field does not use. There is no
+free-text field.
+
+The page also checks the values against each other:
+
+- The IPv4 range and the router must be in the subnet of the FOG interface.
+  That subnet is the server address and the netmask that the installer saved,
+  not the prefix the interface has now.
+- The end of a range must not be before its start.
+- Give both ends of the IPv6 range, or neither.
+- Stateless DHCPv6 and an IPv6 range cannot be used together.
+- IPv6 router advertisements need an IPv6 range or stateless DHCPv6.
+- The local domain needs FOG DNS to be on.
+- On Kea, the page cannot clear an IPv6 range that is already set. Kea keeps
+  serving the old IPv6 pool. To stop it, turn off `kea-dhcp6` by hand.
+
+If a value fails, the page saves nothing. It marks each field that failed.
+
+### What happens when you save
+
+The web server never writes a DHCP file. A save stores a **request** in the
+database. The **FOGNetworkServices** service, which runs as root on the master
+node, applies the newest request on its next pass, within about 60 seconds:
+
+- It checks the values again.
+- It copies `/opt/fog/.fognetwork` to `/opt/fog/.fognetwork.bak`, then writes
+  the new values to `/opt/fog/.fognetwork`.
+- It runs the installer's own DHCP steps, which write the DHCP configuration
+  and restart the DHCP service. These steps are the same ones that
+  `installfog.sh` runs.
+- If those steps fail, it puts back the old `.fognetwork` and runs them again.
+  So the old configuration comes back.
+
+The **Recent requests** table shows each request, who made it, its state and
+the service's message:
+
+| State | Meaning |
+|---|---|
+| Pending | Saved. The service has not taken it yet. |
+| Applying | The service is applying it now. |
+| Applied | The new settings are live. |
+| Failed | The settings were not applied. The message says why. |
+| Superseded | A newer save replaced it before the service took it. |
+
+The service applies only the newest request. If you save twice before the
+service takes the first request, the first one shows **Superseded**.
+
+The DHCP steps rename the old DHCP configuration file to
+`<file>.<timestamp>` each time they run, as the installer does. Remove old
+copies when you no longer need them.
+
+The next run of the installer reads `/opt/fog/.fognetwork`, so it keeps what you
+saved on this page.
+
+>[!note] "The settings were not applied: ... is not owned by root"
+>The service runs the installer's files under `/opt/fog/lib` as root. So it
+>refuses to run them if a user other than root can change them. It checks
+>`/opt/fog/lib`, `/opt/fog/.fogsettings`, `/opt/fog/.fognetwork`,
+>`/etc/fog/fog.conf`, and each directory above them. The message names the
+>file and the problem.
+>
+>From FOG 1.6.2 the installer makes `/opt/fog/lib` and `/opt/fog/utils` owned
+>by root, and writable by root only. Before 1.6.2, these copies kept the owner
+>of the checkout that you installed from. Run the installer again to reset
+>the owners.
+
+>[!note] A request stays failed with "The service stopped while it applied this request"
+>The FOGNetworkServices service stopped during an apply, for example at a
+>restart. Check **Network Services** to see the state of DHCP now. Then save
+>the settings again.
+
 ## Email Settings
 
 FOG can send an email when an image task completes. The settings are in:
