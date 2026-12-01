@@ -157,6 +157,65 @@ file.
 >  why a read failed. For example, it names a file over the
 >  32 MB limit.
 
+### Reservations
+
+>[!info] Applies to FOG 1.6.2 and later
+
+A **reservation** gives one client the same address every time. The
+**Reservations** card on this page lists them. To add, edit, enable, disable or
+delete one, you need the `settings.edit` permission.
+
+- **Reserve**, on a lease row, opens the form filled from that lease: the MAC
+  address for IPv4, the DUID for IPv6, the address, and the FOG host's name.
+- An IPv4 reservation is keyed by MAC address. An IPv6 reservation is keyed by
+  DUID. A Kea IPv6 lease also records a MAC address, but FOG never uses it for an
+  IPv6 reservation.
+- The hostname is optional. It uses lowercase letters, digits and `-`, and
+  starts with a letter. `ignore` and `infinite` are refused, because dnsmasq
+  reads them as keywords.
+
+| Engine | IPv4 | IPv6 |
+|---|---|---|
+| dnsmasq | yes | yes, with a DHCPv6 range |
+| Kea | yes | yes, with a DHCPv6 range |
+| ISC DHCP | yes, outside the DHCP range | no |
+
+The page refuses an address that is outside the subnet of the FOG interface,
+the network or broadcast address, the FOG server's address, or the router. An
+IPv6 address must be in the /64 of the DHCPv6 range. Two reservations cannot
+share a client or an address. With dnsmasq in proxy DHCP mode, nothing can be
+reserved.
+
+#### What happens when you save
+
+The web server never writes a DHCP file. On each pass, the FOGNetworkServices
+service:
+
+- checks every enabled reservation again against the current Network Settings;
+- writes `/opt/fog/.fogreservations` only if the result differs from the file,
+  and keeps the old file as `/opt/fog/.fogreservations.bak`;
+- runs the installer's own DHCP steps, which add the reservations to the
+  DHCP configuration and restart the DHCP service.
+
+If the DHCP steps fail, the service puts back the old file and runs them again.
+
+Each reservation shows its state:
+
+| State | Meaning |
+|---|---|
+| Pending | Saved. The service has not applied it yet. |
+| Applied | The DHCP server has it. |
+| Failed | Not applied. The message says why. |
+
+A reservation that failed the check again, for example because the DHCP range
+changed, is tried again on each pass. A reservation whose DHCP steps failed
+waits until you edit it, or disable and enable it. Otherwise each pass would
+restart the DHCP service.
+
+The next run of the installer reads `/opt/fog/.fogreservations`, so it keeps
+your reservations. The service refuses to apply if a user other than root owns
+the file or can write to it, as it does for `/opt/fog/.fognetwork`.
+
 ## Network Settings
 
 >[!info] Applies to FOG 1.6.2 and later
