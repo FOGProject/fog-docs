@@ -204,6 +204,26 @@ you save.
 
 The check does not find other iPXE syntax errors.
 
+## Exporting the boot menu
+
+>[!info] Applies to FOG 1.6 and later.
+
+**iPXE Management → Export iPXE Menu Items** lists every menu item. Use it
+to keep a backup before a large change, or to copy the menu to another FOG
+server. **CSV (All)** and **JSON (All)** download every item that matches
+the search. [[1.6/kb/reference/csv_import_export#json-files|JSON files]]
+describes the JSON shape.
+
+The file holds each item's settings and script, with these differences:
+
+- `parent` holds the name of the item's submenu, not its id, because ids
+  differ between servers. It is empty for an item on the top menu.
+- `haspassword` is `1` for an item that has a menu password, and `0`
+  otherwise. The file never holds the password or its hash. If FOG cannot
+  read the passwords, every item shows `1`.
+
+The file name is `ipxe-menu-items-<date>.csv` or `.json`. Import of this file comes in a later FOG 1.6 update.
+
 ## Prelude for adding IPXE boot entries
 
 If you have a lot of files for customboot entries i highly reccomend you
