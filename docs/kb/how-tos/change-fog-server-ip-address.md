@@ -53,10 +53,15 @@ The installer then updates, by itself:
     master for a new one.
 
 If the new address is outside the ranges the Web CA permits (all private
-ranges, or your `--internal-subnet` list), the new certificate does not
-verify, and the installer shows a warning. Remove the Web CA directory that
-the warning names, then run the installer again. Do not use `--recreate-CA`
-for this: it replaces the root CA that your FOG clients trust.
+ranges, or your `--internal-subnet` list), the installer stops before it
+changes anything, with `The FOG Web CA does not permit <address>`. Run it
+again with `--reissue-web-ca` as well. That re-issues the Web CA under the
+same root and with the same key, so your FOG clients keep working. Do not use
+`--recreate-CA` for this: it replaces the root CA that your FOG clients trust.
+This stop is in FOG 1.6 dev-branch builds after 2026-12-01. An older 1.6
+installer moves the address and then fails with `TLS verification failed
+talking to this server's own web tier`. Remove the Web CA directory that its
+earlier warning names, then run the installer again.
 
 You still update these yourself:
 
