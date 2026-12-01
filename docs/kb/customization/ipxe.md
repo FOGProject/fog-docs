@@ -248,11 +248,30 @@ panel warns about each such line:
   text.
 
 The warning gives the line number. It never shows the text of the line, so
-the old password does not show either. The warning does not block the
-save, and FOG does not change the script. Remove the lines yourself when
-you no longer need them. The save message shows the same warning.
+the old password does not show either. FOG does not change the script.
 
-Only a user who may edit menu passwords sees this warning.
+To keep such a line, you must decide to keep it. FOG asks once, when the
+conflict is new:
+
+- You create an item with such a line.
+- You turn on the menu password for an item with such a line.
+- You add or change such a line on an item that has a menu password.
+
+FOG then refuses the save and names the lines. The panel shows the box
+**Keep the script password check**:
+
+- To keep the old check, tick the box and save again.
+- To use only the menu password, remove the lines and save.
+
+After you keep a line, later saves of the item do not ask again. The
+warning still shows. A line that you only move or indent does not ask
+again either.
+
+A submenu is not refused, because its **Parameters** are not used.
+**Remove password** is not refused either. A menu item saved through the
+REST API is not checked for the old password lines.
+
+Only a user who may edit menu passwords sees this warning and this box.
 
 ## Exporting the boot menu
 
