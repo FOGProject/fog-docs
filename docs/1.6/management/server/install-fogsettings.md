@@ -435,6 +435,10 @@ continues and tells you what to fix.
 >  this file cannot stop an install.
 >- **Permissions:** `0644 root:root`. It holds no password. The **Network
 >  Services** page reads it.
+>- **The web page writes it too:** from FOG 1.6.2, the
+>  [[1.6/management/web/config#Network Settings|Network Settings]] page changes
+>  the pool, router, DNS and IPv6 settings. The FOGNetworkServices service
+>  writes this file for it and keeps the old copy as `.fognetwork.bak`.
 >- **Order:** the installer reads `.fogsettings`, then `.fognetwork`, then your
 >  command-line options. An option such as `-s` still wins.
 >- **A failed write:** if the installer cannot write `.fognetwork`, it warns you
