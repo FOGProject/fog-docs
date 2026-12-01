@@ -18,9 +18,9 @@ tags:
 
 # Network
 
->[!info] FOG 1.6 and later
->The Network menu is new in FOG 1.6. FOG 1.5 has no Network menu and no
->equivalent. The pages in it apply to FOG 1.6.2 and later.
+>[!info] FOG 1.6.2 and later
+>The Network menu is new in FOG 1.6.2. FOG 1.5 has no Network menu and no
+>equivalent.
 
 The **Network** menu holds three pages: **Services**, **DHCP Leases** and
 **Settings**. Earlier 1.6 builds had these pages under **FOG Configuration**.

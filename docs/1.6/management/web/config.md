@@ -60,7 +60,7 @@ who requests a PIN can give it a different lifetime, up to
 >The Network Services, DHCP Leases and Network Settings pages moved out of
 >**FOG Configuration**. They are now in the **Network** menu.
 
-See [[network|Network]] for these pages. The old links redirect to the new
+See [[management/web/network|Network]] for these pages. The old links redirect to the new
 pages.
 
 ## Email Settings
