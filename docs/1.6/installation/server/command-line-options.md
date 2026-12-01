@@ -102,7 +102,7 @@ them can be given on its own.
 | `--no-dhcp6-ra` | Stops the router advertisements |
 | `--dhcp6-slaac` | Needs `--dhcp-engine dnsmasq`, a stateful `--dhcp6-range`, and `--dhcp6-ra`. The router advertisement also carries the address (A) flag. Clients then take a DHCPv6 address and a SLAAC address. The installer refuses it with `--dhcp6-stateless`, which already uses SLAAC. A saved setting that can no longer work is dropped with a note. Remembered as `DHCP6_slaac` in `.fogsettings`. FOG 1.6 dev-branch builds after 2026-11-29. See [[kb/how-tos/ipv6-network-boot\|Boot FOG over IPv6]] |
 | `--no-dhcp6-slaac` | Turns the SLAAC address off again |
-| `--reissue-web-ca` | Re-issues the FOG Web CA so it covers the IPv6 addresses of the server. It keeps the same root and the same key. With `--rebuild-ipxe-with-my-ca`, the installer rebuilds iPXE on the server in the same run. Then rebuild USB and ESP boot media. Needed only for clients that reach the server by a literal IPv6 address. It does not re-issue an admin-supplied CA. The installer does not save it to `.fogsettings`: it applies to this run. See [[kb/how-tos/ipv6-network-boot\|Boot FOG over IPv6]] |
+| `--reissue-web-ca` | Re-issues the FOG Web CA so it covers the addresses of the server, IPv4 and IPv6. It keeps the same root and the same key. With `--rebuild-ipxe-with-my-ca`, the installer rebuilds iPXE on the server in the same run. Then rebuild USB and ESP boot media. Needed when `--server-ip` moves the server to an address the Web CA does not permit, and for clients that reach the server by a literal IPv6 address. IPv4 coverage: FOG 1.6 dev-branch builds after 2026-12-01. It does not re-issue an admin-supplied CA. The installer does not save it to `.fogsettings`: it applies to this run. See [[kb/how-tos/ipv6-network-boot\|Boot FOG over IPv6]] |
 | `--no-public-web-cert`, `--no-rebuild-ipxe-with-my-ca` | Undo the corresponding option |
 
 >[!important] `-S` no longer means what it used to
@@ -218,9 +218,11 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
                                         --dhcp6-stateless. Kept across upgrades
               --no-dhcp6-slaac         Turn the SLAAC address off again
               --reissue-web-ca          Re-issue the FOG Web CA so it covers this
-                                        server's IPv6 addresses. Needed only
-                                        for clients that reach this server by
-                                        a literal IPv6 address. Not saved: it
+                                        server's addresses, IPv4 and IPv6. Needed
+                                        when --server-ip moves the server to an
+                                        address the CA does not permit, and for
+                                        clients that reach this server by a
+                                        literal IPv6 address. Not saved: it
                                         applies to this run. If iPXE is built
                                         with your CA (--rebuild-ipxe-with-my-ca),
                                         rebuild USB and ESP boot media afterward
@@ -360,11 +362,23 @@ When the address changes, the installer also updates:
 
 The Web CA permits only certain addresses: all private ranges by default, or
 the subnets you gave with `--internal-subnet`. If the new address is outside
-them, the new certificate does not verify. The installer then shows a warning
-that names the Web CA directory. Remove that directory and run the installer
-again, and it creates a Web CA that permits the new address. Do not use
-`--recreate-CA` for this. It replaces the root CA, and every registered FOG
-client trusts the old one.
+them, the installer stops before it changes anything:
+
+```
+ * The FOG Web CA does not permit <address>, so a certificate for it would not verify.
+```
+
+Run the installer again with `--reissue-web-ca` as well. It re-issues the Web
+CA under the same root and with the same key, so registered FOG clients keep
+working. Do not use `--recreate-CA` for this. It replaces the root CA, and every
+registered FOG client trusts the old one. This stop is in FOG 1.6 dev-branch
+builds after 2026-12-01.
+
+An older 1.6 installer does not stop. It moves the address, the new
+certificate does not verify, and it stops at the database step with
+`TLS verification failed talking to this server's own web tier`. Remove the
+Web CA directory that its earlier warning names, then run the installer again.
+It creates a Web CA that permits the new address.
 
 `--server-ip <address>` picks the address yourself, for a server with more
 than one. The address must already be on the server, or the installer stops.
