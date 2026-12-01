@@ -249,7 +249,9 @@ the lowest percent of the hosts that are `In-Progress`. Failed and canceled
 hosts are not counted. Below the bar, FOG shows how many hosts are complete, and
 the average speed of the hosts that receive data.
 
-The table has one row for each host in the session:
+The table has one row for each host in the session. A host that was canceled
+out of the session, for example by **Start Now**, stays in the table as
+`Cancelled`:
 
 | Column | What it shows |
 |---|---|
@@ -285,6 +287,33 @@ The button shows only while the session waits, and only for a user with the
 >[!note]
 >A host that is `Checked In` but whose receiver never connects still holds the
 >start. The session then starts when the maximum wait ends, as before.
+
+### Retry incomplete hosts
+
+>[!info]
+>Applies to FOG 1.6 and later.
+
+After a session, some hosts can be left without the image. A host failed during
+the transfer, or **Start Now** canceled it because it had not joined. To deploy
+the image to them again, click **Retry incomplete hosts**.
+
+A window lists each host in the session that is `Failed` or `Cancelled`, with
+its state. Every host is selected. Clear the check box of a host that must not
+be deployed again, for example a host that you canceled because it is broken.
+Then click **Retry**.
+
+- Two or more hosts get one new multicast session. It deploys the same image as
+  the first session, with the same shutdown setting and IP family. Its name is
+  the first session's name with "retry" added. A link to the new session shows
+  when it is created.
+- One host gets a normal (unicast) deploy task of the same image. The host's
+  own assigned image does not change.
+- FOG leaves out a host that already has an active task, and lists it in the
+  message.
+- A host that completed its deploy is never in the list.
+
+The button shows only when the session has a `Failed` or `Cancelled` host, and
+only for a user with the `task.task` permission.
 
 To stop the session, click **Cancel session**, then confirm. This cancels the
 task of every host in the session. The button shows only for a user with the
