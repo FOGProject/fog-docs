@@ -64,6 +64,17 @@ The **Network Interfaces** table lists each interface with its MAC address,
 its state (up or down), and its IPv4 and IPv6 addresses with the prefix length.
 A **FOG interface** badge marks the interface that the installer configured.
 
+>[!info] Applies to FOG 1.6.2 and later
+
+When FOG manages DHCPv4 or DHCPv6, the page checks the interface that DHCP is
+set to listen on. A warning shows above the table in these cases:
+
+| Warning starts with | Cause | What to do |
+|---|---|---|
+| "DHCP is set to listen on eth0, but this server has no interface with that name." | The interface was renamed or removed after the install. | Run the installer again and choose the interface. |
+| "DHCP is set to listen on eth0, but that interface is down." | The interface is disabled (administratively down). An unplugged cable does not cause this warning. | Bring the interface up, for example with `ip link set eth0 up`. |
+| "DHCP is set to listen on eth0, but eth0 does not have the FOG server address …" | The FOG server address moved to another interface, or it changed. | Clients that boot from this DHCP server are sent to an address that the interface does not have. Run the installer again with the correct interface and address. |
+
 The **Services** table has one row for each network service that PXE boot and
 imaging use:
 
@@ -116,6 +127,24 @@ hostname the client sent, when the lease expires, and the FOG host:
   in a site you can see.
 
 IPv6 leases show a DUID, not a MAC address, so they never match a host.
+
+### IPv4 pool usage
+
+>[!info] Applies to FOG 1.6.2 and later
+
+Above the table, the page shows how full the IPv4 DHCP range is, for example
+"IPv4 pool 192.168.1.100 to 192.168.1.200: 37 of 101 addresses leased (36%)."
+A bar shows the same number. It is green below 75%, yellow from 75%, and red
+from 90%.
+
+- The count includes each address in the range that has a lease that has not
+  expired. A lease that never expires counts.
+- A reservation counts only when its client holds a lease. On ISC DHCP a
+  reservation is outside the range, so it never counts.
+- The line does not show when FOG does not manage DHCP, in dnsmasq proxy mode,
+  or when the range is not set.
+- The count comes from the leases that FOGNetworkServices last read, so it can
+  be up to one read interval old.
 
 ### Where the leases come from
 
