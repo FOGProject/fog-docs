@@ -422,6 +422,33 @@ continues and tells you what to fix.
 
 ### `DHCP_` — FOG acting as a DHCP server
 
+>[!important] From FOG 1.6.2, these settings live in `/opt/fog/.fognetwork`
+>The installer moves every `DHCP_` and `DHCP6_` setting out of `.fogsettings`
+>into its own file, `/opt/fog/.fognetwork`. The first run after the update makes
+>the move. After that, `.fogsettings` holds no `DHCP_` lines.
+>
+>- **Format:** the same `KEY='value'` lines, but the installer **parses** this
+>  file and never sources it. It reads only the 16 known `DHCP_` and `DHCP6_`
+>  keys. Each value must be the right type: an IPv4 address, an IPv6 address,
+>  `yes`/`no`, an engine name, and so on. A line that fails is skipped with a
+>  warning that names the key, and the previous value is kept. So a typo in
+>  this file cannot stop an install.
+>- **Permissions:** `0644 root:root`. It holds no password. The **Network
+>  Services** page reads it.
+>- **Order:** the installer reads `.fogsettings`, then `.fognetwork`, then your
+>  command-line options. An option such as `-s` still wins.
+>- **A failed write:** if the installer cannot write `.fognetwork`, it warns you
+>  and keeps the settings in `.fogsettings` for that run. Nothing is lost.
+>
+>>[!warning] The move is one way
+>>Downgrade is not supported. An installer older than 1.6.2 reads only
+>>`.fogsettings`, so it does not see your DHCP settings. Before you run one,
+>>copy the `DHCP_` and `DHCP6_` lines from `/opt/fog/.fognetwork` back into
+>>`/opt/fog/.fogsettings`.
+>
+>When you move FOG to a new server, copy `/opt/fog/.fognetwork` with
+>`.fogsettings`.
+
 | Setting | Kind | Meaning |
 |---|---|---|
 | `DHCP_enabled` | Preference | `yes`/`no` — whether FOG runs DHCP. The installer reads `1`/`0` and `Y`/`N` too, and writes them back as `yes`/`no`. Replaces `dodhcp` and `bldhcp`, which were one answer in two encodings |
