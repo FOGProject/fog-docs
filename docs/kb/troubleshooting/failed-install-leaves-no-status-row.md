@@ -48,7 +48,10 @@ It reaches `stable` at the next monthly promotion.
 - A **Return Codes** table on a software entry or a snapin accepts either form.
   `4294967295=success` and `-1=success` mean the same code.
 - If the server cannot store a result, it now returns an error. The FOG Agent
-  logs the error and tries the entry again on the next check-in.
+  logs the error and does not keep the result. On the next check-in it runs
+  the software set again. A package that is already installed is reported
+  as `converged` and is not installed again. A package that is still missing
+  is installed again. A snapin whose result was not stored runs again.
 
 ## Workaround for older versions
 
