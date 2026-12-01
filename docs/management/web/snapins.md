@@ -151,7 +151,7 @@ The optional **Template** drop-down on the create form is a convenience only: pi
 >[!info] FOG 1.6 and later
 >The **Return Codes** table and the `reboot_rerun` class apply to FOG 1.6 and
 >later. The `reboot_rerun` class needs a FOG 1.6 server with schema 492 or
->later, and fog-agent 0.1.36 or later.
+>later, and fog-agent 0.1.37 or later.
 
 Each snapin has a **Return Codes** table. The table tells FOG what each exit
 code of the snapin means. Write one `code=class` pair on each line. A code can
