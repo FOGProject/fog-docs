@@ -228,6 +228,32 @@ The panel stays until the script is correct. Then it shows
 A submenu does not use its **Parameters**, so the panel shows only errors
 for a submenu.
 
+### A password check left in the script
+
+Before FOG had [[#menu-passwords|menu passwords]], a script could ask for a
+password itself:
+
+```
+login && goto validate || goto return
+:validate
+iseq ${password} xxxx && goto MENU1 || goto return
+```
+
+When the item has a menu password, or you type one in **Password**, the
+panel warns about each such line:
+
+- A `login` command. The technician must type a password twice.
+- An `iseq` that compares `${password}`. The menu password replaces this
+  check. Anyone who can read the menu can read the compared value as plain
+  text.
+
+The warning gives the line number. It never shows the text of the line, so
+the old password does not show either. The warning does not block the
+save, and FOG does not change the script. Remove the lines yourself when
+you no longer need them. The save message shows the same warning.
+
+Only a user who may edit menu passwords sees this warning.
+
 ## Exporting the boot menu
 
 >[!info] Applies to FOG 1.6 and later.
