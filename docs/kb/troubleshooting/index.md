@@ -40,4 +40,5 @@ or github issues to report the problem and get help.
 - [[installer-remi-gpg-key-import-read-failed|Installer Stops at "Adjusting repository ... Failed!" — RPM-GPG-KEY-remi: import read failed]] — fixed in FOG 1.6 dev-branch builds after 2026-12-01
 - [[import-does-nothing-for-a-non-csv-file|Import Does Nothing for a File That Is Not CSV or JSON]] — fixed in FOG 1.6 dev-branch builds after 2026-11-30
 - [[export-import-missing-in-non-english-ui|Export and Import Menu Entries Missing When the UI Language Is Not English]] — fixed in FOG 1.6 dev-branch builds after 2026-11-30
+- [[network-pages-dhcp-engine-unknown|Network Pages Show "FOG does not know the DHCP engine of this server."]] — fixed in FOG 1.6 dev-branch builds after 2026-12-01
 - [[sudo-requiretty-blocks-web-helpers|Kernel Signing Fails — sudo: sorry, you must have a tty to run sudo]] — fixed in FOG 1.6 dev-branch builds after 2026-12-01
