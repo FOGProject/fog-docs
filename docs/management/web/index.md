@@ -17,6 +17,7 @@ Documentation related to how to use the web management ui.
 
 **Using the Interface**
 
+- [[sidebar-search|Searching from the Sidebar]]
 - [[filtering-lists|Filtering Lists]]
 - [[list-layout|Arranging Lists]]
 - [[saved-filters|Saved Filters]]
