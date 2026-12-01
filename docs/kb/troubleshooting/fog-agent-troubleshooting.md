@@ -265,7 +265,7 @@ treats it as `failed` and closes the task. On FOG 1.5, the legacy client
 often did not report the result before the shutdown. To fix it, map the code
 to `reboot_rerun` in the **Return Codes** table, for example
 `11641=reboot_rerun`. This needs a FOG 1.6 server with schema 492 or later,
-and fog-agent 0.1.37 or later. The agent then reboots the computer and runs
+and fog-agent 0.1.38 or later. The agent then reboots the computer and runs
 the snapin again, at most 5 times. See
 [[management/web/snapins#Installers that reboot mid-install|Installers that reboot mid-install]].
 On older versions, stop the installer from rebooting by itself. Return 3010
