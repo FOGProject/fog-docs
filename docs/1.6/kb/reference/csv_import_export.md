@@ -48,6 +48,7 @@ as CSV files from each object's **Import** / **Export** page — see
 
 - [Exporting](#exporting)
 - [JSON files](#json-files)
+- [Through the API](#through-the-api)
 - [Header row vs. positional](#header-row-vs-positional)
 - [General format rules](#general-format-rules)
 - [The associations column](#the-associations-column)
@@ -141,6 +142,54 @@ The import rules:
 The Import page takes only a CSV or JSON file: a `.csv` or `.json` name, or
 a CSV or JSON type from the browser. Any other file stops with
 `Only a CSV or JSON file can be imported.`
+
+---
+
+## Through the API
+
+>[!info] Applies to FOG 1.6 and later.
+
+A script can export and import through the REST API, with the same rules as
+the pages. [[1.6/kb/integrations/api#authentication|API authentication]]
+explains how to send a token.
+
+| Route | Needs | Does |
+|---|---|---|
+| `GET /fog/<class>/export` | `<class>.view` | Answers the JSON document that **JSON (All)** writes |
+| `POST /fog/<class>/import` | `<class>.create` | Imports a JSON document or a CSV from the request body |
+
+`<class>` is `host`, `group`, `image`, `snapin`, `printer`, `module`,
+`software`, `storagegroup`, `storagenode`, `user`, or `pxemenuoptions` for
+the iPXE menu. The iPXE menu checks `ipxe.view` and `ipxe.create`. Any other
+class answers `404`.
+
+```bash
+curl -H 'Authorization: Bearer yourtoken' \
+  https://fog.example.com/fog/host/export > hosts.json
+
+curl -H 'Authorization: Bearer yourtoken' \
+  -H 'Content-Type: application/json' \
+  --data-binary @hosts.json \
+  https://fog.example.com/fog/host/import
+```
+
+The export:
+
+- holds at most 10,000 rows. When more exist, the document has
+  `"truncated": true`, and the response has the header `X-FOG-Truncated: 1`.
+- never holds password hashes. On the Users page they are an opt-in.
+- holds only the rows a site-scoped role can see, the same rows as
+  `GET /fog/<class>/list`.
+
+The import:
+
+- reads the file from the request body, not from a form upload. Send
+  `Content-Type: application/json` for JSON or `Content-Type: text/csv` for
+  CSV. A CSV header row is detected, as on the page with the box unticked.
+- answers the same result as the Import page: `202` with `msg` or `warning`,
+  or `400`/`500` with `error`, each with a `title`.
+- of the iPXE menu is all or nothing, as on its page. See
+  [[kb/customization/ipxe#importing-the-boot-menu|Importing the boot menu]].
 
 ---
 
