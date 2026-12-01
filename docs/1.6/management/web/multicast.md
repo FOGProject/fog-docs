@@ -263,6 +263,29 @@ Use the page to find the host that holds up a session. A host that stays
 **Queued** has not booted into the task. A host that shows **Failed** stopped
 during the transfer.
 
+### Start a session now
+
+>[!info]
+>Applies to FOG 1.6 and later.
+
+A session waits until every expected host has joined, or until the maximum wait
+ends. When one host never boots, every other host waits for the full time. To
+start with the hosts that have joined, click **Start Now**, then confirm.
+
+- FOG cancels the task of each host that is still `Queued`. These hosts did
+  not boot into the task.
+- The session then waits only for the hosts that are left. When their
+  receivers connect, the transfer starts. This is usually within one refresh.
+- A host that boots after the start cannot join the session. Deploy it again
+  later.
+
+The button shows only while the session waits, and only for a user with the
+`task.task` permission. FOG refuses **Start Now** when no host has joined yet.
+
+>[!note]
+>A host that is `Checked In` but whose receiver never connects still holds the
+>start. The session then starts when the maximum wait ends, as before.
+
 To stop the session, click **Cancel session**, then confirm. This cancels the
 task of every host in the session. The button shows only for a user with the
 `task.task` permission. A user with `task.view` can open the page but cannot
