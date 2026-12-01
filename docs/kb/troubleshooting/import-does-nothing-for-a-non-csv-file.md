@@ -1,0 +1,48 @@
+---
+title: Import Does Nothing for a File That Is Not CSV or JSON
+aliases:
+    - Only a CSV or JSON file can be imported
+    - Import button does nothing
+description: Why an Import page showed no message for a file that is not CSV or JSON, and what FOG shows now
+context_id: import-does-nothing-for-a-non-csv-file
+tags:
+    - troubleshooting
+    - import
+---
+
+# Import Does Nothing for a File That Is Not CSV or JSON
+
+>[!info] FOG 1.6 and later
+>The fix is in FOG 1.6 dev-branch builds after 2026-11-30. It ships in FOG 1.6.1.
+
+## Symptom
+
+On an **Import** page, for example **Host Management → Import Hosts**, you
+pick a file and click **Import**. Nothing happens, and no message shows. The
+file is not a CSV or JSON file, for example a `.xlsx` or `.pdf` file.
+
+With the fix, the page shows this message instead:
+
+```
+Only a CSV or JSON file can be imported.
+```
+
+## Cause
+
+Earlier versions answered such a file with a redirect back to the Import
+page. The page sends the file in the background, so the browser sent the
+file again at each redirect until it gave up. No message reached the page.
+
+## Fix
+
+Update to a FOG version that has the fix. Then save the file as CSV, or use
+the JSON file that **JSON (All)** writes, and import it again.
+
+## Workaround on earlier versions
+
+Import only a file whose name ends in `.csv` or `.json`. In a spreadsheet
+program, use **Save As** and pick CSV.
+
+## See also
+
+- [[1.6/kb/reference/csv_import_export|CSV Import / Export]]

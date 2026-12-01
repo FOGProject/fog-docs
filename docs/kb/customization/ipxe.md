@@ -222,7 +222,43 @@ The file holds each item's settings and script, with these differences:
   otherwise. The file never holds the password or its hash. If FOG cannot
   read the passwords, every item shows `1`.
 
-The file name is `ipxe-menu-items-<date>.csv` or `.json`. Import of this file comes in a later FOG 1.6 update.
+The file name is `ipxe-menu-items-<date>.csv` or `.json`.
+
+## Importing the boot menu
+
+>[!info] Applies to FOG 1.6 and later.
+
+**iPXE Management → Import iPXE Menu Items** reads a file that **Export iPXE
+Menu Items** wrote, CSV or JSON. A CSV file must have its header row.
+
+The import is all or nothing. FOG checks the whole file before it writes
+anything:
+
+- Each row has a name, and no name is in the file twice.
+- Each `parent` is empty, or the name of a submenu. The submenu can be a row
+  in the same file or an item already on this server. The order of the rows
+  does not matter: FOG creates each submenu before the items inside it.
+- No submenu is inside itself, and no submenu is deeper than the limit.
+- Each script passes the same label and `goto` check as the edit page.
+
+If one row fails, FOG imports nothing. The message lists every row that
+failed, with its row number. Correct the file and import it again.
+
+An item whose name is already on this server is skipped. FOG never replaces
+an item, and the result lists each skipped name. To update an item, edit it
+on this server.
+
+The result also warns about these rows. They are imported:
+
+- A row with `haspassword` `1`. The file holds no password, so the item has
+  none here. Set the password on the item's edit page.
+- A row whose script holds an IP address or an `http://` or `https://` URL.
+  The address can point at the server that wrote the file.
+- A row that was the default item when this server already has one. FOG
+  keeps this server's default.
+
+The JSON `type` of an iPXE export is `ipxe`. FOG 1.6 builds before the
+import existed wrote `pxemenuoptions`, and the import reads both.
 
 ## Prelude for adding IPXE boot entries
 
