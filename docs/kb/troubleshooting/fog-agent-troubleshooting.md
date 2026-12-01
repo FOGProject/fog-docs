@@ -257,6 +257,21 @@ download only when the server sends no data for two minutes. On an older
 agent, make the snapin file smaller, for example an installer that
 downloads its own payload, or update the agent.
 
+**A snapin that reboots in the middle of an install is not run again after
+the reboot.** The snapin task is closed and the install stays half done. The
+installer exits with its own "reboot needed" code, for example 11641, 13010
+or -125071. That code is not in the snapin's **Return Codes** table, so FOG
+treats it as `failed` and closes the task. On FOG 1.5, the legacy client
+often did not report the result before the shutdown. To fix it, map the code
+to `reboot_rerun` in the **Return Codes** table, for example
+`11641=reboot_rerun`. This needs a FOG 1.6 server with schema 492 or later,
+and fog-agent 0.1.36 or later. The agent then reboots the computer and runs
+the snapin again, at most 5 times. See
+[[management/web/snapins#Installers that reboot mid-install|Installers that reboot mid-install]].
+On older versions, stop the installer from rebooting by itself. Return 3010
+from the script, so that FOG does the reboot. Or split the install into one
+snapin for each stage.
+
 **Snapin or update: "payload: the FOG server at ... sent no data for 2m0s".**
 Agent v0.1.36 and later show this line when a download starts and then the
 server stops sending. Check the network between the machine and the server,

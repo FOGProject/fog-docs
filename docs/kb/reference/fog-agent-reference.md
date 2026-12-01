@@ -168,6 +168,30 @@ is not sent again once the host reports it is joined.
 | Update probation | 15 minutes from the swap. One successful authenticated poll clears it; the deadline passing without one puts the previous binary back |
 | Release sync, on the server | `AGENTRELEASESYNCSLEEPTIME`, default 3600 seconds. A new release reaches a host at the first poll after the sync that sees it and the host's ring delay |
 
+## Snapin outcomes
+
+The agent runs a snapin and sends its exit code to `POST /agent/v1/result`.
+The server maps the code to a class with the snapin's **Return Codes** table.
+An empty table uses `0=success`, `1707=success`, `3010=reboot`, `1641=reboot`
+and `1618=retry`. A non-zero code that is not in the table is `failed`.
+
+| Class | What the agent does |
+|---|---|
+| `success` | Marks the task complete |
+| `reboot` | Marks the task complete. Hands a reboot to the reboot coordinator |
+| `reboot_rerun` | The server puts the task back in the queue. The agent reboots the computer, forced, with the usual warning to a signed-in user. It skips the rest of the snapin queue for that check-in. After the reboot, it runs the same task again |
+| `retry` | The server keeps the task in the queue. The agent tries it again at the next check-in |
+| `failed` | Marks the task failed |
+
+`reboot_rerun` needs a FOG 1.6 server with schema 492 or later, and fog-agent
+0.1.36 or later. One task runs again at most 5 times. The sixth `reboot_rerun`
+answer marks the task failed with "Reboot and run again limit (5) reached." in
+its details. The snapin task keeps the last exit code. The agent result audit
+log keeps the exit code of every run. An older agent runs the task again at its
+next check-in without a reboot, until the limit fails it. A Software entry
+ignores this class. See
+[[management/web/snapins#Installers that reboot mid-install|Installers that reboot mid-install]].
+
 ## What the agent sends
 
 The agent sends data to exactly one place: the FOG server the machine is
