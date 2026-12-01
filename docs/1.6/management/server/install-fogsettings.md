@@ -459,8 +459,11 @@ continues and tells you what to fix.
 | `DHCP_engine` | Preference | `isc` or `kea`. Leave blank to let FOG detect; it prefers Kea only where ISC is unavailable, and never switches an existing install |
 | `DHCP_service_name` | Record | The DHCP service name on your distribution |
 | `DHCP_router` | Preference | The router handed to DHCP clients, or empty. Holds the clean value only — the config writers emit the "no router" comment themselves |
-| `DHCP_dns_server_ip` | Preference | The DNS server handed to DHCP clients, same treatment |
+| `DHCP_dns_server_ip` | Preference | The DNS servers handed to DHCP clients, same treatment. From FOG 1.6.2, up to 4 addresses separated by commas |
 | `DHCP_range_start`, `DHCP_range_end` | Preference | The DHCP pool, set with `-s` and `-e`. Passing either also turns `DHCP_enabled` on |
+| `DHCP_lease_time` | Preference | The lease time in seconds, 300 to 2592000. Empty keeps the engine's default. FOG 1.6.2 and later, set on **Network Settings** |
+| `DHCP_ntp_servers` | Preference | Up to 4 IPv4 NTP servers handed to DHCP clients, separated by commas. FOG 1.6.2 and later |
+| `DHCP_domain_search` | Preference | Up to 6 DNS search domains handed to DHCP clients (option 119), separated by commas. FOG 1.6.2 and later |
 
 ### `DB_` — the database
 

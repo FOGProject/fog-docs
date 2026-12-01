@@ -180,15 +180,27 @@ The form shows only the fields that the DHCP engine on this server uses:
 |---|---|---|---|
 | DHCP range start and end (IPv4) | yes | yes | yes |
 | Router (IPv4) | yes | yes | yes |
-| DNS server for DHCP clients (IPv4) | yes | yes | yes |
+| DNS servers for DHCP clients (IPv4, up to 4) | yes | yes | yes |
+| Lease time | yes | yes | yes |
+| NTP servers (IPv4, up to 4) | yes | yes | yes |
+| DNS search domains (up to 6) | yes | yes | yes |
 | DHCPv6 range start and end | yes | yes | no |
 | DHCPv6 DNS servers | yes | yes | no |
 | Stateless DHCPv6 | yes | no | no |
+| SLAAC with the DHCPv6 range | yes | no | no |
 | IPv6 router advertisements | yes | no | no |
 | FOG DNS (dnsmasq) and Local domain | yes | no | no |
 
 With dnsmasq in proxy DHCP mode, FOG gives out no IPv4 addresses. So the
-IPv4 range, router and DNS fields do not show.
+IPv4 range, router, DNS, lease time, NTP and search domain fields do not show.
+
+Leave a field empty to keep the engine's own value. The lease time is in
+seconds, from 300 (5 minutes) to 2592000 (30 days). Empty keeps 6 hours for
+IPv4. On Kea and ISC DHCP, the longest lease a client can ask for is twice the
+lease time. The IPv6 range uses the same lease time.
+
+Each list is separated by commas, with no spaces, for example
+`192.168.1.1,192.168.1.2`. The search domains go to clients as DHCP option 119.
 
 The page cannot be used in these cases:
 
@@ -198,8 +210,10 @@ The page cannot be used in these cases:
 
 ### What the page checks
 
-Each field accepts only its own type: an IPv4 address, an IPv6 address, a list
-of IPv6 addresses, yes or no, or a domain name. The page refuses a value with a
+Each field accepts only its own type: an IPv4 address, a list of IPv4
+addresses, an IPv6 address, a list of IPv6 addresses, a number of seconds, yes
+or no, a domain name, or a list of domain names. A list must not repeat an
+entry. The page refuses a value with a
 quote, a space or another character that the field does not use. There is no
 free-text field.
 
@@ -213,8 +227,15 @@ The page also checks the values against each other:
 - Stateless DHCPv6 and an IPv6 range cannot be used together.
 - IPv6 router advertisements need an IPv6 range or stateless DHCPv6.
 - The local domain needs FOG DNS to be on.
-- On Kea, the page cannot clear an IPv6 range that is already set. Kea keeps
-  serving the old IPv6 pool. To stop it, turn off `kea-dhcp6` by hand.
+- SLAAC needs an IPv6 range and IPv6 router advertisements. It cannot be used
+  with stateless DHCPv6.
+
+On Kea, clearing the IPv6 range stops and disables `kea-dhcp6`, and moves its
+configuration to `<file>.<timestamp>`. FOG does this only when it wrote that
+file itself: the file carries `"generated-by": "FOG"`. A `kea-dhcp6`
+configuration that you wrote is left as it is. A file that an installer before
+FOG 1.6.2 wrote has no marker. Save an IPv6 range once, or run the installer, to
+add it.
 
 If a value fails, the page saves nothing. It marks each field that failed.
 
