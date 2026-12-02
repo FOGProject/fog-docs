@@ -53,11 +53,11 @@ registers itself a second time.
 
 ## What the machine reports
 
-iPXE can read four values straight out of SMBIOS, with no custom iPXE build,
-and sends all four with every boot request alongside the MAC list it has
-always sent. FOS reads the same four with `dmidecode` during a hardware
-inventory, so a value seen at boot and a value stored from an inventory are
-the same bytes.
+iPXE reads these values straight out of SMBIOS, with no custom iPXE build,
+and sends them with every boot request alongside the MAC list it has always
+sent. FOS reads the first four with `dmidecode` during a hardware inventory,
+so a value seen at boot and a value stored from an inventory are the same
+bytes. The memory serials are recorded at boot.
 
 | Field | iPXE variable | SMBIOS source | Typical usefulness |
 |---|---|---|---|
@@ -65,11 +65,28 @@ the same bytes.
 | `sysserial` | `${serial}` | System serial number (type 1) | Good on tier-one hardware, often a placeholder on white-box |
 | `mbserial` | `${board-serial}` | Baseboard serial number (type 2) | Unique on Asus, HP, Lenovo, Surface; `none` on VMware and QEMU |
 | `caseasset` | `${asset}` | Chassis asset tag (type 3) | Only what someone typed into firmware, so blank unless your organisation sets it |
+| `memserials` | `${smbios/0.17.24.0}` to `${smbios/7.17.24.0}` | Memory device serial numbers (type 17), one per slot | Programmed at manufacture, so usually real; placeholders on empty slots and some soldered memory |
 
 >[!warning] `caseasset` is the *chassis* asset tag
 >It is SMBIOS type 3, which is what iPXE's `${asset}` reads - not the
 >baseboard asset tag FOS stores as `mbasset`. On plenty of hardware the
 >chassis tag is set and the board tag is empty.
+
+### Memory serials
+
+From the December 11, 2026 stable release, iPXE also sends the serial number
+of the first eight memory slots (SMBIOS type 17, one structure per slot). FOG
+does not store the serials themselves. It drops the placeholders, sorts the
+rest, and stores one **fingerprint** of the set: a 40-character code in the
+`iMemSerials` column of the `inventory` table. The fingerprint matches only
+when the machine reports the same set of modules. Add, remove or replace a
+module and the fingerprint stops matching. The other fields or the MAC then
+identify the host, and that boot records the new fingerprint.
+
+The boot log shows the raw serials behind a fingerprint (see
+[[kb/reference/host-identity#Reading the log|Reading the log]]), so you can
+see which value to add to `FOG_HOST_IDENTIFY_SMBIOS_IGNORE` if your hardware
+reports one shared serial.
 
 These are the same values exposed to the boot menu as iPXE variables; see
 [[ipxe-menu-variables|iPXE menu variables]] if you want to branch a menu on
@@ -85,7 +102,7 @@ find it by firmware.
 FOG 1.6 fills the gap at boot:
 
 - If the host has **no inventory row**, the boot path creates one carrying
-  just the four identity fields.
+  just the identity fields.
 - If the row exists but a field is **empty**, boot fills it.
 - Boot **never overwrites** a serial or asset tag that FOS stored. FOS's
   `dmidecode` is the authority for those. Where the stored value and what
@@ -94,6 +111,9 @@ FOG 1.6 fills the gap at boot:
 - The system UUID keeps its long-standing rule: a well-formed UUID that
   differs from the stored one replaces it, which is how a motherboard swap is
   absorbed. A malformed or absent UUID leaves the stored value alone.
+- The memory fingerprint follows the UUID rule: a changed fingerprint
+  replaces the stored one, which is how a memory upgrade is absorbed. A
+  machine with no usable memory serial leaves the stored value alone.
 
 So a CSV-imported host becomes findable by firmware after its **first PXE
 boot**, not after its first full inventory.
@@ -127,7 +147,8 @@ is:
   `System Serial Number`, `Base Board Serial Number`, `Chassis Serial Number`,
   `Chassis Asset Tag`, `Asset Tag`, `No Asset Tag`, `No Asset Information`,
   `Asset-1234567890` (a firmware default chassis asset tag; ignored from the
-  December 11, 2026 stable release), and a handful of specific junk UUIDs seen in the wild;
+  December 11, 2026 stable release), `NO DIMM` (an empty memory slot; from
+  the same release), and a handful of specific junk UUIDs seen in the wild;
 - **a value in your own list**, the setting
   `FOG_HOST_IDENTIFY_SMBIOS_IGNORE` (FOG Settings → General Settings), one
   value per line, compared case-insensitively. Use it for a default your
@@ -145,7 +166,8 @@ What survives is compared against the `inventory` table:
 1. **One point per field that matches, compared field to field.** A serial
    that matches is only a match *in the same column*. A system serial that
    happens to equal some other host's board serial scores nothing.
-2. **At least one of the UUID, system serial or board serial must match**
+2. **At least one of the UUID, system serial, board serial or memory
+   fingerprint must match**
    before the asset tag counts at all.
 3. **The chassis asset tag breaks ties but cannot win alone.** It is the one
    value a person sets by hand, which makes it the right tiebreaker for
@@ -154,7 +176,12 @@ What survives is compared against the `inventory` table:
    tag breaks a tie only when one stored host holds it. A tag that two or
    more hosts hold, such as a company name typed into every machine, scores
    nothing.
-4. **The winner must hold the top score alone.** If two hosts tie, the
+4. **The memory fingerprint scores like a serial.** It is one value for the
+   whole set of modules, so it scores one point and can identify a host by
+   itself. Each memory serial is checked against the placeholder list and
+   your own list before the fingerprint is built, so an empty-slot value
+   never counts.
+5. **The winner must hold the top score alone.** If two hosts tie, the
    firmware has no opinion and says so. It does not pick one.
 
 Worked examples:
