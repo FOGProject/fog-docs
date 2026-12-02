@@ -225,12 +225,17 @@ no **Networks** field.
 A NAT or a proxy between the clients and the FOG server hides the client
 address, so FOG sees the NAT address.
 
->[!warning] Some items run only on the client.
->An item whose script only boots FOS with kernel arguments, or chains to an
->outside URL, makes no request that the FOG server can refuse. A limit hides
->such an item, but a client that runs its own iPXE script can still boot it.
->Put a [[#Menu passwords|menu password]] on it, or do the work through a
->FOG task, which the server checks.
+>[!warning] A limit protects the item, not the boot files.
+>A client on another network never receives a limited item's script, and
+>the server refuses every request that the item makes. But the FOS kernel,
+>its init and memtest are public files that any PXE client can download. A
+>client that runs its own iPXE script can boot FOS with any kernel argument,
+>for example `mode=onlydebug`, without your menu. A
+>[[#Menu passwords|menu password]] does not change this either.
+>
+>So do not rely on a menu item alone for work that must not run on a
+>network. Do the work through a FOG task or registration: the server checks
+>those, and refuses them from another network.
 
 ## Checking a menu item's labels
 
