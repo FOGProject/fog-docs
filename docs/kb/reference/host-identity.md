@@ -126,7 +126,8 @@ is:
   `To be filled by O.E.M.`, `To Be Set By OEM`, `Enter Serial`,
   `System Serial Number`, `Base Board Serial Number`, `Chassis Serial Number`,
   `Chassis Asset Tag`, `Asset Tag`, `No Asset Tag`, `No Asset Information`,
-  and a handful of specific junk UUIDs seen in the wild;
+  `Asset-1234567890` (a firmware default chassis asset tag; ignored from the
+  December 11, 2026 stable release), and a handful of specific junk UUIDs seen in the wild;
 - **one character repeated**, after dashes, slashes and spaces are removed.
   This is what catches `0`, `000000000`, `FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF`
   and Dell's `/0000000/` form without anyone having to enumerate them.
