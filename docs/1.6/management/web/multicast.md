@@ -249,6 +249,13 @@ the lowest percent of the hosts that are `In-Progress`. Failed and canceled
 hosts are not counted. Below the bar, FOG shows how many hosts are complete, and
 the average speed of the hosts that receive data.
 
+The speed is the image data that a host writes to its disk each minute, after
+decompression, for example `13.11 GB/min`. It is the average since the host
+started the current partition. It is not the compressed data on the network. The unit is KB, MB or GB, in powers of 1000. A version that
+shows no unit, such as `13.11/min`, has the fault that
+[[imaging-speed-shows-no-unit|Imaging Speed Shows a Number With No Unit]]
+describes.
+
 The table has one row for each host in the session. A host that was canceled
 out of the session, for example by **Start Now**, stays in the table as
 `Cancelled`:
@@ -258,7 +265,7 @@ out of the session, for example by **Start Now**, stays in the table as
 | Host | The host name. A task whose host was deleted shows its MAC address. |
 | State | The task state, as Active Tasks shows it: `Queued`, `Checked In`, `In-Progress`, `Complete`, `Failed`, or `Cancelled`. |
 | Progress | The percent of the image that the host has written. |
-| Speed | The transfer rate that the host reports. |
+| Speed | The data that the host writes to its disk each minute, with its unit. |
 | Data | The data copied, of the total. |
 
 Use the page to find the host that holds up a session. A host that stays
