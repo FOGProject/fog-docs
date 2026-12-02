@@ -84,6 +84,10 @@ when the machine reports the same set of modules. Add, remove or replace a
 module and the fingerprint stops matching. The other fields or the MAC then
 identify the host, and that boot records the new fingerprint.
 
+The FOG Agent reports the same serials when it enrolls, so a host that the
+agent enrolls has the fingerprint too. A memory change never blocks an agent
+that is already enrolled.
+
 The boot log shows the raw serials behind a fingerprint (see
 [[kb/reference/host-identity#Reading the log|Reading the log]]), so you can
 see which value to add to `FOG_HOST_IDENTIFY_SMBIOS_IGNORE` if your hardware
@@ -182,6 +186,11 @@ What survives is compared against the `inventory` table:
    itself. Each memory serial is checked against the placeholder list and
    your own list before the fingerprint is built, so an empty-slot value
    never counts.
+
+   The fingerprint scores nothing for a host whose stored system serial or
+   board serial differs from the one the machine reports. Memory modules
+   move between machines, and a fingerprint alone must not make a new
+   machine take over the host its modules came from.
 5. **The winner must hold the top score alone.** If two hosts tie, the
    firmware has no opinion and says so. It does not pick one.
 
