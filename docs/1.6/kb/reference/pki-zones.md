@@ -164,7 +164,7 @@ the following:
 - `PKI_client_cert_dir` defaults to `/opt/fog/pki/client`. That folder holds
   only the `.srvprivate.key` and `.srvpublic.crt` links. Set another folder with
   `-c`/`--ssl-path`.
-- Schema step 506 changes the storage node SSL path in the web UI. A node that
+- The database update changes the storage node SSL path in the web UI. A node that
   uses the old default, `/opt/fog/snapins/ssl`, gets `/opt/fog/pki/client`. A
   path you set stays as you set it.
 - A node whose certificate does not match its key gets a warning. The
