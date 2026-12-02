@@ -43,3 +43,4 @@ or github issues to report the problem and get help.
 - [[network-pages-dhcp-engine-unknown|Network Pages Show "FOG does not know the DHCP engine of this server."]] — fixed in FOG 1.6 dev-branch builds after 2026-12-01
 - [[sudo-requiretty-blocks-web-helpers|Kernel Signing Fails — sudo: sorry, you must have a tty to run sudo]] — fixed in FOG 1.6 dev-branch builds after 2026-12-01
 - [[schema-step-applied-from-different-code|Installer Shows "WARNING: schema step N in this database was applied from different code"]] — FOG 1.6 dev-branch builds after 2026-12-02
+- [[save-succeeds-but-change-does-not-stick|A Save Reports Success, but the Change Does Not Stick]] — fault log line in FOG 1.6 dev-branch builds after 2026-12-02
