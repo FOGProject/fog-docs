@@ -395,8 +395,9 @@ Each request and each refusal writes a row to the audit log.
 
 >[!info] Applies to FOG 1.6.2 and later
 
-**Network → DNS Names** shows the names this server answers to. The page is
-read-only. It needs the `settings.view` permission.
+**Network → DNS Names** shows the names this server answers to. Viewing the
+page needs the `settings.view` permission. Adding or removing a name needs the
+`network.dns` permission (see [Add or remove a server name](#add-or-remove-a-server-name)).
 
 The **DNS Names** table shows what the installer configured:
 
@@ -419,9 +420,9 @@ more names than the table above, for example `fogserver` and `fog-server`.
 
 A name or address that the certificate does not carry gets a **not in the
 certificate** badge. A browser or a FOG client that uses that name gets a
-certificate warning. To add the name to the certificate, run the installer
-again with `--extra-server-name`. The installer then issues a new web
-certificate with the name. Two limits apply:
+certificate warning. To add the name to the certificate, add it on this page
+(below), or run the installer again with `--extra-server-name`. Either way,
+FOG issues a new web certificate with the name. Two limits apply:
 
 - An ACME or other external certificate is not changed. Issue it again with
   the new name yourself.
@@ -436,6 +437,60 @@ name such as `*.example.com` covers one label, for example `fog.example.com`.
 If the page says **The certificate names are not available: nothing answered
 HTTPS on this server**, the web server did not answer HTTPS on this server's
 own port 443.
+
+### Add or remove a server name
+
+>[!info] Applies to FOG 1.6.2 and later
+
+An administrator with the `network.dns` permission can add an extra server
+name on this page, without running the installer. FOG adds the name to the web
+certificate and to the web server's aliases. A name has no address family, so
+it works for IPv4 and IPv6. Point the name at this server in your DNS (an `A`
+record, an `AAAA` record, or both).
+
+To add a name:
+
+- Open **Network → DNS Names**.
+- In **Add a Server Name**, type the name, for example `fog.example.com`.
+- Click **Add**.
+
+The page stores the request, and the FOGNetworkServices service applies it
+within about a minute. The **Recent name requests** table shows the result.
+When the state is **Applied**, the certificate and the web server carry the
+name.
+
+The page refuses a name in these cases:
+
+- The name is not a valid host name, is an IP address, or is longer than 253
+  characters.
+- The name is a wildcard such as `*.example.com`. Add each name.
+- The server already has the name.
+- FOG's Web CA does not permit the name. The message lists the domains the CA
+  permits. Use a name under one of them. A name in a different domain needs a
+  new Web CA, and only the installer can create one.
+- FOG does not issue this server's web certificate, for example an ACME
+  certificate. Add the name to that certificate instead.
+
+**Names Added Here** lists the names added on this page. Click **Remove**
+beside a name to remove it. FOG removes only a name that was added on this
+page. The server name, the names
+`fogserver` and `fog-server`, and the names given to the installer cannot be
+removed here.
+
+#### Where each name lives
+
+| Name | Saved in | How to remove it |
+|---|---|---|
+| Added on this page | `/opt/fog/.fognetwork` (`NET_extra_server_names`) | The **Remove** button on this page |
+| Given to the installer (`--extra-server-name`) | `/opt/fog/.fogsettings` (`PKI_san_dns_names`) | Run the installer with a new `--extra-server-name` list |
+
+Each install or update uses both lists. So a later update keeps a name that
+was added on this page. Running the installer with a different
+`--extra-server-name` list does **not** remove a name added on this page. Use
+the **Remove** button for that name.
+
+If the change fails, FOG puts the previous certificate and web server
+configuration back. The request then shows **Failed** with the reason.
 
 ## Network Settings
 
