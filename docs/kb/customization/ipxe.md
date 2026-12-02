@@ -173,6 +173,65 @@ Each try is in the audit log: `ipxemenu.unlocked` for a right password and
 `ipxemenu.rejected` for a refused one. A change to a password is
 `ipxemenu.password.set` or `ipxemenu.password.cleared`.
 
+## Menu items for one network
+
+>[!info] Applies to FOG 1.6.2 and later.
+
+A menu item or a submenu can show on some networks only. For example, a
+"Full Diagnostics" item can show to clients on the IT network and nowhere
+else. A network is a DHCP scope from **Network → DHCP Scopes**. See
+[[management/web/network#DHCP Scopes|DHCP Scopes]].
+
+To limit an item:
+
+1. In **iPXE Management**, open the menu item.
+2. In **Networks**, select one or more scopes. Leave it empty to show the
+   item on every network.
+3. Click **Update**.
+
+The **Networks** column of the iPXE menu list shows each item's networks,
+or **All**.
+
+FOG matches the address that the client's iPXE request comes from:
+
+| Client address | What the client sees |
+| --- | --- |
+| In a selected scope | The item, as before. |
+| In another scope, or in no scope (the Primary network) | No item. |
+| IPv6 | No item: scopes are IPv4. |
+
+The FOG server also refuses a limited item when a client on another network
+asks for it by name, for example with a PIN, a quick image, a key
+registration or the Advanced menu. Hiding the item is not the control: the refusal is. The rule
+applies to registered and unregistered hosts.
+
+If the FOG server cannot read the limits, the menu shows **Boot from hard
+disk** (`fog.local`) only, and the server refuses every by-name request.
+
+A disabled scope still limits its items. Disabling the scope does not show
+its items on every network.
+
+The default choice of the menu does not change. If the default item is not
+shown to a client, the countdown boots from the hard disk (`fog.local`).
+
+The **Networks** of the menu item of a
+[[management/web/registration-profiles#A profile for each network|registration profile]]
+come from the profile. The field is read-only on that item.
+
+**Clone** copies the networks with the item, so the copy is limited too. Set
+the networks on the edit page after you create an item: the create page has
+no **Networks** field.
+
+A NAT or a proxy between the clients and the FOG server hides the client
+address, so FOG sees the NAT address.
+
+>[!warning] Some items run only on the client.
+>An item whose script only boots FOS with kernel arguments, or chains to an
+>outside URL, makes no request that the FOG server can refuse. A limit hides
+>such an item, but a client that runs its own iPXE script can still boot it.
+>Put a [[#Menu passwords|menu password]] on it, or do the work through a
+>FOG task, which the server checks.
+
 ## Checking a menu item's labels
 
 >[!info] Applies to FOG 1.6 and later.
