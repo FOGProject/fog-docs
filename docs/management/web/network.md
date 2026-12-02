@@ -6,8 +6,10 @@ aliases:
     - DHCP Leases
     - Reservations
     - DHCP Scopes
+    - VLANs
+    - DNS Names
     - Network Settings
-description: The Network menu in the web UI, with the Services, DHCP Leases, Reservations, DHCP Scopes and Settings pages for the DHCP, DNS and router advertisement services that FOG manages
+description: The Network menu in the web UI, with the Services, DHCP Leases, Reservations, DHCP Scopes, VLANs, DNS Names and Settings pages for the DHCP, DNS and router advertisement services that FOG manages
 context_id: network-menu
 tags:
     - 1_6-changes
@@ -24,8 +26,8 @@ tags:
 >The Network menu is new in FOG 1.6.2. FOG 1.5 has no Network menu and no
 >equivalent.
 
-The **Network** menu holds five pages: **Services**, **DHCP Leases**,
-**Reservations**, **DHCP Scopes** and **Settings**. Earlier 1.6 builds had these pages under **FOG Configuration**.
+The **Network** menu holds seven pages: **Services**, **DHCP Leases**,
+**Reservations**, **DHCP Scopes**, **VLANs**, **DNS Names** and **Settings**. Earlier 1.6 builds had these pages under **FOG Configuration**.
 The old links redirect to the new pages. The same permissions as before decide
 who can open them.
 
@@ -314,6 +316,126 @@ refused, and the earlier scope is kept.
 
 The next run of the installer reads `/opt/fog/.fogscopes`, so it keeps your
 scopes.
+
+## VLANs
+
+>[!info] Applies to FOG 1.6.2 and later
+
+**Network → VLANs** adds an 802.1Q VLAN interface to this server, so FOG can
+serve an imaging network that reaches the server as a tagged VLAN. FOG only
+adds an interface. It never changes or removes an interface that it did not
+make.
+
+To see the page, and to add, confirm or remove a VLAN, you need the
+`network.vlan` permission. Give it only to administrators who may change the
+server's network.
+
+FOG makes a VLAN with netplan or with NetworkManager. On any other system,
+for example ifupdown, the page says that VLANs are not supported and shows no
+**Add** button.
+
+### Add a VLAN
+
+Click **Add VLAN**. Choose the parent interface, enter the VLAN ID (1 to
+4094) and the server's address on that VLAN in CIDR form, for example
+`172.30.0.2/24`. FOG sets an address only. It sets no gateway, no DNS server
+and no default route on the VLAN.
+
+Read the warnings in the dialog before you click **Apply**:
+
+- The switch port of the parent interface must carry this VLAN tagged.
+- The switch port's untagged (native) VLAN must stay the same. If it changes,
+  the server's existing traffic stops.
+- Add a VLAN only on a port you trust: a device on the VLAN can reach the
+  server.
+- A DHCP scope on this subnet starts to serve on the new interface.
+- The dialog shows the address you are connected from. If the new subnet
+  contains that address, the server's replies to you can leave through the
+  new VLAN, and your session can drop. Confirm from a computer on another
+  subnet.
+
+### Confirm the change
+
+The FOGNetworkServices service makes the change and then waits for you. The
+row shows **Waiting for confirmation** and a countdown. Click **Confirm** before
+the countdown ends.
+
+If you do not confirm, the server undoes the change by itself. This protects
+you when a change cuts you off: you cannot confirm, so the change rolls back.
+The time to confirm is the `FOG_VLAN_CONFIRM_SECONDS` setting, 120 seconds by
+default (60 to 600). A server that restarts before you confirm also undoes the
+change.
+
+### Remove a VLAN
+
+You can remove only a confirmed VLAN that FOG made. Click **Remove**, then type
+the interface name, for example `enp0s8.30`, to enable the button. A removal
+waits for **Confirm** in the same way as an add.
+
+FOG refuses a removal in these cases:
+
+- The interface carries the server's default route.
+- Your own request arrived on that interface.
+- The server cannot read its default route, or the IPv4 address your request
+  arrived on. Connect over IPv4 to remove a VLAN.
+
+### What the page checks
+
+The page refuses an add, with a message, when:
+
+- the VLAN interface already exists, or the parent is itself a VLAN;
+- the address is the network or broadcast address of its subnet;
+- the subnet overlaps a network on a local interface, a DHCP scope, or another
+  VLAN that FOG made;
+- another VLAN change is not finished yet.
+
+Each request and each refusal writes a row to the audit log.
+
+## DNS Names
+
+>[!info] Applies to FOG 1.6.2 and later
+
+**Network → DNS Names** shows the names this server answers to. The page is
+read-only. It needs the `settings.view` permission.
+
+The **DNS Names** table shows what the installer configured:
+
+| Row | Where it comes from |
+|---|---|
+| **Server name** | The server's host name (`NET_hostname`). |
+| **Aliases** | The extra names (`PKI_san_dns_names`), from `--extra-server-name` or the installer's prompt. |
+| **IPv4 addresses** | The addresses in the web server and the certificate (`PKI_san_ip_addresses`). |
+| **IPv6 addresses** | The same list, when it holds an IPv6 address. The row shows only then. |
+
+The installer uses these names for the web server's aliases and for the
+names in the web certificate. The page reads a copy that the installer
+writes to `/opt/fog/.fognetwork`. If the page says **Run the FOG installer
+once to show these names**, the copy is not there yet. Run the installer once.
+
+The **Certificate Names** table shows the names in the certificate that this
+server serves over HTTPS. The page reads the certificate as a browser does, so
+it shows an ACME or other external certificate too. The certificate can carry
+more names than the table above, for example `fogserver` and `fog-server`.
+
+A name or address that the certificate does not carry gets a **not in the
+certificate** badge. A browser or a FOG client that uses that name gets a
+certificate warning. To add the name to the certificate, run the installer
+again with `--extra-server-name`. The installer then issues a new web
+certificate with the name. Two limits apply:
+
+- An ACME or other external certificate is not changed. Issue it again with
+  the new name yourself.
+- FOG's own Web CA permits only the names it was created with. If the new
+  name is outside them, the installer prints a warning, and clients do not
+  trust the certificate. The warning tells you how to create the CA again.
+
+An address is compared only with the
+certificate's IP addresses, and a name only with its DNS names. A wildcard
+name such as `*.example.com` covers one label, for example `fog.example.com`.
+
+If the page says **The certificate names are not available: nothing answered
+HTTPS on this server**, the web server did not answer HTTPS on this server's
+own port 443.
 
 ## Network Settings
 
