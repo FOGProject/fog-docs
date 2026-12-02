@@ -42,6 +42,19 @@ The **Network Interfaces** table lists each interface with its MAC address,
 its state (up or down), and its IPv4 and IPv6 addresses with the prefix length.
 A **FOG interface** badge marks the interface that the installer configured.
 
+From FOG 1.6.2, the table also shows the link facts that Linux reports for
+each interface:
+
+| Column | Meaning |
+|---|---|
+| Link | The operational state: **Up**, **Down**, **Lower layer down** (no cable or no carrier), **Dormant** or **Not present**. |
+| Speed | The negotiated speed, for example "1000 Mb/s". |
+| Duplex | `full` or `half`. |
+
+A value that Linux does not report shows **Unknown**. That is normal for a
+virtual interface, such as a bridge, a VLAN interface or a VM's virtual NIC, and
+for an interface with no link.
+
 >[!info] Applies to FOG 1.6.2 and later
 
 When FOG manages DHCPv4 or DHCPv6, the page checks the interface that DHCP is
@@ -288,6 +301,28 @@ has an IPv4 address, except the FOG interface.
 | DNS | Optional, 1 to 4 IPv4 addresses, comma separated. Empty sends the Primary network's DNS servers. |
 | Lease time | Optional, 300 to 2592000 seconds. Empty uses the Primary network's lease time. |
 | Registration profile | Optional. The [[management/web/registration-profiles#A profile for each network|registration profile]] for unregistered clients on this subnet. FOG then refuses that profile on other subnets. |
+
+### Counts for each network
+
+>[!info] Applies to FOG 1.6.2 and later
+
+Four columns show what is on each network. The Primary network has a row for
+IPv4 and, when a DHCPv6 range is set, a row for IPv6.
+
+| Column | Counts |
+|---|---|
+| Hosts | Registered hosts whose last known address is in the network. |
+| Leases | Active DHCP leases in the network. |
+| Pool | Leased addresses inside the range, out of the range size. An IPv6 row shows the count only. |
+| Tasks | Queued and running tasks of the hosts in **Hosts**. |
+
+A host counts in the first network that holds its address: Primary IPv4,
+Primary IPv6, then the scopes in list order. The page uses the same test that
+picks a client's scope at boot. **Hosts** and **Tasks** count only the hosts
+that you are allowed to see. The last known address is the one the host last
+reported. A host that has not reported an address counts nowhere. FOG stores at
+most 25 characters of that address, so a longer IPv6 address is not counted
+(see FOGProject/fogproject#2359).
 
 An iPXE menu item can be limited to some scopes. The **Limited menu
 entries** column shows how many items each scope limits. See
