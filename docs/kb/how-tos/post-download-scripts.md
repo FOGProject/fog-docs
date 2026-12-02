@@ -79,6 +79,23 @@ group that opted in, the central group's `fog.postdownload` replaces the local
 one. A group that did not opt in keeps its own scripts. See
 [[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
 
+> [!note]
+> This applies to FOG 1.6 and later.
+
+The editor keeps the earlier versions of each script. Every save, create,
+delete and restore records a version. The **History** button opens a card that
+lists the versions and compares one with the editor. **Restore this version**
+writes it back. FOG keeps the newest 50 versions of each script in each
+storage group. See
+[[management/web/post-download-scripts-editor#Script history|Script history]].
+
+> [!warning]
+> The history keeps a full copy of every version in the FOG database and in
+> every database backup. A password that you remove from a script stays in the
+> history until you delete those versions or the retention setting ages them
+> out. Keep credentials out of these scripts. A version that is already in a
+> backup stays there.
+
 ## Variables available to your script
 
 FOS exports a number of variables you can branch on. The commonly used ones

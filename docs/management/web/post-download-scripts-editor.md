@@ -82,8 +82,8 @@ If no group can be edited, the page shows an error. Pick a central group on
 
 | Permission | Lets a user |
 |---|---|
-| `postdownload.view` | open the page, read each script, and run **Check** |
-| `postdownload.edit` | save, create and delete scripts |
+| `postdownload.view` | open the page, read each script, run **Check**, and open **History** |
+| `postdownload.edit` | save, create and delete scripts, restore a version, and delete history |
 
 [[management/web/storage-sync|Storage Sync]] has its own permissions,
 `syncpath.view` and `syncpath.edit`. Both edit permissions are equal to
@@ -105,5 +105,66 @@ user with `*` has them until you grant them on a role. See
 - **Delete:** removes the script from the master node of the chosen storage group. You cannot delete
   an entry file. A deleted script stays on the other nodes, because the copy
   never deletes a file there.
+- **History:** opens the History card for the open script. See
+  [[#Script history|Script history]].
 
 A script can be 256 KB at most.
+
+## Script history
+
+FOG keeps the earlier versions of each script. Use the history to see what
+changed, who changed it, and to go back to an earlier version.
+
+> [!warning]
+> The history keeps a full copy of every version in the FOG database. Each
+> database backup holds those copies too. A password that you remove from a
+> script stays in the history until you delete those versions or the
+> retention setting ages them out. Keep credentials out of these scripts.
+> A version that is already in a backup stays in that backup.
+
+What FOG records:
+
+- Every save, create, delete and restore records a version. The version holds
+  the user, the time and the full text of the script.
+- The first save of a script that has no history also records the file as it
+  was before that save. The card labels it "Before the first recorded save".
+- The history is per script and per storage group. The same script name in
+  another group has its own history.
+- FOG keeps the newest 50 versions of each script in each group. It removes
+  the older versions.
+
+To use the history:
+
+- Click **History** next to **Save**. The History card opens under the editor.
+- Select a version in the list. The card shows a line comparison of that
+  version with the text in the editor.
+- Click **Restore this version** to write the selected version back to the
+  master node of the storage group. The restore uses the same conflict check as
+  **Save**. If someone saved the script after you opened it, FOG refuses the
+  restore. FOG records the restore as a new version and in the audit log.
+  Unsaved changes in the editor are lost.
+- Click **Close** to close the card.
+
+A user with `postdownload.view` can open the History card and read the
+versions. A user needs `postdownload.edit` to restore or delete a version.
+
+### Delete history
+
+To remove a secret from the history, delete the versions that hold it. Both
+buttons ask you to confirm. You cannot undo a delete. They need
+`postdownload.edit`.
+
+- **Delete this version** deletes the selected version.
+- **Delete all history** deletes every version of the open script in the
+  chosen storage group.
+
+FOG writes an audit record before it deletes. If FOG cannot write the audit
+record, it does not delete the history. The audit record names the versions
+and a short hash of each. It never holds the script text.
+
+### Keep history for a limited time
+
+The setting `FOG_STORAGESCRIPT_HISTORY_RETENTION_DAYS` is in **Logging
+Settings**. It sets how many days FOG keeps a version. The normal retention
+sweep removes the older versions. The default is `0`, which keeps versions
+forever. The 50-version limit applies in addition to this setting.
