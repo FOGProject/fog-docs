@@ -28,6 +28,16 @@ tags:
     3. Scalability 
 - Also see the [[kb/index|Knowledge Base]] for tutorials.
  
+## Storage Sync (1.6)
+
+>[!info] FOG 1.6 and later
+>This section applies to FOG 1.6 and later.
+
+The post-download and post-init script folders are copied between storage
+groups and to the storage nodes by the FOGSyncReplicator service. The
+**Storage Sync** menu controls which groups take part. See
+[[management/web/storage-sync|Storage Sync]].
+
 ## Adding a Storage Node
 
 - Definition: Storage Nodes provide extra [NFS/FTP storage space](http://www.fogproject.org/wiki/index.php?title=InstallationModes) which increases available throughput and redundancy within a network. They do not provide PXE, TFTP, or DHCP services at secondary sites. To enable additional PXE and TFTP services at secondary sites see this section: [Including multiple PXE / TFTP servers](#including-multiple-pxe--tftp-servers) 

@@ -72,12 +72,12 @@ To add your own script:
 
 ## Edit the scripts from the web UI
 
-On FOG 1.6 dev-branch builds after 2026-12-02, the **Post-download Scripts**
-menu edits these files, and the image replicator copies them from one storage
-group to every storage node. The copy replaces `fog.postdownload` on every
-node with the master's copy. See
-[[management/web/post-download-scripts-editor|Post-download Scripts Editor]] before
-you upgrade a site that has different scripts on different nodes.
+On FOG 1.6 and later, the **Post-download Scripts** menu edits these files.
+[[management/web/storage-sync|Storage Sync]] copies them to other storage
+groups and to the storage nodes. Cross-group copy is opt-in per group. On a
+group that opted in, the central group's `fog.postdownload` replaces the local
+one. A group that did not opt in keeps its own scripts. See
+[[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
 
 ## Variables available to your script
 
