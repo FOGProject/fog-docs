@@ -270,6 +270,7 @@ has an IPv4 address, except the FOG interface.
 | Router | Optional. Inside the subnet and outside the range. |
 | DNS | Optional, 1 to 4 IPv4 addresses, comma separated. Empty sends the Primary network's DNS servers. |
 | Lease time | Optional, 300 to 2592000 seconds. Empty uses the Primary network's lease time. |
+| Registration profile | Optional. The [[management/web/registration-profiles#A profile for each network|registration profile]] for unregistered clients on this subnet. FOG then refuses that profile on other subnets. |
 
 The page refuses a scope that overlaps the Primary network or another scope. It
 refuses a Relay scope whose subnet is on a local interface, because that
