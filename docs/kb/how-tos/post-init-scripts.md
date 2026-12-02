@@ -19,6 +19,13 @@ every task**, before the task does any work. The script lives on your storage
 node, not inside the init. So you can change how FOS behaves without building
 a custom init, and a FOG or FOS update never overwrites your change.
 
+
+> [!note]
+> On FOG 1.6 dev-branch builds after 2026-12-02, the **Post-download
+> Scripts** menu also edits the post-init scripts, and the image replicator
+> copies them to every storage node. See
+> [[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
+
 ## Which customization do you need?
 
 Use the first row that does the job. Each row down is more work to keep

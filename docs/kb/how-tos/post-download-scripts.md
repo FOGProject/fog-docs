@@ -70,6 +70,15 @@ To add your own script:
 > your script — but keeping it executable does no harm. Make sure the files are
 > readable by the FOG/apache user so FOS can pull them over NFS.
 
+## Edit the scripts from the web UI
+
+On FOG 1.6 dev-branch builds after 2026-12-02, the **Post-download Scripts**
+menu edits these files, and the image replicator copies them from one storage
+group to every storage node. The copy replaces `fog.postdownload` on every
+node with the master's copy. See
+[[management/web/post-download-scripts-editor|Post-download Scripts Editor]] before
+you upgrade a site that has different scripts on different nodes.
+
 ## Variables available to your script
 
 FOS exports a number of variables you can branch on. The commonly used ones
