@@ -330,7 +330,10 @@ is limited to that scope.
 A Direct IPv6 scope needs an interface that already has an IPv6 address in the
 /64. FOG sends that address as the boot server to the scope's clients. A Relay
 IPv6 scope sends the FOG server's Primary IPv6 address, which the client
-reaches through its router.
+reaches through its router. Set the relay (for example `ipv6 dhcp relay
+destination` on the router) to send to that same address: the FOG server's
+address in the /64 of the DHCPv6 range. With a Relay IPv6 scope, Kea listens for
+relayed requests on that address.
 
 The router of each IPv6 network must send its own router advertisements. With
 dnsmasq and router advertisements turned on, FOG also advertises on the
