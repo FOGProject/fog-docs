@@ -97,6 +97,29 @@ An init (FOS) older than the 1.6.1 release cannot report for these tasks. The ru
 
 To refuse imaging for machines that are not registered, see [[1.6/management/fos/using-fog-boot-menu#Requiring registration before imaging|Requiring registration before imaging]]. For the report view, see [[1.6/management/web/reports#Unregistered machines in the Imaging Report|Unregistered machines in the Imaging Report]].
 
+### Change Shutdown after deploy on a running task
+
+>[!info]
+>Applies to FOG 1.6 and later. The host must boot FOS from the 1.6.2 release, or from Latest.
+
+You can change what a host does at the end of a deploy or a capture while the task runs.
+
+1. In **Active Tasks**, select one or more tasks.
+2. Click **Shutdown After Deploy** or **Reboot After Deploy**.
+
+FOG changes only the selected deploy and capture tasks that are `Queued`, `Checked In`, or `In Progress`. It leaves other tasks as they are. The message says how many tasks changed. The buttons show only for a user with the `task.task` permission. FOG refuses the change when the selection holds a task type that the user may not start, and it then changes no task.
+
+FOS reads the new value when the host finishes the task. Some sources always shut the host down, and this change does not override them:
+
+-   `shutdown=1` in the task type's kernel arguments
+-   `shutdown=1` in the host's kernel arguments
+-   `shutdown=1` in the `FOG_KERNEL_ARGS` setting
+-   a boot menu item that adds `shutdown=1`
+
+An older FOS ignores the change and uses the value that the task had when the host booted. A task that started before the server update also keeps that value.
+
+For a multicast session, use the switch on the session page. See [[1.6/management/web/multicast#Change Shutdown after deploy|Change Shutdown after deploy]].
+
 ## Advanced Tasks
 
 The advanced Tasks in FOG include everything that is not a simple capture, simple deploy or mutlicast deploy.
