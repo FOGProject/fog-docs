@@ -76,7 +76,7 @@ decides the operation:
 
 | What FOG finds in AD | Operation | What you must do |
 |---|---|---|
-| An account with the host's name | **Rebind** to that existing account | Inspect it and confirm it (below) |
+| An account with the host's name | **Rebind** to that existing account | After a Deploy task: nothing. Without a Deploy task: inspect it and confirm it (below) |
 | No account with the host's name | **Create** a new account | Keep **Allow Computer Account Creation** on |
 | The computer has a different name, and no account has the new name | **Rename** the computer's current account | Nothing. This applies only without a Deploy task |
 
@@ -90,7 +90,19 @@ exists, the operation stops with `rejoin_create_not_permitted`.
 
 ### Inspect and confirm an existing account
 
-FOG never rebinds to an existing account that you did not confirm.
+After a Deploy task, FOG rebinds to the account with the host's name
+without a confirmation. The Deploy is your decision about that computer.
+AD still decides whether the join account may reuse the existing account
+(see `NERR_AccountReuseBlockedByPolicy` under
+[[management/web/ad-rejoin-placement#Troubleshooting|Troubleshooting]]).
+FOG writes an audit entry of type `host.directory.rebind_unconfirmed` with
+the account's GUID, SID and DN each time.
+
+> [!note]
+> FOG 1.6.1 and earlier asked for a confirmation after a Deploy task too.
+
+Without a Deploy task, for example with Confirm Retry, FOG rebinds only to
+an account that you confirmed:
 
 1. Expand **Target computer account**.
 2. Click **Inspect target candidate**. FOG reads AD and shows the
@@ -100,6 +112,9 @@ FOG never rebinds to an existing account that you did not confirm.
    handoff is approved.
 4. Select the confirmation checkbox under the details.
 5. Click **Update**.
+
+The tab then shows the account under **Confirmed account**. The checkbox
+always shows clear, because each confirmation is a new action.
 
 The inspection is a POST request and needs the `host.edit` permission. A
 user who can only view the host cannot run it. If FOG finds no account, it
@@ -290,7 +305,7 @@ historical)**.
 | Reason | Meaning | What to do |
 |---|---|---|
 | `rejoin_name_invalid` | The host name breaks the name rule | Rename the host in FOG |
-| `rejoin_target_confirmation_required` | An account with the host's name exists, and you did not confirm it | Inspect and confirm it |
+| `rejoin_target_confirmation_required` | An account with the host's name exists, you did not confirm it, and no Deploy task started the rebind | Inspect and confirm it, or deploy again |
 | `rejoin_create_not_permitted` | No account exists, and creation is off | Turn on **Allow Computer Account Creation**, or create and confirm the account |
 | `rejoin_lookup_failed` | FOG could not read AD, or the directory connection is not set | Check the `FOG_DIRECTORY_*` settings and the bind account |
 | `rejoin_directory_unconfigured` | `FOG_DIRECTORY_LDAP_URI` is not a valid `ldap://` or `ldaps://` URI | Fix the URI |
@@ -328,6 +343,25 @@ host. The most common are these:
 | `directory_task_expired` | The Deploy task completed more than 24 hours ago |
 | `directory_task_unknown` | FOG cannot tell whether the Deploy task applies, for example because the computer has not booted since it completed |
 | `directory_observation_required` | The agent must send a new observation first |
+| `directory_membership_unknown` | The computer is not in a domain, but FOG has no workgroup report for it. The agent sends one at its next facts collection |
+| `directory_role_unsupported` | The computer is not a workstation or a member server |
+| `directory_dc_unreachable` | The computer cannot reach the domain controller on TCP port 445. Check DNS and the firewall |
+| `directory_domain_mismatch` | The computer is in a different domain from the host's **Domain Name** |
+| `directory_secure_channel_unknown` | The secure channel check gave no answer. A domain-joined image whose computer account does not exist causes this. Capture the image out of the domain, or create the account |
+| `directory_observation_unknown` | FOG 1.6.1 and earlier: one of the five reasons above. A later server names which one |
+
+When the join itself fails, the agent log shows the Windows error. The most
+likely one after a Deploy is `NERR_AccountReuseBlockedByPolicy` (2732). The
+account with the host's name exists, and domain policy blocks the join account
+from reusing it (Microsoft KB5020276). List the join account in the Group
+Policy setting **Domain controller: Allow computer account re-use during
+domain join**, or delete the old account and let FOG create a new one.
+
+> [!warning]
+> Do not use a Domain Admin as the join account. Windows lets a Domain
+> Admin reuse any computer account, so a wrong host name in FOG can take
+> over another computer's account. Use a delegated account that may only
+> create and join computer objects in your computer OUs.
 | `identity_not_matched` | The computer's SMBIOS and MAC values do not match the host |
 | `directory_placement_target_protected` | An OU move that may have run still holds the same account. Clear the OU placement review first |
 
