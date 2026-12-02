@@ -128,6 +128,12 @@ is:
   `Chassis Asset Tag`, `Asset Tag`, `No Asset Tag`, `No Asset Information`,
   `Asset-1234567890` (a firmware default chassis asset tag; ignored from the
   December 11, 2026 stable release), and a handful of specific junk UUIDs seen in the wild;
+- **a value in your own list**, the setting
+  `FOG_HOST_IDENTIFY_SMBIOS_IGNORE` (FOG Settings → General Settings), one
+  value per line, compared case-insensitively. Use it for a default your
+  hardware reports that the list above does not have. It takes effect on the
+  next boot or agent check-in. Available from the December 11, 2026 stable
+  release;
 - **one character repeated**, after dashes, slashes and spaces are removed.
   This is what catches `0`, `000000000`, `FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF`
   and Dell's `/0000000/` form without anyone having to enumerate them.
@@ -144,7 +150,10 @@ What survives is compared against the `inventory` table:
 3. **The chassis asset tag breaks ties but cannot win alone.** It is the one
    value a person sets by hand, which makes it the right tiebreaker for
    machines whose other three fields are all placeholders - and the wrong
-   thing to trust on its own.
+   thing to trust on its own. From the December 11, 2026 stable release, the
+   tag breaks a tie only when one stored host holds it. A tag that two or
+   more hosts hold, such as a company name typed into every machine, scores
+   nothing.
 4. **The winner must hold the top score alone.** If two hosts tie, the
    firmware has no opinion and says so. It does not pick one.
 
@@ -155,6 +164,7 @@ Worked examples:
 | UUID `aaaa1111-…`, serial `SER-11` | Host A: same UUID, same serial. Host B: same UUID, no serial | **Host A** - 2 points beats 1 |
 | UUID `aaaa1111-…` only | Host A and Host B: both hold that UUID | **No opinion** - a tie is not an answer |
 | Asset tag `TAG-1` only | Host A: that asset tag, nothing else | **No opinion** - the asset tag cannot win by itself |
+| UUID `aaaa1111-…`, asset tag `ACME` | Host A and Host B: both hold that UUID. Host A and Host C: both hold `ACME` | **No opinion** - two hosts hold the tag, so it cannot break the tie |
 | System serial `SAME` | Host A: `SAME` in its *board* serial column | **No opinion** - fields are compared to their own kind |
 | UUID `FFFFFFFF-FFFF-…`, board serial `ABC1234` | Host A: that board serial | **Host A** - the junk UUID was discarded before the search, so only the board serial was in play |
 
@@ -277,7 +287,8 @@ your own log said your hardware is trustworthy. The procedure:
 3. **Look for the failure shape first.** The thing that would hurt is *one
    host id appearing as the SMBIOS answer for many different machines*. That
    means a placeholder value got past the filters on that model, and it is the
-   exact 2018 failure. Count them:
+   exact 2018 failure. Add that value to `FOG_HOST_IDENTIFY_SMBIOS_IGNORE`.
+   Count them:
 
    ```bash
    grep 'FOG host identity (' <error log> \
