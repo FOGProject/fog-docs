@@ -270,7 +270,9 @@ out of the session, for example by **Start Now**, stays in the table as
 
 Use the page to find the host that holds up a session. A host that stays
 **Queued** has not booted into the task. A host that shows **Failed** stopped
-during the transfer.
+with an error. A failed host leaves the session, so the other hosts do not wait
+for it. For example, a host can fail the
+[[disk-health-check|disk health check]] before the transfer starts.
 
 ### Start a session now
 
