@@ -444,16 +444,23 @@ drivers as the KS kernel.
 
 ### Updating the Kernel
 
-It is possible to update your client kernel from within the UI of FOG.
-To do this perform the following steps:
+You can update the client kernel from the FOG web UI. Do these steps:
 
--   Log into the FOG Management UI.
--   Go to **Other Information**
--   Select **Kernel Updates**
--   Select the Kernel you would like to download, typically the newest
-    kernels are on the top of the list.
--   Click the download icon
--   Select a file name for your kernel, to make it the default kernel leave the name as **bzImage**
-       * *!!! tip
-	    If you set it to a different name, you can set a host to use t in the [[1.6/management/web/hosts#Kernel|Kernel]]
--   Click the **Next** Button
+-   Log in to the FOG web UI.
+-   Go to **FOG Configuration**.
+-   Select **Kernel Update**. The **Available downloads** tab lists the
+    releases. The newest releases are at the top.
+-   Find the release and architecture that you want. Click **Download** in
+    the **Action** column of that row.
+    You can also select the row, then click **Download** under the table.
+-   Set the file name for the kernel. To make it the default kernel, keep
+    the name **bzImage**.
+
+    > [!tip]
+    > If you set a different name, you can set a host to use it in the
+    > [[1.6/management/web/hosts#Kernel|Kernel]] field.
+
+-   Click **Download** in the **Confirm Download** window.
+
+The **Initrd Update** page works the same way. Its default file name is
+**init.xz**.
