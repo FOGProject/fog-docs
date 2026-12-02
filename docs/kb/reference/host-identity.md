@@ -55,9 +55,10 @@ registers itself a second time.
 
 iPXE reads these values straight out of SMBIOS, with no custom iPXE build,
 and sends them with every boot request alongside the MAC list it has always
-sent. FOS reads the first four with `dmidecode` during a hardware inventory,
-so a value seen at boot and a value stored from an inventory are the same
-bytes. The memory serials are recorded at boot.
+sent. FOS reads the same values during registration and a hardware
+inventory, so a value seen at boot and a value stored from an inventory are
+the same bytes. FOS reads the memory serials from the raw SMBIOS structures,
+as iPXE does, so both see the same set of modules.
 
 | Field | iPXE variable | SMBIOS source | Typical usefulness |
 |---|---|---|---|
