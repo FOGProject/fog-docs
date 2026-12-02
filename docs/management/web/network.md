@@ -6,10 +6,11 @@ aliases:
     - DHCP Leases
     - Reservations
     - DHCP Scopes
+    - Routing and Relay
     - VLANs
     - DNS Names
     - Network Settings
-description: The Network menu in the web UI, with the Services, DHCP Leases, Reservations, DHCP Scopes, VLANs, DNS Names and Settings pages for the DHCP, DNS and router advertisement services that FOG manages
+description: The Network menu in the web UI, with the Services, DHCP Leases, Reservations, DHCP Scopes, Routing and Relay, VLANs, DNS Names and Settings pages for the DHCP, DNS and router advertisement services that FOG manages
 context_id: network-menu
 tags:
     - 1_6-changes
@@ -26,8 +27,8 @@ tags:
 >The Network menu is new in FOG 1.6.2. FOG 1.5 has no Network menu and no
 >equivalent.
 
-The **Network** menu holds seven pages: **Services**, **DHCP Leases**,
-**Reservations**, **DHCP Scopes**, **VLANs**, **DNS Names** and **Settings**. Earlier 1.6 builds had these pages under **FOG Configuration**.
+The **Network** menu holds eight pages: **Services**, **DHCP Leases**,
+**Reservations**, **DHCP Scopes**, **Routing and Relay**, **VLANs**, **DNS Names** and **Settings**. Earlier 1.6 builds had these pages under **FOG Configuration**.
 The old links redirect to the new pages. The same permissions as before decide
 who can open them.
 
@@ -316,6 +317,77 @@ refused, and the earlier scope is kept.
 
 The next run of the installer reads `/opt/fog/.fogscopes`, so it keeps your
 scopes.
+
+## Routing and Relay
+
+**Routing and Relay** helps you check that a routed network can get DHCP from
+FOG through a relay. The page is read-only. Anyone who can open **DHCP Scopes**
+can open it.
+
+A relay (an `ip helper-address` on a router) sends the client's DHCP request to
+FOG as a unicast packet. The packet carries the router's address on the client
+network (the giaddr). FOG picks the **Relay** scope that holds that address and
+sends the offer back to it. So three things must work: the router must forward
+the request, FOG must serve the scope, and FOG must have a route back.
+
+### Relay scopes
+
+The **Relay scopes** table has one row for each **Relay** scope. A **Direct**
+scope is not listed. If there is no Relay scope, the page links to
+**DHCP Scopes**.
+
+| Column | What it shows |
+|---|---|
+| **Scope** | The name and the subnet. |
+| **Service state** | The state from **DHCP Scopes**: **Pending**, **Applied**, **Failed**, or **Disabled**. |
+| **Return route** | The interface and gateway that the offer leaves by, for example `eth0 via 10.0.0.1`, or `eth1 (connected)`. FOG looks up the route to the scope's **Router**. If the scope has no router, it looks up the route to the scope's subnet. |
+| **Leases** | The number of current leases inside the subnet, and the newest one. |
+| **Result** | **No problem found**, or **Problem** with a list of what is wrong. |
+
+The page reports these problems, each with its fix:
+
+- FOG does not serve DHCP on this server, so it does not serve relay scopes.
+- Nothing listens on UDP port 67, so the DHCP service is not running.
+- The scope is disabled, or the service failed to apply it.
+- The server has no route back to the scope router or the scope network.
+- The return route uses an interface that is down.
+
+The page cannot see the router or the server's firewall. So **No problem
+found** does not prove that relayed DHCP works. If clients still get no
+address, check the helper address on the router, and check that the firewall
+allows UDP port 67.
+
+**No route** means the offer cannot go back to the relay. **Cannot read
+routes** means the page could not read the routing table. It does not mean
+that the route is missing.
+
+A scope with no leases shows a hint: no client has received an address from
+it yet. A new scope has no leases until a client boots, so this is not a
+problem. If clients do boot and still get no address, check the router's
+helper address.
+
+### Router settings
+
+This card gives the relay address to set on each router interface that faces
+a client network. The address is the FOG server's IPv4 address. The card shows
+examples for Cisco IOS, Juniper, and Linux `isc-dhcp-relay`. The FOG server's
+firewall must allow UDP port 67 from the relay. The installer opens that port
+when FOG serves DHCP.
+
+### Another DHCP server
+
+Use this card when a DHCP server that is not FOG, for example Windows DHCP,
+answers the clients of a routed network. When FOG does not serve DHCP, the card
+is highlighted.
+
+- **Option 66** (TFTP server) is the FOG server's IPv4 address.
+- **Option 67** (boot file) depends on the client architecture and on the
+  server's Secure Boot and boot delay settings. When FOG does not serve DHCP,
+  the installer lists the option 67 file for each architecture in its settings
+  summary, before the install starts.
+
+[[1.6/installation/network-setup/dhcp-server-settings|DHCP server settings]]
+shows how to set the options on Windows DHCP and other servers.
 
 ## VLANs
 
