@@ -460,7 +460,17 @@ You can update the client kernel from the FOG web UI. Do these steps:
     > If you set a different name, you can set a host to use it in the
     > [[1.6/management/web/hosts#Kernel|Kernel]] field.
 
+-   Keep **Also download the matching initrd from this release** selected
+    to update the initrd too. FOG uses the initrd from the same release and
+    architecture. Its default name is **init.xz**. Clear the option to
+    download the kernel only.
 -   Click **Download** in the **Confirm Download** window.
 
-The **Initrd Update** page works the same way. Its default file name is
-**init.xz**.
+FOG downloads and checks every file before it installs any of them. If a
+download fails, FOG installs nothing, and your current files stay in place.
+Before FOG replaces a file, it copies the old file to the `backup`
+directory.
+
+The **Initrd Update** page works the same way. Its option downloads the
+matching kernel. If a release has no matching file, the window says so and
+downloads one file only.
