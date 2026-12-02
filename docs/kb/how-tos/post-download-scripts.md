@@ -229,19 +229,35 @@ and keep the imaging networks separate from user networks where you can.
     [[post-download-example-scripts|Post Download Example Scripts]]. These are
     community examples, not scripts the FOG developers maintain.
 
-A minimal skeleton that only acts on one image looks like this:
+A minimal skeleton that only acts on one image looks like this. It finds the
+Windows partition by its contents, not by its number. A name such as
+`${hd}2` is wrong on NVMe and eMMC disks, where the partition is
+`/dev/nvme0n1p2`, and the Windows partition is not always number 2.
 
 ```bash
 #!/bin/bash
 # /images/postdownloadscripts/example.sh
-case "$img" in
-    win11-lab)
-        # mount the deployed Windows partition and do something
-        mount /dev/${hd#/dev/}2 /mnt 2>/dev/null
-        # ... your changes here ...
-        umount /mnt 2>/dev/null
-        ;;
-esac
+[[ $img != win11-lab ]] && return 0
+mnt=/ntfs-example
+mkdir -p "$mnt"
+# Find the deployed Windows partition. getPartitions sets $parts,
+# and fsTypeSetting sets $fstype. Both come from FOS.
+for disk in $disks; do
+    getPartitions "$disk"
+    for part in $parts; do
+        fsTypeSetting "$part"
+        [[ $fstype != ntfs ]] && continue
+        ntfs-3g -o remove_hiberfile,rw "$part" "$mnt" >/dev/null 2>&1 || continue
+        if [[ -d $mnt/Windows/System32 ]]; then
+            # ... your changes here, for example:
+            # cp /images/postdownloadscripts/files/SetupComplete.cmd "$mnt/Windows/Setup/Scripts/"
+            umount "$mnt"
+            return 0
+        fi
+        umount "$mnt"
+    done
+done
+echo " * example.sh: no Windows partition found"
 ```
 
 ## Rules that prevent a failed task
