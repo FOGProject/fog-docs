@@ -202,9 +202,21 @@ delete one, you need the `settings.edit` permission.
 | Kea | yes | yes, with a DHCPv6 range |
 | ISC DHCP | yes, outside the DHCP range | no |
 
-The page refuses an address that is outside the subnet of the FOG interface,
-the network or broadcast address, the FOG server's address, or the router. An
-IPv6 address must be in the /64 of the DHCPv6 range. Two reservations cannot
+An IPv4 reservation can be in the subnet of the FOG interface or in the subnet
+of an enabled [[#DHCP Scopes|DHCP scope]]. The address decides which: the
+**Network** column shows **Primary**, the scope's name, or **None** when no
+subnet holds the address any more, for example after its scope was deleted.
+FOG writes each reservation into the part of the DHCP configuration that serves
+its subnet, so a client on a scope gets the scope's router and DNS servers.
+
+The page refuses an IPv4 address that is outside both the subnet of the FOG
+interface and every enabled scope. In the subnet that holds it, the page also
+refuses the network or broadcast address, the FOG server's address, and the
+router (the scope's **Router** for a scope address). On ISC DHCP, an address
+inside the scope's range is refused, and the message names the scope and its
+range. A reservation in a scope that is disabled or deleted is not applied. It
+shows **Failed** until the scope is back. An IPv6 address must be in the /64 of
+the DHCPv6 range. Two reservations cannot
 share a client or an address. With dnsmasq in proxy DHCP mode, nothing can be
 reserved.
 
@@ -295,7 +307,8 @@ set the scope's **Router** to the FOG server's address on that interface.
 ### Engines and limits
 
 All three engines serve scopes: ISC DHCP, Kea and dnsmasq. With dnsmasq in proxy
-DHCP mode, no scope can be saved. Reservations work in the Primary network only.
+DHCP mode, no scope can be saved. A [[#Reservations|reservation]] can use an
+address in a scope's subnet.
 
 On ISC DHCP, a Direct scope's interface is added to `INTERFACESv4` in
 `/etc/default/isc-dhcp-server`. FOG writes the line
