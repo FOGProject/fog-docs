@@ -5,8 +5,9 @@ aliases:
     - Network Services
     - DHCP Leases
     - Reservations
+    - DHCP Scopes
     - Network Settings
-description: The Network menu in the web UI, with the Services, DHCP Leases, Reservations and Settings pages for the DHCP, DNS and router advertisement services that FOG manages
+description: The Network menu in the web UI, with the Services, DHCP Leases, Reservations, DHCP Scopes and Settings pages for the DHCP, DNS and router advertisement services that FOG manages
 context_id: network-menu
 tags:
     - 1_6-changes
@@ -23,8 +24,8 @@ tags:
 >The Network menu is new in FOG 1.6.2. FOG 1.5 has no Network menu and no
 >equivalent.
 
-The **Network** menu holds four pages: **Services**, **DHCP Leases**, **Reservations** and
-**Settings**. Earlier 1.6 builds had these pages under **FOG Configuration**.
+The **Network** menu holds five pages: **Services**, **DHCP Leases**,
+**Reservations**, **DHCP Scopes** and **Settings**. Earlier 1.6 builds had these pages under **FOG Configuration**.
 The old links redirect to the new pages. The same permissions as before decide
 who can open them.
 
@@ -233,6 +234,81 @@ restart the DHCP service.
 The next run of the installer reads `/opt/fog/.fogreservations`, so it keeps
 your reservations. The service refuses to apply if a user other than root owns
 the file or can write to it, as it does for `/opt/fog/.fognetwork`.
+
+## DHCP Scopes
+
+>[!info] Applies to FOG 1.6.2 and later
+
+**Network → DHCP Scopes** lets FOG-managed DHCP serve more IPv4 networks than
+the network of the FOG interface. A **scope** is one more subnet with its own
+address range. The page opens with the `settings.view` permission. To add,
+edit, enable, disable or delete a scope, you need `settings.edit`.
+
+The first row is the **Primary** network: the subnet of the FOG interface, from
+**Network → Settings**. You change it on that page, not here.
+
+A scope is one of two kinds:
+
+| Kind | When to use it | How the DHCP server finds the scope |
+|---|---|---|
+| Relay | A routed network. A DHCP relay (for example `ip helper-address` on the router or switch) forwards the client's request to the FOG server. | By the relay address in the request. |
+| Direct | A network on a local interface of the FOG server that already exists, for example a VLAN interface `eno1.20` with the address `10.0.20.1/24`. | By the interface the request arrives on. |
+
+FOG never creates, changes or deletes a network interface. Make a VLAN
+interface with your distribution's own tools first. Then choose it as the
+interface of a Direct scope. The **Interface** list shows each interface that
+has an IPv4 address, except the FOG interface.
+
+### The fields of a scope
+
+| Field | Rule |
+|---|---|
+| Name | Required, up to 64 characters, unique. |
+| VLAN | Optional, 1 to 4094. A label only: FOG does not tag traffic. |
+| Network and prefix | The network address and its prefix length, 8 to 30. For example `10.0.20.0` and `24`. |
+| Range start and end | Inside the subnet. Not the network or broadcast address. |
+| Router | Optional. Inside the subnet and outside the range. |
+| DNS | Optional, 1 to 4 IPv4 addresses, comma separated. Empty sends the Primary network's DNS servers. |
+| Lease time | Optional, 300 to 2592000 seconds. Empty uses the Primary network's lease time. |
+
+The page refuses a scope that overlaps the Primary network or another scope. It
+refuses a Relay scope whose subnet is on a local interface, because that
+network is Direct. A Direct scope's interface address must be inside the
+subnet, outside the range, and not the router. NTP servers and domain search
+come from **Network → Settings** for every scope.
+
+### Booting from a scope
+
+Every scope sends the FOG server address (the address of the FOG interface) as
+the boot server. So a client on a scope must be able to reach that address. On
+a routed network this is normal. On a Direct network that has no other router,
+set the scope's **Router** to the FOG server's address on that interface.
+
+### Engines and limits
+
+All three engines serve scopes: ISC DHCP, Kea and dnsmasq. With dnsmasq in proxy
+DHCP mode, no scope can be saved. Reservations work in the Primary network only.
+
+On ISC DHCP, a Direct scope's interface is added to `INTERFACESv4` in
+`/etc/default/isc-dhcp-server`. FOG writes the line
+`# FOG DHCP scope interfaces: ...` above it, so that it removes only the
+interfaces it added when you delete a scope. An interface you listed yourself
+stays. An empty `INTERFACESv4` (all interfaces) is left alone. Before FOG
+changes the file, it keeps a copy as `/etc/default/isc-dhcp-server.fogscopes`.
+
+### What happens when you save a scope
+
+The web server never writes a DHCP file. On each pass, the FOGNetworkServices
+service checks every enabled scope again against the current settings and the
+current interfaces. It writes `/opt/fog/.fogscopes` only if the result differs
+from the file, keeps the old file as `/opt/fog/.fogscopes.bak`, and runs the
+installer's own DHCP steps. If they fail, it puts back the old file and runs
+them again. Each scope shows **Pending**, **Applied** or **Failed** with a
+message, as a reservation does. A scope that overlaps one saved before it is
+refused, and the earlier scope is kept.
+
+The next run of the installer reads `/opt/fog/.fogscopes`, so it keeps your
+scopes.
 
 ## Network Settings
 
