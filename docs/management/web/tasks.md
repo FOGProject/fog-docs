@@ -105,6 +105,10 @@ The advanced Tasks in FOG include everything that is not a simple capture, simpl
 
 Debug mode boots the linux image to a bash prompt and allows the user to issue all commands by hand.
 
+A Debug task does not need an assigned image. It does not image the disk. Use it to troubleshoot a host that has no image yet, for example a host that you created by hand because registration found no disk.
+
+*Capture - Unicast (Debug)* and *Send - Unicast (Debug)* (shown as *Capture - Debug* and *Deploy - Debug* in the task list) need an assigned image. On a host with no image, they stop with `Assigned image is invalid`.
+
 ### Capture - Unicast (Debug)
 
 Does the same thing that debug mode does, with the exception that the environment is setup to capture the image. To start the imaging process just type:
