@@ -24,6 +24,7 @@ or github issues to report the problem and get help.
 - [[database-schema-update|Database Schema Updates]] — differs between FOG 1.5 and 1.6
 - [[primary-mac-address-issues|Primary Mac Address Issues]] — differs between FOG 1.5 and 1.6
 - [[software-installs-and-uninstalls-repeatedly|Software Installs and Uninstalls on Every Check]] — FOG 1.6 and later
+- [[winget-cached-install-fails-0x8a150004|Cached WinGet Install Fails with 0x8A150004]] — fixed in FOG 1.6 dev-branch builds after 2026-12-02
 - [[failed-install-leaves-no-status-row|A Failed Install Leaves No Status Row]] — fixed in FOG 1.6 dev-branch builds after 2026-12-01
 - [[cron-schedule-runs-at-the-wrong-time|Cron Schedule Runs at the Wrong Time]] — FOG 1.6 and later
 - [[secure-boot-dhcp-ipv6-router-advertisement|Secure Boot Client Stops on the Wrong NIC or Waits for DHCP]] — FOG 1.6 and later
