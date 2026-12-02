@@ -205,8 +205,8 @@ PKI_web_external_root_cert=''
 PKI_web_trust_chain='/opt/fog/pki/web/ca/.fogWebCAchain.pem'
 PKI_web_vhost_cert='/opt/fog/pki/web/leaf/.webLeaf.pem'
 PKI_web_vhost_key='/opt/fog/pki/web/leaf/.webLeaf.key'
-PKI_client_encrypt_cert='/opt/fog/pki/client/.srvpublic.crt'
-PKI_client_encrypt_key='/opt/fog/pki/client/.srvprivate.key'
+PKI_client_encrypt_cert='/opt/fog/pki/client/leaf/.srvpublic.crt'
+PKI_client_encrypt_key='/opt/fog/pki/client/leaf/.srvprivate.key'
 PKI_sb_ca_cert='/opt/fog/pki/secureboot/ca/.fogSBCA.pem'
 PKI_sb_codesign_cert='/opt/fog/pki/secureboot/leaf/sign.pem'
 PKI_sb_codesign_key='/opt/fog/pki/secureboot/leaf/sign.key'
@@ -561,8 +561,9 @@ marker in the file:
 >[!info] Applies to FOG 1.6 and later
 >The installer rewrites `PKI_root_ca_cert`, `PKI_root_ca_key`,
 >`PKI_client_cert_dir`, `PKI_client_encrypt_cert` and `PKI_client_encrypt_key`
->on upgrade when they still name `/opt/fog/snapins/ssl`. A path you set to
->somewhere else stays as you set it.
+>on upgrade when they still name `/opt/fog/snapins/ssl`. The root CA goes to
+>`pki/root/ca/`, and the client keypair to `pki/client/leaf/`. A path you set
+>to somewhere else stays as you set it.
 
 >[!note] The client-encryption keys are new, and their names are not free
 >These were internal variables until 1.6, which made the client zone the only one
