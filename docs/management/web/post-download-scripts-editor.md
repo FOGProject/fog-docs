@@ -154,6 +154,14 @@ To remove a secret from the history, delete the versions that hold it. Both
 buttons ask you to confirm. You cannot undo a delete. They need
 `postdownload.edit`.
 
+Do the steps in this order:
+
+- Remove the secret from the script, and select **Save**.
+- Then delete the versions that hold the secret.
+
+If you delete all history first, the next save records the file as it was
+before that save. That copy still holds the secret.
+
 - **Delete this version** deletes the selected version.
 - **Delete all history** deletes every version of the open script in the
   chosen storage group.
