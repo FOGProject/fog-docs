@@ -208,19 +208,25 @@ inside the SSL directory. Ask the **old** server which it is:
 test -d /opt/fog/pki && echo "post-PKI layout" || echo "pre-PKI layout"
 ```
 
-| | Pre-PKI (FOG 1.5.x, and 1.6 before the zone split) | Post-PKI (current 1.6 and dev-branch) |
-|---|---|---|
-| Root CA certificate | `/opt/fog/snapins/ssl/CA/.fogCA.pem` | `/opt/fog/snapins/ssl/CA/.fogCA.pem` — unchanged |
-| Root CA **private key** | `/opt/fog/snapins/ssl/CA/.fogCA.key` | `/opt/fog/pki/root/ca/.fogCA.key` |
-| Client-communication keypair | `/opt/fog/snapins/ssl/.srvprivate.key` + `.srvpublic.crt` | same |
-| Web certificate | signed by the root directly | its own zone, `/opt/fog/pki/web/` |
-| Secure Boot material | `/opt/fog/secureboot/` where it exists at all | `/opt/fog/pki/secureboot/` |
-| **What you copy** | `/opt/fog/snapins/ssl` (plus `/opt/fog/secureboot` if present) | `/opt/fog/snapins/ssl` **and** `/opt/fog/pki` |
+| | Pre-PKI (FOG 1.5.x, and 1.6 before the zone split) | Post-PKI, certificate still in the snapin folder | Current 1.6 and dev-branch (PKI tree only) |
+|---|---|---|---|
+| Root CA certificate | `/opt/fog/snapins/ssl/CA/.fogCA.pem` | `/opt/fog/snapins/ssl/CA/.fogCA.pem` | `/opt/fog/pki/root/ca/.fogCA.pem` |
+| Root CA **private key** | `/opt/fog/snapins/ssl/CA/.fogCA.key` | `/opt/fog/pki/root/ca/.fogCA.key` | `/opt/fog/pki/root/ca/.fogCA.key` |
+| Client-communication keypair | `/opt/fog/snapins/ssl/.srvprivate.key` + `.srvpublic.crt` | same | `/opt/fog/pki/client/leaf/`, with links in `/opt/fog/pki/client/` |
+| Web certificate | signed by the root directly | its own zone, `/opt/fog/pki/web/` | its own zone, `/opt/fog/pki/web/` |
+| Secure Boot material | `/opt/fog/secureboot/` where it exists at all | `/opt/fog/pki/secureboot/` | `/opt/fog/pki/secureboot/` |
+| **What you copy** | `/opt/fog/snapins/ssl` (plus `/opt/fog/secureboot` if present) | `/opt/fog/snapins/ssl` **and** `/opt/fog/pki` | `/opt/fog/pki` only |
 
-The certificate stayed put on purpose — it is the file fog-client pinned, and
-relocating a *public* certificate buys nothing. It is the private key that
-moved out of the web-readable SSL directory, and that move is the entire
-reason a post-PKI server needs a second path copied.
+>[!info] Applies to FOG 1.6 and later
+>The third column is the layout after FOG moved the per-server SSL material
+>out of the snapin folder (FOGProject/fogproject#2336). The PKI tree is
+>`/etc/fog/pki`. `/opt/fog/pki` is a symlink to it, and both names reach the
+>same files. A current server holds no CA material in `snapins/ssl`.
+
+The certificate and the client-communication keypair keep their bytes in every
+column. Only the location changes, so fog-client keeps trusting the server.
+The private key left the web-readable SSL directory first. The certificate
+and the other root files followed in the current layout.
 
 Only the **old** server's layout decides what you copy. The new server ends up
 on whatever layout the version you install there uses; pre-PKI → post-PKI is
@@ -233,6 +239,8 @@ older FOG on the new box than the old one runs.
 Run these on the **new** server, before installing FOG on it:
 
 ```bash
+# pre-PKI and older post-PKI old servers only — skip if /opt/fog/snapins/ssl
+# doesn't exist there (a current server keeps nothing in it)
 rsync -az -e ssh root@OLD_SERVER:/opt/fog/snapins/ssl/ /opt/fog/snapins/ssl/
 
 # post-PKI old servers only — skip if /opt/fog/pki doesn't exist there
@@ -266,12 +274,18 @@ keeps trusting the server with no client-side change at all.
 >
 >```
 >Cannot issue 'FOG Web CA': the Root CA private key is not on this
->server (only /opt/fog/snapins/ssl/CA/.fogCA.pem is present).
+>server (only <path to the root certificate> is present).
 >... Restore it to:
 >  /opt/fog/pki/root/ca/.fogCA.key
 >```
 >
 >Copy `/opt/fog/pki` across and run the installer again.
+
+>[!warning] A root key without its certificate stops the installer
+>The installer also stops when it finds the root **key** with no root
+>certificate. It does not mint a new root over that key. Copy the missing
+>certificate across. To mint a new root on purpose, run the installer with
+>`--recreate-CA`. That choice makes every deployed fog-client lose trust.
 
 >[!note] Pre-PKI new servers work the other way round
 >Migrating 1.5.x → 1.5.x, the installer tests for the CA **key**, not the
@@ -365,8 +379,8 @@ comparison is the whole check that the material really carried over.
 
 # Migrating other snapin files
 
-The SSL directory above lives under `/opt/fog/snapins`, alongside any snapin
-files you've actually uploaded (installers, scripts, etc. — see
+On an older server the SSL directory above lives under `/opt/fog/snapins`,
+alongside any snapin files you've actually uploaded (installers, scripts, etc. — see
 [[snapins|Snapin Management]]). Copy the rest of that directory over the same
 way if you want existing snapin assignments to keep working without
 re-uploading them:
@@ -429,7 +443,7 @@ FOG_REPO_DIR="/root/fogproject"
 FOG_BRANCH="stable"   # match or exceed the old server's branch/version — never go older
 IMAGES_DIR="/images"
 SNAPINS_DIR="/opt/fog/snapins"
-PKI_DIR="/opt/fog/pki"                 # post-PKI: root CA key + the web/Secure Boot zones
+PKI_DIR="/opt/fog/pki"                 # post-PKI: root CA, client keypair + the web/Secure Boot zones
 SECUREBOOT_DIR="/opt/fog/secureboot"   # pre-PKI flat Secure Boot layout, if the old server has one
 DB_DUMP="/root/fog_migrate_$(date +%Y%m%d_%H%M%S).sql"
 
@@ -449,13 +463,14 @@ ssh_old true
 echo "==> Syncing images from ${OLD_HOST}:${IMAGES_DIR} (this can take a while)"
 rsync -az --info=progress2 -e ssh "root@${OLD_HOST}:${IMAGES_DIR}/" "${IMAGES_DIR}/"
 
-echo "==> Copying the CA certificate, client-communication keypair and snapins"
-echo "    from ${OLD_HOST}:${SNAPINS_DIR}"
+echo "==> Copying the snapins (and, on an older server, its CA certificate"
+echo "    and client-communication keypair) from ${OLD_HOST}:${SNAPINS_DIR}"
 mkdir -p "${SNAPINS_DIR}"
 rsync -az -e ssh "root@${OLD_HOST}:${SNAPINS_DIR}/" "${SNAPINS_DIR}/"
 
 # Post-PKI servers keep the root CA's PRIVATE KEY, the web zone and the Secure
-# Boot zone here instead — the snapins copy above carries only the certificate.
+# Boot zone here instead. A current server keeps the root certificate and the
+# client-communication keypair here too, and nothing in the snapins copy above.
 # Missing this leaves a server that reads its own root as offline and cannot
 # issue the Web CA beneath it.
 if ssh_old "[[ -d '${PKI_DIR}' ]]"; then

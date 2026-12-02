@@ -241,8 +241,9 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
               --ca-root                 Path to the root CA certificate (PEM)
         -Y -y --autoaccept              Auto accept defaults and install
         -f    --file                    Use different update file
-        -c    --ssl-path                Specify the ssl path
-                                                defaults to /opt/fog/snapins/ssl
+        -c    --ssl-path                Specify the directory for the client
+                                                communication key links
+                                                defaults to /opt/fog/pki/client
         -D    --docroot                 Specify the Apache Docroot for fog
                                                 defaults to OS DocumentRoot
         -W    --webroot                 Specify the web root url want fog to use
@@ -289,7 +290,7 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
               --uninstall               Uninstall FOG. Removes FOG's own files,
                                                 services and config, and restores the
                                                 files FOG replaced. Your database,
-                                                images, snapins, SSL CA and the fog
+                                                images, snapins, PKI tree and the fog
                                                 account are KEPT unless purged below.
                                                 Packages are never removed.
               --dry-run                 With --uninstall, list what would be
@@ -299,7 +300,7 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
               --purge-db                Also drop the FOG database
               --purge-images            Also delete the image storage
               --purge-snapins           Also delete the snapins
-              --purge-ssl               Also delete the SSL CA. This permanently
+              --purge-ssl               Also delete the PKI tree: every CA certificate and key. This permanently
                                                 breaks every deployed fog-client
               --purge-user              Also delete the fog Linux account
               --purge-all               All of the --purge-* options above

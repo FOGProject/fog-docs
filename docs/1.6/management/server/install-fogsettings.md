@@ -180,7 +180,7 @@ PKI_allowed_domain_names=''
 PKI_internal_subnets=''
 PKI_san_ip_addresses='10.0.0.39'
 PKI_san_dns_names=''
-PKI_client_cert_dir='/opt/fog/snapins/ssl'
+PKI_client_cert_dir='/opt/fog/pki/client'
 PKI_custom_dir='/etc/fog/customizations/pki'
 
 ## Derived -- do not edit
@@ -197,16 +197,16 @@ PKI_custom_dir='/etc/fog/customizations/pki'
 ## Simplest of all: drop web-leaf.pem and web-leaf.key into
 ## PKI_custom_dir above and re-run the installer, which finds the pair
 ## and points these at it for you.
-PKI_root_ca_cert='/opt/fog/snapins/ssl/CA/.fogCA.pem'
-PKI_root_ca_key='/opt/fog/snapins/ssl/CA/.fogCA.key'
+PKI_root_ca_cert='/opt/fog/pki/root/ca/.fogCA.pem'
+PKI_root_ca_key='/opt/fog/pki/root/ca/.fogCA.key'
 PKI_web_ca_cert='/opt/fog/pki/web/ca/.fogWebCA.pem'
 PKI_web_ca_key='/opt/fog/pki/web/ca/.fogWebCA.key'
 PKI_web_external_root_cert=''
 PKI_web_trust_chain='/opt/fog/pki/web/ca/.fogWebCAchain.pem'
 PKI_web_vhost_cert='/opt/fog/pki/web/leaf/.webLeaf.pem'
 PKI_web_vhost_key='/opt/fog/pki/web/leaf/.webLeaf.key'
-PKI_client_encrypt_cert='/opt/fog/snapins/ssl/.srvpublic.crt'
-PKI_client_encrypt_key='/opt/fog/snapins/ssl/.srvprivate.key'
+PKI_client_encrypt_cert='/opt/fog/pki/client/.srvpublic.crt'
+PKI_client_encrypt_key='/opt/fog/pki/client/.srvprivate.key'
 PKI_sb_ca_cert='/opt/fog/pki/secureboot/ca/.fogSBCA.pem'
 PKI_sb_codesign_cert='/opt/fog/pki/secureboot/leaf/sign.pem'
 PKI_sb_codesign_key='/opt/fog/pki/secureboot/leaf/sign.key'
@@ -540,7 +540,7 @@ it belongs to; [[1.6/kb/reference/pki-zones|FOG PKI Infrastructure]] explains th
 | `PKI_internal_subnets` | Preference | Restricts the Web CA to these subnets. Set with `--internal-subnet`, and it **replaces** the default of all private ranges rather than adding to it |
 | `PKI_san_ip_addresses` | Preference | Every address this server answers on. Used for certificate names, `server_name`/`ServerAlias`, and the nginx maintenance allow list |
 | `PKI_san_dns_names` | Preference | Extra names this server answers to, set with `--extra-server-name`. Mirrored into `FOG_EXTRA_SERVER_NAMES` in the web UI |
-| `PKI_client_cert_dir` | Preference | Holds uploaded snapin SSL material and the client communication certificate. **Not** where FOG's own authorities live any more |
+| `PKI_client_cert_dir` | Preference | Holds the links to the client communication keypair. Defaults to `/opt/fog/pki/client`, set with `-c`/`--ssl-path`. **Not** in the snapin folder, and **not** where FOG's own authorities live. On an upgrade the installer rewrites an old value, `/opt/fog/snapins/ssl`, to the new path |
 | `PKI_custom_dir` | Preference | Where **you** put certificates you brought yourself. Defaults to `/etc/fog/customizations/pki`, a sibling of FOG's own tree rather than a directory inside it — which is what makes FOG treat what you put there as yours. A `web-leaf.pem`/`web-leaf.key` pair here is adopted automatically |
 | `PKI_sb_enabled` | Preference | `1`/`0`. On by default. See [[1.6/management/server/install-fogsettings#Secure Boot\|Secure Boot]] |
 
@@ -557,6 +557,12 @@ marker in the file:
 | `PKI_client_encrypt_cert`, `PKI_client_encrypt_key` | The client-communication keypair that every registered client pins |
 | `PKI_sb_ca_cert` | The Secure Boot certificate **enrolled in firmware** |
 | `PKI_sb_codesign_cert`, `PKI_sb_codesign_key` | The Secure Boot material that **signs** the FOS kernels |
+
+>[!info] Applies to FOG 1.6 and later
+>The installer rewrites `PKI_root_ca_cert`, `PKI_root_ca_key`,
+>`PKI_client_cert_dir`, `PKI_client_encrypt_cert` and `PKI_client_encrypt_key`
+>on upgrade when they still name `/opt/fog/snapins/ssl`. A path you set to
+>somewhere else stays as you set it.
 
 >[!note] The client-encryption keys are new, and their names are not free
 >These were internal variables until 1.6, which made the client zone the only one
