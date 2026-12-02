@@ -69,6 +69,46 @@ its own scripts.
 > central entry file now replaces the local entry file. The custom script runs
 > only if the central entry file calls it.
 
+## What a sync item copies
+
+> [!note]
+> This section applies to FOG 1.6 and later.
+
+A sync item copies every regular file in its folder. This includes hidden
+files. A hidden file is a file with a name that starts with a dot.
+
+> [!important]
+> **New in FOG 1.6 dev-branch.** Before this change, a sync item skipped
+> hidden files.
+
+A sync item never copies these:
+
+- A symlink. A symlinked folder is not entered.
+- A file with a name that ends in `.key`.
+- A file with a name that contains `.srvprivate`.
+
+These files are per-server keys and links into the server's own PKI. Each
+server must keep its own.
+
+A sync path can be a symlink or a `.key` file itself. The replicator skips
+that sync path. The replicator log says so.
+
+If the replicator cannot read a folder, it skips the folder. The log says
+`Cannot read the folder <path>, so it is not listed.`
+
+### Delete on target
+
+When **Delete on target** is on, FOG deletes a file that exists only on the
+target. This includes hidden files. This is new in FOG 1.6 dev-branch.
+
+FOG never deletes a symlink, a `.key` file, or a `.srvprivate` file on the
+target.
+
+### The snapin replicator and `ssl/CA`
+
+The snapin replicator no longer copies `ssl/CA`. It never copied a file from
+that folder. Each server keeps its own root CA certificate.
+
 ## The default after you install or upgrade
 
 Each item is associated with one storage group only: the group with the
