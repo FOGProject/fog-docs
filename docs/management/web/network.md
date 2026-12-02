@@ -272,6 +272,10 @@ has an IPv4 address, except the FOG interface.
 | Lease time | Optional, 300 to 2592000 seconds. Empty uses the Primary network's lease time. |
 | Registration profile | Optional. The [[management/web/registration-profiles#A profile for each network|registration profile]] for unregistered clients on this subnet. FOG then refuses that profile on other subnets. |
 
+An iPXE menu item can be limited to some scopes. The **Limited menu
+entries** column shows how many items each scope limits. See
+[[kb/customization/ipxe#Menu items for one network|Menu items for one network]].
+
 The page refuses a scope that overlaps the Primary network or another scope. It
 refuses a Relay scope whose subnet is on a local interface, because that
 network is Direct. A Direct scope's interface address must be inside the
