@@ -62,13 +62,15 @@ cd bin && ./installfog.sh -y
 
 The first line lets every user read the checkout. The `tmp` folder holds the database passwords, so it stays readable only by root.
 
+The next list applies to FOG 1.6 and later. A server from before the PKI tree move also listed `/opt/fog/snapins/ssl` and `/opt/fog/snapins/ssl/CA`. The installer now moves the root certificate into `/etc/fog/pki/root/ca` and removes `snapins/ssl`.
+
 Then open the paths that the first install closed:
 
 ```
 chmod go+rx /etc/fog /etc/fog/pki/agent /etc/fog/pki/client /etc/fog/pki/root /etc/fog/pki/web
 chmod go+r /etc/fog/fog.conf
-find /etc/fog/pki /opt/fog/snapins/ssl/CA -type f \( -name '*.csr' -o -name '*.cnf' -o -name '*.srl' -o -name '*.sans' -o -name '.trustAnchor.pem' \) -exec chmod go+r {} +
-chmod go+rx /opt/fog /opt/fog/bin /opt/fog/reporting /opt/fog/snapins/ssl /opt/fog/snapins/ssl/CA
+find /etc/fog/pki -type f \( -name '*.csr' -o -name '*.cnf' -o -name '*.srl' -o -name '*.sans' -o -name '.trustAnchor.pem' \) -exec chmod go+r {} +
+chmod go+rx /opt/fog /opt/fog/bin /opt/fog/reporting
 chmod go+rx /opt/fog/log /opt/fog/log/agentreleasesync /opt/fog/log/fos /opt/fog/log/plugins /opt/fog/log/retention
 chmod go+r /opt/fog/reporting/settings
 chmod -R go+rX /opt/fog/service /opt/fog/customizations /var/www/html/fog/service/ipxe

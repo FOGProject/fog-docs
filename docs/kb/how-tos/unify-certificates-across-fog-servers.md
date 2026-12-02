@@ -262,7 +262,8 @@ You want `OK`.
 >sends the old one"* under [Troubleshooting](#troubleshooting). Anything else
 >means the install itself did not take.
 >
->Note the path comes from `PKI_web_vhost_cert`. `/opt/fog/snapins/ssl/.srvpublic.crt` is
+>Note the path comes from `PKI_web_vhost_cert`. `/opt/fog/pki/client/.srvpublic.crt` (`/opt/fog/snapins/ssl/.srvpublic.crt` on
+>a FOG 1.6 server from before the PKI tree move) is
 >the **client communication** certificate, a different zone, and it is *supposed*
 >to stay signed by the server's own CA — reading that one instead will convince
 >you a working setup is broken.

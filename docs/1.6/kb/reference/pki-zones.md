@@ -112,34 +112,71 @@ that CA issues day to day):
 
 | Path | What it is |
 |---|---|
-| `root/ca/.fogCA.{key,pem}` | The anchor. Key never regenerated, `0400 root:root`. |
-| `root/leaf/.srvprivate.key` | Symlink → `$PKI_client_cert_dir/.srvprivate.key` |
-| `root/leaf/.srvpublic.crt` | Symlink → `$PKI_client_cert_dir/.srvpublic.crt` |
+| `root/ca/.fogCA.{key,pem}` | The anchor. Key never regenerated, `0400 root:root`. The certificate is a real file, `0644`. |
+| `root/ca/.fogCA.srl`, `root.cnf` | The root's serial and the config it was made from. They move with the certificate. |
+| `client/leaf/.srvprivate.key`, `.srvpublic.crt` | The client communication keypair. The real files. |
+| `client/.srvprivate.key`, `.srvpublic.crt` | Symlinks to the files in `client/leaf/`. This folder is `$PKI_client_cert_dir` by default. |
 | `web/ca/.fogWebCA.{key,pem}` | Signs the vhost's certificate |
 | `web/ca/.fogWebCAchain.pem` | CA + web intermediate |
 | `web/leaf/.webLeaf.{key,pem}` | What the web server actually serves |
 | `secureboot/ca/.fogSBCA.{key,pem,der}` | Signs the code-signing leaf; `.der` is the same certificate `MOK.der` publishes |
 | `secureboot/leaf/sign.{key,pem}` | What `sbsign` actually signs with |
 
-`.srvprivate.key`/`.srvpublic.crt` stay exactly where they've always been —
-`root/leaf/` only adds discoverability symlinks to them.
+The tree is `/etc/fog/pki`. `/opt/fog/pki` is a symlink to it, so both names
+reach the same files.
 
 An install that already ran an earlier layout migrates its existing
-key/cert material into this tree in place — nothing is re-issued, and old
-paths keep resolving via symlink where anything might still reference them
-directly.
+key/cert material into this tree. Nothing is re-issued.
 
 ## What an upgrade does and does not change
 
 | | |
 |---|---|
-| `pki/root/ca/.fogCA.pem` | **unchanged**, byte for byte |
+| `pki/root/ca/.fogCA.pem` | **unchanged**, byte for byte. It moves here from `snapins/ssl/CA` |
 | `ca.cert.der` | **unchanged** — no client re-pins |
 | `.srvprivate.key` | **unchanged** — client authentication is unaffected |
 | the web certificate | **new**, issued by the Web CA, on its own keypair |
 | the Secure Boot MOK | **new** — see [[1.6/kb/how-tos/secure-boot-signing\|the Secure Boot guide]], this one needs action |
 
 The only endpoint-visible change is Secure Boot.
+
+## The snapin folder holds no SSL material
+
+>[!info] Applies to FOG 1.6 and later
+>FOG used to keep the root certificate and the client communication key links
+>in `/opt/fog/snapins/ssl`. That folder is for snapins you upload. FOG now
+>keeps all per-server SSL material in the PKI tree and creates nothing under
+>the snapin folder (FOGProject/fogproject#2336).
+
+On the first installer run after the upgrade, a master and a storage node do
+the following:
+
+- The installer moves the root certificate, the serial and `root.cnf` into
+  `pki/root/ca/`. It compares the sha256 of the certificate before and after.
+  It leaves the root where it was when the two differ.
+- The certificate keeps the same bytes, so every fog-client keeps trusting the
+  server.
+- The installer removes the FOG links and moved files from `snapins/ssl`, then
+  the empty folders. A file that FOG did not put there stays, and the installer
+  warns you and lists it.
+- `PKI_root_ca_cert` and `PKI_client_cert_dir` in `.fogsettings` change to the
+  new paths when they named `snapins/ssl`.
+- `PKI_client_cert_dir` defaults to `/opt/fog/pki/client`. That folder holds
+  only the `.srvprivate.key` and `.srvpublic.crt` links. Set another folder with
+  `-c`/`--ssl-path`.
+- The database update changes the storage node SSL path in the web UI. A node that
+  uses the old default, `/opt/fog/snapins/ssl`, gets `/opt/fog/pki/client`. A
+  path you set stays as you set it.
+- A node whose certificate does not match its key gets a warning. The
+  installer does not make a new certificate.
+
+The installer now stops when it finds the root **key** but not the root
+**certificate**. It does not make a new root over the key. Restore the
+certificate. To make a new root on purpose, run the installer with
+`--recreate-CA`. That choice makes every deployed fog-client lose trust.
+
+`--purge-snapins` no longer deletes the CA. See
+[[installation/server/uninstall-fog-server|Uninstalling the Fog server]].
 
 ## Private key protection
 

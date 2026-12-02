@@ -69,7 +69,7 @@ Your data is kept by default:
 - the FOG database
 - your images
 - your snapins
-- the SSL CA
+- the PKI tree, `/etc/fog/pki` (also reached as `/opt/fog/pki`), with every CA certificate and key
 - the `fogproject` Linux account
 
 ## Configuration files FOG replaced
@@ -103,8 +103,8 @@ These are opt-in, and permanent.
 |---|---|
 | `--purge-db` | Drops the FOG database — hosts, images, snapins, users, task history |
 | `--purge-images` | Deletes your image storage, normally `/images` |
-| `--purge-snapins` | Deletes your snapins |
-| `--purge-ssl` | Deletes the SSL CA — **see below** |
+| `--purge-snapins` | Deletes your snapins. It does not touch the CA |
+| `--purge-ssl` | Deletes the whole PKI tree, with every key — **see below** |
 | `--purge-user` | Deletes the `fogproject` Linux account and its home directory |
 | `--purge-all` | All of the above |
 
@@ -116,9 +116,31 @@ These are opt-in, and permanent.
 
     Do not use this unless you are decommissioning the server for good.
 
-The CA lives under the snapins directory (`/opt/fog/snapins/ssl` by default),
-which is why the uninstaller removes FOG's directories individually rather than
-deleting `/opt/fog` wholesale.
+!!! info "Applies to FOG 1.6 and later"
+    The CA lives in the PKI tree, `/etc/fog/pki`, with the other FOG CAs and keys.
+    `/opt/fog/pki` is a symlink to the same files. FOG no longer keeps the CA in
+    the snapins directory, so `--purge-snapins` never deletes it.
+
+    A plain uninstall keeps the whole PKI tree, including the private keys, even
+    when it removes the rest of `/etc/fog`. A reinstall picks up the same root.
+    So after a plain uninstall, the FOG private keys are still on disk. To remove
+    FOG from the server for good, add `--purge-ssl`.
+
+    `--purge-ssl` removes the whole PKI tree: every CA certificate, every private
+    key, the leaf certificates and the client key links. It also removes the
+    `/opt/fog/pki` link, a `-c`/`--ssl-path` directory you set, and a leftover
+    `/opt/fog/snapins/ssl` from an older install. The next install mints a new root.
+
+    `--purge-ssl` refuses an unsafe path, for example an empty path, `/`, `/etc`,
+    or a directory with no `root/` folder inside. It checks every path first and
+    stops before it removes anything.
+
+The uninstaller removes FOG's directories individually rather than deleting
+`/opt/fog` wholesale.
+
+On a server from before this change, the CA lives under the snapins directory
+(`/opt/fog/snapins/ssl` by default). There `--purge-snapins` deletes the CA
+with the snapins.
 
 The database is dumped to your backup path before anything happens, whatever
 options you pass, since it is the only part that cannot be rebuilt from the FOG
