@@ -49,7 +49,10 @@ The image replicator then copies the scripts:
 - Each master copies them to the other nodes of its own group.
 
 So you edit a script once, and every node has it after the next replication
-pass.
+pass. The copy runs only when image replication is on
+(`IMAGEREPLICATORGLOBALENABLED`) and the FOGImageReplicator service runs on
+the master node of the scripts group. With image replication off, no node
+gets the change.
 
 > [!important]
 > **This is new behavior.** Before this change, FOG did not copy the scripts
