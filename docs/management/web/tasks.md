@@ -175,7 +175,7 @@ The rules:
 - FOG accepts only public keys of these types: `ssh-ed25519`, `ssh-rsa`, `ecdsa-sha2-nistp256`, `ecdsa-sha2-nistp384`, `ecdsa-sha2-nistp521`, `sk-ssh-ed25519@openssh.com`, and `sk-ecdsa-sha2-nistp256@openssh.com`.
 - FOG refuses a line with `authorized_keys` options such as `command=` or `from=`. It also refuses a private key and a password.
 - An empty setting turns the feature off. Empty is the default.
-- FOG writes each change to the audit log. The entry names the SHA256 fingerprint of each key that was added or removed.
+- FOG writes each change to the audit log. The entry names the SHA256 fingerprint of each key that was added or removed. This includes a change through the API: an edit, a rename of the setting, and a delete of the setting. A rename or a delete removes every key. Before the FOG 1.6 dev-branch builds of 2026-12-02, a rename or a delete through the API wrote no audit entry.
 - Anyone who holds a matching private key can log in as root to every machine while it runs a debug task. Add only keys that you trust.
 - Anyone who can edit FOG settings can add a key. That gives no new access: the same people can already change `FOG_KERNEL_ARGS`, which controls every FOS boot. Give the settings permission only to people you trust with root on your clients.
 
