@@ -75,6 +75,8 @@ each. Two are worth pausing on:
   FOG uses that value as a tiebreaker, so an unrelated host can win the
   match. The fix ignores that value. On an older server, clear the asset
   tag in the firmware setup, or set a unique asset tag for each machine.
+  If another shared default causes the same conflict, add it to
+  `FOG_HOST_IDENTIFY_SMBIOS_IGNORE` on FOG Settings → General Settings.
 - `seat-removed`: an admin removed this agent's seat on the host page. A
   token does not approve it. Approve it on Pending Agents to let this key
   back in, or deny it. See

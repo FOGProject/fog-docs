@@ -190,6 +190,19 @@ opinion.
 Leave it on **Log** until your own error log tells you your hardware is
 trustworthy, then switch. Going back is the same single change.
 
+### Values to ignore
+
+> Other Settings → FOG Settings → General Settings → FOG_HOST_IDENTIFY_SMBIOS_IGNORE
+
+Some firmware reports the same default value on many machines, for example
+`To be filled by O.E.M.` as the serial. FOG already ignores the common
+defaults. If your hardware reports a default that FOG does not know, add it
+here. Put one value per line. Case does not matter. FOG ignores the value
+from the next boot or agent check-in. You do not have to restart anything.
+
+The setting is empty by default. It is available from the December 11, 2026
+stable release.
+
 [[host-identity|Host Identity]] covers the matching rules, the log lines and
 how to read them, and a step-by-step procedure for moving from Log to Enforce.
 
