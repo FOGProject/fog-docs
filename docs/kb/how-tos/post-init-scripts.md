@@ -26,6 +26,10 @@ a custom init, and a FOG or FOS update never overwrites your change.
 > to other storage groups and to the storage nodes. On a group that opted in,
 > the central group's `fog.postinit` replaces the local one. See
 > [[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
+> The editor also keeps the earlier versions of each script. See
+> [[management/web/post-download-scripts-editor#Script history|Script history]].
+> The history keeps a full copy of every version, so keep credentials out of
+> these scripts.
 
 ## Which customization do you need?
 
