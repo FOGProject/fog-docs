@@ -123,6 +123,8 @@ These are opt-in, and permanent.
 
     A plain uninstall keeps the whole PKI tree, including the private keys, even
     when it removes the rest of `/etc/fog`. A reinstall picks up the same root.
+    So after a plain uninstall, the FOG private keys are still on disk. To remove
+    FOG from the server for good, add `--purge-ssl`.
 
     `--purge-ssl` removes the whole PKI tree: every CA certificate, every private
     key, the leaf certificates and the client key links. It also removes the
