@@ -253,6 +253,40 @@ The PC joins at its next agent poll. A PC that is already in a domain is not
 affected, because the join also requires that the PC reports no domain. If a
 PC deployed later shows the same line, run the statement again.
 
+**Directory: "rejoin: blocked (directory_observation_unknown)" on a FOG 1.6.1
+server, and the workgroup statement above does not help.** FOG 1.6.1 uses
+this one reason for five different causes. Later servers name the cause, and
+agents that know the new reasons add what to check. See the reason table in
+[[management/web/ad-rejoin-placement#Troubleshooting|AD Rejoin and OU Placement]].
+On 1.6.1, check these on one affected PC:
+
+- Is the deployed image joined to a domain? An image captured in the domain
+  and renamed by the Deploy has no computer account for the new name. The
+  secure channel check then gives no answer, and the host stays blocked.
+  Capture the image out of the domain.
+- Does the host's **Domain Name** in FOG match the domain the PC is in?
+- Can the PC reach the domain controller on TCP port 445?
+
+**Directory: the "Confirm that this account is assigned to this host"
+checkbox does nothing.** Through FOG 1.6.1, the tab saved the confirmation
+but never showed it, and the checkbox always shows clear. The confirmation
+was saved. Later servers show the account under **Confirmed account**. They
+also rebind after a Deploy task with no confirmation, so a re-imaged lab
+needs no click for each host. If the host is also blocked with a
+`directory_*` reason, fix that first. The confirmation is not read until
+that block clears.
+
+**Directory: `failed: the computer object exists and domain policy blocks
+this account from reusing it (NERR_AccountReuseBlockedByPolicy)`.** An
+account with the host's name exists in AD. Since Microsoft KB5020276,
+Windows lets a join reuse an existing account only when the join account
+created it, is a domain admin, or is listed in the Group Policy setting
+**Domain controller: Allow computer account re-use during domain join**.
+List FOG's join account in that setting, or delete the old computer account
+and let FOG create a new one. Do not make the join account a domain admin:
+that turns the check off, so a wrong host name can take over another
+computer's account.
+
 **Snapin: a large snapin never runs, and the log shows "fetch: context
 deadline exceeded (Client.Timeout or context cancellation while reading
 body); will retry next poll".** Up to agent v0.1.35, the agent gave a whole
