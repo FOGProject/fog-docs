@@ -69,7 +69,12 @@ each. Two are worth pausing on:
   Usually two host records for one machine, one registered by MAC years ago
   and one by a shared USB NIC. Merge or delete one, then the agent's next
   attempt matches cleanly. [[host-identity|Host Identity]] explains how FOG
-  matches firmware identity.
+  matches firmware identity. A second cause is a firmware default that
+  many machines share. On some hardware, `dmidecode -s chassis-asset-tag`
+  prints `Asset-1234567890`. Before the December 11, 2026 stable release,
+  FOG uses that value as a tiebreaker, so an unrelated host can win the
+  match. The fix ignores that value. On an older server, clear the asset
+  tag in the firmware setup, or set a unique asset tag for each machine.
 - `seat-removed`: an admin removed this agent's seat on the host page. A
   token does not approve it. Approve it on Pending Agents to let this key
   back in, or deny it. See
