@@ -116,7 +116,8 @@ this feature gets its entry the next time you save it.
 | --- | --- |
 | Menu Name | `fog.reg.<slug>` |
 | Menu Description | `Register: <profile name>` |
-| Menu Parameters | `mode=autoreg regprofile=<slug>` |
+| Boot Options | `mode=autoreg regprofile=<slug>` |
+| Menu Parameters | Empty |
 | Show with | **Not Registered Hosts** while the profile is enabled. **Do not list on menu** while the profile is disabled. |
 | Display Order | Directly after **Quick Registration and Inventory** (`fog.reg`) |
 
@@ -125,8 +126,8 @@ What each change to the profile does to the entry:
 | Change on the profile | Change to the entry |
 | --- | --- |
 | Rename the profile | FOG replaces the description with `Register: <profile name>`. |
-| Change the slug | FOG updates the name and the parameters. |
-| Any other change | FOG updates the name and the parameters. It keeps the description. |
+| Change the slug | FOG updates the name and the boot options. |
+| Any other change | FOG updates the name and the boot options, and empties the parameters. It keeps the description. |
 | Clear **Enabled** | FOG sets **Show with** to **Do not list on menu**. |
 | Tick **Enabled** | FOG sets **Show with** to **Not Registered Hosts**. |
 | Clear **Manage iPXE menu entry** | FOG deletes the entry. |
@@ -148,11 +149,11 @@ create.
 
 FOG changes only the entry that it created for the profile. A menu entry that
 you made by hand is never changed or deleted, even if it has the same
-parameters.
+boot options.
 
-On the **iPXE Menu** page, the edit page of a managed entry shows the name and
-the parameters as read-only, with the note "Managed by registration profile".
-Change them on the profile. You can still change the description, **Show with**,
+On the **iPXE Menu** page, the edit page of a managed entry shows the name, the
+parameters and the boot options as read-only, with the note "Managed by
+registration profile". Change the profile instead: its slug sets them. You can still change the description, **Show with**,
 the hot key, the default choice and the display order. To delete a managed
 entry, delete the profile or clear **Manage iPXE menu entry**. The **iPXE Menu**
 page refuses to delete it.
@@ -166,8 +167,8 @@ page refuses to delete it.
 
 Clear **Manage iPXE menu entry** if you want to build the menu entry yourself.
 The default **Quick Registration and Inventory** menu item (`fog.reg`) has the
-menu parameter `mode=autoreg`. To use a profile, add `regprofile=<slug>` next
-to it:
+boot option `mode=autoreg`. To use a profile, add `regprofile=<slug>` next to
+it:
 
 ```
 mode=autoreg regprofile=lab-a
@@ -177,12 +178,17 @@ The **Boot options** line on the profile edit page shows the exact text.
 
 1. Select **iPXE Menu** in the sidebar.
 2. Create a menu item, or edit one. Do not change the item that other labs use.
-3. Put the line in the **Menu Parameters** box.
+3. Put the line in the **Boot Options** box. Leave **Menu Parameters** empty.
 4. Save the menu item.
 
-Create one menu item for each profile. See
-[[kb/customization/ipxe-menu-variables|iPXE Menu Variables]] for the other
-things that Menu Parameters can hold.
+Create one menu item for each profile.
+
+>[!warning] Not in Menu Parameters
+>**Menu Parameters** holds iPXE script lines. A boot option there runs as an
+>iPXE command, and the entry does not boot. When **Menu Parameters** is empty,
+>FOG boots the FOS kernel with the **Boot Options**. Managed entries made by
+>FOG 1.6 dev-branch builds before 2026-12-02 had this fault; the schema update
+>moves them.
 
 With no `regprofile` in the parameters, the global `FOG_QUICKREG_*` settings
 apply, as before.
@@ -207,3 +213,36 @@ Registration profile "<slug>" does not exist or is disabled.
 FOG never falls back to the global settings in this case. A host that is named
 and imaged by the wrong rules is worse than a stopped registration. To fix it,
 correct the slug in the menu item, or tick **Enabled** on the profile.
+
+## A profile for each network
+
+>[!info] Applies to FOG 1.6.2 and later
+
+A DHCP scope can name a registration profile. Choose it in the **Registration
+profile** field of the scope on **Network → DHCP Scopes**. See
+[[management/web/network#DHCP Scopes|DHCP Scopes]].
+
+When a scope names a profile, FOG does three things:
+
+| Where | What FOG does |
+| --- | --- |
+| **Quick Registration and Inventory** | A client on that scope's subnet registers with the scope's profile. The `fog.reg` entry needs no `regprofile`. |
+| The profile's own menu entry | FOG lists `fog.reg.<slug>` only to clients on a subnet of a scope that names the profile. |
+| The server | FOG refuses the profile for a client on any other subnet. A hidden menu entry is not the control: the refusal is. |
+
+A profile that no scope names works on every network, as before. A client on a
+subnet that no scope covers, or on a scope that names no profile, uses the
+global `FOG_QUICKREG_*` settings. The same happens when the scope names a
+disabled profile.
+
+FOS shows this message when it refuses a profile:
+
+```
+Registration profile "<slug>" is not available on this network.
+```
+
+FOG matches the address that the request comes from. A NAT or a proxy between
+the clients and the FOG server hides that address, so FOG sees the NAT address.
+A profile that a scope names is then refused, and plain Quick Registration uses
+the global settings. The Primary network has no scope row, so it cannot name a
+profile.
