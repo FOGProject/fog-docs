@@ -6,8 +6,9 @@ aliases:
     - DHCP Leases
     - Reservations
     - DHCP Scopes
+    - DNS Names
     - Network Settings
-description: The Network menu in the web UI, with the Services, DHCP Leases, Reservations, DHCP Scopes and Settings pages for the DHCP, DNS and router advertisement services that FOG manages
+description: The Network menu in the web UI, with the Services, DHCP Leases, Reservations, DHCP Scopes, DNS Names and Settings pages for the DHCP, DNS and router advertisement services that FOG manages
 context_id: network-menu
 tags:
     - 1_6-changes
@@ -24,8 +25,8 @@ tags:
 >The Network menu is new in FOG 1.6.2. FOG 1.5 has no Network menu and no
 >equivalent.
 
-The **Network** menu holds five pages: **Services**, **DHCP Leases**,
-**Reservations**, **DHCP Scopes** and **Settings**. Earlier 1.6 builds had these pages under **FOG Configuration**.
+The **Network** menu holds six pages: **Services**, **DHCP Leases**,
+**Reservations**, **DHCP Scopes**, **DNS Names** and **Settings**. Earlier 1.6 builds had these pages under **FOG Configuration**.
 The old links redirect to the new pages. The same permissions as before decide
 who can open them.
 
@@ -314,6 +315,52 @@ refused, and the earlier scope is kept.
 
 The next run of the installer reads `/opt/fog/.fogscopes`, so it keeps your
 scopes.
+
+## DNS Names
+
+>[!info] Applies to FOG 1.6.2 and later
+
+**Network → DNS Names** shows the names this server answers to. The page is
+read-only. It needs the `settings.view` permission.
+
+The **DNS Names** table shows what the installer configured:
+
+| Row | Where it comes from |
+|---|---|
+| **Server name** | The server's host name (`NET_hostname`). |
+| **Aliases** | The extra names (`PKI_san_dns_names`), from `--extra-server-name` or the installer's prompt. |
+| **IPv4 addresses** | The addresses in the web server and the certificate (`PKI_san_ip_addresses`). |
+| **IPv6 addresses** | The same list, when it holds an IPv6 address. The row shows only then. |
+
+The installer uses these names for the web server's aliases and for the
+names in the web certificate. The page reads a copy that the installer
+writes to `/opt/fog/.fognetwork`. If the page says **Run the FOG installer
+once to show these names**, the copy is not there yet. Run the installer once.
+
+The **Certificate Names** table shows the names in the certificate that this
+server serves over HTTPS. The page reads the certificate as a browser does, so
+it shows an ACME or other external certificate too. The certificate can carry
+more names than the table above, for example `fogserver` and `fog-server`.
+
+A name or address that the certificate does not carry gets a **not in the
+certificate** badge. A browser or a FOG client that uses that name gets a
+certificate warning. To add the name to the certificate, run the installer
+again with `--extra-server-name`. The installer then issues a new web
+certificate with the name. Two limits apply:
+
+- An ACME or other external certificate is not changed. Issue it again with
+  the new name yourself.
+- FOG's own Web CA permits only the names it was created with. If the new
+  name is outside them, the installer prints a warning, and clients do not
+  trust the certificate. The warning tells you how to create the CA again.
+
+An address is compared only with the
+certificate's IP addresses, and a name only with its DNS names. A wildcard
+name such as `*.example.com` covers one label, for example `fog.example.com`.
+
+If the page says **The certificate names are not available: nothing answered
+HTTPS on this server**, the web server did not answer HTTPS on this server's
+own port 443.
 
 ## Network Settings
 
