@@ -19,6 +19,14 @@ every task**, before the task does any work. The script lives on your storage
 node, not inside the init. So you can change how FOS behaves without building
 a custom init, and a FOG or FOS update never overwrites your change.
 
+
+> [!note]
+> On FOG 1.6 and later, the **Post-download Scripts** menu also edits the
+> post-init scripts. [[management/web/storage-sync|Storage Sync]] copies them
+> to other storage groups and to the storage nodes. On a group that opted in,
+> the central group's `fog.postinit` replaces the local one. See
+> [[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
+
 ## Which customization do you need?
 
 Use the first row that does the job. Each row down is more work to keep
@@ -74,8 +82,10 @@ unchanged init.
 
 3. Make the files readable to everyone. FOS reads them over NFS.
 
-If you have more than one storage node, put the same files on each node that
-runs tasks. FOS reads the scripts from the node that the task uses.
+If you have more than one storage node, the same files must be on each node
+that runs tasks. FOS reads the scripts from the node that the task uses. On
+FOG 1.6 and later, the master node of each group copies the folder to the
+other nodes of its group.
 
 ## Variables your script can use
 
