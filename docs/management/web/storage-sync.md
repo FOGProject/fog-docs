@@ -96,9 +96,12 @@ that sync path. The replicator log says so.
 If the replicator cannot read a folder, it skips the folder. The log says
 `Cannot read the folder <path>, so it is not listed.`
 
-### Delete on target
+### Files only on a target node
 
-When **Delete on target** is on, FOG deletes a file that exists only on the
+The **General** tab shows the item's setting for **Files only on a target
+node**. The setting is read-only. Both items that FOG ships keep these files.
+
+If an item removes these files, FOG deletes a file that exists only on the
 target. This includes hidden files. This is new in FOG 1.6 dev-branch.
 
 FOG never deletes a symlink, a `.key` file, or a `.srvprivate` file on the
