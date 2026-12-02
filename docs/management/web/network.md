@@ -216,7 +216,9 @@ router (the scope's **Router** for a scope address). On ISC DHCP, an address
 inside the scope's range is refused, and the message names the scope and its
 range. A reservation in a scope that is disabled or deleted is not applied. It
 shows **Failed** until the scope is back. An IPv6 address must be in the /64 of
-the DHCPv6 range. Two reservations cannot
+the DHCPv6 range or in the /64 of an enabled [[#IPv6 scopes|IPv6 scope]], and
+it cannot be the network address or an address of this server. On Kea, FOG
+writes an IPv6 reservation into the scope's own subnet. Two reservations cannot
 share a client or an address. With dnsmasq in proxy DHCP mode, nothing can be
 reserved.
 
@@ -254,8 +256,8 @@ the file or can write to it, as it does for `/opt/fog/.fognetwork`.
 
 >[!info] Applies to FOG 1.6.2 and later
 
-**Network → DHCP Scopes** lets FOG-managed DHCP serve more IPv4 networks than
-the network of the FOG interface. A **scope** is one more subnet with its own
+**Network → DHCP Scopes** lets FOG-managed DHCP serve more IPv4 and IPv6
+networks than the network of the FOG interface. A **scope** is one more subnet with its own
 address range. The page opens with the `settings.view` permission. To add,
 edit, enable, disable or delete a scope, you need `settings.edit`.
 
@@ -304,10 +306,54 @@ the boot server. So a client on a scope must be able to reach that address. On
 a routed network this is normal. On a Direct network that has no other router,
 set the scope's **Router** to the FOG server's address on that interface.
 
+### IPv6 scopes
+
+>[!info] Applies to FOG 1.6.2 and later
+
+Choose **IPv6** as the IP version of a scope to serve one more IPv6 network.
+An IPv6 scope uses the same DHCPv6 service as the Primary network, so set a
+DHCPv6 range in **Network → Settings** first.
+
+| Field | Rule |
+|---|---|
+| Network | A /64, for example `fd42:20::` with prefix `64`. Other prefix lengths are refused. |
+| Range start and end | Inside the /64. |
+| Router | None. IPv6 clients learn their router from router advertisements, not from DHCPv6. |
+| DNS | Optional, 1 to 4 IPv6 addresses. Empty sends the Primary network's IPv6 DNS servers. |
+
+The network must be a global address (`2000::/3`) or a unique local address
+(`fc00::/7`). The page refuses the unspecified (`::`), link-local (`fe80::`) and
+multicast (`ff00::`) networks. Every client has a link-local address, so a
+link-local scope would match every client, for example when an iPXE menu item
+is limited to that scope.
+
+A Direct IPv6 scope needs an interface that already has an IPv6 address in the
+/64. FOG sends that address as the boot server to the scope's clients. A Relay
+IPv6 scope sends the FOG server's Primary IPv6 address, which the client
+reaches through its router. Set the relay (for example `ipv6 dhcp relay
+destination` on the router) to send to that same address: the FOG server's
+address in the /64 of the DHCPv6 range. With a Relay IPv6 scope, Kea listens for
+relayed requests on that address.
+
+The router of each IPv6 network must send its own router advertisements. With
+dnsmasq and router advertisements turned on, FOG also advertises on the
+interface of a Direct IPv6 scope, with a router lifetime of 0. So the FOG
+server is never the default router there. Kea sends no router advertisements.
+
+| Engine | Direct IPv6 scope | Relay IPv6 scope |
+|---|---|---|
+| Kea | yes | yes |
+| dnsmasq | yes | no: the page refuses it |
+| ISC DHCP | no | no |
+
+Stateless DHCPv6 and SLAAC are set for the Primary network only. An IPv6 scope
+always hands out addresses from its range.
+
 ### Engines and limits
 
-All three engines serve scopes: ISC DHCP, Kea and dnsmasq. With dnsmasq in proxy
-DHCP mode, no scope can be saved. A [[#Reservations|reservation]] can use an
+All three engines serve IPv4 scopes: ISC DHCP, Kea and dnsmasq. For IPv6, see
+[[#IPv6 scopes|IPv6 scopes]]. With dnsmasq in proxy DHCP mode, no scope can be
+saved. A [[#Reservations|reservation]] can use an
 address in a scope's subnet.
 
 On ISC DHCP, a Direct scope's interface is added to `INTERFACESv4` in
@@ -345,8 +391,9 @@ the request, FOG must serve the scope, and FOG must have a route back.
 
 ### Relay scopes
 
-The **Relay scopes** table has one row for each **Relay** scope. A **Direct**
-scope is not listed. If there is no Relay scope, the page links to
+The **Relay scopes** table has one row for each IPv4 **Relay** scope. A
+**Direct** scope is not listed. The page does not check IPv6 relay scopes. When
+one exists, a note says so. If there is no Relay scope, the page links to
 **DHCP Scopes**.
 
 | Column | What it shows |
