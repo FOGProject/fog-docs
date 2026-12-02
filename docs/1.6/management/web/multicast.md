@@ -295,6 +295,33 @@ The button shows only while the session waits, and only for a user with the
 >A host that is `Checked In` but whose receiver never connects still holds the
 >start. The session then starts when the maximum wait ends, as before.
 
+### Change Shutdown after deploy
+
+>[!info]
+>Applies to FOG 1.6 and later. The hosts must boot FOS from the 1.6.2 release,
+>or from Latest.
+
+The session page has a **Shutdown after deploy** switch. Turn it on or off
+while the session runs. FOG changes the session and each of its tasks that is
+`Queued`, `Checked In`, or `In Progress`. The message says how many hosts
+changed. A host that already finished keeps the value it had.
+
+FOS reads the new value when the host finishes the deploy. This also applies
+to a host that joined the session by name or by PIN. **Retry incomplete hosts**
+uses the new value.
+
+The switch shows only for a user with the `task.task` permission who may start
+Multi-Cast tasks. Other users see Yes or No.
+
+Some sources always shut the host down, and the switch does not override them:
+`shutdown=1` in the task type's kernel arguments, in the host's kernel
+arguments, in the `FOG_KERNEL_ARGS` setting, or from a boot menu item. An older
+FOS ignores the switch and uses the value that the session had when the host
+booted.
+
+To change one unicast task, see
+[[management/web/tasks#Change Shutdown after deploy on a running task|Change Shutdown after deploy on a running task]].
+
 ### Retry incomplete hosts
 
 >[!info]
