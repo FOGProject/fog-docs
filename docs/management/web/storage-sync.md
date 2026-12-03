@@ -1,12 +1,13 @@
 ---
 title: Storage Sync
-description: Copy the post-download and post-init script folders, and folders you add, between storage groups and storage nodes, and choose which groups take part
+description: Copy the post-download and post-init script folders, folders you add, snapins, and images between storage groups and storage nodes, and choose which groups take part
 context_id: storage-sync
 tags:
     - storage
     - storage-node
     - post-download
     - post-init
+    - images
     - management
     - web-management
     - web-ui
@@ -80,19 +81,34 @@ Each item has these settings:
 > the new settings with its old code. For example, a node still on 1.6.1
 > runs FOGSnapinReplicator, which reads `SNAPINREPLICATORGLOBALENABLED`. The
 > update deletes that setting, so snapins stop copying inside that node's
-> group. Update the main server first, then each storage node.
+> group.
+>
+> Images have the same risk. An old node's FOGImageReplicator reads the
+> deleted `IMAGEREPLICATORGLOBALENABLED` setting as off. It stops copying
+> images in its group until you update that node. An image that is not
+> current can break a deploy. Update the main server first. Then update
+> every storage node the same day.
 
 One service, **FOGSyncReplicator**, does the copy. It writes to its own log,
-`fogsyncreplicator.log`. It does not depend on image replication. The image
-replicator does not copy these folders.
+`fogsyncreplicator.log`. It also copies the images. The separate
+**FOGImageReplicator** service is retired.
 
-Each pass copies the sync items first, then the snapins. See
-[Snapins](#snapins).
+Each pass copies three kinds in this order: the sync items, the snapins, and
+the images. See [Snapins](#snapins) and [Images](#images).
+
+The service writes the cycle lines for all three kinds to
+`fogsyncreplicator.log`. The cycle lines for images no longer go to
+`fogreplicator.log`. The old file stays on disk, and FOG no longer writes to
+it.
 
 Each copy to a node also writes a transfer log, named with the kind, the item
 and the node, for example `fogsyncreplicator.snapin.Drivers.transfer.node2.log`.
 The Log Viewer lists it as `Drivers (node2) Snapin Transfer Log`. A sync item
 log shows as `Drivers (node2) Sync Path Transfer Log`.
+
+An image transfer log keeps its old name,
+`fogreplicator.<image>.transfer.<node>.log`. The Log Viewer lists it as
+`<image> (<node>) Image Transfer Log`.
 
 - **Group to group.** The master node of the primary group copies the folder
   to the master node of each other group that is associated with the item.
@@ -237,6 +253,64 @@ See [Settings](#settings) for the three switches.
 > update adds the two kind switches, set to on, and changes nothing else. To
 > copy one of those items again, set **Replicate?** on that item.
 
+### Images
+
+> [!important]
+> **This is new in FOG 1.6 dev-branch.** FOGSyncReplicator also copies the
+> images. The separate **FOGImageReplicator** service is retired. The
+> installer stops it, disables it, and removes it when you update.
+
+Images keep their own storage groups. Set them on the image's **Storage
+Groups** tab, as before. The service copies images last in each pass, after
+the sync items and the snapins.
+
+The **Storage Sync** list shows an **Images** card below the **Snapins** card.
+It lists every image that the service copies. The card is read-only. To
+change an image, click its name to open the image's own page. You see the card
+only if you can view images.
+
+| Column | Meaning |
+|---|---|
+| Name, Path | The image's name and its folder. |
+| Enabled, Replicate | The image's own settings. |
+| Primary Storage Group | The group, or groups, set as primary on the image. The service copies the image from this group to the other groups. |
+| Other Storage Groups | The other groups associated with the image. |
+
+**None** in **Primary Storage Group** means that no group is flagged as
+primary. The card does not change this. On its next pass, the service flags
+the group with the lowest id as primary. Then it copies the image from that
+group.
+
+An image copy works as it did before:
+
+- Group to group goes only to the groups associated with the image.
+- A file that exists only on the target is deleted.
+- The replicator checks each image path before the copy. See
+  [[replication-refused|Replication Refused]].
+
+The update keeps what your server did before. It changes no item's
+**Replicate?** setting. In the table, S is the old sync replication switch.
+I is the old image replication switch:
+
+| Before the update (S, I) | After the update |
+|---|---|
+| S on, I on | The service is on. Sync items and snapins keep their old kind switches. Images are on. |
+| S on, I off | The service is on. Sync items and snapins keep their old kind switches. Images are off. |
+| S off, I on | The service is on. Sync items and snapins are off. The update writes both kind switches as off. Images are on. |
+| S off, I off | The service is off. Sync items and snapins keep their old kind switches. Images are on, so they copy when you turn the service on. |
+
+The "S off, I on" row overwrites the stored values of the two sync kind
+switches. Without this, sync items and snapins would start to copy on a
+server that did not copy them before.
+
+The update sets `SYNCREPSLEEPTIME` to the smaller of the two old sleep times.
+If the passes run back to back, raise `SYNCREPSLEEPTIME`.
+
+One process now copies everything. If you restart FOGSyncReplicator, the
+image transfers stop too. They resume on the next pass.
+
+See [Settings](#settings) for the switches.
+
 ## The default after you install or upgrade
 
 Each item is associated with one storage group only: the group with the
@@ -285,12 +359,17 @@ three are on:
 | Level | Switch | Turns off |
 |---|---|---|
 | Service | `SYNCREPLICATORGLOBALENABLED` | all copying by FOGSyncReplicator |
-| Kind | `SYNCREPLICATORSYNCPATHSENABLED`, `SYNCREPLICATORSNAPINSENABLED` | the sync items, or the snapins |
+| Kind | `SYNCREPLICATORSYNCPATHSENABLED`, `SYNCREPLICATORSNAPINSENABLED`, `SYNCREPLICATORIMAGESENABLED` | the sync items, the snapins, or the images |
 | Item | **Replicate?** on the item | that one sync item or snapin |
 
 For example, to stop all snapin copying but keep the scripts in sync, turn
 off `SYNCREPLICATORSNAPINSENABLED`. Each snapin keeps its own **Replicate?**
 setting for when you turn snapins on again.
+
+The old `IMAGEREPLICATORGLOBALENABLED` setting is gone. A script or an API
+client that turned image replication on or off must now set
+`SYNCREPLICATORIMAGESENABLED`. To stop all copying, set
+`SYNCREPLICATORGLOBALENABLED`.
 
 Find the settings in **FOG Configuration → FOG Settings**.
 
@@ -299,6 +378,7 @@ Find the settings in **FOG Configuration → FOG Settings**.
 | `SYNCREPLICATORGLOBALENABLED` | FOG Linux Service Enabled | enabled |
 | `SYNCREPLICATORSYNCPATHSENABLED` | FOG Linux Service Enabled | enabled |
 | `SYNCREPLICATORSNAPINSENABLED` | FOG Linux Service Enabled | enabled |
+| `SYNCREPLICATORIMAGESENABLED` | FOG Linux Service Enabled | enabled |
 | `SYNCREPSLEEPTIME` | FOG Linux Service Sleep Times | 600 seconds |
 
 The service also has a log file name setting and a TTY output setting, in the
@@ -306,8 +386,16 @@ log and TTY categories.
 
 The snapin replicator settings are gone: `SNAPINREPLICATORGLOBALENABLED`,
 `SNAPINREPSLEEPTIME`, `SNAPINREPLICATORLOGFILENAME`, and
-`SNAPINREPLICATORDEVICEOUTPUT`. The update sets `SYNCREPSLEEPTIME` to the
-smaller of the two old sleep times.
+`SNAPINREPLICATORDEVICEOUTPUT`.
+
+The image replicator settings are also gone: `IMAGEREPLICATORGLOBALENABLED`,
+`IMAGEREPSLEEPTIME`, `IMAGEREPLICATORLOGFILENAME`, and
+`IMAGEREPLICATORDEVICEOUTPUT`. The Log Viewer no longer lists the
+**Image Replicator** log file. A custom value in
+`IMAGEREPLICATORLOGFILENAME` is dropped.
+
+The update sets `SYNCREPSLEEPTIME` to the smaller of the sleep times that the
+old services used.
 
 ## Permissions
 

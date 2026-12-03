@@ -73,9 +73,9 @@ groups and to the storage nodes by the FOGSyncReplicator service. The
     11. Next, you will want to check the box, to enable the node.
     12. The last two fields take the username and password that are generated during the installation of the storage node. username is "fog", password is in /opt/fog/.fogsettings 
     13. Then click **Add** to have the node join the storage group. #### Monitoring The Master Node     
- - On all storage nodes there is a new service (as of version 0.24) called FOGImageReplicator which is a very basic script which, if the node is the master, copies all of its images to all other nodes in the storage group. The coping is done every ten minutes by default, which means your images are NOT instantly duplicated to all nodes. 
+ - On all storage nodes there is a new service (as of version 0.24) called FOGImageReplicator which is a very basic script which, if the node is the master, copies all of its images to all other nodes in the storage group. On FOG 1.6 dev-branch, FOGSyncReplicator copies the images and FOGImageReplicator is retired. See [[management/web/storage-sync|Storage Sync]]. The coping is done every ten minutes by default, which means your images are NOT instantly duplicated to all nodes. 
  - If you would like to view the status of the image replication, you can do so on the storage node by switching to tty3, by typing ctl + alt + f3. Output is also logged to a file in the **/opt/fog/log** directory. 
- - FOGImageReplicator logs are also located in ![[Config.png]] **Fog Configuration** -> **Log Viewer** -> **FILE: \[Select Image Replicator\]** 
+ - On FOG 1.6 dev-branch, the image cycle lines are in `fogsyncreplicator.log`. Image transfer logs are in ![[Config.png]] **Fog Configuration** -> **Log Viewer**, as `<image> (<node>) Image Transfer Log`. 
 
 ## SSH access to storage nodes (1.6)
 

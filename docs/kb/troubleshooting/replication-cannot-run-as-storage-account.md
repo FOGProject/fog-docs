@@ -21,9 +21,9 @@ tags:
 ## Symptom
 
 An image, a snapin or a sync item does not reach the other storage nodes. The
-replicator log (`/opt/fog/log/fogreplicator.log` for images,
-`/opt/fog/log/fogsyncreplicator.log` for snapins and sync items) has one of
-these lines:
+replicator log has one of these lines. On FOG 1.6 dev-branch the log is
+`/opt/fog/log/fogsyncreplicator.log` for images, snapins and sync items. Older
+versions wrote the image lines to `/opt/fog/log/fogreplicator.log`.
 
 ```
 Not syncing <kind> <name>: cannot run as the storage account, because the storage account does not exist on this server.
