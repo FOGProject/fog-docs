@@ -302,6 +302,7 @@ has an IPv4 address, except the FOG interface.
 | DNS | Optional, 1 to 4 IPv4 addresses, comma separated. Empty sends the Primary network's DNS servers. |
 | Lease time | Optional, 300 to 2592000 seconds. Empty uses the Primary network's lease time. |
 | Registration profile | Optional. The [[management/web/registration-profiles#A profile for each network|registration profile]] for unregistered clients on this subnet. FOG then refuses that profile on other subnets. |
+| Site storage nodes | Optional. The storage nodes that clients on this subnet deploy from. Empty uses every node whose address is in the subnet. See [[#Storage nodes for a scope]]. |
 
 ### Counts for each network
 
@@ -339,6 +340,59 @@ Every scope sends the FOG server address (the address of the FOG interface) as
 the boot server. So a client on a scope must be able to reach that address. On
 a routed network this is normal. On a Direct network that has no other router,
 set the scope's **Router** to the FOG server's address on that interface.
+
+### Storage nodes for a scope
+
+>[!info] Applies to FOG 1.6.2 and later
+
+A client that PXE boots from an address in a scope deploys from a storage node
+of that scope's site. Use it when each site has its own storage nodes, so that
+a client does not image across the WAN from the node of another site.
+
+The **site storage nodes** of a scope are one of these:
+
+- The nodes you choose in **Site storage nodes** on the scope.
+- If you choose none, every storage node whose address is inside the scope's
+  network. For example, the scope `172.16.2.0/24` gets the nodes at
+  `172.16.2.5` and `172.16.2.6` with no setup. A node entered by host name
+  matches when its name resolves to an address inside the network.
+
+Choose the nodes when they are on another network than the clients, for
+example a server VLAN.
+
+FOG picks the node when the client PXE boots, because the client mounts that
+node and does not ask again. The rule applies to a unicast deploy: a deploy
+task, **Deploy Image** and **Quick Image** from the boot menu, a deploy by
+boot PIN, and a deploy right after registration.
+
+FOG uses a site node only when all of these are true:
+
+- The node is in a storage group that the image is assigned to. It does not
+  have to be the image's primary group. So a site with its own storage group
+  works when the image is also assigned to that group.
+- The node is enabled and its **Max Clients** is 1 or more.
+- The node is online.
+
+Of the site nodes that qualify, FOG picks the least-loaded one. So the clients
+of a site spread across all of its nodes. If no site node qualifies, FOG picks
+the least-loaded node in the image's group, as it does for a client on no
+scope.
+
+When every site node is full, the client waits for a free slot. It does not
+move to a node outside the site, because that node can be at another site.
+
+Some things do not change:
+
+- A capture and a multicast task use the master node of the group.
+- A debug, wipe or inventory task picks its node as before.
+- A plugin that sets the node, for example the Location plugin, wins over the
+  scope.
+- A client on the Primary network is not in a scope, so it keeps the
+  least-loaded node.
+
+A scope counts whether it is enabled or not. So a site that has its own DHCP
+server can add a disabled scope only to name its subnet and its nodes. If you
+delete a node, it leaves the list of every scope that names it.
 
 ### IPv6 scopes
 
@@ -811,7 +865,7 @@ own.
 | Section | What it holds |
 |---|---|
 | `settings` | The values that the **Settings** page edits. |
-| `scopes` | The DHCP scopes, with the registration profile of each scope by name. |
+| `scopes` | The DHCP scopes, with the registration profile and the chosen site storage nodes of each scope by name. A scope with no chosen nodes has no `storageNodes` key, so the file imports on a server older than 1.6.2. |
 | `reservations` | The reservations, with whether each is on or off. |
 | `vlans` | The confirmed VLANs. |
 | `menuLimits` | Which iPXE menu entry is limited to which scope. |
@@ -850,8 +904,8 @@ runs when you save it. Each object has one of four results:
 | Refused | The object is not valid on this server. The preview gives the reason. The import skips this object and continues with the others. |
 
 An object is refused, for example, when its address is outside every subnet
-of this server. It is also refused when it names a registration profile or a
-menu entry that this server does not have. Its section needs a permission that
+of this server. It is also refused when it names a registration profile, a
+storage node or a menu entry that this server does not have. Its section needs a permission that
 you do not have. The preview then shows the reason.
 
 When you click **Apply**, FOG reads the file again and checks it again. It
