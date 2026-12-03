@@ -25,6 +25,7 @@ tags:
 	-   Memory Test
 	-   Test Disk
 	-   Disk Surface Test
+	-   Disk Diagnostics *(FOG 1.6 and later)*
 	-   Recover (File Recovery)
 	-   Hardware Inventory
 	-   Password Reset
@@ -222,6 +223,19 @@ This tasks writes random data, multiple times to the entire surface of the disk.
 ### Disk Surface Test
 
 This task will look for bad blocks on the hard disk and report them back to the client console.
+
+### Disk Diagnostics
+
+>[!info]
+>Applies to FOG 1.6 and later, with FOS Latest. An older FOS does not report disk health.
+
+This task checks the health of the disks in a host or in every host of a group. It is in the basic task list of a host and of a group.
+
+FOS checks every physical disk. The member disks of a software RAID are included. The md device itself is not. For each disk, FOS reads the SMART detail and runs the short self-test of the drive. FOS waits at most 10 minutes for each disk. It then records one row for each disk, and shuts down or reboots the host like other tasks.
+
+The task writes nothing to any disk. A failing disk is recorded, and the task still completes.
+
+The result shows on the **Disk Health** tab of the host. See [[1.6/management/web/hosts#Disk Health tab|Disk Health tab]] and [[disk-health-check|Disk Health Check Before Deploy]].
 
 ### File Recovery
 

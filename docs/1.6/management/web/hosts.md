@@ -404,6 +404,37 @@ where the two disagree:
 The second row is the one worth acting on. Full detail, including how to pick a
 port for a mixed fleet: [[1.6/kb/reference/ping-hosts-service|The Ping Hosts Service]].
 
+### Disk Health tab
+
+>[!info]
+>Applies to FOG 1.6 and later, with FOS Latest.
+
+The **Disk Health** tab of a host lists the SMART health of its disks. It has one row for each disk for each run. A run is a deploy, a capture, or a Disk Diagnostics task.
+
+| Column | What it shows |
+|---|---|
+| Date | When FOG recorded the row. |
+| Disk | The device that FOS checked. |
+| Model | The model of the drive. |
+| Serial | The serial number of the drive. |
+| Result | Passed, Passed (hot), Failing, or Unknown. |
+| Temp (°C) | The temperature of the drive. |
+| Wear (%) | The wear of the drive. For NVMe, this is the percentage used, and it can exceed 100. For ATA, it is the endurance indicator, when the drive has one. |
+| Media errors | The count of media errors. |
+| Reallocated | The count of reallocated sectors. |
+| Pending | The count of pending sectors. |
+| Power-on hours | The hours that the drive has been on. |
+| Self-test | Passed, Failed, Aborted, Unsupported, Timed out, or Not run. The cell is empty for a deploy or a capture. |
+| Source | Deploy, Capture, or Diagnostics. |
+
+An empty cell means the drive did not report that value.
+
+Behind Intel RST, Intel VMD, or a RAID controller, FOS often cannot read SMART. The Result is then Unknown, and the detail columns are empty.
+
+FOG records a row only for a registered host with an active task. An unregistered (quick) deploy records nothing. The setting **FOG_DISKHEALTH_RETENTION_DAYS** in **Logging Settings** sets how many days FOG keeps the rows. The default is 0, which keeps them forever.
+
+To start a check without an image task, use the Disk Diagnostics task. See [[management/web/tasks#Disk Diagnostics|Task Management]]. For what each Result and Self-test value means, see [[disk-health-check|Disk Health Check Before Deploy]].
+
 ### Editing many hosts at once
 
 Tick the hosts you want on the Hosts list and click **Mass edit**. The form

@@ -5,7 +5,7 @@ aliases:
     - Disk Health Check
     - SMART check
     - FOG_DISK_HEALTH_CHECK
-description: How FOS checks the SMART health of the target disk before a deploy, what the Off, Warn and Block settings do, and why some disks show Unknown
+description: How FOS checks the SMART health of the target disk before a deploy, what the Off, Warn and Block settings do, how FOG records disk health on every deploy and capture, the Disk Diagnostics task, and why some disks show Unknown
 context_id: disk-health-check
 tags:
     - imaging
@@ -36,8 +36,66 @@ FOG_DISK_HEALTH_CHECK**.
 | Warn | FOS checks the disk. A failing disk gets a warning on the screen and in the task log, and the deploy continues after one minute. |
 | Block | FOS checks the disk. A failing disk fails the task, and FOS makes no change to the disk. |
 
-The check runs only on a deploy. A capture, a wipe, or another task does not
-run it. For a multiple-disk image, FOS checks every disk.
+The Warn and Block actions apply only to a deploy. A capture never warns and
+never blocks. For a multiple-disk image, FOS checks every disk.
+
+## Recording on every deploy and capture
+
+FOS now records the SMART health of each disk it checks on every deploy and
+every capture. This happens whatever value FOG_DISK_HEALTH_CHECK has. The
+server stores the record, and the host's
+[[1.6/management/web/hosts#Disk Health tab|Disk Health tab]] shows it.
+
+With Off, FOS still never warns and never blocks. The only change you see is
+on the screen. A deploy now prints `Checking disk health (/dev/…)` for each
+disk.
+
+FOG records only for a registered host with an active task. A deploy to an
+unregistered machine (a quick deploy from the boot menu) records nothing.
+
+## The Disk Diagnostics task
+
+Disk Diagnostics is a basic task for a host or a group. It checks the health
+of the disks without a deploy or a capture. FOS does these steps:
+
+- It checks every physical disk. The member disks of a software RAID are
+  included. The md device itself is not.
+- It reads the SMART detail of each disk.
+- It runs the short self-test of the drive. FOS waits at most 10 minutes for
+  each disk.
+- It records one row for each disk.
+- It shuts down or reboots the host, like other tasks.
+
+The task writes nothing to any disk. A failing disk is recorded, and the task
+still completes. Disk Diagnostics does not fail because a disk fails. See
+[[management/web/tasks#Disk Diagnostics|Task Management]] for how to start it.
+
+The self-test column of the Disk Health tab shows one of these values:
+
+| Self-test | Meaning |
+|---|---|
+| Passed | The drive finished the short self-test with no error. |
+| Failed | The drive finished the short self-test and found an error. |
+| Aborted | The drive or a reset stopped the test. This says nothing about the disk. |
+| Unsupported | The drive has no self-test command, or no result appeared. |
+| Timed out | No result came within 10 minutes. |
+| Not run | FOS did not start a self-test. |
+
+A deploy or a capture does not run a self-test. The column is empty for those
+rows.
+
+## Retention
+
+The setting **FOG_DISKHEALTH_RETENTION_DAYS** is in **FOG Configuration → FOG
+Settings → Logging Settings**. It sets how many days FOG keeps the disk health
+rows. The default is 0, which keeps them forever.
+
+## Requirements
+
+You need a FOG server with this change and FOS (kernel and init) Latest.
+
+- An older server ignores the reports from FOS. Nothing changes for you.
+- An older FOS sends no reports. The Disk Health tab stays empty.
 
 ## What FOS checks
 
@@ -57,7 +115,8 @@ screen shows `Passed (hot)`.
 
 **Unknown never blocks a deploy.** FOS often cannot read SMART data through
 Intel RST, Intel VMD, or a hardware RAID controller. Some USB adapters hide it
-too. In this case the screen shows `Unknown`. To check these disks, set the
+too. In this case the screen shows `Unknown`, and the detail columns of the
+Disk Health tab stay empty. To check these disks, set the
 controller to AHCI mode. See
 [[no-disk-intel-raid-mode|No disk found in Intel RAID mode]].
 
