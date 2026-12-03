@@ -139,7 +139,8 @@ On the master node, the replicator refuses the item when:
   `/tftpboot`
 
 The log says
-`Not syncing sync path <name> (id <id>): the path <path> is refused: <reason>`.
+`Not syncing sync path <name> (id <id>): <reason>`. The reason names the
+path.
 
 On each storage node, the replicator skips only that node when:
 
@@ -148,13 +149,13 @@ On each storage node, the replicator skips only that node when:
 - a folder in the path cannot be listed
 
 The log says
-`Not syncing sync path <name> (id <id>) to <node>: the path <path> is refused: <reason>`.
+`Not syncing sync path <name> (id <id>) to <node>: <reason>`.
 The other nodes still get the copy.
 
 The node check reads `LIST -a` and `PWD` from the FTP server, as the vsftpd
 that the FOG installer sets up answers them. A storage node that runs a
 different FTP server, for example a NAS, may not list the `.` entry. The
-replicator then skips that node with `the folder <path> cannot be listed`.
+replicator then skips that node with `The folder <path> cannot be listed.`
 Images and snapins are not affected.
 
 ### Files only on a target node
