@@ -50,9 +50,16 @@ The summary shows:
 FOG stores one size per image, measured on the master node. It does not record
 what each storage node holds, so every node row shows that one size.
 
-The imaging runs are matched by the image name that each run recorded. A run
-recorded before an image was renamed carries the old name, so the summary does
-not show it.
+The imaging runs are matched by the image ID that each run recorded, so a run
+recorded before an image was renamed still shows. The update to schema 514 fills
+in the image ID for older runs from their task or multicast session. A run whose
+task is gone, for example because its host was deleted, gets the ID of the image
+with the name it recorded. A run whose image no longer exists keeps no image ID.
+The summary matches such a run by its recorded image name.
+
+>[!note]
+>An image renamed before the update keeps a gap. A run that recorded the old
+>name, and whose task is gone, cannot be linked to the image.
 
 
 ## Creating Image objects
