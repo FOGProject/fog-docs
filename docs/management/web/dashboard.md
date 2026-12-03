@@ -100,6 +100,10 @@ tags:
 -   Click a node in the legend to hide its line, and click it again to show it.
 -   From FOG 1.6.2, the graph keeps your choice when it refreshes. Before 1.6.2, the line came back on the next refresh.
 
+## Agent Versions
+
+From FOG 1.6.2, the **Agent Versions** card is on **Hosts** → **Overview**, not on the dashboard. See [[1.6/management/web/hosts#Hosts Overview|Hosts Overview]].
+
 ## Menu Bar
 
 ![[MenuBar.png]]
