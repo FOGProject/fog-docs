@@ -211,6 +211,29 @@ service. To bring the server back without the installer, start the service:
 sudo systemctl start mariadb
 ```
 
+#### A full disk
+
+A full disk is a common cause. MariaDB stops, and it cannot start again
+until space is freed. When the database runs on the FOG server itself,
+later FOG 1.6 versions name a filesystem with less than 1 GB free. The
+schema page and the fog-agent log add this to the error:
+
+```
+the filesystem holding /var/lib/mysql is nearly full (under 1 GB free); the database cannot run until space is freed
+```
+
+The path is `/` when `/var/lib/mysql` is not a filesystem of its own.
+Check with:
+
+```bash
+df -h /var/lib/mysql /
+```
+
+On a FOG server the space usually goes to images under `/images`. Free
+space, then start the service with `sudo systemctl start mariadb`. If the
+database runs on another server, FOG cannot check that server's disk. Run
+the same `df` command there.
+
 ### The update fails on MySQL with error 1101
 
 >[!info] Fixed after FOG 1.6.0.158
