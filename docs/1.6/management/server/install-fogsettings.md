@@ -163,6 +163,7 @@ BOOT_tftp_options=''
 BOOT_dhcp_delay_seconds='0'
 BOOT_uefi_bootfile=''
 BOOT_kernel_backups_kept='3'
+BOOT_fos_channel=''
 
 ## STORAGE -- image storage and its NFS export
 STORAGE_image_share_path='/images'
@@ -510,6 +511,7 @@ continues and tells you what to fix.
 | `BOOT_dhcp_delay_seconds` | Preference | Seconds (0–120) a client waits before its first DHCP attempt, for switches slow to come out of STP or port power-save. `0` writes no delay. See [[1.6/installation/network-setup/dhcp-server-settings\|DHCP server settings]] |
 | `BOOT_uefi_bootfile` | Preference | The UEFI loader in the generated DHCP config: `snponly` or `ipxe`, set by `--uefi-bootfile`. Empty, or any other value, means `snponly`. Kept here because the installer rewrites the DHCP config on every run, so a hand edit to it does not last. See [[1.6/installation/server/command-line-options\|installer options]] |
 | `BOOT_kernel_backups_kept` | Preference | How many previous kernel and init sets to keep. Default 3 |
+| `BOOT_fos_channel` | Preference | Which FOS kernel and init a stable release installs: `release` (the build that matches the release) or `latest` (the newest FOS build). Empty means `release`. Set by `--fos-channel`. See [[1.6/installation/server/command-line-options#FOS kernel channel\|installer options]] |
 
 ### `STORAGE_` — image storage
 

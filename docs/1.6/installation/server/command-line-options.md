@@ -281,6 +281,11 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
                                         keep (default 3). Restore one with
                                         bin/restorekernel.sh. See
                                         docs/SUPPORTED_CUSTOMIZATIONS.md
+              --fos-channel             Which FOS kernel/init a release install
+                                        downloads: release (default, the FOS build
+                                        that matches this FOG release) or latest
+                                        (the newest FOS build). Recorded in
+                                        .fogsettings, so updates keep it
               --restore-kernel-backup   Also restore the previous kernel/init set
                                         this run. Used by updatefog.sh when reverting;
                                         not normally passed by hand
@@ -619,6 +624,33 @@ Arch's extensions later in the run.
 | --- | --- |
 | `--kernel-backup-count <n>` | How many prior kernel and init generations to keep. Default 3. Restore one with `bin/restorekernel.sh` |
 | `--restore-kernel-backup` | Also restore the previous kernel and init set on this run. Used by `updatefog.sh` when reverting; not normally passed by hand |
+
+## FOS kernel channel
+
+A stable release installs the FOS kernel and init built for that release. For
+example, FOG 1.6.2 installs the FOS release tagged `1.6.2`. A server on the
+`patches` channel always installs the newest FOS build, marked Latest.
+
+To get the newest FOS build on a stable server too, pass `--fos-channel latest`
+once:
+
+    ./installfog.sh --fos-channel latest
+    ./updatefog.sh --fos-channel latest -y
+
+| Option | What it does |
+| --- | --- |
+| `--fos-channel release` | Install the FOS build that matches this FOG release. This is the default |
+| `--fos-channel latest` | Install the newest FOS build, marked Latest, on every install and update |
+
+The installer records the choice as `BOOT_fos_channel` in `.fogsettings`. Later
+runs of `installfog.sh` and `updatefog.sh`, and updates from the web UI, keep
+it until you pass `--fos-channel` again. The kernel and init always come from
+the same FOS release. Kernel backups and Secure Boot signing work the same on
+both channels.
+
+>[!note] Applies to FOG 1.6 and later, from the release after 1.6.2. Until
+>then, `updatefog.sh --channel stable --fos-channel latest` updates without
+>the option and says so. Use the **Kernel Update** page in the web UI instead.
 
 ## See also
 
