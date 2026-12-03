@@ -343,7 +343,7 @@ host. The most common are these:
 | `directory_task_expired` | The Deploy task completed more than 24 hours ago |
 | `directory_task_unknown` | FOG cannot tell whether the Deploy task applies, for example because the computer has not booted since it completed |
 | `directory_observation_required` | The agent must send a new observation first |
-| `directory_membership_unknown` | The computer is not in a domain, but FOG has no workgroup report for it. The agent sends one at its next facts collection |
+| `directory_membership_unknown` | The computer is not in a domain, but FOG's stored report for it does not say workgroup. After a Deploy, the server asks the agent to send the report again. On FOG 1.6.1 and earlier, a re-imaged PC can keep the old report; see [[kb/troubleshooting/fog-agent-troubleshooting\|FOG Agent Troubleshooting]] |
 | `directory_role_unsupported` | The computer is not a workstation or a member server |
 | `directory_dc_unreachable` | The computer cannot reach the domain controller on TCP port 445. Check DNS and the firewall |
 | `directory_domain_mismatch` | The computer is in a different domain from the host's **Domain Name** |
