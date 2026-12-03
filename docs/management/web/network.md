@@ -10,7 +10,8 @@ aliases:
     - VLANs
     - DNS Names
     - Network Settings
-description: The Network menu in the web UI, with the Services, DHCP Leases, Reservations, DHCP Scopes, Routing and Relay, VLANs, DNS Names and Settings pages for the DHCP, DNS and router advertisement services that FOG manages
+    - Network Profiles
+description: The Network menu in the web UI, with the Services, DHCP Leases, Reservations, DHCP Scopes, Routing and Relay, VLANs, DNS Names, Settings and Profiles pages for the DHCP, DNS and router advertisement services that FOG manages
 context_id: network-menu
 tags:
     - 1_6-changes
@@ -27,8 +28,8 @@ tags:
 >The Network menu is new in FOG 1.6.2. FOG 1.5 has no Network menu and no
 >equivalent.
 
-The **Network** menu holds eight pages: **Services**, **DHCP Leases**,
-**Reservations**, **DHCP Scopes**, **Routing and Relay**, **VLANs**, **DNS Names** and **Settings**. Earlier 1.6 builds had these pages under **FOG Configuration**.
+The **Network** menu holds nine pages: **Services**, **DHCP Leases**,
+**Reservations**, **DHCP Scopes**, **Routing and Relay**, **VLANs**, **DNS Names**, **Settings** and **Profiles**. Earlier 1.6 builds had these pages under **FOG Configuration**.
 The old links redirect to the new pages. The same permissions as before decide
 who can open them.
 
@@ -791,3 +792,115 @@ saved on this page.
 >The FOGNetworkServices service stopped during an apply, for example at a
 >restart. Check **Network Services** to see the state of DHCP now. Then save
 >the settings again.
+
+## Network Profiles
+
+>[!info] FOG 1.6.2 and later
+>Network profiles are new in FOG 1.6.2.
+
+A **network profile** is one JSON file. It holds the network configuration of
+this server. Use it to keep a copy, to restore the configuration after a
+change that went wrong, or to copy the configuration to another server.
+
+**Network** > **Profiles** has two cards: **Export** and **Import**. Restore
+is an import of a profile that you exported earlier. FOG keeps no copy of its
+own.
+
+### What a profile holds
+
+| Section | What it holds |
+|---|---|
+| `settings` | The values that the **Settings** page edits. |
+| `scopes` | The DHCP scopes, with the registration profile of each scope by name. |
+| `reservations` | The reservations, with whether each is on or off. |
+| `vlans` | The confirmed VLANs. |
+| `menuLimits` | Which iPXE menu entry is limited to which scope. |
+
+The file names each object. A scope has its name. A reservation has its
+family and its client. A VLAN has its interface and its VLAN id. A menu limit
+has the name of the menu entry and the name of the scope. The file has no
+database id.
+
+The file has no password, no key and no other value of `.fogsettings`. It
+has no lease and no request queue. It does not hold the **DNS Names** list.
+The file also has no host, image or snapin.
+
+### Export
+
+Click **Download profile**. You need the `settings.view` permission. The
+**VLANs** section is in the file only if you also have the `network.vlan`
+permission. If you do not, the file names the section in `omitted`.
+
+### Import
+
+You need the `settings.edit` permission.
+
+1. Click **Browse**. Choose the file.
+2. Click **Preview**. FOG reads the file and writes nothing.
+3. Read the result. Click **Apply** to write it.
+
+The preview checks each object with the check that the page of that object
+runs when you save it. Each object has one of four results:
+
+| Result | Meaning |
+|---|---|
+| Add | The server has no such object. The import adds it. |
+| Change | The server has the object with other values. The preview shows each value that changes, old and new. |
+| Same | The server already has this object. The import does nothing. |
+| Refused | The object is not valid on this server. The preview gives the reason. The import skips this object and continues with the others. |
+
+An object is refused, for example, when its address is outside every subnet
+of this server. It is also refused when it names a registration profile or a
+menu entry that this server does not have. Its section needs a permission that
+you do not have. The preview then shows the reason.
+
+When you click **Apply**, FOG reads the file again and checks it again. It
+writes that result. It does not write the preview that you saw.
+
+**The import never deletes.** A scope, a reservation, a VLAN or a menu limit
+that is on the server and not in the file stays. A menu limit is added to the
+limits that the menu entry has. The import does not remove one.
+
+>[!warning] A first menu limit hides the entry on other networks
+>A menu entry with no limit shows on every network. When the import adds the
+>first limit to such an entry, the entry stops showing on networks other than
+>its limited ones. The preview marks each such entry with this note: "This
+>entry will stop showing on networks other than its limited ones."
+
+The import writes like the pages do:
+
+- A scope or a reservation is stored as a row. The **FOGNetworkServices**
+  service applies it in its next pass, as in [[#DHCP Scopes|DHCP Scopes]].
+- The settings are stored as a settings request. The service applies it as in
+  [[#What happens when you save|What happens when you save]].
+- A VLAN is stored as a request. The service makes it. Then you have the
+  confirm time to click **Confirm** on the **VLANs** page. If you do not, the
+  server undoes it. The import never confirms a VLAN for you.
+
+Each change keeps the backup and the roll back that the service already makes
+for that kind of change.
+
+| Section | Permission to import it |
+|---|---|
+| Settings, scopes, reservations | `settings.edit` |
+| VLANs | `network.vlan`, as well as `settings.edit` |
+| Menu limits | `ipxe.edit`, as well as `settings.edit` |
+
+The import writes one audit row for each object. It writes one more row for
+the import, with the counts of each section.
+
+### Rules to know
+
+- The settings of the file must match the DHCP engine of this server. The file
+  holds the keys of the engine that exported it. If the engines differ, the
+  preview refuses the settings and names each key.
+- One VLAN change can be in flight at a time. If the file has two new VLANs,
+  the preview adds the first and refuses the second. Confirm the first. Then
+  import the file again.
+- A direct scope on a new VLAN is refused until you confirm the VLAN. Import
+  the file again after you confirm it.
+- A scope is found by its name. A reservation is found by its family and
+  client. A scope that you renamed on the server is a new scope to the import.
+- A menu entry that a registration profile manages keeps the networks of that
+  profile. The import refuses a limit on it.
+- The file must be at most 1 MiB, with at most 4096 objects in a section.
