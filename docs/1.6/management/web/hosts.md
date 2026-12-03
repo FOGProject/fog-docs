@@ -22,6 +22,20 @@ Hosts](http://freeghost.sourceforge.net/videotutorials/hostinfo.html)
 -   Hosts are used to identify a computer on the network and are used to
     manage the device.
 
+## Hosts Overview
+
+>[!info] Applies to FOG 1.6.2 and later
+
+**Hosts** → **Overview** is the first item in the **Hosts** menu. It shows the state of the whole fleet on one page, and it refreshes every 30 seconds while it is open.
+
+-   **Tiles**: **Hosts**, **Online**, **Offline**, **Pending Approval**, **Active Tasks** and **Agents Enrolled**. Click the **Hosts**, **Pending Approval** or **Active Tasks** number to open that list.
+-   **Offline Hosts**: up to 25 offline hosts, most recently seen first. A line below the table gives the number of offline hosts that are not listed.
+-   **Agent Versions**: how many enrolled agents run each version. The headline gives how many agents run the target version, for example "4 of 6 agents on 0.1.40". Click a version to open the host list filtered to it. Click a **refused** or **cannot** count to open the hosts in that update state.
+
+Online and offline come from the `FOGPingHosts` service, as the **Ping Status** column does (see [[#Host Status]]). A host that the service has not tested yet counts in **Hosts** only. When *FOG\_HOST\_LOOKUP* is off, **Online** and **Offline** show "—".
+
+The page needs the same permission as **List All Hosts**. A user limited to some sites sees the numbers for the hosts in those sites only.
+
 ## Adding a new host
 
 [[1.6/management/web/storage-node#Adding a Storage Node|Adding a Storage Node]]
