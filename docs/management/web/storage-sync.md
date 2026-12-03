@@ -73,6 +73,15 @@ Each item has these settings:
 
 ## How the copy works
 
+> [!important]
+> **Update every FOG server to the same version.** Each storage group's
+> master node runs the copy for its own group, with its own FOG code. All the
+> servers share one database. A storage node that runs an older version reads
+> the new settings with its old code. For example, a node still on 1.6.1
+> runs FOGSnapinReplicator, which reads `SNAPINREPLICATORGLOBALENABLED`. The
+> update deletes that setting, so snapins stop copying inside that node's
+> group. Update the main server first, then each storage node.
+
 One service, **FOGSyncReplicator**, does the copy. It writes to its own log,
 `fogsyncreplicator.log`. It does not depend on image replication. The image
 replicator does not copy these folders.

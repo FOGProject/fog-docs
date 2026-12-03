@@ -50,6 +50,11 @@ FOG never falls back to root. If it cannot run `lftp` as the storage account,
 it skips the transfer and logs why. It checks this before it deletes anything
 on the target node.
 
+This check runs on the master node of each storage group, because that node
+does the copy for its group. A storage node that is a group master needs the
+same FOG version as the main server, and its own `setpriv`. Run the installer
+on that node too.
+
 ## Fix
 
 | Log line | Fix |
