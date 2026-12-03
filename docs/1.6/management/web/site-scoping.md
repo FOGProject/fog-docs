@@ -166,6 +166,37 @@ task is refused with "No hosts to task".
 >Earlier 1.6 releases sent a group action to every member, inside the
 >user's sites or not.
 
+### Schedules and group settings on a mixed group
+
+Some group changes run later, with no user attached: a scheduled task,
+a power schedule, and a printer, snapin, software or module added to the
+group. FOG cannot apply your sites to them when they run, so they would
+reach every member.
+
+So on a group that has hosts outside your sites, a site-scoped user
+cannot:
+
+- schedule a task for the group (the **Schedule** options on the
+  deploy and task forms);
+- add a power schedule on the group's **Power Management** tab;
+- add a printer, snapin, software or module to the group.
+
+FOG refuses the change with a message that says why, and writes
+nothing. For example: "This group has hosts outside your sites. A
+scheduled task runs on every member, so you cannot schedule one for
+this group. Run the task now, or ask an administrator."
+
+These still work on a mixed group:
+
+- running a task now (it reaches only your hosts, as above);
+- removing a printer, snapin, software, module or power schedule;
+- renaming an existing scheduled task, changing its time, or
+  deactivating it.
+
+A user without a site boundary, and a group whose hosts are all in your
+sites, are not affected. Over the API the refusal is HTTP 403 with the
+same message.
+
 ## The catch-all site
 
 One site can be marked **Catch-All**, on its General tab. Its members
