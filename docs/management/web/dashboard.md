@@ -76,9 +76,29 @@ tags:
 -   If you get an error in this box, please see \[\[Dashboard Error:
     Permission denied\...\]\] #page doesn't exist in rst yet
 
-## 30 Day Imaging History
+## Imaging Over the Last
 
--   This image shows your imaging trends for the past 30 days
+-   This graph shows how many machines were imaged each day.
+-   Click **30 Days**, **60 Days**, **90 Days**, **6 Months** or **1 Year** to change the window.
+
+>[!info] Applies to FOG 1.6.2 and later
+>Each day is a stacked bar, with one color for each job type:
+>-   **Deploy**: a unicast deploy, including the debug and "no snapins" deploys.
+>-   **Capture**: a capture, including a debug capture.
+>-   **Multicast**: a host's part of a multicast session.
+>-   **Other**: any other type, or a run whose type FOG cannot tell.
+>
+>The bar height is the total for that day. Point at a bar to see the count for each type.
+>
+>Click a type in the legend to hide it from the graph, and click it again to show it. The graph keeps your choice when it refreshes.
+>
+>A run recorded before 1.6.2 counts as **Other** when its task is gone and its recorded type name matches no current task type. Deleting a host deletes its tasks.
+
+## Bandwidth
+
+-   This graph shows the transmit or receive rate of each storage node interface, live.
+-   Click a node in the legend to hide its line, and click it again to show it.
+-   From FOG 1.6.2, the graph keeps your choice when it refreshes. Before 1.6.2, the line came back on the next refresh.
 
 ## Menu Bar
 
