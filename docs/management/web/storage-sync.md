@@ -198,16 +198,24 @@ A snapin copy works as it did before:
 The snapin copy does not include `ssl/CA`. Each server keeps its own root CA
 certificate.
 
-The update keeps what your server did before:
+The update keeps what your server did before. It changes no item's
+**Replicate?** setting:
 
 | Before the update | After the update |
 |---|---|
-| Snapin and sync replication both on | The service is on |
-| Snapin replication off, sync replication on | The service is on. Each snapin has **Replicate?** cleared. |
-| Snapin replication on, sync replication off | The service is on. Each sync item has **Replicate?** cleared. |
-| Both off | The service is off |
+| Snapin and sync replication both on | The service is on. Sync items and snapins are on. |
+| Snapin replication off, sync replication on | The service is on. Snapins are off. |
+| Snapin replication on, sync replication off | The service is on. Sync items are off. |
+| Both off | The service is off. Sync items and snapins are on, so they copy when you turn the service on. |
 
-To copy an item again, set **Replicate?** on that item.
+See [Settings](#settings) for the three switches.
+
+> [!note]
+> A server that updated to `dev-branch` on 2026-12-03, before this change,
+> ran an earlier version of the update. That version cleared **Replicate?**
+> on each snapin, or each sync item, whose replication was off. The next
+> update adds the two kind switches, set to on, and changes nothing else. To
+> copy one of those items again, set **Replicate?** on that item.
 
 ## The default after you install or upgrade
 
@@ -251,12 +259,26 @@ Or do not add that group, and the group keeps its own scripts.
 
 ## Settings
 
-Two settings control the service, for the sync items and the snapins
-together. Find them in **FOG Configuration → FOG Settings**.
+Three switches decide what the service copies. An item copies only when all
+three are on:
+
+| Level | Switch | Turns off |
+|---|---|---|
+| Service | `SYNCREPLICATORGLOBALENABLED` | all copying by FOGSyncReplicator |
+| Kind | `SYNCREPLICATORSYNCPATHSENABLED`, `SYNCREPLICATORSNAPINSENABLED` | the sync items, or the snapins |
+| Item | **Replicate?** on the item | that one sync item or snapin |
+
+For example, to stop all snapin copying but keep the scripts in sync, turn
+off `SYNCREPLICATORSNAPINSENABLED`. Each snapin keeps its own **Replicate?**
+setting for when you turn snapins on again.
+
+Find the settings in **FOG Configuration → FOG Settings**.
 
 | Setting | Category | Default |
 |---|---|---|
 | `SYNCREPLICATORGLOBALENABLED` | FOG Linux Service Enabled | enabled |
+| `SYNCREPLICATORSYNCPATHSENABLED` | FOG Linux Service Enabled | enabled |
+| `SYNCREPLICATORSNAPINSENABLED` | FOG Linux Service Enabled | enabled |
 | `SYNCREPSLEEPTIME` | FOG Linux Service Sleep Times | 600 seconds |
 
 The service also has a log file name setting and a TTY output setting, in the
