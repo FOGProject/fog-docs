@@ -319,7 +319,10 @@ A successful task call returns an empty string (`""`).
 >```
 >
 >If all the hosts use one storage group, FOG ignores the field. A value that is
->not a boolean answers `400`. See
+>not a boolean answers `400`. A scheduled multicast for a group cannot be split.
+>Creating or editing an active scheduled task of that kind answers `400` when the
+>hosts use two or more storage groups, even with `splitByStorageGroup` set to
+>`true`. See
 >[[1.6/management/web/multicast#One task for hosts at several sites|Multicast Sessions]].
 
 ### PUT

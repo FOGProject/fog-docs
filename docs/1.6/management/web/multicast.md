@@ -413,9 +413,10 @@ multicast for 100 hosts, and 60 are in Building 1 and 40 are in Building 2:
 The box asks "Start 2 multicast sessions?". Choose **Start the sessions** to
 continue. Choose **Stop** to create nothing.
 
-FOG then starts one session for each group. Each session has the name of the
-task and the name of its storage group, for example
-`Multi-Cast Task - Building 1`. It uses its own port. It streams from the
+FOG then starts one session for each group. The name of each session is the
+name of the task, then a dash, then the name of its storage group. The task
+name already holds the group name and the date, for example
+`Multi-Cast Task - Lab 2026-12-02 18:00:00 - Building 1`. It uses its own port. It streams from the
 master node of its storage group, and each group counts the hosts it holds.
 The sessions count against `FOG_MULTICAST_MAX_SESSIONS`. If the server does not
 have room for all of them, FOG creates none.
@@ -423,10 +424,17 @@ have room for all of them, FOG creates none.
 If a host cannot be placed, FOG creates nothing and names the host. For
 example, the storage group of the host does not hold the image.
 
->[!note]
->A group multicast that is scheduled for a later time has no one to ask. If its
->hosts use two or more storage groups when it runs, FOG skips it and writes the
->reason to the task scheduler log. Start it by hand and confirm the split.
+>[!note] A scheduled multicast must use one storage group
+>A multicast that is scheduled for a later time, or on a cron schedule, has no
+>one to ask when it runs. FOG refuses to save it when its hosts use two or more
+>storage groups. The box lists the groups and has no **Start the sessions**
+>button. Start the multicast now and split it, or schedule the hosts of each
+>storage group separately. The API answers `400` with the same message, even
+>when the body has `splitByStorageGroup` set to `true`.
+>
+>A location can change after you save a schedule. If the hosts then use two or
+>more storage groups when it runs, FOG skips it. The task scheduler log says
+>`the multicast spans N storage groups`.
 
 >[!warning] Before FOG 1.6
 >Cross-site multicast could not be made to work by configuration alone. A
