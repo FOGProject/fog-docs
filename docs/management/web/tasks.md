@@ -121,6 +121,33 @@ An older FOS ignores the change and uses the value that the task had when the ho
 
 For a multicast session, use the switch on the session page. See [[1.6/management/web/multicast#Change Shutdown after deploy|Change Shutdown after deploy]].
 
+### Force a queued task to start
+
+>[!info] Applies to FOG 1.6.2 and later
+>FOG 1.5 had this as **Force task to start**. FOG 1.6.0 and 1.6.1 do not have it.
+
+Each storage node takes up to its **Max Clients** deploys and captures at a
+time. A host above that limit waits at check-in, and FOS shows this message:
+
+```
+No open slots, There are 0 before me on this node. Got in line at ...
+```
+
+To start one waiting task now, click **Force start** on its row in **Active
+Tasks**, and confirm. The row then shows **Forced**. At its next check-in, the
+host starts its task even though the node has no free slot. It keeps the
+storage node that it booted with.
+
+-   Force start shows on a unicast deploy, a deploy without snapins, or a
+    capture that is `Queued` or `Checked In`. It does not show on a multicast,
+    debug, snapin, wipe or other task, or on a task that is in progress.
+-   You need the `task.task` permission, and the permission for that task type.
+    The column does not show without `task.task`.
+-   A forced task goes over the node's limit, so the node serves one more
+    client than **Max Clients** allows. Use it for one urgent host, not as a
+    way to raise the limit. To raise the limit, change **Max Clients** on the
+    storage node.
+
 ## Advanced Tasks
 
 The advanced Tasks in FOG include everything that is not a simple capture, simple deploy or mutlicast deploy.
