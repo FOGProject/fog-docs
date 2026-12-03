@@ -390,11 +390,43 @@ Give each site **its own storage group**:
 Each site's hosts then get their own session — its own port, its own local
 sender — and each site images at local network speed.
 
+### One task for hosts at several sites
+
+>[!info] FOG 1.6 and later
+>A group multicast, or a multicast of hosts you select in the host list, can
+>start one session for each storage group.
+
+FOG asks the same question for each host that it asks for a single host. With
+the Location plugin, a host's location names its storage group. Without the
+plugin, every host uses the storage group of the image. When all the hosts
+use one storage group, FOG starts one session, as before.
+
+When the hosts use two or more storage groups, one session cannot reach all of
+them. FOG creates nothing and asks you first. For example, you start a
+multicast for 100 hosts, and 60 are in Building 1 and 40 are in Building 2:
+
+| Storage group | Hosts |
+| --- | --- |
+| Building 1 | 60 |
+| Building 2 | 40 |
+
+The box asks "Start 2 multicast sessions?". Choose **Start the sessions** to
+continue. Choose **Stop** to create nothing.
+
+FOG then starts one session for each group. Each session has the name of the
+task and the name of its storage group, for example
+`Multi-Cast Task - Building 1`. It uses its own port. It streams from the
+master node of its storage group, and each group counts the hosts it holds.
+The sessions count against `FOG_MULTICAST_MAX_SESSIONS`. If the server does not
+have room for all of them, FOG creates none.
+
+If a host cannot be placed, FOG creates nothing and names the host. For
+example, the storage group of the host does not hold the image.
+
 >[!note]
->Start multicast **per site** rather than as one task spanning sites. A session
->holds until its expected client count arrives, so a single session covering
->every site would make each site's sender wait for machines at the other sites
->before starting.
+>A group multicast that is scheduled for a later time has no one to ask. If its
+>hosts use two or more storage groups when it runs, FOG skips it and writes the
+>reason to the task scheduler log. Start it by hand and confirm the split.
 
 >[!warning] Before FOG 1.6
 >Cross-site multicast could not be made to work by configuration alone. A
