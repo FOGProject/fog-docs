@@ -1,6 +1,6 @@
 ---
 title: Storage Sync
-description: Copy the post-download and post-init script folders between storage groups and storage nodes, and choose which groups take part
+description: Copy the post-download and post-init script folders, and folders you add, between storage groups and storage nodes, and choose which groups take part
 context_id: storage-sync
 tags:
     - storage
@@ -23,15 +23,45 @@ in the sidebar, after **Storage Nodes**.
 
 ## The sync items
 
-The list shows two items:
+FOG ships two built-in items:
 
 | Item | Folder on the storage node |
 |---|---|
 | Post-download scripts | `/images/postdownloadscripts` |
 | Post-init scripts | `/images/dev/postinitscripts` |
 
-The set is fixed. You cannot create an item, delete an item, or change the
-path of an item.
+The list shows a **Type** column: **Built-in** for these two, **Custom** for
+an item that an administrator adds. You cannot rename, re-path, or delete a
+built-in item.
+
+### Add a custom item
+
+A custom item copies any other folder under the storage folder, for example a
+driver store at `/images/drivers`.
+
+1. Open **Storage Sync → Create New Storage Sync Item**.
+2. Enter a **Name**.
+3. Enter a **Path**, relative to each storage node's FTP path. For example,
+   enter `drivers` for `/images/drivers`.
+4. Set **Enabled** and **Replicate**, and click **Create**.
+5. The edit page opens. On the **Storage Groups** tab, add the groups that
+   take part, as described in [[#Choose the groups]].
+
+A new item has no storage group. In each group, the master node still copies
+the folder to the other nodes of that group.
+
+FOG refuses a path when:
+
+- a folder name is `.` or `..`, starts with `.` or `-`, or has a character
+  other than a letter, a digit, `_`, `.` or `-`
+- the path starts with `dev`, the capture upload folder
+- the path is, or is above or below, a built-in item, another sync item, an
+  image path, or a storage node's snapin or SSL folder
+
+A custom item never deletes a file that is only on a target node.
+
+To delete a custom item, open it and click **Delete**. FOG removes the item
+only. The files already copied to the nodes stay.
 
 Each item has these settings:
 
@@ -152,8 +182,8 @@ administrator adds more groups to an item.
 ## Choose the groups
 
 1. Open **Storage Sync**, and click an item.
-2. On the **General** tab, set **Sync Enabled** and **Sync Replicate**. The
-   name and the path are read-only.
+2. On the **General** tab, set **Sync Enabled** and **Sync Replicate**. On a
+   built-in item, the name and the path are read-only.
 3. Open the **Storage Groups** tab.
 4. Add the groups that receive the central copy. Then pick the primary group
    and click **Update**. The primary group must be one of the listed groups.
@@ -202,9 +232,12 @@ log and TTY categories.
 |---|---|
 | `syncpath.view` | open **Storage Sync** and read the items |
 | `syncpath.edit` | change an item and its storage groups |
+| `syncpath.create` | add a custom item |
+| `syncpath.delete` | delete a custom item |
 
-`syncpath.edit` is equal to administrator access. It decides which scripts
-that run as root reach which nodes. No default role has either permission.
+`syncpath.edit`, `syncpath.create` and `syncpath.delete` are equal to
+administrator access. They decide which folders, including scripts that run
+as root, reach which nodes. No default role has any of these permissions.
 See [[management/web/roles|Roles]].
 
 ## See also
