@@ -90,11 +90,42 @@ A sync item never copies these:
 These files are per-server keys and links into the server's own PKI. Each
 server must keep its own.
 
-A sync path can be a symlink or a `.key` file itself. The replicator skips
-that sync path. The replicator log says so.
-
 If the replicator cannot read a folder, it skips the folder. The log says
 `Cannot read the folder <path>, so it is not listed.`
+
+### Refused sync paths
+
+The replicator checks every sync path before each copy. It writes to the
+storage node as the FTP account, and that account can reach more than the
+storage folder. So a path that leaves the storage folder is never copied.
+
+On the master node, the replicator refuses the item when:
+
+- the path is not a plain folder name, for example it contains `..` or a
+  hidden folder
+- a folder in the path is a symlink
+- the path is a file, not a folder
+- the real path is in a system folder, such as `/etc`, `/opt/fog` or
+  `/tftpboot`
+
+The log says
+`Not syncing sync path <name> (id <id>): the path <path> is refused: <reason>`.
+
+On each storage node, the replicator skips only that node when:
+
+- the node's FTP path contains `..`, or its real path is in a system folder
+- a folder in the path, or anything below it, is a symlink
+- a folder in the path cannot be listed
+
+The log says
+`Not syncing sync path <name> (id <id>) to <node>: the path <path> is refused: <reason>`.
+The other nodes still get the copy.
+
+The node check reads `LIST -a` and `PWD` from the FTP server, as the vsftpd
+that the FOG installer sets up answers them. A storage node that runs a
+different FTP server, for example a NAS, may not list the `.` entry. The
+replicator then skips that node with `the folder <path> cannot be listed`.
+Images and snapins are not affected.
 
 ### Files only on a target node
 
