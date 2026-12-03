@@ -391,8 +391,52 @@ Some things do not change:
   least-loaded node.
 
 A scope counts whether it is enabled or not. So a site that has its own DHCP
-server can add a disabled scope only to name its subnet and its nodes. If you
-delete a node, it leaves the list of every scope that names it.
+server can add a [[#Site-only scopes|site-only scope]] to name its subnet and
+its nodes. If you delete a node, it leaves the list of every scope that names
+it.
+
+### Site-only scopes
+
+>[!info] Applies to FOG 1.6.2 and later
+
+On many networks another DHCP server hands out the addresses, and FOG does not
+manage DHCP. The page then still lets you add scopes. Each one is a
+**site-only scope**: it names a site, but FOG hands out no addresses on it.
+The page says so above the list.
+
+A site-only scope gives a subnet the features that are not DHCP:
+
+- [[#Storage nodes for a scope|Site storage nodes]].
+- A [[management/web/registration-profiles#A profile for each network|registration profile]].
+- [[kb/customization/ipxe#Menu items for one network|Menu items for one network]].
+
+The form shows only the name, description, IP version, VLAN, network, prefix,
+registration profile and site storage nodes. The network and prefix follow the
+rules in [[#The fields of a scope]]. A site-only scope cannot overlap another
+scope. It can overlap the Primary network, because the FOG server's own subnet
+can be a site.
+
+The list shows **Site only** in the state column and `—` for the range. A
+site-only scope is always disabled, and the page offers no enable button. The
+DHCP service never sees it, and [[#Routing and Relay]] does not list it.
+
+The page switches to site-only scopes in these cases:
+
+- FOG does not manage DHCP on this server.
+- The DHCP engine is unknown.
+- dnsmasq runs in proxy DHCP mode.
+
+The page stays read-only when the server has no network settings, or when it
+is not the master node.
+
+A scope that you added while FOG managed DHCP keeps its range, its DHCP
+settings and its enabled flag. In site-only mode you can change only the
+fields that the form shows. You cannot change the network or prefix of such a
+scope, because its range must stay inside the network.
+
+When FOG manages DHCP, the page refuses to enable a scope that has no range:
+"Add an address range before you enable this scope." Edit the scope and add a
+range first.
 
 ### IPv6 scopes
 
@@ -440,8 +484,8 @@ always hands out addresses from its range.
 ### Engines and limits
 
 All three engines serve IPv4 scopes: ISC DHCP, Kea and dnsmasq. For IPv6, see
-[[#IPv6 scopes|IPv6 scopes]]. With dnsmasq in proxy DHCP mode, no scope can be
-saved. A [[#Reservations|reservation]] can use an
+[[#IPv6 scopes|IPv6 scopes]]. With dnsmasq in proxy DHCP mode, a scope can only be
+[[#Site-only scopes|site-only]]. A [[#Reservations|reservation]] can use an
 address in a scope's subnet.
 
 On ISC DHCP, a Direct scope's interface is added to `INTERFACESv4` in
@@ -953,6 +997,9 @@ the import, with the counts of each section.
   import the file again.
 - A direct scope on a new VLAN is refused until you confirm the VLAN. Import
   the file again after you confirm it.
+- On a server that does not manage DHCP, each scope imports as a
+  [[#Site-only scopes|site-only scope]]: FOG reads only its site fields. A
+  scope with no range imports as a disabled site-only scope on any server.
 - A scope is found by its name. A reservation is found by its family and
   client. A scope that you renamed on the server is a new scope to the import.
 - A menu entry that a registration profile manages keeps the networks of that
