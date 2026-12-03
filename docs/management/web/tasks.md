@@ -224,6 +224,11 @@ This tasks writes random data, multiple times to the entire surface of the disk.
 
 This task will look for bad blocks on the hard disk and report them back to the client console.
 
+>[!info] Which disks Disk Surface Test, Test Disk and File Recovery use
+>From FOS Latest after December 2026, these tasks use the disks that the **Host Primary Disk** field names, in that order. When the field is empty, they use every disk in the host. An older FOS used only one disk, even on a host with several.
+>
+>On a host with software RAID, Disk Surface Test checks the member disks. Test Disk and File Recovery use the RAID array, because the partitions are on the array.
+
 ### Disk Diagnostics
 
 >[!info]
@@ -239,7 +244,7 @@ The result shows on the **Disk Health** tab of the host. See [[1.6/management/we
 
 ### File Recovery
 
-This task will load an application that can be used to recover lost files from the hard disk.
+This task will load an application that can be used to recover lost files from the hard disk. For which disks it uses, see [[management/web/tasks#Disk Surface Test|Disk Surface Test]].
 
 ### Virus Scan
 
