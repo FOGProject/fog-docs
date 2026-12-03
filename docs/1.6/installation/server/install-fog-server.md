@@ -203,10 +203,14 @@ tracks, then runs `installfog.sh` **interactively**. Pass `-y` for unattended.
 Options:
 
     ./updatefog.sh --help
-    Usage: ./updatefog.sh [-h?y] [--channel stable|patches|beta|rc] [--branch <name>] [--git-path </path>]
+    Usage: ./updatefog.sh [-h?y] [--channel stable|patches|beta|rc] [--fos-channel release|latest] [--branch <name>] [--git-path </path>]
         -h -? --help       Display this info
               --channel    Update channel to track: stable, patches, beta or rc
                             defaults to whatever this server already tracks
+              --fos-channel Which FOS kernel/init to download: release
+                            (the build matching this FOG release) or latest
+                            (the newest FOS build). Recorded for future runs.
+                            See [[1.6/installation/server/command-line-options#FOS kernel channel|FOS kernel channel]]
               --branch     Check out an arbitrary branch instead of a channel,
                             e.g. to test a PR. One-off: does not change the
                             tracked channel for future runs
