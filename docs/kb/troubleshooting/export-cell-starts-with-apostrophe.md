@@ -15,7 +15,7 @@ tags:
 # An Exported Cell Starts With an Apostrophe
 
 >[!info] FOG 1.6 and later
->This behavior is in FOG 1.6 dev-branch builds after 2026-12-03. It ships in the next stable release after 1.6.1.
+>This behavior is in FOG 1.6 dev-branch builds after 2026-12-03. It reaches `stable` with the next monthly stable release.
 
 ## Symptom
 
