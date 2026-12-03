@@ -128,6 +128,15 @@ A Warn or Block result goes to the server like any other FOS error or warning:
 - A blocked task moves to the `Failed` state.
 - A blocked deploy sends the same failure notification as other failed deploys.
 
+The stored disk health shows in these places:
+
+- The **Disk Health** tab of the host, under **History Items**, lists every row.
+- **Hosts** → **Overview** has a **Disk issues** tile. It opens the **Disk Health** report.
+- **Groups** → **Overview** has a **Disk issues** tile and a **Disk health** column for the members of the group.
+- **Reports** → **Disk Health** lists each host that has a failing or hot disk. See [[1.6/management/web/reports|Report Management]].
+
+The current disk health of a host is the worst result of its most recent report. The result order, worst first, is Failing, Passed (hot), Unknown, Passed. A disk that you remove drops out of the result at the next report of the host. Older reports do not count.
+
 ## Multicast
 
 A host that fails the check in a multicast session leaves the session. The

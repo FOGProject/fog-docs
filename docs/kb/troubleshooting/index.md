@@ -20,6 +20,7 @@ or github issues to report the problem and get help.
 - [[troubleshoot-ftp|Troubleshooting FTP]]
 - [[sector-size-mismatch|Deploy Refused — Sector Size Mismatch]]
 - [[replication-refused|Replication Refused — Not Syncing Snapin or Image]]
+- [[replication-cannot-run-as-storage-account|Replication Cannot Run as the Storage Account]]
 - [[log-viewer-no-transfer-logs|Log Viewer Lists No Transfer Log]] — fixed in FOG 1.6 dev-branch
 - [[no-disk-intel-raid-mode|FOS Finds No Disk on an Intel Machine in RAID Mode]] — fixed in FOS kernels built after 2026-12-01
 - [[check-tasks-use-only-one-disk|Disk Surface Test, Test Disk or File Recovery Uses Only One Disk]] — fixed in FOS Latest 20261203-135316
@@ -48,5 +49,6 @@ or github issues to report the problem and get help.
 - [[sudo-requiretty-blocks-web-helpers|Kernel Signing Fails — sudo: sorry, you must have a tty to run sudo]] — fixed in FOG 1.6 dev-branch builds after 2026-12-01
 - [[schema-step-applied-from-different-code|Installer Shows "WARNING: schema step N in this database was applied from different code"]] — FOG 1.6 dev-branch builds after 2026-12-02
 - [[imaging-speed-shows-no-unit|Imaging Speed Shows a Number With No Unit, Such as "13.11/min"]] — fixed in FOG 1.6 dev-branch builds after 2026-12-02
+- [[export-cell-starts-with-apostrophe|An Exported Cell Starts With an Apostrophe]] — FOG 1.6 dev-branch builds after 2026-12-03
 - [[save-succeeds-but-change-does-not-stick|A Save Reports Success, but the Change Does Not Stick]] — fault log line in FOG 1.6 dev-branch builds after 2026-12-02
 - [[primary-storage-group-cannot-be-removed|Primary Storage Group Cannot Be Removed — The Removed Storage Group Comes Back]] — fixed in FOG 1.6 dev-branch builds after 2026-12-02
