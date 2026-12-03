@@ -88,9 +88,9 @@ tags:
 >-   **Multicast**: a host's part of a multicast session.
 >-   **Other**: any other type, or a run whose type FOG cannot tell.
 >
->The bar height is the total for that day. Point at a bar to see the count for each type.
+>The bar height is the total for that day. A **Computers Imaged** line also shows the daily total, as the graph did before 1.6.2. Point at a day to see the total and the count for each type.
 >
->Click a type in the legend to hide it from the graph, and click it again to show it. The graph keeps your choice when it refreshes.
+>Click a type or **Computers Imaged** in the legend to hide it from the graph, and click it again to show it. The graph keeps your choice when it refreshes.
 >
 >A run recorded before 1.6.2 counts as **Other** when its task is gone and its recorded type name matches no current task type. Deleting a host deletes its tasks.
 
