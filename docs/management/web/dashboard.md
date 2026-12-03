@@ -93,6 +93,8 @@ tags:
 >Click a type or **Computers Imaged** in the legend to hide it from the graph, and click it again to show it. The graph keeps your choice when it refreshes.
 >
 >A run recorded before 1.6.2 counts as **Other** when its task is gone and its recorded type name matches no current task type. Deleting a host deletes its tasks.
+>
+>Some older multicast runs recorded no image, so the graph did not count them. The update to schema 514 gives each such run the image of its multicast session, when that session still exists. After the update, the graph counts those runs, so the totals for past days can go up.
 
 ## Bandwidth
 
