@@ -76,6 +76,22 @@ and export.
 | **Pending MAC Addresses** | MAC addresses awaiting approval |
 | **Files Deleted List** | What the File Deleter service has removed |
 | **Directory Membership** | Each agent host's desired and observed domain and OU, the drift between them, and the last placement and join results |
+| **Disk Health** | The hosts whose latest disk health report has a failing or hot disk |
+
+### The Disk Health list
+
+>[!info] Applies to FOG 1.6 dev-branch builds after 2026-12-03
+
+The **Disk Health** list has one row for each host whose latest disk health report has a failing or hot disk. A host with no issue is not listed. A host leaves the list when its next report is clean.
+
+| Column | What it shows |
+|---|---|
+| **Host** | The host name. Click it to open the host. |
+| **Worst result** | The worst result of the latest report: **Failing** or **Passed (hot)**. |
+| **Disks with an issue** | Each disk that has an issue: the path, the model, and the serial number. |
+| **Reported** | The date of the latest report. |
+
+Failing hosts show first. The list shows only the hosts in your sites. **CSV (All)** exports the whole list. The list needs the `host.view` permission. For how FOG records the reports, see [[disk-health-check|Disk Health Check Before Deploy]].
 
 ### The Directory Membership Join column
 
@@ -217,6 +233,13 @@ asks the server for the whole result set instead.
 -   the **columns you have visible**, in the order you have them, with
     the on-screen headings as the CSV headings.
 
+>[!note] Applies to FOG 1.6 dev-branch builds after 2026-12-03
+>In every CSV export (**CSV**, **CSV (All)** and **Copy**), a cell that starts
+>with `=`, `+`, `-`, or `@`, or with a tab or a carriage return, gets a leading
+>apostrophe. A spreadsheet then shows the text and does not run it as a
+>formula. A plain negative number, such as `-5`, is unchanged. See
+>[[export-cell-starts-with-apostrophe|An exported cell starts with an apostrophe]].
+
 >[!note]
 >**Host Product Keys has no CSV (All) button**, deliberately. The report
 >masks the keys on screen; a bulk export of the unmasked values is the
@@ -263,7 +286,7 @@ Management cannot read them through the Imaging Report either.
 
 | Report | Requires |
 |---|---|
-| Fleet Report, Hardware Report | `host.view` |
+| Fleet Report, Hardware Report, Disk Health | `host.view` |
 | Imaging Report, Run History | `task.view` |
 | Snapin Report | `snapin.view` |
 | Storage Report | `storagenode.view` |
