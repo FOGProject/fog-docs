@@ -18,6 +18,42 @@ tags:
     that contain the disk or partition images that are saved on the FOG
     server.
 
+## Images Overview
+
+>[!info]
+>Applies to FOG 1.6.2 and later.
+
+**Images** → **Overview** is a summary page for one image at a time. Use it to
+see where an image is used and when it last ran.
+
+-   The left list shows the images, with the number of hosts assigned to each.
+    Type in the search box to filter the list by name. The list shows up to 200
+    images at a time.
+-   Click an image to show its summary on the right. The summary refreshes every
+    10 seconds.
+
+The page needs the same permission as **List All Images**.
+
+When site scoping is on, the page counts only hosts in your sites. This applies
+to the host counts and to the imaging runs.
+
+The summary shows:
+
+| Item | What it shows |
+|---|---|
+| Hosts Assigned | The hosts whose image this is, pending hosts included. |
+| Last Capture | When this image was last captured. `None in the last year` means no capture in the last 366 days. |
+| Last Deploy | When this image was last deployed, unicast or multicast. `None in the last year` means no deploy in the last 366 days. |
+| Imaging Runs, Last 30 Days | The runs of this image on each day, by kind: Deploy, Capture, Multicast and Other. |
+| Storage | Each storage group and storage node that serves the image, and whether the image is replicated to the other nodes. |
+
+FOG stores one size per image, measured on the master node. It does not record
+what each storage node holds, so every node row shows that one size.
+
+The imaging runs are matched by the image name that each run recorded. A run
+recorded before an image was renamed carries the old name, so the summary does
+not show it.
+
 
 ## Creating Image objects
 
