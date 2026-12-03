@@ -307,6 +307,24 @@ task with a `taskTypeID` key, for example:
 
 A successful task call returns an empty string (`""`).
 
+>[!info] Multi-Cast for a group in more than one storage group
+>Applies to FOG 1.6 and later. A Multi-Cast task for a group (`/fog/group/<id>/task`)
+>starts one session for each storage group that its hosts use. If the hosts use
+>two or more storage groups, the call creates nothing and answers `400`. The error
+>names each group and its number of hosts. To start one session for each group,
+>send the body field `splitByStorageGroup` with the value `true`:
+>
+>```json
+>{"taskTypeID": "8", "imageID": "1", "splitByStorageGroup": true}
+>```
+>
+>If all the hosts use one storage group, FOG ignores the field. A value that is
+>not a boolean answers `400`. A scheduled multicast for a group cannot be split.
+>Creating or editing an active scheduled task of that kind answers `400` when the
+>hosts use two or more storage groups, even with `splitByStorageGroup` set to
+>`true`. See
+>[[1.6/management/web/multicast#One task for hosts at several sites|Multicast Sessions]].
+
 ### PUT
 
 Edit a host: `/fog/host/<id>/edit`. Example body:
