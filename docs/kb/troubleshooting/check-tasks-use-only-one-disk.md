@@ -16,7 +16,7 @@ tags:
 # Disk Surface Test, Test Disk or File Recovery Uses Only One Disk
 
 >[!info] FOS Latest 20261203-135316 and later
->The fix is in FOS. A FOG server gets it when it uses the FOS kernel and init from the **Latest** release of 2026-12-03 or later. **FOG Configuration → Kernel Update** and **Initrd Update** install it.
+>The fix is in FOS. A FOG server gets it when it uses the FOS kernel and init from the **Latest** release of 2026-12-03 or later. **FOG Configuration → Kernel Update** and **initrd (Initial Ramdisk) Update** install it.
 
 ## Symptom
 
