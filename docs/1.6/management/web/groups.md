@@ -337,6 +337,7 @@ The tiles at the top count the members:
 | Online | How many members answer a ping. |
 | Offline | How many members do not answer a ping. The tile turns red when this count is more than 0. |
 | Active tasks | How many members have a task that is queued or running. |
+| Disk issues | How many members have a failing or hot disk in their latest disk health report. The tile turns red when this count is more than 0. |
 
 A host that FOG has not pinged yet counts as neither online nor offline. When
 `FOG_HOST_LOOKUP` is off, FOG does not ping hosts. The Online and Offline tiles
@@ -365,8 +366,15 @@ Management** tab. They show only for a user with the `group.edit` permission.
 
 The **Hosts** table has one row for each member: the host name, the primary
 MAC, the IP address, the online state, the image, the current task, and the
-last deploy. A running imaging task shows a progress bar. The table keeps your
-sort and search when it refreshes.
+last deploy, and the disk health. A running imaging task shows a progress bar.
+The table keeps your sort and search when it refreshes.
+
+The **Disk health** column shows one badge for each host: **Failing**,
+**Passed (hot)**, **Passed**, or **Unknown**. The cell is empty when the host
+has no disk health report. Click the badge to open the **Disk Health** tab of
+that host. The badge and the **Disk issues** tile use the worst result of the
+latest report of the host. See
+[[disk-health-check#Where the result shows|Where the result shows]].
 
 The **Recent Tasks** card lists the last 5 tasks of the members that finished
 as `Complete`, `Failed`, or `Canceled`, newest first. It shows every task type,

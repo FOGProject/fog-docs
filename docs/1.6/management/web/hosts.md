@@ -28,9 +28,11 @@ Hosts](http://freeghost.sourceforge.net/videotutorials/hostinfo.html)
 
 **Hosts** → **Overview** is the first item in the **Hosts** menu. It shows the state of the whole fleet on one page, and it refreshes every 30 seconds while it is open.
 
--   **Tiles**: **Hosts**, **Online**, **Offline**, **Pending Approval**, **Active Tasks** and **Agents Enrolled**. Click the **Hosts**, **Pending Approval** or **Active Tasks** number to open that list.
+-   **Tiles**: **Hosts**, **Online**, **Offline**, **Disk issues**, **Pending Approval**, **Active Tasks** and **Agents Enrolled**. Click the **Hosts**, **Pending Approval** or **Active Tasks** number to open that list. Click the **Disk issues** number to open the **Disk Health** report.
 -   **Offline Hosts**: up to 25 offline hosts, most recently seen first. A line below the table gives the number of offline hosts that are not listed.
 -   **Agent Versions**: every host with an enrolled agent, one row each, with its version and update state. The headline gives how many agents run the target version, for example "4 of 6 agents on 0.1.40". Click a host name to open that host. Click a version to open the host list filtered to it. Click **refused** or **cannot** to open the hosts in that update state. Search, sort, and page the table like any host list. The table loads when you open the page; reload the page to refresh it.
+
+**Disk issues** counts the hosts whose latest disk health report has a failing or hot disk. See [[disk-health-check#Where the result shows|Where the result shows]] and [[1.6/management/web/reports|Report Management]].
 
 Online and offline come from the `FOGPingHosts` service, as the **Ping Status** column does (see [[#Host Status]]). A host that the service has not tested yet counts in **Hosts** only. When *FOG\_HOST\_LOOKUP* is off, **Online** and **Offline** show "—".
 
