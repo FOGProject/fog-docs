@@ -16,8 +16,8 @@ tags:
 
 ## Symptom
 
-**Logging → Log Viewer** lists the image replicator log and the sync
-replicator log. But the **File** list never shows an
+**Logging → Log Viewer** lists the sync replicator log. In older versions it
+also listed the image replicator log. But the **File** list never shows an
 `Image Transfer Log` or a `Sync Path Transfer Log` entry. The files are in
 `/opt/fog/log` on the master node.
 
@@ -35,8 +35,8 @@ FOG 1.6 dev-branch now. In stable with the next release.
 The fixed viewer lists each transfer log as `<item> (<node>)`, for example
 `Win10 (node2) Image Transfer Log`.
 
-The sync replicator copies sync items and snapins. The viewer lists its logs
-as, for example, `Drivers (node2) Sync Path Transfer Log` and
+The sync replicator copies sync items, snapins, and images. The viewer lists
+its logs as, for example, `Drivers (node2) Sync Path Transfer Log` and
 `Drivers (node2) Snapin Transfer Log`.
 
 ## Workaround for older versions

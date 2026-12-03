@@ -44,8 +44,8 @@ copies them. Read that page for the full rules. In short:
 - The master node of every group copies the folder to its own storage nodes.
 - A group that is not associated keeps its own scripts.
 
-The FOGSyncReplicator service does the copy. It does not depend on image
-replication.
+The FOGSyncReplicator service does the copy. The same service also copies
+snapins and images.
 
 > [!important]
 > **This is new in this release.** On a group that is associated with the
