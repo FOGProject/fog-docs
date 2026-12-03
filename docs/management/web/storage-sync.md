@@ -197,6 +197,17 @@ Snapins still keep their own storage groups. Set them on the snapin's
 **Storage Groups** tab, as before. The snapin's primary group also picks the
 node that a client downloads the snapin from.
 
+The **Storage Sync** list shows a **Snapins** card below the sync items. It
+lists every snapin that the service copies. The card is read-only. To change a
+snapin, click its name to open the snapin's own page. You see the card only if
+you can view snapins.
+
+| Column | Meaning |
+|---|---|
+| Enabled, Replicate | The snapin's own settings. |
+| Primary Storage Group | The group, or groups, set as primary on the snapin. The service copies the snapin from this group to the other groups. **None** means that no group is set as primary, so the snapin does not go from group to group. |
+| Other Storage Groups | The other groups associated with the snapin. |
+
 A snapin copy works as it did before:
 
 - Group to group goes only to the groups associated with the snapin.
