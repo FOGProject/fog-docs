@@ -267,6 +267,35 @@ On 1.6.1, check these on one affected PC:
 - Does the host's **Domain Name** in FOG match the domain the PC is in?
 - Can the PC reach the domain controller on TCP port 445?
 
+**Directory: a re-imaged workgroup PC stays blocked with
+"rejoin: blocked (directory_observation_unknown)" or
+"rejoin: blocked (directory_membership_unknown)".** In **Reports**, then
+**Directory Membership**, the host's **Observed domain** still shows a
+domain, and **Reported** is older than the Deploy. The PC was in the domain
+before the Deploy. The agent sends a fact only when it differs from the copy
+it saved of the last one it sent. That copy is on the disk, so an image can
+bring back an older copy that matches the new disk. The agent then sends
+nothing, and FOG keeps the old "joined" record. FOG 1.6.1 and earlier ask
+again only for a fact they never stored. Fixed on `dev-branch`
+(FOGProject/fogproject#2403): after a completed Deploy, the server asks the
+agent for every fact again. The fix reaches `stable` with the next stable
+release. Until then, run this in the `fog` database for each affected host.
+Replace `PC-NAME` with the host's name in FOG:
+
+```sql
+DELETE FROM hostFactState
+WHERE hfsHostID = (SELECT hostID FROM hosts WHERE hostName = 'PC-NAME');
+```
+
+This deletes only FOG's record of which facts it has. At its next poll, the
+agent sends all its facts again, and the PC joins at the poll after that.
+For a lab whose host names start with `LAB1-`, use this:
+
+```sql
+DELETE FROM hostFactState
+WHERE hfsHostID IN (SELECT hostID FROM hosts WHERE hostName LIKE 'LAB1-%');
+```
+
 **Directory: the "Confirm that this account is assigned to this host"
 checkbox does nothing.** Through FOG 1.6.1, the tab saved the confirmation
 but never showed it, and the checkbox always shows clear. The confirmation
