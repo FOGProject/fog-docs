@@ -320,9 +320,7 @@ A host counts in the first network that holds its address: Primary IPv4,
 Primary IPv6, then the scopes in list order. The page uses the same test that
 picks a client's scope at boot. **Hosts** and **Tasks** count only the hosts
 that you are allowed to see. The last known address is the one the host last
-reported. A host that has not reported an address counts nowhere. FOG stores at
-most 25 characters of that address, so a longer IPv6 address is not counted
-(see FOGProject/fogproject#2359).
+reported. A host that has not reported an address counts nowhere.
 
 An iPXE menu item can be limited to some scopes. The **Limited menu
 entries** column shows how many items each scope limits. See
