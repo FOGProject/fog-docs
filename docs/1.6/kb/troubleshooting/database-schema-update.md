@@ -51,7 +51,7 @@ job without any URL to visit.
 ### The install token
 
 When the installer deploys the web files it generates a random token and
-writes it into `lib/fog/config.class.php` as `FOG_SCHEMA_INSTALL_TOKEN`. The
+writes it into `commons/config.class.php` as `FOG_SCHEMA_INSTALL_TOKEN`. The
 token exists so that a brand new server — which has no users, and therefore no
 way to log in — can still apply its first schema without leaving the endpoint
 open to anyone on the network.
@@ -161,8 +161,55 @@ a role with **Administrator (full access)** ticked.
 ### The schema page says the database is not available
 
 The page loaded but cannot reach MySQL. Check the credentials in
-`lib/fog/config.class.php` against your database, confirm the database service
-is running, and confirm the filesystem has free space.
+`commons/config.class.php` (under the web root, for example
+`/var/www/html/fog/commons/config.class.php`) against your database, confirm
+the database service is running, and confirm the filesystem has free space.
+
+### The schema page shows "Database Install | Update" with nothing to click
+
+>[!info] Fixed after FOG 1.6.1
+>The fix is in FOG 1.6 dev-branch builds after 2026-12-03. It ships in the
+>next FOG 1.6 stable release.
+
+Every page sends you to the **Database Schema Installer / Updater** page. The
+page shows an empty **Database Install | Update** card, with no button and
+no message. Re-running the installer makes it go away until the next time.
+fog-agent clients log this at the same time:
+
+```
+poll: HTTP 503, FOG is applying a database schema update; the agent API resumes when it finishes (status "schema_update_pending")
+```
+
+**Cause:** the database service is not running, or FOG cannot connect to it.
+FOG cannot read the schema version, so it treats the schema as out of date
+and sends every page to the updater. The page then asks the server whether
+the database is up. The answer is an HTTP error, and versions up to FOG
+1.6.1 did not display it. The fixed version shows "Your database connection
+appears to be invalid", with the error from the database driver, for
+example `SQLSTATE[HY000] [2002] Connection refused`. In the fixed version,
+fog-agent clients log this instead of the schema line:
+
+```
+poll: HTTP 503, the FOG server cannot reach its database; the agent API resumes when the database is back (status "database_unavailable")
+```
+
+The installer only appears to fix this, because it restarts the database
+service.
+
+**What to do:** find out why the database stopped. On the FOG server, run:
+
+```bash
+sudo systemctl status mariadb
+sudo journalctl -u mariadb --since yesterday
+```
+
+Use `mysql` in place of `mariadb` if your server runs MySQL. Look for an
+out-of-memory kill, a full disk, or a package upgrade that stopped the
+service. To bring the server back without the installer, start the service:
+
+```bash
+sudo systemctl start mariadb
+```
 
 ### The update fails on MySQL with error 1101
 
