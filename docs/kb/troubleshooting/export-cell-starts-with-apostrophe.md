@@ -20,8 +20,12 @@ tags:
 ## Symptom
 
 A cell in a CSV file from FOG starts with an apostrophe, for example
-`'=SUM(A1)` or `'-host01`. You see it in the file that **CSV**, **CSV (All)**,
-or **Copy** produces.
+`'=SUM(A1)` or `'-host01`. You see it in a report's **CSV**, **CSV (All)**,
+or **Copy** output, and in the **Copy** output of a management list.
+
+The **CSV (All)** export on a management list (for example Hosts or Snapins)
+does not add the apostrophe. **Import** reads that file back, so it keeps
+each value exactly as stored.
 
 ## Cause
 
