@@ -352,6 +352,21 @@ The **Group Details** card shows:
 - **Registration Profiles**: each registration profile that adds hosts to this
   group, with its hostname mask. Click a name to open the profile.
 
+When site scoping is on, a badge in the card header can warn about a mixed
+group. A mixed group holds hosts from more than one site. FOG 1.6.2 and later
+show this badge.
+
+| You see | When |
+|---|---|
+| `Hosts in N sites` | You have no site boundary, and the members belong to two or more sites. |
+| `This group has hosts outside your sites` | Your sites limit you, and at least one member is outside them. |
+
+A site-limited user sees only that warning, never a count. A count would tell
+them about hosts they cannot see. On such a group, FOG refuses that user a new
+schedule or a new grant. See
+[[1.6/management/web/site-scoping#Schedules and group settings on a mixed group|Schedules and group settings on a mixed group]].
+FOG does not stop a group from holding hosts from several sites.
+
 The buttons below the card act on every member:
 
 | Button | What it does |
