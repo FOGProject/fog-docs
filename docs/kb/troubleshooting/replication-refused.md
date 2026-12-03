@@ -20,8 +20,10 @@ tags:
 
 ## Symptom
 
-A snapin does not reach the other storage nodes. The snapin replicator log
-(`/opt/fog/log/fogsnapinrep.log`) has one of these lines:
+A snapin does not reach the other storage nodes. The sync replicator log
+(`/opt/fog/log/fogsyncreplicator.log`) has one of these lines. On a server
+where FOGSnapinReplicator still runs, the log is
+`/opt/fog/log/fogsnapinrep.log`.
 
 ```
 Not syncing snapin <name> (id <id>): <reason>

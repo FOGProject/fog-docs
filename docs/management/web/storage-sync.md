@@ -73,9 +73,17 @@ Each item has these settings:
 
 ## How the copy works
 
-A new service, **FOGSyncReplicator**, does the copy. It writes to its own log,
+One service, **FOGSyncReplicator**, does the copy. It writes to its own log,
 `fogsyncreplicator.log`. It does not depend on image replication. The image
 replicator does not copy these folders.
+
+Each pass copies the sync items first, then the snapins. See
+[Snapins](#snapins).
+
+Each copy to a node also writes a transfer log, named with the kind, the item
+and the node, for example `fogsyncreplicator.snapin.Drivers.transfer.node2.log`.
+The Log Viewer lists it as `Drivers (node2) Snapin Transfer Log`. A sync item
+log shows as `Drivers (node2) Sync Path Transfer Log`.
 
 - **Group to group.** The master node of the primary group copies the folder
   to the master node of each other group that is associated with the item.
@@ -169,10 +177,37 @@ target. This includes hidden files. This is new in FOG 1.6 dev-branch.
 FOG never deletes a symlink, a `.key` file, or a `.srvprivate` file on the
 target.
 
-### The snapin replicator and `ssl/CA`
+### Snapins
 
-The snapin replicator no longer copies `ssl/CA`. It never copied a file from
-that folder. Each server keeps its own root CA certificate.
+> [!important]
+> **This is new in FOG 1.6 dev-branch.** FOGSyncReplicator also copies the
+> snapins. The separate **FOGSnapinReplicator** service is retired. The
+> installer stops it, disables it, and removes it when you update.
+
+Snapins still keep their own storage groups. Set them on the snapin's
+**Storage Groups** tab, as before. The snapin's primary group also picks the
+node that a client downloads the snapin from.
+
+A snapin copy works as it did before:
+
+- Group to group goes only to the groups associated with the snapin.
+- A file that exists only on the target is deleted.
+- The replicator checks each snapin path before the copy. See
+  [[replication-refused|Replication Refused]].
+
+The snapin copy does not include `ssl/CA`. Each server keeps its own root CA
+certificate.
+
+The update keeps what your server did before:
+
+| Before the update | After the update |
+|---|---|
+| Snapin and sync replication both on | The service is on |
+| Snapin replication off, sync replication on | The service is on. Each snapin has **Replicate?** cleared. |
+| Snapin replication on, sync replication off | The service is on. Each sync item has **Replicate?** cleared. |
+| Both off | The service is off |
+
+To copy an item again, set **Replicate?** on that item.
 
 ## The default after you install or upgrade
 
@@ -216,8 +251,8 @@ Or do not add that group, and the group keeps its own scripts.
 
 ## Settings
 
-Two settings control the service. Find them in **FOG Configuration → FOG
-Settings**, in the same categories as the snapin replicator settings.
+Two settings control the service, for the sync items and the snapins
+together. Find them in **FOG Configuration → FOG Settings**.
 
 | Setting | Category | Default |
 |---|---|---|
@@ -226,6 +261,11 @@ Settings**, in the same categories as the snapin replicator settings.
 
 The service also has a log file name setting and a TTY output setting, in the
 log and TTY categories.
+
+The snapin replicator settings are gone: `SNAPINREPLICATORGLOBALENABLED`,
+`SNAPINREPSLEEPTIME`, `SNAPINREPLICATORLOGFILENAME`, and
+`SNAPINREPLICATORDEVICEOUTPUT`. The update sets `SYNCREPSLEEPTIME` to the
+smaller of the two old sleep times.
 
 ## Permissions
 
