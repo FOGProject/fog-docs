@@ -861,6 +861,12 @@ writes that result. It does not write the preview that you saw.
 that is on the server and not in the file stays. A menu limit is added to the
 limits that the menu entry has. The import does not remove one.
 
+>[!warning] A first menu limit hides the entry on other networks
+>A menu entry with no limit shows on every network. When the import adds the
+>first limit to such an entry, the entry stops showing on networks other than
+>its limited ones. The preview marks each such entry with this note: "This
+>entry will stop showing on networks other than its limited ones."
+
 The import writes like the pages do:
 
 - A scope or a reservation is stored as a row. The **FOGNetworkServices**
