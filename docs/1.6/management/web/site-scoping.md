@@ -141,6 +141,31 @@ host it runs against is. Images, snapins and printers are **not**
 scoped — they are shared resources, and every user who can see them at
 all sees all of them.
 
+### Group actions reach only the hosts in your sites
+
+A group can hold hosts from several sites, because its site is its own
+setting. When a site-scoped user acts on a group, the action reaches
+only the members in that user's sites. The other members stay in the
+group, untouched.
+
+This applies to every action that fans out to the members: deploy,
+capture, Multi-Cast, snapins, Wake-Up and the other group tasks; the
+power actions and **Clear schedules**; cancelling the group's tasks;
+setting the image, Active Directory or auto log out on the members;
+**Reset Encryption Data**; and deleting the group with its hosts. The
+confirmation states how many hosts the action reaches.
+
+For example, the group "Lab 2" holds 20 hosts, 12 in Chicago and 8 in
+Denver. A user scoped to Chicago clicks **Restart all**. The
+confirmation reads 12 hosts, and only those 12 restart.
+
+If the user reaches no member of the group, the action does nothing. A
+task is refused with "No hosts to task".
+
+>[!note] Applies to FOG 1.6.2 and later
+>Earlier 1.6 releases sent a group action to every member, inside the
+>user's sites or not.
+
 ## The catch-all site
 
 One site can be marked **Catch-All**, on its General tab. Its members
