@@ -267,6 +267,13 @@ out of the session, for example by **Start Now**, stays in the table as
 | Progress | The percent of the image that the host has written. |
 | Speed | The data that the host writes to its disk each minute, with its unit. |
 | Data | The data copied, of the total. |
+| Previous rate | The speed of the host's last finished deploy before this session, or nothing when the host has none. A rate from a multicast deploy shows `(multicast)`, for example `3.20 GB/min (multicast)`. |
+
+**Previous rate** helps you find the host that holds up a session. A host that
+was slow on its own unicast deploy is likely slow again. A multicast rate is
+the speed of that whole session. Every host in a multicast session writes at
+the speed of the slowest host, so a fast host can show a slow multicast rate.
+Compare unicast rates when you can.
 
 Use the page to find the host that holds up a session. A host that stays
 **Queued** has not booted into the task. A host that shows **Failed** stopped
