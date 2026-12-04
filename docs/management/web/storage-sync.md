@@ -311,6 +311,38 @@ image transfers stop too. They resume on the next pass.
 
 See [Settings](#settings) for the switches.
 
+### How the replicator compares files
+
+The service decides if a file on a target node is equal to the file on the
+master. The size must match first. Then it compares the SHA-256 checksum of
+the whole file.
+
+- The checksums come from each node's hash cache. The **FOGImageVerify**
+  service on each node fills its own cache. See
+  [[1.6/management/web/images#Integrity verification|Integrity verification]].
+- A cached checksum of the target file counts only if its size and its
+  modification time match the file now. The service reads the modification
+  time with the FTP `MDTM` command.
+- If the checksums are equal, the log says `No need to sync`.
+- If they differ, the service deletes the target file and copies it again.
+- If the target node has no current checksum yet, the file is **not yet
+  confirmed**. The service does not copy the file again, and it does not call
+  the file equal. The item is not `All files synced for this item`. The log
+  has one line for the item:
+
+```
+ | <item>: <N> files not yet confirmed by a full hash on <node>
+```
+
+The target node needs **FOGImageVerify** running, and on a FOG version that
+has it, to clear this line. After its next pass the file is compared in full.
+See [[kb/troubleshooting/replication-files-not-confirmed|Replication Log Says Files Are Not Yet Confirmed]].
+
+The vsftpd setting `use_localtime` must stay `NO`, the FOG default. The
+comparison needs the `MDTM` time in UTC.
+
+See [Settings](#settings) for the switches.
+
 ## The default after you install or upgrade
 
 Each item is associated with one storage group only: the group with the
