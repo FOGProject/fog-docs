@@ -824,7 +824,7 @@ configuration back. The request then shows **Failed** with the reason.
 
 ## DNS Records
 
->[!info] Applies to FOG 1.6 and later
+>[!info] Applies to FOG 1.6.2 and later
 
 **Network → DNS Records** adds local DNS records and conditional forwarders
 to the DNS service that FOG runs. Viewing the page needs the `settings.view`
@@ -925,8 +925,9 @@ warning with the line number.
 administrator put in the dnsmasq configuration directory defines an alias with
 the same name as an alias on this page. dnsmasq refuses the whole configuration.
 A change that you make on this page is rolled back, and the record shows
-**Failed**. An installer run stops on the error. Remove the alias from one of
-the two places.
+**Failed**. The installer reports "dnsmasq configuration failed validation
+(dnsmasq --test)" and puts the previous dnsmasq configuration back. Remove the
+alias from one of the two places.
 
 ## Network Settings
 
