@@ -227,6 +227,9 @@ Hosts can also include, but are not required:
 > filesystem UUID, or exact size in bytes. Naming a USB or removable
 > device here works: the automatic rules above only apply when this field
 > is empty.
+>
+> To pick the disk at the computer for one deploy, without changing this
+> field, see [[management/web/tasks#Choose the target disk at the client|Choose the target disk at the client]].
 
 ------------------------------------------------------------------------
 
