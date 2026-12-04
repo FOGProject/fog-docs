@@ -484,6 +484,27 @@ FOG records a row only for a registered host with an active task. An unregistere
 
 To start a check without an image task, use the Disk Diagnostics task. See [[management/web/tasks#Disk Diagnostics|Task Management]]. For what each Result and Self-test value means, see [[disk-health-check|Disk Health Check Before Deploy]].
 
+### Firmware tab
+
+>[!info]
+>Applies to FOG 1.6 and later, with FOS Latest.
+
+The **Firmware** tab of a host lists the firmware that FOS found on the host. It is under the **History** menu on the host edit page. It has one row for each device that has firmware.
+
+| Column | What it shows |
+|---|---|
+| Device | The name of the device. |
+| Vendor | The vendor of the device. |
+| Version | The firmware version of the device. |
+| Plugin | The fwupd plugin that handles the device. |
+| Updatable | Whether fwupd can update the device. |
+| GUIDs | The fwupd GUIDs of the device. |
+| Last seen | When FOG last stored the row. |
+
+Each run of the Firmware Inventory task replaces the previous list. A host that FOG never scanned shows: "No firmware inventory yet. Run the Firmware Inventory task. It needs FOS from Latest."
+
+To scan a host, use the Firmware Inventory task. See [[management/web/tasks#Firmware Inventory|Task Management]].
+
 ### Editing many hosts at once
 
 Tick the hosts you want on the Hosts list and click **Mass edit**. The form
