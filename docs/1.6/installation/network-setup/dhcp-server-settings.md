@@ -73,6 +73,54 @@ the firmware already trusts, which is why it is the default:
 * `arm64-efi/snponly.efi` — ARM64 UEFI
 * `ipxe.efi` — the all-drivers build, for firmware whose own network stack does not work
 
+### HTTPS netboot with your own CA (`--rebuild-ipxe-with-my-ca`)
+
+When netboot uses HTTPS with a private CA, the `secureboot/` chain cannot reach
+`boot.php`. Upstream's signed iPXE does not trust your CA, and the boot stops
+with `ipxe.org/3c16e283`. An install with `--install-mode embed-ca` or
+`--rebuild-ipxe-with-my-ca` builds FOG's own iPXE with your CA inside it. The
+installer also stages a second signed chain for it, in `secureboot-local/`:
+
+* `secureboot-local/snponly-shimx64.efi` — 64-bit UEFI
+* `secureboot-local/arm64-efi/snponly-shimaa64.efi` — ARM64 UEFI
+* `secureboot-local/ipxe-shimx64.efi` — the all-drivers build, if the firmware's
+  own network stack does not work
+
+The shim in `secureboot-local/` is the same Microsoft-signed shim as in
+`secureboot/`. The loader beside it is FOG's rebuild, signed with this server's
+Secure Boot key. So a Secure Boot client needs this server's key enrolled:
+
+* **A machine with the vendor's own platform key (most hardware):** enroll this
+  server's MOK. See [[1.6/kb/how-tos/secure-boot-mok-enrollment|Secure Boot: MOK enrollment]].
+* **A machine in Setup Mode:** FOG's `db.auth` puts this server's certificate in
+  `db`. It also adds Microsoft's UEFI CA 2011, which the shim needs.
+
+A machine with Secure Boot off boots this chain with nothing enrolled.
+
+When FOG runs your DHCP, the installer hands out these names. It checks the
+chain after it signs the loader. If the chain could not be staged, it hands out
+the TFTP-root names above instead, and says why. With your own DHCP server, use
+the option 067 names that the installer summary prints.
+
+>[!warning] Changed in FOG 1.6 (on `dev-branch` now; in `stable` with the next release)
+>Before this change, an embed-ca server handed out the TFTP-root `snponly.efi`,
+>with no shim. If FOG runs your DHCP, the next install run switches option 067
+>to `secureboot-local/snponly-shimx64.efi`.
+>
+>The shim is signed by **Microsoft UEFI CA 2011**, the certificate Microsoft uses
+>for third-party code. Some PCs ship with that certificate turned off, for
+>example Windows "Secured-core" models. If you added this server's certificate
+>to such a PC by hand, `snponly.efi` boots there today, but the firmware rejects
+>the shim. For those machines, do one of these:
+>
+>* In the firmware setup, turn on the Microsoft third-party UEFI CA. Firmware
+>  menus name it differently, for example "Allow Microsoft 3rd Party UEFI CA".
+>* On your own DHCP server, give those machines option 067 `snponly.efi`
+>  (64-bit) or `arm64-efi/snponly.efi` (ARM64) with a per-host rule.
+>
+>FOG's own `db.auth` adds the Microsoft certificate, so a PC enrolled with it
+>is not affected.
+
 Most newer clients will be able to boot with one of the efi boot files above, but older hardware models that do not have UEFI support and only support legacy BIOS firmware will not boot. 
 
 > [!tip]
