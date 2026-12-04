@@ -44,7 +44,7 @@ The database update had already run before the build failed.
 
 ## Cause
 
-These two install modes compile iPXE on the server, so that iPXE trusts your CA. The build needs tools that a normal install does not: ISOLINUX (`isolinux.bin`), mtools, an ISO tool, and the ARM64 cross compiler and binutils.
+These two install modes compile iPXE on the server, so that iPXE trusts your CA. The build needs tools that a normal install does not: ISOLINUX (`isolinux.bin`), an ISO tool, the LZMA header (`lzma.h`), and the ARM64 cross compiler and binutils.
 
 The installer installed these tools only from the package list of the distribution. An upgrade reuses the package list that `.fogsettings` saved at the first install, so an older server never got them. The installer also skipped a package that it could not find, and the build ran only after the database update.
 
@@ -63,8 +63,8 @@ Install the build tools, then run the installer again.
 
 | Distribution | Packages |
 |---|---|
-| Red Hat family (RHEL, Rocky, Alma, Oracle Linux 9) | `syslinux mtools xorriso gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu` |
-| Debian, Ubuntu | `isolinux syslinux-common mtools xorriso gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu` |
+| Red Hat family (RHEL, Rocky, Alma, Oracle Linux 9) | `syslinux xorriso xz-devel gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu` |
+| Debian, Ubuntu | `isolinux syslinux-common xorriso liblzma-dev gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu` |
 
 On the Red Hat family, the ARM64 cross compiler comes from EPEL. On Oracle Linux 9, the `ol9_developer_EPEL` repository also carries it.
 
