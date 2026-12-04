@@ -683,3 +683,52 @@ the latest Chrome" is one page. **Reports → Installed Software** is the other
 side, everything the operating system says is installed, whether FOG put it
 there or not; it comes from the agent's facts and is documented on
 [[management/web/fog-agent#what-the-agent-reports|The FOG Agent]].
+
+## Software Overview
+
+>[!info]
+>Applies to FOG 1.6.2 and later.
+
+**Software** → **Overview** is a summary page for one software entry at a
+time. Use it to see which hosts the entry reaches and what each host reported.
+
+-   The left list shows the software entries, with the number of hosts each
+    entry targets. Type in the search box to filter the list by name. The list
+    shows up to 200 entries at a time.
+-   Click an entry to show its summary on the right. The summary refreshes
+    every 10 seconds.
+
+The page needs the same permission as **List All Software**.
+
+When site scoping is on, the page counts only hosts in your sites. Software
+entries themselves are not limited by site.
+
+The summary shows:
+
+| Item | What it shows |
+|---|---|
+| The line under the name | The backend, the package, the desired state (Present or Absent), the version, and whether the entry is enabled. |
+| Hosts Targeted | The hosts the agent is sent this entry, directly or through a group. |
+| A tile for each status | How many targeted hosts last reported that status. |
+| Installed Versions | The versions that targeted hosts report as installed, with the number of hosts for each. It shows the 10 most common versions. |
+| Hosts | Each targeted host: its status, the installed version, the exit code, and when it last checked. Hosts with a problem come first. The table shows up to 200 hosts. |
+
+The status tiles are:
+
+| Tile | Meaning |
+|---|---|
+| Not reported yet | The host has not reported on this entry since it was assigned. |
+| Converged | The host already matched the entry. The agent changed nothing. |
+| Installed, Upgraded, Removed | The agent made that change on its last run. |
+| Reboot | The change waits for a restart. |
+| Retry | The agent tries again on its next run. |
+| Failed, Timed Out, Cannot Run | The agent could not apply the entry. Read the exit code in the **Hosts** table. |
+
+A host that reports a status FOG does not know shows **Other** in the
+**Hosts** table. No tile counts it.
+
+The number in the left list can be higher than **Hosts Targeted**. This
+happens when another enabled entry has the same backend and package. The agent
+gets only one of the two entries on a host, the one linked first. **Hosts
+Targeted** leaves out the hosts that get the other entry. The left list does
+not.
