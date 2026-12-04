@@ -21,6 +21,7 @@ or github issues to report the problem and get help.
 - [[sector-size-mismatch|Deploy Refused — Sector Size Mismatch]]
 - [[replication-refused|Replication Refused — Not Syncing Snapin or Image]]
 - [[replication-files-not-confirmed|Replication Log Says Files Are Not Yet Confirmed]] — FOG 1.6 and later
+- [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.6 dev-branch
 - [[replication-cannot-run-as-storage-account|Replication Cannot Run as the Storage Account]]
 - [[log-viewer-no-transfer-logs|Log Viewer Lists No Transfer Log]] — fixed in FOG 1.6 dev-branch
 - [[no-disk-intel-raid-mode|FOS Finds No Disk on an Intel Machine in RAID Mode]] — fixed in FOS kernels built after 2026-12-01
