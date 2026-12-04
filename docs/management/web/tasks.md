@@ -147,7 +147,7 @@ Type the number of the disk, or c to cancel (5 minute timeout):
 ```
 
 -   An external USB disk or a removable disk needs a second confirmation. Type `yes`.
--   FOS stops the task when you type `c`, when you give no answer in 5 minutes, or when you give an invalid number three times. FOS writes nothing to any disk.
+-   FOS stops the task when you type `c`, when you give no answer in 5 minutes, or when you give an invalid number three times. FOS writes nothing to any disk. The task ends as *Failed*, and its log gives the reason. The next network boot does not start the deploy again.
 -   FOS identifies the selected disk by its WWN, or by its serial number when it has no WWN. Just before the first write, FOS checks that the disk is still the same one. If the disk was removed or changed, FOS stops the task.
 -   The disk health check, the sector-size check, and the RAID checks apply to the selected disk as usual.
 
