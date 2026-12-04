@@ -371,8 +371,8 @@ The buttons below the card act on every member:
 
 | Button | What it does |
 |---|---|
-| Deploy or Multi-Cast | Opens the group's own page. Its card at the top has the **Deploy** and **Multi-Cast** buttons, which ask which image to send. |
-| Wake Up, Inventory | Create that task for the group. |
+| Deploy, Multi-Cast | Open the task form in a window on this page: the image to send, and when to run the task. The form is the same one as on the group's **Tasks** tab. |
+| Wake-Up, Hardware Inventory | Create that task for the group, after you confirm. |
 | Restart all | Restarts every member now, after you confirm. |
 | Shutdown all | Shuts down every member now, after you confirm. |
 
