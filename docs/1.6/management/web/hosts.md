@@ -314,6 +314,36 @@ $subnets | ForEach-Object { # loop through each subnet
 -   The entire host object can be removed from the FOG system by
     clicking on the delete option at the bottom of the Host Menu.
 
+### Last imaging rate
+
+>[!info]
+>Applies to FOG 1.6 dev-branch builds after 2026-12-04.
+
+The **General** tab of a host shows **Last imaging rate** under **Last
+Deployed**. It is the speed of the host's last finished deploy, the link
+speed of its network card, and the date. For example:
+
+```
+13.11 GB/min, link 1000 Mb/s, 2026-12-04 14:37
+```
+
+The rate is the image data that the host wrote to its disk each minute, after
+decompression. A slow rate on a fast link points at the disk or the storage
+node. A slow rate on a 100 Mb/s link points at the network.
+
+- **Multicast.** A rate from a multicast deploy reads
+  `3.20 GB/min (multicast: shared by every host in the session)`. All hosts in
+  a multicast session write at the speed of the slowest host. So this rate
+  describes the session, not only this host.
+- **Link speed unknown.** The line reads `link speed unknown` when FOS did
+  not report a speed. An older FOS does not report one. Update FOS to **Latest** with **Kernel
+  Update** to get it. A virtual network card often reports no speed.
+- **No line.** A host shows no line until it finishes a deploy on a FOG version
+  that records the rate. A capture or a wipe does not record a rate.
+
+FOG keeps the 20 newest rates for each host. A later version will use them to
+suggest multicast groups.
+
 ### Multiple MAC Address Support
 
 -   When FOG first registers your HOST computer it uses the first
