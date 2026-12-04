@@ -143,6 +143,17 @@ menu served over HTTP, a protected item shows
 `This menu item needs HTTPS boot. Ask your FOG administrator.` and does
 not run.
 
+FOG builds each menu with the protocol of the request that asked for it.
+One custom item that goes back to FOG over a fixed `http://` address moves
+the whole menu to HTTP. To return to the main menu, use:
+
+```
+chain -ar ${boot-url}/service/ipxe/boot.php
+```
+
+`${boot-url}` keeps the protocol the menu came over. See
+[[ipxe-menu-needs-https-boot|iPXE Menu Says "This menu item needs HTTPS boot"]].
+
 ### Built-in items
 
 The password also protects what the server does for a built-in item. For
@@ -249,6 +260,7 @@ The REST API runs the same check when it creates or updates a menu item.
 |---|---|
 | A `:label` that is defined twice | FOG refuses the save. The message gives both line numbers. iPXE always jumps to the first copy, so the second copy can never run. |
 | A `goto` to a label that the item does not define | FOG saves the item and shows a warning with the line number. |
+| A `chain`, `imgfetch`, `imgexec` or `kernel` that loads FOG's own `/service/ipxe/` over a fixed `http://` address | FOG saves the item and shows a warning with the line number. On an HTTPS boot, this line moves the menu to HTTP. Use `${boot-url}` instead. An `http://` link to another server, such as an ISO, gets no warning. FOG 1.6 dev-branch builds after 2026-12-04. |
 
 A `goto` to a label that is not in the item is not always a mistake. The
 item runs inside the whole boot menu, so it can jump to a label that the
