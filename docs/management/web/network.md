@@ -1000,6 +1000,7 @@ The form shows only the fields that the DHCP engine on this server uses:
 | DHCPv6 DNS servers | yes | yes | no |
 | Stateless DHCPv6 | yes | no | no |
 | SLAAC with the DHCPv6 range | yes | no | no |
+| DHCPv6 addresses for network boot clients only | yes | yes | no |
 | IPv6 router advertisements | yes | no | no |
 | FOG DNS (dnsmasq) and Local domain | yes | no | no |
 
@@ -1041,6 +1042,12 @@ The page also checks the values against each other:
 - The local domain needs FOG DNS to be on.
 - SLAAC needs an IPv6 range and IPv6 router advertisements. It cannot be used
   with stateless DHCPv6.
+- **DHCPv6 addresses for network boot clients only** needs an IPv6 range. It
+  cannot be used with stateless DHCPv6. On dnsmasq with IPv6 router
+  advertisements on, it also needs SLAAC, so that the other clients get an
+  address. With this option, only iPXE and UEFI PXE clients get a DHCPv6
+  address. Other clients use SLAAC. See
+  [[kb/how-tos/ipv6-network-boot#DHCPv6 addresses for network boot clients only|DHCPv6 addresses for network boot clients only]].
 
 On Kea, clearing the IPv6 range stops and disables `kea-dhcp6`, and moves its
 configuration to `<file>.<timestamp>`. FOG does this only when it wrote that

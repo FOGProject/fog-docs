@@ -37,7 +37,7 @@ A packet capture shows that the DHCPv6 server answers with status 2, `NoAddrsAva
 The DHCPv6 server has no address for FOS. Two setups cause this:
 
 - FOG's own stateless mode, `--dhcp6-stateless`. It has no address pool.
-- A stateful pool that only PXE clients can use, for example a pool limited to a tag that FOS does not get.
+- A stateful pool that only PXE clients can use, for example a pool limited to a tag that FOS does not get. FOG's own `--dhcp6-boot-only` is such a pool. See [[ipv6-network-boot#DHCPv6 addresses for network boot clients only|DHCPv6 addresses for network boot clients only]].
 
 FOS first asks DHCPv6 for an address. When none comes, it is meant to fall back to SLAAC. The DHCPv6 client in BusyBox 1.37 restarts its attempts on every `NoAddrsAvail` reply, so it never gives up, and the fallback never runs.
 

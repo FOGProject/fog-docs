@@ -73,6 +73,57 @@ With `--dhcp-engine dnsmasq` and `--dhcp6-ra`, you choose how clients get an IPv
 
 The installer refuses a `--dhcp6-slaac` that cannot work. A saved setting that can no longer work is dropped, and the installer prints a note. To go back to stateful DHCPv6 only, run the installer with `--no-dhcp6-slaac`. See [[1.6/installation/server/command-line-options|Fog installer command line options]].
 
+### DHCPv6 addresses for network boot clients only
+
+With `--dhcp6-boot-only`, the DHCPv6 range gives addresses only to network boot
+clients. Every other client takes a SLAAC address. This applies to FOG 1.6
+dev-branch builds from 2026-12-04, with dnsmasq or Kea.
+
+A client is a network boot client when it sends one of these in its DHCPv6
+Solicit:
+
+- the iPXE user class (option 15), or
+- a client architecture (option 61) of 7 or 9 (UEFI x64) or 11 (UEFI ARM64).
+
+Other clients get `NoAddrsAvail` when they ask for an address. They still get
+the DNS servers from DHCPv6. A client with an IPv6
+[[management/web/network#Reservations|reservation]] still gets its reserved
+address, but no boot file unless it is a network boot client. All network boot clients share one pool. The
+client architecture still picks the boot file, as it does without this option.
+The pool is the main DHCPv6 range only. An [[management/web/network#IPv6 scopes|IPv6 scope]]
+still gives addresses to every client.
+
+`--dhcp6-boot-only` has these requirements:
+
+- It needs `--dhcp-engine dnsmasq` or `--dhcp-engine kea`.
+- It needs a stateful `--dhcp6-range`. It does not work with `--dhcp6-stateless`.
+- With dnsmasq and `--dhcp6-ra`, it needs `--dhcp6-slaac`. Without the A flag,
+  the clients outside the pool get no address at all.
+- With Kea, or with dnsmasq without `--dhcp6-ra`, FOG sends no router
+  advertisement. Your router must send both the M and A flags. FOG cannot check
+  this.
+
+The router advertisement flags apply to the whole network. So every client
+that is not a network boot client still sends a DHCPv6 Solicit, and gets
+`NoAddrsAvail`. That is expected.
+
+FOS sends neither the iPXE user class nor a client architecture, so it gets no
+DHCPv6 address in this mode. A FOS init from 2026-11-30 or later stops asking
+after 10 seconds and uses its SLAAC address. An older init never stops. See
+[[fos-stops-at-dhcpv6-nak|FOS stops at network setup with "received DHCP NAK"]].
+
+Firmware that sends another client architecture gets no address in this mode.
+That includes UEFI IA32 (6) and UEFI HTTP boot (16, 19). FOG gives a `tftp://`
+boot file URL only, so UEFI HTTP boot is not supported in any mode.
+
+On dnsmasq, a client that lists more than one architecture in option 61 is
+matched on the first one only.
+
+The installer refuses a `--dhcp6-boot-only` that cannot work. A saved setting
+that can no longer work is dropped with a note. To serve all clients from the
+pool again, run the installer with `--no-dhcp6-boot-only`. You can also change
+it on [[management/web/network#Network Settings|Network → Settings]].
+
 ### Stateless DHCPv6 and PXE
 
 Pure stateless DHCPv6 (`--dhcp6-stateless`) cannot PXE boot on some UEFI firmware. A tester reported this on a Lenovo desktop with an Intel I219-LM Ethernet adapter, UEFI Secure Boot on, and dnsmasq 2.90:
