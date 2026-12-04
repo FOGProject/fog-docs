@@ -8,11 +8,12 @@ aliases:
     - Reservations
     - DHCP Scopes
     - Routing and Relay
+    - PXE Health
     - VLANs
     - DNS Names
     - Network Settings
     - Network Profiles
-description: The Network menu in the web UI, with the Overview, Services, DHCP Leases, Reservations, DHCP Scopes, Routing and Relay, VLANs, DNS Names, Settings and Profiles pages for the DHCP, DNS and router advertisement services that FOG manages
+description: The Network menu in the web UI, with the Overview, Services, DHCP Leases, Reservations, DHCP Scopes, Routing and Relay, PXE Health, VLANs, DNS Names, Settings and Profiles pages for the DHCP, DNS and router advertisement services that FOG manages
 context_id: network-menu
 tags:
     - 1_6-changes
@@ -29,15 +30,15 @@ tags:
 >The Network menu is new in FOG 1.6.2. FOG 1.5 has no Network menu and no
 >equivalent.
 
-The **Network** menu holds ten pages: **Overview**, **Services**, **DHCP Leases**,
-**Reservations**, **DHCP Scopes**, **Routing and Relay**, **VLANs**, **DNS Names**, **Settings** and **Profiles**. Earlier 1.6 builds had these pages under **FOG Configuration**.
+The **Network** menu holds eleven pages: **Overview**, **Services**, **DHCP Leases**,
+**Reservations**, **DHCP Scopes**, **Routing and Relay**, **PXE Health**, **VLANs**, **DNS Names**, **Settings** and **Profiles**. Earlier 1.6 builds had these pages under **FOG Configuration**.
 The old links redirect to the new pages. The same permissions as before decide
 who can open them.
 
 ## Overview
 
 **Network → Overview** is the first page that opens when you click
-**Network**. It shows one card for each of the other nine pages. Click a card
+**Network**. It shows one card for each of the other ten pages. Click a card
 to open that page. The page is read-only and needs the `settings.view`
 permission.
 
@@ -48,6 +49,8 @@ shows a badge when something on that page needs attention:
 |---|---|---|
 | Red | Reservations, DHCP Scopes | A reservation or a scope failed to apply. Open the page to read the message. The badge clears when you edit, disable or delete that row. |
 | Red | VLANs, DNS Names, Settings | The most recent change failed. Open the page to read the message. The badge clears after the next change succeeds. |
+| Red | PXE Health | A file or service check failed. |
+| Yellow | PXE Health | A file or service check warns. |
 | Yellow | Services | The DHCP interface is missing, is down, or does not have the FOG IP. |
 | Yellow | DHCP Leases | The IPv4 pool is 90% full or more. |
 | Yellow | VLANs | A VLAN change waits for your confirmation. If you do not confirm it in time, FOG rolls it back. |
@@ -606,6 +609,42 @@ is highlighted.
 
 [[1.6/installation/network-setup/dhcp-server-settings|DHCP server settings]]
 shows how to set the options on Windows DHCP and other servers.
+
+## PXE Health
+
+**Network → PXE Health** checks whether this server is ready to network-boot
+clients. The page is read-only. It changes nothing and needs the
+`settings.view` permission.
+
+>[!info] Applies to FOG 1.6.2 and later
+>Run the installer once after you update. The installer records the boot file
+>names that the page checks. Until it runs, the boot file rows show **Unknown —
+>re-run the installer**.
+
+| Check | Passes when |
+|---|---|
+| TFTP, HTTP, HTTPS | The service listens. TFTP and HTTP fail when they do not listen. HTTPS warns. |
+| TFTP root | The TFTP root directory exists and the web server can read it. |
+| Boot files | The boot file for each client type (legacy BIOS, UEFI 32-bit, UEFI 64-bit, ARM64) exists in the TFTP root and is not empty. These are the same files that DHCP option 67 names. |
+| default.ipxe | `default.ipxe` exists in the TFTP root and chains to `boot.php`. |
+| FOS kernel and init | The kernel and init for x86_64 exist. A missing 32-bit or ARM file warns. |
+| Web certificate | The HTTPS certificate is valid for more than 30 days. It warns at 30 days or fewer and fails when it has expired. |
+| iPXE menu | Click **Check the iPXE menu**. The server requests its own `boot.php` at the web host setting (`FOG_WEB_HOST`, with an optional port) and the web root, as iPXE does. The check passes when the answer is an iPXE script. An empty web host setting, or one that is not a host name or address, fails and sends no request. |
+| Secure Boot signatures | Not checked. Signature checks need root tools, so this page does not claim them. |
+
+When FOG does not run DHCP, the page says so above the table. Set DHCP option
+67 on your DHCP server to the boot file names that the page lists. These are the
+names that the installer recorded at its last run.
+
+A boot file that exists but that the web server cannot read shows a warning,
+not a failure. The TFTP service runs as another user and can still serve it.
+
+A pass on this page shows that the server side is ready. It does not prove
+that a client boots: the client firmware, the network path, and Secure Boot
+trust on the client are outside what the server can see.
+
+The **PXE Health** card on the **Overview** page runs the file and service
+checks only. It does not request the iPXE menu or connect to the HTTPS port.
 
 ## VLANs
 
