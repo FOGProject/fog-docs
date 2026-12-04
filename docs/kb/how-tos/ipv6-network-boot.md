@@ -195,6 +195,10 @@ FOS mounts the image share over NFS on IPv6 when the storage node address is IPv
 
 Multicast over IPv6 works when the storage node IP Address is an IPv6 literal. See [[1.6/management/web/multicast#Multicast over IPv6|Multicast over IPv6]].
 
-## Not supported yet
+A dual-stack storage node keeps its IPv4 IP Address and lists its IPv6 address on the Addresses tab. Then set the IP family of the multicast task to IPv6. See [[1.6/management/web/multicast#Multicast IP family|Multicast IP family]].
 
-- Legacy BIOS PXE over IPv6.
+## Legacy BIOS clients
+
+A legacy BIOS client cannot network boot over IPv6. The PXE firmware on a BIOS network card supports only IPv4, so the client cannot download iPXE over IPv6. FOG cannot change this, because the limit is in the firmware.
+
+On a dual-stack network, a legacy BIOS client boots over IPv4 as before. On an IPv6-only network, use UEFI network boot.
