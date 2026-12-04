@@ -44,7 +44,7 @@ The summary shows:
 | Hosts Assigned | The hosts whose image this is, pending hosts included. |
 | Last Capture | When this image was last captured. `None in the last year` means no capture in the last 366 days. |
 | Last Deploy | When this image was last deployed, unicast or multicast. `None in the last year` means no deploy in the last 366 days. |
-| Imaging Runs, Last 30 Days | The runs of this image on each day, by kind: Deploy, Capture, Multicast and Other. |
+| Imaging Runs, Last 30 Days | The runs of this image on each day, by kind: Deploy, Capture, Multicast and Other. Hover over a bar to see the date, the total for that day, and the count for each kind. |
 | Storage | Each storage group and storage node that serves the image, and whether the image is replicated to the other nodes. |
 
 FOG stores one size per image, measured on the master node. It does not record
