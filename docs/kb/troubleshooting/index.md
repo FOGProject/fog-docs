@@ -19,6 +19,7 @@ or github issues to report the problem and get help.
 - [[fog-agent-troubleshooting|Troubleshooting the FOG Agent]] — FOG 1.6 and later
 - [[troubleshoot-ftp|Troubleshooting FTP]]
 - [[sector-size-mismatch|Deploy Refused — Sector Size Mismatch]]
+- [[ipxe-menu-needs-https-boot|iPXE Menu Says "This menu item needs HTTPS boot"]] — FOG 1.6 and later
 - [[ipxe-password-with-plus|iPXE Menu Refuses a Password That Contains "+"]]
 - [[replication-refused|Replication Refused — Not Syncing Snapin or Image]]
 - [[replication-files-not-confirmed|Replication Log Says Files Are Not Yet Confirmed]] — FOG 1.6 and later
