@@ -11,9 +11,10 @@ aliases:
     - PXE Health
     - VLANs
     - DNS Names
+    - DNS Records
     - Network Settings
     - Network Profiles
-description: The Network menu in the web UI, with the Overview, Services, DHCP Leases, Reservations, DHCP Scopes, Routing and Relay, PXE Health, VLANs, DNS Names, Settings and Profiles pages for the DHCP, DNS and router advertisement services that FOG manages
+description: The Network menu in the web UI, with the Overview, Services, DHCP Leases, Reservations, DHCP Scopes, Routing and Relay, PXE Health, VLANs, DNS Names, DNS Records, Settings and Profiles pages for the DHCP, DNS and router advertisement services that FOG manages
 context_id: network-menu
 tags:
     - 1_6-changes
@@ -30,15 +31,15 @@ tags:
 >The Network menu is new in FOG 1.6.2. FOG 1.5 has no Network menu and no
 >equivalent.
 
-The **Network** menu holds eleven pages: **Overview**, **Services**, **DHCP Leases**,
-**Reservations**, **DHCP Scopes**, **Routing and Relay**, **PXE Health**, **VLANs**, **DNS Names**, **Settings** and **Profiles**. Earlier 1.6 builds had these pages under **FOG Configuration**.
+The **Network** menu holds twelve pages: **Overview**, **Services**, **DHCP Leases**,
+**Reservations**, **DHCP Scopes**, **Routing and Relay**, **PXE Health**, **VLANs**, **DNS Names**, **DNS Records**, **Settings** and **Profiles**. Earlier 1.6 builds had these pages under **FOG Configuration**.
 The old links redirect to the new pages. The same permissions as before decide
 who can open them.
 
 ## Overview
 
 **Network → Overview** is the first page that opens when you click
-**Network**. It shows one card for each of the other ten pages. Click a card
+**Network**. It shows one card for each of the other eleven pages. Click a card
 to open that page. The page is read-only and needs the `settings.view`
 permission.
 
@@ -47,14 +48,14 @@ shows a badge when something on that page needs attention:
 
 | Badge | Cards | Meaning |
 |---|---|---|
-| Red | Reservations, DHCP Scopes | A reservation or a scope failed to apply. Open the page to read the message. The badge clears when you edit, disable or delete that row. |
+| Red | Reservations, DHCP Scopes, DNS Records | A reservation, a scope or a DNS record failed to apply. Open the page to read the message. The badge clears when you edit, disable or delete that row. |
 | Red | VLANs, DNS Names, Settings | The most recent change failed. Open the page to read the message. The badge clears after the next change succeeds. |
 | Red | PXE Health | A file or service check failed. |
 | Yellow | PXE Health | A file or service check warns. |
 | Yellow | Services | The DHCP interface is missing, is down, or does not have the FOG IP. |
 | Yellow | DHCP Leases | The IPv4 pool is 90% full or more. |
 | Yellow | VLANs | A VLAN change waits for your confirmation. If you do not confirm it in time, FOG rolls it back. |
-| Blue | Reservations, DHCP Scopes, VLANs, DNS Names, Settings | A change waits for the FOGNetworkServices service to apply it. |
+| Blue | Reservations, DHCP Scopes, VLANs, DNS Names, DNS Records, Settings | A change waits for the FOGNetworkServices service to apply it. |
 
 The **VLANs** card shows only to a user with the `network.vlan` permission,
 the same as the VLANs page. A card shows **Not available** when FOG cannot read
@@ -820,6 +821,112 @@ the **Remove** button for that name.
 
 If the change fails, FOG puts the previous certificate and web server
 configuration back. The request then shows **Failed** with the reason.
+
+## DNS Records
+
+>[!info] Applies to FOG 1.6 and later
+
+**Network → DNS Records** adds local DNS records and conditional forwarders
+to the DNS service that FOG runs. Viewing the page needs the `settings.view`
+permission. Adding, editing, deleting, enabling and disabling a record need the
+`network.dns` permission, the same as [[#DNS Names|DNS Names]]. Each change
+writes a row to the audit log.
+
+The page works only when FOG runs DHCP with the dnsmasq engine and dnsmasq
+also serves DNS (the `--dnsmasq-dns` installer option, or **FOG DNS (dnsmasq)**
+in the Network Settings). In any other case the page shows the reason above the
+table and has no **Add DNS record** button:
+
+| The page says | Cause |
+|---|---|
+| FOG does not manage DHCP on this server. | FOG does not run DHCP. |
+| FOG DNS runs on the dnsmasq engine only, and this server uses another DHCP engine. | The DHCP engine is Kea or ISC DHCP. |
+| FOG does not serve DNS on this server. Turn on "FOG DNS (dnsmasq)" in the Network Settings, and DNS records work. | DNS is off. |
+
+The records that you saved stay in the table while DNS is off. They show
+**Failed** with the reason. When you turn DNS on again, FOG applies them again
+by itself.
+
+### Record types
+
+| Type | Fields | What FOG serves |
+|---|---|---|
+| **Host** | **Name**, **IPv4 address** and/or **IPv6 address** | The name answers with the address or addresses (a dnsmasq `host-record`). Give at least one address. |
+| **Alias** | **Alias**, **Target** | The alias points at the target name (a dnsmasq `cname`). The target must be a host record on this page, or one of this server's own names. |
+| **Forwarder** | **Domain**, **DNS server address** | FOG sends every question about the domain, and the names under it, to that DNS server (a dnsmasq `server=/domain/address`). |
+
+A name is lowercase letters, digits and hyphens in labels of 63 characters or
+fewer, joined by dots, with no dot at the end. The whole name has 253
+characters or fewer. The last label is not all digits, so an address is never a
+name. FOG accepts upper case and stores it as lower case. A host name or an
+alias can have one label, for example `fileserver`. A forwarder domain can also
+have one label, for example an Active Directory domain named `corp`.
+
+Names that FOG does not know go to the DNS servers in the Network Settings.
+This page does not set those servers. See [[#Network Settings|Network Settings]].
+
+### Add, change or remove a record
+
+- Open **Network → DNS Records**.
+- Click **Add DNS record**.
+- Choose the **Type**, fill in the fields, and click the save button.
+
+Use **Edit** to change a record. Use **Disable** to keep a record in the table
+but stop FOG from serving it, and **Enable** to serve it again. Use **Delete**
+to remove it after you confirm.
+
+The page stores the record. The FOGNetworkServices service checks it again,
+writes the DNS configuration, and applies it within about a minute. The
+**State** column shows the result:
+
+| State | Meaning |
+|---|---|
+| **Pending** | The service has not applied the record yet. |
+| **Applied** | FOG serves the record. |
+| **Failed** | FOG did not apply the record. The **Message** column gives the reason. |
+
+A disabled record shows a dash in the **State** column.
+
+### What the page checks
+
+The page refuses a record, with a message, in these cases:
+
+- A name, an address or a target is not valid, or a field is longer than 400
+  characters. A host needs an IPv4 address, an IPv6 address, or both. An alias
+  and a forwarder take one value, and no IPv6 address.
+- A host or an alias has a name of this server: its host name, that name under
+  the local domain, or the local domain itself. FOG answers for these names
+  already.
+- A host has the name of an alias, or an alias has the name of a host.
+- An alias points at itself.
+- The target of an alias is not a host record on this page and is not a name of
+  this server. dnsmasq answers an alias only for a name that it holds itself.
+- The domain of a forwarder is the local domain, or a name under it. FOG answers
+  the local domain and never forwards it.
+- The address of a forwarder is an address of this server. FOG would ask itself.
+- A record of the same type with the same name exists.
+
+Disabled records do not count in the rules for aliases, hosts and targets.
+
+### Where the records live
+
+The FOGNetworkServices service writes the enabled records to
+`/opt/fog/.fogdnsrecords`. The installer and the network apply script both read
+this file, so an install or an update keeps the records. The uninstaller removes
+the file. Do not edit it by hand: the service writes it again.
+
+Both the service and the installer check each line again before it becomes part
+of the dnsmasq configuration. They skip a line that breaks a rule and print a
+warning with the line number.
+
+### Troubleshooting
+
+**dnsmasq does not start and reports "duplicate CNAME".** A file that an
+administrator put in the dnsmasq configuration directory defines an alias with
+the same name as an alias on this page. dnsmasq refuses the whole configuration.
+A change that you make on this page is rolled back, and the record shows
+**Failed**. An installer run stops on the error. Remove the alias from one of
+the two places.
 
 ## Network Settings
 
