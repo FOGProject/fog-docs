@@ -266,6 +266,46 @@ writes an IPv6 reservation into the scope's own subnet. Two reservations cannot
 share a client or an address. With dnsmasq in proxy DHCP mode, nothing can be
 reserved.
 
+### Reserve a group
+
+**Reserve a group** reserves the current IPv4 lease of every host in one FOG
+group, in one step. Each host keeps the address it has now: the page never
+moves a host to another address. To see the button, you need both the
+`settings.edit` and the `group.view` permissions. The list of groups shows only
+the groups that your [[management/web/site-scoping|Site]] lets you see, and only the
+hosts your Site lets you see are read.
+
+1. Click **Reserve a group**.
+2. Select the group. The page shows a preview and saves nothing yet.
+3. Read the preview. It has one row for each approved MAC address of each host
+   in the group. A MAC address that waits for approval is left out.
+4. Click **Reserve N**, where N is the number of rows that the preview marks
+   **Will add**.
+
+Each preview row shows the host, the MAC address, the current lease, the address
+that would be reserved, the hostname, and one of these verdicts:
+
+| Verdict | Meaning |
+|---|---|
+| Will add | The lease address passes every check that a single reservation must pass. |
+| Already reserved | The client already has an IPv4 reservation, at any address. The row shows the stored address and hostname. Nothing is changed. |
+| Conflict | A check refuses the row. The message says why, for example an address that another client has, or a host name that is not a valid hostname. |
+| No lease | The host has no current IPv4 lease, so there is no address to reserve. |
+
+The page adds reservations only. It never edits or replaces a reservation, and
+it never touches a lease. When you click **Reserve N**, the server checks each
+row again. A row is skipped if anything changed since the preview: for example,
+another user reserved the address, the host's lease moved to another address,
+or the host left the group. The message tells you how many reservations were
+added and how many were skipped. Each added reservation shows **Pending**, and
+the service applies it like any other reservation.
+
+IPv6 is not included, because a DHCPv6 lease is keyed by DUID, not by MAC
+address. On ISC DHCP, a lease address is always inside the DHCP range, where ISC
+DHCP does not allow a reservation. So on ISC DHCP every row with a lease inside
+the range is a **Conflict**. Use **Reserve** on the **DHCP Leases** page to give
+such a host an address outside the range, one host at a time.
+
 ### What happens when you save a reservation
 
 The web server never writes a DHCP file. On each pass, the FOGNetworkServices
