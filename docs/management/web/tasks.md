@@ -126,6 +126,9 @@ For a multicast session, use the switch on the session page. See [[1.6/managemen
 >[!info]
 >Applies to FOG 1.6.2 and later. The host must boot FOS from the 1.6.2 release, or from Latest.
 
+>[!warning] An older FOS erases the usual disk
+>An older FOS ignores this option. It shows no menu and deploys to the usual disk. Update FOS before you use the option. The installer updates FOS. A server whose web files were updated without the installer, or a host with its own **Init** set, can still boot an older FOS.
+
 Use this option when a computer has more than one disk and you want to pick the target disk at the computer. It does not change the host's **Primary Disk**.
 
 1. On the host, open the **Tasks** tab and click **Deploy**.
