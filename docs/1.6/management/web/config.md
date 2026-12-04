@@ -54,6 +54,30 @@ of a PIN and its default lifetime are set by `FOG_BOOT_PIN_LENGTH` and
 who requests a PIN can give it a different lifetime, up to
 `FOG_BOOT_PIN_MAX_MINUTES` (default 1440).
 
+## Recently Deleted
+
+**FOG Configuration → Recently Deleted** lists the iPXE menu items that were
+deleted. FOG keeps a copy of each item when you delete it, from the item's
+page, from the list, or through the API. The copy includes the item's
+password and its network restrictions.
+
+- **Restore selected** puts the item back with its original id, password and
+  networks. FOG refuses the restore, and changes nothing, when another item
+  now has the same name or id, or when the parent menu or a network no longer
+  exists. Restore the parent menu first. If another item is now the default,
+  the restored item comes back as not default.
+- **Delete permanently** removes the copy. This cannot be undone.
+
+A copy stays for the number of days in `FOG_RECYCLEBIN_RETENTION_DAYS`
+(default 30), under **FOG Settings → Logging Settings**. A submenu that still
+has items cannot be deleted, so it never reaches this list.
+
+The page needs `ipxe.view`. Restore needs `ipxe.create`, and **Delete
+permanently** needs `ipxe.delete`. Each delete, restore and permanent delete
+writes an audit entry.
+
+Only iPXE menu items use Recently Deleted for now.
+
 ## Network
 
 >[!info] Applies to FOG 1.6.2 and later
