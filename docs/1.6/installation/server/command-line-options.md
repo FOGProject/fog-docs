@@ -102,6 +102,8 @@ them can be given on its own.
 | `--no-dhcp6-ra` | Stops the router advertisements |
 | `--dhcp6-slaac` | Needs `--dhcp-engine dnsmasq`, a stateful `--dhcp6-range`, and `--dhcp6-ra`. The router advertisement also carries the address (A) flag. Clients then take a DHCPv6 address and a SLAAC address. The installer refuses it with `--dhcp6-stateless`, which already uses SLAAC. A saved setting that can no longer work is dropped with a note. Remembered as `DHCP6_slaac` in `.fogsettings`. FOG 1.6 dev-branch builds after 2026-11-29. See [[kb/how-tos/ipv6-network-boot\|Boot FOG over IPv6]] |
 | `--no-dhcp6-slaac` | Turns the SLAAC address off again |
+| `--dhcp6-boot-only` | Needs `--dhcp-engine dnsmasq` or `kea` and a stateful `--dhcp6-range`. The DHCPv6 range gives addresses only to network boot clients: iPXE, and UEFI PXE firmware with client architecture 7, 9 or 11. Other clients use SLAAC. With dnsmasq and `--dhcp6-ra` it also needs `--dhcp6-slaac`. The installer refuses it with `--dhcp6-stateless`. A saved setting that can no longer work is dropped with a note. Remembered as `DHCP6_boot_only` in `.fogsettings`. FOG 1.6 dev-branch builds from 2026-12-04. See [[kb/how-tos/ipv6-network-boot\|Boot FOG over IPv6]] |
+| `--no-dhcp6-boot-only` | Serves all clients from the DHCPv6 range again |
 | `--reissue-web-ca` | Re-issues the FOG Web CA so it covers the addresses of the server, IPv4 and IPv6. It keeps the same root and the same key. With `--rebuild-ipxe-with-my-ca`, the installer rebuilds iPXE on the server in the same run. Then rebuild USB and ESP boot media. Needed when `--server-ip` moves the server to an address the Web CA does not permit, and for clients that reach the server by a literal IPv6 address. IPv4 coverage: FOG 1.6 dev-branch builds after 2026-12-01. It does not re-issue an admin-supplied CA. The installer does not save it to `.fogsettings`: it applies to this run. See [[kb/how-tos/ipv6-network-boot\|Boot FOG over IPv6]] |
 | `--no-public-web-cert`, `--no-rebuild-ipxe-with-my-ca` | Undo the corresponding option |
 
@@ -217,6 +219,14 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
                                         and a SLAAC address. Not with
                                         --dhcp6-stateless. Kept across upgrades
               --no-dhcp6-slaac         Turn the SLAAC address off again
+              --dhcp6-boot-only        With --dhcp6-range and --dhcp-engine
+                                        dnsmasq or kea: the DHCPv6 pool serves
+                                        network boot clients only (iPXE and UEFI
+                                        PXE). Other clients use SLAAC. With
+                                        dnsmasq and --dhcp6-ra it needs
+                                        --dhcp6-slaac. Not with --dhcp6-stateless.
+                                        Kept across upgrades
+              --no-dhcp6-boot-only     Serve all clients from the pool again
               --reissue-web-ca          Re-issue the FOG Web CA so it covers this
                                         server's addresses, IPv4 and IPv6. Needed
                                         when --server-ip moves the server to an
