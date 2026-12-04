@@ -234,6 +234,47 @@ space, then start the service with `sudo systemctl start mariadb`. If the
 database runs on another server, FOG cannot check that server's disk. Run
 the same `df` command there.
 
+#### Too many connections
+
+The database is running, but it refuses new connections. The schema page
+shows this error, and the MariaDB log repeats it:
+
+```
+SQLSTATE[08004] [1040] Too many connections
+```
+
+```
+[Warning] Aborted connection 0 to db: 'unconnected' user: 'unauthenticated' host: 'connecting host' (Too many connections)
+```
+
+Restarting MariaDB does not help, because the connections come back within
+seconds.
+
+**Cause:** every FOG server, each storage node included, runs the FOG
+services, and every service connects to the main server's database. Up to
+FOG 1.6.1, each service kept two connections open all the time, about 22 per
+server. With ten or more storage nodes, that is more than MariaDB's default
+limit of 151 connections. Later FOG 1.6 versions hold a connection only
+while a service is working.
+
+**What to do:** update the main server and every storage node to the fixed
+version. Until then, raise the limit on the main FOG server:
+
+```bash
+printf '[mysqld]\nmax_connections = 600\n' | sudo tee /etc/mysql/mariadb.conf.d/90-fog-connections.cnf
+sudo systemctl restart mariadb
+sudo mysql -e "SHOW VARIABLES LIKE 'max_connections'"
+```
+
+The path is for Debian and Ubuntu. On other distributions, put the same
+two lines in a file under `/etc/my.cnf.d/`. Allow about 25 connections for
+each FOG server. Then start the FOG services again on any storage node where
+they stopped:
+
+```bash
+sudo systemctl restart 'FOG*.service'
+```
+
 ### The update fails on MySQL with error 1101
 
 >[!info] Fixed after FOG 1.6.0.158
