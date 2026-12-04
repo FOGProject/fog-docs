@@ -468,6 +468,39 @@ find a later change. If you do not trust the copy, capture the image again.
 
 A new capture records its manifest itself. No click is needed.
 
+### Deploy policy
+
+The `IMAGEVERIFYDEPLOYPOLICY` setting decides what a deploy does when the copy
+of the image on its storage node is not verified. Find it in **FOG
+Configuration → FOG Settings**, in the **Image Verification** category.
+
+| Value | What a deploy does |
+|---|---|
+| Off (the default) | FOG does not check. Deploys work as before. |
+| Warn | The deploy goes ahead on its usual node. If that copy is not verified, FOG writes one line to the task log. |
+| Require Verified | FOG deploys only from a node whose copy is verified, and picks the least loaded of those. If no node has a verified copy, FOG refuses the deploy. |
+
+A copy is verified when its state is **Verified** for the image's current
+generation. Every other state counts as not verified: Not Verified, Pending,
+Stale, Failed, and Unavailable.
+
+Under **Require Verified**:
+
+- An image that was never verified is refused. This includes an image
+  captured before this feature. Click **Verify Image** on a trusted copy
+  first. See [An image captured before this feature](#an-image-captured-before-this-feature).
+- A multicast session needs a verified copy on the master node of its storage
+  group. The sender does not start without one.
+- The server checks the node when the task is created and again when the
+  client boots and checks in. A copy that fails a check after the task was
+  created stops the deploy at boot.
+- A capture is never checked.
+
+FOS needs no change. The check runs on the server before FOS is given a node.
+
+The refusal text is in
+[[kb/troubleshooting/deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]].
+
 ### The API
 
 | Route | What it does | Permission |
