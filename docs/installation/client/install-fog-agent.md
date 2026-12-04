@@ -101,6 +101,12 @@ a Group Policy software installation, or any deployment tool:
 msiexec /i fog-agent-1.2.3-x64.msi /qn SERVER=https://fog.example.org/fog CA=C:\path\ca.cert.pem TOKEN=... /l*v C:\fog-agent-install.log
 ```
 
+>[!warning] No `.\` before the file name
+>Give `msiexec` the bare file name or the full path. PowerShell tab
+>completion adds `.\`, and with it `msiexec` exits `1619` and installs
+>nothing. With `/qn` it shows no message. See
+>[[fog-agent-troubleshooting#the-silent-install-returns-at-once-and-installs-nothing|the silent install returns at once and installs nothing]].
+
 | Property | Meaning |
 |---|---|
 | `SERVER` | Base URL of the FOG server, the web UI's address plus `/fog` |

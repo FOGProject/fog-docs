@@ -44,6 +44,35 @@ Windows SmartScreen warning on install, or Defender quarantining the
 binary: releases are not yet code-signed. See the download section of
 [[installation/client/install-fog-agent#download|Install the FOG Agent]].
 
+### The silent install returns at once and installs nothing
+
+The symptom: `msiexec /i .\fog-agent-<version>-x64.msi /qn ...` returns
+immediately. No `fog-agent.exe` appears, and the legacy FOG client is still
+installed. The `/l*v` log is short and has these lines:
+
+```
+MSI (s) (90:8C) [12:35:12:555]: Note: 1: 1324 2: . 3: 1
+MSI (s) (90:8C) [12:35:12:555]: MainEngineThread is returning 2
+```
+
+The cause is the `.\` before the file name. PowerShell tab completion adds
+it. `msiexec` rejects the `.` path part and stops before it opens the
+package, with exit code `1619`. With `/qn` it shows no message. This is
+`msiexec` behavior. It is the same for every agent version.
+
+The fix: give the bare file name or the full path.
+
+```
+msiexec /i fog-agent-<version>-x64.msi /qn SERVER=https://fog.example.org/fog CAFINGERPRINT=<fingerprint> /l*v C:\fog-agent-install.log
+```
+
+From PowerShell, `msiexec` always returns at once, before the install ends.
+To wait for it and read the exit code, use `Start-Process`. `0` is success.
+
+```
+(Start-Process msiexec.exe -Wait -PassThru -ArgumentList '/i', "$PWD\fog-agent-<version>-x64.msi", '/qn', 'SERVER=https://fog.example.org/fog', 'CAFINGERPRINT=<fingerprint>', '/l*v', 'C:\fog-agent-install.log').ExitCode
+```
+
 ## It never enrolls
 
 Run `fog-agent status`. `enrolled: false` with `has_key: true` means the
