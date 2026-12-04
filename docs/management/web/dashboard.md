@@ -64,6 +64,11 @@ tags:
         -   The exception to this rule, is Task Type ID 8 (multicast) in
             which case it takes the Jobs, not each individual host task,
             as a queued slot.
+        -   A multicast job takes one slot, on the master node of the
+            job's storage group. The master sends the multicast, so the
+            other nodes in the group keep their slots for unicast tasks.
+            Before FOG 1.6.2, every node counted every multicast job,
+            and counted each host in the job again.
 
 ## Disk Information
 
