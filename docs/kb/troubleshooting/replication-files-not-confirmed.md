@@ -32,9 +32,14 @@ pass.
 
 ## What it means
 
-The replicator compares each file of an image with a full SHA-256 checksum.
-It takes the checksum of the target file from the hash cache of the target
-node. The **FOGImageVerify** service on the target node fills that cache.
+The replicator compares each file of an image, a snapin, or a sync item with a
+full SHA-256 checksum. It takes the checksum of the target file from the hash
+cache of the target node. The **FOGImageVerify** service on the target node
+fills that cache.
+
+The first version of this check hashed image files only. On that version, a
+snapin or a sync file over 10 MiB stays on this line on every pass. Update the
+master and the nodes to the current `dev-branch` to clear it.
 
 If the target node has no current checksum for a file, the replicator cannot
 tell if the file is equal. It does not copy the file again. It does not call

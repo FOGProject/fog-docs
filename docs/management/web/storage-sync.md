@@ -318,8 +318,12 @@ master. The size must match first. Then it compares the SHA-256 checksum of
 the whole file.
 
 - The checksums come from each node's hash cache. The **FOGImageVerify**
-  service on each node fills its own cache. See
+  service on each node fills its own cache. It hashes the image files, the
+  snapin files, and the files of the sync items. See
   [[1.6/management/web/images#Integrity verification|Integrity verification]].
+- After the service copies an image file again, the target node checks that
+  image within about a minute. It does not wait for its next full pass. A
+  snapin or a sync file is checked on the next full pass.
 - A cached checksum of the target file counts only if its size and its
   modification time match the file now. The service reads the modification
   time with the FTP `MDTM` command.
