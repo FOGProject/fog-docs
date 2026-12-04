@@ -370,6 +370,118 @@ selected**, then confirm. See
 [[1.6/management/web/config#Boot PINs|Boot PINs]]. You can also revoke with the
 API. See [[1.6/kb/integrations/api#Boot PINs|Boot PINs in the API page]].
 
+## Integrity verification
+
+>[!info]
+>Applies to FOG 1.6 and later. On `dev-branch` now; in stable with the next
+>release.
+
+FOG can check that the image files on each storage node are the files that
+were captured. The check does not change any file.
+
+### Generations and manifests
+
+- A **generation** counts the captures of an image. Each capture that lands
+  on the server adds 1. An image captured before this feature has generation 0.
+- A **manifest** is the list of the files of one generation. For each file it
+  holds the path, the size, and the SHA-256 checksum. The master node of the
+  image's primary storage group records the manifest after a capture. The
+  manifest is the reference. Every other node compares its files with it.
+
+A new capture makes the older manifest and the older results out of date.
+
+### The FOGImageVerify service
+
+**FOGImageVerify** runs on every storage node, master or not. It does these
+things:
+
+- It does a full pass every `IMAGEVERIFYSLEEPTIME` seconds. The default is
+  3600. In a pass it hashes every file of every enabled image that belongs to
+  the node's storage group. It reads a file again only when the size or a
+  time stamp of the file changes.
+- It checks for a Verify Image request every 60 seconds. A request does not
+  wait for the next full pass.
+- It skips an image that has a capture queued or running. It does not hash a
+  file that is less than 60 seconds old, because the file may still be in
+  writing.
+
+The first pass reads every image in full once. Expect a long first pass and
+high disk use on a server with many images. Later passes read only the files
+that changed.
+
+The log file is `/opt/fog/log/fogimageverify.log`. Find the settings in
+**FOG Configuration → FOG Settings**:
+
+| Setting | Category | Default |
+|---|---|---|
+| `IMAGEVERIFYGLOBALENABLED` | FOG Linux Service Enabled | enabled |
+| `IMAGEVERIFYSLEEPTIME` | FOG Linux Service Sleep Times | 3600 seconds |
+| `IMAGEVERIFYLOGFILENAME` | FOG Linux Service Logs | `fogimageverify.log` |
+| `IMAGEVERIFYDEVICEOUTPUT` | FOG Linux Service TTY Output | `/dev/tty7` |
+
+### The states
+
+| State | Meaning |
+|---|---|
+| Not Verified | The node has no result for the image. There is no manifest yet, or the service has not checked the node yet. |
+| Pending | A Verify Image request is open. The service has not answered yet. |
+| Verified | Every file of the node matches the manifest of the current generation. |
+| Stale | The result is Verified or Failed, but for an older generation. The image was captured again after that check. |
+| Failed | A file is missing, has a different size, has a different checksum, or is not in the manifest. |
+| Unavailable | The service could not hash one or more files. They are unreadable or still being written. No result is better than a wrong one. |
+
+### See the results
+
+Open the image and click the **Integrity** tab. The table has one row for each
+storage node:
+
+| Column | Meaning |
+|---|---|
+| Storage Node, Storage Group | The node and its group. |
+| State | One of the states above. |
+| Generation | The generation that the node was checked at. |
+| Last Attempt, Last Success | The time of the last check, and of the last check that passed. |
+| Duration | How long the last check took, in seconds. |
+| Problems | For a Failed row: each file and its problem, **Missing**, **Size differs**, **Checksum differs**, or **Extra file**. The list shows the first 200 problems and says how many there are in all. |
+
+**Images Overview** has an **Integrity** column in its **Storage** table. It
+shows the same state for each node.
+
+### Verify Image
+
+Click **Verify Image** on the **Integrity** tab, or in the **Storage** card of
+**Images Overview**. Every enabled node of the image checks it again within
+about a minute. The rows show **Pending** until each node answers. You need
+the `image.edit` permission to see the button. A user with `image.view` can
+read the results.
+
+### An image captured before this feature
+
+An image captured before this feature has no manifest. Its nodes stay at
+**Not Verified**, with the message "There is no manifest yet.", until an
+administrator clicks **Verify Image**.
+
+Click **Verify Image** only when you trust the copy on the master node of the
+primary storage group. The click records that copy as the baseline. The
+baseline is not proof that the original capture was good. It only lets FOG
+find a later change. If you do not trust the copy, capture the image again.
+
+A new capture records its manifest itself. No click is needed.
+
+### The API
+
+| Route | What it does | Permission |
+|---|---|---|
+| `GET /image/{id}/integrity` | Returns one row for each storage node of the image. | `image.view` |
+| `POST /image/{id}/verify` | Asks the FOGImageVerify service on every enabled storage node to verify the image. It answers 202. The rows show the nodes as pending. | `image.edit` |
+
+Each route answers 404 for an image that does not exist. Stale is not stored.
+The API derives it: a verified or failed row whose `generation` differs from
+`imageGeneration` is stale.
+
+The replicator uses the same hashes to compare image files. See
+[[management/web/storage-sync#How the replicator compares files|Storage Sync]].
+
 ## Deleting an Image object (1.6)
 
 >[!info] FOG 1.6
