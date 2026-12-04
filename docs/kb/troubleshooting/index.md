@@ -53,4 +53,5 @@ or github issues to report the problem and get help.
 - [[imaging-speed-shows-no-unit|Imaging Speed Shows a Number With No Unit, Such as "13.11/min"]] — fixed in FOG 1.6 dev-branch builds after 2026-12-02
 - [[export-cell-starts-with-apostrophe|An Exported Cell Starts With an Apostrophe]] — FOG 1.6 dev-branch builds after 2026-12-03
 - [[save-succeeds-but-change-does-not-stick|A Save Reports Success, but the Change Does Not Stick]] — fault log line in FOG 1.6 dev-branch builds after 2026-12-02
+- [[task-history-shows-in-progress-after-failure|Task History Shows In-Progress for a Task That Failed]] — fixed in FOG 1.6 dev-branch builds after 2026-12-04
 - [[primary-storage-group-cannot-be-removed|Primary Storage Group Cannot Be Removed — The Removed Storage Group Comes Back]] — fixed in FOG 1.6 dev-branch builds after 2026-12-02
