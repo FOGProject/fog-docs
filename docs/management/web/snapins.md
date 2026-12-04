@@ -265,4 +265,42 @@ field picks the OS that runs it: Any, Windows, Linux or macOS. A snapin set
 to an OS with no agent on the host stays queued and never runs. See
 [[fog-agent#Snapins|The FOG Agent: Snapins]].
 
+## Snapins Overview
+
+>[!info]
+>Applies to FOG 1.6.2 and later.
+
+**Snapins** → **Overview** is a summary page for one snapin at a time. Use it
+to see where a snapin is assigned and how its recent runs went.
+
+-   The left list shows the snapins, with the number of hosts assigned to
+    each. Type in the search box to filter the list by name. The list shows up
+    to 200 snapins at a time.
+-   Click a snapin to show its summary on the right. The summary refreshes
+    every 10 seconds.
+
+The page needs the same permission as **List All Snapins**.
+
+When site scoping is on, the page counts only hosts in your sites. This
+applies to the host count, the runs and the recent runs.
+
+The summary shows:
+
+| Item | What it shows |
+|---|---|
+| Hosts Assigned | The hosts this snapin is assigned to. |
+| Last Run | When a host last completed this snapin. `None in the last year` means no run in the last 366 days. |
+| Failure Rate, Last 30 Days | The share of the completed runs in the last 30 days that failed. `No runs` means none completed. |
+| Snapin Runs, Last 30 Days | The completed runs on each day, by result: Success and Failed. Hover over a bar to see the date, the total for that day, and the count for each result. |
+| Storage | Each storage group that serves the snapin, with its master node. |
+| Recent Runs | The last 10 completed runs: the host, the time, the return code and the result. |
+
+A run's result comes from its return code. A return code of 0 is Success. Any
+other return code is Failed. The task state is not used: a run that finished
+under a job canceled later still counts by its return code. See
+[[#Return Codes|Return Codes]] for the codes an installer returns.
+
+FOG does not record the size of a snapin on each storage node, so the Storage
+card shows no size.
+
 The next time you image the computer the FOG Service will attempt to install that snapin. If you have problems, please see the fog log file located at c:\fog.log on the client PC.
