@@ -447,6 +447,67 @@ multicast, and nothing will ever assign it work.
 
 For the full set of rules and what a refused delete looks like, see [[1.6/kb/reference/referential-integrity|Referential Integrity]].
 
+## Storage Overview pages (1.6)
+
+>[!info]
+>Applies to FOG 1.6.2 and later.
+
+**Storage Groups** → **Overview** and **Storage Nodes** → **Overview** are
+summary pages for one storage group or one storage node at a time.
+
+-   The left list shows the groups or the nodes. Type in the search box to
+    filter the list by name. The list shows up to 200 items at a time.
+-   Click an item to show its summary on the right. The summary refreshes
+    every 10 seconds.
+
+Each page needs the same permission as its list page: **List All Storage
+Groups** or **List All Storage Nodes**.
+
+### Storage Groups Overview
+
+The badge in the list is the number of nodes in the group. The summary shows:
+
+| Item | What it shows |
+|---|---|
+| Nodes (Enabled / Total) | The enabled nodes and all nodes in the group. |
+| Images | The images assigned to the group. |
+| Snapins | The snapins assigned to the group. |
+| Imaging Runs, Last 30 Days | The imaging runs served by any node in the group on each day, by kind: Deploy, Capture, Multicast and Other. Hover over a bar to see the date and the counts. |
+| Nodes | Each node: its role (Master or Member), whether it is enabled, its load, and its free disk space. Load is the used slots plus the queued slots, out of **Max Clients**. Click a node name to open the node's edit page. |
+
+### Storage Nodes Overview
+
+The list shows each node with its storage group in brackets. The badge is the
+node's used slots, the same number as **Active Now**. The summary shows:
+
+| Item | What it shows |
+|---|---|
+| Header | The node's storage group, its role, whether it is enabled, and its IP address. |
+| Active Now | The used slots: the imaging tasks in progress on this node. |
+| Queued | The tasks queued for this node. |
+| Max Clients | The node's **Max Clients** setting. |
+| Imaging Runs, Last 30 Days | The imaging runs this node served on each day, by kind. |
+| Disk Use | The free and total space of the node's image store. |
+| FOG Version | The FOG version the node reports. |
+| Images in the Storage Group | The images assigned to the node's group, with their size on the server. |
+
+The page reads **Disk Use** and **FOG Version** from the node itself, once each
+time you select the node. **FOG Version** can show two other values:
+
+-   `Not reported`: the node did not report a version. The dashboard reads
+    versions only from nodes that are enabled and have **Graph Enabled** set.
+    Turn on **Graph Enabled** for the node to see its version here.
+-   `Unavailable`: the request to the node failed. Check that the node is up
+    and that the FOG server can reach it.
+
+### Imaging runs before the upgrade
+
+FOG 1.6.2 starts to record the storage group and the storage node on each
+imaging run. The upgrade copies them for older runs only when the task row
+still exists. So the activity chart can show fewer runs than the
+**Images** → **Overview** chart for the days before your upgrade. The page says
+so under the chart.
+
 ## Including multiple PXE / TFTP servers
 
 -   A traditional Master Storage Node, [as described above](https://wiki.fogproject.org/wiki/index.php?title=Managing_FOG#Adding_a_Storage_Node) only provides File Storage redundancy. While this can help increase multicast throughput on a single network, all the machines under FOG management must be within the same subnet/VLAN so that DHCP broadcast requests can be directed to the Main server. (see note below)
