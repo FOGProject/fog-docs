@@ -2,6 +2,7 @@
 title: Network
 aliases:
     - Network
+    - Network Overview
     - Network Services
     - DHCP Leases
     - Reservations
@@ -11,7 +12,7 @@ aliases:
     - DNS Names
     - Network Settings
     - Network Profiles
-description: The Network menu in the web UI, with the Services, DHCP Leases, Reservations, DHCP Scopes, Routing and Relay, VLANs, DNS Names, Settings and Profiles pages for the DHCP, DNS and router advertisement services that FOG manages
+description: The Network menu in the web UI, with the Overview, Services, DHCP Leases, Reservations, DHCP Scopes, Routing and Relay, VLANs, DNS Names, Settings and Profiles pages for the DHCP, DNS and router advertisement services that FOG manages
 context_id: network-menu
 tags:
     - 1_6-changes
@@ -28,10 +29,35 @@ tags:
 >The Network menu is new in FOG 1.6.2. FOG 1.5 has no Network menu and no
 >equivalent.
 
-The **Network** menu holds nine pages: **Services**, **DHCP Leases**,
+The **Network** menu holds ten pages: **Overview**, **Services**, **DHCP Leases**,
 **Reservations**, **DHCP Scopes**, **Routing and Relay**, **VLANs**, **DNS Names**, **Settings** and **Profiles**. Earlier 1.6 builds had these pages under **FOG Configuration**.
 The old links redirect to the new pages. The same permissions as before decide
 who can open them.
+
+## Overview
+
+**Network → Overview** is the first page that opens when you click
+**Network**. It shows one card for each of the other nine pages. Click a card
+to open that page. The page is read-only and needs the `settings.view`
+permission.
+
+Each card shows the main count of its page and one line of detail. A card also
+shows a badge when something on that page needs attention:
+
+| Badge | Cards | Meaning |
+|---|---|---|
+| Red | Reservations, DHCP Scopes | A reservation or a scope failed to apply. Open the page to read the message. The badge clears when you edit, disable or delete that row. |
+| Red | VLANs, DNS Names, Settings | The most recent change failed. Open the page to read the message. The badge clears after the next change succeeds. |
+| Yellow | Services | The DHCP interface is missing, is down, or does not have the FOG IP. |
+| Yellow | DHCP Leases | The IPv4 pool is 90% full or more. |
+| Yellow | VLANs | A VLAN change waits for your confirmation. If you do not confirm it in time, FOG rolls it back. |
+| Blue | Reservations, DHCP Scopes, VLANs, DNS Names, Settings | A change waits for the FOGNetworkServices service to apply it. |
+
+The **VLANs** card shows only to a user with the `network.vlan` permission,
+the same as the VLANs page. A card shows **Not available** when FOG cannot read
+its data, for example when FOG does not manage the DHCP service.
+
+>[!info] Applies to FOG 1.6.2 and later
 
 ## Network Services
 
