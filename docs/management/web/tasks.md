@@ -121,6 +121,42 @@ An older FOS ignores the change and uses the value that the task had when the ho
 
 For a multicast session, use the switch on the session page. See [[1.6/management/web/multicast#Change Shutdown after deploy|Change Shutdown after deploy]].
 
+### Choose the target disk at the client
+
+>[!info]
+>Applies to FOG 1.6.2 and later. The host must boot FOS from the 1.6.2 release, or from Latest.
+
+Use this option when a computer has more than one disk and you want to pick the target disk at the computer. It does not change the host's **Primary Disk**.
+
+1. On the host, open the **Tasks** tab and click **Deploy**.
+2. Tick **Choose the target disk at the client**.
+3. Click **Create**, and boot the computer.
+
+Before FOS writes anything, it lists the disks and waits for a number. Each row shows the device path, the size, the model, the WWN or serial number, and the connection type. Disks in a RAID array are not listed. The running array is listed instead.
+
+```text
+Select the target disk for this deploy
+Image: Win11Workstation
+
+  1) /dev/nvme0n1  953.9G  Samsung SSD 990 PRO 1TB  S7KHNJ0W123456  NVME
+  2) /dev/sda  465.8G  CT500MX500SSD1  2251E6A1B2C3  SATA
+  3) /dev/sdb  1.8T  Portable SSD T7  S6XANS0R654321  External USB
+
+WARNING: Everything on the selected disk will be erased.
+Type the number of the disk, or c to cancel (5 minute timeout):
+```
+
+-   An external USB disk or a removable disk needs a second confirmation. Type `yes`.
+-   FOS stops the task when you type `c`, when you give no answer in 5 minutes, or when you give an invalid number three times. FOS writes nothing to any disk.
+-   FOS identifies the selected disk by its WWN, or by its serial number when it has no WWN. Just before the first write, FOS checks that the disk is still the same one. If the disk was removed or changed, FOS stops the task.
+-   The disk health check, the sector-size check, and the RAID checks apply to the selected disk as usual.
+
+The option is only for a Deploy of one host that starts now. FOG refuses it for these tasks:
+
+-   a multicast deploy
+-   an image of the type *Multiple Partition Image - All Disks*
+-   a scheduled task
+
 ### Force a queued task to start
 
 >[!info] Applies to FOG 1.6.2 and later
