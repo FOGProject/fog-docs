@@ -168,7 +168,7 @@ man tftpd-hpa
 
 x.x.x.x/fog/management -> FOG Configuration -> FOG Settings -> TFTP Server ->
 
-Ensure that the below settings are set to a local FOG linux user that actually exists. Ensure correct password is provided. Ensure that the supplied user has permission to the /tftpboot directory (see permissions).
+Ensure that the below settings are set to a local FOG linux user that actually exists. Ensure correct password is provided. On FOG 1.6, this user needs to own only `pxelinux.cfg/` and `fog-uboot/` in the TFTP root. The installer sets that. See [Permissions](#permissions).
 
 FOG_TFTP_FTP_USERNAME
 
@@ -254,64 +254,31 @@ It's necessary to disable the Windows firewall when using windows for testing. T
 
 ## Permissions
 
-Check permissions on /tftpboot directory by using:
+> [!important] Applies to FOG 1.6 on the Patches channel (dev-branch) from 2026-12-05, and to the stable release after it
+> Do not run `chmod -R 777` or `chown -R fogproject` on the TFTP root. The storage account's FTP password is on every client that boots FOS. If that account can write in the TFTP root, it can make the installer, which runs as root, write to any file on the server.
 
+Each install or update sets the TFTP root (usually `/tftpboot`) like this:
+
+- root owns every file and folder.
+- Folders are mode `755`. Files are mode `655`. Nothing is group or other writable.
+- The storage account (`FOG_TFTP_FTP_USERNAME`) owns only two folders, because FOG writes U-Boot files into them over SFTP:
+    - `pxelinux.cfg/`, the per-board U-Boot menus.
+    - `fog-uboot/`, the kernel and init that a U-Boot board fetches over TFTP.
+
+The install also removes two kinds of link from the TFTP root:
+
+- A symlink that root does not own.
+- A hard link to a file outside the TFTP root. An admin's link stays when root owns the file, the file is not group or other writable, and `fs.protected_hardlinks` is `1` (the default on systemd distributions).
+
+When it removes a link, the installer prints a count, such as `* Removed 2 link(s) from /tftpboot/ ...`. The error log lists each path with a `WARNING` line. To serve your own file from the TFTP root, copy it in as root. Do not link it.
+
+Check the permissions with:
+
+```
 ls -laR /tftpboot
+```
 
-Set permissions to allow everyone full access to /tftpboot and all contents:
-
-chmod -R 777 /tftpboot
-
-See example permissions below:
-
-/tftpboot:
-total 3960
-drwxr-xr-x   4 fog  root   4096 Apr 29 18:37 .
-dr-xr-xr-x. 23 root root   4096 Apr 29 18:37 ..
--rw-r--r--   1 fog  root    840 Apr 29 18:37 boot.txt
--rw-r--r--   1 root root    397 Apr 29 18:37 default.ipxe
-drwxr-xr-x   2 fog  root   4096 Apr 29 18:37 i386-efi
--rw-r--r--   1 fog  root 171232 Apr 29 18:37 intel.efi
--rw-r--r--   1 fog  root  89120 Apr 29 18:37 intel.kkpxe
--rw-r--r--   1 fog  root  89168 Apr 29 18:37 intel.kpxe
--rw-r--r--   1 fog  root  89153 Apr 29 18:37 intel.pxe
--rw-r--r--   1 fog  root 890208 Apr 29 18:37 ipxe.efi
--rw-r--r--   1 fog  root 329014 Apr 29 18:37 ipxe.kkpxe
--rw-r--r--   1 fog  root 329062 Apr 29 18:37 ipxe.kpxe
--rw-r--r--   1 fog  root 328438 Apr 29 18:37 ipxe.krn
--rw-r--r--   1 fog  root 329115 Apr 29 18:37 ipxe.pxe
--rw-r--r--   1 fog  root 123448 Apr 29 18:37 ldlinux.c32
--rw-r--r--   1 fog  root  26140 Apr 29 18:37 memdisk
--rw-r--r--   1 fog  root  29208 Apr 29 18:37 menu.c32
--rw-r--r--   1 fog  root  43210 Apr 29 18:37 pxelinux.0
--rw-r--r--   1 fog  root  43210 Apr 29 18:37 pxelinux.0.old
-drwxr-xr-x   2 fog  root   4096 Apr 29 18:37 pxelinux.cfg
--rw-r--r--   1 fog  root 170912 Apr 29 18:37 realtek.efi
--rw-r--r--   1 fog  root  90028 Apr 29 18:37 realtek.kkpxe
--rw-r--r--   1 fog  root  90076 Apr 29 18:37 realtek.kpxe
--rw-r--r--   1 fog  root  90105 Apr 29 18:37 realtek.pxe
--rw-r--r--   1 fog  root 170112 Apr 29 18:37 snp.efi
--rw-r--r--   1 fog  root 170272 Apr 29 18:37 snponly.efi
--rw-r--r--   1 fog  root  88763 Apr 29 18:37 undionly.kkpxe
--rw-r--r--   1 fog  root  88811 Apr 29 18:37 undionly.kpxe
--rw-r--r--   1 fog  root  88856 Apr 29 18:37 undionly.pxe
--rw-r--r--   1 fog  root  29728 Apr 29 18:37 vesamenu.c32
-
-/tftpboot/i386-efi:
-total 1348
-drwxr-xr-x 2 fog root   4096 Apr 29 18:37 .
-drwxr-xr-x 4 fog root   4096 Apr 29 18:37 ..
--rw-r--r-- 1 fog root 137280 Apr 29 18:37 intel.efi
--rw-r--r-- 1 fog root 812864 Apr 29 18:37 ipxe.efi
--rw-r--r-- 1 fog root 137664 Apr 29 18:37 realtek.efi
--rw-r--r-- 1 fog root 137088 Apr 29 18:37 snp.efi
--rw-r--r-- 1 fog root 137216 Apr 29 18:37 snponly.efi
-
-/tftpboot/pxelinux.cfg:
-total 12
-drwxr-xr-x 2 fog root 4096 Apr 29 18:37 .
-drwxr-xr-x 4 fog root 4096 Apr 29 18:37 ..
--rw-r--r-- 1 fog root  160 Apr 29 18:37 default
+On FOG 1.5 and on 1.6 releases before this change, the storage account owns the whole TFTP root. The installer resets it on each run.
 
 ## Check Network Switch settings
 
