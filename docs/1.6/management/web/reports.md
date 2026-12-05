@@ -77,6 +77,7 @@ and export.
 | **Files Deleted List** | What the File Deleter service has removed |
 | **Directory Membership** | Each agent host's desired and observed domain and OU, the drift between them, and the last placement and join results |
 | **Disk Health** | The hosts whose latest disk health report has a failing or hot disk |
+| **Image Integrity** | The verification state of each storage node copy of each image |
 
 ### The Disk Health list
 
@@ -92,6 +93,34 @@ The **Disk Health** list has one row for each host whose latest disk health repo
 | **Reported** | The date of the latest report. |
 
 Failing hosts show first. The list shows only the hosts in your sites. **CSV (All)** exports the whole list. The list needs the `host.view` permission. For how FOG records the reports, see [[disk-health-check|Disk Health Check Before Deploy]].
+
+### The Image Integrity list
+
+>[!info]
+>Applies to FOG 1.6 and later. On `dev-branch` now; in stable with the next
+>release.
+
+The **Image Integrity** list has one row for each storage node of each image.
+It shows the same rows as the **Integrity** tab of each image, for all the
+images at once. Use it to find the copies that are not **Verified** without
+opening each image.
+
+| Column | What it shows |
+|---|---|
+| **Image** | The image name. Click it to open the image. |
+| **Storage Group** | The storage group of the node. |
+| **Storage Node** | The node name. The master node and a disabled node are marked. |
+| **State** | Verified, Failed, Pending, Stale, Expired, Unavailable or Not Verified. |
+| **Copy generation** | The capture that the copy on the node was last verified against. |
+| **Image generation** | The current capture of the image. |
+| **Last verified** | When the copy last verified. |
+| **Files read** | When the files were last read in full. |
+| **Problems** | The number of problems on a Failed copy, or the message of the verification service. |
+| **Repair attempts** | The repair attempts at the current capture (`IMAGEVERIFYREPAIR`). |
+
+**CSV (All)** exports the whole list. The list needs the `image.view`
+permission, the same as the **Integrity** tab. For the states and the
+verification service, see [[1.6/management/web/images#Integrity verification|Image Management]].
 
 ### The Directory Membership Join column
 
@@ -290,6 +319,7 @@ Management cannot read them through the Imaging Report either.
 | Imaging Report, Run History | `task.view` |
 | Snapin Report | `snapin.view` |
 | Storage Report | `storagenode.view` |
+| Image Integrity | `image.view` |
 | Audit Report | `audit.view` |
 | User Logins | `usertracking.view` |
 | Host Product Keys | `host.edit` |

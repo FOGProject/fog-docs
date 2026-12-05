@@ -449,6 +449,9 @@ storage node:
 **Images Overview** has an **Integrity** column in its **Storage** table. It
 shows the same state for each node.
 
+The **Image Integrity** list in **Reports** shows these rows for every image at
+once. See [[1.6/management/web/reports#The Image Integrity list|Report Management]].
+
 ### Verify Image
 
 Click **Verify Image** on the **Integrity** tab, or in the **Storage** card of
