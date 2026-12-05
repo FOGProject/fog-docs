@@ -28,6 +28,7 @@ tags:
 	-   Disk Diagnostics *(FOG 1.6 and later)*
 	-   Firmware Inventory *(FOG 1.6 and later)*
 	-   Firmware Update *(FOG 1.6 and later)*
+	-   Network Discovery *(FOG 1.6 and later)*
 	-   Recover (File Recovery)
 	-   Hardware Inventory
 	-   Password Reset
@@ -399,6 +400,25 @@ To see what a host has before you update it, run the Firmware Inventory task. Se
 #### Permission
 
 A role grants this task as `tasktype.30`. See [[management/web/roles|Roles]].
+
+### Network Discovery
+
+>[!info]
+>Applies to FOG 1.6 and later, with FOS Latest. An older FOS does not know this task and stops it with `Unknown mode :: netdiscovery`. Update FOS to Latest.
+
+This task shows which switch and port each network adapter of a host is connected to. It is a separate Basic task for a host or a group. It is in the basic task list of a host and of a group.
+
+The host network-boots FOS. FOS listens for LLDP on each network adapter for at most 65 seconds. FOS then reports what it heard. The task completes after the report.
+
+The task only listens. It sends nothing to the switch. It changes nothing on the host.
+
+The task runs only when you start it. It never runs during a deploy.
+
+The result shows on the **Network Discovery** tab of the host. Each run replaces the previous result. See [[1.6/management/web/hosts#Network Discovery tab|Network Discovery tab]].
+
+#### Permission
+
+A role grants this task as `tasktype.31`. See [[management/web/roles|Roles]].
 
 ### File Recovery
 

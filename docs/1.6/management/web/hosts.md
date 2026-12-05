@@ -505,6 +505,35 @@ Each run of the Firmware Inventory task or the Firmware Update task replaces the
 
 To scan a host, use the Firmware Inventory task. See [[management/web/tasks#Firmware Inventory|Task Management]]. To install the updates that fwupd offers, use the Firmware Update task. See [[management/web/tasks#Firmware Update|Task Management]].
 
+### Network Discovery tab
+
+>[!info]
+>Applies to FOG 1.6 and later, with FOS Latest. An older FOS does not know the Network Discovery task and stops it with `Unknown mode :: netdiscovery`. Update FOS to Latest.
+
+The **Network Discovery** tab of a host shows which switch and port each network adapter of the host is connected to. It is next to the **Firmware** tab on the host edit page. It has one row for each adapter and switch it heard.
+
+| Column | What it shows |
+|---|---|
+| Interface | The name of the network adapter, for example `eth0`. |
+| MAC | The MAC address of the adapter. |
+| Link speed | The speed of the link, for example `1000 Mbps`. |
+| Duplex | The duplex mode of the link. |
+| Switch | The name the switch reports for itself. |
+| Chassis ID | The chassis ID the switch reports. |
+| Port | The port ID the switch reports. |
+| Port description | The port description the switch reports. |
+| VLAN | The PVID, then the VLAN list in brackets, for example `30 (30,40)`. |
+| Management IP | The management IP address the switch reports. |
+| Last seen | When FOG stored the row. |
+
+Each run of the Network Discovery task replaces the previous result. A host that FOG never scanned shows: "No network discovery yet. Run the Network Discovery task."
+
+**No LLDP heard** in the Switch column means the adapter had a link but the switch sent no LLDP. LLDP is off on the switch, or the switch is an unmanaged switch.
+
+The network reports this data. FOG shows it and does not trust it. Do not use it to decide access.
+
+To scan a host, use the Network Discovery task. See [[management/web/tasks#Network Discovery|Task Management]].
+
 ### Editing many hosts at once
 
 Tick the hosts you want on the Hosts list and click **Mass edit**. The form
