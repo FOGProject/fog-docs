@@ -477,7 +477,7 @@ Configuration → FOG Settings**, in the **Image Verification** category.
 | Value | What a deploy does |
 |---|---|
 | Off (the default) | FOG does not check. Deploys work as before. |
-| Warn | The deploy goes ahead on its usual node. If that copy is not verified, FOG writes one line to the task log. |
+| Warn | The deploy goes ahead on its usual node. If that copy is not verified, FOG writes one line: to the task log for a unicast deploy, and to the FOGMulticastManager log for a multicast session. |
 | Require Verified | FOG deploys only from a node whose copy is verified, and picks the least loaded of those. If no node has a verified copy, FOG refuses the deploy. |
 
 A copy is verified when its state is **Verified** for the image's current
@@ -491,9 +491,14 @@ Under **Require Verified**:
   first. See [An image captured before this feature](#an-image-captured-before-this-feature).
 - A multicast session needs a verified copy on the master node of its storage
   group. The sender does not start without one.
-- The server checks the node when the task is created and again when the
-  client boots and checks in. A copy that fails a check after the task was
-  created stops the deploy at boot.
+- The server checks when the task is created and again when the client boots
+  and checks in. At creation, FOG refuses the task only when no storage group
+  of the image has a verified copy. A verified copy in another group can serve
+  the client through its network scope, so the final check is at boot. A
+  client outside that scope is refused at boot, not at creation.
+- A refused client keeps its place as queued and retries. It starts when a
+  verified copy is in place. It does not hold a place in the node's queue
+  while it waits.
 - A capture is never checked.
 
 FOS needs no change. The check runs on the server before FOS is given a node.
