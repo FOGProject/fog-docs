@@ -411,6 +411,27 @@ IPv6 address in its IP Address field ignored its group's **Trusted Node
 CIDRs**. Later builds match its IPv6 addresses too, in any written form, for
 example `[fd71:6a85:f038:1::1]`.
  
+## Imaging Bandwidth Budget (1.6)
+
+>[!info] Applies to FOG 1.6 `dev-branch` builds after 2026-12-05.
+
+The **Imaging Bandwidth Budget (Mbit/s)** field sits after **Replication
+Bandwidth** on the node create and edit pages. It sets how much bandwidth
+multicast sessions may use on this node. FOG uses it only when
+`FOG_MULTICAST_BUDGET_ADMISSION` is on. See
+[[1.6/management/web/multicast#Bandwidth budget per node|Bandwidth budget per node]].
+
+- 0, the default, uses the link speed the node reports.
+- Set a lower value to leave room for other traffic, such as replication or
+  unicast deploys.
+- A value below 0 is refused with `Imaging bandwidth budget must be 0 or more`.
+
+A node on an older FOG does not report its link speed. For that node, set a
+value here, or its sessions start with no budget check.
+
+The field does not change **Replication Bandwidth**, which still limits image
+replication only.
+
 ## Master Node Status 
  
  - The **Master Node** (could be the server or a particular node) in a storage group is the node that distributes images files to all other nodes in the storage group. 
