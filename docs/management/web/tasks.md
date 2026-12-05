@@ -27,6 +27,7 @@ tags:
 	-   Disk Surface Test
 	-   Disk Diagnostics *(FOG 1.6 and later)*
 	-   Firmware Inventory *(FOG 1.6 and later)*
+	-   Firmware Update *(FOG 1.6 and later)*
 	-   Recover (File Recovery)
 	-   Hardware Inventory
 	-   Password Reset
@@ -328,6 +329,74 @@ Two cases store nothing:
 - FOG does not store a device that fwupd reports with no name or ID.
 
 The result shows on the **Firmware** tab of the host. Each run replaces the previous list. See [[1.6/management/web/hosts#Firmware tab|Firmware tab]].
+
+### Firmware Update
+
+>[!info]
+>Applies to FOG 1.6 and later, with FOS from the Latest release that includes fos#244. An older FOS init does not know the `fwupdate` mode. It stops with "Unknown mode", installs nothing, and stores nothing.
+
+This task installs firmware updates on a host. It is an advanced task of a host. Start it from the **Advanced** tasks of the host.
+
+The task installs every update that fwupd offers for the devices of the host. Starting the task is the approval. There is no list to choose from.
+
+The task does not install two kinds of update. A later phase will add them:
+
+- BIOS and UEFI capsule updates (the fwupd `uefi_capsule` plugin).
+- Secure Boot dbx updates (the fwupd `uefi_dbx` plugin). A dbx update can block the FOG boot chain.
+
+FOS prints "skipped: uefi_capsule is not part of this task" (or `uefi_dbx`) for such a device and goes on.
+
+#### How it works
+
+The host needs no internet access. The FOG server downloads the files and the host downloads them from the FOG server.
+
+1. FOS downloads the LVFS metadata and its signature from the FOG server.
+2. FOS checks the signature of the metadata.
+3. FOS picks the newest update that fwupd offers for each device.
+4. FOS downloads the update (a CAB file) from the FOG server and checks its SHA-256.
+5. FOS installs the update with fwupd.
+6. FOS scans the host again and sends the new inventory to the server.
+
+The task prints one line for each device with its name, its old version, its new version, and the result. The result is one of these:
+
+| Result | Meaning |
+|---|---|
+| Done | The device now has the new version. |
+| pending reboot | The device installed the update. It needs a reboot to finish. |
+| No updates | fwupd offers no update for the device. |
+| failed | The install did not give the new version. The line gives the reason. |
+
+A step that fails prints one reason line. The task still scans, sends the inventory, and completes.
+
+#### The firmware cache on the FOG server
+
+The FOG server downloads the LVFS metadata and the CAB files, and caches them. The cache directory is the FOG base directory plus `/firmware`. On a default install it is `/opt/fog/firmware`. The installer creates it.
+
+- The metadata and its signature refresh together when they are older than 24 hours.
+- A refresh that fails is not tried again for 15 minutes. FOG serves the older copy while it waits.
+- A CAB file is downloaded once. FOG keeps it only when its SHA-256 matches the value that the host asks for. FOG does not keep a file over 512 MiB, and it downloads nothing when the free disk space is below the floor of the FOG software cache.
+- FOG writes a line to its log for each file that it could not download or keep. Blocked access to the LVFS shows there.
+
+The FOG server needs outbound HTTPS access to `cdn.fwupd.org` and `r2.fwupd.org`. If you set a proxy in the FOG settings, the downloads use it. The hosts need no access to either name.
+
+Only a host that has a Firmware Update task in progress can fetch from the cache. Any other request gets a 404.
+
+#### How FOG checks trust
+
+FOS checks the files, not the FOG server.
+
+- FOS checks the LVFS PKCS#7 signature of the metadata with `jcat-tool`. If no LVFS signature verifies, FOS installs nothing.
+- FOS checks the SHA-256 of each CAB file against the signed metadata before it installs. If the check fails, FOS does not install the update.
+
+#### After the update
+
+FOS scans the host again and sends the inventory. The **Firmware** tab of the host then shows the new versions. A device that needs a reboot to finish shows as pending reboot in the task output on the host console. The tab has no column for it. See [[1.6/management/web/hosts#Firmware tab|Firmware tab]].
+
+To see what a host has before you update it, run the Firmware Inventory task. See [[management/web/tasks#Firmware Inventory|Firmware Inventory]].
+
+#### Permission
+
+A role grants this task as `tasktype.30`. See [[management/web/roles|Roles]].
 
 ### File Recovery
 
