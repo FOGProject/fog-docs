@@ -470,6 +470,9 @@ find a later change. If you do not trust the copy, capture the image again.
 
 A new capture records its manifest itself. No click is needed.
 
+A scheduled full re-read (`IMAGEVERIFYSCHEDULE`) never records a baseline. Only
+a **Verify Image** click does.
+
 ### Deploy policy
 
 The `IMAGEVERIFYDEPLOYPOLICY` setting decides what a deploy does when the copy
@@ -580,6 +583,13 @@ The API derives it: a verified or failed row whose `generation` differs from
 
 The replicator uses the same hashes to compare image files. See
 [[management/web/storage-sync#How the replicator compares files|Storage Sync]].
+
+The replicator does not copy an image from a node whose copy shows **Failed**
+for the current capture. Without this rule, a damaged master would overwrite
+every good replica. The FOGSyncReplicator log shows "the copy on this node
+failed verification; it is not replicated until it verifies". Fix or capture
+the master copy again, then click **Verify Image**. Replication starts again when
+the master verifies.
 
 ## Deleting an Image object (1.6)
 
