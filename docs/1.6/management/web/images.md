@@ -611,6 +611,68 @@ FOG never repairs a master copy from a replica. If the master shows **Failed**,
 capture the image again, or replace the master files by hand. Then click
 **Verify Image**.
 
+### Chunk index
+
+>[!info]
+>Applies to FOG 1.6 and later. On `dev-branch` now; in stable with the next
+>release. A FOG server from before this change has no `IMAGECHUNKINDEX`
+>setting and builds no index.
+
+The chunk index lists the chunks of each stored image file. A later FOG
+release will use it to replicate only the chunks that a node does not have.
+Today the index changes nothing about capture, deploy, multicast or
+replication. It also changes nothing about the image size or the verify
+manifest.
+
+The `IMAGECHUNKINDEX` setting turns the index on. The default is 0 (off). The
+setting is in **FOG Configuration → FOG Settings**, in the **Image
+Verification** category. It is a checkbox. FOG adds the setting in schema step
+532.
+
+With the setting on:
+
+- The FOGImageVerify service of each storage node builds the index in the
+  background. The service builds it after the hourly verification pass.
+- An image gets an index only when its copy on that node shows **Verified**
+  for the current capture. An image with a capture in the queue or running
+  gets no index.
+- Each service builds the index for one image at a time. The nodes of one
+  machine take turns.
+- The index runs as the storage account (`STORAGE_FTP_USERNAME`), never as
+  root. If FOG has no storage account, it builds no index and writes the log
+  line `Chunk index skipped: no storage account`.
+- FOG builds the index again when the size or the time stamp of a file
+  changes. An unchanged file keeps its index.
+- If the index of an image fails, the service tries the next image first. It
+  tries the failed image again when the node has nothing else to index.
+- An image folder that is a link to another place gets no index. The log says
+  `Chunk index skipped an image folder that resolves elsewhere`.
+
+The index is in `<ftppath>/.chunks/index/<image path>/<file>.idx`, where
+`<ftppath>` is the image folder of the storage node. It has one `.idx` file for
+each image file. It uses about 1.4 MB for each GB of image.
+
+The first line of an `.idx` file is a JSON header with the file name, size,
+time stamp and SHA-256. Each other line holds the offset, the length and the
+SHA-256 of one chunk. FOG cuts the chunks by content, from 16 KiB to 256 KiB
+long. So a small change in an image file changes only a few chunks.
+
+>[!note]
+>`.chunks` is a reserved folder name. FOG refuses to save an image whose path
+>starts with `.chunks`. The message says that the path is reserved for the
+>chunk index.
+
+The FOGImageVerify log (`fogimageverify.log`) shows the progress:
+
+| Log line | Meaning |
+|---|---|
+| `Chunk index started for …` | A child process starts to build the index of an image. |
+| `Chunk index done for …` | The child ends with no error. |
+| `Chunk index failed for image … on node …` | The child ends with an error. The line gives the exit code. |
+
+To turn the index off, clear the setting. FOG keeps the `.idx` files that
+exist. It does not read them yet, so you can delete the `.chunks` folder.
+
 ### Audit events
 
 The audit log records these events for an image. The verification service
