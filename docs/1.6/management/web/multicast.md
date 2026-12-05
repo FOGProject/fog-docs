@@ -58,6 +58,49 @@ only ever images the machine that made it.
 >`task.task` permission, the same permission needed to create tasking anywhere
 >else. See [Roles & Permissions](roles.md).
 
+### Split slow hosts into their own session
+
+Every host in a multicast session writes at the speed of the slowest host. A
+few slow hosts can hold up a whole room. When you start a multicast deploy from
+a group, or from hosts selected in the host list, FOG checks the speed history
+of the hosts first.
+
+A host is **slow** in two cases:
+
+- Its rate is below half the rate of the fastest host in the deploy.
+- Its latest [[disk-health-check|disk health check]] says **Failing**.
+
+The rate of a host is the median of its recent unicast deploys, from up to its
+last 20 deploys. FOG leaves out multicast deploys, because a multicast rate is
+the speed of the whole session. A host with no unicast deploy has no rate. It
+stays with the other hosts. A disk health result of **Unknown** never marks a
+host slow.
+
+When no host is slow, the deploy starts as before, with no question. When some
+hosts are slow, FOG shows the box **Some hosts would slow the multicast down**.
+The box lists each host, its rate, and a **Standard** or **Slow** choice. You
+can move a host to the other list. Then click one of two buttons:
+
+- **Split** starts two sessions. The hosts on **Slow** get a session of their
+  own. Its name is the task name with ` - slow` at the end.
+- **Keep one session** starts one session for every host, as before.
+
+For example, four hosts have rates of 6.0, 5.5, 5.8 and 2.4 GB/min. Half the
+fastest rate is 3.0 GB/min, so the 2.4 GB/min host is slow. **Split** gives it
+its own session, and the other three hosts finish at their own speed.
+
+When the hosts use two or more storage groups, FOG first asks to start one
+session for each group (see
+[One task for hosts at several sites](#one-task-for-hosts-at-several-sites)).
+It then checks the speed within each group. A session never mixes storage
+groups.
+
+>[!note]
+>A scheduled multicast and a task created through the API never show the box.
+>They start one session, as before. The speed history fills from deploys after
+>the server update to FOG 1.6 `dev-branch` of 2026-12-04 or later, so a new
+>install has no rates to compare yet.
+
 ## Joining a session
 
 A machine joins by selecting the multicast join option at the boot menu, logging
