@@ -26,6 +26,7 @@ tags:
 	-   Test Disk
 	-   Disk Surface Test
 	-   Disk Diagnostics *(FOG 1.6 and later)*
+	-   Firmware Inventory *(FOG 1.6 and later)*
 	-   Recover (File Recovery)
 	-   Hardware Inventory
 	-   Password Reset
@@ -307,6 +308,26 @@ FOS checks every physical disk. The member disks of a software RAID are included
 The task writes nothing to any disk. A failing disk is recorded, and the task still completes.
 
 The result shows on the **Disk Health** tab of the host. See [[1.6/management/web/hosts#Disk Health tab|Disk Health tab]] and [[disk-health-check|Disk Health Check Before Deploy]].
+
+### Firmware Inventory
+
+>[!info]
+>Applies to FOG 1.6 and later, with FOS Latest. An older FOS does not know this task. It stops with "Unknown mode" and stores nothing.
+
+This task lists the firmware in a host or in every host of a group. It is in the basic task list of a host and of a group.
+
+The host network-boots FOS. FOS runs fwupd (`fwupdtool get-devices`) and reports every device that has firmware. This includes the system firmware (BIOS), NVMe and SSD drives, and other devices that fwupd supports. The task completes after the report.
+
+The task does not flash anything. Updating firmware is not part of this task.
+
+The scan runs only for this task. It never runs during a deploy, a capture, a registration, or the normal Hardware Inventory task.
+
+Two cases store nothing:
+
+- A 32-bit (x86) FOS has no fwupd. The task completes and prints "this FOS build has no fwupdtool".
+- FOG does not store a device that fwupd reports with no name or ID.
+
+The result shows on the **Firmware** tab of the host. Each run replaces the previous list. See [[1.6/management/web/hosts#Firmware tab|Firmware tab]].
 
 ### File Recovery
 
