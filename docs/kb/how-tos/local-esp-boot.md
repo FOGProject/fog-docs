@@ -4,7 +4,9 @@ aliases:
     - Local ESP boot
     - Boot FOG from the ESP
     - fog-esp archive
-description: Copy one folder from the published fog-esp archive onto a machine's ESP and boot FOG without PXE, including what works in each Secure Boot state
+    - Boot FOG from a USB stick
+    - USB boot without PXE
+description: Copy one folder from the published fog-esp archive onto a machine's ESP or a USB stick and boot FOG without PXE, including what works in each Secure Boot state
 context_id: local-esp-boot
 tags:
     - how-to
@@ -70,6 +72,31 @@ private CA. Under Secure Boot they behave identically — see
 >
 >An earlier layout did chain, and it could re-enter itself and hang the firmware.
 >See [Why the shim's second stage is not the file you expect](#why-the-shims-second-stage-is-not-the-file-you-expect).
+
+## Boot from a USB stick
+
+Use this when you cannot change the DHCP server, or the machine has no PXE boot
+option. The stick boots iPXE, and iPXE gets an address from your normal DHCP
+server. The stick tells iPXE where the FOG server is.
+
+- Format the stick FAT32.
+- Create the folder `\EFI\BOOT\` on the stick.
+- Copy `fog-ipxe\fogipxe.efi` to `\EFI\BOOT\BOOTX64.EFI`. Use
+  `BOOTAA64.EFI` from the arm64 archive, or `BOOTIA32.EFI` from the i386 archive.
+- Copy `fog-ipxe\autoexec.ipxe` to `\EFI\BOOT\autoexec.ipxe`.
+- Edit `\EFI\BOOT\autoexec.ipxe` to name your FOG server. See
+  [When DHCP does not name the FOG server](#when-dhcp-does-not-name-the-fog-server).
+- Boot the machine from the stick. Secure Boot must be off, or FOG's certificate
+  must be in `db`. See [What works in which Secure Boot state](#what-works-in-which-secure-boot-state).
+
+`\EFI\BOOT\BOOTX64.EFI` is the file that UEFI firmware boots from removable media.
+So the stick needs no boot menu entry.
+
+>[!note] Legacy BIOS
+>The archives hold UEFI binaries only. For a legacy BIOS machine, write
+>`ipxe.usb` from the server's TFTP folder (`/tftpboot`) to the stick with `dd`.
+>Its boot script is compiled in, so you cannot edit it. Use the iPXE shell
+>instead, as the next section describes.
 
 ## What works in which Secure Boot state
 
@@ -289,6 +316,43 @@ If your switch runs STP or port power-save and the link is not up when iPXE firs
 asks for DHCP, uncomment the sleep at the top — or reinstall the server with
 `--boot-delay <seconds>`, which writes that line here and for netboot clients at
 the same time.
+
+### When DHCP does not name the FOG server
+
+The script gets the FOG server address from DHCP: option 66 (`next-server`), or
+a proxyDHCP answer. A DHCP server that you cannot change usually does not send
+it. Then one of two things happens:
+
+| What DHCP sends | What you see |
+| --- | --- |
+| No boot server | `Please enter tftp server:`. Type the FOG server IP and press Enter. |
+| Its own address as the boot server (many routers do this) | `Permission denied` or a timeout, then `Chainloading failed`. |
+
+To name the server permanently, edit the last line of `autoexec.ipxe`. Change
+this line:
+
+```
+chain tftp://${next-server}/default.ipxe || goto chainloadfailed
+```
+
+to this line, with your FOG server IP:
+
+```
+chain tftp://192.168.1.10/default.ipxe || goto chainloadfailed
+```
+
+For a single boot, use the iPXE shell. Press `s` at the `Chainloading failed`
+prompt, then type:
+
+```
+chain tftp://192.168.1.10/default.ipxe
+```
+
+The shell works on every iPXE binary, legacy BIOS ones included.
+
+To boot every machine on the network without a stick and without a change to your
+DHCP server, run proxyDHCP on the FOG server. See
+[[1.6/installation/network-setup/proxy-dhcp|ProxyDHCP with dnsmasq]].
 
 ## Custom CA versus Secure Boot
 
