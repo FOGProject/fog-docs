@@ -429,6 +429,7 @@ The log file is `/opt/fog/log/fogimageverify.log`. Find the settings in
 | Stale | The result is Verified or Failed, but for an older generation. The image was captured again after that check. |
 | Failed | A file is missing, has a different size, has a different checksum, or is not in the manifest. |
 | Unavailable | The service could not hash one or more files. They are unreadable or still being written. No result is better than a wrong one. |
+| Expired | The copy is Verified, but its bytes were last fully read more than `IMAGEVERIFYVALIDDAYS` days ago. The state shows in the warning color. See [Validity period](#validity-period). |
 
 ### See the results
 
@@ -441,6 +442,7 @@ storage node:
 | State | One of the states above. |
 | Generation | The generation that the node was checked at. |
 | Last Attempt, Last Success | The time of the last check, and of the last check that passed. |
+| Last Full Read | The time FOG last read every byte of the copy. See [Scheduled full re-read](#scheduled-full-re-read). |
 | Duration | How long the last check took, in seconds. |
 | Problems | For a Failed row: each file and its problem, **Missing**, **Size differs**, **Checksum differs**, or **Extra file**. The list shows the first 200 problems and says how many there are in all. |
 
@@ -482,7 +484,7 @@ Configuration → FOG Settings**, in the **Image Verification** category.
 
 A copy is verified when its state is **Verified** for the image's current
 generation. Every other state counts as not verified: Not Verified, Pending,
-Stale, Failed, and Unavailable.
+Stale, Failed, Unavailable, and Expired.
 
 Under **Require Verified**:
 
@@ -511,11 +513,65 @@ FOS needs no change. The check runs on the server before FOS is given a node.
 The refusal text is in
 [[kb/troubleshooting/deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]].
 
+### Scheduled full re-read
+
+>[!info]
+>Applies to FOG 1.6 and later. On `dev-branch` now; in stable with the next
+>release.
+
+The hourly pass reuses a stored hash when the size and the time stamps of a
+file do not change. Only a full re-read of every byte can find silent disk
+corruption. The `IMAGEVERIFYSCHEDULE` setting runs that re-read on a schedule.
+
+All the settings in this section are in **FOG Configuration → FOG Settings**,
+in the **Image Verification** category. Every default leaves the behavior
+unchanged.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `IMAGEVERIFYSCHEDULE` | Empty (off) | A cron time with 5 fields. For example, `0 2 * * 0` is Sunday at 02:00. |
+| `IMAGEVERIFYVALIDDAYS` | 0 (no limit) | The age in days after which a full read expires. |
+| `IMAGEVERIFYMAXJOBS` | 0 (no limit) | The most verifications that run at the same time on all storage nodes. |
+| `IMAGEVERIFYREADLIMIT` | 0 (no limit) | The read speed of each verification, in MB/s. |
+
+At the scheduled time, the FOGImageVerify service of each storage node marks
+every copy that it holds for a full re-read. Note these points:
+
+- The state of a copy does not change while the re-read waits or runs. Deploys
+  continue.
+- A **Verify Image** click from an administrator runs before scheduled work.
+- If the service is busy at the scheduled minute, it starts the scheduled check
+  when it is next free. It does this within 7 days.
+- FOG refuses an invalid value when you save the setting.
+
+### Validity period
+
+The `IMAGEVERIFYVALIDDAYS` setting limits the age of a full read. A copy whose
+bytes were last fully read more than that many days ago shows **Expired**.
+
+- Under **Require Verified**, FOG does not use an Expired copy for a deploy.
+- Under **Warn**, FOG writes the log line for an Expired copy.
+- Set the value longer than the interval of `IMAGEVERIFYSCHEDULE`. A shorter
+  value expires a copy before the next scheduled read.
+
+The **Last Full Read** column of the **Integrity** tab shows the age. After an
+upgrade, a copy has no read time until the next hourly pass records one. While
+`IMAGEVERIFYVALIDDAYS` is above 0, such a copy shows **Expired** until then.
+
+### Limit the load
+
+- `IMAGEVERIFYMAXJOBS` sets the most verifications that run at the same time
+  across all storage nodes. For example, set it to 1 to stop every node that
+  reads from a shared NAS from reading at 02:00 together. Each service already
+  verifies one image at a time.
+- `IMAGEVERIFYREADLIMIT` sets the read speed of each verification, in MB/s. It
+  applies to image verification only. It does not apply to replication.
+
 ### The API
 
 | Route | What it does | Permission |
 |---|---|---|
-| `GET /image/{id}/integrity` | Returns one row for each storage node of the image. | `image.view` |
+| `GET /image/{id}/integrity` | Returns one row for each storage node of the image. Each row has `readAt`, the time of the last full read. The `state` can be `expired`. | `image.view` |
 | `POST /image/{id}/verify` | Asks the FOGImageVerify service on every enabled storage node to verify the image. It answers 202. The rows show the nodes as pending. | `image.edit` |
 
 Each route answers 404 for an image that does not exist. Stale is not stored.

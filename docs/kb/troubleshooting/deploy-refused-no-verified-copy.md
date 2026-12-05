@@ -43,6 +43,9 @@ The usual reasons:
   capture yet. Their old result is **Stale**.
 - A node's copy is **Failed** or **Unavailable**.
 - The FOGImageVerify service does not run on the node.
+- `IMAGEVERIFYVALIDDAYS` is set, and the copy is **Expired**. FOG refuses an
+  Expired copy under **Require Verified**. Click **Verify Image**, or wait for
+  the time in `IMAGEVERIFYSCHEDULE`.
 
 ## Fix
 

@@ -474,6 +474,7 @@ The badge in the list is the number of nodes in the group. The summary shows:
 | Snapins | The snapins assigned to the group. |
 | Imaging Runs, Last 30 Days | The imaging runs served by any node in the group on each day, by kind: Deploy, Capture, Multicast and Other. Hover over a bar to see the date and the counts. |
 | Nodes | Each node: its role (Master or Member), whether it is enabled, its load, and its free disk space. Load is the used slots plus the queued slots, out of **Max Clients**. Click a node name to open the node's edit page. |
+| Integrity (in the Nodes table) | The count of the group's images for each integrity state on that node, for example "12 Verified · 1 Failed". A state with a count of zero is left out. |
 
 ### Storage Nodes Overview
 
@@ -489,7 +490,7 @@ node's used slots, the same number as **Active Now**. The summary shows:
 | Imaging Runs, Last 30 Days | The imaging runs this node served on each day, by kind. |
 | Disk Use | The free and total space of the node's image store. |
 | FOG Version | The FOG version the node reports. |
-| Images in the Storage Group | The images assigned to the node's group, with their size on the server. |
+| Images in the Storage Group | The images assigned to the node's group, with their size on the server. The table has an **Integrity** column. It shows one badge for each image, for this node. Click the badge to open the **Integrity** tab of the image. A disabled image shows "—". |
 
 The page reads **Disk Use** and **FOG Version** from the node itself, once each
 time you select the node. **FOG Version** can show two other values:
@@ -499,6 +500,13 @@ time you select the node. **FOG Version** can show two other values:
     Turn on **Graph Enabled** for the node to see its version here.
 -   `Unavailable`: the request to the node failed. Check that the node is up
     and that the FOG server can reach it.
+
+### Integrity on the overview pages
+
+A user with view access to storage nodes or storage groups sees the integrity
+states and counts. The user does not see the failure details. Those are on the
+**Integrity** tab of the image. See
+[[1.6/management/web/images#Integrity verification|Integrity verification]].
 
 ### Imaging runs before the upgrade
 
