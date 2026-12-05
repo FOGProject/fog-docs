@@ -388,6 +388,8 @@ FOS checks the files, not the FOG server.
 - FOS checks the LVFS PKCS#7 signature of the metadata with `jcat-tool`. If no LVFS signature verifies, FOS installs nothing.
 - FOS checks the SHA-256 of each CAB file against the signed metadata before it installs. If the check fails, FOS does not install the update.
 
+If FOS prints "No firmware updates: no LVFS signature on the metadata verified", see [[kb/troubleshooting/firmware-update-no-lvfs-signature-verified|Firmware Update Refused - No LVFS Signature Verified]].
+
 #### After the update
 
 FOS scans the host again and sends the inventory. The **Firmware** tab of the host then shows the new versions. A device that needs a reboot to finish shows as pending reboot in the task output on the host console. The tab has no column for it. See [[1.6/management/web/hosts#Firmware tab|Firmware tab]].
