@@ -1,0 +1,61 @@
+---
+title: Deploy Refused — No Verified Copy
+aliases:
+    - no verified copy on any node
+    - policy Require Verified
+    - Deploy Refused No Verified Copy
+description: Why FOG refuses a deploy with "has no verified copy" or "is not verified" when the deploy policy is Require Verified
+context_id: deploy-refused-no-verified-copy
+tags:
+    - troubleshooting
+    - images
+    - storage
+    - deploy
+---
+
+# Deploy Refused — No Verified Copy
+
+## Symptom
+
+FOG refuses a deploy. The message is one of these:
+
+```
+Image <image> has no verified copy on any node in storage group <group> (policy Require Verified)
+Image <image> has no verified copy on any storage node (policy Require Verified)
+Image <image> on node <node> is not verified (<state>); the deploy is refused (policy Require Verified)
+Image <image> on master node <node> is not verified (<state>); the multicast session is refused (policy Require Verified)
+```
+
+The message shows when you create the task, on the client's screen at boot,
+or in the multicast log.
+
+## Cause
+
+The setting `IMAGEVERIFYDEPLOYPOLICY` is `require`. FOG then deploys only
+from a storage node whose copy of the image is **Verified** for the image's
+current generation. No node that the deploy can use has such a copy.
+
+The usual reasons:
+
+- The image was captured before image verification existed, and nobody
+  clicked **Verify Image**. Its nodes are **Not Verified**.
+- The image was captured again, and the nodes have not checked the new
+  capture yet. Their old result is **Stale**.
+- A node's copy is **Failed** or **Unavailable**.
+- The FOGImageVerify service does not run on the node.
+
+## Fix
+
+- Open the image and click the **Integrity** tab. Find the state of each node.
+- For an image captured before this feature, click **Verify Image** on a copy
+  you trust. See
+  [[1.6/management/web/images#An image captured before this feature|An image captured before this feature]].
+- For a **Stale** or **Pending** node, wait for the node to check the image,
+  or click **Verify Image**.
+- For a **Failed** node, let replication copy the image again, then verify it.
+- On a node that never answers, check the service:
+  `systemctl status FOGImageVerify`.
+- To deploy without the check, set `IMAGEVERIFYDEPLOYPOLICY` to `warn` or
+  `off` in **FOG Configuration → FOG Settings**.
+
+See [[1.6/management/web/images#Deploy policy|Deploy policy]].
