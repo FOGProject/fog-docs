@@ -97,9 +97,40 @@ groups.
 
 >[!note]
 >A scheduled multicast and a task created through the API never show the box.
->They start one session, as before. The speed history fills from deploys after
+>They start one session, as before, unless the group splits slow hosts
+>automatically (see below). The speed history fills from deploys after
 >the server update to FOG 1.6 `dev-branch` of 2026-12-04 or later, so a new
 >install has no rates to compare yet.
+
+#### Split slow hosts automatically
+
+A group can split its slow hosts without asking. The setting is off by default.
+To turn it on, open the group, go to the **General** tab, and tick **Split slow
+hosts automatically**. Then click **Update**.
+
+When the setting is on, a multicast deploy of that group does not show the
+**Some hosts would slow the multicast down** box. FOG uses the same rule as
+above to find the slow hosts. It puts them in a session of their own, as
+**Split** does. The task name of that session ends with ` - slow`.
+
+- **Instant deploy from the group's Tasks menu.** The deploy page confirms the
+  split: *Slow hosts were split into their own session automatically: X of Y
+  hosts.* X is the number of slow hosts. Y is the number of hosts in the
+  deploy.
+- **Scheduled deploy.** The Task Scheduler splits the hosts when the task runs.
+  It writes *Slow hosts split into their own session* to its log, with the
+  group name and the number of slow hosts.
+
+A group with only slow hosts, or only standard hosts, keeps one session. When
+the hosts use two or more storage groups, FOG checks each storage group on its
+own, as above.
+
+When the setting is off, nothing changes. An instant deploy from the UI still
+shows the box, and a scheduled deploy still starts one session.
+
+>[!note]
+>A multicast task that you create through the API ignores this setting. It
+>starts one session, as before, whether the setting is on or off.
 
 ## Joining a session
 

@@ -236,9 +236,12 @@ there is no second step, and no button to press afterwards.
 
 ## The rest of the group page
 
-- **General** — the group's own name, description, *Group Order* and
-  *Expected Hosts*. That is all it holds now; everything else that used to be
-  on this card is in the table above.
+- **General** — the group's own name, description, *Group Order*,
+  *Expected Hosts* and *Split slow hosts automatically*. Everything else that
+  used to be on this card is in the table above. *Split slow hosts
+  automatically* is off by default. When it is on, a multicast deploy of the
+  group puts the slow hosts in a session of their own without asking. See
+  [[1.6/management/web/multicast#Split slow hosts automatically|Split slow hosts automatically]].
 - **Overview** (button on the card at the top) — opens **Groups** →
   **Overview** with this group selected. See [[#Groups Overview]].
 - **Tasks** — deploy, capture, multicast, wake, and the rest, run across every
