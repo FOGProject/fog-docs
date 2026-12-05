@@ -501,9 +501,9 @@ The **Firmware** tab of a host lists the firmware that FOS found on the host. It
 | GUIDs | The fwupd GUIDs of the device. |
 | Last seen | When FOG last stored the row. |
 
-Each run of the Firmware Inventory task replaces the previous list. A host that FOG never scanned shows: "No firmware inventory yet. Run the Firmware Inventory task. It needs FOS from Latest."
+Each run of the Firmware Inventory task or the Firmware Update task replaces the previous list. After an update, the list shows the new versions. A host that FOG never scanned shows: "No firmware inventory yet. Run the Firmware Inventory task. It needs FOS from Latest."
 
-To scan a host, use the Firmware Inventory task. See [[management/web/tasks#Firmware Inventory|Task Management]].
+To scan a host, use the Firmware Inventory task. See [[management/web/tasks#Firmware Inventory|Task Management]]. To install the updates that fwupd offers, use the Firmware Update task. See [[management/web/tasks#Firmware Update|Task Management]].
 
 ### Editing many hosts at once
 
