@@ -329,6 +329,11 @@ the whole file.
   time with the FTP `MDTM` command.
 - If the checksums are equal, the log says `No need to sync`.
 - If they differ, the service deletes the target file and copies it again.
+- The service does not copy an image from a master whose copy shows
+  **Failed** for the current capture. A damaged master would otherwise
+  overwrite every good replica. The log says `the copy on this node failed
+  verification; it is not replicated until it verifies`. Fix or capture the
+  master copy again, then click **Verify Image**.
 - If the target node has no current checksum yet, the file is **not yet
   confirmed**. The service does not copy the file again, and it does not call
   the file equal. The item is not `All files synced for this item`. The log
