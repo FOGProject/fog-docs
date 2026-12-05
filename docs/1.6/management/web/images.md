@@ -598,11 +598,35 @@ With the setting on:
   **Verified** result. A **Verify Image** click still records the real result.
 - After 3 attempts at the same capture, the replicator stops repairing that
   node. The log says `repair stopped after 3 attempts`. The copy then shows
-  **Failed**. Check the disk of that node.
+  **Failed**. Check the disk of that node. A transfer that stops part way on
+  every cycle also counts: each Failed result is one attempt.
+- When a capture finishes, the new capture on the capture node is queued for
+  verification at once. It does not wait for the next scheduled pass, so the
+  image starts to replicate as soon as it verifies.
 
 FOG never repairs a master copy from a replica. If the master shows **Failed**,
 capture the image again, or replace the master files by hand. Then click
 **Verify Image**.
+
+### Audit events
+
+The audit log records these events for an image. The verification service
+and the replicator write their rows as `(system)`.
+
+| Event | When |
+|---|---|
+| `image.verify.requested` | A user clicks **Verify Image**, or calls `POST /image/{id}/verify`. |
+| `image.verify.failed` | A copy on a storage node changes to **Failed**. |
+| `image.baseline.created` | FOG builds the manifest of a new capture. |
+| `image.repair.started` | The replicator starts to repair a copy (`IMAGEVERIFYREPAIR` on). |
+| `image.repair.succeeded` | A repaired copy verifies. |
+| `image.repair.failed` | A copy is still **Failed** after 3 repair attempts. |
+| `image.repair.nosource` | The replicator does not copy an image because the master copy is **Failed**, or because it has stayed unverified for one full verification interval (`IMAGEVERIFYSLEEPTIME`). |
+
+Each event is written once for each condition, not on every cycle. A new
+capture that waits for its first verification writes no
+`image.repair.nosource` row. If the FOGImageVerify service is stopped on the
+master, the row is written after one interval.
 
 ### The API
 
