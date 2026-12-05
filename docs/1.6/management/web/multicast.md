@@ -67,7 +67,9 @@ of the hosts first.
 
 A host is **slow** in two cases:
 
-- Its rate is below half the rate of the fastest host in the deploy.
+- FOG predicts that a split makes the hosts finish sooner, and the host falls
+  on the slow side of that split. See
+  [How FOG decides a split pays](#how-fog-decides-a-split-pays).
 - Its latest [[disk-health-check|disk health check]] says **Failing**.
 
 The rate of a host is the median of its recent unicast deploys, from up to its
@@ -85,9 +87,71 @@ can move a host to the other list. Then click one of two buttons:
   own. Its name is the task name with ` - slow` at the end.
 - **Keep one session** starts one session for every host, as before.
 
-For example, four hosts have rates of 6.0, 5.5, 5.8 and 2.4 GB/min. Half the
-fastest rate is 3.0 GB/min, so the 2.4 GB/min host is slow. **Split** gives it
-its own session, and the other three hosts finish at their own speed.
+For example, four hosts have rates of 6.0, 5.5, 5.8 and 2.4 GB/min, and the
+image is 20 GiB. FOG predicts that a split lets the three fast hosts finish
+much sooner on average, so the 2.4 GB/min host is slow. **Split** gives it its
+own session, and the other three hosts finish at their own speed.
+
+#### How FOG decides a split pays
+
+>[!info]
+>Applies to FOG 1.6 `dev-branch` of 2026-12-05 and later. Before that, FOG
+>marked a host slow when its rate was below half the rate of the fastest host.
+>That rule split some deploys that gained almost nothing, and it did not split
+>some deploys that gained a lot.
+
+FOG predicts how long the deploy takes with one session, and with two sessions.
+It suggests a split only when both of these are true:
+
+- The average host finishes at least 20% sooner with the split.
+- The last host finishes no more than 50% later than it does with one session.
+
+The prediction uses these inputs:
+
+- **The rate of each host.** This is the median of its recent unicast deploys.
+  FOG multiplies it by 0.88 when the host is limited by its network link. FOG
+  multiplies it by 0.42 when the host is limited by its disk. A host is limited
+  by its disk when its median rate is below 70% of its known link speed. A host
+  with no known link speed counts as limited by its link.
+- **The size of the image.** FOG adds the sizes of the image partitions. When
+  the size is 0 or unknown, FOG uses 1 GiB.
+- **The start cost of a session.** FOG adds 60 seconds for each session.
+
+A session moves at the speed of its slowest host. So the predicted time of a
+session is 60 seconds plus the image size divided by the lowest predicted rate
+among its hosts. FOG tests each place to cut the list of hosts, fastest first.
+It picks the cut with the lowest average finish time that meets both limits
+above.
+
+A host with a **Failing** disk health result is always slow, and it takes no
+part in the test. A host with no unicast deploy is always standard, and it
+takes no part in the test. A host with a median rate of 0 counts as having no
+deploy history, so it is standard.
+
+For example, the image is 20 GiB. Hosts A and B use their link at 6.0 GB/min.
+Host C is limited by its disk at 2.4 GB/min on a 1000 Mbit/s link. With one
+session, all three hosts finish in about 22 minutes. With a split, A and B
+finish in about 5 minutes, and C finishes in about 22 minutes. The average
+finish time falls by about 51%, so FOG suggests the split. With a 1 GiB image,
+the 60-second start cost of the second session takes most of the gain. Hosts
+at 6.0 and 2.9 GB/min then save only 7.7%, so FOG keeps one session.
+
+The 50% limit on the last host does not change a result today. The two
+sessions do not compete for bandwidth in the prediction, so the slow session
+takes the same time as one session for all hosts.
+
+The box **Some hosts would slow the multicast down** shows the prediction under
+the host lists, for example: *Predicted: hosts finish on average in 11 min
+instead of 23 min; the last host in 23 min.* When the hosts use two or more
+storage groups, each line starts with the name of the storage group. A group
+with no prediction has no line.
+
+Every multicast session that a group deploy creates also stores its predicted
+time. This holds when you choose **Keep one session**, and when the group
+splits slow hosts automatically. The session page shows it (see
+[See the clients of a session](#see-the-clients-of-a-session)). A session with
+no host that has deploy history has no predicted time. **Retry incomplete
+hosts** and the other ways to start a multicast do not store one.
 
 When the hosts use two or more storage groups, FOG first asks to start one
 session for each group (see
@@ -315,7 +379,11 @@ The tiles at the top count the hosts in the session:
 | Failed | The hosts that stopped with an error. The tile turns red when this count is more than 0. |
 
 The session card shows the image, the start time, the maximum wait, the port,
-the interface, and whether the hosts shut down after the deploy.
+the interface, and whether the hosts shut down after the deploy. It also shows
+a **Predicted** row after **Started**, in minutes, when FOG stored a predicted
+time for the session (see
+[How FOG decides a split pays](#how-fog-decides-a-split-pays)). The row does
+not refresh, because the value never changes.
 
 The progress bar shows the progress of the whole session. All hosts receive one
 stream, so the session moves at the speed of its slowest host. The bar shows
