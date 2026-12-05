@@ -570,6 +570,40 @@ upgrade, a copy has no read time until the next hourly pass records one. While
 - `IMAGEVERIFYREADLIMIT` sets the read speed of each verification, in MB/s. It
   applies to image verification only. It does not apply to replication.
 
+### Repair from a verified copy
+
+>[!info]
+>Applies to FOG 1.6 and later. On `dev-branch` now; in stable with the next
+>release.
+
+The replicator already repairs a replica. It deletes a file whose checksum
+differs from the master and copies it again. It copies only those files. The
+`IMAGEVERIFYREPAIR` setting makes that repair safe. The default is 0 (off),
+which leaves the behavior unchanged. The setting is in **FOG Configuration →
+FOG Settings**, in the **Image Verification** category.
+
+With the setting on:
+
+- An image replicates only from a master whose copy shows **Verified**. A copy
+  that is Pending, Stale, Expired, Failed, Unavailable or never verified does
+  not replicate. This includes an image captured before this feature. Click
+  **Verify Image** on it first.
+- An image with a capture in the queue or running does not replicate.
+- A storage node with a deploy of the image that is checked in or running gets
+  no files until the deploy ends.
+- Before the replicator deletes a file on a node, the copy on that node shows
+  **Pending**. Under **Require Verified**, FOG does not deploy from it until it
+  verifies again.
+- While the copy is repaired, the verification service records only a
+  **Verified** result. A **Verify Image** click still records the real result.
+- After 3 attempts at the same capture, the replicator stops repairing that
+  node. The log says `repair stopped after 3 attempts`. The copy then shows
+  **Failed**. Check the disk of that node.
+
+FOG never repairs a master copy from a replica. If the master shows **Failed**,
+capture the image again, or replace the master files by hand. Then click
+**Verify Image**.
+
 ### The API
 
 | Route | What it does | Permission |
