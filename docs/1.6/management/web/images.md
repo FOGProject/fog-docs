@@ -500,6 +500,11 @@ Under **Require Verified**:
   verified copy is in place. It does not hold a place in the node's queue
   while it waits.
 - A capture is never checked.
+- The Capone plugin offers an image only from a node with a verified copy. An
+  image with no verified copy in its storage group is left out of the Capone
+  image list. This needs the Capone plugin from the fog-plugins release that
+  carries this change. An older Capone plugin hands FOS a node without the
+  check.
 
 FOS needs no change. The check runs on the server before FOS is given a node.
 
