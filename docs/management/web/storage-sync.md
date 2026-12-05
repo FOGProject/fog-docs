@@ -392,6 +392,77 @@ fi
 Keep `site-b-drivers.sh` in the central folder too, so that every node has it.
 Or do not add that group, and the group keeps its own scripts.
 
+## Overview
+
+> [!important]
+> **This is new in FOG 1.6 dev-branch.**
+
+**Storage Sync → Overview** shows what the service did with each sync item
+and each snapin on each storage node, at its last pass. Images are not on
+this page. The **Images** overview and the image's **Integrity** tab show
+the image copies.
+
+The list on the left holds every sync item, then every snapin. You see the
+snapins only if you can view snapins. A badge on an item counts its nodes
+with a problem: red when a node is **Failed** or **Offline**, yellow when a
+node only **Refused** the item. An item that is in sync on every node has no
+badge.
+
+Click an item to see its nodes on the right:
+
+- **Last service cycle**: when the master node last finished a pass.
+- **Nodes in Sync**: the nodes in sync, out of the nodes that the item goes
+  to.
+- **Problems**: the nodes that are **Failed**, **Offline** or **Refused**.
+- **Last Copy**: when a node last became **In sync**.
+- A table with one row for each node: its storage group, its role, its
+  state, when the service last checked it, and the message.
+
+The service writes a state only when it decides something for a node:
+
+| State | Meaning |
+|---|---|
+| In sync | Every file on the node matches the master. |
+| Copy started *time* | The service started a copy. It does not wait for the copy to end. An old time means a copy that does not finish. Read the node's transfer log. |
+| Copy already running | A copy from an earlier pass is still running. |
+| Waiting for a hash check | Some files on the node are not yet confirmed by a full hash. See [How the replicator compares files](#how-the-replicator-compares-files). This is not a problem. |
+| Offline | The node does not answer. |
+| Failed | The FTP login was rejected, the node cannot be reached, a path cannot be reached, or the copy could not start. The message gives the reason. |
+| Refused | The replicator refused the item or the node. See [Refused sync paths](#refused-sync-paths). |
+| Not checked yet | The service has not decided anything for this node yet. |
+
+An item that is disabled, or not set to replicate, shows one line: Storage
+Sync does not copy it.
+
+Two filters at the top of the list narrow the list, the table and the
+counts: **Storage Group** and **Storage Node**. Pick a node, and the group
+filter changes to the node's group. The page address keeps the item and the
+filters, so you can share a link to the same view.
+
+The page reads the state again every 10 minutes. The service changes it only
+once each pass, so a faster refresh shows nothing new.
+
+You need `syncpath.view` to open the page.
+
+### Storage nodes need a database grant
+
+A storage node's services sign in to the main database as the `fogstorage`
+account. The service on a node writes its states there. The installer gives
+that account INSERT and UPDATE on the `syncStates` table. It also adds
+`imageVerifications` and `fileHashes`, which **FOGImageVerify** on a storage
+node writes.
+
+The installer on the main server adds the grant. It needs the database root
+account. If root needs a password, the installer does not stop to ask. It
+shows `Incomplete` and prints the GRANT lines to run, for example:
+
+```sql
+GRANT INSERT,UPDATE ON fog.syncStates TO 'fogstorage'@'%';
+```
+
+Until the grant is in place, the nodes of a group whose master is a storage
+node show **Not checked yet**.
+
 ## Settings
 
 Three switches decide what the service copies. An item copies only when all
