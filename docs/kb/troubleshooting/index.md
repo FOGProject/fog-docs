@@ -32,6 +32,7 @@ or github issues to report the problem and get help.
 - [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]] — FOG 1.6 and later
 - [[database-schema-update|Database Schema Updates]] — differs between FOG 1.5 and 1.6
 - [[primary-mac-address-issues|Primary Mac Address Issues]] — differs between FOG 1.5 and 1.6
+- [[import-storage-group-not-found|Imported Snapin Is Not Replicated — Storage Group Not Found]]
 - [[software-installs-and-uninstalls-repeatedly|Software Installs and Uninstalls on Every Check]] — FOG 1.6 and later
 - [[winget-cached-install-fails-0x8a150004|Cached WinGet Install Fails with 0x8A150004]] — fixed in FOG 1.6 dev-branch builds after 2026-12-02
 - [[failed-install-leaves-no-status-row|A Failed Install Leaves No Status Row]] — fixed in FOG 1.6 dev-branch builds after 2026-12-01

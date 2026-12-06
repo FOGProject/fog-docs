@@ -313,6 +313,11 @@ only **unescaped** delimiters split the cell. Labels (`groups`, `printers`,
   that doesn't exist on this server), the row **still imports**; only that one
   association is skipped and a warning is reported. The import result shows
   *"Import Succeeded With Warnings"* in that case.
+- **An image or snapin always gets a storage group.** Storage groups belong
+  to one server. When no `storagegroups` value resolves, the import gives the
+  item this server's lowest storage group as its primary group, and the row
+  warns with the group name. See
+  [[import-storage-group-not-found|Imported Snapin Is Not Replicated]].
 - **Export emits names**, not ids, for portability.
 
 ### Supported labels per class
