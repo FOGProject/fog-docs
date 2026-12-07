@@ -29,7 +29,8 @@ WARNING: schema step 494 in this database was applied from different code than s
 WARNING: schema step 496 is recorded in this database, but this code has only 495 steps. The database ran newer or unmerged code.
 ```
 
-`fog_schema_update_error.log` in the web root and the PHP error log hold the
+`fog_schema_update_error.log` in the `web` folder of the FOG log directory
+(usually `/opt/fog/log/web/`; the web root in older builds) and the PHP error log hold the
 same message without the `WARNING:` start, for example `Schema step 494 in
 this database was applied from different code than step 494 here.` That text
 is in the server's language. While a schema update is pending, an administrator
