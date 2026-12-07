@@ -458,9 +458,8 @@ error.
 
 ### Which FOS versions use it
 
->[!warning]
->No FOS release asks for HTTPS yet. Until a FOS release that supports it is on
->Latest, a deploy uses NFS even when this box is checked.
+FOS 20261207-184727 and later ask for HTTPS. That release is on Latest. Update
+the server's FOS kernel and init to Latest to use it.
 
 An older FOS never asks for HTTPS. It deploys over NFS with no error.
 

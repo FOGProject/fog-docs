@@ -92,4 +92,5 @@ Uncheck **Serve images over HTTPS** on the node. The next deploy uses NFS.
 
 ## Availability
 
-On `dev-branch` now; in stable with the next release.
+The server side is on `dev-branch` now; in stable with the next release. The
+FOS side is in FOS 20261207-184727 and later, which is on Latest.
