@@ -78,9 +78,21 @@ escape such as `\A`, `\z` or `\p`, a POSIX class such as `[[:alpha:]]`, and an
 inline flag such as `(?i)`. See
 [[password-does-not-meet-the-requirements|Password "Does not meet the requirements."]].
 
->[!note] The User page checks these rules
->FOG checks the rules when you set a password on the User page. A password
->set through the API is not checked against them.
+>[!note] The server checks these rules
+>FOG checks the rules on the server for every password a person sets. This
+>covers the add form, the **Password** tab, the API (create, edit and bulk
+>edit), and an import that gives a typed password. The API answers a refused
+>password with HTTP 400 and the same message the User page shows.
+>
+>FOG does not check a password that it generates, such as the random
+>password of an API-only account. It does not check an imported password
+>hash, because the password inside a hash cannot be read.
+>
+>The API also refuses a `FOG_USER_VALIDPASSCHARS` value that FOG Settings
+>refuses.
+>
+>Before this change (`dev-branch`, 2026-12-07), only the User page in the
+>browser checked the rules.
 
 ## Accounts that sign in through a directory
 
