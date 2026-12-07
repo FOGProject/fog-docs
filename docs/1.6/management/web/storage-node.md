@@ -467,8 +467,10 @@ An older FOS never asks for HTTPS. It deploys over NFS with no error.
 ### The TLS pin
 
 The TLS pin is the fingerprint of the node's web certificate key. FOS checks the
-node against it. Only the server writes the pin, when the node requests its
-certificate. The REST API refuses to set the pin. The CSV export leaves it out.
+node against it. The node's edit page shows the pin in the read-only **TLS
+Pin** field; the field is empty until the node has a pin. Only the server
+writes the pin, when the node requests its certificate. The REST API refuses
+to set the pin. The CSV export leaves it out.
 To give a node a pin, run the installer on the node again after you add the
 node to **Storage Management**.
 
