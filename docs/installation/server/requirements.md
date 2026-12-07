@@ -52,6 +52,25 @@ installation script:
 -   FTP
 -   NFS
 
+### X-Sendfile module on Apache
+
+>This section applies to FOG 1.6 and later.
+
+On Apache, the installer installs and enables the X-Sendfile module. The
+module lets PHP hand an image file to the web server, and the web server sends
+it. The package name depends on the distribution:
+
+| Distribution | Package |
+| --- | --- |
+| Debian, Ubuntu | `libapache2-mod-xsendfile` (the installer also runs `a2enmod xsendfile`) |
+| Red Hat family, Fedora | `mod_xsendfile` |
+| Mageia | `apache-mod_xsendfile` |
+
+Nginx needs no extra module. The installer sets it up to send the files itself.
+
+Arch Linux and Alpine have no package for the module. Apache without the
+module also keeps the old way of serving files. Nothing breaks in these cases.
+
 The LAMP setup can also be easily adjusted for a "WAMP (Windows Apache
 MySQL PHP) system" though will require a bit more knowledge of what
 packages to use and how to integrate with the FOG system.
