@@ -7,6 +7,7 @@ aliases:
     - DHCP Leases
     - Reservations
     - DHCP Scopes
+    - Network Topology
     - Routing and Relay
     - PXE Health
     - VLANs
@@ -14,7 +15,7 @@ aliases:
     - DNS Records
     - Network Settings
     - Network Profiles
-description: The Network menu in the web UI, with the Overview, Services, DHCP Leases, Reservations, DHCP Scopes, Routing and Relay, PXE Health, VLANs, DNS Names, DNS Records, Settings and Profiles pages for the DHCP, DNS and router advertisement services that FOG manages
+description: The Network menu in the web UI, with the Overview, Services, DHCP Leases, Reservations, DHCP Scopes, Network Topology, Routing and Relay, PXE Health, VLANs, DNS Names, DNS Records, Settings and Profiles pages for the DHCP, DNS and router advertisement services that FOG manages
 context_id: network-menu
 tags:
     - 1_6-changes
@@ -31,16 +32,16 @@ tags:
 >The Network menu is new in FOG 1.6.2. FOG 1.5 has no Network menu and no
 >equivalent.
 
-The **Network** menu holds twelve pages: **Overview**, **Services**, **DHCP Leases**,
-**Reservations**, **DHCP Scopes**, **Routing and Relay**, **PXE Health**, **VLANs**, **DNS Names**, **DNS Records**, **Settings** and **Profiles**. Earlier 1.6 builds had these pages under **FOG Configuration**.
+The **Network** menu holds thirteen pages: **Overview**, **Services**, **DHCP Leases**,
+**Reservations**, **DHCP Scopes**, **Network Topology**, **Routing and Relay**, **PXE Health**, **VLANs**, **DNS Names**, **DNS Records**, **Settings** and **Profiles**. Earlier 1.6 builds had these pages under **FOG Configuration**.
 The old links redirect to the new pages. The same permissions as before decide
 who can open them.
 
 ## Overview
 
 **Network → Overview** is the first page that opens when you click
-**Network**. It shows one card for each of the other eleven pages. Click a card
-to open that page. The page is read-only and needs the `settings.view`
+**Network**. It shows one card for each of eleven other pages. Click a card
+to open that page. **Network Topology** has no card. The page is read-only and needs the `settings.view`
 permission.
 
 Each card shows the main count of its page and one line of detail. A card also
@@ -371,7 +372,7 @@ has an IPv4 address, except the FOG interface.
 | Router | Optional. Inside the subnet and outside the range. |
 | DNS | Optional, 1 to 4 IPv4 addresses, comma separated. Empty sends the Primary network's DNS servers. |
 | Lease time | Optional, 300 to 2592000 seconds. Empty uses the Primary network's lease time. |
-| Registration profile | Optional. The [[management/web/registration-profiles#A profile for each network|registration profile]] for unregistered clients on this subnet. FOG then refuses that profile on other subnets. |
+| Registration profile | Optional. The [[management/web/registration-profiles#A profile for each network\|registration profile]] for unregistered clients on this subnet. FOG then refuses that profile on other subnets. |
 | Site storage nodes | Optional. The storage nodes that clients on this subnet deploy from. Empty uses every node whose address is in the subnet. See [[#Storage nodes for a scope]]. |
 
 ### Counts for each network
@@ -578,6 +579,109 @@ refused, and the earlier scope is kept.
 
 The next run of the installer reads `/opt/fog/.fogscopes`, so it keeps your
 scopes.
+
+## Network Topology
+
+>[!info] Applies to FOG 1.6.2 and later
+
+**Network → Network Topology** shows which switch and port each network
+adapter of each host is connected to. The data comes from the Network Discovery
+task. FOS listens for LLDP on each adapter and reports what it heard. See [[management/web/tasks#Network Discovery|Task Management]].
+One row is one network adapter of a host and the switch it heard on the most
+recent run.
+
+The page needs the `settings.view` permission. It shows only the hosts in your
+[[management/web/site-scoping|sites]]. A user who is not limited to sites sees
+every host. The filter lists and the export follow the same limit. A switch,
+VLAN or link speed that only hosts outside your sites use is not in the lists.
+The **Group** list shows only the groups your sites let you see.
+
+The network reports this data. FOG shows it and does not trust it. Do not use
+it to decide access.
+
+### The columns
+
+| Column | What it shows |
+|---|---|
+| Switch | The name the switch reports for itself. The chassis ID when the switch reports no name. **No LLDP heard** when the adapter heard no LLDP. **Unknown switch** when the switch sent LLDP with no name and no chassis ID. |
+| Port | The port ID the switch reports. |
+| Host | The host name. Click it to open the host. |
+| Interface | The name of the network adapter, for example `eth0`. |
+| MAC | The MAC address of the adapter. |
+| Port description | The port description the switch reports. |
+| VLAN | The PVID, then the VLAN list in brackets, for example `30 (30,40)`. |
+| Link speed | The speed of the link, for example `1000 Mbps`. |
+| Duplex | The duplex mode of the link. |
+| Last seen | When FOG stored the row. |
+
+The rows sort by switch, then port, then host, so the hosts of one switch stay
+together. Click a column title to sort by that column.
+
+**No LLDP heard** means the adapter had a link but the switch sent no LLDP.
+LLDP is off on the switch, or the switch is an unmanaged switch.
+
+### Filters
+
+The filters are above the list. Each filter that you set narrows the list. The
+search box matches six fields:
+
+- the host name
+- the MAC address
+- the switch name
+- the chassis ID
+- the port ID
+- the port description
+
+| Filter | What it shows |
+|---|---|
+| Switch | The rows of one switch. Each switch shows with its number of hosts. **Unknown switch** and **No LLDP heard** are also in the list. |
+| VLAN | The rows with that PVID. |
+| Link speed | The rows with that link speed. |
+| Group | The rows of the hosts in that group. |
+| DHCP scope | The rows of the adapters with an IPv4 DHCP lease inside that scope. See [[#DHCP Leases]]. |
+| Last seen | The rows that FOG stored more than 7, 30 or 90 days ago. Use it to find hosts that nobody scanned recently. |
+| Changed | The adapters that moved to another switch or port in the last 7 or 30 days. An adapter seen only once is not a change. |
+
+### Export
+
+**Copy** and **CSV** take the rows on the current page. **CSV (All)** downloads
+every row that the filters and the search match, as
+`fog-network-topology-YYYYMMDD-HHMMSS.csv`. FOG adds a leading `'` to a cell
+that starts with `=`, `+`, `@`, a tab or a carriage return. A `-` that is not
+a plain number gets the same `'`. The `'` stops a spreadsheet from running the
+cell as a formula.
+
+### Connection history
+
+The **Network Discovery** tab of a host also shows a **Connection history**
+list. Open the host, click **History Items**, then click **Network
+Discovery**. The list shows every switch and port where FOG found each network
+adapter of the host. You can see it if you can open the host.
+
+One row is one connection: one adapter on one switch port. When the next run
+finds the adapter on the same switch and port, FOG updates **Last seen** on
+that row. When the adapter is on another switch or port, FOG adds a row. When
+it moves back, FOG adds another row. **No LLDP heard** is a connection too.
+
+| Column | What it shows |
+|---|---|
+| Interface | The name of the network adapter. |
+| MAC | The MAC address of the adapter. |
+| Switch | The same as the Switch column of the Network Topology page. |
+| Port | The port ID the switch reports. |
+| Port description | The port description the switch reports. |
+| VLAN | The PVID, then the VLAN list in brackets. |
+| Link speed | The speed of the link. |
+| First seen | The first run that found this connection. |
+| Last seen | The most recent run that found this connection. |
+
+The newest connection shows first. The upgrade to FOG 1.6.2 adds one row for
+each connection that the Network Discovery tab shows at that time. Its First
+seen and Last seen are the date of that result.
+
+The setting **FOG_NETDISCOVERY_HISTORY_RETENTION_DAYS** is in **FOG Configuration
+→ FOG Settings → Logging Settings**. It sets how many days FOG keeps a row
+after its Last seen date. The default is 0, which keeps the rows forever.
 
 ## Routing and Relay
 
