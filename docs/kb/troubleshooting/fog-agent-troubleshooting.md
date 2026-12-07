@@ -200,6 +200,20 @@ dependencies that no other installed package needs. On an older agent, add a
 second entry for the real package (for example `putty.install`) with the
 state Absent.
 
+**Software: a WinGet uninstall reports success, but the program is still
+installed.** Agent Activity shows `removed, exit 0, success` and `installed`
+with a version, and the details end in `Successfully uninstalled`. Steam
+(`Valve.Steam`) does this. WinGet runs the program's own uninstaller without
+its silent switch, because the program does not register one. The uninstaller
+then waits for a click that the service cannot give, and WinGet reports
+success at once. From fog-agent 0.1.42, the agent checks the list again for up
+to 5 minutes. If the package is still installed, it reports `timeout` with
+`The uninstaller exited 0, but Valve.Steam is still installed`. To remove the
+program, use a snapin that runs its uninstaller with the silent switch. For
+Steam: `"C:\Program Files (x86)\Steam\uninstall.exe" /S`. Then remove the
+software link from the host. Otherwise the agent runs the uninstall again on
+every check. This workaround also works on an older agent.
+
 **Software: a package stays installed after you remove it from the host.**
 This is the default. A host on the Assigned level stops managing a package
 when its link is removed or the entry is disabled. It does not uninstall it.
