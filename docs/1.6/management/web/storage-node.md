@@ -432,6 +432,56 @@ value here, or its sessions start with no budget check.
 The field does not change **Replication Bandwidth**, which still limits image
 replication only.
 
+## Serve images over HTTPS (1.6)
+
+>[!note] Available in the next 1.6 update (dev-branch now)
+>This section is on dev-branch. No tagged release has it yet.
+
+The **Serve images over HTTPS** checkbox is on the node create and edit pages.
+When it is checked, the node may serve images for a deploy over HTTPS, with a
+read token for each deploy task, instead of NFS. The box is off by default. An
+upgrade changes nothing for a node until you check the box.
+
+### When FOG offers HTTPS
+
+The server offers HTTPS for a deploy only when all of these are true:
+
+- The box is checked on the node that serves the deploy.
+- The node has a TLS pin. The node gets its pin when it requests its web
+  certificate from the main server, as it does at install.
+- The current version of the image is verified on that node. See the
+  **Integrity** tab in
+  [[1.6/management/web/images#Integrity verification|Integrity verification]].
+
+If one of these is not true, the deploy uses NFS, as before. FOG shows no
+error.
+
+### Which FOS versions use it
+
+>[!warning]
+>No FOS release asks for HTTPS yet. Until a FOS release that supports it is on
+>Latest, a deploy uses NFS even when this box is checked.
+
+An older FOS never asks for HTTPS. It deploys over NFS with no error.
+
+### The TLS pin
+
+The TLS pin is the fingerprint of the node's web certificate key. FOS checks the
+node against it. Only the server writes the pin, when the node requests its
+certificate. The REST API refuses to set the pin. The CSV export leaves it out.
+To give a node a pin, run the installer on the node again after you add the
+node to **Storage Management**.
+
+### The read token
+
+FOG makes one read token for each deploy task. These rules apply to it:
+
+- The token works only while the task is queued or running.
+- FOS receives the token only in its host information reply. The token is never
+  on the kernel line.
+- A new request for the host information of the task replaces the earlier
+  token. The earlier token stops working.
+
 ## Master Node Status 
  
  - The **Master Node** (could be the server or a particular node) in a storage group is the node that distributes images files to all other nodes in the storage group. 
