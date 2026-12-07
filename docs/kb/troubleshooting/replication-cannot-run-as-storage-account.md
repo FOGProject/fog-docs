@@ -37,6 +37,15 @@ Not syncing <kind> <name> to <node>: lftp did not accept its commands.
 Or the transfer log for one item shows `Permission denied` for a file or a
 folder.
 
+Newer versions name the account in the first line:
+
+```
+Not syncing <kind> <name>: cannot run as the storage account, because the storage account "fogproject" does not exist on this server.
+```
+
+The image verification log can show `Chunk index skipped: no storage account`.
+Nothing replicates to other nodes or groups.
+
 ## What it means
 
 The replicators copy files with `lftp`. They used to start `lftp` as root.
@@ -75,6 +84,33 @@ on that node too.
 The installer gives `/images` and the snapin folder to the storage account
 each time it runs. A `Permission denied` usually means a custom storage path,
 or a file someone placed there as root with mode `0600`.
+
+## The account exists, but the log says it does not
+
+On `dev-branch` from 2026-12-03 until the fix, every item can log "the
+storage account does not exist on this server" even when the account exists.
+Replication and image verification run `lftp` as the storage account. The
+`config.class.php` that the installer wrote defined the account name only for
+the schema page. It did not define it for the background services. The
+services then could not find the account.
+
+The fix is FOGProject/fogproject#2519. It is on `dev-branch` now. It reaches
+`stable` with the next release. A server gets the fix when the installer
+next writes `config.class.php`. Update to `dev-branch`, which runs the
+installer. The services restart as part of the update.
+
+To check after the update, run this as root:
+
+```
+sudo php -r '$node=""; require "/var/www/fog/commons/config.class.php"; new Config(); var_dump(defined("STORAGE_FTP_USERNAME"));'
+```
+
+It prints `bool(true)`. If your web root is not `/var/www/fog`, use the path
+of your install's `commons/config.class.php`.
+
+If the log line names an account, and `getent passwd <name>` prints nothing,
+the account really does not exist. Run the installer again. It creates the
+account.
 
 ## Older versions
 
