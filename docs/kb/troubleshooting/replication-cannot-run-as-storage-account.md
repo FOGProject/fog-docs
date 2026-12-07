@@ -97,7 +97,12 @@ services then could not find the account.
 The fix is FOGProject/fogproject#2519. It is on `dev-branch` now. It reaches
 `stable` with the next release. A server gets the fix when the installer
 next writes `config.class.php`. Update to `dev-branch`, which runs the
-installer. The services restart as part of the update.
+installer. Then restart the services, because they read that file only when
+they start:
+
+```
+sudo systemctl restart FOGSyncReplicator FOGImageVerify
+```
 
 To check after the update, run this as root:
 
