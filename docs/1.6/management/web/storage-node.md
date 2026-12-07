@@ -464,6 +464,9 @@ error.
 
 An older FOS never asks for HTTPS. It deploys over NFS with no error.
 
+[[https-deploy|HTTPS Image Deploy]] explains how a deploy fails closed, the
+way back to NFS and the limits.
+
 ### The TLS pin
 
 The TLS pin is the fingerprint of the node's web certificate key. FOS checks the
