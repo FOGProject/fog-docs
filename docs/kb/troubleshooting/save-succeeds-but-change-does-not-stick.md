@@ -101,8 +101,10 @@ Turn on the error log for a short time, then do the failing action again:
 1. Go to **FOG Configuration → FOG Settings → Logging Settings**, and set
    `FOG_LOG_ERROR` to `1`.
 2. Do the action that does not stick.
-3. Read `management/logs/error_log_<dd-mm-yyyy>.log` under the FOG web root.
-   On most installs, that is `/var/www/html/fog/management/logs/`.
+3. Read `error_log_<dd-mm-yyyy>.log` in the `web` folder of the FOG log
+   directory. On most installs, that is `/opt/fog/log/web/`. Read it as
+   root. Builds before this change wrote it to `management/logs/` under the
+   FOG web root.
 4. Set `FOG_LOG_ERROR` back to `0`.
 
 The error message in that log is correct. But in older builds, its `SQL:`
