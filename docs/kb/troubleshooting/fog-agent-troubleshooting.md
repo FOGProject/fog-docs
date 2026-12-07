@@ -189,6 +189,23 @@ socket is not running. Run `sudo systemctl enable --now snapd.socket`.
 say "flatpak runs only on Linux". Put Windows and Linux hosts in separate
 groups.
 
+**Software: an uninstall reports success, but the program is still
+installed.** This applies to Chocolatey entries. Agent Activity shows
+`removed`, and the details say, for example, `putty has been successfully
+uninstalled`. Many Chocolatey packages are meta packages. For example, `putty`
+only installs `putty.portable` or `putty.install`, and that second package
+holds the program. Before fog-agent 0.1.41, the uninstall removed only the
+meta package. Update the agent to 0.1.41 or later. It also removes the
+dependencies that no other installed package needs. On an older agent, add a
+second entry for the real package (for example `putty.install`) with the
+state Absent.
+
+**Software: a package stays installed after you remove it from the host.**
+This is the default. A host on the Assigned level stops managing a package
+when its link is removed or the entry is disabled. It does not uninstall it.
+To uninstall, set the link to Uninstall, or put the host on the Exclusive
+level. Exclusive removal does not apply to WinGet.
+
 **Software: `retry` that never clears.** Another installer is holding the
 Windows Installer mutex on every check. Look for a stuck `msiexec` on the
 machine.
