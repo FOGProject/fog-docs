@@ -57,6 +57,11 @@ groups and to the storage nodes by the FOGSyncReplicator service. The
     9. You will then be prompted to confirm your installation settings, if they are correct press **Y** end hit **Enter**. 
     10. When installation completes, the install will produce a username and password that will be needed to add the storage node to the FOG management portal. Username is "fog", password is in /opt/fog/.fogsettings (see also [[1.6/management/server/install-fogsettings|.fogsettings]] )
 
+>[!info] The installer registers the node
+>The storage node installer adds the node to the main server for you. It puts the node in the storage group with the lowest ID. On a new server, that is the **default** group. To use another group, edit the node in **Storage Management** after the install. The node then receives the images of its new group.
+>
+>If the main server cannot register the node, the installer prints **Failed** and the reason the server gives. See [[kb/troubleshooting/storage-node-not-registered|Storage Node Not in Storage Management After Install]].
+
 ## Adding the Node to the Management Portal
 
 - To Add a Node 
