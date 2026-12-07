@@ -79,8 +79,15 @@ Uncheck **Serve images over HTTPS** on the node. The next deploy uses NFS.
 
 ## Limits
 
-- FOS still mounts the NFS share during an HTTPS deploy. A later step decides
-  whether to remove the mount.
+- FOS mounts the node's NFS share after it writes and checks the image. The
+  post-download scripts run from that mount. The post-init scripts also come
+  from the share, at boot. So a node that serves HTTPS still needs a working NFS
+  export. An older FOS mounts the share before the deploy and keeps it for the
+  whole deploy.
+- If that mount fails, the task fails after FOS writes the image, with
+  `Could not mount images folder`. If the share has no `.mntcheck` file, the
+  task fails with `Could not verify mount point for the post-download scripts`.
+  The post-download scripts do not run in either case.
 - With a `web=` boot setting that uses `http://`, an attacker on the network
   can change the task settings. Use `https://` for `web=`.
 - If FOS cannot read its task settings from the server, the deploy uses NFS
