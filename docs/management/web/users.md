@@ -50,6 +50,38 @@ FOG accounts can be modified from within the users section.
     -   Use the tabbed navigation to find the general, password, and
         api settings
 
+## Password rules
+
+Three settings in **FOG Configuration → FOG Settings → User Management**
+set the rules for a FOG password:
+
+| Setting | What it does | Default |
+|---|---|---|
+| `FOG_USER_MINPASSLENGTH` | The minimum number of characters. | `4` |
+| `FOG_USER_VALIDPASSCHARS` | A regular expression. The password must match it. | `(?=.*){4,}` (any password) |
+| `FOG_USER_VALIDPASSHELPMSG` | The text FOG shows after "Does not meet the requirements." | `Must be at least 4 characters.` |
+
+`FOG_USER_VALIDPASSCHARS` is a regular expression, not a list of allowed
+characters. The browser runs it as a JavaScript regular expression.
+For example, this pattern requires a lowercase letter, an uppercase letter,
+and a digit:
+
+```
+^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$
+```
+
+If you change the pattern, change `FOG_USER_VALIDPASSHELPMSG` to describe it.
+
+FOG Settings refuses a pattern that no password can match, or that does not
+compile. It also refuses PCRE syntax that JavaScript reads differently: an
+escape such as `\A`, `\z` or `\p`, a POSIX class such as `[[:alpha:]]`, and an
+inline flag such as `(?i)`. See
+[[password-does-not-meet-the-requirements|Password "Does not meet the requirements."]].
+
+>[!note] The User page checks these rules
+>FOG checks the rules when you set a password on the User page. A password
+>set through the API is not checked against them.
+
 ## Accounts that sign in through a directory
 
 An account created by — or handed to — an identity provider does not have
