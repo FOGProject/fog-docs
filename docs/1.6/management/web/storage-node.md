@@ -486,6 +486,79 @@ FOG makes one read token for each deploy task. These rules apply to it:
 - A new request for the host information of the task replaces the earlier
   token. The earlier token stops working.
 
+## Pull images over HTTPS (1.6)
+
+>[!note] Available in the next 1.6 update (dev-branch now)
+>This section is on dev-branch. No tagged release has it yet.
+
+The **Pull images over HTTPS** checkbox is on the node create and edit pages.
+When it is checked, the node pulls the images of its storage group from the
+group's master over HTTPS. The master does not push those images to the node
+with FTP. The box is off by default. An upgrade changes nothing for a node
+until you check the box.
+
+### When a node pulls over HTTPS
+
+A node pulls an image over HTTPS only when all of these are true:
+
+- The node is enabled, is not the master, and has the box checked.
+- The node is registered by IP address, not by host name.
+- The master of the node's group is enabled, has **Serve images over HTTPS**
+  checked, and has a TLS pin.
+- The image is enabled, has replication on, and is in the node's group.
+- The current version of the image is verified on the master. See the
+  **Integrity** tab in
+  [[1.6/management/web/images#Integrity verification|Integrity verification]].
+
+If one of these is not true, the master pushes the image to the node with FTP,
+as before.
+
+### The master's TLS pin
+
+The master writes the TLS pin of its own web certificate to its storage node
+record. It does this at the start of each replication cycle. That pin is the
+trust anchor for the master's nodes. A node checks the master's certificate
+against it. The node trusts the pin because it already trusts the FOG
+database. The node reads that database with its storage account.
+
+### Register both nodes by IP address
+
+The master and the node must both be registered by IP address.
+
+- A master registered by host name stores no pin, so its nodes stay on FTP.
+- A node registered by host name does not pull, even with the box on. The
+  master keeps pushing images to it with FTP, as before.
+- The master accepts a pull only from the node's registered IP address. A node
+  behind NAT cannot pull, because the master sees the NAT address. FOG cannot
+  detect NAT.
+
+Leave **Pull images over HTTPS** off on a node behind NAT. With the box on,
+its pulls fail, and the master does not push the image with FTP.
+
+### No FTP fallback
+
+Once an image qualifies, the master does not push it with FTP, even when the
+pull fails. A failed pull shows as **Failed** for that node on the image's
+**Integrity** tab, with the reason. The node tries again at the next
+replication cycle. To go back to FTP, uncheck **Pull images over HTTPS** on the
+node.
+
+### How the master knows the node
+
+The node signs each request with the storage node database password and the
+time. The master also checks that the request comes from the node's registered
+address. So the node sends each request from its registered address, also when
+it has more than one network address.
+
+The registered address must be an address of the node itself. If it is not,
+curl cannot bind to it, and the pull fails. The **Integrity** tab then shows
+this message, with the registered address in it:
+
+    cannot send from 10.0.0.7, the registered address of this node, because it is not an address of this machine
+
+[[kb/reference/https-deploy#Replication over HTTPS|HTTPS Image Deploy]] has the
+details.
+
 ## Master Node Status 
  
  - The **Master Node** (could be the server or a particular node) in a storage group is the node that distributes images files to all other nodes in the storage group. 

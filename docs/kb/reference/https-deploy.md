@@ -4,7 +4,7 @@ aliases:
     - HTTPS Image Deploy
     - Serve images over HTTPS
     - HTTPS deploy
-description: How FOS deploys an image from a storage node over HTTPS, when FOG offers it, how it checks every byte against the image manifest, how it fails, and how to go back to NFS
+description: How FOS deploys an image from a storage node over HTTPS, when FOG offers it, how it checks every byte against the image manifest, how it fails, and how to go back to NFS. Also how a storage node pulls images from its master over HTTPS
 context_id: https-deploy
 tags:
     - 1_6-changes
@@ -96,6 +96,83 @@ Uncheck **Serve images over HTTPS** on the node. The next deploy uses NFS.
   `Could not read the task settings from the server`.
 - Bytes reach the disk before their check. A failed check erases the
   partition. A power cut in the middle of the stream does not.
+
+## Replication over HTTPS
+
+A storage node can also pull its group's images from the group's master over
+HTTPS. The master then does not push those images with FTP. Check **Pull
+images over HTTPS** on the node. The master must have **Serve images over
+HTTPS** checked. See
+[[1.6/management/web/storage-node#Pull images over HTTPS (1.6)|Pull images over HTTPS]]
+for the setting and the full list of conditions.
+
+The node pulls an image only when the master holds a verified copy of the
+image's current capture. The node reads the master's manifest. It fetches only
+the files that are missing or that differ. It checks each file against the
+manifest. It then removes the files that the manifest does not name.
+
+### Register both nodes by IP address
+
+The master and the node must both be registered by IP address.
+
+- The master writes its pin only to a record with an IP address. A master
+  registered by host name stores no pin, so its nodes stay on FTP.
+- A node registered by host name does not pull, even with the box on. The
+  master keeps pushing images to it with FTP, as before.
+- The master accepts a pull only from the node's registered IP address. A node
+  behind NAT cannot pull, because the master sees the NAT address. FOG cannot
+  detect NAT.
+
+Leave **Pull images over HTTPS** off on a node behind NAT. With the box on,
+its pulls fail, and the master does not push the image with FTP.
+
+### The master's pin is the trust anchor
+
+The master writes the TLS pin of its own web certificate to its storage node
+record. It does this at the start of each replication cycle. That pin is the
+trust anchor for its nodes. A node checks the master's certificate against it.
+
+### No FTP fallback
+
+Once an image qualifies for a pull, the master does not push it with FTP. A
+failed pull does not fall back to FTP. It shows as **Failed** for that node on
+the image's **Integrity** tab, with the reason. The node tries again at the
+next replication cycle. To go back to FTP, uncheck **Pull images over HTTPS**
+on the node.
+
+### Limits
+
+- The master accepts a request only from the node's registered address. The
+  node sends from that address, also when it has more than one network
+  address. The registered address must be an address of the node itself. If it
+  is not, curl cannot bind to it, and the pull fails with a message that names
+  the address:
+  `cannot send from 10.0.0.7, the registered address of this node, because it is not an address of this machine`
+- The node signs each request with the storage node database password and the
+  time. Keep the clocks of the master and the node within five minutes of each
+  other.
+
+### Paths around the replication checks
+
+These four paths go around the checks. Each one is a known limit. None of
+them gives more than the storage credential or write access to the FOG
+database already gives.
+
+- **The storage node password signs as any node.** Anyone who holds the
+  storage node database password (`FOG_STORAGENODE_MYSQLPASS`) can sign a
+  request as any node. Only the source address ties a request to one node.
+  That password already reads the FOG database, so this gives nothing more.
+- **A captured request replays for up to five minutes.** The replay must come
+  from the same address. It reads only content that the node may already
+  read, so this gives nothing more than the node's own access.
+- **A database write can redirect a pull.** An account can write a node's pin
+  or address in the FOG database. That account can send a pull to another
+  server. Write access to the database already controls replication, so this
+  gives nothing more.
+- **A forged hash-cache row keeps a bad file.** A forged row can have the same
+  size and times as a bad file. The node then keeps that file. Only write
+  access to the database can add that row. That access already controls which
+  images a node holds.
 
 ## Availability
 
