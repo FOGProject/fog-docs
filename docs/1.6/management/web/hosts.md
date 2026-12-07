@@ -518,7 +518,7 @@ The **Network Discovery** tab of a host shows which switch and port each network
 | MAC | The MAC address of the adapter. |
 | Link speed | The speed of the link, for example `1000 Mbps`. |
 | Duplex | The duplex mode of the link. |
-| Switch | The name the switch reports for itself. |
+| Switch | The name the switch reports for itself. The chassis ID when the switch reports no name. **Unknown switch** when the switch sent LLDP with no name and no chassis ID. |
 | Chassis ID | The chassis ID the switch reports. |
 | Port | The port ID the switch reports. |
 | Port description | The port description the switch reports. |
@@ -527,6 +527,8 @@ The **Network Discovery** tab of a host shows which switch and port each network
 | Last seen | When FOG stored the row. |
 
 Each run of the Network Discovery task replaces the previous result. A host that FOG never scanned shows: "No network discovery yet. Run the Network Discovery task."
+
+From FOG 1.6.2, the tab also keeps a **Connection history** of each switch and port where FOG found the adapters. See [[management/web/network#Connection history|Connection history]]. To see every host by switch and port, use [[management/web/network#Network Topology|Network → Network Topology]].
 
 **No LLDP heard** in the Switch column means the adapter had a link but the switch sent no LLDP. LLDP is off on the switch, or the switch is an unmanaged switch.
 
