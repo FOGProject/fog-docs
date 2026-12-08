@@ -204,7 +204,7 @@ A server with no IPv6 address gets the same configuration as before. It gets no 
 
 ## Web and FTP services
 
-- nginx listens on IPv6 on ports 80 and 443.
+- nginx listens on IPv6 on ports 80 and 443. Port 80 listens on every IPv6 address. Port 443 listens only on the IPv6 addresses of the server, the same way it listens only on the IPv4 address of the server. On a shared nginx, other sites keep their own certificates on IPv6. The installer binds an address only when the host holds it. Run the installer again after you renumber the server, so the listener follows the new address. A server with no IPv6 address gets no IPv6 listener. This applies to FOG 1.6 `dev-branch` builds after 2026-12-08.
 - vsftpd listens on IPv6 only when `net.ipv6.bindv6only` is `0`.
 
 ## How default.ipxe picks the family
