@@ -348,6 +348,8 @@ When the setting is `required`, the task installs only a release that an adminis
 
 Under `required`, the first Firmware Update task on a host flashes nothing. FOS reports the releases it is offered, and they appear on the **Firmware** page. Approve the releases you want, then run the task again.
 
+To let firmware tasks start only during set hours, or to limit how many hosts update at once, see [[1.6/management/web/config#Firmware update window and limit|Firmware update window and limit]].
+
 #### Find hosts with outdated firmware
 
 The **Host devices** table on the **Firmware** page lists each device of each host, from the host's last firmware report. The columns are Host, Manufacturer, Model, Device, Vendor, Installed, Offered, Decision and Reported.
