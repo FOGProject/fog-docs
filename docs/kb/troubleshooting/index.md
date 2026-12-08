@@ -69,4 +69,5 @@ or github issues to report the problem and get help.
 - [[nginx-install-fails|Install With nginx Fails or Shows PHP Source]] — fixed in FOG 1.6 dev-branch
 - [[nginx-install-fails-web-check-debian-hosts|nginx Install Fails "Checking web server serves FOG…Failed!" on Debian]] — fixed in FOG 1.6 dev-branch
 - [[shallow-clone-install-downloads-release-fos|Install From a Shallow Clone Downloads the Release-Tag FOS, Not Latest]] — fixed in FOG 1.6 dev-branch
+- [[nginx-install-also-installs-apache|nginx Install Also Installs Apache]] — fixed in FOG 1.6 dev-branch
 - [[primary-storage-group-cannot-be-removed|Primary Storage Group Cannot Be Removed — The Removed Storage Group Comes Back]] — fixed in FOG 1.6 dev-branch builds after 2026-12-02
