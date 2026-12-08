@@ -457,6 +457,7 @@ port for a mixed fleet: [[1.6/kb/reference/ping-hosts-service|The Ping Hosts Ser
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS Latest.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 The **Disk Health** tab of a host lists the SMART health of its disks. It has one row for each disk for each run. A run is a deploy, a capture, or a Disk Diagnostics task.
 
@@ -488,6 +489,7 @@ To start a check without an image task, use the Disk Diagnostics task. See [[man
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS Latest.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 The **Firmware** tab of a host lists the firmware that FOS found on the host. It is under the **History** menu on the host edit page. It has one row for each device that has firmware.
 
@@ -509,6 +511,7 @@ To scan a host, use the Firmware Inventory task. See [[management/web/tasks#Firm
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS Latest. An older FOS does not know the Network Discovery task and stops it with `Unknown mode :: netdiscovery`. Update FOS to Latest.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 The **Network Discovery** tab of a host shows which switch and port each network adapter of the host is connected to. It is next to the **Firmware** tab on the host edit page. It has one row for each adapter and switch it heard.
 

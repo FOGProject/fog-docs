@@ -170,6 +170,14 @@ same method was tested in the lab: a post-init script replaced
 - **Keep it short.** The task does not start until the script finishes.
 - **Test on one host first.** A test on `$mac`, as in the example, limits the
   script to that host.
+- **Do not send your own request to `service/hostinfo.php`.** Each call
+  replaces the report token of the task. FOS sends this token with every
+  report post, such as inventory and disk health. A post-init script runs
+  before these posts. A request that your script builds itself clears the
+  token, so every report of that boot is refused. Call `fetchHostInfo` from
+  `funcs.sh` instead, and then source `/tmp/hinfo.txt`. `fetchHostInfo`
+  keeps the new token for FOS. This applies to a FOG server with the report
+  token, and FOS Latest.
 
 ## Related
 

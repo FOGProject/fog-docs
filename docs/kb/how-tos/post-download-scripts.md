@@ -241,6 +241,17 @@ networks:
 A caller outside the listed networks gets no host token at all, so make sure
 the list includes every network that USB-booted hosts image from.
 
+>[!warning] A call to `service/hostinfo.php` replaces the report token
+>Each call to `service/hostinfo.php` replaces the report token of the task.
+>FOS sends this token with its report posts, such as inventory and disk
+>health. A request that your script builds itself clears the token. Every
+>later report post of that boot is then refused. A deploy sends no report
+>post after the post-download scripts, so a deploy is not affected. A
+>[[post-init-scripts|post-init script]] runs before the report posts, so
+>there the reports fail. To keep the token, call `fetchHostInfo` from
+>`funcs.sh`, and then source `/tmp/hinfo.txt`. This applies to a FOG server
+>with the report token, and FOS Latest.
+
 The listed networks are the only protection left. Any machine inside them
 that knows a host's MAC address can still get the password while that host
 has a task. Use a join account that can only join computers to the domain,

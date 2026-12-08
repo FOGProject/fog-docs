@@ -95,7 +95,7 @@ rows. The default is 0, which keeps them forever.
 You need a FOG server with this change and FOS (kernel and init) Latest.
 
 - An older server ignores the reports from FOS. Nothing changes for you.
-- An older FOS sends no reports. The Disk Health tab stays empty.
+- An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release. FOS can still print "Done", but the server stores nothing.
 
 ## What FOS checks
 
