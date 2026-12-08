@@ -84,15 +84,23 @@ Uncheck **Serve images over HTTPS** on the node. The next deploy uses NFS.
 
 ## Limits
 
-- FOS mounts the node's NFS share after it writes and checks the image. The
-  post-download scripts run from that mount. The post-init scripts also come
-  from the share, at boot. So a node that serves HTTPS still needs a working NFS
-  export. An older FOS mounts the share before the deploy and keeps it for the
-  whole deploy.
+- The post-init and post-download scripts do not come from the node. FOS
+  fetches both from the script store on the FOG server
+  (`/opt/fog/fos-scripts/`) over HTTPS, before it writes any disk. It checks
+  the size and the SHA-256 of each file. A failed fetch fails the task. See
+  [[kb/troubleshooting/fos-scripts-fetch-failed|FOS Stops With "The postinit scripts from the FOG server failed"]].
+  An older FOS ignores `fosscripts=` and keeps reading the share. This
+  applies to the next FOS release and FOG 1.6 dev-branch.
+- A script that runs a file from a share reopens the hole. A script that
+  sources a file from `/images`, or from a mount of `$storage`, runs a file
+  that the script store does not protect. Put every file that a script runs
+  in the script set.
+- FOS still mounts the node's NFS share after it writes and checks the image,
+  for the image files and the capture folder. So a node that serves HTTPS
+  still needs a working NFS export. An older FOS mounts the share before the
+  deploy and keeps it for the whole deploy.
 - If that mount fails, the task fails after FOS writes the image, with
-  `Could not mount images folder`. If the share has no `.mntcheck` file, the
-  task fails with `Could not verify mount point for the post-download scripts`.
-  The post-download scripts do not run in either case.
+  `Could not mount images folder`.
 - With a `web=` boot setting that uses `http://`, an attacker on the network
   can change the task settings. Use `https://` for `web=`.
 - If FOS cannot read its task settings from the server, the deploy uses NFS

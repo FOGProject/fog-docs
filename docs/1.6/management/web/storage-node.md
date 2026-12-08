@@ -33,10 +33,16 @@ tags:
 >[!info] FOG 1.6 and later
 >This section applies to FOG 1.6 and later.
 
-The post-download and post-init script folders are copied between storage
-groups and to the storage nodes by the FOGSyncReplicator service. The
-**Storage Sync** menu controls which groups take part. See
+The FOGSyncReplicator service copies the folders of the Storage Sync items,
+the snapins and the images between storage groups and to the storage nodes.
+The **Storage Sync** menu controls which groups take part. See
 [[management/web/storage-sync|Storage Sync]].
+
+The post-download and post-init scripts are not copied. They live in the
+script store on the FOG server, and FOS fetches them over HTTPS. A storage
+node holds no copy. An older FOS ignores `fosscripts=` and keeps reading the
+share. A script that runs a file from a share reopens the hole. See
+[[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
 
 ## Adding a Storage Node
 

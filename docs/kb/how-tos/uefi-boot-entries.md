@@ -89,15 +89,19 @@ You don't want to run this by hand on every deploy. FOG can run a script on the
 host **after the image is laid down but before it reboots** — a *post-download
 script*.
 
-The master script lives on the FOG server at:
+The master script lives in the script store on the FOG server at:
 
 ```
-/images/postdownloadscripts/fog.postdownload
+/opt/fog/fos-scripts/<id>/postdownload/fog.postdownload
 ```
+
+`<id>` is the ID of the storage group. An older FOS ignores `fosscripts=` and
+keeps reading the share. A script that runs a file from a share reopens the
+hole.
 
 `fog.postdownload` is the entry point FOS runs. From it you call your own scripts
 using the `${postdownpath}` variable. For example, create
-`/images/postdownloadscripts/efi-fixup.sh` containing your `efibootmgr`
+`/opt/fog/fos-scripts/<id>/postdownload/efi-fixup.sh` containing your `efibootmgr`
 command(s), then enable it by adding this line to `fog.postdownload`:
 
 ```bash

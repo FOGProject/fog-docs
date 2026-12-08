@@ -123,9 +123,10 @@ rsync -av /mnt/oldfog/ /images/
 `rsync` is preferred over a plain `cp -R`: it's resumable, and you can safely
 re-run the exact same command close to cutover to pick up anything captured
 on the old server in the meantime (only the changed/new files transfer).
-Because drivers and postdownload scripts already live under `/images` on the
-old server, they come along automatically — there's nothing extra to copy
-for them.
+Drivers that live under `/images` on the old server come along
+automatically — there's nothing extra to copy for them. The post-init and
+post-download scripts do not live under `/images` any more. See
+[[#Migrating the FOS scripts|Migrating the FOS scripts]].
 
 Once the copy finishes, unmount the share:
 
@@ -377,6 +378,34 @@ After either path, confirm the fingerprint on the new server's **Secure Boot**
 page matches what the old server showed, before decommissioning it — that
 comparison is the whole check that the material really carried over.
 
+# Migrating the FOS scripts
+
+The scripts that FOS runs as root live in the **script store**,
+`/opt/fog/fos-scripts/`, on the FOG server. The `/images` copy above does not
+carry them. Back up this folder, and copy it to the new server. Run this on
+the **new** server, before installing FOG on it:
+
+```bash
+rsync -a -e ssh root@OLD_SERVER:/opt/fog/fos-scripts/ /opt/fog/fos-scripts/
+```
+
+`rsync -a` keeps the owner, the group and the mode of each file. The store is
+owned by `root` and the web server group, mode `2770`. The installer sets
+that on the folder itself, and the files inside must stay readable to the web
+server user. The folder names inside the store are storage group IDs.
+The database import brings the groups, so the IDs match. If the web server
+group has another name on the new server, for example `www-data` instead of
+`apache`, run `chgrp -R <web group> /opt/fog/fos-scripts` after the install.
+
+If the old server runs a FOG version from before the script store, its scripts
+are still in `/images/postdownloadscripts/` and `/images/dev/postinitscripts/`.
+The `/images` copy above carries them. The installer on the new server then
+imports them into the store once, from the master node of each storage group.
+
+> [!info] FOG 1.6 dev-branch and the next FOS release
+> An older FOS ignores `fosscripts=` and keeps reading the share. A script that
+> runs a file from a share reopens the hole.
+
 # Migrating other snapin files
 
 On an older server the SSL directory above lives under `/opt/fog/snapins`,
@@ -392,7 +421,7 @@ cp -R /opt/fog/snapins/* /mnt/oldfog/snapins-backup/   # excluding ssl/, already
 
 # Automating it with a script
 
-Everything above — images, the certificate material, snapins, the database,
+Everything above — images, the certificate material, snapins, the FOS scripts, the database,
 and installing FOG itself — can be scripted into a single pass once the new
 server is up and reachable. The script below **pulls** everything from the old
 server over SSH rather than pushing from it, so the old (still-production)
@@ -443,6 +472,7 @@ FOG_REPO_DIR="/root/fogproject"
 FOG_BRANCH="stable"   # match or exceed the old server's branch/version — never go older
 IMAGES_DIR="/images"
 SNAPINS_DIR="/opt/fog/snapins"
+FOSSCRIPTS_DIR="/opt/fog/fos-scripts"   # the scripts FOS runs as root, one set per storage group
 PKI_DIR="/opt/fog/pki"                 # post-PKI: root CA, client keypair + the web/Secure Boot zones
 SECUREBOOT_DIR="/opt/fog/secureboot"   # pre-PKI flat Secure Boot layout, if the old server has one
 DB_DUMP="/root/fog_migrate_$(date +%Y%m%d_%H%M%S).sql"
@@ -467,6 +497,14 @@ echo "==> Copying the snapins (and, on an older server, its CA certificate"
 echo "    and client-communication keypair) from ${OLD_HOST}:${SNAPINS_DIR}"
 mkdir -p "${SNAPINS_DIR}"
 rsync -az -e ssh "root@${OLD_HOST}:${SNAPINS_DIR}/" "${SNAPINS_DIR}/"
+
+# The script store exists only on a server that has the FOS script store. An
+# older server keeps its scripts under /images, which the copy above carries.
+if ssh_old "[[ -d '${FOSSCRIPTS_DIR}' ]]"; then
+    echo "==> Copying the FOS script store from ${OLD_HOST}:${FOSSCRIPTS_DIR}"
+    mkdir -p "${FOSSCRIPTS_DIR}"
+    rsync -a -e ssh "root@${OLD_HOST}:${FOSSCRIPTS_DIR}/" "${FOSSCRIPTS_DIR}/"
+fi
 
 # Post-PKI servers keep the root CA's PRIVATE KEY, the web zone and the Secure
 # Boot zone here instead. A current server keeps the root certificate and the
