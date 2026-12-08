@@ -32,7 +32,7 @@ with `su -`, on a clone that another user owns:
 fatal: detected dubious ownership in repository
 ```
 
-The same message stops the `updatefog.sh` channel switch at "Fetching FOG".
+The same message stops `updatefog.sh` at "Fetching FOG".
 It also stops `revertupdate.sh --checkout`, which reports "git refused".
 
 ## Cause
@@ -44,10 +44,9 @@ installer takes that value for a release and downloads the FOS release tagged
 `1.6.1`.
 
 The `dubious ownership` message has a separate cause. The installer runs as
-root. With `su -`, git does not know the user who owns the clone. Git older
-than 2.38 ignores the `safe.directory` settings that the installer passed on
-the command line. So git refused to read the clone, and the installer could not
-read its branch or its version.
+root. With `su -`, git does not know the user who owns the clone. So git
+refused to read the clone, and the installer could not read its branch or its
+version.
 
 ## The fix
 
