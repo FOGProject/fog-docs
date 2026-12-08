@@ -350,6 +350,20 @@ Under `required`, the first Firmware Update task on a host flashes nothing. FOS 
 
 To let firmware tasks start only during set hours, or to limit how many hosts update at once, see [[1.6/management/web/config#Firmware update window and limit|Firmware update window and limit]].
 
+#### Find hosts with outdated firmware
+
+The **Host devices** table on the **Firmware** page lists each device of each host, from the host's last firmware report. The columns are Host, Manufacturer, Model, Device, Vendor, Installed, Offered, Decision and Reported.
+
+- **Offered** is a newer release that fwupd offered for the device. A device with two offered releases shows two rows. A device with no offered release shows one row with Offered empty.
+- **Decision** is the decision on the **Firmware** page for the offered release: `approved`, `excluded`, or empty.
+- **Manufacturer** and **Model** come from the host's inventory. A host with no inventory shows `(blank)`.
+
+Type in the box under a column header to filter that column. For example, type `Dell` under Manufacturer and `7090` under Model. Select **Update offered only** to show only the devices with an offered release. Click a host name to open the host's Firmware tab.
+
+Only a Firmware Update task reports offered releases. A Firmware Inventory task reports the installed versions only. To see the offered releases, run a Firmware Update task, with `FOG_FIRMWARE_APPROVAL` set to `required` if nothing must be installed yet.
+
+A user who is limited to some sites sees only the hosts of those sites, in this table and in the host counts of the release table. The release table also hides, for that user, a decided release that is offered only to hosts outside those sites.
+
 > [!info]
 > An older FOS sends no credential, so the server refuses its firmware inventory post, and the host's Firmware tab stops updating until FOS is updated.
 
