@@ -84,9 +84,11 @@ Latest.
   of each file against the list that the node sends.
 - FOS stores the files in memory with mode 755, and runs them only from there.
   `${postdownpath}` is `/tmp/fogscripts/postdownloadscripts/`. A script that
-  calls another script through `${postdownpath}` needs no change. A script
-  that names the full path `/images/postdownloadscripts/` must use
-  `${postdownpath}` instead.
+  calls another script through `${postdownpath}` needs no change.
+- Use `${postdownpath}` for every file in the folder. FOS puts nothing over
+  `/images/postdownloadscripts/`. A hard-coded
+  `/images/postdownloadscripts/...` path reads the NFS share, if it is
+  mounted. FOS does not check that copy.
 - The node does not send a symlink. Put a real file in the folder, not a link
   to a file elsewhere.
 - The caps are 1000 files, 16 MiB for one file and 64 MiB in total. A folder

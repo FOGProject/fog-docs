@@ -92,7 +92,10 @@ uses the same pin and the same task token as the image. This applies to a FOG
   before it writes to the disk.
 - FOS runs the post-download scripts only from its own HTTPS copy in memory.
   `${postdownpath}` is `/tmp/fogscripts/postdownloadscripts/`. FOS never runs
-  a script from the NFS share on an HTTPS deploy.
+  a script from the NFS share on an HTTPS deploy. FOS puts nothing over
+  `/images/postdownloadscripts/`, so a script must name its own files through
+  `${postdownpath}`. A hard-coded `/images/postdownloadscripts/...` path reads
+  the NFS share, if it is mounted, and FOS does not check that copy.
 - After FOS writes the image, it mounts the node's share at `/images`,
   read-only. The share is there only for data that a script reads, such as
   `/images/drivers`.
