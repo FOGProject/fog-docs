@@ -227,6 +227,24 @@ accept for a TLS server certificate, a private CA's included. The web leaf
 also carries an extended key usage of serverAuth, which Apple requires too.
 Any installer run in the web leaf's last 30 days signs a new one.
 
+A daily job also renews the web leaf when it has 30 days or fewer left. It
+runs `renewal-helper --zone web --if-due`, which does nothing until then.
+The installer installs the job:
+
+| System | Job |
+|---|---|
+| systemd | `fog-cert-renew.timer` and `fog-cert-renew.service` |
+| Alpine | `/etc/periodic/daily/fog-cert-renew` |
+| Others | `/etc/cron.daily/fog-cert-renew` |
+
+The job skips a web certificate that FOG does not issue, such as one from
+Let's Encrypt. It also skips a storage node: the node's web certificate
+comes from the main FOG server. To see when the job runs next on systemd:
+
+```bash
+systemctl list-timers fog-cert-renew.timer
+```
+
 The Secure Boot signing leaf defaults to 5 years. Nothing renews it
 automatically. To rotate either leaf sooner:
 

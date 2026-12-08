@@ -349,8 +349,10 @@ signing up for before you do.
 
 ## Renewal and rotation
 
-FOG's certificate setup happens at **install time**. It does **not**
-auto-renew. When a certificate is renewed you are responsible for putting it
+FOG's certificate setup happens at **install time**. FOG does **not**
+renew a certificate from an external CA. (A daily job renews only the web
+certificate that FOG's own CA issues; see
+[[1.6/kb/reference/pki-zones#leaf-renewal|Leaf renewal]].) When a certificate is renewed you are responsible for putting it
 in place, and — if the **CA you pinned changes** — for re-distributing
 trust:
 
