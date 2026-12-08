@@ -90,11 +90,12 @@ uses the same pin and the same task token as the image. This applies to a FOG
   `/images/postinitscripts/` instead. FOS mounts no NFS share for them.
 - FOS reads the post-download scripts from `/images/postdownloadscripts/`
   before it writes to the disk.
+- FOS runs the post-download scripts only from its own HTTPS copy in memory.
+  `${postdownpath}` is `/tmp/fogscripts/postdownloadscripts/`. FOS never runs
+  a script from the NFS share on an HTTPS deploy.
 - After FOS writes the image, it mounts the node's share at `/images`,
   read-only. The share is there only for data that a script reads, such as
-  `/images/drivers`. FOS then puts the HTTPS copy of the scripts over
-  `/images/postdownloadscripts`. So FOS never runs the NFS copy of a script on
-  an HTTPS deploy.
+  `/images/drivers`.
 - FOS checks the size and the SHA-256 of each file against the list that the
   node sends. The FOG server names no hash for the scripts, so FOS trusts the
   node for their content, as NFS does.
@@ -110,11 +111,6 @@ If the read-only mount fails, FOS prints this line and goes on. A script that
 reads data from the share then does not find it:
 
     * No NFS share for the post-download scripts' data: <the mount error>
-
-If the share has no `postdownloadscripts` folder, FOS cannot make one on a
-read-only mount. The task then fails with
-`Could not create /images/postdownloadscripts for the post-download scripts`.
-The installer makes this folder, so this needs a folder that someone removed.
 
 Any other script failure fails the task. FOS does not read the scripts over
 NFS, and it does not ask the FOG server for a new token. A 401 for a script

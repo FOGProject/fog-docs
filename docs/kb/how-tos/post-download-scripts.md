@@ -82,8 +82,11 @@ Latest.
 - FOS reads every regular file in `/images/postdownloadscripts/` and its
   subfolders before it writes to the disk. It checks the size and the SHA-256
   of each file against the list that the node sends.
-- FOS stores the files in memory with mode 755. `${postdownpath}` is still
-  `/images/postdownloadscripts/`, so your scripts need no change.
+- FOS stores the files in memory with mode 755, and runs them only from there.
+  `${postdownpath}` is `/tmp/fogscripts/postdownloadscripts/`. A script that
+  calls another script through `${postdownpath}` needs no change. A script
+  that names the full path `/images/postdownloadscripts/` must use
+  `${postdownpath}` instead.
 - The node does not send a symlink. Put a real file in the folder, not a link
   to a file elsewhere.
 - The caps are 1000 files, 16 MiB for one file and 64 MiB in total. A folder
