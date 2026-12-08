@@ -32,6 +32,9 @@ with `su -`, on a clone that another user owns:
 fatal: detected dubious ownership in repository
 ```
 
+The same message stops `updatefog.sh` at "Fetching FOG".
+It also stops `revertupdate.sh --checkout`, which reports "git refused".
+
 ## Cause
 
 A `git clone --depth 1` has no commit graph. So `.githooks/lib/write-version-file.sh`
@@ -41,10 +44,9 @@ installer takes that value for a release and downloads the FOS release tagged
 `1.6.1`.
 
 The `dubious ownership` message has a separate cause. The installer runs as
-root. With `su -`, git does not know the user who owns the clone. Git older
-than 2.38 ignores the `safe.directory` settings that the installer passed on
-the command line. So git refused to read the clone, and the installer could not
-read its branch or its version.
+root. With `su -`, git does not know the user who owns the clone. So git
+refused to read the clone, and the installer could not read its branch or its
+version.
 
 ## The fix
 
@@ -52,6 +54,12 @@ A shallow clone of a working branch now writes no `version.php` and downloads
 Latest FOS. The installer runs its git reads as the owner of the clone, with
 `runuser`, when it runs as root under `su -`. Under `sudo`, git runs as
 before. Alpine has no `runuser` by default and keeps the old behavior.
+
+The `updatefog.sh` channel switch (`fetch`, `checkout`, `merge`, `reset`) and
+`revertupdate.sh --checkout` run their git writes the same way
+(FOGProject/fogproject#2584). Under `su -`, the `fetch` uses the git
+credentials of the clone's owner, not the credentials of root. Under `sudo`, or
+for a clone that root owns, git runs as before.
 
 `--fos-channel release` still wins. On a shallow clone it downloads the FOS
 release that matches the release version.
@@ -72,4 +80,4 @@ Use one of these workarounds:
 - Run `./installfog.sh --fos-channel latest` on the shallow clone.
 - Update to `dev-branch`, then run the installer again.
 - For `dubious ownership`, run the installer with `sudo` from your own user,
-  not with `su -`.
+  not with `su -`. This also applies to `updatefog.sh` and `revertupdate.sh`.
