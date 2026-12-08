@@ -107,6 +107,11 @@ to Users, Roles, or FOG Settings.
 A user may hold **multiple roles**; their effective permissions are the
 combination of everything their roles grant.
 
+Some actions check a second permission inside the request. For example, a
+group delete with **Delete associated hosts** ticked also needs
+**Hosts → Delete**. When FOG refuses such a check, it now records the refusal
+in the audit log, with the outcome **denied** and the permission it checked.
+
 ## Managing roles
 
 Roles are managed under the **Roles** section (key icon) of the main
