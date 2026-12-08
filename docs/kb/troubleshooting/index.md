@@ -32,6 +32,7 @@ or github issues to report the problem and get help.
 - [[check-tasks-use-only-one-disk|Disk Surface Test, Test Disk or File Recovery Uses Only One Disk]] — fixed in FOS Latest 20261203-135316
 - [[set-e-script-stops-at-funcs-sh|A set -e Script Stops When It Sources funcs.sh]] — fixed in the next FOS release, promoted to Latest
 - [[dhcp-engine-switch-keeps-old-engine|Switching the DHCP Engine Leaves the Old Engine Running]] — fixed in FOG 1.6 dev-branch
+- [[bios-ipxe-gets-default-ipxe-params-not-found|Legacy BIOS iPXE Client Fails with "params: command not found"]] — fixed in FOG 1.6 dev-branch
 - [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]] — FOG 1.6 and later
 - [[database-schema-update|Database Schema Updates]] — differs between FOG 1.5 and 1.6
 - [[primary-mac-address-issues|Primary Mac Address Issues]] — differs between FOG 1.5 and 1.6
