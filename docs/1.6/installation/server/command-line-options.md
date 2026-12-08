@@ -274,6 +274,9 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
                                         asking. Without it, -y keeps them and warns
               --extra-server-name       Add an extra vhost/cert name (repeatable)
                                         alongside the primary hostname and detected IPs
+              --extra-server-ip         Add an extra IPv4 address to the web certificate,
+                                        after the primary (repeatable). The set you give
+                                        replaces the remembered one. The Web CA must permit it
               --internal-domain         Permit this domain in the Web and Secure Boot
                                                 CAs' name constraints (repeatable). The server's
                                                 own domain is always permitted
@@ -477,6 +480,34 @@ than producing a server signed by the wrong thing.
 >else. The root that fog-client pinned at registration is untouched, which is
 >what makes this safe to do on a running fleet without re-registering a single
 >machine.
+
+### A second network interface
+
+The web certificate names the addresses on the interface FOG uses for
+imaging. If you open the web UI on another interface's address, a browser
+such as Safari rejects the certificate ("certificate name does not match
+input"). Add that address with `--extra-server-ip`:
+
+```bash
+sudo ./installfog.sh --extra-server-ip 192.168.1.20
+```
+
+- Give the option more than once to add more than one address. It takes
+  IPv4 addresses only.
+- The address comes after the server's own address in the certificate.
+  FOG's own address does not change.
+- The installer remembers the addresses in `.fogsettings`
+  (`PKI_extra_ip_addresses`). A plain re-run keeps them, and so does a
+  `--server-ip` move.
+- The addresses you give on a run replace the remembered set. To remove an
+  address, run the installer with the addresses you want to keep.
+- The FOG Web CA must permit each address. The default CA permits the
+  private IPv4 ranges. If it does not permit an address, the installer stops
+  before it changes anything, and tells you to run again with
+  `--reissue-web-ca` or to supply a Web CA that permits the address.
+- A certificate you manage yourself is not re-issued. Re-issue it yourself.
+
+Available on `dev-branch` now, and in stable with the next release.
 
 ### Name constraints
 
