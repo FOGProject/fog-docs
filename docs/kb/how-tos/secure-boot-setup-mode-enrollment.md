@@ -111,15 +111,20 @@ firmware computes it during POST.
   `fog.enrollsb` — the MOK staging path still works there, but Route C cannot,
   because there are no `.auth` blobs to fetch.
 
->[!warning] `efitools` is unreliable on EL9 — check before you rely on it
->It's a declared dependency and installs normally on Debian/Ubuntu. On EL9:
->on a CentOS Stream 9 test box it's unavailable with EPEL *and* CRB enabled,
->and nothing else provides `sign-efi-sig-list`/`cert-to-efi-sig-list` — the
->upstream RPM tracker lists Fedora branches only, no EL9/EPEL rows at all.
->It is nonetheless present and working on at least one Rocky 9 FOG server,
->source not established. Only the three userspace tools are needed and they
->build from source in about a minute if your distribution doesn't package
->them:
+>[!warning] On RHEL, Rocky, Alma and CentOS Stream 9 and later, the installer turns on CRB
+>These releases have no `efitools` package, so the installer builds the tools
+>from source. Two build dependencies, `gnu-efi-devel` and `help2man`, are in
+>the CRB repository (`codeready-builder-for-rhel-<N>-<arch>-rpms` on RHEL).
+>The installer turns CRB on only when it has to build `efitools`. CRB then
+>stays on, as EPEL does, so later system updates also read packages from CRB.
+>To keep CRB off, turn it off again after the install:
+>`dnf config-manager --set-disabled crb`.
+>
+>If the installer cannot turn CRB on, it says why and skips the Secure Boot
+>variable updates, as it did before this change. An installer from before
+>this change never turns CRB on, so the build fails with `Unable to find a
+>match: gnu-efi-devel help2man`. In both cases you can build the three
+>userspace tools by hand, with CRB on:
 >
 >```bash
 >dnf -y install gcc make openssl-devel git gnu-efi-devel
