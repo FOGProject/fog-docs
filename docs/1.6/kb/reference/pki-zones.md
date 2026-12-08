@@ -362,6 +362,10 @@ Two consequences worth knowing:
 - **Any failure falls back to a self-signed certificate**, exactly as
   before, with an explanation — a node install must not break against a
   master that hasn't been updated yet.
+- **An installer run renews it in its last 30 days.** A node asks the master
+  for a new certificate when its own has 30 days or fewer left, the same
+  window as the main server. If the master does not answer, the node keeps
+  its current certificate and the installer prints the expiry date.
 
 ## Certificate paths
 
