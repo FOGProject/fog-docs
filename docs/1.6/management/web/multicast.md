@@ -423,6 +423,31 @@ with an error. A failed host leaves the session, so the other hosts do not wait
 for it. For example, a host can fail the
 [[disk-health-check|disk health check]] before the transfer starts.
 
+### See the switch and port of each host
+
+>[!info]
+>Applies to FOG 1.6.2 and later.
+
+The table can show the switch and the port of each host. Use it to find a slow link, a wrong VLAN, or many hosts on one switch. The data comes from the Network Discovery task.
+
+The table shows five more columns after **Previous rate**:
+
+| Column | What it shows |
+|---|---|
+| Switch | The name the switch reports. The chassis ID when the switch reports no name. **Unknown switch** when the switch sent LLDP with no name and no chassis ID. **No LLDP heard** when the switch sent no LLDP. **Not discovered** when FOG has no Network Discovery result for the host. |
+| Port | The port ID the switch reports. |
+| Link speed | The speed of the link, for example `100 Mbps`. The column sorts by the number. |
+| VLAN | The PVID, then the VLAN list in brackets, for example `30 (30,40)`. |
+| Last network discovery | When the Network Discovery task last reported for the host. |
+
+FOG shows the adapter of the host's primary MAC address only. The session images through that adapter. A second adapter on another switch does not show here. To see every adapter, open the [[1.6/management/web/hosts#Network Discovery tab|Network Discovery tab]] of the host.
+
+**Not discovered** means that FOG has no Network Discovery row for the host's primary MAC address. The task never ran on the host, or it ran before the primary MAC address changed. A task whose host was deleted also shows **Not discovered**. To fill the columns, run the Network Discovery task on the host. See [[management/web/tasks#Network Discovery|Task Management]].
+
+The five columns show only to a user who can already see this data elsewhere. The user needs `task.view`. The user also needs `host.view` or `settings.view`. `host.view` opens the Network Discovery tab of a host. `settings.view` opens [[management/web/network#Network Topology|Network → Network Topology]]. A user with `task.view` only sees the table without the five columns.
+
+The switch sends this data. FOG shows it and does not trust it. Do not use it to decide access.
+
 ### Start a session now
 
 >[!info]
