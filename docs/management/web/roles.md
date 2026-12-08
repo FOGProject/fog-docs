@@ -107,10 +107,20 @@ to Users, Roles, or FOG Settings.
 A user may hold **multiple roles**; their effective permissions are the
 combination of everything their roles grant.
 
-Some actions check a second permission inside the request. For example, a
-group delete with **Delete associated hosts** ticked also needs
-**Hosts → Delete**. When FOG refuses such a check, it now records the refusal
-in the audit log, with the outcome **denied** and the permission it checked.
+Some actions check a second permission inside the request. FOG now records
+these refusals in the audit log, with the outcome **denied** and the
+permission it checked:
+
+- A group delete with **Delete associated hosts** ticked, without
+  **Hosts → Delete**.
+- A boot PIN request for an image or a multicast session, without
+  **Tasks → Task**.
+- A REST API join (`POST /group/join`) that names a group that already exists,
+  without **Groups → Edit**.
+- A group task through the REST API that replaces the tasks the hosts already
+  have, without **Tasks → Task**.
+
+Other refusals of a second permission do not write an audit row yet.
 
 ## Managing roles
 
