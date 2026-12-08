@@ -245,6 +245,9 @@ comes from the main FOG server. To see when the job runs next on systemd:
 systemctl list-timers fog-cert-renew.timer
 ```
 
+The dashboard shows a warning when the served certificate has 30 days or
+fewer left. See [[management/web/dashboard#certificate-expiry-warning|Certificate expiry warning]].
+
 The Secure Boot signing leaf defaults to 5 years. Nothing renews it
 automatically. To rotate either leaf sooner:
 

@@ -23,6 +23,28 @@ tags:
 -   This page just gives you an overview of what is happening on your
     FOG server.
 
+## Certificate expiry warning
+
+>[!info] FOG 1.6 and later
+
+The dashboard warns you before the server's HTTPS certificate expires:
+
+| Days left | What the dashboard shows |
+|---|---|
+| More than 30 | Nothing |
+| 30 or fewer | A yellow warning: "The HTTPS certificate expires in N days" |
+| 0 or fewer | A red warning: "The HTTPS certificate has expired" |
+
+The dashboard reads the certificate that the server actually serves, and checks it again once an hour. The PXE health check on the **Network** page uses the same value.
+
+A daily job renews a certificate that FOG issued, in its last 30 days. If you see this warning, that job did not run or could not renew the certificate. Run the FOG installer, or run:
+
+```bash
+sudo /opt/fog/pki/renewal-helper --zone web
+```
+
+A certificate from Let's Encrypt or your own CA is not renewed by FOG. Renew it where it is issued. See [[1.6/kb/reference/pki-zones#leaf-renewal|Leaf renewal]].
+
 ## System overview
 
 -   The system overview box is the the top left hand box on this page.
