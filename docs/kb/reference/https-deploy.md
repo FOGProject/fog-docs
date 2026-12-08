@@ -77,22 +77,74 @@ a node that answers 404 for a file gives this line:
 
 Uncheck **Serve images over HTTPS** on the node. The next deploy uses NFS.
 
+## Post-init and post-download scripts
+
+On an HTTPS deploy, FOS also reads the
+[[post-init-scripts|post-init scripts]] and the
+[[post-download-scripts|post-download scripts]] from the node over HTTPS. It
+uses the same pin and the same task token as the image. This applies to a FOG
+1.6 server from `dev-branch` after 2026-12-08, and FOS Latest.
+
+- FOS reads the post-init scripts at boot, from `/images/dev/postinitscripts/`
+  on the node. When `/images/postinitscripts/fog.postinit` exists, FOS reads
+  `/images/postinitscripts/` instead. FOS mounts no NFS share for them.
+- FOS reads the post-download scripts from `/images/postdownloadscripts/`
+  before it writes to the disk.
+- After FOS writes the image, it mounts the node's share at `/images`,
+  read-only. The share is there only for data that a script reads, such as
+  `/images/drivers`. FOS then puts the HTTPS copy of the scripts over
+  `/images/postdownloadscripts`. So FOS never runs the NFS copy of a script on
+  an HTTPS deploy.
+- FOS checks the size and the SHA-256 of each file against the list that the
+  node sends. The FOG server names no hash for the scripts, so FOS trusts the
+  node for their content, as NFS does.
+- The node sends regular files only. It does not send a symlink, a device, a
+  FIFO or a socket, or a file whose name holds a control character. It writes
+  one line about them to its own log.
+- The caps are 1000 files, 16 MiB for one file and 64 MiB for one folder. A
+  folder over a cap fails the task.
+- An empty or missing folder runs no script. FOS does not run the copy on the
+  NFS share instead.
+
+If the read-only mount fails, FOS prints this line and goes on. A script that
+reads data from the share then does not find it:
+
+    * No NFS share for the post-download scripts' data: <the mount error>
+
+If the share has no `postdownloadscripts` folder, FOS cannot make one on a
+read-only mount. The task then fails with
+`Could not create /images/postdownloadscripts for the post-download scripts`.
+The installer makes this folder, so this needs a folder that someone removed.
+
+Any other script failure fails the task. FOS does not read the scripts over
+NFS, and it does not ask the FOG server for a new token. A 401 for a script
+means the task has ended. Each line names the node and the reason. For
+example:
+
+    * HTTPS image read from storage node 10.88.0.4 failed (the node does not serve the scripts over HTTPS (HTTP 404); update the FOG server). Fix the node's web service, or uncheck "Serve images over HTTPS" on it to deploy over NFS.
+    * HTTPS image read from storage node 10.88.0.4 failed (the postdownload scripts listing request answered HTTP 413). Fix the node's web service, or uncheck "Serve images over HTTPS" on it to deploy over NFS.
+    * HTTPS image read from storage node 10.88.0.4 failed (the postinit script fog.postinit differs from the node's own listing). Fix the node's web service, or uncheck "Serve images over HTTPS" on it to deploy over NFS.
+
 ## Older versions
 
 - An older FOS never asks for the HTTPS values. It deploys over NFS as before.
 - An older server sends no HTTPS values. FOS then deploys over NFS as before.
+- An older FOS never asks for the scripts over HTTPS. It reads them over NFS as
+  before, so the node still needs its NFS share.
+- A newer FOS with an older FOG server gets HTTP 404 for the scripts. Every
+  HTTPS deploy then fails with the "update the FOG server" line above. NFS
+  deploys are not affected.
 
 ## Limits
 
-- FOS mounts the node's NFS share after it writes and checks the image. The
-  post-download scripts run from that mount. The post-init scripts also come
-  from the share, at boot. So a node that serves HTTPS still needs a working NFS
-  export. An older FOS mounts the share before the deploy and keeps it for the
-  whole deploy.
-- If that mount fails, the task fails after FOS writes the image, with
-  `Could not mount images folder`. If the share has no `.mntcheck` file, the
-  task fails with `Could not verify mount point for the post-download scripts`.
-  The post-download scripts do not run in either case.
+- A node that serves HTTPS still needs a working NFS export. Capture,
+  multicast, hostless and USB-boot tasks, every task that is not a deploy, and
+  an older FOS read the scripts and the images over NFS.
+- A post-download script that reads data outside its own folder, such as
+  `/images/drivers`, reads it over NFS with no check.
+- The post-init scripts run as root before FOS checks the image manifest. So
+  whoever can change the node's post-init folder controls the deploy, on NFS
+  and on HTTPS.
 - With a `web=` boot setting that uses `http://`, an attacker on the network
   can change the task settings. Use `https://` for `web=`.
 - If FOS cannot read its task settings from the server, the deploy uses NFS

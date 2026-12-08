@@ -68,7 +68,38 @@ To add your own script:
 > [!tip]
 > Because `fog.postdownload` is sourced, you generally don't need to `chmod +x`
 > your script — but keeping it executable does no harm. Make sure the files are
-> readable by the FOG/apache user so FOS can pull them over NFS.
+> readable by everyone. FOS reads them over NFS, or over HTTPS through the web
+> server on a node that serves images over HTTPS.
+
+## On an HTTPS node
+
+A node can have **Serve images over HTTPS** on. On an HTTPS deploy from that
+node, FOS reads the scripts over HTTPS, not from the NFS share. See
+[[kb/reference/https-deploy#Post-init and post-download scripts|HTTPS Image Deploy]].
+This applies to a FOG 1.6 server from `dev-branch` after 2026-12-08, and FOS
+Latest.
+
+- FOS reads every regular file in `/images/postdownloadscripts/` and its
+  subfolders before it writes to the disk. It checks the size and the SHA-256
+  of each file against the list that the node sends.
+- FOS stores the files in memory with mode 755. `${postdownpath}` is still
+  `/images/postdownloadscripts/`, so your scripts need no change.
+- The node does not send a symlink. Put a real file in the folder, not a link
+  to a file elsewhere.
+- The caps are 1000 files, 16 MiB for one file and 64 MiB in total. A folder
+  over a cap fails the task.
+- An empty folder runs no script. FOS never runs the NFS copy on an HTTPS
+  deploy.
+- A read outside the folder, such as `/images/drivers`, still comes from the
+  NFS share. FOS mounts the share read-only after the image is written. If
+  that mount fails, FOS prints
+  `* No NFS share for the post-download scripts' data: <the mount error>`, and
+  your script does not find the files. FOS does not check data from the share.
+
+An older FOS reads the scripts over NFS, as before. A newer FOS with an older
+FOG server fails every HTTPS deploy with the line
+`the node does not serve the scripts over HTTPS (HTTP 404); update the FOG server`.
+NFS deploys are not affected.
 
 ## Edit the scripts from the web UI
 

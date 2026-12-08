@@ -64,6 +64,25 @@ At the start of every task, FOS does these steps:
   same shell as FOS and sees all of the FOS variables.
 - It unmounts the share, and then it starts the task.
 
+An HTTPS deploy is different. When the node has **Serve images over HTTPS**
+on and the deploy uses HTTPS, FOS does these steps:
+
+- It reads every regular file in the scripts folder from the node over HTTPS.
+  It mounts no share. It checks the size and the SHA-256 of each file against
+  the list that the node sends.
+- It stores the files in memory, with mode 755, and sources `fog.postinit`
+  from there. With no `fog.postinit` in the folder, it sources nothing.
+- It removes the files, and then it starts the task.
+
+The node does not send a symlink. The caps are 1000 files, 16 MiB for one file
+and 64 MiB in total. Any failure, such as a cap, a changed file or an HTTP
+error, fails the task. FOS does not fall back to NFS. See
+[[kb/reference/https-deploy#Post-init and post-download scripts|HTTPS Image Deploy]].
+This applies to a FOG 1.6 server from `dev-branch` after 2026-12-08, and FOS
+Latest. An older FOS reads the scripts over NFS, as before. A newer FOS with an
+older FOG server fails every HTTPS deploy with the line
+`the node does not serve the scripts over HTTPS (HTTP 404); update the FOG server`.
+
 This happens for **every** task type: deploy, capture, wipe, inventory,
 Performance Test, and the others. If your script must act on only some tasks,
 test `$type` and `$mode` (see the variables below).
@@ -84,7 +103,8 @@ unchanged init.
 
    `${postinitpath}` holds the path of the scripts folder as FOS sees it.
 
-3. Make the files readable to everyone. FOS reads them over NFS.
+3. Make the files readable to everyone. FOS reads them over NFS, or over
+   HTTPS through the web server on an HTTPS deploy.
 
 If you have more than one storage node, the same files must be on each node
 that runs tasks. FOS reads the scripts from the node that the task uses. On
@@ -104,8 +124,8 @@ These were read in a lab boot of a Performance Test task:
 | `$osid` | the OS ID of the host's image | `9` |
 | `$osfamily` | the OS family the server sends. Empty on a server that does not send it | `windows` |
 | `$img` | the image name. It can be empty for a non-imaging task | `win11-lab` |
-| `$storage` | the NFS share that FOS mounted | `10.255.20.1:/images/dev/` |
-| `$postinitpath` | the scripts folder as FOS sees it | `/imagesinit/postinitscripts/` |
+| `$storage` | the NFS share of the node. On an HTTPS deploy, FOS mounts no share for the post-init scripts | `10.255.20.1:/images/dev/` |
+| `$postinitpath` | the scripts folder as FOS sees it. On an HTTPS deploy, it is the copy in memory, at the same path | `/imagesinit/postinitscripts/` |
 
 To see every variable in your FOS release, add `printenv | sort` to your
 script for one boot.

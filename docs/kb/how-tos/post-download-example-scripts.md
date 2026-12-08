@@ -209,9 +209,10 @@ debugPause
 [[ ! -d $clientdriverpath ]] && mkdir -p "$clientdriverpath" >/dev/null 2>&1
 echo -n "In Progress"
 
-rsync -aqz "$remotedriverpath" "$clientdriverpath" >/dev/null 2>&1
+# Keep rsync's error text: it goes into the error line on a failure.
+rsyncout=$(rsync -aqz "$remotedriverpath" "$clientdriverpath" 2>&1)
 
-[[ ! $? -eq 0 ]] && handleError "Failed to download driver information for [$machine/$osn/$arch]"
+[[ ! $? -eq 0 ]] && handleError "Failed to download driver information for [$machine/$osn/$arch]: $rsyncout"
 
 debugPause
 
