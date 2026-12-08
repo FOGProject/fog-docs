@@ -652,6 +652,13 @@ once:
 | `--fos-channel release` | Install the FOS build that matches this FOG release. This is the default |
 | `--fos-channel latest` | Install the newest FOS build, marked Latest, on every install and update |
 
+An install from a shallow clone (`git clone --depth 1`) of a working branch,
+such as `dev-branch`, installs the newest FOS build, marked Latest. A shallow
+clone has no commit count, so it has no build version. Pass
+`--fos-channel release` to install the FOS build that matches the release
+instead. A checkout of `master`, a release tag, or a tarball keeps the FOS
+build that matches its release.
+
 The installer records the choice as `BOOT_fos_channel` in `.fogsettings`. Later
 runs of `installfog.sh` and `updatefog.sh`, and updates from the web UI, keep
 it until you pass `--fos-channel` again. The kernel and init always come from
