@@ -204,8 +204,13 @@ A server with no IPv6 address gets the same configuration as before. It gets no 
 
 ## Web and FTP services
 
-- nginx listens on IPv6 on ports 80 and 443.
+- nginx listens on IPv6 port 80 on every address.
+- nginx listens on IPv6 port 443 only on the server's own IPv6 addresses: each one in the web certificate that the server holds when the installer runs. This matches IPv4, which listens on the server address only. On an nginx shared with other sites, FOG answers with its own certificate on its own addresses and leaves the other sites alone.
+- An IPv6 address that is not in the web certificate gets no HTTPS, for example `::1` or an address on a second network card. A client that follows the port 80 redirect to such an address gets "connection refused".
+- When nginx listens on an IPv6 address, the installer also writes `/etc/sysctl.d/90-fog-ipv6-nonlocal-bind.conf` with `net.ipv6.ip_nonlocal_bind = 1`. At boot, an IPv6 address cannot take a listener for a few seconds after it appears. Without the setting, nginx would fail to start then, for IPv4 as well. The setting applies to the whole host: any program may bind an address that the host does not hold. When nginx has no IPv6 listener, the installer removes the file.
 - vsftpd listens on IPv6 only when `net.ipv6.bindv6only` is `0`.
+
+These port 443 rules need FOG 1.6 `dev-branch` after FOGProject/fogproject#2614. Run the installer again to rewrite the nginx configuration.
 
 ## How default.ipxe picks the family
 
