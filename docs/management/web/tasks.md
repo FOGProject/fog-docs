@@ -303,6 +303,7 @@ This task will look for bad blocks on the hard disk and report them back to the 
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS Latest. An older FOS does not report disk health.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 This task checks the health of the disks in a host or in every host of a group. It is in the basic task list of a host and of a group.
 
@@ -316,6 +317,7 @@ The result shows on the **Disk Health** tab of the host. See [[1.6/management/we
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS Latest. An older FOS does not know this task. It stops with "Unknown mode" and stores nothing.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 This task lists the firmware in a host or in every host of a group. It is in the basic task list of a host and of a group.
 
@@ -336,6 +338,7 @@ The result shows on the **Firmware** tab of the host. Each run replaces the prev
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS from the Latest release that includes fos#244. An older FOS init does not know the `fwupdate` mode. It stops with "Unknown mode", installs nothing, and stores nothing.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 This task installs firmware updates on a host. It is an advanced task of a host. Start it from the **Advanced** tasks of the host.
 
@@ -407,6 +410,7 @@ A role grants this task as `tasktype.30`. See [[management/web/roles|Roles]].
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS from the Latest release that knows the `fwdbx` mode. An older FOS stops the task with "Unknown mode" and changes nothing on the host.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 This task installs the Secure Boot dbx update on a host. The dbx is the list of revoked boot files in the firmware. It is an advanced task of a host. Start it from the **Advanced** tasks of the host.
 
@@ -429,6 +433,7 @@ A role grants this task as `tasktype.32`. This permission is separate from `task
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS Latest. An older FOS does not know this task and stops it with `Unknown mode :: netdiscovery`. Update FOS to Latest.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 This task shows which switch and port each network adapter of a host is connected to. It is a separate Basic task for a host or a group. It is in the basic task list of a host and of a group.
 
