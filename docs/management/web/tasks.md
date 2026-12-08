@@ -467,6 +467,9 @@ This task will update and load ClamAV and scan the partition for viruses. It wil
 
 ### Hardware Inventory
 
+>[!info]
+>Applies to FOG 1.6 and later. An older FOS does not send the report token, so the server refuses its inventory post. The task still runs, but the host's inventory stays as it was. The server still accepts the inventory post of a registration that arrives within 120 seconds of host creation. Update FOS; the installer pulls the latest FOS release.
+
 [Video Tutorial](http://freeghost.sourceforge.net/videotutorials/InventoryUpdate.swf.html)
 
 The hardware inventory task will execute the same task as the fog.reginput client side task. Since the host is already registered, all it will do is update the computers inventory and restart. It is visioned that this task could be run on a regular interval on a group of all computers in your network, or some sub group of computers in your network. Then on the next reboot of those computers an inventory would be performed.
