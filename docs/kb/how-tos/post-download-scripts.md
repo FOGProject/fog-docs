@@ -118,6 +118,14 @@ storage group. See
 > out. Keep credentials out of these scripts. A version that is already in a
 > backup stays there.
 
+> [!warning] Put no secret in a script
+> Any computer that can reach the FOG server's web port can read every
+> post-download and post-init script of every storage group. The scripts were
+> readable from the share before, too. So a script must not hold a password,
+> an API key or a token. Do the step that needs a secret in the deployed
+> operating system instead, for example a domain join by the FOG client. See
+> [[kb/how-tos/post-download-scripts#Domain join password and product key|Domain join password and product key]].
+
 ## Variables available to your script
 
 FOS exports a number of variables you can branch on. The commonly used ones

@@ -125,6 +125,13 @@ group that the task's storage node belongs to. [[management/web/storage-sync|Sto
 decides which groups share one set. A group that uses the central copy reads
 the set of the central group. Storage nodes hold no copy.
 
+> [!warning] Put no secret in a script
+> Any computer that can reach the FOG server's web port can read every
+> post-init and post-download script of every storage group. The scripts were
+> readable from the share before, too. So a script must not hold a password,
+> an API key or a token. Do the step that needs a secret in the deployed
+> operating system instead, for example a domain join by the FOG client.
+
 ## Variables your script can use
 
 These were read in a lab boot of a Performance Test task:
