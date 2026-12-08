@@ -32,6 +32,9 @@ with `su -`, on a clone that another user owns:
 fatal: detected dubious ownership in repository
 ```
 
+The same message stops the `updatefog.sh` channel switch at "Fetching FOG".
+It also stops `revertupdate.sh --checkout`, which reports "git refused".
+
 ## Cause
 
 A `git clone --depth 1` has no commit graph. So `.githooks/lib/write-version-file.sh`
@@ -53,6 +56,12 @@ Latest FOS. The installer runs its git reads as the owner of the clone, with
 `runuser`, when it runs as root under `su -`. Under `sudo`, git runs as
 before. Alpine has no `runuser` by default and keeps the old behavior.
 
+The `updatefog.sh` channel switch (`fetch`, `checkout`, `merge`, `reset`) and
+`revertupdate.sh --checkout` run their git writes the same way
+(FOGProject/fogproject#2584). Under `su -`, the `fetch` uses the git
+credentials of the clone's owner, not the credentials of root. Under `sudo`, or
+for a clone that root owns, git runs as before.
+
 `--fos-channel release` still wins. On a shallow clone it downloads the FOS
 release that matches the release version.
 
@@ -72,4 +81,4 @@ Use one of these workarounds:
 - Run `./installfog.sh --fos-channel latest` on the shallow clone.
 - Update to `dev-branch`, then run the installer again.
 - For `dubious ownership`, run the installer with `sudo` from your own user,
-  not with `su -`.
+  not with `su -`. This also applies to `updatefog.sh` and `revertupdate.sh`.
