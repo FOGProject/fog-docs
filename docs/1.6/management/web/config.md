@@ -159,6 +159,19 @@ For more help, see [[kb/troubleshooting/troubleshoot-email|Troubleshooting email
 
 ## Other Settings
 
+### Firmware approval
+
+The setting `FOG_FIRMWARE_APPROVAL` is in the **Firmware** category of **FOG Settings**. It has two values. The default is `off`.
+
+| Value | What the Firmware Update task installs |
+|---|---|
+| `off` | Every update that fwupd offers, except a release that is excluded on the **Firmware** page. |
+| `required` | Only a release that is approved on the **Firmware** page. |
+
+Any other stored value, or a missing value, acts as `required`. The page refuses to save a value that is not `off` or `required`.
+
+An older FOS sends no credential, so the server refuses its firmware inventory post, and the host's Firmware tab stops updating until FOS is updated.
+
 ## Table display mode (infinite scroll vs. paging)
 
 >[!info] FOG 1.6

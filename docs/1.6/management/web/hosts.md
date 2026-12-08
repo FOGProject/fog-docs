@@ -505,6 +505,10 @@ The **Firmware** tab of a host lists the firmware that FOS found on the host. It
 
 Each run of the Firmware Inventory task or the Firmware Update task replaces the previous list. After an update, the list shows the new versions. A host that FOG never scanned shows: "No firmware inventory yet. Run the Firmware Inventory task. It needs FOS from Latest."
 
+An older FOS sends no credential, so the server refuses its firmware inventory post, and the host's Firmware tab stops updating until FOS is updated.
+
+The releases that the hosts offer are listed on the **Firmware** page of the main menu, where an administrator can approve or exclude them. See [[management/web/tasks#Firmware Update|Task Management]].
+
 To scan a host, use the Firmware Inventory task. See [[management/web/tasks#Firmware Inventory|Task Management]]. To install the updates that fwupd offers, use the Firmware Update task. See [[management/web/tasks#Firmware Update|Task Management]].
 
 ### Network Discovery tab
