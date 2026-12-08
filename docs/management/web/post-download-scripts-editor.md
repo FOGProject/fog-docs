@@ -20,12 +20,12 @@ tags:
 The **Post-download Scripts** menu shows the scripts that FOS runs as root on
 a host. It has two tabs:
 
-| Tab | Folder on the storage node | Entry file |
+| Tab | Folder in the script store, on the FOG server | Entry file |
 |---|---|---|
-| Post-download | `/images/postdownloadscripts` | `fog.postdownload` |
-| Post-init | `/images/dev/postinitscripts` | `fog.postinit` |
+| Post-download | `/opt/fog/fos-scripts/<id>/postdownload` | `fog.postdownload` |
+| Post-init | `/opt/fog/fos-scripts/<id>/postinit` | `fog.postinit` |
 
-FOS runs the entry file. The entry file runs your other scripts. To write the
+`<id>` is the ID of the storage group. FOS runs the entry file. The entry file runs your other scripts. To write the
 scripts themselves, see [[kb/how-tos/post-download-scripts|Post Download Scripts]] and
 [[kb/how-tos/post-init-scripts|Post-init Scripts]].
 
@@ -34,49 +34,72 @@ scripts themselves, see [[kb/how-tos/post-download-scripts|Post Download Scripts
 > edit them can run any command on those hosts. Give `postdownload.edit` only
 > to administrators.
 
-## How the scripts reach the storage nodes
+## Where the scripts live
 
-The scripts live on the storage nodes. [[management/web/storage-sync|Storage Sync]]
-copies them. Read that page for the full rules. In short:
+The scripts live in the **script store** on the FOG server. FOS fetches them
+from the FOG server over HTTPS on every boot. No share holds a copy, and
+[[management/web/storage-sync|Storage Sync]] does not copy them. The editor
+does not open a connection to a storage node.
 
-- The master node of the central (primary) group copies the folder to the
-  master nodes of the other groups that are associated with the item.
-- The master node of every group copies the folder to its own storage nodes.
-- A group that is not associated keeps its own scripts.
+> [!info] FOG 1.6 dev-branch and the next FOS release
+> The script store applies to the next FOS release and FOG 1.6 dev-branch. An
+> older FOS ignores `fosscripts=` and keeps reading the share. It runs the
+> copy on the share, not the copy in the script store.
 
-The FOGSyncReplicator service does the copy. The same service also copies
-snapins and images.
+> [!warning] Do not run a file from a share
+> A script that runs a file from a share reopens the hole. For example, a
+> script that sources a file from `/images`, or from a mount of `$storage`,
+> gives up the protection of the script store. Put every file that your script
+> runs in the script set.
 
-> [!important]
-> **This is new in this release.** On a group that is associated with the
-> item, the central group's files replace the local files:
->
-> - A file with the **same name** is **replaced**. This includes the entry
->   files `fog.postdownload` and `fog.postinit`.
-> - A file that exists **only on the target** is **kept**. FOG never deletes
->   it.
->
-> So a custom script that stays on disk runs only if the central entry file
-> calls it.
+The two built-in items of **Storage Sync** stay. Their storage groups decide
+which groups share one set of scripts:
 
-Each item is associated only with the group that has the lowest id, as the
-central group. Nothing crosses groups until an administrator adds groups on
-**Storage Sync**.
+- A group that is associated with the item, when the item has a central
+  (primary) group, uses the set of the central group.
+- Every other group uses its own set. This includes an associated group when
+  the item has no central group.
+
+The installer copies the scripts that FOS ran before into the store, once, at
+the upgrade. It reads the master node of each group over SFTP. It never
+changes or deletes the old copy on the share. It writes a report of every
+imported file to `/opt/fog/fos-scripts/IMPORT-REPORT-<timestamp>.txt`. The
+report marks each file that differs from its last save in the editor with
+"changed outside the editor". Read it, because the import takes the copy that
+FOS ran, whoever wrote it.
+
+An older copy on the share is not removed. Remove it yourself when no
+older FOS boots from that node.
+
+You can add helper files in sub-folders. Copy them as root into
+`/opt/fog/fos-scripts/<id>/`. A file can no longer be added over FTP. A set
+holds at most 1000 files, 16 MiB for each file and 64 MiB in total. A boot
+fails when a set is over a cap.
 
 ## Storage group
 
 Each tab has a **Storage group** select. It lists:
 
 - the central (primary) group, marked "(central)";
-- every group that is not associated with the item.
+- every group that is not associated with the item;
+- when the item has no central group, every group.
 
-It does not list a group that is associated with the item. The central copy
-replaces the files of that group, so an edit there is lost. A save writes to
-the master node of the group that you pick. That master then copies to its own
-storage nodes.
+It does not list a group that is associated with the item when the item has a
+central group. That group uses the set of the central group, so an edit there
+has no effect. A save writes to the script store, in the set of the group that
+you pick.
 
 If no group can be edited, the page shows an error. Pick a central group on
 **Storage Sync**.
+
+### A group that is not imported
+
+When the upgrade import fails for a group, the editor shows the group with no
+files and the button **Import from the master node**. Click it to run the
+import for that group. The button needs `postdownload.edit`. Until the import
+succeeds, every boot that uses the group fails with a message. See
+[[kb/troubleshooting/fos-scripts-fetch-failed|FOS Stops With "The postinit scripts from the FOG server failed"]].
+The old copy on the share stays unchanged, so a failed import loses nothing.
 
 ## Permissions
 
@@ -97,14 +120,13 @@ user with `*` has them until you grant them on a role. See
 - **Check:** runs `bash -n` on the text in the editor and shows each syntax
   error. It also warns about `exit`: FOS sources these scripts, so use
   `return`.
-- **Save:** writes the script to the master node of the chosen storage group. If someone saved the
+- **Save:** writes the script to the script store, in the set of the chosen storage group. If someone saved the
   script after you opened it, FOG refuses the save and tells you. Open the
   script again and make your change again.
 - **New script:** enter a name. Names use letters, digits, `.`, `_` and `-`.
   The new script starts with `#!/bin/bash`.
-- **Delete:** removes the script from the master node of the chosen storage group. You cannot delete
-  an entry file. A deleted script stays on the other nodes, because the copy
-  never deletes a file there.
+- **Delete:** removes the script from the script store, in the set of the chosen storage group. You cannot delete
+  an entry file.
 - **History:** opens the History card for the open script. See
   [[#Script history|Script history]].
 
@@ -139,7 +161,7 @@ To use the history:
 - Select a version in the list. The card shows a line comparison of that
   version with the text in the editor.
 - Click **Restore this version** to write the selected version back to the
-  master node of the storage group. The restore uses the same conflict check as
+  script store, in the set of the storage group. The restore uses the same conflict check as
   **Save**. If someone saved the script after you opened it, FOG refuses the
   restore. FOG records the restore as a new version and in the audit log.
   Unsaved changes in the editor are lost.

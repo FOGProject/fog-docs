@@ -26,6 +26,8 @@ or github issues to report the problem and get help.
 - [[replication-files-not-confirmed|Replication Log Says Files Are Not Yet Confirmed]] — FOG 1.6 and later
 - [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.6 dev-branch
 - [[deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]] — FOG 1.6 dev-branch and later
+- [[fos-scripts-fetch-failed|FOS Stops With "The postinit scripts from the FOG server failed"]] — the next FOS release and FOG 1.6 dev-branch
+- [[fos-scripts-no-tls-pin|FOS Refuses to Fetch the Scripts — Cannot Verify the TLS Certificate]] — the next FOS release and FOG 1.6 dev-branch
 - [[replication-cannot-run-as-storage-account|Replication Cannot Run as the Storage Account]]
 - [[macos-web-certificate-not-standards-compliant|Safari Rejects the FOG Web Certificate — Not Standards Compliant]] — fixed in FOG 1.6 dev-branch builds after 2026-12-08
 - [[log-viewer-no-transfer-logs|Log Viewer Lists No Transfer Log]] — fixed in FOG 1.6 dev-branch

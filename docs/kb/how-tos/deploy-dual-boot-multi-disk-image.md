@@ -26,7 +26,10 @@ See also
 
 ## Post-Download Script
 
-Post-download scripts live on the FOG server at `/images/postdownloadscripts/`.
+Post-download scripts live in the script store on the FOG server, at
+`/opt/fog/fos-scripts/<id>/postdownload/`. `<id>` is the ID of the storage
+group. An older FOS ignores `fosscripts=` and keeps reading the share. A script
+that runs a file from a share reopens the hole.
 
 You need to use `efibootmgr` in a post-download script to configure the EFI boot
 entries and maintain your dual-boot config. This is an example of a line in a

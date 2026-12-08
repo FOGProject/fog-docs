@@ -32,8 +32,17 @@ and which variables it sets.
 | `fog.copydrivers` | Copies the driver folder for this hardware model and Windows version into `C:\Drivers` |
 | `fog.updateunattend` | Writes the computer name and, if the host joins a domain, the domain join into `unattend.xml` |
 
-Put all three files in `/images/postdownloadscripts/` on the FOG server.
-`fog.postdownload` replaces the file that the installer creates there.
+Put all three files in the post-download script set of your storage group,
+`/opt/fog/fos-scripts/<id>/postdownload/` on the FOG server. The editor under
+**Post-download Scripts** can add them. `fog.postdownload` replaces the
+starter file of the set. An older FOS ignores `fosscripts=` and keeps reading
+the share, `/images/postdownloadscripts/`.
+
+> [!warning] Do not run a file from a share
+> A script that runs a file from a share reopens the hole. These scripts read
+> the driver folder `/images/drivers` and copy it to the deployed disk. That is
+> data, and it is fine. Do not source or run a file from `/images`. Keep every
+> script in the script set.
 
 ## fog.postdownload
 
@@ -46,7 +55,7 @@ The call to `fog.updateunattend` is commented out. Remove the `#` to use it.
 ```bash
 #!/bin/bash
 . /usr/share/fog/lib/funcs.sh
-[[ -z $postdownpath ]] && postdownpath="/images/postdownloadscripts/"
+[[ -z $postdownpath ]] && postdownpath="/images/postdownloadscripts/"  # FOS sets it; this is only a fallback for an older FOS
 # FOS sets osClass from the image's OS (determineOS, FOS 20261110 or later).
 # On an older FOS kernel osClass is empty, so derive it from the osid.
 if [[ -z $osClass ]]; then
