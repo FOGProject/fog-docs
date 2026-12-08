@@ -50,6 +50,11 @@ Capture, hostless and USB-boot tasks also use NFS.
 Once FOG offers HTTPS, the deploy does not fall back to NFS. A file that
 differs from the manifest, a transfer error or a bad manifest fails the task.
 
+A token refusal is the one exception. On a first HTTP 401 for the manifest or a
+metadata file, FOS asks the FOG server once for a new token. If the server sends
+a token, FOS goes on over HTTPS. If it sends none, the deploy uses NFS. A second
+401, or a 401 during a partition stream, fails the task.
+
 The partition that FOS was writing is not safe to boot. Bytes reach the disk
 before FOS can check them. So FOS first erases the partition with `wipefs -a`.
 The disk then cannot boot what FOS wrote. The error line says so.
