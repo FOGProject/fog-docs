@@ -366,6 +366,15 @@ Two consequences worth knowing:
   for a new certificate when its own has 30 days or fewer left, the same
   window as the main server. If the master does not answer, the node keeps
   its current certificate and the installer prints the expiry date.
+- **The daily job renews it too.** The same daily job as on the main server
+  runs on a storage node. In the last 30 days it asks the master for a new
+  certificate, the same way the installer does. If the master refuses or
+  cannot be reached, the node keeps its current certificate, and the job
+  exits with an error, so the timer or cron shows the failure. A
+  certificate managed outside FOG is not touched.
+- **An older master cannot renew a node.** A master without
+  `service/nodecert.php` answers every request with an error, and the job
+  fails each day. Update the master first.
 
 ## Certificate paths
 
