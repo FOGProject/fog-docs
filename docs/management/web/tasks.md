@@ -346,6 +346,8 @@ The task installs the updates that fwupd offers for the devices of the host. Whe
 
 When the setting is `required`, the task installs only a release that an administrator approved on the **Firmware** page. The page is in the main menu. A release is one version of a device firmware, shown with its device name. To approve a release, select its row and click **Approve**. To block a release, click **Exclude**. To remove a decision, click **Clear**. An excluded release is never installed, in either mode. FOS gets the list of decisions from the server and skips a release that is not approved. The server also refuses to send the CAB file of such a release. The permission `firmware.approve` is needed to approve, exclude or clear.
 
+Under `required`, the first Firmware Update task on a host flashes nothing. FOS reports the releases it is offered, and they appear on the **Firmware** page. Approve the releases you want, then run the task again.
+
 > [!info]
 > An older FOS sends no credential, so the server refuses its firmware inventory post, and the host's Firmware tab stops updating until FOS is updated.
 
