@@ -27,6 +27,7 @@ or github issues to report the problem and get help.
 - [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.6 dev-branch
 - [[deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]] — FOG 1.6 dev-branch and later
 - [[replication-cannot-run-as-storage-account|Replication Cannot Run as the Storage Account]]
+- [[macos-web-certificate-not-standards-compliant|Safari Rejects the FOG Web Certificate — Not Standards Compliant]] — fixed in FOG 1.6 dev-branch builds after 2026-12-08
 - [[log-viewer-no-transfer-logs|Log Viewer Lists No Transfer Log]] — fixed in FOG 1.6 dev-branch
 - [[no-disk-intel-raid-mode|FOS Finds No Disk on an Intel Machine in RAID Mode]] — fixed in FOS kernels built after 2026-12-01
 - [[check-tasks-use-only-one-disk|Disk Surface Test, Test Disk or File Recovery Uses Only One Disk]] — fixed in FOS Latest 20261203-135316
