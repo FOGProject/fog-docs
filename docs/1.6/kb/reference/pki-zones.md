@@ -45,7 +45,7 @@ page is the reference the other two link back to.
 
 | Zone | What it protects | Lifetime | Cost of changing it |
 |---|---|---|---|
-| **Web TLS** | The browser/API connection to the FOG web UI | Leaf: 5 years fixed (Web CA: 30 years) | None. Browsers just need the issuer trusted. |
+| **Web TLS** | The browser/API connection to the FOG web UI | Leaf: 825 days, Apple's limit (Web CA: 30 years) | None. Browsers just need the issuer trusted. |
 | **Client Communication** | fog-client's encrypted check-in with the server | 10 years fixed | Medium. Every registered client must re-pin. |
 | **Secure Boot** | The signature on the FOS kernels | CA (what's enrolled): 30 years · leaf: 5 years | High. Firmware re-enrollment on every machine. |
 
@@ -222,9 +222,13 @@ openssl.
 
 ## Leaf renewal
 
-The web leaf and the Secure Boot signing leaf default to 5 years — short
-enough that a compromised leaf key ages out on its own, long enough that
-nothing renews them automatically. To rotate either one sooner:
+The web leaf lasts 825 days. That is the longest validity macOS and iOS
+accept for a TLS server certificate, a private CA's included. The web leaf
+also carries an extended key usage of serverAuth, which Apple requires too.
+Any installer run in the web leaf's last 30 days signs a new one.
+
+The Secure Boot signing leaf defaults to 5 years. Nothing renews it
+automatically. To rotate either leaf sooner:
 
 ```bash
 /opt/fog/pki/renewal-helper --zone web
