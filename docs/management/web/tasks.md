@@ -429,6 +429,30 @@ To see what a host has before you update it, run the Firmware Inventory task. Se
 
 A role grants this task as `tasktype.30`. See [[management/web/roles|Roles]].
 
+#### Update firmware first on a deploy
+
+A Deploy task can install the firmware updates before it writes the disk. Select **Update firmware first** in the deploy dialog of a host, of several hosts, or of a group.
+
+- The box shows only for a Deploy task, and only to a user whose role grants both the Deploy task and `tasktype.30`. The server refuses the option from any other user, in the web UI and in the API.
+- The box is not offered for a multicast deploy, and not for a scheduled deploy.
+- The host installs the same updates as a Firmware Update task, with the same approval rule (`FOG_FIRMWARE_APPROVAL`).
+
+What the host does:
+
+1. The host checks in for the deploy. The firmware update window and limit hold it, as they hold a Firmware Update task. See [[1.6/management/web/config#Firmware update window and limit|Firmware update window and limit]].
+2. FOS installs the approved updates and sends the inventory.
+3. If FOS staged a BIOS/UEFI capsule, the host reboots. The firmware installs the capsule during startup. The host must then network boot (PXE) again. It returns to the same Deploy task, and FOS checks the result and sends the inventory again.
+4. FOS deploys the image.
+
+A failed or skipped update does not stop the deploy. For example, FOS skips a capsule on a host with BitLocker turned on, then deploys. The **Firmware** tab of the host shows the result. If FOS cannot unmount the EFI system partition after the updates, the deploy stops with an error and writes nothing to the disk.
+
+While a firmware-first deploy runs, it counts toward `FOG_FIRMWARE_MAX_CONCURRENT` for up to 2 hours after each check-in, including while it writes the image.
+
+>[!warning] Known limit
+>The host must network boot after a BIOS update. Some BIOS updates reset the boot order, so the host can start from its disk instead. The task then stays in progress until the host network boots again, or until you cancel the task. This option is not yet tested on real Dell, Lenovo or HP hardware.
+
+This option needs FOG 1.6 `dev-branch` after FOGProject/fogproject#2618 and FOS from the Latest release after FOGProject/fos#266. An older FOS ignores the option and deploys with no firmware step.
+
 ### Secure Boot dbx Update
 
 >[!info]
