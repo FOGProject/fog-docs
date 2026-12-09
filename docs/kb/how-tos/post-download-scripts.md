@@ -20,6 +20,14 @@ the hook you use for anything FOG itself doesn't do — injecting drivers,
 recreating UEFI boot entries, renaming partitions, writing host-specific config,
 and so on.
 
+> [!warning] Secrets need FOG_HOSTKEY_ALLOWED_SOURCES
+> A script reads a password from a [[fos-secrets|FOS secret]], not from the
+> script text. FOS gets no secret until **FOG Settings ›
+> FOG_HOSTKEY_ALLOWED_SOURCES** lists your imaging networks. The setting is
+> empty on a new install. Until you set it, each `$FOGSECRET_` variable is
+> empty, and nothing shows an error. See
+> [[#Use a secret in a script]].
+
 > [!note]
 > These run **after a deploy (download)** only. To run something before any
 > task, or to change FOS itself without building a custom init, use a

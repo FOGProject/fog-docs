@@ -19,6 +19,14 @@ every task**, before the task does any work. The script lives on your storage
 node, not inside the init. So you can change how FOS behaves without building
 a custom init, and a FOG or FOS update never overwrites your change.
 
+> [!warning] Secrets need FOG_HOSTKEY_ALLOWED_SOURCES
+> A script reads a password from a [[fos-secrets|FOS secret]], not from the
+> script text. FOS gets no secret until **FOG Settings ›
+> FOG_HOSTKEY_ALLOWED_SOURCES** lists your imaging networks. The setting is
+> empty on a new install. Until you set it, each `$FOGSECRET_` variable is
+> empty, and nothing shows an error. See
+> [[#Use a secret in a script]].
+
 > [!info] The script store on the FOG server
 > The script lives on the FOG server, in the **script store**
 > (`/opt/fog/fos-scripts/`). It does not live on a storage node or on a share.
