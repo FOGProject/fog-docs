@@ -19,7 +19,7 @@ tags:
 An imaging task is slower than it was, or slower than on other hardware. This page shows how to find
 the part that is slow. You test one part at a time, so each test isolates one component.
 
-The tests in this page come from three forum threads and one GitHub issue. See [[#Sources|Sources]].
+The tests in this page come from five forum threads and one GitHub issue. See [[#Sources|Sources]].
 Each command is the command that a thread gave. The thread
 that gave a command is named next to it.
 
@@ -61,8 +61,7 @@ Look for a 100 Mb/s hub, switch port, cable or adapter in the path.
 ## FOG 1.6: run the Performance Test task first
 
 >[!info]
->Applies to FOG 1.6 and later, with a FOS release that includes fos#198. An older FOS does not know the
->`perftest` mode.
+>Applies to FOG 1.6 and later.
 
 FOG 1.6 has an advanced task, **Performance Test**. The task times the disk, the network and the decompression for you. It
 names the slowest one.
