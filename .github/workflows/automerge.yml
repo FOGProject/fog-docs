@@ -1,0 +1,50 @@
+# Arms auto-merge on a pull request to master, so a docs PR merges when the
+# required "check" job (docs-check.yml) passes. The factory opens docs PRs on
+# its own; without this, each one waits for a person to merge it.
+#
+# Auto-merge waits only for REQUIRED checks. On a branch with none, it merges
+# the moment the PR opens, untested. So the job refuses to arm until master's
+# ruleset requires at least one check. fogproject's automerge.yml has the same
+# guard, for the same reason.
+#
+# GITHUB_TOKEN arms the merge, so the merge commit starts no other workflow.
+# translate.yml runs on push to master; its daily schedule picks up what a
+# merge by this token skips.
+name: Auto-merge
+
+on:
+  pull_request:
+    types: [opened, ready_for_review, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  arm:
+    name: arm auto-merge
+    # Same-repo branches only: a fork PR never merges without a person.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.base.ref == 'master'
+      && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse to arm without required checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          n=$(gh api "repos/${{ github.repository }}/rules/branches/$BASE" \
+            --jq '[.[] | select(.type == "required_status_checks")
+                   | .parameters.required_status_checks[]] | length')
+          if [ "${n:-0}" -lt 1 ]; then
+            echo "::error::$BASE has no required status checks, so auto-merge would merge untested. Not arming."
+            exit 1
+          fi
+          echo "$BASE enforces $n required checks; arming."
+      - name: Arm auto-merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr merge "$PR" --repo "${{ github.repository }}" --auto --merge
