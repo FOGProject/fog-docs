@@ -345,6 +345,13 @@ The task writes nothing to any disk. A failing disk is recorded, and the task st
 
 The result shows on the **Disk Health** tab of the host. See [[1.6/management/web/hosts#Disk Health tab|Disk Health tab]] and [[disk-health-check|Disk Health Check Before Deploy]].
 
+### Performance Test
+
+>[!info]
+>Applies to FOG 1.6 and later, with a FOS release that includes fos#198. An older FOS does not know the `perftest` mode.
+
+This advanced task times the disk, the network and the decompression of a host, or of every host of a group. It names the slowest stage. It needs no image and changes nothing on the disk. The result shows on the **Performance** tab of the host. See [[slow-imaging-performance|Slow Imaging — How to Measure Where the Time Goes]] and [[1.6/management/web/hosts#Performance tab|Performance tab]].
+
 ### Firmware Inventory
 
 >[!info]
