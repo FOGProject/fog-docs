@@ -57,6 +57,7 @@ or github issues to report the problem and get help.
 - [[memtest-kernel-not-recognized|FOG_MEMTEST_KERNEL Shows "This name is not a recognized file in the boot directory"]] — FOG 1.6 and later
 - [[storage-node-not-registered|Storage Node Not in Storage Management After Install]] — fixed in FOG 1.6 dev-branch builds after 2026-12-07
 - [[storage-node-wol-class-fogcore-not-found|Wake-on-LAN Fails Through a Storage Node — Class "FOGCore" not found]] — fixed in FOG 1.6 dev-branch builds after 2026-12-08
+- [[mariadb-upgrade-collation-mix|Upgrading MariaDB — Illegal mix of collations]] — FOG 1.6 and later
 - [[installer-checking-package-php-pecl-zip-failed|Installer Stops at "Checking package: php-pecl-zip ... Failed!"]] — FOG 1.6 and later
 - [[alpine-install-fails-token-get-all|Alpine Install Fails With "Call to undefined function FOG\Items\token_get_all()"]] — fixed in FOG 1.6 dev-branch builds after 2026-12-07
 - [[ipxe-rebuild-missing-build-tools|iPXE Rebuild Fails: "could not find isolinux.bin" or "aarch64-linux-gnu-gcc: command not found"]] — fixed in FOG 1.6 dev-branch builds after 2026-12-04
