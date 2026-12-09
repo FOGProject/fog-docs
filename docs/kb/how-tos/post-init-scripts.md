@@ -21,7 +21,7 @@ a custom init, and a FOG or FOS update never overwrites your change.
 
 > [!warning] Secrets need FOG_HOSTKEY_ALLOWED_SOURCES
 > A script reads a password from a [[fos-secrets|FOS secret]], not from the
-> script text. FOS gets no secret until **FOG Settings ›
+> script text. FOS gets no secret until **FOG Settings →
 > FOG_HOSTKEY_ALLOWED_SOURCES** lists your imaging networks. The setting is
 > empty on a new install. Until you set it, each `$FOGSECRET_` variable is
 > empty, and nothing shows an error. See
@@ -137,8 +137,9 @@ the set of the central group. Storage nodes hold no copy.
 > Any computer that can reach the FOG server's web port can read every
 > post-init and post-download script of every storage group. The scripts were
 > readable from the share before, too. So a script must not hold a password,
-> an API key or a token. Do the step that needs a secret in the deployed
-> operating system instead, for example a domain join by the FOG client.
+> an API key or a token. Save the value as a FOS secret, and read it in the
+> script, as the next section shows. You can also do the step in the
+> deployed operating system, for example a domain join by the FOG client.
 
 ## Use a secret in a script
 

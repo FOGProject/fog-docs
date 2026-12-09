@@ -54,7 +54,8 @@ A secret has a name and a value.
 
 FOG never shows a value again after you save it. The list shows only the
 name, the variable name, who changed the secret, and when. No page, export or
-API call returns a value. To change a value, enter the name and a new value,
+REST API call returns a value. Only FOS, with the token of its task, gets the
+values. To change a value, enter the name and a new value,
 and select **Replace value**. To remove a secret, select it in the list and
 delete it.
 
@@ -118,9 +119,11 @@ A script gets the secrets only when all of these are true:
     task gets no secret. These boots have no task: registration, quick
     inventory, `sysinfo`, debug from the menu, and Secure Boot enrollment. To
     use a secret on such a computer, queue a task, for example an Inventory
-    task, in place of the menu item.
--   **FOG_HOSTKEY_ALLOWED_SOURCES** is set, and the imaging computer is
-    inside the listed networks.
+    task, in place of the menu item. A registration that continues into a
+    deploy gets a task at that point. Its post-download scripts get the
+    secrets. Its post-init scripts get none.
+-   **FOG_HOSTKEY_ALLOWED_SOURCES** is set, and the host is inside the
+    listed networks.
 
 If one of these is not true, the script sees each `$FOGSECRET_` variable
 empty. FOS does not stop the task and does not print an error. Test the
@@ -133,12 +136,13 @@ variable.
 
 -   A script runs as root in FOS. Anything that runs in the script, or in the
     same FOS session, can read the value.
--   Any computer inside **FOG_HOSTKEY_ALLOWED_SOURCES** that knows the MAC
-    address of a host with a queued task can ask for that task's token, and
-    then for the secrets. Keep the imaging networks apart from user networks.
-    Use a join account that can only join computers to the domain.
--   A person with `fossecret.edit` can replace a value, and a person with
-    the script editor permission can write a script that prints a value. Give
+-   A computer inside **FOG_HOSTKEY_ALLOWED_SOURCES** can ask for the token
+    of a queued task. It needs only the MAC address of that host. With the
+    token, it can then ask for the secrets. Keep the imaging networks apart
+    from user networks. Use a join account that can only join computers to
+    the domain.
+-   A person with `fossecret.edit` can replace a value. A person with the
+    script editor permission can write a script that prints a value. Give
     both permissions to administrators only.
 
 ## The key that seals the values
