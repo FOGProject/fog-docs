@@ -235,6 +235,34 @@ The menu can show these messages to the technician:
 | `That image is not in a site this account manages.` | **Deploy Image** refuses an image outside the sites of the account. The image list on the console shows only the images the account may deploy. |
 | `That session's image is not in a site this account manages.` | **Join Multicast Session** and Create Session refuse when a session with that name uses an image outside the sites of the account. |
 
+### Update Product Key
+
+>[!info] FOG 1.6 dev-branch builds after 2026-12-09
+>This section needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2645.
+
+> -   **Update Product Key** asks for a FOG username and password. Before,
+>     the menu wrote the key with no login.
+>
+> -   The account must have the `host.edit` permission. The host must be in
+>     a site the account manages.
+>
+> -   A pending or unregistered host is refused with this message:
+>
+>     ```
+>     This host must be registered before its product key can be set.
+>     ```
+>
+> -   If the menu item has a menu password, the menu asks for it before the
+>     login, as for the other items.
+
+The menu can show these messages to the technician:
+
+| Message | Meaning |
+|---|---|
+| `Sign in to update the product key.` | The request has no login. |
+| `That account may not edit hosts.` | The account does not have the `host.edit` permission. |
+| `This host is not in a site this account manages.` | The host is registered, but not in a site the account manages. |
+
 ### Enroll Secure Boot Key
 
 > -   Only relevant to clients booting with UEFI Secure Boot enabled. The
