@@ -529,6 +529,10 @@ FOG records a row only for a registered host with an active task. An unregistere
 
 To start a check without an image task, use the Disk Diagnostics task. See [[management/web/tasks#Disk Diagnostics|Task Management]]. For what each Result and Self-test value means, see [[disk-health-check|Disk Health Check Before Deploy]].
 
+### Performance tab
+
+The **Performance** tab of a host is under the **History** menu. It is read only. It has one row for each run of the Performance Test task, newest first. The columns are Date, Disk, Disk MB/s, Network MB/s, Decompress MB/s, Ratio, Format, Limited by, Kernel and Init. A rate of `not measured` means that FOS skipped the stage. **Limited by** names the slowest stage. See [[slow-imaging-performance|Slow Imaging — How to Measure Where the Time Goes]].
+
 ### Firmware tab
 
 >[!info]
