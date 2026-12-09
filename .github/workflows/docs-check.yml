@@ -1,0 +1,45 @@
+# Checks a docs pull request: the Quartz build, the anchor and version-split
+# checkers, and the script tests. These are the validation commands that
+# CLAUDE.md lists. The build is the first step because check-anchors.mjs reads
+# the built site in quartz/public.
+#
+# This is also what makes the repo ready for the software factory: `factory
+# check` needs a workflow that runs on pull_request.
+name: Docs check
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: quartz/package-lock.json
+
+      - name: Install Quartz
+        working-directory: quartz
+        run: npm ci
+
+      - name: Build the docs
+        working-directory: quartz
+        run: npm run docs:build
+
+      - name: Check anchors
+        run: node scripts/check-anchors.mjs
+
+      - name: Check the 1.5/1.6 split
+        run: node scripts/check-version-split.mjs
+
+      - name: Script tests
+        run: node --test "scripts/*.test.mjs"
