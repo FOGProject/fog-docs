@@ -132,15 +132,91 @@ variable in your script, as in the example above.
 An older FOS never asks for secrets, so its scripts see no `FOGSECRET_`
 variable.
 
+## Which computer gets the secrets
+
+FOG sends the secrets of a task to one computer. That computer is the first
+IP address that boots the task.
+
+### The first computer owns the task
+
+The first IP address that boots a task owns the secrets of that task. One of
+these events makes the owner:
+
+-   The PXE boot menu runs for the task.
+-   The hostless boot runs for the task.
+-   FOS sends its first host-information request for the task. This is how a
+    USB boot gets armed. It is also how a registration that continues into a
+    deploy gets armed.
+
+Another IP address can never take over the task. The REST task record shows
+the owner as `bootIP`.
+
+### The secrets go out once for each boot
+
+The FOG server sends the secrets one time for each boot. It sends them only
+to the owner IP address. A new PXE boot from the same IP address sends them
+again. For example, a firmware-first deploy reboots inside the task. The
+reboot gets the secrets again.
+
+### Cases that give no secrets
+
+In each of these cases the script sees each `$FOGSECRET_` variable empty.
+FOG shows no error to the computer.
+
+-   FOS asks for the secrets a second time in one boot.
+-   A second USB boot of the same task. No PXE boot menu runs, so the task
+    is not armed again.
+-   The IP address of the computer changes between the PXE boot and FOS. A
+    second network card, a new DHCP lease, or IPv6 for PXE and IPv4 for FOS
+    can cause this.
+-   Any request from an IP address that does not own the task.
+
+### The log
+
+FOG writes each arm and each request for the secrets to `faults-web.log`. To
+read it, open the **Log Viewer** and select **Faults**. A line has this
+shape:
+
+```
+FOG bootarm: host <name> task <id> ip <IP>: <result>
+FOG fossecrets: host <name> task <id> ip <IP>: <result>
+```
+
+| Result | Meaning |
+|---|---|
+| `arm: owned` | This IP address is now the owner of the task. |
+| `arm: re-armed` | The owner booted the task again. It can get the secrets again. |
+| `arm refused: task owned by <IP>` | A second computer booted the task. The line names the owner. |
+| `released` | FOG sent the secrets to the owner. |
+| `refused: not the boot IP (owner <IP>)` | A second computer asked for the secrets. The line names the owner. |
+| `refused: already released` | The owner asked a second time in one boot. |
+| `refused: no boot` | No computer armed the task. |
+| `refused: token` | The task token was not valid. |
+
+> [!warning]
+> The result `arm refused: task owned by <IP>` or `refused: not the boot IP`
+> means a second computer asked for the secrets of this task. Treat it as a
+> possible theft. Change the secret, and find the computer with that IP
+> address.
+
+A log line never holds a secret value or a token.
+
+### Behind a proxy or NAT
+
+Behind a proxy or NAT, every request comes from one IP address. The IP rule
+then adds nothing. The once-for-each-boot rule and the log still work.
+
 ## What the secret store does not protect
 
 -   A script runs as root in FOS. Anything that runs in the script, or in the
     same FOS session, can read the value.
--   A computer inside **FOG_HOSTKEY_ALLOWED_SOURCES** can ask for the token
-    of a queued task. It needs only the MAC address of that host. With the
-    token, it can then ask for the secrets. Keep the imaging networks apart
-    from user networks. Use a join account that can only join computers to
-    the domain.
+-   A computer inside **FOG_HOSTKEY_ALLOWED_SOURCES** can copy the MAC
+    address of a host with a queued task. If that computer asks first, it
+    gets the secrets. The real computer then gets none, and its script
+    fails. The log shows both IP addresses. FOG cannot stop this. Only a key
+    that the computer itself holds could stop it, and FOG does not have one.
+    Keep the imaging networks apart from user networks. Use a join account
+    that can only join computers to the domain.
 -   A person with `fossecret.edit` can replace a value. A person with the
     script editor permission can write a script that prints a value. Give
     both permissions to administrators only.
