@@ -75,3 +75,4 @@ or github issues to report the problem and get help.
 - [[shallow-clone-install-downloads-release-fos|Install From a Shallow Clone Downloads the Release-Tag FOS, Not Latest]] — fixed in FOG 1.6 dev-branch
 - [[nginx-install-also-installs-apache|nginx Install Also Installs Apache]] — fixed in FOG 1.6 dev-branch
 - [[primary-storage-group-cannot-be-removed|Primary Storage Group Cannot Be Removed — The Removed Storage Group Comes Back]] — fixed in FOG 1.6 dev-branch builds after 2026-12-02
+- [[host-edit-saves-then-host-is-not-valid|A Host Change Saves, Then Shows "Host is not valid!"]] — fixed in FOG 1.6 dev-branch builds after 2026-12-09
