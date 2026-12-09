@@ -139,7 +139,8 @@ A host consists of the following __Required__{ .red } Fields:
 > `00:11:22:33:44:55`.
 
 > [!NOTE]
-> The MAC Address has a description field. This can currently only be set via the api and can be whatever you want it to be.
+> The MAC Address has a description field. It can be whatever you want it to be.
+> You can set it on the host's **MAC Addresses** tab (see [[#Describing a MAC address|Describing a MAC address]]), or with the API.
 > For example you could use the [FOGApi powershell module](https://github.com/darksidemilk/FogApi) to set the mac descriptions to the make/model of the adapter like so
 
 ```
@@ -369,6 +370,22 @@ suggest multicast groups.
     you can also *"Update Current Listings"* giving updated
     information on the MAC Addresses and their manufactures, listing it
     under the Host.
+
+#### Describing a MAC address
+
+Each MAC address on a host has an optional description, such as
+`Dock NIC` or `Wi-Fi - Intel AX210`. The host's **MAC Addresses** tab
+shows it in the **Description** column.
+
+-   To set it when you add a MAC address, fill in **Description** in the
+    **Add New MAC Address** dialog.
+-   To change it later, click the pencil icon in the row's
+    **Description** cell. The dialog shows the MAC address read-only.
+    Enter the new description, then click **Update**. To remove the
+    description, clear the field and click **Update**.
+
+The description is a label for people. FOG does not use it to find or
+boot a host.
 
 ### Host Status
 
