@@ -19,6 +19,14 @@ every task**, before the task does any work. The script lives on your storage
 node, not inside the init. So you can change how FOS behaves without building
 a custom init, and a FOG or FOS update never overwrites your change.
 
+> [!warning] Secrets need FOG_HOSTKEY_ALLOWED_SOURCES
+> A script reads a password from a [[fos-secrets|FOS secret]], not from the
+> script text. FOS gets no secret until **FOG Settings →
+> FOG_HOSTKEY_ALLOWED_SOURCES** lists your imaging networks. The setting is
+> empty on a new install. Until you set it, each `$FOGSECRET_` variable is
+> empty, and nothing shows an error. See
+> [[#Use a secret in a script]].
+
 > [!info] The script store on the FOG server
 > The script lives on the FOG server, in the **script store**
 > (`/opt/fog/fos-scripts/`). It does not live on a storage node or on a share.
@@ -129,8 +137,45 @@ the set of the central group. Storage nodes hold no copy.
 > Any computer that can reach the FOG server's web port can read every
 > post-init and post-download script of every storage group. The scripts were
 > readable from the share before, too. So a script must not hold a password,
-> an API key or a token. Do the step that needs a secret in the deployed
-> operating system instead, for example a domain join by the FOG client.
+> an API key or a token. Save the value as a FOS secret, and read it in the
+> script, as the next section shows. You can also do the step in the
+> deployed operating system, for example a domain join by the FOG client.
+
+## Use a secret in a script
+
+Do not write a password in a script. Save it as a FOS secret, and read it as
+`$FOGSECRET_<NAME>`.
+
+> [!warning] Set FOG_HOSTKEY_ALLOWED_SOURCES first
+> FOS sends no secrets until **FOG Settings → FOG_HOSTKEY_ALLOWED_SOURCES**
+> lists your imaging networks. The setting is empty on a new install. Until
+> you set it, every script sees each `$FOGSECRET_` variable empty, with no
+> error. See
+> [[kb/how-tos/post-download-scripts#Domain join password and product key|Domain join password and product key]]
+> for the steps.
+
+Example. The secret is named `DOMAIN_JOIN_PW`. The script reads it, and it
+holds no password:
+
+```bash
+#!/bin/bash
+[[ -n $FOGSECRET_DOMAIN_JOIN_PW ]] || { echo " * No join password"; return 0; }
+# Pass the value to a child process yourself. FOS does not export it.
+JOIN_PW="$FOGSECRET_DOMAIN_JOIN_PW" ./join-domain.sh
+```
+
+A script gets secrets only from the FOG server, only over HTTPS, and only on a
+boot that has a task. A boot with no task, such as a registration, gets none.
+See [[management/web/fos-secrets|FOS Secrets]].
+
+> [!warning] Remove passwords from the old copies on the share
+> The upgrade left the scripts that FOS ran before in the old folders on the
+> share. Anyone with access to the share can read them. FOS no longer runs
+> them, but they stay on the disk. Move each password out of those scripts
+> into a [[management/web/fos-secrets|FOS secret]]. Then delete the old
+> copies by hand from `/images/postdownloadscripts` and
+> `/images/dev/postinitscripts` on each storage node. FOG never deletes
+> them for you.
 
 ## Variables your script can use
 
