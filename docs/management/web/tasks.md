@@ -164,6 +164,35 @@ The option is only for a Deploy of one host that starts now. FOG refuses it for 
 -   an image of the type *Multiple Partition Image - All Disks*
 -   a scheduled task
 
+#### Ask for the disk at the boot menu
+
+>[!info]
+>Applies to FOG 1.6 dev-branch builds after 2026-12-09, with FOS from the Latest release that includes fos#271. The setting needs schema step 548. The web updater runs the step.
+
+The setting `FOG_DISKSELECT_CONSOLE` makes **Deploy Image** at the iPXE boot menu ask for the target disk. The setting is a checkbox under **FOG Configuration → FOG Settings → FOG Boot Settings**. It is off by default. With the box off, nothing changes.
+
+With the box on, the setting covers these deploys:
+
+-   Deploy Image from the boot menu on a registered host (Quick Image).
+-   Deploy Image on a computer that is not registered, or whose registration is pending.
+-   Deploy Image by a Boot PIN with the confirm screen.
+
+FOG sends the kernel argument `diskselect=multi` for these deploys. FOS shows the disk menu only when two or more disks qualify. The menu is the same one that the checkbox on the Deploy task shows.
+
+FOS shows no menu in these cases. It deploys to the disk that it picks by its normal rules.
+
+-   The computer has one disk. A single USB disk deploys with no typed `yes`.
+-   The host has a **Host Primary Disk**. An explicit choice of the administrator wins. For a computer that is not registered, `FOG_NONREG_DEVICE` does the same.
+-   The image is of the type *Multiple Partition Image - All Disks*.
+-   The deploy is an unattended Boot PIN. An unattended PIN never asks. See [[1.6/management/web/images#Unattended deploy|Unattended deploy]].
+-   The task is a capture, a multicast deploy or a scheduled task.
+
+The checkbox on the Deploy task, `diskselect=1`, always shows the menu. It also overrides a **Host Primary Disk**.
+
+USB disks and card readers count as disks. A computer with one internal disk and a USB stick or an SD card in a reader has two disks, and FOS shows the menu. Remove USB media and card-reader media before the deploy to avoid the menu.
+
+An older FOS ignores `diskselect=multi`. It shows no menu and deploys to the usual disk.
+
 ### Force a queued task to start
 
 >[!info] Applies to FOG 1.6.2 and later
@@ -274,6 +303,9 @@ This task will send a single snapin that is associated with the host to the host
 
 Boots to Memtest86, a memory testing tool. This a task will not exit with out user intervention at the client side. The task must also be manually stopped via the management front end.
 
+>[!info]
+>FOG 1.6 dev-branch builds after 2026-12-05 ship Memtest86+ 9.10. FOG installs it as `mt86plus_x86_64` and `mt86plus_i586`. The file names and the `FOG_MEMTEST_KERNEL` default did not change. The `mt86plus_x86_64` file is the version that upstream signs for Secure Boot. The `mt86plus_i586` file is unsigned.
+
 ### Wake Up
 
 Wakes up host or group of hosts using Wake-on-Lan.
@@ -375,6 +407,37 @@ FOS prints "skipped: uefi_dbx is not part of this task" for such a device and go
 
 An older FOS still skips capsule updates. It prints "skipped: uefi_capsule is not part of this task" and goes on.
 
+#### BIOS and UEFI capsule updates
+
+>[!info]
+>Applies to FOG 1.6 and later, with FOS from the Latest release that includes fos#251. An older FOS skips capsule updates.
+
+FOS cannot apply a capsule itself. FOS stages the capsule on the disk of the host, and the firmware applies it at the next start. FOS stages a capsule after it has installed every other update.
+
+1. FOS mounts the EFI system partition (ESP) of the host for writing. A host must have exactly one ESP.
+2. FOS stages the capsule on the ESP, but only for a device that takes capsule updates from disk. fwupd shows this as "(Updated via capsule-on-disk)" in the summary of the device.
+3. FOS writes the marker file `\EFI\fog\fwupdate-staged` on the ESP. The file lists each staged device and its target version.
+4. FOS sends the scan to the server, and unmounts the ESP.
+5. FOS shows "Press [Enter] key to continue". After you press a key, or after 5 minutes, FOS reboots the host. FOS does not complete the task, so the task stays open.
+6. The firmware applies the capsule at start-up. The host must then network boot (PXE) again.
+7. The host returns to the same task. FOS finds the marker and scans the host. FOS then judges each marked device: the target version is "Done", and any other version is "failed: the firmware did not apply the capsule".
+8. FOS removes the marker and completes the task.
+
+The second run never stages a capsule and never reboots. A device is never staged twice. If FOS cannot write the marker, the task completes with no reboot. The device shows "staged, not checked: FOS could not write its marker". The firmware still applies the capsule at the next start.
+
+FOS skips a capsule, and prints the reason, in these cases. The other updates still install.
+
+| Result line | Cause |
+|---|---|
+| `skipped: this host has a BitLocker volume` | A capsule changes what the TPM measures. FOS looks at every disk of the host. |
+| `skipped: no EFI system partition` | The host has no ESP. FOS never creates or formats an ESP. |
+| `skipped: more than one EFI system partition` | The host has two or more ESPs. FOS cannot tell which one the firmware reads. |
+| `skipped: the EFI system partition <device> did not mount` | FOS cannot mount the ESP. |
+| `skipped: the firmware does not take capsule updates from disk` | The summary of the device has no "(Updated via capsule-on-disk)" text. |
+| `skipped: this pass checks the capsules staged before the reboot; run the task again` | The run after the reboot only checks the staged capsules. Start the task again to stage another capsule. |
+
+See [[kb/troubleshooting/firmware-update-capsule-skipped-or-not-applied|Firmware Update Skips a Capsule or the Capsule Is Not Applied]].
+
 #### How it works
 
 The host needs no internet access. The FOG server downloads the files and the host downloads them from the FOG server.
@@ -394,6 +457,8 @@ The task prints one line for each device with its name, its old version, its new
 | pending reboot | The device installed the update. It needs a reboot to finish. |
 | No updates | fwupd offers no update for the device. |
 | failed | The install did not give the new version. The line gives the reason. |
+| skipped | FOS did not try the update. The line gives the reason. |
+| staged | FOS staged a BIOS or UEFI capsule. The firmware applies it at the next start. See [[#BIOS and UEFI capsule updates\|BIOS and UEFI capsule updates]]. |
 
 A step that fails prints one reason line. The task still scans, sends the inventory, and completes.
 
@@ -465,12 +530,19 @@ The task is separate from Firmware Update, because a dbx update can stop a host 
 
 The task works like Firmware Update. The host downloads the files from the FOG server and needs no internet access. FOS also downloads the shims that FOG serves for Secure Boot PXE boot. The shims are `ipxe-shimx64.efi`, `snponly-shimx64.efi`, `ipxe-shimaa64.efi` and `snponly-shimaa64.efi`. FOS uses them to check what the new dbx revokes.
 
-FOS refuses the task in two cases. It changes nothing on the host in either case.
+FOS checks the new dbx before it writes anything. It uses the same trust chain as Firmware Update: the LVFS signature on the metadata, then the SHA-256 of the CAB file. FOS never passes `--force` to fwupd.
 
-- The host uses BitLocker.
-- The new dbx revokes the shim of FOG. The host could no longer boot FOG with Secure Boot.
+FOS refuses the task in these cases. It changes nothing on the host. A refusal is a result, not an error. FOS prints the refusal, scans the host, sends the inventory, and completes the task.
 
-A FOG server that declined Secure Boot enrollment has no `MOK.der`. That server publishes no shims. The task cannot do its revocation check there, and FOS refuses the task.
+- The host has a BitLocker volume. A dbx change alters what the TPM measures, and BitLocker then asks for its recovery key.
+- The new dbx revokes a shim that the FOG server serves. The host could no longer boot FOG with Secure Boot.
+- The new dbx revokes a `*.efi` boot program on an EFI system partition of the host. FOS mounts every ESP read-only to check them.
+- The new dbx has an entry of a type that FOS does not check. FOS checks SHA256 and X509 entries only.
+- FOS cannot read the dbx update, cannot check a boot program, or cannot mount an ESP.
+
+A FOG server with no `MOK.der` serves no Secure Boot chain. FOS then skips the shim check and prints "FOG serves no Secure Boot chain; no shim to check". A server that serves `MOK.der` but not the shims gets the refusal "cannot check FOG's Secure Boot shim; update the FOG server". An older FOG server publishes no shims.
+
+The task prints each refusal as a line that starts with `refused:`. The task also prints `skipped:` when fwupd finds no Secure Boot dbx on the host, and `failed:` when a step fails. See [[kb/troubleshooting/secure-boot-dbx-update-refused|Secure Boot dbx Update Refused]] for every message.
 
 #### Permission
 

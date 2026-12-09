@@ -35,7 +35,7 @@ Memtest86+ 6.0 and later is built to boot like a Linux kernel. It has the same h
 
 ## Fix
 
-Update to a FOG version that has the fix. FOG now reads the version text inside the file. Memtest86+ reports its own name and version, for example `Memtest86+ v9.00`, and a Linux kernel reports a release number. FOG classifies the file again on the next page load, so the warning goes away without other action.
+Update to a FOG version that has the fix. FOG now reads the version text inside the file. Memtest86+ reports its own name and version, for example `Memtest86+ v9.10`, and a Linux kernel reports a release number. FOG classifies the file again on the next page load, so the warning goes away without other action.
 
 ## Workaround on earlier versions
 
