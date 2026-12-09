@@ -380,12 +380,39 @@ shows it in the **Description** column.
 -   To set it when you add a MAC address, fill in **Description** in the
     **Add New MAC Address** dialog.
 -   To change it later, click the pencil icon in the row's
-    **Description** cell. The dialog shows the MAC address read-only.
-    Enter the new description, then click **Update**. To remove the
-    description, clear the field and click **Update**.
+    **Description** cell. The **Edit MAC Address** dialog shows the MAC
+    address read-only. Enter the new description, then click **Update**.
+    To remove the description, clear the field and click **Update**.
 
 The description is a label for people. FOG does not use it to find or
 boot a host.
+
+#### Moving a MAC address to another host
+
+Use this when a network adapter moves between machines, for example a
+USB NIC or a dock. FOG finds a booting machine by its MAC address, so the
+machine with this adapter then boots as the new host.
+
+1.  On the host that has the MAC address now, open the **MAC Addresses**
+    tab.
+2.  Click the pencil icon in the row's **Description** cell.
+3.  In **Host**, type part of the new host's name, then select the host.
+    The list shows only the hosts you can see.
+4.  Click **Update**. The row leaves this host's list.
+
+The MAC address arrives on the new host as an additional MAC address.
+The new host keeps its own primary MAC address.
+
+You cannot move a host's primary MAC address. FOG shows "Cannot move the
+primary MAC address. Make another MAC address primary first." Select a
+different MAC address as **Primary** on that host, then move the address.
+
+You cannot move a MAC address while either host has an active task, of
+any type, queued or in progress. A move changes which host the machine
+boots as, so a queued task on the new host could run on this machine.
+FOG shows "Cannot move the MAC address while *host* has an active task.
+Cancel or finish the task first." A scheduled task is not an active task
+until it starts, so it does not block a move.
 
 ### Host Status
 
