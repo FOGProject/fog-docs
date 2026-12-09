@@ -174,7 +174,7 @@ An older FOS sends no credential, so the server refuses its firmware inventory p
 
 ### Firmware update window and limit
 
-Two settings in the **Firmware** category hold a Firmware Update or Secure Boot dbx Update task before it starts. Both are off by default. A Firmware Inventory task is never held.
+Two settings in the **Firmware** category hold a Firmware Update task, a Secure Boot dbx Update task, or a Deploy task with **Update firmware first**, before it starts. A Deploy task without that option is never held. Both are off by default. A Firmware Inventory task is never held.
 
 | Setting | Value | Effect |
 |---|---|---|
