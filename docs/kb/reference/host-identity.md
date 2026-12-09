@@ -160,6 +160,13 @@ is:
   hardware reports that the list above does not have. It takes effect on the
   next boot or agent check-in. Available from the December 11, 2026 stable
   release;
+- **a listed UUID in the other byte order.** SMBIOS 2.6 stores the first
+  three UUID fields in little-endian order. A reader swaps them only when
+  the firmware reports version 2.6 or later. So one factory UUID can arrive
+  in two forms: AMI's unprogrammed `00020003-0004-0005-0006-000700080009`
+  also arrives as `03000200-0400-0500-0006-000700080009`. Each UUID in the
+  built-in list and in `FOG_HOST_IDENTIFY_SMBIOS_IGNORE` matches both forms.
+  Available from the December 11, 2026 stable release;
 - **one character repeated**, after dashes, slashes and spaces are removed.
   This is what catches `0`, `000000000`, `FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF`
   and Dell's `/0000000/` form without anyone having to enumerate them.

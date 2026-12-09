@@ -106,6 +106,13 @@ each. Two are worth pausing on:
   tag in the firmware setup, or set a unique asset tag for each machine.
   If another shared default causes the same conflict, add it to
   `FOG_HOST_IDENTIFY_SMBIOS_IGNORE` on FOG Settings → General Settings.
+  A third cause is AMI's unprogrammed UUID in the other byte order,
+  `03000200-0400-0500-0006-000700080009`. A batch of boards reports the
+  same value, so each request waits with `identity-conflict`, and Approve
+  fails with `enrollment_identity_unresolved`. The December 11, 2026 stable
+  release ignores that value, and `dev-branch` ignores it now. On an older
+  server, set `FOG_HOST_IDENTIFY_SMBIOS` to `off`. FOG then matches these
+  machines by MAC address.
 - `seat-removed`: an admin removed this agent's seat on the host page. A
   token does not approve it. Approve it on Pending Agents to let this key
   back in, or deny it. See
