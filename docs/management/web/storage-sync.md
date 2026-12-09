@@ -1,6 +1,6 @@
 ---
 title: Storage Sync
-description: Copy the post-download and post-init script folders, folders you add, snapins, and images between storage groups and storage nodes, and choose which groups take part
+description: Copy folders you add, snapins, and images between storage groups and storage nodes, choose which groups take part, and decide which groups share one set of the FOS scripts
 context_id: storage-sync
 tags:
     - storage
@@ -19,17 +19,35 @@ tags:
 > This page applies to FOG 1.6 and later.
 
 **Storage Sync** copies a folder from one storage group to other storage
-groups, and to the storage nodes in each group. The **Storage Sync** menu is
+groups, and to the storage nodes in each group. It does not copy the FOS
+scripts. The FOG server holds those in its script store. The **Storage Sync** menu is
 in the sidebar, after **Storage Nodes**.
 
 ## The sync items
 
 FOG ships two built-in items:
 
-| Item | Folder on the storage node |
+| Item | Where FOG serves it from |
 |---|---|
-| Post-download scripts | `/images/postdownloadscripts` |
-| Post-init scripts | `/images/dev/postinitscripts` |
+| Post-download scripts | the script store on the FOG server, `/opt/fog/fos-scripts/<id>/postdownload` |
+| Post-init scripts | the script store on the FOG server, `/opt/fog/fos-scripts/<id>/postinit` |
+
+> [!info] The built-in items are not copied
+> The FOG server serves these two items from its script store, and FOS fetches
+> them over HTTPS. Storage Sync does not copy them to a storage node. The two
+> items stay on the page, because their storage groups decide which groups
+> share one set of scripts. A group that is associated with the item, when the
+> item has a central (primary) group, uses the set of the central group. Every
+> other group uses its own set. This applies to the next FOS release and FOG
+> 1.6 dev-branch. An older FOS ignores `fosscripts=` and keeps reading the
+> share. See
+> [[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
+
+> [!warning] Do not run a file from a share
+> A script that runs a file from a share reopens the hole. A custom item that
+> copies a folder, for example `/images/drivers`, is data for the deployed
+> computer. Do not source or run a file from it in a post-init or
+> post-download script. Put the file in the script set instead.
 
 The list shows a **Type** column: **Built-in** for these two, **Custom** for
 an item that an administrator adds. You cannot rename, re-path, or delete a
@@ -55,6 +73,8 @@ FOG refuses a path when:
 
 - a folder name is `.` or `..`, starts with `.` or `-`, or has a character
   other than a letter, a digit, `_`, `.` or `-`
+- the path starts with `fos-scripts`, or lies inside the FOG program folder
+  (`/opt/fog`) on any storage node. That folder holds the script store.
 - the path starts with `dev`, the capture upload folder
 - the path is, or is above or below, a built-in item, another sync item, an
   image path, or a storage node's snapin or SSL folder
@@ -117,20 +137,12 @@ An image transfer log keeps its old name,
   or not the group is associated with the item.
 
 Group to group is opt-in. A group that is not associated with the item keeps
-its own scripts.
+its own files.
 
-> [!important]
-> **This is new in this release.** On a group that is associated with the
-> item, the central group's files replace the local files:
->
-> - A file with the **same name** is **replaced**. This includes the entry
->   files `fog.postdownload` and `fog.postinit`.
-> - A file that exists **only on the target** is **kept**. FOG never deletes
->   it.
->
-> So a custom script that is only on the target stays on disk. But the
-> central entry file now replaces the local entry file. The custom script runs
-> only if the central entry file calls it.
+The two built-in script items are the exception. The service skips them, and
+no file under a share changes for them. The FOG server serves the scripts from
+its script store. The storage groups of those two items only decide which
+groups share one set of scripts.
 
 ## What a sync item copies
 
@@ -389,8 +401,83 @@ if [[ $storageip == 192.168.20.5 ]]; then
 fi
 ```
 
-Keep `site-b-drivers.sh` in the central folder too, so that every node has it.
-Or do not add that group, and the group keeps its own scripts.
+Keep `site-b-drivers.sh` in the central script set too, so that every group
+has it. Or do not add that group, and the group keeps its own scripts.
+
+This section is about the folders of custom items. For the two built-in script
+items, adding a group to the item makes the group use the set of the central
+group. A file that only the group's own set holds is no longer used.
+
+## Overview
+
+> [!important]
+> **This is new in FOG 1.6 dev-branch.**
+
+**Storage Sync → Overview** shows what the service did with each sync item
+and each snapin on each storage node, at its last pass. Images are not on
+this page. The **Images** overview and the image's **Integrity** tab show
+the image copies.
+
+The list on the left holds every sync item, then every snapin. You see the
+snapins only if you can view snapins. A badge on an item counts its nodes
+with a problem: red when a node is **Failed** or **Offline**, yellow when a
+node only **Refused** the item. An item that is in sync on every node has no
+badge.
+
+Click an item to see its nodes on the right:
+
+- **Last service cycle**: when the master node last finished a pass.
+- **Nodes in Sync**: the nodes in sync, out of the nodes that the item goes
+  to.
+- **Problems**: the nodes that are **Failed**, **Offline** or **Refused**.
+- **Last Copy**: when a node last became **In sync**.
+- A table with one row for each node: its storage group, its role, its
+  state, when the service last checked it, and the message.
+
+The service writes a state only when it decides something for a node:
+
+| State | Meaning |
+|---|---|
+| In sync | Every file on the node matches the master. |
+| Copy started *time* | The service started a copy. It does not wait for the copy to end. An old time means a copy that does not finish. Read the node's transfer log. |
+| Copy already running | A copy from an earlier pass is still running. |
+| Waiting for a hash check | Some files on the node are not yet confirmed by a full hash. See [How the replicator compares files](#how-the-replicator-compares-files). This is not a problem. |
+| Offline | The node does not answer. |
+| Failed | The FTP login was rejected, the node cannot be reached, a path cannot be reached, or the copy could not start. The message gives the reason. |
+| Refused | The replicator refused the item or the node. See [Refused sync paths](#refused-sync-paths). |
+| Not checked yet | The service has not decided anything for this node yet. |
+
+An item that is disabled, or not set to replicate, shows one line: Storage
+Sync does not copy it.
+
+Two filters at the top of the list narrow the list, the table and the
+counts: **Storage Group** and **Storage Node**. Pick a node, and the group
+filter changes to the node's group. The page address keeps the item and the
+filters, so you can share a link to the same view.
+
+The page reads the state again every 10 minutes. The service changes it only
+once each pass, so a faster refresh shows nothing new.
+
+You need `syncpath.view` to open the page.
+
+### Storage nodes need a database grant
+
+A storage node's services sign in to the main database as the `fogstorage`
+account. The service on a node writes its states there. The installer gives
+that account INSERT and UPDATE on the `syncStates` table. It also adds
+`imageVerifications` and `fileHashes`, which **FOGImageVerify** on a storage
+node writes.
+
+The installer on the main server adds the grant. It needs the database root
+account. If root needs a password, the installer does not stop to ask. It
+shows `Incomplete` and prints the GRANT lines to run, for example:
+
+```sql
+GRANT INSERT,UPDATE ON fog.syncStates TO 'fogstorage'@'%';
+```
+
+Until the grant is in place, the nodes of a group whose master is a storage
+node show **Not checked yet**.
 
 ## Settings
 
@@ -403,7 +490,7 @@ three are on:
 | Kind | `SYNCREPLICATORSYNCPATHSENABLED`, `SYNCREPLICATORSNAPINSENABLED`, `SYNCREPLICATORIMAGESENABLED` | the sync items, the snapins, or the images |
 | Item | **Replicate?** on the item | that one sync item or snapin |
 
-For example, to stop all snapin copying but keep the scripts in sync, turn
+For example, to stop all snapin copying but keep the custom items in sync, turn
 off `SYNCREPLICATORSNAPINSENABLED`. Each snapin keeps its own **Replicate?**
 setting for when you turn snapins on again.
 
@@ -448,8 +535,8 @@ old services used.
 | `syncpath.delete` | delete a custom item |
 
 `syncpath.edit`, `syncpath.create` and `syncpath.delete` are equal to
-administrator access. They decide which folders, including scripts that run
-as root, reach which nodes. No default role has any of these permissions.
+administrator access. They decide which folders reach which nodes, and which
+storage groups share one set of the scripts that run as root. No default role has any of these permissions.
 See [[management/web/roles|Roles]].
 
 ## See also

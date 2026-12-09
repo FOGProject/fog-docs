@@ -519,6 +519,7 @@ continues and tells you what to fix.
 |---|---|---|
 | `STORAGE_image_share_path` | Preference | Where images are kept, normally `/images` |
 | `STORAGE_rebuild_nfs_exports` | Preference | Whether the installer writes FOG's NFS exports. They are in `/etc/exports.d/fog.exports`. See [[1.6/installation/server/command-line-options#NFS exports\|NFS exports]] |
+| `STORAGE_group_id` | Preference | The ID of the storage group a storage node joins when the installer registers it. Used on a storage node (`FOG_install_type='S'`). The installer asks the question only for a node the main server does not have yet, and only when the server has more than one group. This key answers it for `-y`. A node that is already registered keeps its group and is not asked. Unset under `-y` means the group with the lowest ID. An unknown ID prints a warning, and the node joins the lowest group |
 
 ### `SVC_` — FOG's system account and host services
 

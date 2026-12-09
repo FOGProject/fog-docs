@@ -45,7 +45,7 @@ page is the reference the other two link back to.
 
 | Zone | What it protects | Lifetime | Cost of changing it |
 |---|---|---|---|
-| **Web TLS** | The browser/API connection to the FOG web UI | Leaf: 5 years fixed (Web CA: 30 years) | None. Browsers just need the issuer trusted. |
+| **Web TLS** | The browser/API connection to the FOG web UI | Leaf: 825 days, Apple's limit (Web CA: 30 years) | None. Browsers just need the issuer trusted. |
 | **Client Communication** | fog-client's encrypted check-in with the server | 10 years fixed | Medium. Every registered client must re-pin. |
 | **Secure Boot** | The signature on the FOS kernels | CA (what's enrolled): 30 years · leaf: 5 years | High. Firmware re-enrollment on every machine. |
 
@@ -222,9 +222,34 @@ openssl.
 
 ## Leaf renewal
 
-The web leaf and the Secure Boot signing leaf default to 5 years — short
-enough that a compromised leaf key ages out on its own, long enough that
-nothing renews them automatically. To rotate either one sooner:
+The web leaf lasts 825 days. That is the longest validity macOS and iOS
+accept for a TLS server certificate, a private CA's included. The web leaf
+also carries an extended key usage of serverAuth, which Apple requires too.
+Any installer run in the web leaf's last 30 days signs a new one.
+
+A daily job also renews the web leaf when it has 30 days or fewer left. It
+runs `renewal-helper --zone web --if-due`, which does nothing until then.
+The installer installs the job:
+
+| System | Job |
+|---|---|
+| systemd | `fog-cert-renew.timer` and `fog-cert-renew.service` |
+| Alpine | `/etc/periodic/daily/fog-cert-renew` |
+| Others | `/etc/cron.daily/fog-cert-renew` |
+
+The job skips a web certificate that FOG does not issue, such as one from
+Let's Encrypt. It also skips a storage node: the node's web certificate
+comes from the main FOG server. To see when the job runs next on systemd:
+
+```bash
+systemctl list-timers fog-cert-renew.timer
+```
+
+The dashboard shows a warning when the served certificate has 30 days or
+fewer left. See [[management/web/dashboard#certificate-expiry-warning|Certificate expiry warning]].
+
+The Secure Boot signing leaf defaults to 5 years. Nothing renews it
+automatically. To rotate either leaf sooner:
 
 ```bash
 /opt/fog/pki/renewal-helper --zone web
@@ -337,6 +362,19 @@ Two consequences worth knowing:
 - **Any failure falls back to a self-signed certificate**, exactly as
   before, with an explanation — a node install must not break against a
   master that hasn't been updated yet.
+- **An installer run renews it in its last 30 days.** A node asks the master
+  for a new certificate when its own has 30 days or fewer left, the same
+  window as the main server. If the master does not answer, the node keeps
+  its current certificate and the installer prints the expiry date.
+- **The daily job renews it too.** The same daily job as on the main server
+  runs on a storage node. In the last 30 days it asks the master for a new
+  certificate, the same way the installer does. If the master refuses or
+  cannot be reached, the node keeps its current certificate, and the job
+  exits with an error, so the timer or cron shows the failure. A
+  certificate managed outside FOG is not touched.
+- **An older master cannot renew a node.** A master without
+  `service/nodecert.php` answers every request with an error, and the job
+  fails each day. Update the master first.
 
 ## Certificate paths
 

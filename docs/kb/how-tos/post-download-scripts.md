@@ -27,16 +27,37 @@ and so on.
 
 ## How it works
 
-The installer creates a scripts directory and a master script on your FOG server:
+The scripts live in the **script store** on your FOG server. The store holds
+one set of scripts for each storage group. The entry script of a group is:
 
 ```
-/images/postdownloadscripts/fog.postdownload
+/opt/fog/fos-scripts/<id>/postdownload/fog.postdownload
 ```
+
+`<id>` is the ID of the storage group. A new storage group gets an empty
+folder. The first run of the installer on an upgraded server copies the
+scripts that FOS ran before into the store. It never changes or deletes the
+old copy on the share.
+
+> [!info] FOS fetches the scripts from the FOG server
+> FOS fetches the post-download scripts from the FOG server over HTTPS before
+> it writes any disk. It checks the size and the SHA-256 of each file. It runs
+> only that copy, and it never reads `/images/postdownloadscripts/`. This
+> applies to the next FOS release and FOG 1.6 dev-branch. An older FOS ignores
+> `fosscripts=` and keeps reading the share. A failed fetch fails the task.
+> See
+> [[kb/troubleshooting/fos-scripts-fetch-failed|FOS Stops With "The postinit scripts from the FOG server failed"]].
+
+> [!warning] Do not run a file from a share
+> A script that runs a file from a share reopens the hole. For example, a
+> script that sources a file from `/images`, or from a mount of `$storage`,
+> gives up the protection of the script store. Put every file that your script
+> runs in the script set. A script may still read data from a share, such as a
+> driver folder, and copy it to the deployed disk.
 
 `fog.postdownload` is the entry point that FOS runs. FOS runs it after the
 last partition is written, and before it renames the Windows computer and
-tells the server that the task is complete. The installer writes this file
-only when it is missing, so an update does not change it.
+tells the server that the task is complete.
 
 The file is **sourced** (with the
 `.` / `source` builtin), so any script you call from it runs in the same shell
@@ -53,8 +74,10 @@ calling syntax in its comments:
 
 To add your own script:
 
-1.  Drop it in `/images/postdownloadscripts/`, e.g.
-    `/images/postdownloadscripts/myscript.sh`.
+1.  Add it to the script set of your storage group. On FOG 1.6 and later, use
+    the **Post-download Scripts** menu. Or copy it as root into
+    `/opt/fog/fos-scripts/<id>/postdownload/`, for example
+    `/opt/fog/fos-scripts/<id>/postdownload/myscript.sh`.
 2.  Add a line to `fog.postdownload` that sources it (note the leading `.` and
     that `${postdownpath}` already points at the scripts directory):
 
@@ -66,17 +89,16 @@ To add your own script:
     below to limit it to specific hosts or images.
 
 > [!tip]
-> Because `fog.postdownload` is sourced, you generally don't need to `chmod +x`
-> your script — but keeping it executable does no harm. Make sure the files are
-> readable by the FOG/apache user so FOS can pull them over NFS.
+> Because `fog.postdownload` is sourced, you do not need to `chmod +x` your
+> script. FOS makes every file it fetches executable. A file that you copy
+> into the store as root must be readable by the web server user.
 
 ## Edit the scripts from the web UI
 
-On FOG 1.6 and later, the **Post-download Scripts** menu edits these files.
-[[management/web/storage-sync|Storage Sync]] copies them to other storage
-groups and to the storage nodes. Cross-group copy is opt-in per group. On a
-group that opted in, the central group's `fog.postdownload` replaces the local
-one. A group that did not opt in keeps its own scripts. See
+On FOG 1.6 and later, the **Post-download Scripts** menu edits these files in
+the script store. [[management/web/storage-sync|Storage Sync]] does not copy
+them. A storage group that uses the central copy reads the set of the central
+group. See
 [[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
 
 > [!note]
@@ -95,6 +117,14 @@ storage group. See
 > history until you delete those versions or the retention setting ages them
 > out. Keep credentials out of these scripts. A version that is already in a
 > backup stays there.
+
+> [!warning] Put no secret in a script
+> Any computer that can reach the FOG server's web port can read every
+> post-download and post-init script of every storage group. The scripts were
+> readable from the share before, too. So a script must not hold a password,
+> an API key or a token. Do the step that needs a secret in the deployed
+> operating system instead, for example a domain join by the FOG client. See
+> [[kb/how-tos/post-download-scripts#Domain join password and product key|Domain join password and product key]].
 
 ## Variables available to your script
 
@@ -241,6 +271,17 @@ networks:
 A caller outside the listed networks gets no host token at all, so make sure
 the list includes every network that USB-booted hosts image from.
 
+>[!warning] A call to `service/hostinfo.php` replaces the report token
+>Each call to `service/hostinfo.php` replaces the report token of the task.
+>FOS sends this token with its report posts, such as inventory and disk
+>health. A request that your script builds itself clears the token. Every
+>later report post of that boot is then refused. A deploy sends no report
+>post after the post-download scripts, so a deploy is not affected. A
+>[[post-init-scripts|post-init script]] runs before the report posts, so
+>there the reports fail. To keep the token, call `fetchHostInfo` from
+>`funcs.sh`, and then source `/tmp/hinfo.txt`. This applies to a FOG server
+>with the report token, and FOS Latest.
+
 The listed networks are the only protection left. Any machine inside them
 that knows a host's MAC address can still get the password while that host
 has a task. Use a join account that can only join computers to the domain,
@@ -262,7 +303,7 @@ Windows partition by its contents, not by its number. A name such as
 
 ```bash
 #!/bin/bash
-# /images/postdownloadscripts/example.sh
+# /opt/fog/fos-scripts/<id>/postdownload/example.sh
 [[ $img != win11-lab ]] && return 0
 mnt=/ntfs-example
 mkdir -p "$mnt"
@@ -276,7 +317,7 @@ for disk in $disks; do
         ntfs-3g -o remove_hiberfile,rw "$part" "$mnt" >/dev/null 2>&1 || continue
         if [[ -d $mnt/Windows/System32 ]]; then
             # ... your changes here, for example:
-            # cp /images/postdownloadscripts/files/SetupComplete.cmd "$mnt/Windows/Setup/Scripts/"
+            # cp ${postdownpath}files/SetupComplete.cmd "$mnt/Windows/Setup/Scripts/"
             umount "$mnt"
             return 0
         fi

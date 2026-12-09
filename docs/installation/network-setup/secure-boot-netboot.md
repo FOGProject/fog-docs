@@ -192,7 +192,7 @@ reference to copy from — see [[1.6/installation/network-setup/dhcp-server-sett
 
 A complete `kea-dhcp4.conf`, including the BIOS and 32-bit classes, is in
 [[1.6/installation/network-setup/dhcp-server-settings#dedicated-linux-dhcp-server-kea|DHCP Server Settings]].
-Validate with `kea-dhcp4 -t /etc/kea/kea-dhcp4.conf` before restarting.
+Validate with `sudo -u _kea kea-dhcp4 -t /etc/kea/kea-dhcp4.conf` before restarting. On Debian and Ubuntu, AppArmor blocks root, so the check fails with "Unable to open file" if you run it as root. On Red Hat family systems, run it as root without `sudo -u _kea`.
 
 ### dnsmasq / proxyDHCP
 

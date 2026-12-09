@@ -457,6 +457,7 @@ port for a mixed fleet: [[1.6/kb/reference/ping-hosts-service|The Ping Hosts Ser
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS Latest.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 The **Disk Health** tab of a host lists the SMART health of its disks. It has one row for each disk for each run. A run is a deploy, a capture, or a Disk Diagnostics task.
 
@@ -488,6 +489,7 @@ To start a check without an image task, use the Disk Diagnostics task. See [[man
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS Latest.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 The **Firmware** tab of a host lists the firmware that FOS found on the host. It is under the **History** menu on the host edit page. It has one row for each device that has firmware.
 
@@ -503,12 +505,17 @@ The **Firmware** tab of a host lists the firmware that FOS found on the host. It
 
 Each run of the Firmware Inventory task or the Firmware Update task replaces the previous list. After an update, the list shows the new versions. A host that FOG never scanned shows: "No firmware inventory yet. Run the Firmware Inventory task. It needs FOS from Latest."
 
+An older FOS sends no credential, so the server refuses its firmware inventory post, and the host's Firmware tab stops updating until FOS is updated.
+
+The releases that the hosts offer are listed on the **Firmware** page of the main menu, where an administrator can approve or exclude them. See [[management/web/tasks#Firmware Update|Task Management]].
+
 To scan a host, use the Firmware Inventory task. See [[management/web/tasks#Firmware Inventory|Task Management]]. To install the updates that fwupd offers, use the Firmware Update task. See [[management/web/tasks#Firmware Update|Task Management]].
 
 ### Network Discovery tab
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS Latest. An older FOS does not know the Network Discovery task and stops it with `Unknown mode :: netdiscovery`. Update FOS to Latest.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 The **Network Discovery** tab of a host shows which switch and port each network adapter of the host is connected to. It is next to the **Firmware** tab on the host edit page. It has one row for each adapter and switch it heard.
 
@@ -518,7 +525,7 @@ The **Network Discovery** tab of a host shows which switch and port each network
 | MAC | The MAC address of the adapter. |
 | Link speed | The speed of the link, for example `1000 Mbps`. |
 | Duplex | The duplex mode of the link. |
-| Switch | The name the switch reports for itself. |
+| Switch | The name the switch reports for itself. The chassis ID when the switch reports no name. **Unknown switch** when the switch sent LLDP with no name and no chassis ID. |
 | Chassis ID | The chassis ID the switch reports. |
 | Port | The port ID the switch reports. |
 | Port description | The port description the switch reports. |
@@ -527,6 +534,8 @@ The **Network Discovery** tab of a host shows which switch and port each network
 | Last seen | When FOG stored the row. |
 
 Each run of the Network Discovery task replaces the previous result. A host that FOG never scanned shows: "No network discovery yet. Run the Network Discovery task."
+
+From FOG 1.6.2, the tab also keeps a **Connection history** of each switch and port where FOG found the adapters. See [[management/web/network#Connection history|Connection history]]. To see every host by switch and port, use [[management/web/network#Network Topology|Network → Network Topology]].
 
 **No LLDP heard** in the Switch column means the adapter had a link but the switch sent no LLDP. LLDP is off on the switch, or the switch is an unmanaged switch.
 

@@ -159,6 +159,39 @@ For more help, see [[kb/troubleshooting/troubleshoot-email|Troubleshooting email
 
 ## Other Settings
 
+### Firmware approval
+
+The setting `FOG_FIRMWARE_APPROVAL` is in the **Firmware** category of **FOG Settings**. It has two values. The default is `off`.
+
+| Value | What the Firmware Update task installs |
+|---|---|
+| `off` | Every update that fwupd offers, except a release that is excluded on the **Firmware** page. |
+| `required` | Only a release that is approved on the **Firmware** page. |
+
+Any other stored value, or a missing value, acts as `required`. The page refuses to save a value that is not `off` or `required`.
+
+An older FOS sends no credential, so the server refuses its firmware inventory post, and the host's Firmware tab stops updating until FOS is updated.
+
+### Firmware update window and limit
+
+Two settings in the **Firmware** category hold a Firmware Update or Secure Boot dbx Update task before it starts. Both are off by default. A Firmware Inventory task is never held.
+
+| Setting | Value | Effect |
+|---|---|---|
+| `FOG_FIRMWARE_WINDOW` | Empty (default), or `HH:MM-HH:MM` | A task starts only inside the window. The time is the server's display time zone. The start time is inside the window and the end time is outside it. A window can cross midnight: `22:00-05:00` allows 22:00 through 04:59. |
+| `FOG_FIRMWARE_MAX_CONCURRENT` | `0` (default, no limit), or a number up to 10000 | A task starts only while fewer than this many firmware tasks run. |
+
+A held host stays in FOS and checks in again every 30 seconds. It shows the reason, for example `20 firmware updates are running; the limit is 20 (waiting 2 min 30 sec)`. It starts when the window opens or a running task ends.
+
+- The settings hold only the start. A running task is never stopped, and a host that reboots in the middle of its update is not held again.
+- A firmware task that has run for more than 2 hours no longer counts toward the limit. A host that stopped in the middle of an update does not block the others forever. Cancel such a task on the **Tasks** page.
+- The limit is not exact. Hosts that check in at the same moment can start together and pass the limit by a few.
+- The settings page refuses a window that is not `HH:MM-HH:MM`, a window that starts and ends at the same time, and a limit below 0.
+
+An older FOS does not know the hold reply. It stops a held task after 10 check-ins with "Could not checkin". Update FOS; the installer pulls the latest FOS release.
+
+To start the tasks at a set time, schedule them with **Schedule Later** or **Cron** when you create the task. The window then keeps late starters inside the hours you chose.
+
 ## Table display mode (infinite scroll vs. paging)
 
 >[!info] FOG 1.6

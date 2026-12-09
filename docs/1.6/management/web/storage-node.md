@@ -33,10 +33,16 @@ tags:
 >[!info] FOG 1.6 and later
 >This section applies to FOG 1.6 and later.
 
-The post-download and post-init script folders are copied between storage
-groups and to the storage nodes by the FOGSyncReplicator service. The
-**Storage Sync** menu controls which groups take part. See
+The FOGSyncReplicator service copies the folders of the Storage Sync items,
+the snapins and the images between storage groups and to the storage nodes.
+The **Storage Sync** menu controls which groups take part. See
 [[management/web/storage-sync|Storage Sync]].
+
+The post-download and post-init scripts are not copied. They live in the
+script store on the FOG server, and FOS fetches them over HTTPS. A storage
+node holds no copy. An older FOS ignores `fosscripts=` and keeps reading the
+share. A script that runs a file from a share reopens the hole. See
+[[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
 
 ## Adding a Storage Node
 
@@ -56,6 +62,13 @@ groups and to the storage nodes by the FOGSyncReplicator service. The
     8. and a password that is located on the FOG server, that will allow the storage node to access the main FOG server's database. This information is located in the FOG management portal for convenience (on the main for server). It can be accessed via **Other Information** -> **FOG settings** -> section **FOG Storage Nodes**. 
     9. You will then be prompted to confirm your installation settings, if they are correct press **Y** end hit **Enter**. 
     10. When installation completes, the install will produce a username and password that will be needed to add the storage node to the FOG management portal. Username is "fog", password is in /opt/fog/.fogsettings (see also [[1.6/management/server/install-fogsettings|.fogsettings]] )
+
+>[!info] The installer registers the node
+>The storage node installer adds the node to the main server for you. When the node is new to the main server and the server has more than one storage group, the installer asks which group the node joins. The default answer is the group with the lowest ID. On a new server, that is the **default** group. With one group, the installer asks nothing. A node that the main server already has keeps its group, and the installer does not ask.
+>
+>The `STORAGE_group_id` key in `.fogsettings` answers the question for `-y`. If it is unset under `-y`, the node joins the lowest group. If the id is unknown, the installer prints a warning and the node joins the lowest group. To move the node later, edit it in **Storage Management**. The node then receives the images of its new group.
+>
+>If the main server cannot register the node, the installer prints **Failed** and the reason the server gives. See [[kb/troubleshooting/storage-node-not-registered|Storage Node Not in Storage Management After Install]].
 
 ## Adding the Node to the Management Portal
 
@@ -411,6 +424,154 @@ IPv6 address in its IP Address field ignored its group's **Trusted Node
 CIDRs**. Later builds match its IPv6 addresses too, in any written form, for
 example `[fd71:6a85:f038:1::1]`.
  
+## Imaging Bandwidth Budget (1.6)
+
+>[!info] Applies to FOG 1.6 `dev-branch` builds after 2026-12-05.
+
+The **Imaging Bandwidth Budget (Mbit/s)** field sits after **Replication
+Bandwidth** on the node create and edit pages. It sets how much bandwidth
+multicast sessions may use on this node. FOG uses it only when
+`FOG_MULTICAST_BUDGET_ADMISSION` is on. See
+[[1.6/management/web/multicast#Bandwidth budget per node|Bandwidth budget per node]].
+
+- 0, the default, uses the link speed the node reports.
+- Set a lower value to leave room for other traffic, such as replication or
+  unicast deploys.
+- A value below 0 is refused with `Imaging bandwidth budget must be 0 or more`.
+
+A node on an older FOG does not report its link speed. For that node, set a
+value here, or its sessions start with no budget check.
+
+The field does not change **Replication Bandwidth**, which still limits image
+replication only.
+
+## Serve images over HTTPS (1.6)
+
+>[!note] Available in the next 1.6 update (dev-branch now)
+>This section is on dev-branch. No tagged release has it yet.
+
+The **Serve images over HTTPS** checkbox is on the node create and edit pages.
+When it is checked, the node may serve images for a deploy over HTTPS, with a
+read token for each deploy task, instead of NFS. The box is off by default. An
+upgrade changes nothing for a node until you check the box.
+
+### When FOG offers HTTPS
+
+The server offers HTTPS for a deploy only when all of these are true:
+
+- The box is checked on the node that serves the deploy.
+- The node has a TLS pin. The node gets its pin when it requests its web
+  certificate from the main server, as it does at install.
+- The current version of the image is verified on that node. See the
+  **Integrity** tab in
+  [[1.6/management/web/images#Integrity verification|Integrity verification]].
+
+If one of these is not true, the deploy uses NFS, as before. FOG shows no
+error.
+
+### Which FOS versions use it
+
+FOS 20261207-184727 and later ask for HTTPS. That release is on Latest. Update
+the server's FOS kernel and init to Latest to use it.
+
+An older FOS never asks for HTTPS. It deploys over NFS with no error.
+
+[[https-deploy|HTTPS Image Deploy]] explains how a deploy fails closed, the
+way back to NFS and the limits.
+
+### The TLS pin
+
+The TLS pin is the fingerprint of the node's web certificate key. FOS checks the
+node against it. The node's edit page shows the pin in the read-only **TLS
+Pin** field; the field is empty until the node has a pin. Only the server
+writes the pin, when the node requests its certificate. The REST API refuses
+to set the pin. The CSV export leaves it out.
+To give a node a pin, run the installer on the node again after you add the
+node to **Storage Management**.
+
+### The read token
+
+FOG makes one read token for each deploy task. These rules apply to it:
+
+- The token works only while the task is queued or running.
+- FOS receives the token only in its host information reply. The token is never
+  on the kernel line.
+- A new request for the host information of the task replaces the earlier
+  token. The earlier token stops working.
+
+## Pull images over HTTPS (1.6)
+
+>[!note] Available in the next 1.6 update (dev-branch now)
+>This section is on dev-branch. No tagged release has it yet.
+
+The **Pull images over HTTPS** checkbox is on the node create and edit pages.
+When it is checked, the node pulls the images of its storage group from the
+group's master over HTTPS. The master does not push those images to the node
+with FTP. The box is off by default. An upgrade changes nothing for a node
+until you check the box.
+
+### When a node pulls over HTTPS
+
+A node pulls an image over HTTPS only when all of these are true:
+
+- The node is enabled, is not the master, and has the box checked.
+- The node is registered by IP address, not by host name.
+- The master of the node's group is enabled, has **Serve images over HTTPS**
+  checked, and has a TLS pin.
+- The image is enabled, has replication on, and is in the node's group.
+- The current version of the image is verified on the master. See the
+  **Integrity** tab in
+  [[1.6/management/web/images#Integrity verification|Integrity verification]].
+
+If one of these is not true, the master pushes the image to the node with FTP,
+as before.
+
+### The master's TLS pin
+
+The master writes the TLS pin of its own web certificate to its storage node
+record. It does this at the start of each replication cycle. That pin is the
+trust anchor for the master's nodes. A node checks the master's certificate
+against it. The node trusts the pin because it already trusts the FOG
+database. The node reads that database with its storage account.
+
+### Register both nodes by IP address
+
+The master and the node must both be registered by IP address.
+
+- A master registered by host name stores no pin, so its nodes stay on FTP.
+- A node registered by host name does not pull, even with the box on. The
+  master keeps pushing images to it with FTP, as before.
+- The master accepts a pull only from the node's registered IP address. A node
+  behind NAT cannot pull, because the master sees the NAT address. FOG cannot
+  detect NAT.
+
+Leave **Pull images over HTTPS** off on a node behind NAT. With the box on,
+its pulls fail, and the master does not push the image with FTP.
+
+### No FTP fallback
+
+Once an image qualifies, the master does not push it with FTP, even when the
+pull fails. A failed pull shows as **Failed** for that node on the image's
+**Integrity** tab, with the reason. The node tries again at the next
+replication cycle. To go back to FTP, uncheck **Pull images over HTTPS** on the
+node.
+
+### How the master knows the node
+
+The node signs each request with the storage node database password and the
+time. The master also checks that the request comes from the node's registered
+address. So the node sends each request from its registered address, also when
+it has more than one network address.
+
+The registered address must be an address of the node itself. If it is not,
+curl cannot bind to it, and the pull fails. The **Integrity** tab then shows
+this message, with the registered address in it:
+
+    cannot send from 10.0.0.7, the registered address of this node, because it is not an address of this machine
+
+[[kb/reference/https-deploy#Replication over HTTPS|HTTPS Image Deploy]] has the
+details.
+
 ## Master Node Status 
  
  - The **Master Node** (could be the server or a particular node) in a storage group is the node that distributes images files to all other nodes in the storage group. 

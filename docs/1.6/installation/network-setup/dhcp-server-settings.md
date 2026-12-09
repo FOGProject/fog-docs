@@ -411,8 +411,10 @@ instead of upstream's signed pair.
 After editing, validate the file before starting the service:
 
 ```bash
-kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
+sudo -u _kea kea-dhcp4 -t /etc/kea/kea-dhcp4.conf
 ```
+
+On Debian and Ubuntu, AppArmor blocks root from reading `/etc/kea`. A check run as root fails with "Unable to open file". Run it as the `_kea` user, as shown. On Red Hat family systems, run `kea-dhcp4 -t /etc/kea/kea-dhcp4.conf` as root.
 
 > [!tip]
 > Prefer ISC-DHCP or already run it? A dedicated ISC `dhcpd.conf` uses the same idea with `class`/`filename` blocks (`match if substring(option vendor-class-identifier, 0, 20) = "PXEClient:Arch:00007"`). The easiest reference is the `/etc/dhcp/dhcpd.conf` FOG generates when it hosts DHCP — copy its `subnet` and `class` blocks to your dedicated server and change `next-server` to your FOG server's IP.

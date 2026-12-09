@@ -423,6 +423,31 @@ with an error. A failed host leaves the session, so the other hosts do not wait
 for it. For example, a host can fail the
 [[disk-health-check|disk health check]] before the transfer starts.
 
+### See the switch and port of each host
+
+>[!info]
+>Applies to FOG 1.6.2 and later.
+
+The table can show the switch and the port of each host. Use it to find a slow link, a wrong VLAN, or many hosts on one switch. The data comes from the Network Discovery task.
+
+The table shows five more columns after **Previous rate**:
+
+| Column | What it shows |
+|---|---|
+| Switch | The name the switch reports. The chassis ID when the switch reports no name. **Unknown switch** when the switch sent LLDP with no name and no chassis ID. **No LLDP heard** when the switch sent no LLDP. **Not discovered** when FOG has no Network Discovery result for the host. |
+| Port | The port ID the switch reports. |
+| Link speed | The speed of the link, for example `100 Mbps`. The column sorts by the number. |
+| VLAN | The PVID, then the VLAN list in brackets, for example `30 (30,40)`. |
+| Last network discovery | When the Network Discovery task last reported for the host. |
+
+FOG shows the adapter of the host's primary MAC address only. The session images through that adapter. A second adapter on another switch does not show here. To see every adapter, open the [[1.6/management/web/hosts#Network Discovery tab|Network Discovery tab]] of the host.
+
+**Not discovered** means that FOG has no Network Discovery row for the host's primary MAC address. The task never ran on the host, or it ran before the primary MAC address changed. A task whose host was deleted also shows **Not discovered**. To fill the columns, run the Network Discovery task on the host. See [[management/web/tasks#Network Discovery|Task Management]].
+
+The five columns show only to a user who can already see this data elsewhere. The user needs `task.view`. The user also needs `host.view` or `settings.view`. `host.view` opens the Network Discovery tab of a host. `settings.view` opens [[management/web/network#Network Topology|Network → Network Topology]]. A user with `task.view` only sees the table without the five columns.
+
+The switch sends this data. FOG shows it and does not trust it. Do not use it to decide access.
+
 ### Start a session now
 
 >[!info]
@@ -675,6 +700,53 @@ FOG adds the offset of the task to the low 32 bits of an IPv6 multicast address.
 
 See also [[kb/how-tos/ipv6-network-boot|Boot FOG over IPv6]].
 
+## Bandwidth budget per node
+
+>[!info] Applies to FOG 1.6 `dev-branch` builds after 2026-12-05.
+
+Two multicast sessions on one storage node share its network link. If both
+start at once, both run slower. The bandwidth budget makes a new session wait
+until the node has room for it.
+
+To turn it on, tick `FOG_MULTICAST_BUDGET_ADMISSION` under **FOG Configuration
+→ FOG Settings → Multicast Settings**.
+
+**The budget.** The budget of a node is its **Imaging Bandwidth Budget
+(Mbit/s)** field on the storage node page. When the field is 0, the default,
+the budget is the link speed the node reports. Set a lower value to leave room
+for other traffic. See [[1.6/management/web/storage-node#Imaging Bandwidth Budget (1.6)|Imaging Bandwidth Budget]].
+
+**The demand of a session.** FOG predicts the rate of a session from the
+imaging history of its hosts. The session rate is the rate of its slowest
+host. A host with no imaging history does not count.
+
+**The rule.** A new session starts when the demand of the sessions that run on
+the node, plus its own demand, fits in the budget. Otherwise it waits, and the
+multicast manager checks it again on its next pass. A session that waits also
+holds the newer sessions on the same node, so sessions start in the order you
+created them.
+
+A session always starts when:
+
+- it is the only session on the node
+- the node has no budget (field 0 and no link speed reported)
+- no host in the session has imaging history
+
+The budget decides only when a session starts. It never slows a session that
+runs.
+
+**Example.** A node has a budget of 1000 Mbit/s. Session A runs at 528 Mbit/s.
+Session B needs 440 Mbit/s. 528 + 440 = 968, which fits, so B starts. Session C
+needs 264 Mbit/s. 968 + 264 = 1232, which does not fit, so C waits. When A
+finishes, the node uses 440 Mbit/s, and C starts on the next pass.
+
+**An older storage node.** A node on an older FOG does not report its link
+speed. On that node, the budget is the Imaging Bandwidth Budget field only.
+With the field at 0, the node has no budget, and its sessions start at once.
+
+The multicast log shows `Waiting for bandwidth on this node` with the budget,
+the demand, and the bandwidth in use, once for each session that waits.
+
 ## Settings
 
 All of these live under **FOG Configuration → FOG
@@ -715,6 +787,12 @@ that cannot run.
 >ignored it. It now applies to every path, so a server that was quietly running
 >more sessions than this number may start refusing them. Raise the value if that
 >is not what you want.
+
+### FOG_MULTICAST_BUDGET_ADMISSION
+
+When this box is ticked, a new session starts only when its storage node has
+bandwidth for it. The default is off. With the box off, every session starts
+at once, as before. See [[#Bandwidth budget per node]].
 
 ### FOG_UDPCAST_MAXWAIT
 

@@ -20,9 +20,13 @@ script, a configuration file.
 
 > [!tip] Try a postinit script first
 > A [[post-init-scripts|post-init script]]
-> runs inside FOS on every boot, from your storage node. It needs no change to
-> the init, and it survives every FOS update. Change the init only when a
-> script cannot do the job.
+> runs inside FOS on every boot. FOS fetches it from the script store on the
+> FOG server, `/opt/fog/fos-scripts/`. It needs no change to the init, and it
+> survives every FOS update. Change the init only when a script cannot do the
+> job. An older FOS ignores `fosscripts=` and keeps reading the share.
+>
+> A script that runs a file from a share reopens the hole. Put every file that
+> the script runs in the script set.
 
 ## Step 1: find which kind of init you have
 
@@ -97,6 +101,14 @@ xz -9 --check=crc32 -c init.img > init-custom.xz
 
 This method does not work on an initramfs init, because there is no file
 system in it to mount.
+
+## A custom init and the script store
+
+A custom init that is built from a FOS release without the script store
+ignores `fosscripts=` and keeps reading the share. It does not get the
+protection of the script store. Build the custom init again from the next FOS
+release and FOG 1.6 dev-branch, so that FOS fetches the scripts from the FOG
+server. A custom init must not run a file from a share.
 
 ## Compress with `--check=crc32`
 

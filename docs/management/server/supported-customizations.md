@@ -509,6 +509,26 @@ FOG's version back, delete yours and re-run the installer.
 
 ---
 
+## The FOS script store (`fos-scripts/`)
+
+**Automatic**, on a full server. A storage node has no script store.
+
+The post-init and post-download scripts FOS runs live in
+`<fogprogramdir>/fos-scripts/<storage group id>/` (by default
+`/opt/fog/fos-scripts/`). It is outside the webroot, so a web tree rebuild
+does not touch it, and the installer never overwrites a file in it.
+
+| Customization | How it is preserved |
+|---|---|
+| A script you saved in the editor | Kept in place by every install and upgrade |
+| A helper file you copied in as root | Kept in place by every install and upgrade |
+
+The installer only creates the folder and the empty folders of a new storage
+group. It does not back the store up. Copy it yourself when you move the
+server: see [[migrating-fog-server|Migrating a FOG server]].
+
+---
+
 ## What is NOT automatically preserved
 
 Listed plainly so none of it is a surprise.

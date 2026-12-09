@@ -190,11 +190,14 @@ the new key with Entra on its own; nothing needs deleting on the identity side.
 The folder above is just files on the deployed disk, so FOS can remove it
 before the machine ever boots Windows. That turns the error into the clean
 first-time prompt on every deployed machine, with no visit and no user
-confusion. Save this as `/images/postdownloadscripts/clear-hello.sh`:
+confusion. Save this in the post-download script set of your storage group, as
+`/opt/fog/fos-scripts/<id>/postdownload/clear-hello.sh`. An older FOS ignores
+`fosscripts=` and keeps reading the share, `/images/postdownloadscripts/`. A
+script that runs a file from a share reopens the hole.
 
 ```bash
 #!/bin/bash
-# /images/postdownloadscripts/clear-hello.sh
+# /opt/fog/fos-scripts/<id>/postdownload/clear-hello.sh
 # Remove the Windows Hello container captured with the image. The keys it
 # points at live in the reference machine's TPM, so on any other machine
 # the container can only produce an error. Without it, Windows offers a

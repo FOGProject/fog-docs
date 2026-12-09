@@ -28,6 +28,7 @@ tags:
 	-   Disk Diagnostics *(FOG 1.6 and later)*
 	-   Firmware Inventory *(FOG 1.6 and later)*
 	-   Firmware Update *(FOG 1.6 and later)*
+	-   Secure Boot dbx Update *(FOG 1.6 and later)*
 	-   Network Discovery *(FOG 1.6 and later)*
 	-   Recover (File Recovery)
 	-   Hardware Inventory
@@ -302,6 +303,7 @@ This task will look for bad blocks on the hard disk and report them back to the 
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS Latest. An older FOS does not report disk health.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 This task checks the health of the disks in a host or in every host of a group. It is in the basic task list of a host and of a group.
 
@@ -315,6 +317,7 @@ The result shows on the **Disk Health** tab of the host. See [[1.6/management/we
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS Latest. An older FOS does not know this task. It stops with "Unknown mode" and stores nothing.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 This task lists the firmware in a host or in every host of a group. It is in the basic task list of a host and of a group.
 
@@ -335,17 +338,42 @@ The result shows on the **Firmware** tab of the host. Each run replaces the prev
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS from the Latest release that includes fos#244. An older FOS init does not know the `fwupdate` mode. It stops with "Unknown mode", installs nothing, and stores nothing.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 This task installs firmware updates on a host. It is an advanced task of a host. Start it from the **Advanced** tasks of the host.
 
-The task installs every update that fwupd offers for the devices of the host. Starting the task is the approval. There is no list to choose from.
+The task installs the updates that fwupd offers for the devices of the host. When the setting `FOG_FIRMWARE_APPROVAL` is `off` (the default), starting the task is the approval, and the task installs every offered update except an excluded one.
 
-The task does not install two kinds of update. A later phase will add them:
+When the setting is `required`, the task installs only a release that an administrator approved on the **Firmware** page. The page is in the main menu. A release is one version of a device firmware, shown with its device name. To approve a release, select its row and click **Approve**. To block a release, click **Exclude**. To remove a decision, click **Clear**. An excluded release is never installed, in either mode. FOS gets the list of decisions from the server and skips a release that is not approved. The server also refuses to send the CAB file of such a release. The permission `firmware.approve` is needed to approve, exclude or clear.
 
-- BIOS and UEFI capsule updates (the fwupd `uefi_capsule` plugin).
-- Secure Boot dbx updates (the fwupd `uefi_dbx` plugin). A dbx update can block the FOG boot chain.
+Under `required`, the first Firmware Update task on a host flashes nothing. FOS reports the releases it is offered, and they appear on the **Firmware** page. Approve the releases you want, then run the task again.
 
-FOS prints "skipped: uefi_capsule is not part of this task" (or `uefi_dbx`) for such a device and goes on.
+To let firmware tasks start only during set hours, or to limit how many hosts update at once, see [[1.6/management/web/config#Firmware update window and limit|Firmware update window and limit]].
+
+#### Find hosts with outdated firmware
+
+The **Host devices** table on the **Firmware** page lists each device of each host, from the host's last firmware report. The columns are Host, Manufacturer, Model, Device, Vendor, Installed, Offered, Decision and Reported.
+
+- **Offered** is a newer release that fwupd offered for the device. A device with two offered releases shows two rows. A device with no offered release shows one row with Offered empty.
+- **Decision** is the decision on the **Firmware** page for the offered release: `approved`, `excluded`, or empty.
+- **Manufacturer** and **Model** come from the host's inventory. A host with no inventory shows `(blank)`.
+
+Type in the box under a column header to filter that column. For example, type `Dell` under Manufacturer and `7090` under Model. Select **Update offered only** to show only the devices with an offered release. Click a host name to open the host's Firmware tab.
+
+Only a Firmware Update task reports offered releases. A Firmware Inventory task reports the installed versions only. To see the offered releases, run a Firmware Update task, with `FOG_FIRMWARE_APPROVAL` set to `required` if nothing must be installed yet.
+
+A user who is limited to some sites sees only the hosts of those sites, in this table and in the host counts of the release table. The release table also hides, for that user, a decided release that is offered only to hosts outside those sites.
+
+> [!info]
+> An older FOS sends no credential, so the server refuses its firmware inventory post, and the host's Firmware tab stops updating until FOS is updated.
+
+The task also applies BIOS and UEFI capsule updates (the fwupd `uefi_capsule` plugin).
+
+The task does not install Secure Boot dbx updates (the fwupd `uefi_dbx` plugin). A dbx update can block the FOG boot chain. Use the Secure Boot dbx Update task for it. See [[management/web/tasks#Secure Boot dbx Update|Secure Boot dbx Update]].
+
+FOS prints "skipped: uefi_dbx is not part of this task" for such a device and goes on.
+
+An older FOS still skips capsule updates. It prints "skipped: uefi_capsule is not part of this task" and goes on.
 
 #### How it works
 
@@ -380,7 +408,7 @@ The FOG server downloads the LVFS metadata and the CAB files, and caches them. T
 
 The FOG server needs outbound HTTPS access to `cdn.fwupd.org` and `r2.fwupd.org`. If you set a proxy in the FOG settings, the downloads use it. The hosts need no access to either name.
 
-Only a host that has a Firmware Update task in progress can fetch from the cache. Any other request gets a 404.
+Only a host that has a Firmware Update task or a Secure Boot dbx Update task in progress can fetch from the cache. Any other request gets a 404.
 
 #### How FOG checks trust
 
@@ -401,10 +429,34 @@ To see what a host has before you update it, run the Firmware Inventory task. Se
 
 A role grants this task as `tasktype.30`. See [[management/web/roles|Roles]].
 
+### Secure Boot dbx Update
+
+>[!info]
+>Applies to FOG 1.6 and later, with FOS from the Latest release that knows the `fwdbx` mode. An older FOS stops the task with "Unknown mode" and changes nothing on the host.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
+
+This task installs the Secure Boot dbx update on a host. The dbx is the list of revoked boot files in the firmware. It is an advanced task of a host. Start it from the **Advanced** tasks of the host.
+
+The task is separate from Firmware Update, because a dbx update can stop a host from booting. Firmware Update never installs a dbx update.
+
+The task works like Firmware Update. The host downloads the files from the FOG server and needs no internet access. FOS also downloads the shims that FOG serves for Secure Boot PXE boot. The shims are `ipxe-shimx64.efi`, `snponly-shimx64.efi`, `ipxe-shimaa64.efi` and `snponly-shimaa64.efi`. FOS uses them to check what the new dbx revokes.
+
+FOS refuses the task in two cases. It changes nothing on the host in either case.
+
+- The host uses BitLocker.
+- The new dbx revokes the shim of FOG. The host could no longer boot FOG with Secure Boot.
+
+A FOG server that declined Secure Boot enrollment has no `MOK.der`. That server publishes no shims. The task cannot do its revocation check there, and FOS refuses the task.
+
+#### Permission
+
+A role grants this task as `tasktype.32`. This permission is separate from `tasktype.30` of Firmware Update. A role with only `tasktype.30` cannot start this task. The task shows under **Advanced** tasks only for a role that has `tasktype.32`. See [[management/web/roles|Roles]].
+
 ### Network Discovery
 
 >[!info]
 >Applies to FOG 1.6 and later, with FOS Latest. An older FOS does not know this task and stops it with `Unknown mode :: netdiscovery`. Update FOS to Latest.
+>An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
 This task shows which switch and port each network adapter of a host is connected to. It is a separate Basic task for a host or a group. It is in the basic task list of a host and of a group.
 
@@ -437,6 +489,9 @@ This task will load an application that can be used to recover lost files from t
 This task will update and load ClamAV and scan the partition for viruses. It will either scan and report or scan and quarantine files, it will also report back to the management portal with the results of the scan.
 
 ### Hardware Inventory
+
+>[!info]
+>Applies to FOG 1.6 and later. An older FOS does not send the report token, so the server refuses its inventory post. The task still runs, but the host's inventory stays as it was. The server still accepts the inventory post of a registration that arrives within 120 seconds of host creation. Update FOS; the installer pulls the latest FOS release.
 
 [Video Tutorial](http://freeghost.sourceforge.net/videotutorials/InventoryUpdate.swf.html)
 

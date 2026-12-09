@@ -19,14 +19,25 @@ every task**, before the task does any work. The script lives on your storage
 node, not inside the init. So you can change how FOS behaves without building
 a custom init, and a FOG or FOS update never overwrites your change.
 
+> [!info] The script store on the FOG server
+> The script lives on the FOG server, in the **script store**
+> (`/opt/fog/fos-scripts/`). It does not live on a storage node or on a share.
+> FOS fetches the scripts from the FOG server over HTTPS at the start of every
+> task. This applies to the next FOS release and FOG 1.6 dev-branch. An older
+> FOS ignores `fosscripts=` and keeps reading the share.
+
+> [!warning] Do not run a file from a share
+> The script store protects the scripts that FOS fetches from it. A script
+> that runs a file from a share reopens the hole. For example, a script that
+> sources a file from `/images`, or from a mount of `$storage`, gives up the
+> protection. Put every file that your script runs in the script set.
 
 > [!note]
 > On FOG 1.6 and later, the **Post-download Scripts** menu also edits the
-> post-init scripts. [[management/web/storage-sync|Storage Sync]] copies them
-> to other storage groups and to the storage nodes. On a group that opted in,
-> the central group's `fog.postinit` replaces the local one. See
+> post-init scripts. The editor saves them in the script store. See
 > [[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
-> The editor also keeps the earlier versions of each script. See
+> [[management/web/storage-sync|Storage Sync]] does not copy them. The editor
+> also keeps the earlier versions of each script. See
 > [[management/web/post-download-scripts-editor#Script history|Script history]].
 > The history keeps a full copy of every version, so keep credentials out of
 > these scripts.
@@ -38,8 +49,8 @@ current.
 
 | You want to | Use | It lives in |
 |---|---|---|
-| Change a deployed computer after imaging (drivers, boot entries, config files) | [[post-download-scripts\|Post-download script]] | `/images/postdownloadscripts/` |
-| Change FOS itself before a task: add a tool, replace a FOS file, set a variable, prepare a disk | **Post-init script** (this page) | `/images/dev/postinitscripts/` |
+| Change a deployed computer after imaging (drivers, boot entries, config files) | [[post-download-scripts\|Post-download script]] | the script store, `/opt/fog/fos-scripts/<id>/postdownload/` |
+| Change FOS itself before a task: add a tool, replace a FOS file, set a variable, prepare a disk | **Post-init script** (this page) | the script store, `/opt/fog/fos-scripts/<id>/postinit/` |
 | Change FOS before the network or the post-init step starts, or change it on a computer that cannot reach the storage node | [[customize-the-fos-init\|Custom init]] | a custom init file plus the host's **Host Init** field |
 
 A custom init is a copy of FOS that you must build again for every FOS
@@ -48,21 +59,40 @@ custom init only when a script cannot do the job.
 
 ## How it works
 
-The installer creates the entry script on each storage node:
+The script store on the FOG server holds one set of scripts for each storage
+group. The entry script of a group is:
 
 ```
-/images/dev/postinitscripts/fog.postinit
+/opt/fog/fos-scripts/<id>/postinit/fog.postinit
 ```
 
-The installer writes this file only when it is missing. An update does not
-change it.
+`<id>` is the ID of the storage group. A new storage group gets an empty
+folder. The first run of the installer on an upgraded server copies the
+scripts that FOS ran before into the store. It never changes or deletes the
+old copy on the share.
 
 At the start of every task, FOS does these steps:
 
-- It mounts the storage node's `/images/dev/` share over NFS.
+- It reads the storage group of the task's storage node from the
+  `fosscripts=` kernel argument.
+- It fetches the post-init scripts of that group from the FOG server over
+  HTTPS. It checks the size and the SHA-256 of each file against the list that
+  the FOG server sends. It mounts no share.
 - It **sources** `fog.postinit` with the `.` builtin. Your script runs in the
   same shell as FOS and sees all of the FOS variables.
-- It unmounts the share, and then it starts the task.
+- It removes its copy of the scripts, and then it starts the task.
+
+If the fetch or a check fails, the task fails with an error. See
+[[kb/troubleshooting/fos-scripts-fetch-failed|FOS Stops With "The postinit scripts from the FOG server failed"]].
+The set can hold at most 1000 files, 16 MiB for each file and 64 MiB in
+total.
+
+An older FOS ignores `fosscripts=` and keeps reading the share.
+
+When `web=` uses plain `http://`, FOS fetches the scripts from the FOG server
+over plain HTTP. It makes the same size and SHA-256 checks. It does not read
+the share. Plain HTTP gives no check of who serves the scripts. Use
+`https://` for `web=`.
 
 This happens for **every** task type: deploy, capture, wipe, inventory,
 Performance Test, and the others. If your script must act on only some tasks,
@@ -74,8 +104,12 @@ unchanged init.
 
 ## Add a script
 
-1. Put your script in `/images/dev/postinitscripts/` on the storage node. For
-   example: `/images/dev/postinitscripts/myscript.sh`.
+1. Open **Post-download Scripts** in the web UI, and select the **Post-init**
+   tab. Pick the storage group. Add a script, for example `myscript.sh`. See
+   [[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
+   The editor takes top-level files only. To add a helper file in a
+   sub-folder, copy it as root into
+   `/opt/fog/fos-scripts/<id>/postinit/` on the FOG server.
 2. Add one line to `fog.postinit` that sources your script:
 
    ```bash
@@ -84,12 +118,19 @@ unchanged init.
 
    `${postinitpath}` holds the path of the scripts folder as FOS sees it.
 
-3. Make the files readable to everyone. FOS reads them over NFS.
+You do not set the file mode. FOS makes every file it fetches executable.
 
-If you have more than one storage node, the same files must be on each node
-that runs tasks. FOS reads the scripts from the node that the task uses. On
-FOG 1.6 and later, the master node of each group copies the folder to the
-other nodes of its group.
+There is one script set for each storage group. FOS reads the set of the
+group that the task's storage node belongs to. [[management/web/storage-sync|Storage Sync]]
+decides which groups share one set. A group that uses the central copy reads
+the set of the central group. Storage nodes hold no copy.
+
+> [!warning] Put no secret in a script
+> Any computer that can reach the FOG server's web port can read every
+> post-init and post-download script of every storage group. The scripts were
+> readable from the share before, too. So a script must not hold a password,
+> an API key or a token. Do the step that needs a secret in the deployed
+> operating system instead, for example a domain join by the FOG client.
 
 ## Variables your script can use
 
@@ -146,7 +187,7 @@ The new file is in the scripts folder next to the script:
 
 ```bash
 #!/bin/bash
-# /images/dev/postinitscripts/fix-one-host.sh
+# /opt/fog/fos-scripts/<id>/postinit/fix-one-host.sh
 [[ $mac == 00:11:22:33:44:55 && $type == down ]] || return 0
 cp ${postinitpath}myfile /usr/share/fog/lib/myfile
 ```
@@ -170,8 +211,18 @@ same method was tested in the lab: a post-init script replaced
 - **Keep it short.** The task does not start until the script finishes.
 - **Test on one host first.** A test on `$mac`, as in the example, limits the
   script to that host.
+- **Do not send your own request to `service/hostinfo.php`.** Each call
+  replaces the report token of the task. FOS sends this token with every
+  report post, such as inventory and disk health. A post-init script runs
+  before these posts. A request that your script builds itself clears the
+  token, so every report of that boot is refused. Call `fetchHostInfo` from
+  `funcs.sh` instead, and then source `/tmp/hinfo.txt`. `fetchHostInfo`
+  keeps the new token for FOS. This applies to a FOG server with the report
+  token, and FOS Latest.
 
 ## Related
 
 - [[post-download-scripts|Post-download scripts]] run after a deploy.
 - [[customize-the-fos-init|Customize the FOS init]] covers a custom init.
+- [[kb/troubleshooting/fos-scripts-no-tls-pin|FOS Refuses to Fetch the Scripts — Cannot Verify the TLS Certificate]]
+  covers the refusal for a FOG server that FOS cannot verify.

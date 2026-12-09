@@ -40,6 +40,18 @@ You get the following out of the box — no configuration required:
     isn't sent in the clear.
 -   **API tokens.** The REST API is gated by a server-wide API token plus
     per-user tokens — see [[1.6/kb/integrations/api|the API page]].
+-   **Report token.** FOS reports firmware, disk health, network discovery,
+    performance test, Secure Boot and inventory data to the server. The
+    server stores a report only when it carries the report token of the
+    host's active task. `service/hostinfo.php` makes a new token each time
+    FOS asks for the task. The server keeps only a hash of the token. A
+    tokenless inventory post is accepted only in the first 120 seconds after
+    a host is registered. The limit: any machine that knows the MAC address
+    of a host with a task can ask `service/hostinfo.php` for a token. Set
+    **FOG_HOSTKEY_ALLOWED_SOURCES** in **FOG Configuration → FOG Settings →
+    Security** to your imaging networks. Then only a machine inside them
+    can get a token. An older FOS sends no report token, so the server
+    refuses its reports. Update FOS with the server.
 
 ## Use HTTPS
 

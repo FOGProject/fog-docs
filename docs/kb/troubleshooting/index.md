@@ -19,19 +19,27 @@ or github issues to report the problem and get help.
 - [[fog-agent-troubleshooting|Troubleshooting the FOG Agent]] — FOG 1.6 and later
 - [[troubleshoot-ftp|Troubleshooting FTP]]
 - [[sector-size-mismatch|Deploy Refused — Sector Size Mismatch]]
+- [[storage-node-certificate-name-refused|Storage Node Certificate Refused — Name Outside the Web CA]]
 - [[ipxe-menu-needs-https-boot|iPXE Menu Says "This menu item needs HTTPS boot"]] — FOG 1.6 and later
 - [[ipxe-password-with-plus|iPXE Menu Refuses a Password That Contains "+"]]
 - [[replication-refused|Replication Refused — Not Syncing Snapin or Image]]
 - [[replication-files-not-confirmed|Replication Log Says Files Are Not Yet Confirmed]] — FOG 1.6 and later
 - [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.6 dev-branch
 - [[deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]] — FOG 1.6 dev-branch and later
+- [[fos-scripts-fetch-failed|FOS Stops With "The postinit scripts from the FOG server failed"]] — the next FOS release and FOG 1.6 dev-branch
+- [[fos-scripts-no-tls-pin|FOS Refuses to Fetch the Scripts — Cannot Verify the TLS Certificate]] — the next FOS release and FOG 1.6 dev-branch
 - [[replication-cannot-run-as-storage-account|Replication Cannot Run as the Storage Account]]
+- [[macos-web-certificate-not-standards-compliant|Safari Rejects the FOG Web Certificate — Not Standards Compliant]] — fixed in FOG 1.6 dev-branch builds after 2026-12-08
 - [[log-viewer-no-transfer-logs|Log Viewer Lists No Transfer Log]] — fixed in FOG 1.6 dev-branch
 - [[no-disk-intel-raid-mode|FOS Finds No Disk on an Intel Machine in RAID Mode]] — fixed in FOS kernels built after 2026-12-01
 - [[check-tasks-use-only-one-disk|Disk Surface Test, Test Disk or File Recovery Uses Only One Disk]] — fixed in FOS Latest 20261203-135316
+- [[set-e-script-stops-at-funcs-sh|A set -e Script Stops When It Sources funcs.sh]] — fixed in the next FOS release, promoted to Latest
+- [[dhcp-engine-switch-keeps-old-engine|Switching the DHCP Engine Leaves the Old Engine Running]] — fixed in FOG 1.6 dev-branch
+- [[bios-ipxe-gets-default-ipxe-params-not-found|Legacy BIOS iPXE Client Fails with "params: command not found"]] — fixed in FOG 1.6 dev-branch
 - [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]] — FOG 1.6 and later
 - [[database-schema-update|Database Schema Updates]] — differs between FOG 1.5 and 1.6
 - [[primary-mac-address-issues|Primary Mac Address Issues]] — differs between FOG 1.5 and 1.6
+- [[import-storage-group-not-found|Imported Snapin Is Not Replicated — Storage Group Not Found]]
 - [[software-installs-and-uninstalls-repeatedly|Software Installs and Uninstalls on Every Check]] — FOG 1.6 and later
 - [[winget-cached-install-fails-0x8a150004|Cached WinGet Install Fails with 0x8A150004]] — fixed in FOG 1.6 dev-branch builds after 2026-12-02
 - [[failed-install-leaves-no-status-row|A Failed Install Leaves No Status Row]] — fixed in FOG 1.6 dev-branch builds after 2026-12-01
@@ -45,8 +53,12 @@ or github issues to report the problem and get help.
 - [[hostgetkey-refused-invalid-tasking|Host Key Refused — Could not get this host's key]] — FOG 1.6 and later
 - [[oidc-issuer-trailing-slash|OIDC Sign-in Fails — Configuration for a Different Issuer]] — FOG 1.6 and later
 - [[quick-registration-duplicate-host-names|Two hosts get the same name with Quick Registration]] — fixed in FOG 1.6 dev-branch builds after 2026-11-29
+- [[quick-registration-mac-conflict-and-missing-macs|Quick Registration Reports a MAC Conflict, or Leaves Out the Secondary MACs]] — fixed in FOG 1.6 dev-branch
 - [[memtest-kernel-not-recognized|FOG_MEMTEST_KERNEL Shows "This name is not a recognized file in the boot directory"]] — FOG 1.6 and later
+- [[storage-node-not-registered|Storage Node Not in Storage Management After Install]] — fixed in FOG 1.6 dev-branch builds after 2026-12-07
+- [[storage-node-wol-class-fogcore-not-found|Wake-on-LAN Fails Through a Storage Node — Class "FOGCore" not found]] — fixed in FOG 1.6 dev-branch builds after 2026-12-08
 - [[installer-checking-package-php-pecl-zip-failed|Installer Stops at "Checking package: php-pecl-zip ... Failed!"]] — FOG 1.6 and later
+- [[alpine-install-fails-token-get-all|Alpine Install Fails With "Call to undefined function FOG\Items\token_get_all()"]] — fixed in FOG 1.6 dev-branch builds after 2026-12-07
 - [[ipxe-rebuild-missing-build-tools|iPXE Rebuild Fails: "could not find isolinux.bin" or "aarch64-linux-gnu-gcc: command not found"]] — fixed in FOG 1.6 dev-branch builds after 2026-12-04
 - [[installer-remi-gpg-key-import-read-failed|Installer Stops at "Adjusting repository ... Failed!" — RPM-GPG-KEY-remi: import read failed]] — fixed in FOG 1.6 dev-branch builds after 2026-12-01
 - [[import-does-nothing-for-a-non-csv-file|Import Does Nothing for a File That Is Not CSV or JSON]] — fixed in FOG 1.6 dev-branch builds after 2026-11-30
@@ -58,4 +70,8 @@ or github issues to report the problem and get help.
 - [[export-cell-starts-with-apostrophe|An Exported Cell Starts With an Apostrophe]] — FOG 1.6 dev-branch builds after 2026-12-03
 - [[save-succeeds-but-change-does-not-stick|A Save Reports Success, but the Change Does Not Stick]] — fault log line in FOG 1.6 dev-branch builds after 2026-12-02
 - [[task-history-shows-in-progress-after-failure|Task History Shows In-Progress for a Task That Failed]] — fixed in FOG 1.6 dev-branch builds after 2026-12-04
+- [[nginx-install-fails|Install With nginx Fails or Shows PHP Source]] — fixed in FOG 1.6 dev-branch
+- [[nginx-install-fails-web-check-debian-hosts|nginx Install Fails "Checking web server serves FOG…Failed!" on Debian]] — fixed in FOG 1.6 dev-branch
+- [[shallow-clone-install-downloads-release-fos|Install From a Shallow Clone Downloads the Release-Tag FOS, Not Latest]] — fixed in FOG 1.6 dev-branch
+- [[nginx-install-also-installs-apache|nginx Install Also Installs Apache]] — fixed in FOG 1.6 dev-branch
 - [[primary-storage-group-cannot-be-removed|Primary Storage Group Cannot Be Removed — The Removed Storage Group Comes Back]] — fixed in FOG 1.6 dev-branch builds after 2026-12-02
