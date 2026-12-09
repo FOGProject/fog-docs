@@ -258,19 +258,81 @@ a disabled image.
 2. Open the **Boot PIN** tab. The tab shows only for a user with the
    `task.task` permission.
 3. Click **Request PIN**. A window opens.
-4. Optional: in **Expires after (minutes)**, type how long the PIN works, from
-   1 minute to the maximum that `FOG_BOOT_PIN_MAX_MINUTES` sets. Leave the box
-   empty to use the default. The window shows both, for example
-   **Default expiry is: 60 minutes** and **Maximum: 1440 minutes**.
-5. Click **Request PIN** in the window.
-6. Read the PIN and its expiry time. Give the PIN to the technician.
+4. Optional: set how long the PIN works. See [[#PIN lifetime|PIN lifetime]].
+5. Optional: tick **Unattended deploy: skip the image confirmation**. See
+   [[#Unattended deploy|Unattended deploy]].
+6. Click **Request PIN** in the window.
+7. Read the PIN and its expiry time. Give the PIN to the technician.
 
 FOG checks the PIN against a SHA-256 hash. FOG also keeps an encrypted copy of
 an image PIN, so a user with the `bootpin.reveal` permission can show it again.
 See [[#Show a PIN again|Show a PIN again]].
 
-The PIN expires after the minutes you typed. With an empty box, it expires
-after `FOG_BOOT_PIN_MINUTES` minutes. The window shows the expiry time.
+#### PIN lifetime
+
+>[!info] FOG 1.6 dev-branch builds after 2026-12-09
+>The lifetime in human units needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2644.
+
+The window has a **Lifetime** number and a unit list. The units are **Minutes**,
+**Hours**, **Days**, **Weeks**, **Months**, and **Years**. The default unit is
+**Minutes**. A month and a year follow the calendar: FOG adds them to the
+current date and keeps the time of day. If the day does not exist in the target
+month, FOG uses the last day of that month.
+
+The window shows two help lines in human units, for example **Default: 1 hour**
+and **Maximum: 1 day**. `FOG_BOOT_PIN_MINUTES` sets the default.
+`FOG_BOOT_PIN_MAX_MINUTES` sets the maximum. FOG disables a unit that is longer
+than the maximum. On a default install, **Weeks**, **Months**, and **Years** are
+disabled.
+
+To set an exact end time, fill in **Expires at**. This field is optional. It
+replaces **Lifetime** and the unit list, and FOG disables both while it has a
+value. The time is the clock of your computer.
+
+A preview line shows the result before you click **Request PIN**, for example
+`2880 min (48 h) · expires 2026-12-11 10:54 (this computer's clock)`. With both
+fields empty, it shows **Default lifetime: 1 hour**.
+
+The window shows an error, disables **Request PIN**, and sends nothing in these
+cases:
+
+| Case | Message |
+|---|---|
+| **Expires at** is not later than now | `Expires at must be later than now.` |
+| The lifetime is under 1 minute, or the number is not valid | `A PIN must work for at least 1 minute.` |
+| The lifetime is over the maximum | `That is longer than the maximum of <maximum>.` |
+
+With both fields empty, the PIN expires after `FOG_BOOT_PIN_MINUTES` minutes.
+The window shows the expiry time after FOG issues the PIN.
+
+#### Unattended deploy
+
+>[!info] FOG 1.6 dev-branch builds after 2026-12-09
+>The unattended PIN needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2646. It needs schema step 547. The web updater runs the step.
+
+By default, the technician sees a confirm screen after the PIN. For a classroom
+or a lab, you can skip it. Tick **Unattended deploy: skip the image
+confirmation**. The box is off by default. The help line says: `The deploy
+starts as soon as the PIN is entered. The disk checks still run.`
+
+When you tick the box, a warning shows: `Any computer that boots this PIN is
+erased and deployed with no confirmation, until <date>.` The date is the expiry
+time of the PIN. The warning does not stop you, and FOG sets no limit on the
+lifetime. A long lifetime gives more time to guess the PIN. The wrong-PIN
+lockout still applies.
+
+An unattended PIN skips the confirm screen only. It keeps every other check:
+
+- The account that requested the PIN must still hold the `task.task`
+  permission and the **Deploy** task type.
+- The image checks still run. The image must be enabled, and the image checks
+  that apply to a normal PIN apply here.
+- The site check of the host still runs. See [[#Site of the host|Site of the host]].
+
+A multicast session PIN has no unattended mode. The audit entries
+`bootpin.issued` and `bootpin.used` add `unattended=1` for an unattended PIN.
+**FOG Configuration → Boot PINs** shows the mode of each PIN in the **Mode**
+column.
 
 ### Use the PIN at the boot menu
 
@@ -280,6 +342,8 @@ after `FOG_BOOT_PIN_MINUTES` minutes. The window shows the expiry time.
    **After the deploy** (Reboot or Shutdown).
 4. Choose **Deploy** to start the task. Choose **Back** to return to the boot
    menu.
+
+An unattended PIN has no confirm screen. The deploy starts after step 2.
 
 The task is owned by the administrator who requested the PIN.
 

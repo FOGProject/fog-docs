@@ -383,7 +383,16 @@ request needs the Deploy task type, not Multi-Cast:
 POST /fog/image/<id>/pin
 ```
 
-It takes the same optional `minutes` body. A successful request answers `201`
+It takes the same optional `minutes` body. It also takes an optional JSON
+boolean `unattended`. With `true`, the boot menu skips the image confirmation
+for this PIN. A missing field means `false`. The session route ignores the
+field.
+
+```json
+{"minutes": 480, "unattended": true}
+```
+
+A successful request answers `201`
 with the same body as above. The PIN
 deploys that image only, to any host that uses it before it expires. The
 assigned image of the host does not change.
@@ -391,7 +400,7 @@ assigned image of the host does not change.
 | Answer | Cause |
 |---|---|
 | `404` | The image does not exist, or it is outside the scope of the caller |
-| `400` | `minutes` is not a whole number from 1 to `FOG_BOOT_PIN_MAX_MINUTES` |
+| `400` | `minutes` is not a whole number from 1 to `FOG_BOOT_PIN_MAX_MINUTES`, or `unattended` is not a boolean |
 | `409` | The image is disabled |
 | `403` | The caller does not hold the Deploy task type |
 

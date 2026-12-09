@@ -42,7 +42,11 @@ These are documented in full, with their upgrade implications, on the
 **FOG Configuration → Boot PINs** lists every PIN requested for a multicast
 session or for an image. It shows the scope (**Multicast session** or
 **Image**), the target (the session or the image), who requested the PIN, when
-it was created and expires, and its state. You can revoke PINs here. The page
+it was created and expires, its state, and its mode. The **Mode** column shows
+**Unattended** or **Interactive** for an image PIN. It is blank for a session
+PIN. An unattended PIN skips the image confirmation. See
+[[1.6/management/web/images#Unattended deploy|Unattended deploy]]. You can
+revoke PINs here. The page
 needs the `task.task` permission. A user with the `bootpin.reveal` permission
 can also click **Reveal** to show an active image PIN again. See
 [[1.6/management/web/images#Show a PIN again|Show a PIN again]]. See

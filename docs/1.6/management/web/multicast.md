@@ -233,19 +233,30 @@ You need the `task.task` permission and the **Multi-Cast** task type. See
 
 1. Go to **Task Management → Active Multicast Tasks**.
 2. Find the session. Click **Request PIN** in its row. A window opens.
-3. Optional: in **Expires after (minutes)**, type how long the PIN works, from
-   1 minute to the maximum that `FOG_BOOT_PIN_MAX_MINUTES` sets. Leave the box
-   empty to use the default. The window shows both, for example
-   **Default expiry is: 60 minutes** and **Maximum: 1440 minutes**.
+3. Optional: set how long the PIN works. Type a number in **Lifetime** and
+   choose a unit: **Minutes**, **Hours**, **Days**, **Weeks**, **Months**, or
+   **Years**. Or fill in **Expires at** for an exact end time. This replaces
+   **Lifetime** and the unit. The window shows the default and the maximum in
+   human units, for example **Default: 1 hour** and **Maximum: 1 day**.
 4. Click **Request PIN** in the window.
 5. Read the PIN and its expiry time. Give the PIN to the technician.
+
+>[!info] FOG 1.6 dev-branch builds after 2026-12-09
+>The lifetime in human units needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2644.
+
+A month and a year follow the calendar. FOG disables a unit that is longer than
+`FOG_BOOT_PIN_MAX_MINUTES`. On a default install, **Weeks**, **Months**, and
+**Years** are disabled. A preview line shows the expiry time before you click
+**Request PIN**. With both fields empty, it shows **Default lifetime: 1 hour**.
+The window shows an error and sends nothing when **Expires at** is not later
+than now, when the lifetime is under 1 minute, or when it is over the maximum.
+See [[1.6/management/web/images#PIN lifetime|PIN lifetime]] for the messages.
 
 FOG shows the PIN one time. FOG stores only a SHA-256 hash of it, so FOG cannot
 show it again. Request a new PIN if you lose it.
 
-A PIN opens that one session only. It expires after the minutes you typed.
-With an empty box, it expires after `FOG_BOOT_PIN_MINUTES` minutes. The window
-shows the expiry time.
+A PIN opens that one session only. With both fields empty, it expires after
+`FOG_BOOT_PIN_MINUTES` minutes. The window shows the expiry time.
 
 ### Use the PIN at the boot menu
 
@@ -341,6 +352,7 @@ The list has these columns:
 | Created | When the PIN was requested. |
 | Expires | When the PIN stops working. |
 | State | **Active**, **Expired**, or **Revoked**. |
+| Mode | **Unattended** or **Interactive** for an image PIN. Blank for a session PIN. |
 
 The list cannot show a PIN. You need the `task.task` permission to see it and
 to revoke.
