@@ -340,7 +340,7 @@ The result shows on the **Firmware** tab of the host. Each run replaces the prev
 >Applies to FOG 1.6 and later, with FOS from the Latest release that includes fos#244. An older FOS init does not know the `fwupdate` mode. It stops with "Unknown mode", installs nothing, and stores nothing.
 >An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
-This task installs firmware updates on a host. It is an advanced task of a host. Start it from the **Advanced** tasks of the host.
+This task installs firmware updates on a host. It is an advanced task of a host. Start it from the **Advanced** tasks of the host. The boot menu can also start this task and the Firmware Inventory task. See [[1.6/management/fos/using-fog-boot-menu#Firmware Inventory and Firmware Update|Firmware Inventory and Firmware Update]] in the boot menu page.
 
 The task installs the updates that fwupd offers for the devices of the host. When the setting `FOG_FIRMWARE_APPROVAL` is `off` (the default), starting the task is the approval, and the task installs every offered update except an excluded one.
 
