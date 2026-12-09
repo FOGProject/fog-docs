@@ -84,7 +84,7 @@ server. The stick tells iPXE where the FOG server is.
 - Copy `fog-ipxe\fogipxe.efi` to `\EFI\BOOT\BOOTX64.EFI`. Use
   `BOOTAA64.EFI` from the arm64 archive, or `BOOTIA32.EFI` from the i386 archive.
 - Copy `fog-ipxe\autoexec.ipxe` to `\EFI\BOOT\autoexec.ipxe`.
-- Edit `\EFI\BOOT\autoexec.ipxe` to name your FOG server. See
+- A kit from an older server: edit `\EFI\BOOT\autoexec.ipxe` to name your FOG server. See
   [When DHCP does not name the FOG server](#when-dhcp-does-not-name-the-fog-server).
 - Boot the machine from the stick. Secure Boot must be off, or FOG's certificate
   must be in `db`. See [What works in which Secure Boot state](#what-works-in-which-secure-boot-state).
@@ -327,6 +327,12 @@ it. Then one of two things happens:
 | --- | --- |
 | No boot server | `Please enter tftp server:`. Type the FOG server IP and press Enter. |
 | Its own address as the boot server (many routers do this) | `Permission denied` or a timeout, then `Chainloading failed`. |
+
+A kit from a FOG 1.6 server that has FOGProject/fogproject#2619 (`dev-branch`
+now; in stable with the next release) tries its own server's address before it
+gives up or prompts. You see `Netboot failed, trying the FOG server at
+<IP>...`, and the boot continues. That kit needs no edit. The edit below is for
+a kit from an older server, or to name a different server.
 
 To name the server permanently, edit the last line of `autoexec.ipxe`. Change
 this line:
