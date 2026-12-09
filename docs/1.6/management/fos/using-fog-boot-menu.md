@@ -226,6 +226,10 @@ All hosts in the group must have the same image.
 >     no host task.
 >
 > -   FOG creates no task when it refuses a request.
+>
+> -   A boot PIN checks the site of the host in the same way. See
+>     [[1.6/management/web/images#Site of the host|Boot PIN for an image]] and
+>     [[1.6/management/web/multicast#Site of the host|Boot PIN for a session]].
 
 The menu can show these messages to the technician:
 

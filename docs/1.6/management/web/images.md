@@ -286,6 +286,20 @@ The task is owned by the administrator who requested the PIN.
 Only a registered host can use this item. If the host is not registered, FOG
 refuses it before it reads the PIN.
 
+### Site of the host
+
+>[!info] FOG 1.6 dev-branch builds after 2026-12-09
+>The site check needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2641.
+
+A boot PIN also checks the site of the host. FOG refuses a registered host that
+is outside the sites of the account that requested the PIN. The boot menu shows
+`This host is not in a site this account manages.`
+
+This applies to an image PIN used at the menu and to an unattended image PIN.
+The refusal does not count as a wrong PIN. The PIN stays usable on other hosts.
+FOG does not refuse a pending or unregistered host for its site. See
+[[1.6/management/fos/using-fog-boot-menu#Site scope of the console login|Site scope of the console login]].
+
 ### When a PIN stops working
 
 FOG checks the PIN when the technician types it, and again when the technician

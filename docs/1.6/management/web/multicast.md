@@ -268,6 +268,19 @@ with the value of the **Join Multicast Session** item. If the item is set to
 This host must be registered before it can be imaged.
 ```
 
+### Site of the host
+
+>[!info] FOG 1.6 dev-branch builds after 2026-12-09
+>The site check needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2641.
+
+A session PIN also checks the site of the host. FOG refuses a registered host
+that is outside the sites of the account that requested the PIN. The boot menu
+shows `This host is not in a site this account manages.`
+
+The refusal does not count as a wrong PIN. The PIN stays usable on other hosts.
+FOG does not refuse a pending or unregistered host for its site. See
+[[1.6/management/fos/using-fog-boot-menu#Site scope of the console login|Site scope of the console login]].
+
 ### When a PIN stops working
 
 A PIN stops working when any of these happens:
