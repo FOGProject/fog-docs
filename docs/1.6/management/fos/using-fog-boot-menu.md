@@ -210,6 +210,31 @@ All hosts in the group must have the same image.
 > -   Earlier versions only hid the item. A host that sent the menu URL
 >     by hand could still start the task.
 
+#### Site scope of the console login
+
+>[!info] FOG 1.6 dev-branch builds after 2026-12-09
+>This section needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2641.
+
+> -   **Deploy Image**, **Join Multicast Session** and the
+>     [[1.6/management/fos/using-fog-boot-menu#Firmware Inventory and Firmware Update|Firmware entries]]
+>     ask for a FOG username and password. The console login applies the
+>     site scope of the signed-in account. The web UI does the same.
+>
+> -   An account with no site restriction (all sites) sees no change.
+>
+> -   A pending or unregistered host is not refused for its site. It gets
+>     no host task.
+>
+> -   FOG creates no task when it refuses a request.
+
+The menu can show these messages to the technician:
+
+| Message | Meaning |
+|---|---|
+| `This host is not in a site this account manages.` | The host is registered, but not in a site the account manages. **Deploy Image**, **Join Multicast Session** and the Firmware entries refuse it. |
+| `That image is not in a site this account manages.` | **Deploy Image** refuses an image outside the sites of the account. The image list on the console shows only the images the account may deploy. |
+| `That session's image is not in a site this account manages.` | **Join Multicast Session** and Create Session refuse when a session with that name uses an image outside the sites of the account. |
+
 ### Enroll Secure Boot Key
 
 > -   Only relevant to clients booting with UEFI Secure Boot enabled. The
@@ -289,6 +314,7 @@ The menu can show these messages to the technician:
 | `Invalid login!` | The username or the password is wrong. FOG creates no task. |
 | `That account may not start Firmware Update tasks.` | The account lacks `tasktype.30`. FOG creates no task. |
 | `That account may not start Firmware Inventory tasks.` | The account lacks `tasktype.29`. FOG creates no task. |
+| `This host is not in a site this account manages.` | The host is not in a site the account manages. See [[1.6/management/fos/using-fog-boot-menu#Site scope of the console login\|Site scope of the console login]]. FOG creates no task. |
 
 ## Setting the order of the menu items
 
