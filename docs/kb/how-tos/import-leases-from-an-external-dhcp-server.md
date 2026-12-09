@@ -42,9 +42,9 @@ The script is `utils/FOGDhcpImport/Import-FogDhcpLeases.ps1` in the
 The script needs an account that can import leases and do nothing else.
 
 1. Go to **Roles → Create New Role**. Name it, for example, `Lease import`.
-2. Open the role. On the **Permissions** tab, tick the lease import
-   action on the **Network** node only. This is the `network.leaseimport`
-   permission. Click **Update**.
+2. Open the role. On the **Permissions** tab, tick only the **Lease import**
+   box in the **Network** row. This is the `network.leaseimport` permission.
+   Click **Update**.
 3. Create a user for the script, for example `svc-fogimport`. Add the user to
    the role. Give the user no other role.
 4. Open the user. On the **API** tab, tick **User API Enable**.
