@@ -252,6 +252,44 @@ All hosts in the group must have the same image.
 >     with your own key, is in
 >     [[1.6/kb/how-tos/secure-boot-signing| Secure Boot: signing FOS with your own key]].
 
+### Firmware Inventory and Firmware Update
+
+>[!info] FOG 1.6 dev-branch builds after 2026-12-09
+>These two entries need a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2457 phase 5. They need FOS from the Latest release, like the same tasks in the web UI.
+
+> -   A technician at the boot console can start a Firmware Inventory task or a
+>     Firmware Update task without the web UI.
+>
+> -   The two entries show only on a registered host. An unregistered or
+>     pending host does not see them. Register the host first.
+>
+> -   When you select an entry, the menu asks for a FOG username and password.
+>
+> -   The account needs the task-type permission for that task. For
+>     Firmware Inventory, it is `tasktype.29`. For Firmware Update, it is
+>     `tasktype.30`. The web UI needs the same permission. See
+>     [[management/web/roles|Roles]].
+>
+> -   After a valid login, the task starts on that boot. FOS runs it at once.
+>
+> -   Firmware Update installs only approved updates. It also waits for the
+>     firmware window and the concurrency limit. See
+>     [[1.6/management/web/config#Firmware update window and limit|Firmware update window and limit]]
+>     and [[management/web/tasks#Firmware Update|Firmware Update]].
+>
+> -   The Secure Boot dbx Update task is not on the menu. Start it from the web UI.
+>
+> -   `fog.fwinventory` and `fog.fwupdate` are the commands that reference
+>     these entries in pxe menu settings.
+
+The menu can show these messages to the technician:
+
+| Message | Meaning |
+|---|---|
+| `Invalid login!` | The username or the password is wrong. FOG creates no task. |
+| `That account may not start Firmware Update tasks.` | The account lacks `tasktype.30`. FOG creates no task. |
+| `That account may not start Firmware Inventory tasks.` | The account lacks `tasktype.29`. FOG creates no task. |
+
 ## Setting the order of the menu items
 
 >[!info] FOG 1.6 dev-branch builds after 2026-11-29
