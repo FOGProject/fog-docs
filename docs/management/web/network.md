@@ -138,7 +138,9 @@ imaging use:
 **Network → DHCP Leases** lists the leases of the DHCP service that
 FOG's installer manages: fog-dnsmasq, Kea or ISC DHCP. It shows a lease from a
 DHCP server that FOG did not set up only if that server is also one of these
-three. The page needs the `settings.view` permission.
+three, or if a script on that server sends its leases to FOG. See
+[[#Leases from another DHCP server|Leases from another DHCP server]]. The page
+needs the `settings.view` permission.
 
 Each row shows the address, the MAC address (IPv4) or DUID (IPv6), the
 hostname the client sent, when the lease expires, and the FOG host:
@@ -212,6 +214,43 @@ file.
 The **Reserve** button on a lease row opens the reservation form on this page.
 The form is filled from the lease, and it saves from here. The reservations
 themselves are on the Reservations page. See [[management/web/network#Reservations|Reservations]].
+
+### Leases from another DHCP server
+
+>[!info] Applies to FOG 1.6 and later
+
+A site can get its addresses from a DHCP server that FOG did not set up, for
+example Windows Server DHCP. A script on that server sends its leases to FOG.
+FOG never connects to that server and stores no credential for it. To set up
+the script, see [[kb/how-tos/import-leases-from-an-external-dhcp-server|Import leases from an external DHCP server]].
+
+An imported lease shows on this page like any other lease, with these
+differences:
+
+- The **Server** column shows the source name. The source name is the name the
+  script uses for its server. An **imported** badge follows it.
+- An imported row has no **Reserve** button. FOG cannot make a reservation on
+  a DHCP server that it does not manage.
+- Only this grid shows imported leases. These parts describe FOG's own DHCP
+  server, so they ignore imported leases:
+    - the pool usage line and the **Overview** card
+    - the lease counts of each scope
+    - the plan of **Reserve a group**
+    - the lease counts of **Routing and Relay**
+    - the scope filter of **Network Topology**
+- The master server's own lease read never deletes imported rows. A new
+  upload from a source replaces the rows of that source only.
+
+Two controls help you register the machines that the external server serves:
+
+- **Only leases with no FOG host** hides each lease that matches a FOG host. A
+  lease that matches a host in a site you cannot see also stays hidden.
+- **Create host** shows on each row that has no FOG host. It opens the host
+  create page with the host name and the MAC address filled in. The button
+  shows only to a user with the `host.create` permission.
+
+The upload needs the `network.leaseimport` permission. An account with only
+this permission can upload leases and can do nothing else in the API.
 
 ## Reservations
 
