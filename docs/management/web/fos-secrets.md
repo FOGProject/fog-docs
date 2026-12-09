@@ -168,8 +168,48 @@ FOG shows no error to the computer.
     is not armed again.
 -   The IP address of the computer changes between the PXE boot and FOS. A
     second network card, a new DHCP lease, or IPv6 for PXE and IPv4 for FOS
-    can cause this.
+    can cause this. See [The IP address changes between PXE and FOS](#the-ip-address-changes-between-pxe-and-fos).
 -   Any request from an IP address that does not own the task.
+
+### The IP address changes between PXE and FOS
+
+By default, FOG fails closed here. FOS has an IP address that differs from the
+boot IP address, so FOG sends no secrets.
+
+To tell that this happened, read `faults-web.log`. The result
+`refused: not the boot IP` names the owner IP address.
+
+This happens in these cases:
+
+-   A VLAN or a DHCP relay changes between the PXE stage and FOS.
+-   Two DHCP servers give out different pools.
+-   A custom iPXE script changes the DHCP client ID.
+-   The lease time is short.
+
+A normal DHCP server gives iPXE and FOS the same address. FOG's iPXE and FOS
+send the same client ID.
+
+To fix it, turn off the boot IP match:
+
+1.  Open **FOG Configuration → FOG Settings**.
+2.  Find **FOG_FOS_SECRETS_REQUIRE_BOOT_IP** in the **Security** section.
+3.  Clear the check box, and save.
+
+The setting is on by default. It applies to the whole server.
+
+When the setting is off, these rules stay on:
+
+-   The task needs a PXE boot. A task that no boot armed gets no secrets.
+-   The secrets go out once for each boot.
+-   FOG logs every request.
+-   **FOG_HOSTKEY_ALLOWED_SOURCES** still limits the networks.
+
+The cost: a computer on the allowed networks can ask between the real PXE
+boot and the real FOS request. That computer takes the secrets. The real
+computer then gets none. The log shows
+`released: IP differs from boot IP <IP> (boot IP match off)` for the other
+computer. Turn the setting off only when your network gives FOS another IP
+address than the PXE boot.
 
 ### The log
 
@@ -187,7 +227,9 @@ FOG fossecrets: host <name> task <id> ip <IP>: <result>
 | `arm: owned` | This IP address is now the owner of the task. |
 | `arm: re-armed` | The owner booted the task again. It can get the secrets again. |
 | `arm refused: task owned by <IP>` | A second computer booted the task. The line names the owner. |
+| `arm: other IP <ip>, owner <IP> (boot IP match off)` | A second IP address booted the task while the boot IP match is off. The arm changes nothing. |
 | `released` | FOG sent the secrets to the owner. |
+| `released: IP differs from boot IP <IP> (boot IP match off)` | The boot IP match is off. FOG sent the secrets to an IP address that is not the boot IP. |
 | `refused: not the boot IP (owner <IP>)` | A second computer asked for the secrets. The line names the owner. |
 | `refused: already released` | The owner asked a second time in one boot. |
 | `refused: no boot` | No computer armed the task. |
