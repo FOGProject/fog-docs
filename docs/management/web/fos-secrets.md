@@ -192,6 +192,8 @@ FOG fossecrets: host <name> task <id> ip <IP>: <result>
 | `refused: already released` | The owner asked a second time in one boot. |
 | `refused: no boot` | No computer armed the task. |
 | `refused: token` | The task token was not valid. |
+| `refused: no mac` | The request held no MAC address. |
+| `arm failed: …` | The server could not save the owner of the task. No secret goes out for that task until a later arm succeeds. |
 
 > [!warning]
 > The result `arm refused: task owned by <IP>` or `refused: not the boot IP`
