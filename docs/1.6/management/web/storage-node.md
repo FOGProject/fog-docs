@@ -431,8 +431,10 @@ example `[fd71:6a85:f038:1::1]`.
 The **Imaging Bandwidth Budget (Mbit/s)** field sits after **Replication
 Bandwidth** on the node create and edit pages. It sets how much bandwidth
 multicast sessions may use on this node. FOG uses it only when
-`FOG_MULTICAST_BUDGET_ADMISSION` is on. See
-[[1.6/management/web/multicast#Bandwidth budget per node|Bandwidth budget per node]].
+`FOG_MULTICAST_BUDGET_ADMISSION` is on. It also holds unicast deploys when
+`FOG_UNICAST_BUDGET_ADMISSION` is on. See
+[[1.6/management/web/multicast#Bandwidth budget per node|Bandwidth budget per node]]
+and [[1.6/management/web/multicast#Unicast deploys|Unicast deploys]].
 
 - 0, the default, uses the link speed the node reports.
 - Set a lower value to leave room for other traffic, such as replication or

@@ -772,6 +772,53 @@ With the field at 0, the node has no budget, and its sessions start at once.
 The multicast log shows `Waiting for bandwidth on this node` with the budget,
 the demand, and the bandwidth in use, once for each session that waits.
 
+### Unicast deploys
+
+>[!info] Applies to FOG 1.6 `dev-branch` builds after 2026-12-07.
+>The setting needs schema step 534. The web updater runs the step.
+
+The same budget can hold a unicast deploy. Without it, a unicast deploy starts
+when the node has a free slot. Ten fast hosts can then start on a node whose
+link carries three. To turn the hold on, tick `FOG_UNICAST_BUDGET_ADMISSION`
+under **FOG Configuration → FOG Settings → Multicast Settings**. It is off by
+default. With the box off, nothing changes.
+
+With the box on, a deploy that has a free slot on its storage node starts only
+when the node has room for it. Otherwise the host waits in line and FOS asks
+the server again. The **Max Clients** limit of the node still applies first. See
+[[management/web/tasks#Force a queued task to start|Force a queued task to start]].
+
+**The demand of a deploy.** FOG uses the unicast imaging rate of the host from
+its imaging history. A host with no history starts at once.
+
+**The rule.** The rule is the same as for a multicast session. The bandwidth in
+use is the sum of these:
+
+- the unicast deploys that run on the node
+- the multicast sessions that the node sends
+
+The hosts in line before the host also count. So a small host that comes later
+cannot take the room that an earlier, waiting host needs.
+
+A deploy always starts when:
+
+- nothing runs on the node and no host is in line before it
+- the node has no budget (field 0 and no link speed reported)
+- the host has no imaging history
+
+A capture never waits and never counts. A capture uses the other direction of
+the link. A forced task never waits. The budget decides only when a deploy
+starts. It never slows a deploy that runs.
+
+A waiting host shows this message on the FOS screen. The numbers are examples:
+
+```
+Waiting for bandwidth on this node: budget 1000 Mbit/s, demand 800 Mbit/s, used 900 Mbit/s. There are 2 before me on this node. Got in line at 2026-12-07 10:15:00.
+```
+
+The message gives the budget, the demand of the host, the bandwidth in use, the
+number of hosts in line before the host, and when the host got in line.
+
 ## Settings
 
 All of these live under **FOG Configuration → FOG
@@ -818,6 +865,13 @@ that cannot run.
 When this box is ticked, a new session starts only when its storage node has
 bandwidth for it. The default is off. With the box off, every session starts
 at once, as before. See [[#Bandwidth budget per node]].
+
+### FOG_UNICAST_BUDGET_ADMISSION
+
+When this box is ticked, a unicast deploy that has a free slot starts only when
+its storage node has bandwidth for it. The default is off. With the box off, a
+deploy starts when the node has a free slot, as before. See
+[[#Unicast deploys]].
 
 ### FOG_UDPCAST_MAXWAIT
 

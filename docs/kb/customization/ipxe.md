@@ -274,6 +274,9 @@ menu defines. FOG knows these labels and does not warn about them:
 A plugin can add labels to the boot menu that FOG cannot see when you
 save. A warning for one of those labels is safe to ignore.
 
+For the `http://` warning, the **Parameters** editor also shows a fix that you
+can copy. See [[#Copy a fix for the HTTP return warning|Copy a fix for the HTTP return warning]].
+
 FOG skips a `goto` target that holds an iPXE variable, for example
 `goto ${choice}`. iPXE sets the value at boot, so FOG cannot check it when
 you save.
@@ -303,6 +306,35 @@ The panel stays until the script is correct. Then it shows
 
 A submenu does not use its **Parameters**, so the panel shows only errors
 for a submenu.
+
+#### Copy a fix for the HTTP return warning
+
+>[!info] Applies to FOG 1.6 `dev-branch` builds after 2026-12-05.
+
+A `chain`, `imgfetch`, `imgexec` or `kernel` line can load FOG's own
+`/service/ipxe/` over a fixed `http://` address. The panel then shows a short
+warning, for example `Line 4: This command returns to FOG over plain HTTP.`
+Under the warning, the panel lists each fix with a label and a **Copy**
+button.
+
+| Label | Text to copy | When it shows |
+|---|---|---|
+| **Recommended line:** | `chain -ar ${boot-url}/service/ipxe/boot.php` | The line is a `chain` to `boot.php`. This is the whole line that FOG writes to return to the menu. |
+| **Address only, keeps this line's arguments and handlers:** | The same address over `${boot-url}`. The path, the query and the quotes of the line stay. For example `${boot-url}/service/ipxe/boot.php?mac=${net0/mac}`. | Every line that the warning flags. Use it for a line that has its own arguments or a `\|\|` handler. |
+
+1. Click **Copy** beside the fix that fits. The button then shows **Copied**.
+2. Paste the text into the script.
+
+On a page that uses HTTPS, **Copy** uses the clipboard of the browser. On a
+page that uses plain HTTP, the browser has no clipboard access, so FOG copies
+the text in another way. If the copy fails, the button shows **Copy failed:
+select the text and copy it**. Select the text with the mouse and copy it.
+
+FOG never changes the script. You paste the fix. You can select the text of a
+warning with the mouse. A drag does not move the cursor to the line. A click
+does. The notice that shows when you save the item gives the full message,
+and it names both fixes in words. The other warnings have no **Copy** button,
+because they have no single correct replacement.
 
 ### A password check left in the script
 
