@@ -693,11 +693,12 @@ capture the image again, or replace the master files by hand. Then click
 >Applies to FOG 1.7.0 and later. A FOG server from before this change has no `IMAGECHUNKINDEX`
 >setting and builds no index.
 
-The chunk index lists the chunks of each stored image file. A later FOG
-release will use it to replicate only the chunks that a node does not have.
-Today the index changes nothing about capture, deploy, multicast or
-replication. It also changes nothing about the image size or the verify
-manifest.
+The chunk index lists the chunks of each stored image file. A node that pulls
+images over HTTPS uses the indexes to download only the chunks it does not
+have. See
+[[1.6/management/web/storage-node#Chunk replication|Chunk replication]].
+The index changes nothing about capture, deploy or multicast. It also changes
+nothing about the image size or the verify manifest.
 
 The `IMAGECHUNKINDEX` setting turns the index on. The default is 0 (off). The
 setting is in **FOG Configuration → FOG Settings**, in the **Image
