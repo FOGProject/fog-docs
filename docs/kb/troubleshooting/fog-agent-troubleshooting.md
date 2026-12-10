@@ -503,6 +503,33 @@ machine that kept the original's system UUID. Give the clone a new system
 UUID, then remove its seat with **Remove** on that line. See
 [[management/web/fog-agent#Removing an agent seat|Removing an agent seat]].
 
+## Host name in FOG does not change after Intune renames the machine
+
+**Symptom.** Intune, Entra or Autopilot gives the machine a new name, for
+example after a re-image. The agent still binds to the same host by MAC
+address, and the host in FOG keeps its old name. Sometimes the machine goes
+back to the old name.
+
+**Cause.** FOG owns the name by default. The agent does not report the
+machine's name to the host record. If **Hostname Changer** is on for the host,
+the agent renames the machine back to the FOG name.
+
+**Fix.** Turn on `FOG_AGENT_NAME_FROM_CLIENT` under **FOG Configuration → FOG
+Settings → FOG Agent**. FOG then takes the name the agent reports. This needs
+a FOG server with the setting, and the next fog-agent release
+<!-- AGENT_VERSION -->. On Windows, FOG takes the new name at the first
+check-in after the machine reboots. FOG renames only when **Hostname Changer**
+and **AD join** are off for the host. See
+[[management/web/fog-agent#Let the machine own its name|Let the machine own its name]].
+
+**A name FOG refused.** The host keeps its old name. The audit log has one
+`agent.rename` entry with the reason. Common reasons are a name longer than 15
+characters and a name that another host already has.
+
+**Workaround on an older version.** Turn **Hostname Changer** off for these
+hosts, so the agent stops renaming the machine back. Rename the host in FOG by
+hand.
+
 ## Two agents on one machine
 
 If the legacy FOG client and the agent are both installed, whichever polls
