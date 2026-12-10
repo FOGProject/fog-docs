@@ -6,6 +6,7 @@ aliases:
 description: What the FOG reports answer, how the date window works, how to export a full result set, and how to add reports of your own
 context_id: reports
 tags:
+    - 1_7-changes
     - reports
     - management
     - web-management

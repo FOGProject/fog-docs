@@ -6,6 +6,7 @@ aliases:
 description: Information about the FOG api general usage
 context_id: api
 tags:
+    - 1_7-changes
     - in-progress
     - kb
     - updating-content

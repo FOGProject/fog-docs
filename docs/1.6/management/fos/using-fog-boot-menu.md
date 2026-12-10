@@ -6,6 +6,7 @@ aliases:
 description: Client Side Tasks triggered from the fog pxe boot menu usage, was called Client Side Tasks before
 context_id: using-fog-boot-menu
 tags:
+    - 1_7-changes
     - in-progress
     - convert-Wiki2MD
     - management

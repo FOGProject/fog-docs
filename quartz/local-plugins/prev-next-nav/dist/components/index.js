@@ -13,7 +13,7 @@ import { resolveRelative } from "@quartz-community/utils"
 // sortFn in quartz.config.yaml. The sortFn is a string inside YAML, so the two
 // cannot share a module -- the duplication is structural. See VERSIONING.md
 // for the check that compares them.
-const TOP_ORDER = ["installation", "management", "kb", "development", "1.5", "1.6"]
+const TOP_ORDER = ["installation", "management", "kb", "development", "1.5", "1.6", "1.7"]
 const EXPLICIT_ORDER = {
   "installation/network-setup": ["dhcp-server-settings", "proxy-dhcp", "secure-boot-netboot"],
   "installation/server": [
@@ -176,7 +176,7 @@ function flatten(node, out) {
 // cannot see in the nav. Pages inside those trees get no Previous/Next of their
 // own, which is right: they are reached deliberately from a chooser, not by
 // reading the site in order.
-const VERSION_TREES = ["1.5", "1.6"]
+const VERSION_TREES = ["1.5", "1.6", "1.7"]
 const inVersionTree = (slug) =>
   VERSION_TREES.some((v) => slug === v || slug.startsWith(v + "/"))
 

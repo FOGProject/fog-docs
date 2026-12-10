@@ -5,6 +5,7 @@ aliases:
 description: index page for tasks
 context_id: tasks
 tags:
+    - 1_7-changes
     - in-progress
     - management
     - web-management

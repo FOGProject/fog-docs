@@ -6,6 +6,7 @@ aliases:
 description: What to do when the replicator log says it cannot run as the storage account, or an image, snapin or sync item stops replicating after an update
 context_id: replication-cannot-run-as-storage-account
 tags:
+    - 1_7-changes
     - troubleshooting
     - replication
     - images

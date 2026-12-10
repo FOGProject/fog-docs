@@ -5,6 +5,7 @@ aliases:
 description: index page for troubleshoot-tftp
 context_id: troubleshoot-tftp
 tags:
+    - 1_7-changes
     - in-progress
     - troubleshooting
     - tftp

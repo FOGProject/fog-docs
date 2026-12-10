@@ -46,6 +46,9 @@ if (!existsSync(DOCS)) {
 
 const VERSIONS = ["1.5", "1.6"]
 const LATEST = "1.6"
+// Landing-page-only trees: a docs/<v>/index.md and no forked topics. They are
+// hidden from the sidebar like a version tree, but need no chooser.
+const LANDING_ONLY = ["1.7"]
 
 const walk = (dir, out = []) => {
   if (!existsSync(dir)) return out
@@ -215,7 +218,7 @@ if (!existsSync(cfgPath) || !existsSync(pnnPath)) {
   const pnnTrees = literalAfter(pnn, "const VERSION_TREES = ")
 
   if (explorerFilter) {
-    const hiddenByExplorer = VERSIONS.filter(
+    const hiddenByExplorer = [...VERSIONS, ...LANDING_ONLY].filter(
       (v) => !explorerFilter({ slugSegment: v, slugSegments: [v], isFolder: true, data: null, children: [] }),
     )
     const hiddenByPrevNext = Array.isArray(pnnTrees) ? pnnTrees : []

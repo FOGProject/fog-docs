@@ -3,6 +3,7 @@ title: Post-download Scripts Editor
 description: View, edit, check and add the post-download and post-init scripts from the web UI, and how Storage Sync copies them to storage nodes
 context_id: post-download-scripts-editor
 tags:
+    - 1_7-changes
     - post-download
     - post-init
     - storage

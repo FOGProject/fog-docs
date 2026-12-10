@@ -3,6 +3,7 @@ title: Storage Sync
 description: Copy folders you add, snapins, and images between storage groups and storage nodes, choose which groups take part, and decide which groups share one set of the FOS scripts
 context_id: storage-sync
 tags:
+    - 1_7-changes
     - storage
     - storage-node
     - post-download

@@ -7,6 +7,7 @@ description: 'The Secure Boot dbx Update task prints a line that starts with "re
 context_id: secure-boot-dbx-update-refused
 tags:
     - 1_6-changes
+    - 1_7-changes
     - troubleshooting
     - fos
     - firmware
