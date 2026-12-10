@@ -93,6 +93,27 @@ image is 20 GiB. FOG predicts that a split lets the three fast hosts finish
 much sooner on average, so the 2.4 GB/min host is slow. **Split** gives it its
 own session, and the other three hosts finish at their own speed.
 
+#### See why a host is slow
+
+>[!info]
+>Applies to FOG 1.7.0 and later.
+
+The box also has four more columns: **Switch**, **Port**, **Link speed**, and
+**VLAN**. They read the same as on the session page, for example `lab-sw-3`,
+`Gi1/0/14`, `100 Mbps`, `20`. A slow host is often slow because of its link: a
+100 Mbps port, a bad cable, or the wrong VLAN. The columns let you find that
+before you deploy.
+
+The data comes from the Network Discovery task, for the adapter of the host's
+primary MAC address, as on the session page. See
+[See the switch and port of each host](#see-the-switch-and-port-of-each-host).
+**Not discovered** in the Switch column means FOG has no Network Discovery
+result for that adapter. The columns only report. They do not change which
+hosts are slow.
+
+The columns show only to a user who can see this data elsewhere: the user
+needs `host.view` or `settings.view`. Other users see the box without them.
+
 #### How FOG decides a split pays
 
 >[!info]
