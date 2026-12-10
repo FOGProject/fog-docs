@@ -575,6 +575,58 @@ this message, with the registered address in it:
 [[kb/reference/https-deploy#Replication over HTTPS|HTTPS Image Deploy]] has the
 details.
 
+### Chunk replication
+
+>[!note] FOG 1.7.0 and later
+>This section applies to FOG 1.7.0 and later.
+
+A node that pulls over HTTPS can build a changed image file from chunks it
+already holds. It downloads only the chunks it does not have. A chunk can come
+from any image on the node, not only from the earlier version of the same
+image. So a new image that shares most of its content with an image on the
+node replicates as a fraction of its size. The finished file is checked
+against the master's manifest, as for a whole download.
+
+Chunk replication has no setting of its own. It runs only when all of these
+are true. On a new install, the first three are off.
+
+| What must be on | Where | Default |
+|---|---|---|
+| **Build the chunk index** (`IMAGECHUNKINDEX` = 1) | **FOG Configuration → FOG Settings**, category **Image Verification** | Off |
+| **Pull images over HTTPS**, on the node | The node edit page | Off |
+| **Serve images over HTTPS** and a TLS pin, on the master of the node's group | The master's node edit page | Off. FOG fills the pin only for a master registered by IP address |
+| A send path on the master's web server | Set by the installer | Apache without `mod_xsendfile` has none (for example Arch or Alpine) |
+| The image is verified on the master, and its index is built | The image verification service | The index is built in the background after the image is verified |
+| The node holds at least one indexed file that shares chunks | The node's own verification and index | The first image a node receives has nothing to reuse |
+
+If one of these is not true, the node downloads the whole file, as before.
+The node log then names the reason in one of these lines:
+
+    Image <name>: <file> downloaded whole: this node has no usable local chunk index for it
+    Image <name>: <file> downloaded whole: the master has no usable chunk index for it
+    Image <name>: <file> downloaded whole: the chunk index of the master was refused
+    Image <name>: <file> downloaded whole: a Range answer could not be used
+    Image <name>: <file> downloaded whole: the copy built from chunks did not match
+
+A file built from chunks logs how much came from the node and how much was
+downloaded:
+
+    Image <name>: <file> built from chunks: <n> taken locally, <m> downloaded, <bytes> of <size> bytes downloaded
+
+**Memory.** The node holds a list of the chunks a file needs while it builds
+the file: about 200 bytes for each chunk, or about 2.5 MB for each GB of image
+file. When the list does not fit under the PHP `memory_limit`, the node raises
+the limit for that pull, but only into half of the memory the system reports
+as free (`MemAvailable` in `/proc/meminfo`). If the list does not fit there
+either, the file downloads whole. `/proc/meminfo` does not show a container
+memory limit, so on a node in a container, keep the container limit well above
+what the largest image file needs.
+
+**How much it saves.** The saving depends on how much two files share. FOS
+compresses each image with `zstd --rsyncable`, so a change in a partition
+changes only nearby compressed bytes. A later FOS release can raise the
+saving further. The node log shows what each pull downloaded.
+
 ## Master Node Status 
  
  - The **Master Node** (could be the server or a particular node) in a storage group is the node that distributes images files to all other nodes in the storage group. 
