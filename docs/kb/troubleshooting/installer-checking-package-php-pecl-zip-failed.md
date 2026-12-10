@@ -14,7 +14,7 @@ tags:
 # Installer Stops at "Checking package: php-pecl-zip ... Failed!"
 
 >[!info] FOG 1.6 and later
->Fixed in FOG 1.6 dev-branch builds after the fix for [issue #2249](https://github.com/FOGProject/fogproject/issues/2249) merges. It reaches stable with the next monthly stable release.
+>Fixed in FOG 1.7.0 ([issue #2249](https://github.com/FOGProject/fogproject/issues/2249)).
 
 ## Symptom
 
@@ -45,7 +45,7 @@ Update to a FOG version that has the fix. The installer now also accepts an inst
 
 ## Workaround on earlier versions
 
-The PHP zip extension is installed, and only the check fails. Pull the latest dev-branch after the fix merges, and run the installer again.
+The PHP zip extension is installed, and only the check fails. Update to FOG 1.7.0, and run the installer again.
 
 ## See also
 

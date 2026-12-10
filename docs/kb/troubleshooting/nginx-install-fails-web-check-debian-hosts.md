@@ -45,7 +45,7 @@ The token request of the schema step no longer follows redirects. A redirect
 now stops the deploy with an error. The token can no longer go to another
 host.
 
-On `dev-branch` now; in stable with the next release.
+Fixed in FOG 1.7.0.
 
 The fix comes from FOGProject/fogproject#2562.
 
@@ -54,7 +54,7 @@ The fix comes from FOGProject/fogproject#2562.
 Use one of these workarounds:
 
 - Install with Apache. Apache is the default web server.
-- Update to `dev-branch`, then run the installer again.
+- Update to FOG 1.7.0, then run the installer again.
 - Edit `/etc/hosts`. Change the line that maps the FQDN of the server to
   `127.0.1.1`. Map the FQDN to the IP address of the server instead. Then run
   the installer again.

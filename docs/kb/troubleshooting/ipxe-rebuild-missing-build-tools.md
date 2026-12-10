@@ -17,7 +17,7 @@ tags:
 # iPXE Rebuild Fails: "could not find isolinux.bin" or "aarch64-linux-gnu-gcc: command not found"
 
 >[!info] FOG 1.6 and later
->Fixed in FOG 1.6 dev-branch builds after the fix for [issue #2437](https://github.com/FOGProject/fogproject/issues/2437) merges. It reaches stable with the next monthly stable release.
+>Fixed in FOG 1.7.0 ([issue #2437](https://github.com/FOGProject/fogproject/issues/2437)).
 
 ## Symptom
 

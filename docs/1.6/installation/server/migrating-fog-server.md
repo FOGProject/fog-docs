@@ -402,7 +402,7 @@ are still in `/images/postdownloadscripts/` and `/images/dev/postinitscripts/`.
 The `/images` copy above carries them. The installer on the new server then
 imports them into the store once, from the master node of each storage group.
 
-> [!info] FOG 1.6 dev-branch and the next FOS release
+> [!info] FOG 1.7.0 and FOS 1.7.0
 > An older FOS ignores `fosscripts=` and keeps reading the share. A script that
 > runs a file from a share reopens the hole.
 

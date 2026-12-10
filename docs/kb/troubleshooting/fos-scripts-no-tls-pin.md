@@ -16,9 +16,9 @@ tags:
 
 # FOS Refuses to Fetch the Scripts — Cannot Verify the TLS Certificate
 
->[!info] The next FOS release and FOG 1.6 dev-branch
->The refusal is in the next FOS release. It needs a FOG server on FOG 1.6
->dev-branch or later, which sends `fosscripts=`. An older FOS ignores
+>[!info] FOS 1.7.0 and FOG 1.7.0
+>The refusal is in FOS 1.7.0. It needs a FOG server on FOG 1.7.0
+>or later, which sends `fosscripts=`. An older FOS ignores
 >`fosscripts=` and keeps reading the share. It never shows these lines.
 
 ## Symptom

@@ -15,7 +15,7 @@ tags:
 # Safari Rejects the FOG Web Certificate — Not Standards Compliant
 
 >[!info] FOG 1.6 and later
->Fixed in FOG 1.6 dev-branch builds after 2026-12-08. It ships in the next stable release.
+>Fixed in FOG 1.7.0.
 
 ## Symptom
 

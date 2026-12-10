@@ -17,7 +17,7 @@ tags:
 
 An IPv6 multicast session does not start on an upgraded FOG server. An IPv4 session on the same server works.
 
->[!info] Fixed on `dev-branch`, and in `stable` with the next release
+>[!info] Fixed in FOG 1.7.0
 >Update the server, then run the installer again. FOGProject/fogproject#2420.
 
 ## Symptom

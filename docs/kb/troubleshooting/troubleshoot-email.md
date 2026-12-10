@@ -20,8 +20,8 @@ The settings are described in [[1.6/management/web/config#Email Settings]].
 
 On FOG 1.6, use **Send a test email to** under **FOG Configuration → FOG
 Settings → FOG Email Settings**. It sends through the same path as the image
-task email, so the result applies to both. The button is in dev-branch builds
-from 27 November 2026, and in FOG 1.6.1. On an older
+task email, so the result applies to both. The button is in FOG 1.6.1 and
+later. On an older
 build, test from a shell on the FOG server, as the web server account
 (`apache`, `www-data`, or `nginx`):
 

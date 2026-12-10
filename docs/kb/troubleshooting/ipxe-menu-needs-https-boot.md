@@ -54,12 +54,12 @@ chain -ar ${boot-url}/service/ipxe/boot.php
 `${boot-url}` is set at the top of every FOG menu, with the protocol that the
 menu came over.
 
-On FOG 1.6 dev-branch builds after 2026-12-04, the menu item check warns about
+In FOG 1.7.0 and later, the menu item check warns about
 such a line when you save the item. The warning gives the line number. It
 does not block the save, and FOG does not change the script. See
 [[ipxe#Checking a menu item's labels|Checking a menu item's labels]].
 
-On builds after 2026-12-05, the **Parameters** editor lists the fixes under the
+In FOG 1.7.0 and later, the **Parameters** editor lists the fixes under the
 warning. Each fix has a **Copy** button. For a `chain` to `boot.php`, the first
 fix is the whole line above. The other fix keeps the arguments and the `||`
 handler of your line, and changes only the address. For example, this line:

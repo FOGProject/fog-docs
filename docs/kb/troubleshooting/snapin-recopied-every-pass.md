@@ -42,7 +42,7 @@ default folder, `/opt/fog/snapins`, is the same on every node.
 
 ## Fixed in
 
-The fix is on `dev-branch` now. It reaches stable with the next release.
+The fix is in FOG 1.7.0.
 Every release from 1.5.6 has the bug, including 1.6.0.
 
 ## Workaround for older versions

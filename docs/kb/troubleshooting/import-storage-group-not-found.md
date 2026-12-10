@@ -52,7 +52,7 @@ An imported snapin did not.
 
 ## Fixed in
 
-FOG 1.6 `dev-branch`, from fogproject#2500. In stable with the next release.
+FOG 1.7.0, from fogproject#2500.
 
 From that version, an imported image or snapin that names no storage group of
 this server gets the lowest storage group as its primary group. This is the

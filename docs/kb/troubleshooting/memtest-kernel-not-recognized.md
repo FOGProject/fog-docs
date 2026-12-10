@@ -15,7 +15,7 @@ tags:
 # FOG_MEMTEST_KERNEL Shows "This name is not a recognized file in the boot directory"
 
 >[!info] FOG 1.6 and later
->Fixed in FOG 1.6 dev-branch builds after the fix for [issue #2241](https://github.com/FOGProject/fogproject/issues/2241) merges. It reaches stable with the next monthly stable release.
+>Fixed in FOG 1.7.0 ([issue #2241](https://github.com/FOGProject/fogproject/issues/2241)).
 
 ## Symptom
 

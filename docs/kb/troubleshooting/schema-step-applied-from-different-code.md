@@ -15,7 +15,7 @@ tags:
 # Installer Shows "WARNING: schema step N in this database was applied from different code"
 
 >[!info] FOG 1.6 and later
->This check is in FOG 1.6 dev-branch builds after [pull request #2318](https://github.com/FOGProject/fogproject/pull/2318) merges. It reaches stable with the next monthly stable release.
+>This check is in FOG 1.7.0 and later ([pull request #2318](https://github.com/FOGProject/fogproject/pull/2318)).
 
 ## Symptom
 

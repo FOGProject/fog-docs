@@ -15,7 +15,7 @@ tags:
 # Export and Import Menu Entries Missing When the UI Language Is Not English
 
 >[!info] FOG 1.6 and later
->The fix is in FOG 1.6 dev-branch builds after 2026-11-30. It ships in FOG 1.6.1.
+>The fix is in FOG 1.7.0.
 
 ## Symptom
 

@@ -14,7 +14,7 @@ tags:
 # Network Pages Show "FOG does not know the DHCP engine of this server."
 
 >[!info] FOG 1.6 and later
->Fixed in FOG 1.6 dev-branch builds after [pull request #2311](https://github.com/FOGProject/fogproject/pull/2311) merges. It reaches stable with the next monthly stable release.
+>Fixed in FOG 1.7.0 ([pull request #2311](https://github.com/FOGProject/fogproject/pull/2311)).
 
 ## Symptom
 

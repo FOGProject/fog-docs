@@ -167,9 +167,8 @@ the database service is running, and confirm the filesystem has free space.
 
 ### The schema page shows "Database Install | Update" with nothing to click
 
->[!info] Fixed after FOG 1.6.1
->The fix is in FOG 1.6 dev-branch builds after 2026-12-03. It ships in the
->next FOG 1.6 stable release.
+>[!info] Fixed in FOG 1.7.0
+>The fix is in FOG 1.7.0.
 
 Every page sends you to the **Database Schema Installer / Updater** page. The
 page shows an empty **Database Install | Update** card, with no button and

@@ -126,7 +126,7 @@ Here's how you clone the FOG repository/code to your local machine:
 
 A plain clone gets you the `stable` branch — the default branch, and FOG's
 longer-term-tested line. **Since the 1.6.0 release, `stable` carries FOG
-1.6**. It is now on 1.6.1, then the monthly 1.6.1.N releases. `dev-branch` carries the 1.6
+1.6**. It is now on 1.7.0, then the monthly 1.7.0.N releases. `dev-branch` carries the 1.7
 patches between those releases. 1.6 is a bigger jump than a point release,
 with a restructured PKI layout, Secure Boot support by default, and more.
 
@@ -222,8 +222,8 @@ The channels map to branches like this:
 
 | Channel | Branch | What it is |
 |---|---|---|
-| `stable` | `stable` | the last release: 1.6.1, then the monthly 1.6.1.N releases |
-| `patches` | `dev-branch` | the 1.6 patches line |
+| `stable` | `stable` | the last release: 1.7.0, then the monthly 1.7.0.N releases |
+| `patches` | `dev-branch` | the 1.7 patches line |
 | `beta` | the newest `working-*` | a development line, when one is open |
 | `rc` | the newest `rc-*` | the current release candidate, if one is published |
 
@@ -420,6 +420,6 @@ finishes, and nothing is wrong with it. The installer reads the OS version
 from `/etc/os-release`, and no part of FOG needs `lsb_release`. You can
 ignore the message.
 
-The installer on `dev-branch` no longer runs that step, and it no longer
+The installer in FOG 1.6.1 and later no longer runs that step, and it no longer
 installs the `lsb-release` package (fogproject#2124, 2026-11-23). The change
-reaches `stable` with the next stable release.
+is in FOG 1.6.1 and later.

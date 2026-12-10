@@ -95,7 +95,7 @@ own session, and the other three hosts finish at their own speed.
 #### How FOG decides a split pays
 
 >[!info]
->Applies to FOG 1.6 `dev-branch` of 2026-12-05 and later. Before that, FOG
+>Applies to FOG 1.7.0 and later. Before that, FOG
 >marked a host slow when its rate was below half the rate of the fastest host.
 >That rule split some deploys that gained almost nothing, and it did not split
 >some deploys that gained a lot.
@@ -163,7 +163,7 @@ groups.
 >A scheduled multicast and a task created through the API never show the box.
 >They start one session, as before, unless the group splits slow hosts
 >automatically (see below). The speed history fills from deploys after
->the server update to FOG 1.6 `dev-branch` of 2026-12-04 or later, so a new
+>the server update to FOG 1.7.0 or later, so a new
 >install has no rates to compare yet.
 
 #### Split slow hosts automatically
@@ -241,8 +241,8 @@ You need the `task.task` permission and the **Multi-Cast** task type. See
 4. Click **Request PIN** in the window.
 5. Read the PIN and its expiry time. Give the PIN to the technician.
 
->[!info] FOG 1.6 dev-branch builds after 2026-12-09
->The lifetime in human units needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2644.
+>[!info] FOG 1.7.0 and later
+>The lifetime in human units needs FOG 1.7.0 or later (FOGProject/fogproject#2644).
 
 A month and a year follow the calendar. FOG disables a unit that is longer than
 `FOG_BOOT_PIN_MAX_MINUTES`. On a default install, **Weeks**, **Months**, and
@@ -281,8 +281,8 @@ This host must be registered before it can be imaged.
 
 ### Site of the host
 
->[!info] FOG 1.6 dev-branch builds after 2026-12-09
->The site check needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2641.
+>[!info] FOG 1.7.0 and later
+>The site check needs FOG 1.7.0 or later (FOGProject/fogproject#2641).
 
 A session PIN also checks the site of the host. FOG refuses a registered host
 that is outside the sites of the account that requested the PIN. The boot menu
@@ -451,7 +451,7 @@ for it. For example, a host can fail the
 ### See the switch and port of each host
 
 >[!info]
->Applies to FOG 1.6.2 and later.
+>Applies to FOG 1.7.0 and later.
 
 The table can show the switch and the port of each host. Use it to find a slow link, a wrong VLAN, or many hosts on one switch. The data comes from the Network Discovery task.
 
@@ -499,7 +499,7 @@ The button shows only while the session waits, and only for a user with the
 ### Change Shutdown after deploy
 
 >[!info]
->Applies to FOG 1.6 and later. The hosts must boot FOS from the 1.6.2 release,
+>Applies to FOG 1.6 and later. The hosts must boot FOS from the 1.7.0 release,
 >or from Latest.
 
 The session page has a **Shutdown after deploy** switch. Turn it on or off
@@ -727,7 +727,7 @@ See also [[kb/how-tos/ipv6-network-boot|Boot FOG over IPv6]].
 
 ## Bandwidth budget per node
 
->[!info] Applies to FOG 1.6 `dev-branch` builds after 2026-12-05.
+>[!info] Applies to FOG 1.7.0 and later.
 
 Two multicast sessions on one storage node share its network link. If both
 start at once, both run slower. The bandwidth budget makes a new session wait
@@ -774,7 +774,7 @@ the demand, and the bandwidth in use, once for each session that waits.
 
 ### Unicast deploys
 
->[!info] Applies to FOG 1.6 `dev-branch` builds after 2026-12-07.
+>[!info] Applies to FOG 1.7.0 and later.
 >The setting needs schema step 534. The web updater runs the step.
 
 The same budget can hold a unicast deploy. Without it, a unicast deploy starts
@@ -921,9 +921,8 @@ actually imaging, every session waits the full period.
 
 **Machines reboot after the deploy, but Session Shutdown was ticked.** The
 session's **Session Shutdown** box was not passed to the machines that joined
-it by name, so each one rebooted. FOG 1.6 `dev-branch` builds after
-2026-11-29 fix this, and `stable` gets the fix with its next monthly update
-on the 11th. On an older build, put the machines in a group and start a
+it by name, so each one rebooted. FOG 1.7.0 fixes this.
+On an older version, put the machines in a group and start a
 Multi-Cast task from the group with its shutdown option ticked. That option
 is stored on each machine's task, so it works on older builds too.
 

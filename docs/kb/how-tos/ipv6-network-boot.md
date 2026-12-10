@@ -29,7 +29,7 @@ If a Secure Boot client waits for DHCP or stops on the wrong NIC, read [[secure-
 
 Two services must run on the client network.
 
-- **Router advertisements.** Use `radvd` or the router. With `--dhcp-engine dnsmasq`, FOG can send them itself with `--dhcp6-ra` (FOG 1.6 dev-branch builds after 2026-11-29).
+- **Router advertisements.** Use `radvd` or the router. With `--dhcp-engine dnsmasq`, FOG can send them itself with `--dhcp6-ra` (FOG 1.7.0 and later).
 - **DHCPv6 with the boot file URL.** The server sends the URL in option 59.
 
 You have two choices for DHCPv6.
@@ -40,7 +40,7 @@ You have two choices for DHCPv6.
 
 The `--dhcp6-range` option writes `/etc/kea/kea-dhcp6.conf`. The server needs an IPv6 address in the same /64 as the range. The installer opens 547/udp.
 
-With `--dhcp-engine dnsmasq`, FOG's own `fog-dnsmasq` service serves the DHCPv6 range instead of Kea. The installer adds the range and the option 59 boot URLs to `/etc/fog/dnsmasq.conf`. It does not install Kea DHCPv6, and it stops a Kea DHCPv6 that an earlier install started. This applies to FOG 1.6 dev-branch builds after 2026-11-28.
+With `--dhcp-engine dnsmasq`, FOG's own `fog-dnsmasq` service serves the DHCPv6 range instead of Kea. The installer adds the range and the option 59 boot URLs to `/etc/fog/dnsmasq.conf`. It does not install Kea DHCPv6, and it stops a Kea DHCPv6 that an earlier install started. This applies to FOG 1.7.0 and later.
 
 By default the configuration sends no DNS servers. An IPv6-only client then cannot look up a server name. Add `--dhcp6-dns` with one or more IPv6 DNS server addresses, for example `--dhcp6-dns fd00::53,fd00::54`. The installer adds them as DHCPv6 option 23. The installer keeps the value across upgrades.
 
@@ -50,13 +50,13 @@ Give the FOG server and each storage node a DNS name. Add an A record and an AAA
 
 A literal IPv6 address also works. The name is recommended. It survives an address change, and it works for IPv4 clients.
 
-With `--dhcp-engine dnsmasq`, the `--dnsmasq-dns` option makes `fog-dnsmasq` serve both records for the FOG server name. DHCPv6 clients then get the FOG server as their DNS server. Any `--dhcp6-dns` servers become the servers FOG forwards other names to. This applies to FOG 1.6 dev-branch builds after 2026-11-28.
+With `--dhcp-engine dnsmasq`, the `--dnsmasq-dns` option makes `fog-dnsmasq` serve both records for the FOG server name. DHCPv6 clients then get the FOG server as their DNS server. Any `--dhcp6-dns` servers become the servers FOG forwards other names to. This applies to FOG 1.7.0 and later.
 
-With `--dnsmasq-domain D`, the domain name D itself also resolves to the FOG server. Before, only the host names under D resolved. This applies to FOG 1.6 dev-branch builds after 2026-11-29.
+With `--dnsmasq-domain D`, the domain name D itself also resolves to the FOG server. Before, only the host names under D resolved. This applies to FOG 1.7.0 and later.
 
 ## IPv6 address modes with fog-dnsmasq
 
-With `--dhcp-engine dnsmasq` and `--dhcp6-ra`, you choose how clients get an IPv6 address. The mode sets the flags in the router advertisement. These modes apply to FOG 1.6 dev-branch builds after 2026-11-29.
+With `--dhcp-engine dnsmasq` and `--dhcp6-ra`, you choose how clients get an IPv6 address. The mode sets the flags in the router advertisement. These modes apply to FOG 1.7.0 and later.
 
 | Mode | Installer options | Router advertisement flags | Client addresses |
 |---|---|---|---|
@@ -76,8 +76,8 @@ The installer refuses a `--dhcp6-slaac` that cannot work. A saved setting that c
 ### DHCPv6 addresses for network boot clients only
 
 With `--dhcp6-boot-only`, the DHCPv6 range gives addresses only to network boot
-clients. Every other client takes a SLAAC address. This applies to FOG 1.6
-dev-branch builds from 2026-12-04, with dnsmasq or Kea.
+clients. Every other client takes a SLAAC address. This applies to FOG 1.7.0
+and later, with dnsmasq or Kea.
 
 A client is a network boot client when it sends one of these in its DHCPv6
 Solicit:
@@ -140,11 +140,11 @@ FOS inits before 2026-11-30 also stop at network setup in stateless mode. See [[
 
 ### DNS search list
 
-With `--dnsmasq-dns` and `--dnsmasq-domain D`, fog-dnsmasq also sends D as the DHCPv6 DNS search list (option 24) when DHCPv6 is on. Windows asks for this option. Without `--dnsmasq-domain`, FOG sends no search list. This applies to FOG 1.6 dev-branch builds after 2026-11-29.
+With `--dnsmasq-dns` and `--dnsmasq-domain D`, fog-dnsmasq also sends D as the DHCPv6 DNS search list (option 24) when DHCPv6 is on. Windows asks for this option. Without `--dnsmasq-domain`, FOG sends no search list. This applies to FOG 1.7.0 and later.
 
 ## Add your own dnsmasq settings
 
-The installer writes `/etc/fog/dnsmasq.conf` again on every run. An edit in that file is lost. For your own settings, use the include directory `/etc/fog/dnsmasq.d/`. This applies to FOG 1.6 dev-branch builds after 2026-11-29.
+The installer writes `/etc/fog/dnsmasq.conf` again on every run. An edit in that file is lost. For your own settings, use the include directory `/etc/fog/dnsmasq.d/`. This applies to FOG 1.7.0 and later.
 
 `fog-dnsmasq` reads every file in the directory whose name ends in `.conf`. Use it for extra `host-record`, `cname` and `server` lines, or for DNSSEC settings.
 
@@ -210,7 +210,7 @@ A server with no IPv6 address gets the same configuration as before. It gets no 
 - When nginx listens on an IPv6 address, the installer also writes `/etc/sysctl.d/90-fog-ipv6-nonlocal-bind.conf` with `net.ipv6.ip_nonlocal_bind = 1`. At boot, an IPv6 address cannot take a listener for a few seconds after it appears. Without the setting, nginx would fail to start then, for IPv4 as well. The setting applies to the whole host: any program may bind an address that the host does not hold. When nginx has no IPv6 listener, the installer removes the file.
 - vsftpd listens on IPv6 only when `net.ipv6.bindv6only` is `0`.
 
-These port 443 rules need FOG 1.6 `dev-branch` after FOGProject/fogproject#2614. Run the installer again to rewrite the nginx configuration.
+These port 443 rules need FOG 1.7.0 or later (FOGProject/fogproject#2614). Run the installer again to rewrite the nginx configuration.
 
 ## How default.ipxe picks the family
 
@@ -224,7 +224,7 @@ On a dual-stack network, a client keeps the family that its firmware used for th
 
 To boot over IPv6 on a dual-stack network, select the UEFI PXE IPv6 entry in the firmware boot menu. Most firmware tries IPv4 first.
 
-This needs the installer from FOG 1.6 `dev-branch` after FOGProject/fogproject#2174. The DHCP rule for iPXE needs FOG 1.6 `dev-branch` builds after 2026-11-29. Run the installer again to rewrite `default.ipxe` and the DHCP configuration.
+This needs the installer from FOG 1.6.1 or later (FOGProject/fogproject#2174). The DHCP rule for iPXE needs FOG 1.7.0 or later. Run the installer again to rewrite `default.ipxe` and the DHCP configuration.
 
 ## FOS
 

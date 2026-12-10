@@ -31,7 +31,7 @@ a custom init, and a FOG or FOS update never overwrites your change.
 > The script lives on the FOG server, in the **script store**
 > (`/opt/fog/fos-scripts/`). It does not live on a storage node or on a share.
 > FOS fetches the scripts from the FOG server over HTTPS at the start of every
-> task. This applies to the next FOS release and FOG 1.6 dev-branch. An older
+> task. This applies to FOS 1.7.0 and FOG 1.7.0. An older
 > FOS ignores `fosscripts=` and keeps reading the share.
 
 > [!warning] Do not run a file from a share

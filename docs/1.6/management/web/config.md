@@ -84,7 +84,7 @@ Only iPXE menu items use Recently Deleted for now.
 
 ## Network
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 >The Network Services, DHCP Leases and Network Settings pages moved out of
 >**FOG Configuration**. They are now in the **Network** menu.
 

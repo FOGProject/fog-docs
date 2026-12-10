@@ -13,7 +13,7 @@ tags:
 # A Host Change Saves, Then Shows "Host is not valid!"
 
 >[!info] FOG 1.6 and later
->The fix is in FOG 1.6 dev-branch builds after 2026-12-09. It ships in FOG 1.6.1.
+>The fix is in FOG 1.7.0.
 
 ## Symptom
 

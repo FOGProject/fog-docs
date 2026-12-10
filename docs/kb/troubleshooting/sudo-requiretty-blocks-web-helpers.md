@@ -17,7 +17,7 @@ tags:
 # Kernel Signing Fails — sudo: sorry, you must have a tty to run sudo
 
 >[!info] FOG 1.6 and later
->The fix is in FOG 1.6 dev-branch builds after 2026-12-01 ([#2303](https://github.com/FOGProject/fogproject/issues/2303)). Run the installer to apply it.
+>The fix is in FOG 1.7.0 ([#2303](https://github.com/FOGProject/fogproject/issues/2303)). Run the installer to apply it.
 
 ## Symptom
 

@@ -69,7 +69,7 @@ See [Multicast Sessions](multicast.md) for how sessions are created and joined, 
 ### Queued snapins, Deploy and Capture
 
 >[!info] FOG 1.6 and later
->This behavior applies to FOG 1.6 and later. It is in the FOG 1.6 dev-branch builds after 2026-11-23. Older versions behave differently. See [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]].
+>This behavior applies to FOG 1.6 and later. It is in FOG 1.6.1 and later. Older versions behave differently. See [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]].
 
 A Deploy erases the disk. A snapin that was queued for the old install cannot be right for the new one. So every Deploy cancels the leftover snapins of the host. This applies to a Deploy on a host, a Deploy on a group, and a multicast Deploy. It also applies to Deploy - Debug and Deploy - Without Snapins.
 
@@ -105,7 +105,7 @@ To refuse imaging for machines that are not registered, see [[1.6/management/fos
 ### Change Shutdown after deploy on a running task
 
 >[!info]
->Applies to FOG 1.6 and later. The host must boot FOS from the 1.6.2 release, or from Latest.
+>Applies to FOG 1.6 and later. The host must boot FOS from the 1.7.0 release, or from Latest.
 
 You can change what a host does at the end of a deploy or a capture while the task runs.
 
@@ -128,7 +128,7 @@ For a multicast session, use the switch on the session page. See [[1.6/managemen
 ### Choose the target disk at the client
 
 >[!info]
->Applies to FOG 1.6.2 and later. The host must boot FOS from the 1.6.2 release, or from Latest.
+>Applies to FOG 1.7.0 and later. The host must boot FOS from the 1.7.0 release, or from Latest.
 
 >[!warning] An older FOS erases the usual disk
 >An older FOS ignores this option. It shows no menu and deploys to the usual disk. Update FOS before you use the option. The installer updates FOS. A server whose web files were updated without the installer, or a host with its own **Init** set, can still boot an older FOS.
@@ -167,7 +167,7 @@ The option is only for a Deploy of one host that starts now. FOG refuses it for 
 #### Ask for the disk at the boot menu
 
 >[!info]
->Applies to FOG 1.6 dev-branch builds after 2026-12-09, with FOS from the Latest release that includes fos#271. The setting needs schema step 548. The web updater runs the step.
+>Applies to FOG 1.7.0 and later, with FOS from the Latest release that includes fos#271. The setting needs schema step 548. The web updater runs the step.
 
 The setting `FOG_DISKSELECT_CONSOLE` makes **Deploy Image** at the iPXE boot menu ask for the target disk. The setting is a checkbox under **FOG Configuration → FOG Settings → FOG Boot Settings**. It is off by default. With the box off, nothing changes.
 
@@ -195,7 +195,7 @@ An older FOS ignores `diskselect=multi`. It shows no menu and deploys to the usu
 
 ### Force a queued task to start
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 >FOG 1.5 had this as **Force task to start**. FOG 1.6.0 and 1.6.1 do not have it.
 
 Each storage node takes up to its **Max Clients** deploys and captures at a
@@ -246,7 +246,7 @@ Does the same thing that debug mode does, with the exception that the environmen
 
 ### SSH into a debug task
 
->This section applies to FOG 1.6.2 and later. It needs a FOS release that includes debug SSH keys (FOGProject/fos#217).
+>This section applies to FOG 1.7.0 and later. It needs a FOS release that includes debug SSH keys (FOGProject/fos#217).
 
 FOG can install your SSH public keys for root when a debug task starts. You can then log in to the machine over SSH. Nobody has to be at the console.
 
@@ -275,7 +275,7 @@ The rules:
 - FOG accepts only public keys of these types: `ssh-ed25519`, `ssh-rsa`, `ecdsa-sha2-nistp256`, `ecdsa-sha2-nistp384`, `ecdsa-sha2-nistp521`, `sk-ssh-ed25519@openssh.com`, and `sk-ecdsa-sha2-nistp256@openssh.com`.
 - FOG refuses a line with `authorized_keys` options such as `command=` or `from=`. It also refuses a private key and a password.
 - An empty setting turns the feature off. Empty is the default.
-- FOG writes each change to the audit log. The entry names the SHA256 fingerprint of each key that was added or removed. This includes a change through the API: an edit, a rename of the setting, and a delete of the setting. A rename or a delete removes every key. Before the FOG 1.6 dev-branch builds of 2026-12-02, a rename or a delete through the API wrote no audit entry.
+- FOG writes each change to the audit log. The entry names the SHA256 fingerprint of each key that was added or removed. This includes a change through the API: an edit, a rename of the setting, and a delete of the setting. A rename or a delete removes every key. Before FOG 1.7.0, a rename or a delete through the API wrote no audit entry.
 - Anyone who holds a matching private key can log in as root to every machine while it runs a debug task. Add only keys that you trust.
 - Anyone who can edit FOG settings can add a key. That gives no new access: the same people can already change `FOG_KERNEL_ARGS`, which controls every FOS boot. Give the settings permission only to people you trust with root on your clients.
 
@@ -304,7 +304,7 @@ This task will send a single snapin that is associated with the host to the host
 Boots to Memtest86, a memory testing tool. This a task will not exit with out user intervention at the client side. The task must also be manually stopped via the management front end.
 
 >[!info]
->FOG 1.6 dev-branch builds after 2026-12-05 ship Memtest86+ 9.10. FOG installs it as `mt86plus_x86_64` and `mt86plus_i586`. The file names and the `FOG_MEMTEST_KERNEL` default did not change. The `mt86plus_x86_64` file is the version that upstream signs for Secure Boot. The `mt86plus_i586` file is unsigned.
+>FOG 1.7.0 and later ship Memtest86+ 9.10. FOG installs it as `mt86plus_x86_64` and `mt86plus_i586`. The file names and the `FOG_MEMTEST_KERNEL` default did not change. The `mt86plus_x86_64` file is the version that upstream signs for Secure Boot. The `mt86plus_i586` file is unsigned.
 
 ### Wake Up
 
@@ -523,7 +523,7 @@ While a firmware-first deploy runs, it counts toward `FOG_FIRMWARE_MAX_CONCURREN
 >[!warning] Known limit
 >The host must network boot after a BIOS update. Some BIOS updates reset the boot order, so the host can start from its disk instead. The task then stays in progress until the host network boots again, or until you cancel the task. This option is not yet tested on real Dell, Lenovo or HP hardware.
 
-This option needs FOG 1.6 `dev-branch` after FOGProject/fogproject#2618 and FOS from the Latest release after FOGProject/fos#266. An older FOS ignores the option and deploys with no firmware step.
+This option needs FOG 1.7.0 or later (FOGProject/fogproject#2618) and FOS from the Latest release after FOGProject/fos#266. An older FOS ignores the option and deploys with no firmware step.
 
 ### Secure Boot dbx Update
 
@@ -699,6 +699,6 @@ FOG cron schedules now follow the rules of standard cron. Some saved schedules r
 To keep the old days for a `*/2` day-of-month schedule, write the even days as a step from 2: `2-30/2`. To keep the old months for `*/3`, write `3-12/3`.
 
 >[!info] FOG 1.6 and later
->The behavior in this section is in FOG 1.6 dev-branch builds after 2026-11-23. It ships in FOG 1.6.1. See [[cron-schedule-runs-at-the-wrong-time|Cron Schedule Runs at the Wrong Time]] for the symptoms on earlier versions.
+>The behavior in this section is in FOG 1.6.1 and later. See [[cron-schedule-runs-at-the-wrong-time|Cron Schedule Runs at the Wrong Time]] for the symptoms on earlier versions.
 
 For more information on cron, see [https://en.wikipedia.org/wiki/Cron](https://en.wikipedia.org/wiki/Cron).

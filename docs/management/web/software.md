@@ -687,7 +687,7 @@ there or not; it comes from the agent's facts and is documented on
 ## Software Overview
 
 >[!info]
->Applies to FOG 1.6.2 and later.
+>Applies to FOG 1.7.0 and later.
 
 **Software** → **Overview** is a summary page for one software entry at a
 time. Use it to see which hosts the entry reaches and what each host reported.

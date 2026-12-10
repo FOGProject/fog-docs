@@ -187,7 +187,7 @@ Create one menu item for each profile.
 >**Menu Parameters** holds iPXE script lines. A boot option there runs as an
 >iPXE command, and the entry does not boot. When **Menu Parameters** is empty,
 >FOG boots the FOS kernel with the **Boot Options**. Managed entries made by
->FOG 1.6 dev-branch builds before 2026-12-02 had this fault; the schema update
+>FOG versions before 1.7.0 had this fault; the schema update
 >moves them.
 
 With no `regprofile` in the parameters, the global `FOG_QUICKREG_*` settings
@@ -216,7 +216,7 @@ correct the slug in the menu item, or tick **Enabled** on the profile.
 
 ## A profile for each network
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 A DHCP scope can name a registration profile. Choose it in the **Registration
 profile** field of the scope on **Network → DHCP Scopes**. See

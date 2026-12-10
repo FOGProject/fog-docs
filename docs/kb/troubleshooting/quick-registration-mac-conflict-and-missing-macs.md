@@ -17,8 +17,8 @@ tags:
 
 This page covers two symptoms of the same code path in Quick Registration. The first is a message that reports a conflict that does not exist. The second is a host that is missing its secondary MAC addresses.
 
->[!info] Fixed in FOG 1.6 dev-branch
->On `dev-branch` now; in stable with the next release. Servers on an older build have both problems. See [[#Workaround]].
+>[!info] Fixed in FOG 1.7.0
+>Servers on an older build have both problems. See [[#Workaround]].
 
 ## Symptom
 
@@ -35,7 +35,7 @@ The profile and auto-populate path never added the secondary MAC addresses. The 
 
 ## Fix
 
-Quick Registration now stops after it creates the host, so the message does not appear. The profile and auto-populate path now adds the secondary MAC addresses after it saves the host. The fix is in FOG 1.6 `dev-branch`.
+Quick Registration now stops after it creates the host, so the message does not appear. The profile and auto-populate path now adds the secondary MAC addresses after it saves the host. The fix is in FOG 1.7.0.
 
 ## Workaround
 

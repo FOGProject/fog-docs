@@ -51,7 +51,7 @@ old copy on the share.
 > FOS fetches the post-download scripts from the FOG server over HTTPS before
 > it writes any disk. It checks the size and the SHA-256 of each file. It runs
 > only that copy, and it never reads `/images/postdownloadscripts/`. This
-> applies to the next FOS release and FOG 1.6 dev-branch. An older FOS ignores
+> applies to FOS 1.7.0 and FOG 1.7.0. An older FOS ignores
 > `fosscripts=` and keeps reading the share. A failed fetch fails the task.
 > See
 > [[kb/troubleshooting/fos-scripts-fetch-failed|FOS Stops With "The postinit scripts from the FOG server failed"]].
@@ -286,7 +286,7 @@ token from `status/hostgetkey.php`. It then posts that token to
 `service/hostinfo.php`, and the reply sets `$hostadpass` and
 `$hostproductkey`.
 
->[!info] FOG 1.6 dev-branch builds after 2026-11-28
+>[!info] FOG 1.7.0 and later
 >The host token works once, and for 2 minutes. Ask for it immediately before
 >you post it to `service/hostinfo.php`. Ask for a new token each time you need
 >one.

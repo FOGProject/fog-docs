@@ -67,7 +67,7 @@ release that matches the release version.
 `update.sh` and `revertupdate.sh` stop when they cannot read the status of
 the clone. They no longer treat an unreadable status as a clean tree.
 
-On `dev-branch` now; in stable with the next release.
+Fixed in FOG 1.7.0.
 
 The fix comes from FOGProject/fogproject#2563.
 
@@ -78,6 +78,6 @@ Use one of these workarounds:
 - Clone without `--depth 1`. A full clone or a blobless clone
   (`git clone --filter=blob:none`) installs Latest.
 - Run `./installfog.sh --fos-channel latest` on the shallow clone.
-- Update to `dev-branch`, then run the installer again.
+- Update to FOG 1.7.0, then run the installer again.
 - For `dubious ownership`, run the installer with `sudo` from your own user,
   not with `su -`. This also applies to `updatefog.sh` and `revertupdate.sh`.

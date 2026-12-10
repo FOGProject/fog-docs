@@ -35,13 +35,13 @@ cannot see, select or delete them from the tab.
 
 ## Fixed in
 
-On `dev-branch` now
-([fogproject#2396](https://github.com/FOGProject/fogproject/pull/2396)),
-and in stable with the next release. After the update, the tab lists the
+FOG 1.7.0
+([fogproject#2396](https://github.com/FOGProject/fogproject/pull/2396))
+fixes this. After the update, the tab lists the
 group's schedules again.
 
 ## Workaround for older versions
 
-Update the server to `dev-branch`. Until then, do not add the same
+Update the server to FOG 1.7.0. Until then, do not add the same
 schedule twice: each **Create** adds a schedule that runs, even though
 the table does not show it.

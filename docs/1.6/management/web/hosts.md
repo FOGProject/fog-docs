@@ -24,7 +24,7 @@ Hosts](http://freeghost.sourceforge.net/videotutorials/hostinfo.html)
 
 ## Hosts Overview
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 **Hosts** → **Overview** is the first item in the **Hosts** menu. It shows the state of the whole fleet on one page, and it refreshes every 30 seconds while it is open.
 
@@ -318,7 +318,7 @@ $subnets | ForEach-Object { # loop through each subnet
 ### Last imaging rate
 
 >[!info]
->Applies to FOG 1.6 dev-branch builds after 2026-12-04.
+>Applies to FOG 1.7.0 and later.
 
 The **General** tab of a host shows **Last imaging rate** under **Last
 Deployed**. It is the speed of the host's last finished deploy, the link
@@ -583,7 +583,7 @@ The **Network Discovery** tab of a host shows which switch and port each network
 
 Each run of the Network Discovery task replaces the previous result. A host that FOG never scanned shows: "No network discovery yet. Run the Network Discovery task."
 
-From FOG 1.6.2, the tab also keeps a **Connection history** of each switch and port where FOG found the adapters. See [[management/web/network#Connection history|Connection history]]. To see every host by switch and port, use [[management/web/network#Network Topology|Network → Network Topology]].
+From FOG 1.7.0, the tab also keeps a **Connection history** of each switch and port where FOG found the adapters. See [[management/web/network#Connection history|Connection history]]. To see every host by switch and port, use [[management/web/network#Network Topology|Network → Network Topology]].
 
 **No LLDP heard** in the Switch column means the adapter had a link but the switch sent no LLDP. LLDP is off on the switch, or the switch is an unmanaged switch.
 
@@ -667,8 +667,7 @@ rather than picking one of them to show you.
 
 ### Multi-Cast from the host list
 
->[!note] Applies to FOG 1.6 and later: `dev-branch` now, and `stable` from its
->next monthly update on the 11th.
+>[!note] Applies to FOG 1.7.0 and later.
 
 A multicast sends one image to every selected host, so you choose that image.
 Tick two or more hosts and press **Multi-Cast**, or pick **Multi-Cast** from

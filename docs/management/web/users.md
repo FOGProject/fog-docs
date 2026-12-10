@@ -91,7 +91,7 @@ inline flag such as `(?i)`. See
 >The API also refuses a `FOG_USER_VALIDPASSCHARS` value that FOG Settings
 >refuses.
 >
->Before this change (`dev-branch`, 2026-12-07), only the User page in the
+>Before FOG 1.7.0, only the User page in the
 >browser checked the rules.
 
 ## Accounts that sign in through a directory

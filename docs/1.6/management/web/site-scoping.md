@@ -162,7 +162,7 @@ confirmation reads 12 hosts, and only those 12 restart.
 If the user reaches no member of the group, the action does nothing. A
 task is refused with "No hosts to task".
 
->[!note] Applies to FOG 1.6.2 and later
+>[!note] Applies to FOG 1.7.0 and later
 >Earlier 1.6 releases sent a group action to every member, inside the
 >user's sites or not.
 
@@ -278,9 +278,9 @@ An edit that sends a `hosts` or `groups` list sets the whole membership,
 but it removes only members the user can see. Members in another site
 stay where they are.
 
->[!info] Changed in FOG 1.6 by fogproject#2295
->Earlier builds did not check the ids a request named. The check is on
->the Patches channel now, and reaches stable with the next monthly release.
+>[!info] Changed in FOG 1.7.0 by fogproject#2295
+>Earlier builds did not check the ids a request named. The check is in
+>FOG 1.7.0.
 
 ## Removing scoping
 

@@ -45,9 +45,8 @@ accept a `merged` manifest.
 
 ## Fixed in
 
-dev-branch, from the merge of
-[fogproject#2341](https://github.com/FOGProject/fogproject/pull/2341). It
-reaches stable on the next monthly merge. A reply with a JSON Content-Type now
+FOG 1.7.0, from the merge of
+[fogproject#2341](https://github.com/FOGProject/fogproject/pull/2341). A reply with a JSON Content-Type now
 goes out unchanged. No schema update and no FOG Agent update are needed.
 
 ## Workaround for older versions

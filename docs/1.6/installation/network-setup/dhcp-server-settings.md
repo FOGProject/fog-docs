@@ -102,7 +102,7 @@ chain after it signs the loader. If the chain could not be staged, it hands out
 the TFTP-root names above instead, and says why. With your own DHCP server, use
 the option 067 names that the installer summary prints.
 
->[!warning] Changed in FOG 1.6 (on `dev-branch` now; in `stable` with the next release)
+>[!warning] Changed in FOG 1.7.0
 >Before this change, an embed-ca server handed out the TFTP-root `snponly.efi`,
 >with no shim. If FOG runs your DHCP, the next install run switches option 067
 >to `secureboot-local/snponly-shimx64.efi`.

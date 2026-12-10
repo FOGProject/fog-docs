@@ -32,9 +32,9 @@ The stored value is correct. FOG does not change any stored data.
 
 ## Fixed in
 
-On `dev-branch` now
-([fogproject#2557](https://github.com/FOGProject/fogproject/issues/2557)),
-and in stable with the next release. Both pages and the CSV export now show
+FOG 1.7.0
+([fogproject#2557](https://github.com/FOGProject/fogproject/issues/2557))
+fixes this. Both pages and the CSV export now show
 local time.
 
 ## Workaround

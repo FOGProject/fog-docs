@@ -81,7 +81,7 @@ and export.
 
 ### The Disk Health list
 
->[!info] Applies to FOG 1.6 dev-branch builds after 2026-12-03
+>[!info] Applies to FOG 1.7.0 and later
 
 The **Disk Health** list has one row for each host whose latest disk health report has a failing or hot disk. A host with no issue is not listed. A host leaves the list when its next report is clean.
 
@@ -97,8 +97,7 @@ Failing hosts show first. The list shows only the hosts in your sites. **CSV (Al
 ### The Image Integrity list
 
 >[!info]
->Applies to FOG 1.6 and later. On `dev-branch` now; in stable with the next
->release.
+>Applies to FOG 1.7.0 and later.
 
 The **Image Integrity** list has one row for each storage node of each image.
 It shows the same rows as the **Integrity** tab of each image, for all the
@@ -140,10 +139,9 @@ to its domain. A host joins in two ways, and the cell says which way answered:
 When both kinds of result exist, the cell shows the newer one.
 
 >[!note]
->Before this change on `dev-branch` (2026-11-23, fogproject#2125), the Join
+>Before FOG 1.6.1 (fogproject#2125), the Join
 >cell was blank for a host that joined through the rejoin protocol. A blank
->cell there did not mean "never joined". The change reaches `stable` with the
->next stable release.
+>cell there did not mean "never joined".
 
 ## The date window
 
@@ -262,7 +260,7 @@ asks the server for the whole result set instead.
 -   the **columns you have visible**, in the order you have them, with
     the on-screen headings as the CSV headings.
 
->[!note] Applies to FOG 1.6 dev-branch builds after 2026-12-03
+>[!note] Applies to FOG 1.7.0 and later
 >In every CSV export (**CSV**, **CSV (All)** and **Copy**), a cell that starts
 >with `=`, `+`, `-`, or `@`, or with a tab or a carriage return, gets a leading
 >apostrophe. A spreadsheet then shows the text and does not run it as a

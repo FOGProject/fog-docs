@@ -54,8 +54,7 @@ names, the master drops it and uses the node's Name instead. When no name
 fits, the master refuses with the second message above, which lists the names
 the CA permits.
 
-- On `dev-branch`: now.
-- On `stable`: with the next release.
+- FOG 1.7.0 has the fix.
 
 ## What to do
 

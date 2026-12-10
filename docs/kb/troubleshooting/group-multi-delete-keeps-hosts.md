@@ -30,12 +30,12 @@ delete button on a single group's own page used it.
 
 ## Fixed in
 
-On `dev-branch` now
-([fogproject#2548](https://github.com/FOGProject/fogproject/issues/2548)),
-and in stable with the next release. After the update, **Delete selected** with
+FOG 1.7.0
+([fogproject#2548](https://github.com/FOGProject/fogproject/issues/2548))
+fixes this. After the update, **Delete selected** with
 "and hosts" checked also deletes the member hosts you can reach.
 
 ## Workaround for older versions
 
-Update the server to `dev-branch`. Until then, delete each group on its own
+Update the server to FOG 1.7.0. Until then, delete each group on its own
 page with "and hosts" checked.

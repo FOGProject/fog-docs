@@ -254,7 +254,7 @@ It's necessary to disable the Windows firewall when using windows for testing. T
 
 ## Permissions
 
-> [!important] Applies to FOG 1.6 on the Patches channel (dev-branch) from 2026-12-05, and to the stable release after it
+> [!important] Applies to FOG 1.7.0 and later
 > Do not run `chmod -R 777` or `chown -R fogproject` on the TFTP root. The storage account's FTP password is on every client that boots FOS. If that account can write in the TFTP root, it can make the installer, which runs as root, write to any file on the server.
 
 Each install or update sets the TFTP root (usually `/tftpboot`) like this:

@@ -18,8 +18,7 @@ tags:
 # HTTPS Image Deploy
 
 >[!info] FOG 1.6 and later
->This page describes a feature introduced in FOG 1.6. On `dev-branch` now; in
->stable with the next release.
+>This page describes a feature introduced in FOG 1.7.0.
 
 **Storage Management → Storage Node → Serve images over HTTPS.** The box is off
 by default. See [[1.6/management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]]
@@ -90,7 +89,7 @@ Uncheck **Serve images over HTTPS** on the node. The next deploy uses NFS.
   the size and the SHA-256 of each file. A failed fetch fails the task. See
   [[kb/troubleshooting/fos-scripts-fetch-failed|FOS Stops With "The postinit scripts from the FOG server failed"]].
   An older FOS ignores `fosscripts=` and keeps reading the share. This
-  applies to the next FOS release and FOG 1.6 dev-branch.
+  applies to FOS 1.7.0 and FOG 1.7.0.
 - A script that runs a file from a share reopens the hole. A script that
   sources a file from `/images`, or from a mount of `$storage`, runs a file
   that the script store does not protect. Put every file that a script runs
@@ -189,5 +188,5 @@ database already gives.
 
 ## Availability
 
-The server side is on `dev-branch` now; in stable with the next release. The
+The server side is in FOG 1.7.0. The
 FOS side is in FOS 20261207-184727 and later, which is on Latest.

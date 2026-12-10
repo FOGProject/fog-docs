@@ -39,7 +39,7 @@ fills that cache.
 
 The first version of this check hashed image files only. On that version, a
 snapin or a sync file over 10 MiB stays on this line on every pass. Update the
-master and the nodes to the current `dev-branch` to clear it.
+master and the nodes to FOG 1.7.0 to clear it.
 
 If the target node has no current checksum for a file, the replicator cannot
 tell if the file is equal. It does not copy the file again. It does not call
@@ -74,6 +74,5 @@ files.
 
 ## Fixed in
 
-The full-hash compare is on `dev-branch` now. It reaches stable with the next
-release. Older versions compared only the first and last 10 MiB of a file, and
+The full-hash compare is in FOG 1.7.0. Older versions compared only the first and last 10 MiB of a file, and
 they counted a file as equal when no checksum came back.

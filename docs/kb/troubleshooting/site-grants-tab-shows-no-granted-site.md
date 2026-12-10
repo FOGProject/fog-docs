@@ -36,9 +36,9 @@ group grants. FOG does not change any permission decision.
 
 ## Fixed in
 
-On `dev-branch` now
-([fogproject#2556](https://github.com/FOGProject/fogproject/issues/2556)),
-and in stable with the next release. A granted site now shows as ticked on the
+FOG 1.7.0
+([fogproject#2556](https://github.com/FOGProject/fogproject/issues/2556))
+fixes this. A granted site now shows as ticked on the
 **Site Grants** tab of a role and of a user group.
 
 ## Workaround

@@ -28,8 +28,8 @@ tags:
 
 # Network
 
->[!info] FOG 1.6.2 and later
->The Network menu is new in FOG 1.6.2. FOG 1.5 has no Network menu and no
+>[!info] FOG 1.7.0 and later
+>The Network menu is new in FOG 1.7.0. FOG 1.5 has no Network menu and no
 >equivalent.
 
 The **Network** menu holds thirteen pages: **Overview**, **Services**, **DHCP Leases**,
@@ -62,7 +62,7 @@ The **VLANs** card shows only to a user with the `network.vlan` permission,
 the same as the VLANs page. A card shows **Not available** when FOG cannot read
 its data, for example when FOG does not manage the DHCP service.
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 ## Network Services
 
@@ -74,7 +74,7 @@ The **Network Interfaces** table lists each interface with its MAC address,
 its state (up or down), and its IPv4 and IPv6 addresses with the prefix length.
 A **FOG interface** badge marks the interface that the installer configured.
 
-From FOG 1.6.2, the table also shows the link facts that Linux reports for
+From FOG 1.7.0, the table also shows the link facts that Linux reports for
 each interface:
 
 | Column | Meaning |
@@ -87,7 +87,7 @@ A value that Linux does not report shows **Unknown**. That is normal for a
 virtual interface, such as a bridge, a VLAN interface or a VM's virtual NIC, and
 for an interface with no link.
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 When FOG manages DHCPv4 or DHCPv6, the page checks the interface that DHCP is
 set to listen on. A warning shows above the table in these cases:
@@ -155,7 +155,7 @@ IPv6 leases show a DUID, not a MAC address, so they never match a host.
 
 ### IPv4 pool usage
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 Above the table, the page shows how full the IPv4 DHCP range is, for example
 "IPv4 pool 192.168.1.100 to 192.168.1.200: 37 of 101 addresses leased (36%)."
@@ -254,7 +254,7 @@ this permission can upload leases and can do nothing else in the API.
 
 ## Reservations
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 **Network → Reservations** lists the reservations. A **reservation** gives one
 client the same address every time. The page has the reservations table, and
@@ -378,7 +378,7 @@ the file or can write to it, as it does for `/opt/fog/.fognetwork`.
 
 ## DHCP Scopes
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 **Network → DHCP Scopes** lets FOG-managed DHCP serve more IPv4 and IPv6
 networks than the network of the FOG interface. A **scope** is one more subnet with its own
@@ -416,7 +416,7 @@ has an IPv4 address, except the FOG interface.
 
 ### Counts for each network
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 Four columns show what is on each network. The Primary network has a row for
 IPv4 and, when a DHCPv6 range is set, a row for IPv6.
@@ -453,7 +453,7 @@ set the scope's **Router** to the FOG server's address on that interface.
 
 ### Storage nodes for a scope
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 A client that PXE boots from an address in a scope deploys from a storage node
 of that scope's site. Use it when each site has its own storage nodes, so that
@@ -507,7 +507,7 @@ it.
 
 ### Site-only scopes
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 On many networks another DHCP server hands out the addresses, and FOG does not
 manage DHCP. The page then still lets you add scopes. Each one is a
@@ -550,7 +550,7 @@ range first.
 
 ### IPv6 scopes
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 Choose **IPv6** as the IP version of a scope to serve one more IPv6 network.
 An IPv6 scope uses the same DHCPv6 service as the Primary network, so set a
@@ -621,7 +621,7 @@ scopes.
 
 ## Network Topology
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 **Network → Network Topology** shows which switch and port each network
 adapter of each host is connected to. The data comes from the Network Discovery
@@ -714,7 +714,7 @@ it moves back, FOG adds another row. **No LLDP heard** is a connection too.
 | First seen | The first run that found this connection. |
 | Last seen | The most recent run that found this connection. |
 
-The newest connection shows first. The upgrade to FOG 1.6.2 adds one row for
+The newest connection shows first. The upgrade to FOG 1.7.0 adds one row for
 each connection that the Network Discovery tab shows at that time. Its First
 seen and Last seen are the date of that result.
 
@@ -800,7 +800,7 @@ shows how to set the options on Windows DHCP and other servers.
 clients. The page is read-only. It changes nothing and needs the
 `settings.view` permission.
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 >Run the installer once after you update. The installer records the boot file
 >names that the page checks. Until it runs, the boot file rows show **Unknown —
 >re-run the installer**.
@@ -832,7 +832,7 @@ checks only. It does not request the iPXE menu or connect to the HTTPS port.
 
 ## VLANs
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 **Network → VLANs** adds an 802.1Q VLAN interface to this server, so FOG can
 serve an imaging network that reaches the server as a tagged VLAN. FOG only
@@ -906,7 +906,7 @@ Each request and each refusal writes a row to the audit log.
 
 ## DNS Names
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 **Network → DNS Names** shows the names this server answers to. Viewing the
 page needs the `settings.view` permission. Adding or removing a name needs the
@@ -953,7 +953,7 @@ own port 443.
 
 ### Add or remove a server name
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 An administrator with the `network.dns` permission can add an extra server
 name on this page, without running the installer. FOG adds the name to the web
@@ -1007,7 +1007,7 @@ configuration back. The request then shows **Failed** with the reason.
 
 ## DNS Records
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 **Network → DNS Records** adds local DNS records and conditional forwarders
 to the DNS service that FOG runs. Viewing the page needs the `settings.view`
@@ -1114,7 +1114,7 @@ alias from one of the two places.
 
 ## Network Settings
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 
 **Network → Settings** changes the DHCP, DNS and IPv6 router
 advertisement settings that FOG's installer manages. You do not have to run the
@@ -1196,7 +1196,7 @@ On Kea, clearing the IPv6 range stops and disables `kea-dhcp6`, and moves its
 configuration to `<file>.<timestamp>`. FOG does this only when it wrote that
 file itself: the file carries `"generated-by": "FOG"`. A `kea-dhcp6`
 configuration that you wrote is left as it is. A file that an installer before
-FOG 1.6.2 wrote has no marker. Save an IPv6 range once, or run the installer, to
+FOG 1.7.0 wrote has no marker. Save an IPv6 range once, or run the installer, to
 add it.
 
 If a value fails, the page saves nothing. It marks each field that failed.
@@ -1244,8 +1244,8 @@ saved on this page.
 >`/etc/fog/fog.conf`, and each directory above them. The message names the
 >file and the problem.
 >
->From FOG 1.6.2 the installer makes `/opt/fog/lib` and `/opt/fog/utils` owned
->by root, and writable by root only. Before 1.6.2, these copies kept the owner
+>From FOG 1.7.0 the installer makes `/opt/fog/lib` and `/opt/fog/utils` owned
+>by root, and writable by root only. Before 1.7.0, these copies kept the owner
 >of the checkout that you installed from. Run the installer again to reset
 >the owners.
 
@@ -1256,8 +1256,8 @@ saved on this page.
 
 ## Network Profiles
 
->[!info] FOG 1.6.2 and later
->Network profiles are new in FOG 1.6.2.
+>[!info] FOG 1.7.0 and later
+>Network profiles are new in FOG 1.7.0.
 
 A **network profile** is one JSON file. It holds the network configuration of
 this server. Use it to keep a copy, to restore the configuration after a
@@ -1272,7 +1272,7 @@ own.
 | Section | What it holds |
 |---|---|
 | `settings` | The values that the **Settings** page edits. |
-| `scopes` | The DHCP scopes, with the registration profile and the chosen site storage nodes of each scope by name. A scope with no chosen nodes has no `storageNodes` key, so the file imports on a server older than 1.6.2. |
+| `scopes` | The DHCP scopes, with the registration profile and the chosen site storage nodes of each scope by name. A scope with no chosen nodes has no `storageNodes` key, so the file imports on a server older than 1.7.0. |
 | `reservations` | The reservations, with whether each is on or off. |
 | `vlans` | The confirmed VLANs. |
 | `menuLimits` | Which iPXE menu entry is limited to which scope. |

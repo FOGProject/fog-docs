@@ -16,9 +16,9 @@ tags:
 
 # FOS Stops With "The postinit scripts from the FOG server failed"
 
->[!info] The next FOS release and FOG 1.6 dev-branch
->FOS fetches the scripts from the FOG server in the next FOS release and FOG
->1.6 dev-branch. An older FOS ignores `fosscripts=` and keeps reading the
+>[!info] FOS 1.7.0 and FOG 1.7.0
+>FOS fetches the scripts from the FOG server in FOS 1.7.0 and FOG
+>1.7.0. An older FOS ignores `fosscripts=` and keeps reading the
 >share. It never shows these messages.
 
 ## Symptom
@@ -75,7 +75,7 @@ These other lines can also show. They are not in the `The ... scripts` form:
   `/opt/fog/fos-scripts/.import-pending`.
 - **HTTP 404.** The storage group of the node does not exist on the FOG
   server. Check **Storage Management** and the storage group of the node. Then
-  update the FOG server to FOG 1.6 dev-branch or later.
+  update the FOG server to FOG 1.7.0 or later.
 - **HTTP 413, or "over a cap".** Remove files from the set. Keep at most 1000
   files, 16 MiB for each file and 64 MiB in total. Look under
   `/opt/fog/fos-scripts/<id>/`.

@@ -109,8 +109,7 @@ each. Two are worth pausing on:
   A third cause is AMI's unprogrammed UUID in the other byte order,
   `03000200-0400-0500-0006-000700080009`. A batch of boards reports the
   same value, so each request waits with `identity-conflict`, and Approve
-  fails with `enrollment_identity_unresolved`. The December 11, 2026 stable
-  release ignores that value, and `dev-branch` ignores it now. On an older
+  fails with `enrollment_identity_unresolved`. FOG 1.7.0 ignores that value. On an older
   server, set `FOG_HOST_IDENTIFY_SMBIOS` to `off`. FOG then matches these
   machines by MAC address.
 - `seat-removed`: an admin removed this agent's seat on the host page. A
@@ -291,8 +290,8 @@ Deploy.** Through FOG 1.6.0 stable, the report read only the agent's own join
 result. A join after a Deploy uses the rejoin protocol, which records its
 result elsewhere, so the cell stayed blank. The host is joined. On an install
 before the UTC storage change with a non-UTC time zone, the join wait could
-also end early or late by the zone offset. Both are fixed on `dev-branch`
-(fogproject#2125) and reach `stable` with the next stable release. Until then,
+also end early or late by the zone offset. Both are fixed in FOG 1.6.1
+(fogproject#2125). On an earlier version,
 check the host's **Active Directory** tab for the rejoin result. The
 [[1.6/management/web/reports#The Directory Membership Join column|Join column]]
 table lists every value.
@@ -304,9 +303,9 @@ for a PC that has not joined yet. The server joins a workgroup PC only when it
 knows the PC is in a workgroup. The agent sends that report only when its
 membership changes. FOG 1.6.0.158 and earlier read the report only from the
 poll that carried it. A server upgraded from 1.6.0 or 1.6.0.14 never got the
-report again, so every workgroup PC stayed blocked. Fixed on `dev-branch`
-(fogproject#2142): the server reads the report it stored. The fix reaches
-`stable` with the next stable release. Until then, run this in the `fog`
+report again, so every workgroup PC stayed blocked. Fixed in FOG 1.6.1
+(fogproject#2142): the server reads the report it stored. On an earlier
+version, run this in the `fog`
 database. It sets the workgroup flag on every host that the server has stored
 as an unjoined workgroup PC:
 
@@ -343,10 +342,9 @@ before the Deploy. The agent sends a fact only when it differs from the copy
 it saved of the last one it sent. That copy is on the disk, so an image can
 bring back an older copy that matches the new disk. The agent then sends
 nothing, and FOG keeps the old "joined" record. FOG 1.6.1 and earlier ask
-again only for a fact they never stored. Fixed on `dev-branch`
+again only for a fact they never stored. Fixed in FOG 1.7.0
 (FOGProject/fogproject#2403): after a completed Deploy, the server asks the
-agent for every fact again. The fix reaches `stable` with the next stable
-release. Until then, run this in the `fog` database for each affected host.
+agent for every fact again. On an earlier version, run this in the `fog` database for each affected host.
 Replace `PC-NAME` with the host's name in FOG:
 
 ```sql
