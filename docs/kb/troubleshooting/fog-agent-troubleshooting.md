@@ -516,15 +516,17 @@ the agent renames the machine back to the FOG name.
 
 **Fix.** Turn on `FOG_AGENT_NAME_FROM_CLIENT` under **FOG Configuration → FOG
 Settings → FOG Agent**. FOG then takes the name the agent reports. This needs
-a FOG server with the setting, and the next fog-agent release
-<!-- AGENT_VERSION -->. On Windows, FOG takes the new name at the first
+a FOG server with the setting (`dev-branch` now), and fog-agent 0.1.44 or
+later. On Windows, FOG takes the new name at the first
 check-in after the machine reboots. FOG renames only when **Hostname Changer**
 and **AD join** are off for the host. See
 [[management/web/fog-agent#Let the machine own its name|Let the machine own its name]].
 
 **A name FOG refused.** The host keeps its old name. The audit log has one
-`agent.rename` entry with the reason. Common reasons are a name longer than 15
-characters and a name that another host already has.
+`agent.rename` entry with the reason. FOG takes only a name of letters, digits
+and inner hyphens, at most 15 characters, that no other host has. A name with
+an underscore, for example `LAB_PC1`, is refused. AD join on for the host is
+also a reason.
 
 **Workaround on an older version.** Turn **Hostname Changer** off for these
 hosts, so the agent stops renaming the machine back. Rename the host in FOG by

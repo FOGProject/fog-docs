@@ -260,8 +260,8 @@ through the coordinator above.
 ### Let the machine own its name
 
 >[!info] Applies to FOG 1.6 and later
->This needs a FOG server with the setting, and the next fog-agent release
-><!-- AGENT_VERSION -->. An older fog-agent sends no name, and the host keeps
+>This needs a FOG server with the setting (`dev-branch` now), and fog-agent
+>0.1.44 or later. An older fog-agent sends no name, and the host keeps
 >its name in FOG.
 
 Some sites let another system name the machine, for example Intune, Entra or
@@ -284,8 +284,9 @@ FOG renames the host only when all of these are true:
 - The report comes from the host's directory seat. On a host with several OS
   seats, that seat is the Windows agent. Otherwise it is the only agent.
 - The name is valid. FOG cuts the name at the first dot. The result must
-  differ from the host name by more than letter case, must be a valid FOG
-  host name (15 characters at most), and must not belong to another host.
+  differ from the host name by more than letter case. It must hold only
+  letters, digits and inner hyphens, at most 15 characters. It must not
+  belong to another host.
 
 FOG writes an audit entry for each rename, with the old name and the new
 name. When FOG refuses a name, the host keeps its old name. FOG then writes
