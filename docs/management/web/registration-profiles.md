@@ -16,7 +16,7 @@ tags:
 
 # Quick Registration Profiles
 
->[!info] Applies to FOG 1.6 and later
+>[!info] Applies to FOG 1.7 and later
 >Quick registration profiles do not exist in FOG 1.5.
 
 A **registration profile** is a named set of quick registration settings.

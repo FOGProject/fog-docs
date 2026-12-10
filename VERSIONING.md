@@ -112,6 +112,27 @@ it cannot be justified to a reader. List it in `docs/1.5/index.md` under
 `docs/management/web/certificates.md` and
 `docs/management/server/supported-customizations.md` are the current examples.
 
+## 1.7 features are not forked
+
+FOG 1.7.0 shipped on top of 1.6. The split in this repo is still 1.5 against
+the rest. `docs/1.6/` means the 1.6 line and later. Do not rename it, do not
+add a `docs/1.7/` tree, and do not change a `context_id`.
+
+A feature that first shipped in FOG 1.7.0 stays on its 1.6-line page, or at
+its unversioned path. It takes the callout `>[!info] Applies to FOG 1.7 and
+later`. Keep a trailing qualifier that is already there, for example
+`, with FOS Latest`.
+
+Settle each callout with the code, not with a guess:
+
+1. Find the fogproject pull request that added the feature.
+2. Run `git -C <fogproject> merge-base --is-ancestor <merge commit> 1.6.1`.
+3. Exit 0 means the feature shipped in 1.6.x. Leave the callout.
+   Exit 1 means it is new in 1.7. Use "Applies to FOG 1.7 and later".
+
+When the behavior of an older feature changed in 1.7, keep the "1.6 and
+later" callout. Say what changed, and name the version, in the text under it.
+
 ## Linking rules
 
 - **Inside a version tree, a link to a forked page must carry that same

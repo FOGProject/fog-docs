@@ -76,7 +76,7 @@ and `GET /api/system/export` answers 403.
 ### Boot PIN → Reveal
 
 >[!info]
->Applies to FOG 1.6 and later.
+>Applies to FOG 1.7 and later.
 
 `bootpin.reveal` lets a user show an active image boot PIN again, from
 **FOG Configuration → Boot PINs**. A full-access role has it. No other role

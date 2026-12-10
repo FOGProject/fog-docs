@@ -165,6 +165,8 @@ For more help, see [[kb/troubleshooting/troubleshoot-email|Troubleshooting email
 
 ### Firmware approval
 
+>[!info] Applies to FOG 1.7 and later
+
 The setting `FOG_FIRMWARE_APPROVAL` is in the **Firmware** category of **FOG Settings**. It has two values. The default is `off`.
 
 | Value | What the Firmware Update task installs |
@@ -177,6 +179,8 @@ Any other stored value, or a missing value, acts as `required`. The page refuses
 An older FOS sends no credential, so the server refuses its firmware inventory post, and the host's Firmware tab stops updating until FOS is updated.
 
 ### Firmware update window and limit
+
+>[!info] Applies to FOG 1.7 and later
 
 Two settings in the **Firmware** category hold a Firmware Update task, a Secure Boot dbx Update task, or a Deploy task with **Update firmware first**, before it starts. A Deploy task without that option is never held. Both are off by default. A Firmware Inventory task is never held.
 

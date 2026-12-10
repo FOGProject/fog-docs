@@ -78,5 +78,5 @@ or github issues to report the problem and get help.
 - [[nginx-install-also-installs-apache|nginx Install Also Installs Apache]] — fixed in FOG 1.7.0
 - [[primary-storage-group-cannot-be-removed|Primary Storage Group Cannot Be Removed — The Removed Storage Group Comes Back]] — fixed in FOG 1.7.0
 - [[host-edit-saves-then-host-is-not-valid|A Host Change Saves, Then Shows "Host is not valid!"]] — fixed in FOG 1.7.0
-- [[secure-boot-dbx-update-refused|Secure Boot dbx Update Refused]] — FOG 1.6 and later
-- [[firmware-update-capsule-skipped-or-not-applied|Firmware Update Skips a Capsule or the Capsule Is Not Applied]] — FOG 1.6 and later
+- [[secure-boot-dbx-update-refused|Secure Boot dbx Update Refused]] — FOG 1.7 and later
+- [[firmware-update-capsule-skipped-or-not-applied|Firmware Update Skips a Capsule or the Capsule Is Not Applied]] — FOG 1.7 and later

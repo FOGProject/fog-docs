@@ -17,7 +17,7 @@ tags:
 
 # HTTPS Image Deploy
 
->[!info] FOG 1.6 and later
+>[!info] Applies to FOG 1.7 and later
 >This page describes a feature introduced in FOG 1.7.0.
 
 **Storage Management → Storage Node → Serve images over HTTPS.** The box is off

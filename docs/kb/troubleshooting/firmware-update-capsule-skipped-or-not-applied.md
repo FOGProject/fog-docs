@@ -14,7 +14,7 @@ tags:
 
 # Firmware Update Skips a Capsule or the Capsule Is Not Applied
 
->[!info] Applies to FOG 1.6 and later, with FOS from the Latest release that includes fos#251.
+>[!info] Applies to FOG 1.7 and later, with FOS from the Latest release that includes fos#251.
 
 ## Symptom
 

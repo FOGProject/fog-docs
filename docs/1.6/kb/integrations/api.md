@@ -308,7 +308,7 @@ task with a `taskTypeID` key, for example:
 A successful task call returns an empty string (`""`).
 
 >[!info] Multi-Cast for a group in more than one storage group
->Applies to FOG 1.6 and later. A Multi-Cast task for a group (`/fog/group/<id>/task`)
+>Applies to FOG 1.7 and later. A Multi-Cast task for a group (`/fog/group/<id>/task`)
 >starts one session for each storage group that its hosts use. If the hosts use
 >two or more storage groups, the call creates nothing and answers `400`. The error
 >names each group and its number of hosts. To start one session for each group,
@@ -338,7 +338,7 @@ A successful edit returns the full JSON of the updated host object.
 ## Boot PINs
 
 >[!info]
->Applies to FOG 1.6 and later.
+>Applies to FOG 1.7 and later.
 
 A boot PIN lets a technician join one multicast session at the iPXE boot menu
 with only a PIN. See [[1.6/management/web/multicast#Join by PIN|Join by PIN]]

@@ -219,7 +219,7 @@ prompt to go back and re-enter the name instead.
 ## Join by PIN
 
 >[!info]
->Applies to FOG 1.6 and later.
+>Applies to FOG 1.7 and later.
 
 A boot PIN lets a technician join one multicast session at the iPXE boot menu
 without a username and password. An administrator requests the PIN. The
@@ -387,7 +387,7 @@ shows the number of hosts tasked in the session.
 ### See the clients of a session
 
 >[!info]
->Applies to FOG 1.6 and later.
+>Applies to FOG 1.7 and later.
 
 Click the **joined / expected** number in a session's row. The session page
 opens. The page refreshes every 5 seconds. To go back, click **Active
@@ -476,7 +476,7 @@ The switch sends this data. FOG shows it and does not trust it. Do not use it to
 ### Start a session now
 
 >[!info]
->Applies to FOG 1.6 and later.
+>Applies to FOG 1.7 and later.
 
 A session waits until every expected host has joined, or until the maximum wait
 ends. When one host never boots, every other host waits for the full time. To
@@ -526,7 +526,7 @@ To change one unicast task, see
 ### Retry incomplete hosts
 
 >[!info]
->Applies to FOG 1.6 and later.
+>Applies to FOG 1.7 and later.
 
 After a session, some hosts can be left without the image. A host failed during
 the transfer, or **Start Now** canceled it because it had not joined. To deploy
@@ -591,7 +591,7 @@ sender — and each site images at local network speed.
 
 ### One task for hosts at several sites
 
->[!info] FOG 1.6 and later
+>[!info] Applies to FOG 1.7 and later
 >A group multicast, or a multicast of hosts you select in the host list, can
 >start one session for each storage group.
 
@@ -647,8 +647,8 @@ example, the storage group of the host does not hold the image.
 
 ## Multicast IP family
 
->[!info] FOG 1.6 and later
->This section applies to FOG 1.6 and later.
+>[!info] Applies to FOG 1.7 and later
+>This section applies to FOG 1.7 and later.
 
 An instant multicast deploy from a host or a group shows the **Multicast IP
 family** select. It sets the IP family of the session.
@@ -692,8 +692,8 @@ family. A deploy with another family starts a new session.
 
 ## Multicast over IPv6
 
->[!info] FOG 1.6 and later
->This section applies to FOG 1.6 and later. It needs a FOS release that includes IPv6 multicast (FOGProject/fos#210).
+>[!info] Applies to FOG 1.7 and later
+>This section applies to FOG 1.7 and later. It needs a FOS release that includes IPv6 multicast (FOGProject/fos#210).
 
 FOG runs an IPv6 multicast session when the IP Address of the storage node is an IPv6 literal, for example `fd00:f06:0:1::1`. A node that you enter by host name stays IPv4. To send a session in IPv6 from a node with an IPv4 primary address, add an IPv6 address on its **Addresses** tab and choose **IPv6** in [[1.6/management/web/multicast#Multicast IP family|Multicast IP family]]. Upper case, lower case, and brackets are all accepted. FOG compares the canonical form of the address.
 

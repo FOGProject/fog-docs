@@ -30,8 +30,8 @@ tags:
  
 ## Storage Sync (1.6)
 
->[!info] FOG 1.6 and later
->This section applies to FOG 1.6 and later.
+>[!info] Applies to FOG 1.7 and later
+>This section applies to FOG 1.7 and later.
 
 The FOGSyncReplicator service copies the folders of the Storage Sync items,
 the snapins and the images between storage groups and to the storage nodes.
@@ -347,8 +347,8 @@ node can reject requests for that time after the change.
 
 ## Addresses (1.6)
 
->[!info] FOG 1.6 and later
->This section applies to FOG 1.6 and later.
+>[!info] Applies to FOG 1.7 and later
+>This section applies to FOG 1.7 and later.
 
 A storage node can have more than one IP address. A dual-stack node has an
 IPv4 address and an IPv6 address, for example. The **Addresses** tab of the

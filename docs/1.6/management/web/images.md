@@ -237,7 +237,7 @@ a great option to save image space and network transfer volume.
 ## Deploy Image by PIN
 
 >[!info]
->Applies to FOG 1.6 and later.
+>Applies to FOG 1.7 and later.
 
 A boot PIN lets a technician deploy one image at the iPXE boot menu without a
 username and password. An administrator requests the PIN for the image. The
