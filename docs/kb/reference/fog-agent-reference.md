@@ -126,7 +126,7 @@ document, see [[api-openapi-reference|the API reference]].
 | Route | Purpose |
 |---|---|
 | `POST /agent/v1/enroll` | Server-authenticated TLS only; the agent has no certificate yet. Idempotent: the agent repeats the identical request until it gets `issued` or `denied` |
-| `POST /agent/v1/poll` | The heartbeat. Carries the agent version, the desired-state revision it applied, and any facts or sessions that changed. The answer carries the poll interval, and the full desired state only when the revision the agent applied is not current |
+| `POST /agent/v1/poll` | The heartbeat. Carries the agent version, the machine's name (`hostname`), the desired-state revision it applied, and any facts or sessions that changed. The answer carries the poll interval, and the full desired state only when the revision the agent applied is not current |
 | `GET /agent/v1/payload/{capability}/{id}` | Fetches a payload over the authenticated session: a snapin, checked against the SHA-512 the desired state declared, or the server's copy of an agent release (`update`), checked against the SHA-256 in the signed manifest |
 | `POST /agent/v1/result` | What the agent did with one capability at one revision. The server answers with the outcome, which is what the agent acts on |
 | `POST /agent/v1/renew` | A new certificate for the same key |
@@ -144,6 +144,12 @@ poll answer's existing state, alongside every other capability, and the file
 comes through the payload route above. An older agent that does not
 understand a field ignores it — the agent discards fields it does not know. The agent's own version rides up on every poll,
 which is what the host list's Agent Version column shows.
+
+The server uses the `hostname` field only when `FOG_AGENT_NAME_FROM_CLIENT`
+is on (**FOG Configuration → FOG Settings → FOG Agent**, off by default). It
+then renames the host record to the reported name, under the conditions in
+[[management/web/fog-agent#Let the machine own its name|Let the machine own its name]].
+An older fog-agent sends no `hostname`, and the host keeps its name.
 
 Credentials never ride a routine poll. The domain-join credential appears
 only inside a poll answer for a host that is not joined and should be, and

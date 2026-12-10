@@ -257,6 +257,44 @@ The hostname comes from the host's name in FOG, compared
 case-insensitively. Windows needs a reboot to finish a rename, which goes
 through the coordinator above.
 
+### Let the machine own its name
+
+>[!info] Applies to FOG 1.6 and later
+>This needs a FOG server with the setting (`dev-branch` now), and fog-agent
+>0.1.44 or later. An older fog-agent sends no name, and the host keeps
+>its name in FOG.
+
+Some sites let another system name the machine, for example Intune, Entra or
+Autopilot. A machine with no serial number can get a new name at each
+re-image. The agent binds to the existing host by MAC address. Before this
+setting, the host in FOG kept its old name.
+
+Turn on `FOG_AGENT_NAME_FROM_CLIENT` to reverse the direction. The setting is
+under **FOG Configuration → FOG Settings → FOG Agent**. It is a checkbox and
+it is off by default. When it is on, the agent reports the machine's name at
+each check-in, and FOG renames the host record to match.
+
+FOG renames the host only when all of these are true:
+
+- The setting is on.
+- **Hostname Changer** is off for the host. With it on, FOG owns the name,
+  and the agent renames the machine to the FOG name instead.
+- **AD join** is off for the host in FOG. FOG-managed Active Directory
+  membership needs the FOG name.
+- The report comes from the host's directory seat. On a host with several OS
+  seats, that seat is the Windows agent. Otherwise it is the only agent.
+- The name is valid. FOG cuts the name at the first dot. The result must
+  differ from the host name by more than letter case. It must hold only
+  letters, digits and inner hyphens, at most 15 characters. It must not
+  belong to another host.
+
+FOG writes an audit entry for each rename, with the old name and the new
+name. When FOG refuses a name, the host keeps its old name. FOG then writes
+one `agent.rename` audit entry with the reason.
+
+On Windows, a rename by Intune takes effect after the machine reboots. FOG
+takes the new name at the first check-in after that reboot.
+
 ### Renaming a machine that is already in a domain
 
 A domain member has a computer object in Active Directory, and the object
@@ -497,6 +535,7 @@ All under **FOG Configuration → FOG Settings**, in the category named.
 | `FOG_AGENT_UPDATE_MANIFEST_URL` | FOG Agent | empty | Where the server downloads the signed release manifest. Empty means `fogproject.org` |
 | `FOG_AGENT_INVENTORY_ENABLED` | FOG Agent | 1 | Whether agents collect and report facts at all |
 | `FOG_AGENT_WAKE_RELAY_ENABLED` | FOG Agent | 0 | Whether the server may ask an agent to wake a neighbour |
+| `FOG_AGENT_NAME_FROM_CLIENT` | FOG Agent | 0 | Whether FOG renames a host to the name its agent reports. See [[management/web/fog-agent#Let the machine own its name\|Let the machine own its name]] |
 | `FOG_SOFTWARE_DRIFT_INTERVAL` | FOG Agent | 21600 | Seconds between software re-checks when the set has not changed. Shown as *Re-check Interval* on the Software module's settings |
 | `FOG_SOFTWARE_CHOCO_BOOTSTRAP_URL` | FOG Agent | empty | Chocolatey install script for hosts with software assigned but no Chocolatey. Empty means never install it |
 | `FOG_SOFTWARE_CHOCO_NUPKG_URL` | FOG Agent | empty | A `.nupkg` the bootstrap script installs Chocolatey from, for hosts with no route to the community feed |
