@@ -89,7 +89,13 @@ the notes say.
 | <a id="request.method_not_allowed"></a>`request.method_not_allowed` | 405 | Method not allowed | The route exists, but not for this HTTP method. The `Allow` header lists the methods that work. |
 | <a id="request.refused"></a>`request.refused` | 406 on unversioned routes, 422 on `/api/v1` | The request was refused | The server understood the request and will not act on it, for example removing the last administrator. |
 | <a id="request.conflict"></a>`request.conflict` | 409 | Conflict | The request conflicts with the current state, for example a name that is already in use. |
+| <a id="request.precondition_failed"></a>`request.precondition_failed` | 412 | A precondition failed | The `If-Match` header of a PUT or a DELETE does not match the current `ETag` of the object. The response carries the current `ETag`. See [[1.6/kb/integrations/api-write-safety\|API Write Safety]]. |
 | <a id="request.too_large"></a>`request.too_large` | 413 | The request is too large | The body is larger than the server accepts. |
+| <a id="idempotency.key_invalid"></a>`idempotency.key_invalid` | 400 | The Idempotency-Key is not valid | The key is empty, is longer than 255 characters, or has a character that is not printable ASCII. |
+| <a id="idempotency.key_reused"></a>`idempotency.key_reused` | 422 | The Idempotency-Key was used for another request | The key was already used with a different method, path or body. |
+| <a id="idempotency.in_progress"></a>`idempotency.in_progress` | 409 | The first request with this key is still running | Wait for `Retry-After` seconds and send the same request again. |
+| <a id="rate_limit.exceeded"></a>`rate_limit.exceeded` | 429 | Too many requests | The token, the user or the IP address sent more requests than its limit in the current minute. `Retry-After` gives the seconds to wait. |
+| <a id="rate_limit.auth_failures"></a>`rate_limit.auth_failures` | 429 | Too many failed sign-ins | The IP address sent too many requests with a credential that failed. The server does not test the credential of a request it refuses for this reason. `Retry-After` gives the seconds to wait. |
 | <a id="auth.unauthenticated"></a>`auth.unauthenticated` | 401 | Authentication required | The request has no credential, or the credential is not complete. |
 | <a id="auth.token_invalid"></a>`auth.token_invalid` | 401 | The token is not valid | The token is unknown or malformed. |
 | <a id="auth.token_revoked"></a>`auth.token_revoked` | 401 | The token was revoked | The token existed and its owner or an administrator revoked it. |
@@ -105,6 +111,7 @@ the notes say.
 | <a id="server.database"></a>`server.database` | 500 | Internal error | The database refused or failed the operation. Use the request id to find the cause in the server log. |
 | <a id="server.not_implemented"></a>`server.not_implemented` | 501 | Not implemented | The server does not do what the request asks. |
 | <a id="server.unavailable"></a>`server.unavailable` | 503 | Service unavailable | The server cannot answer now, for example while it applies a schema update. |
+| <a id="server.busy"></a>`server.busy` | 503 | The server is busy | Another request holds the lock of this object for more than 5 seconds. `Retry-After` is 1. Send the request again. |
 
 ### Not found for a class
 

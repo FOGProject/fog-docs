@@ -1,0 +1,224 @@
+---
+title: API Write Safety
+aliases:
+    - API Write Safety
+    - API ETag
+    - API Idempotency-Key
+    - API Rate Limits
+description: ETag and If-Match, Idempotency-Key and rate limits of the FOG REST API, with the settings and the exemptions
+context_id: api-write-safety
+tags:
+    - 1_6-changes
+    - kb
+    - integrations
+    - api
+---
+
+# API write safety
+
+> [!note]
+> This page applies to FOG 1.6 and later.
+
+Three features make a write to the FOG REST API safe. Each one protects
+against a different failure.
+
+| Feature | Failure it prevents |
+|---|---|
+| `ETag` and `If-Match` | Two clients change one object, and the second overwrites the first without notice. |
+| `Idempotency-Key` | A client retries a create after a timeout, and the server creates the object twice. |
+| Rate limits | A client sends too many requests, or guesses a credential. |
+
+Every feature is off until the client asks for it, except the rate limits.
+The rate limits are on by default, and the defaults are above what a script or
+an integration sends.
+
+All of this works on the unversioned routes and on `/api/v1`. See
+[[1.6/kb/integrations/api-versioning|API Versioning]]. Every error is a problem
+document. See [[1.6/kb/integrations/api-problems|API Errors (Problem Documents)]].
+
+## ETag, If-None-Match and If-Match
+
+`GET /{class}/{id}` sends an `ETag` header. The tag is a hash of the stored
+fields of the object. It changes when any field changes.
+
+```
+$ curl -si -H "Authorization: Bearer $TOKEN" https://fog.example.com/fog/api/v1/os/1
+HTTP/1.1 200 OK
+ETag: "3f1c0a9b6d2e47f8a1b5c0d9e8f7a6b5"
+```
+
+### Read only when the object changed
+
+Send the tag back in `If-None-Match`. The server answers 304 with no body when
+the object has not changed.
+
+```
+$ curl -si -H "Authorization: Bearer $TOKEN" \
+    -H 'If-None-Match: "3f1c0a9b6d2e47f8a1b5c0d9e8f7a6b5"' \
+    https://fog.example.com/fog/api/v1/os/1
+HTTP/1.1 304 Not Modified
+ETag: "3f1c0a9b6d2e47f8a1b5c0d9e8f7a6b5"
+```
+
+`If-None-Match: *` and a list of tags work too.
+
+### Change only if nobody else did
+
+Send the tag in `If-Match` on a `PUT /{class}/{id}` or a `DELETE /{class}/{id}`.
+The change happens only if the tag still matches.
+
+```
+$ curl -si -X PUT -H "Authorization: Bearer $TOKEN" \
+    -H 'If-Match: "3f1c0a9b6d2e47f8a1b5c0d9e8f7a6b5"' \
+    -H 'Content-Type: application/json' \
+    -d '{"name":"Windows 11"}' \
+    https://fog.example.com/fog/api/v1/os/1
+HTTP/1.1 200 OK
+ETag: "9a8b7c6d5e4f30211e0d9c8b7a695847"
+```
+
+The answer carries the new `ETag`. Keep it for the next change.
+
+If another client changed the object first, the server answers 412 with the code
+[[1.6/kb/integrations/api-problems#request.precondition_failed|request.precondition_failed]].
+The answer carries the current `ETag`. Nothing changed. Read the object again,
+apply your change to the new state, and send it with the new tag.
+
+```
+HTTP/1.1 412 Precondition Failed
+ETag: "9a8b7c6d5e4f30211e0d9c8b7a695847"
+Content-Type: application/problem+json
+```
+
+Rules:
+
+- `If-Match` takes one tag, a list of tags, or `*`. `*` matches any object that
+  exists.
+- A weak tag (`W/"..."`) never matches `If-Match`.
+- With no `If-Match`, the request is unconditional, as before.
+- With `If-Match`, the server holds a lock on the object while it compares and
+  writes, so two requests with the same tag cannot both succeed. One gets 200
+  and the other gets 412.
+- If the lock is held for more than 5 seconds, the server answers 503 with the
+  code [[1.6/kb/integrations/api-problems#server.busy|server.busy]] and
+  `Retry-After: 1`. Send the request again.
+
+## Idempotency-Key
+
+A `POST /{class}` (create) and a `POST /{class}/{id}/task` (create a task) accept
+an `Idempotency-Key` header. Use a new random value for each operation, for
+example a UUID.
+
+```
+$ curl -si -X POST -H "Authorization: Bearer $TOKEN" \
+    -H 'Idempotency-Key: 6f1d2c0a-3b7e-4c55-9a10-0f2d8e7b4a31' \
+    -H 'Content-Type: application/json' \
+    -d '{"name":"lab-pc-01"}' \
+    https://fog.example.com/fog/api/v1/host
+```
+
+The server runs the first request with a key and stores the answer. A request
+with the same key and the same method, path and body gets the stored status and
+body. The replay carries `Idempotent-Replayed: true`. Nothing is created twice.
+
+### Retry rules
+
+| Situation | Answer |
+|---|---|
+| The key is new. | The request runs. |
+| The same key, the same request, the first one is done. | The stored answer, with `Idempotent-Replayed: true`. |
+| The same key, the first request is still running. | 409 [[1.6/kb/integrations/api-problems#idempotency.in_progress\|idempotency.in_progress]] with `Retry-After: 1`. Send it again. |
+| The same key, another method, path or body. | 422 [[1.6/kb/integrations/api-problems#idempotency.key_reused\|idempotency.key_reused]]. |
+| The key is empty, longer than 255 characters, or not printable ASCII. | 400 [[1.6/kb/integrations/api-problems#idempotency.key_invalid\|idempotency.key_invalid]]. |
+| The first request failed with a 5xx. | The server forgets the key. A retry runs again. |
+
+A 4xx answer is stored too, so a retry of a refused request gets the same
+refusal.
+
+- A key belongs to the user. Two users can use the same key without a clash.
+- The server keeps a key for 24 hours.
+- A request with no `Idempotency-Key` header runs as it always did.
+- If the server cannot read or write its key store, a request that carries a key
+  answers 503 [[1.6/kb/integrations/api-problems#server.unavailable|server.unavailable]].
+  It does not run the request without protection.
+
+## Rate limits
+
+The router counts requests in fixed windows. A request over a limit gets 429
+and `Retry-After`, the number of seconds to wait.
+
+| Limit | Counts | Default | Code |
+|---|---|---|---|
+| Per caller | Each request of a signed-in API token, or of a user who signs in with basic auth or the fog-api-token and fog-user-token headers. | 1200 each minute | [[1.6/kb/integrations/api-problems#rate_limit.exceeded\|rate_limit.exceeded]] |
+| Per IP, no sign-in | Each request to a route that needs no sign-in, such as `system/status`. | 300 each minute | [[1.6/kb/integrations/api-problems#rate_limit.exceeded\|rate_limit.exceeded]] |
+| Failed sign-ins per IP | Each request whose credential fails with a 401, and each request with no credential. | 20 each 300 seconds | [[1.6/kb/integrations/api-problems#rate_limit.auth_failures\|rate_limit.auth_failures]] |
+
+The IP address is the address that connects to the server. The server never
+reads `X-Forwarded-For`, because a client can write it.
+
+A limited response carries two headers, on a success too, so a client can slow
+down before it is refused. They follow the IETF RateLimit header fields draft.
+
+```
+RateLimit-Policy: "principal";q=1200;w=60
+RateLimit: "principal";r=1187;t=23
+```
+
+`q` is the quota, `w` is the window in seconds, `r` is what is left, and `t` is
+the seconds until the window ends. The policy name is `principal`, `anonymous`
+or `auth-failures`.
+
+### The failed sign-in limit refuses first
+
+The server checks the failed sign-in count of the IP before it tests any
+credential. When the IP is at the limit, the server answers 429 and tests
+nothing. A correct credential from that IP also gets 429, until the window
+ends. This stops a guessing script from learning which guess was right.
+The limit can only refuse a request earlier. It never lets a request skip a
+credential test and never changes who is allowed.
+
+### Settings
+
+Under FOG Configuration → FOG Settings → API System:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `FOG_API_RATE_LIMIT_ENABLED` | on | The switch for all three limits. |
+| `FOG_API_RATE_LIMIT_PER_MINUTE` | 1200 | Requests each minute for one token or user. 0 turns this limit off. |
+| `FOG_API_RATE_LIMIT_ANON_PER_MINUTE` | 300 | Requests each minute for one IP on a route that needs no sign-in. 0 turns this limit off. |
+| `FOG_API_AUTH_FAIL_LIMIT` | 20 | Failed sign-ins from one IP in a window. 0 turns this limit off. |
+| `FOG_API_AUTH_FAIL_WINDOW` | 300 | Seconds in the failed sign-in window. |
+
+A value that is not a number reads as its default.
+
+### What is never limited
+
+| Traffic | Why |
+|---|---|
+| `/agent/v1/*` | The fog-agent on each host. It is machine traffic at fleet scale: 10,000 agents that poll every 60 seconds send about 167 requests each second. It has no API token to count. |
+| A browser with a session cookie | A person in the web interface, which the CSRF check already protects. |
+| Storage nodes, FOS, the legacy FOG client and the FOG services | They do not use the REST router. They use their own scripts and the database. |
+
+A path that only contains `agent/v1/` is a REST route and is counted.
+
+### Failure of the limiter
+
+If the settings or the `apiRateLimits` table cannot be read, no limit applies
+and the server writes one line to the error log for the request. A broken
+limiter does not take the API down. A server that has not yet run the
+schema update has no limit.
+
+### Fleet sizing
+
+The defaults assume 10,000 hosts, 50 storage nodes and 50 administrators. A
+script that sends 20 requests each second is exactly at the 1200 default. If an
+integration sends more, raise `FOG_API_RATE_LIMIT_PER_MINUTE` or set it to 0.
+A monitor that probes `system/status` once a minute is far below the 300 limit.
+Many probes from one IP, for example many monitors behind one proxy, share the
+anonymous limit of that IP.
+
+## List order
+
+A list now always ends its order with the primary key. Objects that tie on the
+sort field come back in the same order on every page, so paging with `limit` and
+`offset` does not repeat or skip an object.
