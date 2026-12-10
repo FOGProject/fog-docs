@@ -62,6 +62,7 @@ or github issues to report the problem and get help.
 - [[alpine-install-fails-token-get-all|Alpine Install Fails With "Call to undefined function FOG\Items\token_get_all()"]] — fixed in FOG 1.7.0
 - [[ipxe-rebuild-missing-build-tools|iPXE Rebuild Fails: "could not find isolinux.bin" or "aarch64-linux-gnu-gcc: command not found"]] — fixed in FOG 1.7.0
 - [[installer-remi-gpg-key-import-read-failed|Installer Stops at "Adjusting repository ... Failed!" — RPM-GPG-KEY-remi: import read failed]] — fixed in FOG 1.7.0
+- [[installer-genrsa-cannot-open-webleaf-key|Installer Stops at "genrsa: Can't open .webLeaf.key for writing, No such file or directory"]] — fixed in FOG 1.7.0
 - [[import-does-nothing-for-a-non-csv-file|Import Does Nothing for a File That Is Not CSV or JSON]] — fixed in FOG 1.7.0
 - [[export-import-missing-in-non-english-ui|Export and Import Menu Entries Missing When the UI Language Is Not English]] — fixed in FOG 1.7.0
 - [[network-pages-dhcp-engine-unknown|Network Pages Show "FOG does not know the DHCP engine of this server."]] — fixed in FOG 1.7.0
