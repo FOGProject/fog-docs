@@ -157,7 +157,7 @@ which of those FOG may remove. See
 
 #### Caching the installer on the FOG server
 
->[!info] Applies to FOG 1.6 and later
+>[!info] Applies to FOG 1.7 and later
 >The host side needs FOG Agent 0.1.31 or later. An older agent ignores the
 >cache and installs from the internet, as before.
 

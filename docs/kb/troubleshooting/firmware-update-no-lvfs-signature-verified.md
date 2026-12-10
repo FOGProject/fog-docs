@@ -13,7 +13,7 @@ tags:
 
 # Firmware Update Refused - No LVFS Signature Verified
 
->[!info] Applies to FOG 1.6 and later
+>[!info] Applies to FOG 1.7 and later
 
 ## Symptom
 

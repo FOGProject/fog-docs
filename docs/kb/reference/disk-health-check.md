@@ -18,7 +18,7 @@ tags:
 # Disk Health Check Before Deploy
 
 >[!info]
->Applies to FOG 1.6 and later, with a FOS release that includes the check. An
+>Applies to FOG 1.7 and later, with a FOS release that includes the check. An
 >older FOS ignores the setting and deploys as before.
 
 FOS can read the SMART health status of the target disk before a deploy writes

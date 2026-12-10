@@ -18,7 +18,7 @@ tags:
 # FOS Secrets
 
 > [!note]
-> This page applies to FOG 1.6 and later.
+> This page applies to FOG 1.7 and later.
 
 > [!warning] Set FOG_HOSTKEY_ALLOWED_SOURCES first
 > FOS sends no secrets until **FOG Settings → FOG_HOSTKEY_ALLOWED_SOURCES**

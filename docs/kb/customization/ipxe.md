@@ -31,7 +31,7 @@ And use a resolution of 800x600.
 
 ## Submenus
 
->[!info] Applies to FOG 1.6 and later.
+>[!info] Applies to FOG 1.7 and later.
 
 A submenu is a menu item that holds other menu items. A submenu can hold
 another submenu, to any depth.
@@ -110,7 +110,7 @@ Submenus that you wrote by hand in an item's **Parameters** keep working.
 
 ## Menu passwords
 
->[!info] Applies to FOG 1.6 and later.
+>[!info] Applies to FOG 1.7 and later.
 
 A menu item or a submenu can have a password. The technician types the
 password at the boot menu before the item runs or the submenu opens.
@@ -250,7 +250,7 @@ address, so FOG sees the NAT address.
 
 ## Checking a menu item's labels
 
->[!info] Applies to FOG 1.6 and later.
+>[!info] Applies to FOG 1.7 and later.
 
 When you save a menu item in **iPXE Management**, FOG reads its
 **Parameters** as an iPXE script and checks its labels and `goto` lines.
@@ -285,7 +285,7 @@ The check does not find other iPXE syntax errors.
 
 ### The Parameters editor
 
->[!info] Applies to FOG 1.6 and later.
+>[!info] Applies to FOG 1.7 and later.
 
 The **Parameters** field is a script editor with line numbers. It is on the
 edit page, the create page, and the create window of the menu item list.
@@ -383,7 +383,7 @@ Only a user who may edit menu passwords sees this warning and this box.
 
 ## Exporting the boot menu
 
->[!info] Applies to FOG 1.6 and later.
+>[!info] Applies to FOG 1.7 and later.
 
 **iPXE Management → Export iPXE Menu Items** lists every menu item. Use it
 to keep a backup before a large change, or to copy the menu to another FOG
@@ -403,7 +403,7 @@ The file name is `ipxe-menu-items-<date>.csv` or `.json`.
 
 ## Importing the boot menu
 
->[!info] Applies to FOG 1.6 and later.
+>[!info] Applies to FOG 1.7 and later.
 
 **iPXE Management → Import iPXE Menu Items** reads a file that **Export iPXE
 Menu Items** wrote, CSV or JSON. A CSV file must have its header row.

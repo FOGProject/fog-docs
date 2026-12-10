@@ -103,7 +103,7 @@ described per class below.
 
 ## JSON files
 
->[!info] Applies to FOG 1.6 and later.
+>[!info] Applies to FOG 1.7 and later.
 
 Every page with **Export** and **Import** also reads and writes JSON. A JSON
 file holds the same columns and the same values as the CSV. Only the wrapper
@@ -153,7 +153,7 @@ a CSV or JSON type from the browser. Any other file stops with
 
 ## Through the API
 
->[!info] Applies to FOG 1.6 and later.
+>[!info] Applies to FOG 1.7 and later.
 
 A script can export and import through the REST API, with the same rules as
 the pages. [[1.6/kb/integrations/api#authentication|API authentication]]

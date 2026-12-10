@@ -217,7 +217,7 @@ themselves are on the Reservations page. See [[management/web/network#Reservatio
 
 ### Leases from another DHCP server
 
->[!info] Applies to FOG 1.6 and later
+>[!info] Applies to FOG 1.7 and later
 
 A site can get its addresses from a DHCP server that FOG did not set up, for
 example Windows Server DHCP. A script on that server sends its leases to FOG.

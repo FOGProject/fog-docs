@@ -15,7 +15,7 @@ tags:
 # Post-download Scripts Editor
 
 > [!note]
-> This page applies to FOG 1.6 and later.
+> This page applies to FOG 1.7 and later.
 
 The **Post-download Scripts** menu shows the scripts that FOS runs as root on
 a host. It has two tabs:

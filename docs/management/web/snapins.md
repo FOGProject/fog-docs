@@ -148,8 +148,8 @@ The optional **Template** drop-down on the create form is a convenience only: pi
 
 ## Return Codes
 
->[!info] FOG 1.6 and later
->The **Return Codes** table and the `reboot_rerun` class apply to FOG 1.6 and
+>[!info] Applies to FOG 1.7 and later
+>The **Return Codes** table and the `reboot_rerun` class apply to FOG 1.7 and
 >later. The **Max reboot re-runs** field needs schema 493 or later. The
 >`reboot_rerun` class needs a FOG 1.6 server with schema 492 or
 >later, and fog-agent 0.1.38 or later.

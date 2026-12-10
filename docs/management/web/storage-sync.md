@@ -16,7 +16,7 @@ tags:
 # Storage Sync
 
 > [!note]
-> This page applies to FOG 1.6 and later.
+> This page applies to FOG 1.7 and later.
 
 **Storage Sync** copies a folder from one storage group to other storage
 groups, and to the storage nodes in each group. It does not copy the FOS
@@ -147,7 +147,7 @@ groups share one set of scripts.
 ## What a sync item copies
 
 > [!note]
-> This section applies to FOG 1.6 and later.
+> This section applies to FOG 1.7 and later.
 
 A sync item copies every regular file in its folder. This includes hidden
 files. A hidden file is a file with a name that starts with a dot.

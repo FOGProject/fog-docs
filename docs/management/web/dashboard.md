@@ -25,7 +25,7 @@ tags:
 
 ## Certificate expiry warning
 
->[!info] FOG 1.6 and later
+>[!info] Applies to FOG 1.7 and later
 
 The dashboard warns you before the server's HTTPS certificate expires:
 

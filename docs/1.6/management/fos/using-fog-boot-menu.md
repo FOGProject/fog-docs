@@ -374,7 +374,7 @@ Use this page to set the order of all the items at one time.
 
 Saving numbers the items 1, 2, 3 in the order shown. Items that had the same number get different numbers. Items that had a blank number get a number too.
 
->[!info] Applies to FOG 1.6 and later.
+>[!info] Applies to FOG 1.7 and later.
 
 The page shows the menu as a tree. A submenu has a folder icon, and the items in it are indented under it. See [[kb/customization/ipxe#Submenus|Submenus]].
 
