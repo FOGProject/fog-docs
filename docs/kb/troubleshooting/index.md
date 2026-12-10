@@ -17,6 +17,7 @@ or github issues to report the problem and get help.
 
 - [[troubleshoot-tftp|Troubleshooting TFTP]]
 - [[fog-agent-troubleshooting|Troubleshooting the FOG Agent]] — FOG 1.6 and later
+- [[fog-agent-host-shows-offline|FOG Agent Host Shows Offline While the Agent Checks In]] — fixed in FOG 1.7.0
 - [[troubleshoot-ftp|Troubleshooting FTP]]
 - [[sector-size-mismatch|Deploy Refused — Sector Size Mismatch]]
 - [[storage-node-certificate-name-refused|Storage Node Certificate Refused — Name Outside the Web CA]]
