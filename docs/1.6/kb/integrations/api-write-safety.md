@@ -88,7 +88,7 @@ ETag: "9a8b7c6d5e4f30211e0d9c8b7a695847"
 The answer carries the new `ETag`. Keep it for the next change.
 
 If another client changed the object first, the server answers 412 with the code
-[[1.6/kb/integrations/api-problems#request.precondition_failed|request.precondition_failed]].
+[[1.6/kb/integrations/api-problems|`request.precondition_failed`]].
 The answer carries the current `ETag`. Nothing changed. Read the object again,
 apply your change to the new state, and send it with the new tag.
 
@@ -108,7 +108,7 @@ Rules:
   writes, so two requests with the same tag cannot both succeed. One gets 200
   and the other gets 412.
 - If the lock is held for more than 5 seconds, the server answers 503 with the
-  code [[1.6/kb/integrations/api-problems#server.busy|server.busy]] and
+  code [[1.6/kb/integrations/api-problems|`server.busy`]] and
   `Retry-After: 1`. Send the request again.
 
 ## Idempotency-Key
@@ -135,9 +135,9 @@ body. The replay carries `Idempotent-Replayed: true`. Nothing is created twice.
 |---|---|
 | The key is new. | The request runs. |
 | The same key, the same request, the first one is done. | The stored answer, with `Idempotent-Replayed: true`. |
-| The same key, the first request is still running. | 409 [[1.6/kb/integrations/api-problems#idempotency.in_progress\|idempotency.in_progress]] with `Retry-After: 1`. Send it again. |
-| The same key, another method, path or body. | 422 [[1.6/kb/integrations/api-problems#idempotency.key_reused\|idempotency.key_reused]]. |
-| The key is empty, longer than 255 characters, or not printable ASCII. | 400 [[1.6/kb/integrations/api-problems#idempotency.key_invalid\|idempotency.key_invalid]]. |
+| The same key, the first request is still running. | 409 [[1.6/kb/integrations/api-problems\|`idempotency.in_progress`]] with `Retry-After: 1`. Send it again. |
+| The same key, another method, path or body. | 422 [[1.6/kb/integrations/api-problems\|`idempotency.key_reused`]]. |
+| The key is empty, longer than 255 characters, or not printable ASCII. | 400 [[1.6/kb/integrations/api-problems\|`idempotency.key_invalid`]]. |
 | The first request failed with a 5xx. | The server forgets the key. A retry runs again. |
 
 A 4xx answer is stored too, so a retry of a refused request gets the same
@@ -147,7 +147,7 @@ refusal.
 - The server keeps a key for 24 hours.
 - A request with no `Idempotency-Key` header runs as it always did.
 - If the server cannot read or write its key store, a request that carries a key
-  answers 503 [[1.6/kb/integrations/api-problems#server.unavailable|server.unavailable]].
+  answers 503 [[1.6/kb/integrations/api-problems|`server.unavailable`]].
   It does not run the request without protection.
 
 ## Rate limits
@@ -157,9 +157,9 @@ and `Retry-After`, the number of seconds to wait.
 
 | Limit | Counts | Default | Code |
 |---|---|---|---|
-| Per caller | Each request of a signed-in API token, or of a user who signs in with basic auth or the fog-api-token and fog-user-token headers. | 1200 each minute | [[1.6/kb/integrations/api-problems#rate_limit.exceeded\|rate_limit.exceeded]] |
-| Per IP, no sign-in | Each request to a route that needs no sign-in, such as `system/status`. | 300 each minute | [[1.6/kb/integrations/api-problems#rate_limit.exceeded\|rate_limit.exceeded]] |
-| Failed sign-ins per IP | Each request that presents a credential and gets a 401: a bad token, a bad password. A request with no credential at all also gets a 401, but it is not counted. | 20 each 300 seconds | [[1.6/kb/integrations/api-problems#rate_limit.auth_failures\|rate_limit.auth_failures]] |
+| Per caller | Each request of a signed-in API token, or of a user who signs in with basic auth or the fog-api-token and fog-user-token headers. | 1200 each minute | [[1.6/kb/integrations/api-problems\|`rate_limit.exceeded`]] |
+| Per IP, no sign-in | Each request to a route that needs no sign-in, such as `system/status`. | 300 each minute | [[1.6/kb/integrations/api-problems\|`rate_limit.exceeded`]] |
+| Failed sign-ins per IP | Each request that presents a credential and gets a 401: a bad token, a bad password. A request with no credential at all also gets a 401, but it is not counted. An `Authorization: Bearer` header with no token after it counts as no credential. | 20 each 300 seconds | [[1.6/kb/integrations/api-problems\|`rate_limit.auth_failures`]] |
 
 The IP address is the address that connects to the server. The server never
 reads `X-Forwarded-For`, because a client can write it.
