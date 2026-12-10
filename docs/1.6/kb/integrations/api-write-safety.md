@@ -159,7 +159,7 @@ and `Retry-After`, the number of seconds to wait.
 |---|---|---|---|
 | Per caller | Each request of a signed-in API token, or of a user who signs in with basic auth or the fog-api-token and fog-user-token headers. | 1200 each minute | [[1.6/kb/integrations/api-problems\|`rate_limit.exceeded`]] |
 | Per IP, no sign-in | Each request to a route that needs no sign-in, such as `system/status`. | 300 each minute | [[1.6/kb/integrations/api-problems\|`rate_limit.exceeded`]] |
-| Failed sign-ins per IP | Each request that presents a credential and gets a 401: a bad token, a bad password. A request with no credential at all also gets a 401, but it is not counted. An `Authorization: Bearer` header with no token after it counts as no credential. | 20 each 300 seconds | [[1.6/kb/integrations/api-problems\|`rate_limit.auth_failures`]] |
+| Failed sign-ins per IP and credential | Each request that presents a credential and gets a 401: a bad token, a bad password. The count is for one IP address and one presented credential or user name. A request with no credential at all also gets a 401, but it is not counted. An `Authorization: Bearer` header with no token after it counts as no credential. | 20 each 300 seconds | [[1.6/kb/integrations/api-problems\|`rate_limit.auth_failures`]] |
 
 The IP address is the address that connects to the server. The server never
 reads `X-Forwarded-For`, because a client can write it.
@@ -178,10 +178,26 @@ or `auth-failures`.
 
 ### The failed sign-in limit refuses first
 
-The server checks the failed sign-in count of the IP before it tests any
-credential. When the IP is at the limit, the server answers 429 and tests
-nothing. A correct credential from that IP also gets 429, until the window
-ends. This stops a guessing script from learning which guess was right.
+The server counts failed sign-ins for each IP address and each presented
+identity together. The identity is the Bearer token, the `fog-user-token`
+header, the basic-auth user name or the `fog-api-token` header, in that order.
+The first one present is the identity. The server reads it from the request
+headers and stores only a hash of it. A basic-auth user name counts without
+regard to case, because FOG finds the account the same way.
+
+The server checks that count before it tests any credential. When the IP
+address and identity are at the limit, the server answers 429 and tests
+nothing. A correct credential of the same identity from that IP also gets 429,
+until the window ends. This stops a guessing script from learning which guess
+was right. Guessing the password of one user is capped at the limit for each
+IP address. A caller that tries many user names gets the limit for each name.
+
+A different identity behind the same IP address is not refused. Example: many
+scripts reach the server through one reverse proxy, so all have the same IP
+address. One script has a stale token and fails 20 times. That script gets 429.
+The other scripts, with their own valid tokens, keep working. A request that
+presents no credential has no identity, and the server counts nothing for it.
+
 The limit can only refuse a request earlier. It never lets a request skip a
 credential test and never changes who is allowed.
 
@@ -194,7 +210,7 @@ Under FOG Configuration → FOG Settings → API System:
 | `FOG_API_RATE_LIMIT_ENABLED` | on | The switch for all three limits. |
 | `FOG_API_RATE_LIMIT_PER_MINUTE` | 1200 | Requests each minute for one token or user. 0 turns this limit off. |
 | `FOG_API_RATE_LIMIT_ANON_PER_MINUTE` | 300 | Requests each minute for one IP on a route that needs no sign-in. 0 turns this limit off. |
-| `FOG_API_AUTH_FAIL_LIMIT` | 20 | Failed sign-ins from one IP in a window. `FOG_API_AUTH_FAIL_LIMIT=0` disables the failed sign-in limit; the window is at least 1 second. |
+| `FOG_API_AUTH_FAIL_LIMIT` | 20 | Failed sign-ins from one IP with one credential or user name in a window. `FOG_API_AUTH_FAIL_LIMIT=0` disables the failed sign-in limit; the window is at least 1 second. |
 | `FOG_API_AUTH_FAIL_WINDOW` | 300 | Seconds in the failed sign-in window. The window is at least 1 second. A 0 here does not disable the limit: use `FOG_API_AUTH_FAIL_LIMIT=0`. |
 | `FOG_API_ETAG_KEY` | generated | The key of the ETags (see above). Do not edit. |
 

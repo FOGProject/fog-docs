@@ -95,7 +95,7 @@ the notes say.
 | <a id="idempotency.key_reused"></a>`idempotency.key_reused` | 422 | The Idempotency-Key was used for another request | The key was already used with a different method, path or body. |
 | <a id="idempotency.in_progress"></a>`idempotency.in_progress` | 409 | The first request with this key is still running | Wait for `Retry-After` seconds and send the same request again. |
 | <a id="rate_limit.exceeded"></a>`rate_limit.exceeded` | 429 | Too many requests | The token, the user or the IP address sent more requests than its limit in the current minute. `Retry-After` gives the seconds to wait. |
-| <a id="rate_limit.auth_failures"></a>`rate_limit.auth_failures` | 429 | Too many failed sign-ins | The IP address sent too many requests with a credential that failed. The server does not test the credential of a request it refuses for this reason. `Retry-After` gives the seconds to wait. |
+| <a id="rate_limit.auth_failures"></a>`rate_limit.auth_failures` | 429 | Too many failed sign-ins | The IP address sent too many requests with the same credential or user name, and it failed each time. The server does not test the credential of a request it refuses for this reason. `Retry-After` gives the seconds to wait. |
 | <a id="auth.unauthenticated"></a>`auth.unauthenticated` | 401 | Authentication required | The request has no credential, or the credential is not complete. |
 | <a id="auth.token_invalid"></a>`auth.token_invalid` | 401 | The token is not valid | The token is unknown or malformed. |
 | <a id="auth.token_revoked"></a>`auth.token_revoked` | 401 | The token was revoked | The token existed and its owner or an administrator revoked it. |
