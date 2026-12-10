@@ -159,7 +159,7 @@ and `Retry-After`, the number of seconds to wait.
 |---|---|---|---|
 | Per caller | Each request of a signed-in API token, or of a user who signs in with basic auth or the fog-api-token and fog-user-token headers. | 1200 each minute | [[1.6/kb/integrations/api-problems\|`rate_limit.exceeded`]] |
 | Per IP, no sign-in | Each request to a route that needs no sign-in, such as `system/status`. | 300 each minute | [[1.6/kb/integrations/api-problems\|`rate_limit.exceeded`]] |
-| Failed sign-ins per IP and credential | Each request that presents a credential and gets a 401: a bad token, a bad password. The count is for one IP address and one presented credential or user name. A request with no credential at all also gets a 401, but it is not counted. An `Authorization: Bearer` header with no token after it counts as no credential. | 20 each 300 seconds | [[1.6/kb/integrations/api-problems\|`rate_limit.auth_failures`]] |
+| Failed sign-ins per IP and credential | Each request that presents a credential and gets a 401: a bad token, a bad password. The count is for one IP address and one presented credential or user name, and a password counts for the user name. A request with no credential at all also gets a 401, but it is not counted. An `Authorization: Bearer` header with no token after it counts as no credential. | 20 each 300 seconds | [[1.6/kb/integrations/api-problems\|`rate_limit.auth_failures`]] |
 
 The IP address is the address that connects to the server. The server never
 reads `X-Forwarded-For`, because a client can write it.
@@ -178,26 +178,35 @@ or `auth-failures`.
 
 ### The failed sign-in limit refuses first
 
-The server counts failed sign-ins for each IP address and each presented
-identity together. The identity is the Bearer token, the `fog-user-token`
-header, the basic-auth user name or the `fog-api-token` header, in that order.
-The first one present is the identity. The server reads it from the request
-headers and stores only a hash of it. For basic auth the limit counts for each
-account, not for each spelling of the user name: `admin`, `Admin` and `admin `
-are one account and share one count.
+The server counts failed sign-ins for each IP address and each credential that
+the request presents. A request presents one credential (a Bearer token) or up
+to three (the `fog-api-token` header, the `fog-user-token` header and a basic
+auth user name). Each credential that fails is counted in its own count. The
+server reads the credentials from the request headers, looks up nothing in the
+database, and stores only a hash of each one. For basic auth the count is for
+the user name, whatever other headers the request carries. The server ignores
+trailing spaces and case in the name, so `admin`, `Admin` and `admin ` share
+one count. It also ignores accents when the PHP `intl` extension is installed.
 
-The server checks that count before it tests any credential. When the IP
-address and identity are at the limit, the server answers 429 and tests
-nothing. A correct credential of the same identity from that IP also gets 429,
-until the window ends. This stops a guessing script from learning which guess
-was right. Guessing the password of one user is capped at the limit for each
-IP address. A caller that tries many user names gets the limit for each name.
+The server checks the counts before it tests any credential. When the IP
+address and any one credential of the request are at the limit, the server
+answers 429 and tests nothing. The answer depends only on the counts. It does
+not show whether a user name exists. A correct credential that comes with a
+user name at the limit also gets 429, until the window ends. This stops a
+guessing script from learning which guess was right.
 
-A different identity behind the same IP address is not refused. Example: many
-scripts reach the server through one reverse proxy, so all have the same IP
-address. One script has a stale token and fails 20 times. That script gets 429.
-The other scripts, with their own valid tokens, keep working. A request that
-presents no credential has no identity, and the server counts nothing for it.
+The limit caps password guesses for each IP address and each user name. It does
+not cap token guesses one by one, because each wrong token has its own count.
+This is safe: a Bearer token and a user token are 512-bit random values, so
+guessing one is impractical. The `fog-api-token` is one value for the server.
+It does not sign in anyone alone: a request must also carry a user token or a
+basic-auth password.
+
+A script with a bad credential does not block other scripts at the same IP
+address. Example: many scripts reach the server through one reverse proxy, so
+all have the same IP address. One script has a stale token and fails 20 times.
+That script gets 429. The other scripts, with their own valid tokens, keep
+working. A request that presents no credential counts nothing.
 
 The limit can only refuse a request earlier. It never lets a request skip a
 credential test and never changes who is allowed.
