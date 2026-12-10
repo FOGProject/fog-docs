@@ -79,10 +79,20 @@ These other lines can also show. They are not in the `The ... scripts` form:
 - **HTTP 413, or "over a cap".** Remove files from the set. Keep at most 1000
   files, 16 MiB for each file and 64 MiB in total. Look under
   `/opt/fog/fos-scripts/<id>/`.
-- **"differs from the listing".** A file in the store changed while FOS read it,
-  or a proxy changed the answer. Restart the task. If it repeats, check the
-  files under `/opt/fog/fos-scripts/<id>/` and any proxy between FOS and the
-  FOG server.
+- **"differs from the listing" on every task, FOG 1.7.0.** FOG 1.7.0 itself
+  changes a script on the way out when the script holds two whitespace
+  characters in a row: a blank line, an indented line, a space at the end of a
+  line, or two spaces. So the SHA-256 never matches, and
+  every task that runs that script stops. A script without those passes.
+  This is fixed on `dev-branch` now
+  (FOGProject/fogproject#2670), and in stable with the next release. To get
+  the fix, update the FOG server to `dev-branch`. Do not edit the scripts to
+  work around it: the change joins lines, so a reformatted script can still
+  break.
+- **"differs from the listing", now and then.** A file in the store changed
+  while FOS read it, or a proxy changed the answer. Restart the task. If it
+  repeats, check the files under `/opt/fog/fos-scripts/<id>/` and any proxy
+  between FOS and the FOG server.
 - **"curl exit N", "could not fetch", "did not parse".** Check that the web
   server of the FOG server runs, and that
   `https://<fog server>/fog/service/fosscripts.php` answers.
