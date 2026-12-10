@@ -5,6 +5,7 @@ aliases:
     - Storage Node Management
 context_id: storage-node
 tags:
+    - 1_7-changes
     - storage
     - storage-node
     - management

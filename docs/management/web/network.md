@@ -19,6 +19,7 @@ description: The Network menu in the web UI, with the Overview, Services, DHCP L
 context_id: network-menu
 tags:
     - 1_6-changes
+    - 1_7-changes
     - management
     - web-management
     - web-ui

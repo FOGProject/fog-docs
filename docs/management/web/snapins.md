@@ -5,6 +5,7 @@ aliases:
 description: index page for snapins
 context_id: snapins
 tags:
+    - 1_7-changes
     - in-progress
     - management
     - web-management

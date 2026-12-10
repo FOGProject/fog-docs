@@ -152,6 +152,8 @@ plugins:
           target: 1.5/index
         - text: FOG 1.6
           target: 1.6/index
+        - text: FOG 1.7
+          target: 1.7/index
         - text: Tags
           target: tags/index
     layout:
@@ -177,7 +179,7 @@ plugins:
         (node) => {
           if (node.slugSegment === "tags") return false
           if (node.slugSegments.length === 1) {
-            if (node.slugSegment === "1.5" || node.slugSegment === "1.6") return false
+            if (node.slugSegment === "1.5" || node.slugSegment === "1.6" || node.slugSegment === "1.7") return false
           }
           return true
         }
@@ -193,7 +195,7 @@ plugins:
       # See VERSIONING.md for the check that compares them.
       sortFn: |
         (a, b) => {
-          const topOrder = ["installation", "management", "kb", "development", "1.5", "1.6"]
+          const topOrder = ["installation", "management", "kb", "development", "1.5", "1.6", "1.7"]
           const rank = (n) => {
             const idx = topOrder.indexOf(n.slugSegment)
             return idx === -1 ? topOrder.length : idx

@@ -6,6 +6,7 @@ aliases:
 description: What to do when the replicator log says "Not syncing snapin" or that a value in the lftp command has a control character
 context_id: replication-refused
 tags:
+    - 1_7-changes
     - troubleshooting
     - snapins
     - images

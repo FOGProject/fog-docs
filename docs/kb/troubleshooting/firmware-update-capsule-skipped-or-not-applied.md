@@ -7,6 +7,7 @@ description: 'The Firmware Update task prints "skipped:" for a BIOS or UEFI caps
 context_id: firmware-update-capsule-skipped-or-not-applied
 tags:
     - 1_6-changes
+    - 1_7-changes
     - troubleshooting
     - fos
     - firmware

@@ -116,7 +116,9 @@ it cannot be justified to a reader. List it in `docs/1.5/index.md` under
 
 FOG 1.7.0 shipped on top of 1.6. The split in this repo is still 1.5 against
 the rest. `docs/1.6/` means the 1.6 line and later. Do not rename it, do not
-add a `docs/1.7/` tree, and do not change a `context_id`.
+add a forked `docs/1.7/` tree, and do not change a `context_id`. The 1.7
+landing page lives at `docs/1.7/index.md` and lists the 1.7-callout pages. The
+`1_7-changes` tag marks them.
 
 A feature that first shipped in FOG 1.7.0 stays on its 1.6-line page, or at
 its unversioned path. It takes the callout `>[!info] Applies to FOG 1.7 and

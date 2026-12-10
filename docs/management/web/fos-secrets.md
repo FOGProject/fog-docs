@@ -7,6 +7,7 @@ aliases:
 description: Save a password or a key on the FOG server, and read it from a post-init or post-download script as a $FOGSECRET_ variable
 context_id: fos-secrets
 tags:
+    - 1_7-changes
     - post-download
     - post-init
     - security

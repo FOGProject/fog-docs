@@ -7,6 +7,7 @@ aliases:
 description: What the network must provide for a client to boot FOG over IPv6, and what the FOG installer does for IPv6
 context_id: ipv6-network-boot
 tags:
+    - 1_7-changes
     - how-to
     - pxe
     - ipxe

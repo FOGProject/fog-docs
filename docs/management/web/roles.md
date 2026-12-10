@@ -9,6 +9,7 @@ description: How FOG 1.6 role-based permissions work and how to manage them
 context_id: roles
 tags:
     - 1_6-changes
+    - 1_7-changes
     - management
     - users
     - roles

@@ -8,6 +8,7 @@ description: How FOG multicast sessions work, how clients join them, how to conf
 context_id: multicast
 tags:
     - 1_6-changes
+    - 1_7-changes
     - management
     - web-management
     - web-ui

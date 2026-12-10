@@ -7,6 +7,7 @@ aliases:
 description: Every option the FOG installer accepts, what it changes, and which ones are remembered in .fogsettings
 context_id: command-line-options
 tags:
+    - 1_7-changes
     - installation
     - fog-server
     - configuration

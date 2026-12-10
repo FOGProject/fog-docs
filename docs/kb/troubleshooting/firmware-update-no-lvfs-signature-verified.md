@@ -6,6 +6,7 @@ description: The Firmware Update task prints "No firmware updates - no LVFS sign
 context_id: firmware-update-no-lvfs-signature-verified
 tags:
     - 1_6-changes
+    - 1_7-changes
     - troubleshooting
     - fos
     - firmware

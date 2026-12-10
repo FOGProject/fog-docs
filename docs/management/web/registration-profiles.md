@@ -8,6 +8,7 @@ description: Named quick registration settings. Each profile has its own host na
 context_id: registration-profiles
 tags:
     - 1_6-changes
+    - 1_7-changes
     - management
     - web-management
     - quick-registration

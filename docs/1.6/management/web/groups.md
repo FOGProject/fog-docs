@@ -8,6 +8,7 @@ description: "How FOG 1.6 groups work: a group owns its snapins, printers, modul
 context_id: groups
 tags:
     - 1_6-changes
+    - 1_7-changes
     - management
     - web-management
     - web-ui

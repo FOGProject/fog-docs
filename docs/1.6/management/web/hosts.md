@@ -5,6 +5,7 @@ aliases:
 description: index page for hosts
 context_id: hosts
 tags:
+    - 1_7-changes
     - in-progress
     - management
     - hosts

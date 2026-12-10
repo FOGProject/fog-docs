@@ -6,6 +6,7 @@ aliases:
   - Web UI Dashboard
   - Dashboard
 tags:
+  - 1_7-changes
   - dashboard
   - management
   - web-management

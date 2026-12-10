@@ -5,6 +5,7 @@ aliases:
 description: index page for ipxe
 context_id: ipxe
 tags:
+    - 1_7-changes
     - in-progress
     - convert-Wiki2MD
 ---

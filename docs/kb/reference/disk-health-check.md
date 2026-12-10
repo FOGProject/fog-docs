@@ -8,6 +8,7 @@ aliases:
 description: How FOS checks the SMART health of the target disk before a deploy, what the Off, Warn and Block settings do, how FOG records disk health on every deploy and capture, the Disk Diagnostics task, and why some disks show Unknown
 context_id: disk-health-check
 tags:
+    - 1_7-changes
     - imaging
     - disks
     - smart

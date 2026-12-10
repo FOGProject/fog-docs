@@ -6,6 +6,7 @@ aliases:
 description: Documentation on the configuration settings in the web ui
 context_id: config
 tags:
+    - 1_7-changes
     - in-progress
     - management
     - web-management

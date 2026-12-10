@@ -5,6 +5,7 @@ aliases:
 description: index page for images
 context_id: images
 tags:
+    - 1_7-changes
     - in-progress
     - management
     - web-management

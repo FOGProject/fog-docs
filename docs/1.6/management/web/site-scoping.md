@@ -11,6 +11,7 @@ description: How sites narrow a user's access to only the hosts, users and group
 context_id: site-scoping
 tags:
     - 1_6-changes
+    - 1_7-changes
     - management
     - users
     - roles

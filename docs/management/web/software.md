@@ -7,6 +7,7 @@ description: Assign software to hosts and groups as desired state that the FOG A
 context_id: software
 tags:
     - 1_6-changes
+    - 1_7-changes
     - management
     - web-management
     - software

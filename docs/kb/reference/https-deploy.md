@@ -8,6 +8,7 @@ description: How FOS deploys an image from a storage node over HTTPS, when FOG o
 context_id: https-deploy
 tags:
     - 1_6-changes
+    - 1_7-changes
     - reference
     - imaging
     - fos
