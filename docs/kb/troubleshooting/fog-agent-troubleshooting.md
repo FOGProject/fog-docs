@@ -381,6 +381,18 @@ and let FOG create a new one. Do not make the join account a domain admin:
 that turns the check off, so a wrong host name can take over another
 computer's account.
 
+**Directory: the machine is never renamed or joined, and the log repeats
+"directory rejoin: directory rejoin domain mismatch".** The agent refused
+the server's directory plan, because the plan does not fit the domain the
+machine is in. For example, the server planned a rename in a domain, and the
+machine is in a workgroup. While the agent refuses the plan, it holds the
+rename and the domain join. So neither one runs. From fog-agent 0.1.43, the
+log line names the planned operation, the planned domain, and where the
+machine is. Agent Activity shows `directory failed ... rename and domain join
+held:` with the same reason after two check-ins with the same hold. Before
+0.1.43, only the machine's log shows the hold. Check the domain on the
+host's **Active Directory** tab in FOG against the machine's real domain.
+
 **Snapin: a large snapin never runs, and the log shows "fetch: context
 deadline exceeded (Client.Timeout or context cancellation while reading
 body); will retry next poll".** Up to agent v0.1.35, the agent gave a whole
