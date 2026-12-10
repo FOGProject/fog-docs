@@ -13,6 +13,8 @@ tags:
 
 - [[1.6/kb/integrations/api|The REST API]]
 - [[1.6/kb/integrations/api-expansion-and-pagination|API Expansion and Pagination]]
+- [[1.6/kb/integrations/api-versioning|API Versioning]]
+- [[1.6/kb/integrations/api-problems|API Errors (Problem Documents)]]
 
 Also 1.6-only, with no 1.5 fork:
 [[api-openapi-reference|OpenAPI Reference]].

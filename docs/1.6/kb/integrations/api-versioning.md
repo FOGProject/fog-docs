@@ -1,0 +1,151 @@
+---
+title: API Versioning
+aliases:
+    - API Versioning
+    - API v1
+    - API Deprecation
+description: The /api/v1 prefix of the FOG REST API, what the unversioned routes promise, and how FOG announces a deprecation
+context_id: api-versioning
+tags:
+    - 1_6-changes
+    - kb
+    - integrations
+    - api
+---
+
+# API versioning
+
+> [!note]
+> This page applies to FOG 1.6 and later.
+
+The FOG REST API has a version in its path. This page explains what the
+version gives you, what stays fixed, and how FOG tells you that something
+will go away.
+
+## The prefix
+
+Put `api/v1` between the web root and the route:
+
+| Spelling | Example |
+|---|---|
+| Unversioned | `https://fog.example.com/fog/host/list` |
+| Version 1 | `https://fog.example.com/fog/api/v1/host/list` |
+
+Both spellings reach the same routes with the same authentication and the same
+permissions. Plugin classes are covered with no change in the plugin.
+The installer needs no change: a path under `api/` already goes to the API.
+
+Only the major version is in the path. A change that adds something does not
+get a new number.
+
+> [!warning]
+> `/fog/api/v1/agent/v1/...` answers 404. The fog-agent channel has its own
+> version (`/agent/v1/`) and does not nest under the REST version.
+
+## The unversioned routes are frozen
+
+The routes without a prefix keep today's status codes and today's body keys.
+FOG can add a key to a response, as it always could. It does not remove or
+rename one, and it does not change a status code.
+The unversioned routes are **not** marked deprecated in 1.x. Your existing
+scripts keep working.
+
+## What version 1 changes
+
+Version 1 is the same contract with the errors corrected. Everything else is
+the same, and a success body is byte for byte the same.
+
+| | `/api/v1` | Unversioned |
+|---|---|---|
+| Error body | A problem document. See [[1.6/kb/integrations/api-problems\|API Errors]] | The same body |
+| Error media type | `application/problem+json` | `application/json`, unless `Accept` asks for problem+json |
+| A field value is not valid | 422, with `errors` | 400 |
+| An object outside the sites of the caller | 404, the same answer as a missing object | 403 |
+| A refusal with no specific code | 422 | 406 |
+| Everything else | Same | Same |
+
+New integrations should use `/api/v1`. The OpenAPI document of the server lists
+`<base>/api/v1` first in `servers`, so a client you generate from it targets
+version 1.
+
+## The contract version in the OpenAPI document
+
+`info.version` in the OpenAPI document is the version of the contract, for
+example `1.0.0`. The minor number changes when FOG adds something. The major
+number changes only with a new path prefix. The FOG release is in
+`info.x-fog-version`.
+
+## What is a breaking change
+
+| Additive: any 1.x release, no new version | Breaking: needs a new version |
+|---|---|
+| A new route, class or operation | Removing or renaming a route, a class or a property |
+| A new optional request field or query parameter | A new required request field |
+| A new response key | Removing a response key, or changing its type |
+| A new problem `code` | Changing an existing `code` or its status |
+| A new value in an enum that the document says is open | A new value in a closed enum |
+| A looser validation rule | A stricter validation rule |
+| A new optional header | Making an optional header required |
+
+Write your client so that it ignores a response key it does not know, and treats
+an unknown `code` as the generic error for its status.
+
+## How FOG announces a deprecation
+
+When a request uses something that FOG deprecates, the response carries these
+headers:
+
+| Header | Meaning |
+|---|---|
+| `Deprecation: @<unix time>` | The moment the item was deprecated (RFC 9745). |
+| `Sunset: <HTTP date>` | The date FOG removes the item (RFC 8594). Sent only when a date is decided. |
+| `Link: <url>; rel="deprecation"` | The page that explains what to use instead. |
+
+A response can carry two `Link` headers: one for deprecation and one for the
+pagination links. Read all of them.
+
+The FOG server also writes one line to the PHP error log for each use:
+
+```
+FOG API deprecated <request id> <user> <address> <method> <path>: <item>
+```
+
+An administrator can find the scripts that still use a deprecated item:
+
+```
+grep 'FOG API deprecated' /var/log/php-fpm/error.log
+```
+
+The line never contains a token or a password.
+
+## Column names in a request body
+
+<a id="column-names"></a>
+
+The REST API reads and writes **property names**. For the `host` class the
+property is `name`, and the database column is `hostName`. The columns are
+shown as `x-fog-column` in the OpenAPI document. That annotation is for
+tooling and is informational.
+
+If a create or an update sends a body key that is a column name and not a
+property name, such as `hostName`, the server ignores that key. This is how it
+has always worked: the field is not written. FOG now also sends the
+`Deprecation` headers and writes the log line above, on both the versioned and
+the unversioned routes. The log line names the keys:
+`column-name body keys: hostName`.
+
+What to do: change the body key to the property name. For `host`, send `name`,
+not `hostName`. The OpenAPI document lists the property names of each class.
+
+In a later major version, a body key that is not a property answers 422 with
+the code `validation.unknown_field`.
+
+## Version 2.0 of FOG
+
+> [!note]
+> This section is provisional.
+
+The planned FOG 2.0 server serves `/api/v2` natively. It is planned to also serve
+`/api/v1` for the generic class routes and for task create and cancel, so one
+client works during the move. It does not serve the unversioned routes.
+The size of that compatibility layer is still being checked.

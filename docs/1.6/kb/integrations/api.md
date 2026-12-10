@@ -29,6 +29,10 @@ to authenticate.
 > classes and routes change. The examples below are still the best starting point
 > for *how* to call the API; the generated document is where to look up *what* is
 > callable.
+>
+> Two pages explain the contract itself: [[1.6/kb/integrations/api-versioning|API Versioning]]
+> (the `/api/v1` prefix and how FOG announces a deprecation) and
+> [[1.6/kb/integrations/api-problems|API Errors]] (the error body and its codes).
 
 ## Basics
 
