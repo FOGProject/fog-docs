@@ -40,8 +40,7 @@ the result as delivered, and the row was never written.
 
 ## Fixed in
 
-`dev-branch`, from [fogproject#2301](https://github.com/FOGProject/fogproject/pull/2301).
-It reaches `stable` at the next monthly promotion.
+FOG 1.7.0, from [fogproject#2301](https://github.com/FOGProject/fogproject/pull/2301).
 
 - The server stores an exit code above `2147483647` as its signed form. So
   `4294967295` is stored as `-1`, and `2147944003` as `-2147023293`.

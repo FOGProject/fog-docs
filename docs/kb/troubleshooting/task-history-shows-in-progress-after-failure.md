@@ -14,7 +14,7 @@ tags:
 # Task History Shows In-Progress for a Task That Failed
 
 >[!info] FOG 1.6 and later
->The fix is on `dev-branch` now, in builds after 2026-12-04. It reaches stable with the next release.
+>The fix is in FOG 1.7.0.
 
 ## Symptom
 

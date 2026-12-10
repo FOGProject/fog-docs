@@ -42,8 +42,7 @@ multicast session name too.
 ## Fix
 
 FOG now reads the values that iPXE sends exactly as typed, so a `+` stays a
-`+`. The fix is on `dev-branch` now (FOG 1.6, 2026-12-04), and it reaches
-`stable` with the next release.
+`+`. The fix is in FOG 1.7.0.
 
 ## Workaround for older versions
 

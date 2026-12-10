@@ -39,9 +39,9 @@ way. FOG now refuses the whole request, so it never deletes only part of it.
 
 ## Fixed in
 
-On `dev-branch` now
-([fogproject#2550](https://github.com/FOGProject/fogproject/issues/2550)),
-and in stable with the next release. The refusal applies to the delete button
+FOG 1.7.0
+([fogproject#2550](https://github.com/FOGProject/fogproject/issues/2550))
+fixes this. The refusal applies to the delete button
 on a group's page and to **Delete selected** on the group list.
 
 ## Workaround

@@ -311,8 +311,8 @@ there is no second step, and no button to press afterwards.
 ## Groups Overview
 
 >[!info]
->Applies to FOG 1.6 and later. From FOG 1.6.2 it is its own page, **Groups** →
->**Overview**. Before 1.6.2 it was the **Overview** tab of each group.
+>Applies to FOG 1.6 and later. From FOG 1.7.0 it is its own page, **Groups** →
+>**Overview**. Before 1.7.0 it was the **Overview** tab of each group.
 
 **Groups** → **Overview** is a dashboard for one group at a time. Use it to
 check a classroom or a lab before you deploy to it, and to watch the deploy.
@@ -356,7 +356,7 @@ The **Group Details** card shows:
   group, with its hostname mask. Click a name to open the profile.
 
 When site scoping is on, a badge in the card header can warn about a mixed
-group. A mixed group holds hosts from more than one site. FOG 1.6.2 and later
+group. A mixed group holds hosts from more than one site. FOG 1.7.0 and later
 show this badge.
 
 | You see | When |
@@ -400,7 +400,7 @@ such as a deploy, a capture, a Wake Up, or an Inventory.
 
 The **Agent Versions** card counts the members that run the FOG agent, by
 version, as on **Hosts** → **Overview** (see
-[[1.6/management/web/hosts#Hosts Overview|Hosts Overview]]). This card is in FOG 1.6.2 and later.
+[[1.6/management/web/hosts#Hosts Overview|Hosts Overview]]). This card is in FOG 1.7.0 and later.
 
 To set **Expected Hosts**, open the **General** tab and type the number of
 hosts the group should hold, such as the seats in a classroom. 0 means not set.
@@ -427,8 +427,7 @@ assigned can be tasked.
 A scheduled group deploy stores the image you chose and sends it when it
 runs.
 
->[!note] Applies to FOG 1.6 and later: `dev-branch` now, and `stable` from its
->next monthly update on the 11th. Before this change, a group multicast refused to start unless every member
+>[!note] Applies to FOG 1.7.0 and later. Before this change, a group multicast refused to start unless every member
 >had the same image assigned, with the message *All hosts must have the same
 >image assigned*. Through the API, it sent the image with the lowest
 >ID among the members. A multicast also showed the session image as each
@@ -468,8 +467,7 @@ The cancel happens only after every other check passes. If the group task is
 refused, for example because the image is disabled, the old tasks stay as
 they were.
 
->[!note] Applies to FOG 1.6 and later: `dev-branch` now, and `stable` from its
->next monthly update on the 11th. Before this change, a group task skipped a
+>[!note] Applies to FOG 1.7.0 and later. Before this change, a group task skipped a
 >member that already had a task without any warning. In a group multicast,
 >that host deployed by unicast on its own task, and could wait for an open
 >slot. (#2213)

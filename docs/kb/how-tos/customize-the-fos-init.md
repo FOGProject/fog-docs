@@ -106,8 +106,8 @@ system in it to mount.
 
 A custom init that is built from a FOS release without the script store
 ignores `fosscripts=` and keeps reading the share. It does not get the
-protection of the script store. Build the custom init again from the next FOS
-release and FOG 1.6 dev-branch, so that FOS fetches the scripts from the FOG
+protection of the script store. Build the custom init again from FOS 1.7.0
+and FOG 1.7.0, so that FOS fetches the scripts from the FOG
 server. A custom init must not run a file from a share.
 
 ## Compress with `--check=crc32`

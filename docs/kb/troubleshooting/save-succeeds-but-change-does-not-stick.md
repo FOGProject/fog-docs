@@ -42,7 +42,7 @@ that the write worked. Its error log is off by default (`FOG_LOG_ERROR` is
 
 ## Find the refused statement
 
-From the `dev-branch` builds after 2026-12-02, every statement that the
+In FOG 1.7.0 and later, every statement that the
 database refuses writes one line to the fault log. This happens whatever
 `FOG_LOG_ERROR` is set to. Look there first.
 
@@ -76,8 +76,7 @@ statement and the reason.
 
 ## Fixed in
 
-`dev-branch`, from [fogproject#2319](https://github.com/FOGProject/fogproject/pull/2319).
-It reaches `stable` at the next monthly promotion.
+FOG 1.7.0, from [fogproject#2319](https://github.com/FOGProject/fogproject/pull/2319).
 
 - Every refused statement writes a line to the fault log, as described above.
 - These now report a refused write as a failure:

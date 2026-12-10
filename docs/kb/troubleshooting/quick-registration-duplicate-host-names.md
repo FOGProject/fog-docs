@@ -16,8 +16,8 @@ tags:
 
 Two hosts get the same name with Quick Registration. This happens when several machines quick-register at the same moment.
 
->[!info] Fixed in FOG 1.6 dev-branch builds after 2026-11-29
->Builds before that date have this problem. See [[#Workaround for older versions]].
+>[!info] Fixed in FOG 1.7.0
+>Earlier versions have this problem. See [[#Workaround for older versions]].
 
 ## Symptom
 
@@ -31,7 +31,7 @@ When several machines register at the same moment, each one reads the same numbe
 
 ## Fix
 
-Each machine now claims its number on the server in one step. No two machines can claim the same number. The fix is in FOG 1.6 dev-branch builds after 2026-11-29.
+Each machine now claims its number on the server in one step. No two machines can claim the same number. The fix is in FOG 1.7.0.
 
 If the claim fails, FOG writes a message to its log and uses the stored number. A name that already exists is skipped, and FOG tries the next number.
 

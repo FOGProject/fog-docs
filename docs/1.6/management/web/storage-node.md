@@ -86,9 +86,9 @@ share. A script that runs a file from a share reopens the hole. See
     11. Next, you will want to check the box, to enable the node.
     12. The last two fields take the username and password that are generated during the installation of the storage node. username is "fog", password is in /opt/fog/.fogsettings 
     13. Then click **Add** to have the node join the storage group. #### Monitoring The Master Node     
- - On all storage nodes there is a new service (as of version 0.24) called FOGImageReplicator which is a very basic script which, if the node is the master, copies all of its images to all other nodes in the storage group. On FOG 1.6 dev-branch, FOGSyncReplicator copies the images and FOGImageReplicator is retired. See [[management/web/storage-sync|Storage Sync]]. The coping is done every ten minutes by default, which means your images are NOT instantly duplicated to all nodes. 
+ - On all storage nodes there is a new service (as of version 0.24) called FOGImageReplicator which is a very basic script which, if the node is the master, copies all of its images to all other nodes in the storage group. On FOG 1.7.0 and later, FOGSyncReplicator copies the images and FOGImageReplicator is retired. See [[management/web/storage-sync|Storage Sync]]. The coping is done every ten minutes by default, which means your images are NOT instantly duplicated to all nodes. 
  - If you would like to view the status of the image replication, you can do so on the storage node by switching to tty3, by typing ctl + alt + f3. Output is also logged to a file in the **/opt/fog/log** directory. 
- - On FOG 1.6 dev-branch, the image cycle lines are in `fogsyncreplicator.log`. Image transfer logs are in ![[Config.png]] **Fog Configuration** -> **Log Viewer**, as `<image> (<node>) Image Transfer Log`. 
+ - On FOG 1.7.0 and later, the image cycle lines are in `fogsyncreplicator.log`. Image transfer logs are in ![[Config.png]] **Fog Configuration** -> **Log Viewer**, as `<image> (<node>) Image Transfer Log`. 
 
 ## SSH access to storage nodes (1.6)
 
@@ -96,9 +96,9 @@ share. A script that runs a file from a share reopens the hole. See
 >1.5 moves a finished capture with FTP. 1.6 moves it with SSH. The 1.5 page
 >does not have this section.
 
->[!note] Available in the next 1.6 update (dev-branch now)
+>[!note] FOG 1.6.1 and later
 >The SSH key, the SSH port setting, the per-node ports and the installer
->warning in this section are on dev-branch. No tagged release has them yet.
+>warning in this section are in FOG 1.6.1 and later.
 
 The FOG web tier and the FOG services open an SSH connection from the master
 to each storage node. They sign in as the storage user. The storage user is
@@ -418,15 +418,15 @@ FOG server needs no entry.
 >Do not put your client networks here. Every address in a range can read the
 >node's disk usage and server information.
 
-A node finds its own storage group by its addresses. In FOG 1.6 dev-branch
-builds before 2026-11-29, only its IPv4 addresses counted. So a node with an
+A node finds its own storage group by its addresses. In FOG versions
+before 1.7.0, only its IPv4 addresses counted. So a node with an
 IPv6 address in its IP Address field ignored its group's **Trusted Node
-CIDRs**. Later builds match its IPv6 addresses too, in any written form, for
+CIDRs**. FOG 1.7.0 and later match its IPv6 addresses too, in any written form, for
 example `[fd71:6a85:f038:1::1]`.
  
 ## Imaging Bandwidth Budget (1.6)
 
->[!info] Applies to FOG 1.6 `dev-branch` builds after 2026-12-05.
+>[!info] Applies to FOG 1.7.0 and later.
 
 The **Imaging Bandwidth Budget (Mbit/s)** field sits after **Replication
 Bandwidth** on the node create and edit pages. It sets how much bandwidth
@@ -449,8 +449,8 @@ replication only.
 
 ## Serve images over HTTPS (1.6)
 
->[!note] Available in the next 1.6 update (dev-branch now)
->This section is on dev-branch. No tagged release has it yet.
+>[!note] FOG 1.7.0 and later
+>This section applies to FOG 1.7.0 and later.
 
 The **Serve images over HTTPS** checkbox is on the node create and edit pages.
 When it is checked, the node may serve images for a deploy over HTTPS, with a
@@ -503,8 +503,8 @@ FOG makes one read token for each deploy task. These rules apply to it:
 
 ## Pull images over HTTPS (1.6)
 
->[!note] Available in the next 1.6 update (dev-branch now)
->This section is on dev-branch. No tagged release has it yet.
+>[!note] FOG 1.7.0 and later
+>This section applies to FOG 1.7.0 and later.
 
 The **Pull images over HTTPS** checkbox is on the node create and edit pages.
 When it is checked, the node pulls the images of its storage group from the
@@ -613,7 +613,7 @@ For the full set of rules and what a refused delete looks like, see [[1.6/kb/ref
 ## Storage Overview pages (1.6)
 
 >[!info]
->Applies to FOG 1.6.2 and later.
+>Applies to FOG 1.7.0 and later.
 
 **Storage Groups** → **Overview** and **Storage Nodes** → **Overview** are
 summary pages for one storage group or one storage node at a time.
@@ -673,7 +673,7 @@ states and counts. The user does not see the failure details. Those are on the
 
 ### Imaging runs before the upgrade
 
-FOG 1.6.2 starts to record the storage group and the storage node on each
+FOG 1.7.0 starts to record the storage group and the storage node on each
 imaging run. The upgrade copies them for older runs only when the task row
 still exists. So the activity chart can show fewer runs than the
 **Images** → **Overview** chart for the days before your upgrade. The page says

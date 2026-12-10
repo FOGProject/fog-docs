@@ -328,8 +328,7 @@ it. Then one of two things happens:
 | No boot server | `Please enter tftp server:`. Type the FOG server IP and press Enter. |
 | Its own address as the boot server (many routers do this) | `Permission denied` or a timeout, then `Chainloading failed`. |
 
-A kit from a FOG 1.6 server that has FOGProject/fogproject#2619 (`dev-branch`
-now; in stable with the next release) tries its own server's address before it
+A kit from a FOG 1.7.0 server (FOGProject/fogproject#2619) tries its own server's address before it
 gives up or prompts. You see `Netboot failed, trying the FOG server at
 <IP>...`, and the boot continues. That kit needs no edit. The edit below is for
 a kit from an older server, or to name a different server.

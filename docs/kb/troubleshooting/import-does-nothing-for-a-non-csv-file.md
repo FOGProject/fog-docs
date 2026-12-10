@@ -13,7 +13,7 @@ tags:
 # Import Does Nothing for a File That Is Not CSV or JSON
 
 >[!info] FOG 1.6 and later
->The fix is in FOG 1.6 dev-branch builds after 2026-11-30. It ships in FOG 1.6.1.
+>The fix is in FOG 1.7.0.
 
 ## Symptom
 

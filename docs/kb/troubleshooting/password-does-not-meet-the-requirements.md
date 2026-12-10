@@ -41,8 +41,7 @@ FOG Settings now refuses a value for `FOG_USER_VALIDPASSCHARS` that no
 password can match, or that does not compile. It also refuses PCRE syntax
 that the browser reads differently (`\A`, `\z`, `\p`, `[[:alpha:]]`, `(?i)`).
 It shows why. The fix
-is on `dev-branch` now (FOG 1.6, 2026-12-07), and it reaches `stable` with
-the next release.
+is in FOG 1.7.0.
 
 A value saved before the fix stays in place. Correct it as described below.
 

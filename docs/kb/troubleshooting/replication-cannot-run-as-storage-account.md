@@ -16,12 +16,12 @@ tags:
 # Replication Cannot Run as the Storage Account
 
 > [!note]
-> Applies to FOG 1.6 dev-branch and later.
+> Applies to FOG 1.7.0 and later.
 
 ## Symptom
 
 An image, a snapin or a sync item does not reach the other storage nodes. The
-replicator log has one of these lines. On FOG 1.6 dev-branch the log is
+replicator log has one of these lines. On FOG 1.7.0 and later the log is
 `/opt/fog/log/fogsyncreplicator.log` for images, snapins and sync items. Older
 versions wrote the image lines to `/opt/fog/log/fogreplicator.log`.
 
@@ -87,16 +87,16 @@ or a file someone placed there as root with mode `0600`.
 
 ## The account exists, but the log says it does not
 
-On `dev-branch` from 2026-12-03 until the fix, every item can log "the
+On `dev-branch` builds from 2026-12-03 until the fix, every item can log "the
 storage account does not exist on this server" even when the account exists.
 Replication and image verification run `lftp` as the storage account. The
 `config.class.php` that the installer wrote defined the account name only for
 the schema page. It did not define it for the background services. The
 services then could not find the account.
 
-The fix is FOGProject/fogproject#2519. It is on `dev-branch` now. It reaches
-`stable` with the next release. A server gets the fix when the installer
-next writes `config.class.php`. Update to `dev-branch`, which runs the
+The fix is FOGProject/fogproject#2519. It is in FOG 1.7.0.
+A server gets the fix when the installer
+next writes `config.class.php`. Update to FOG 1.7.0, which runs the
 installer. Then restart the services, because they read that file only when
 they start:
 
@@ -120,4 +120,4 @@ account.
 ## Older versions
 
 Before this change, the replicators ran `lftp` as root, and these lines do not
-appear. Update to `dev-branch` to get the change.
+appear. Update to FOG 1.7.0 to get the change.

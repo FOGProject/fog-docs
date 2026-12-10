@@ -82,7 +82,7 @@ The installer now does these things:
 - It installs `wget2-wget` on Fedora 44, where the `wget` package does not
   exist.
 
-On `dev-branch` now; in stable with the next release.
+Fixed in FOG 1.7.0.
 
 The fix comes from FOGProject/fogproject#2512.
 
@@ -94,7 +94,7 @@ no other action.
 On an older version, use one of these workarounds:
 
 - Install with Apache. Apache is the default web server.
-- Update to `dev-branch`, then run the installer again.
+- Update to FOG 1.7.0, then run the installer again.
 
 For `wget (Does not exist)` on Fedora 44, run this command before you install
 FOG. Then run the installer again.
@@ -104,4 +104,4 @@ sudo dnf install wget2-wget
 ```
 
 If the login page already shows PHP source, run the installer again from
-`dev-branch`. The installer enables the FOG site and removes the default site.
+FOG 1.7.0. The installer enables the FOG site and removes the default site.

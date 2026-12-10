@@ -33,7 +33,7 @@ what's used for image replication in multi-server setups.
 FTP should be able to read, write, and delete in /images/dev and
 /images.
 
->[!info] FOG 1.6 (available in the next 1.6 update; dev-branch now)
+>[!info] FOG 1.6.1 and later
 >In 1.6, the move of a finished capture from /images/dev to /images uses SSH,
 >not FTP. The storage user must be able to sign in over SSH from the master.
 >If a capture copies its data and then fails with `Unable to connect to ssh

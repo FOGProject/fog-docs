@@ -47,7 +47,7 @@ If the host-key request works, the reboot after Full Registration can still happ
 - **A plugin changes the kernel, the init, or the kernel arguments for this host.** FOS must boot again to use them. The server checks what the plugin changes for this host. It answers "reboot first" only when a file name, `loglevel`, the ramdisk size, or the keymap changes.
 
 >[!info] The Location plugin no longer forces a reboot
->On FOG 1.6.1, any active plugin that hooks the boot settings makes every host reboot first. The Location plugin is the usual one. FOG 1.6 dev-branch builds after 2026-11-28 fix this, and the fix ships in the next FOG 1.6 release. A Location storage node is chosen while FOS runs, so it needs no reboot. The Location TFTP option serves the same kernel and init from another server, so it needs no reboot either.
+>On FOG 1.6.1, any active plugin that hooks the boot settings makes every host reboot first. The Location plugin is the usual one. FOG 1.7.0 fixes this. A Location storage node is chosen while FOS runs, so it needs no reboot. The Location TFTP option serves the same kernel and init from another server, so it needs no reboot either.
 
 ## What to do
 
@@ -66,7 +66,7 @@ On FOG 1.6.1 or later, if the host still reboots first:
 2.  If the setting has a value, add the imaging network to it. Use a comma-separated list of CIDR ranges or single addresses, for example `10.0.0.0/8,192.168.5.20`.
 3.  Save, and register a host again with **deploy image now** to check.
 
-On FOG 1.6.1 with the Location plugin active, the reboot is expected. To deploy in the same boot, update to a dev-branch build after 2026-11-28, or to the next FOG 1.6 release.
+On FOG 1.6.1 with the Location plugin active, the reboot is expected. To deploy in the same boot, update to FOG 1.7.0.
 
 If a plugin changes the kernel, the init, or the kernel arguments for the host, the reboot is expected. No setting turns it off.
 
@@ -79,11 +79,11 @@ On a PXE task boot, a newer FOS prints one of these lines before the task starts
  * Could not read the task settings from the server; using the boot settings
 ```
 
-FOS reads the task settings from `service/hostinfo.php` when the server asks it to. The server asks on a FOG 1.6 dev-branch build after 2026-11-28, and in the next FOG 1.6 release. An older FOS or an older server does not print either line.
+FOS reads the task settings from `service/hostinfo.php` when the server asks it to. The server asks in FOG 1.7.0 and later. An older FOS or an older server does not print either line.
 
 The second line is not an error. FOS runs the task on the settings from the kernel command line, as every earlier version did. The usual cause is **FOG_HOSTKEY_ALLOWED_SOURCES**: it has a value, and the imaging network is not in it. Then `status/hostgetkey.php` refuses the host key. To fix it, add the imaging network to the setting, as in step 2 above.
 
-On FOG 1.6.1, a host can also stay at "Host token is currently in use". This happens when a host gets a token and does not use it, for example because it lost power during the task. The token then stays locked until the task ends or someone cancels it. On FOG 1.6 dev-branch builds after 2026-11-28, a token works once and for 2 minutes, and a lock older than that clears on the next request.
+On FOG 1.6.1, a host can also stay at "Host token is currently in use". This happens when a host gets a token and does not use it, for example because it lost power during the task. The token then stays locked until the task ends or someone cancels it. In FOG 1.7.0 and later, a token works once and for 2 minutes, and a lock older than that clears on the next request.
 
 A future FOG release will stop sending the task settings on the kernel command line. On that release, this failure stops the task. Fix the setting now, so the change does not stop your tasks later.
 

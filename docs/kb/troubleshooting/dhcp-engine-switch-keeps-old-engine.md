@@ -39,7 +39,7 @@ A second symptom is on Alpine Linux. A rerun with Kea installed and no `--dhcp-e
 
 ## Fixed in
 
-On `dev-branch` now; in stable with the next release.
+Fixed in FOG 1.7.0.
 
 The installer now starts the engine you chose. It also stops and disables the old engine, on systemd, OpenRC, and SysV hosts. If the new engine fails to start, the installer starts the old engine again.
 

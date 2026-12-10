@@ -30,9 +30,9 @@ reported success.
 
 ## Fixed in
 
-On `dev-branch` now
-([fogproject#2397](https://github.com/FOGProject/fogproject/pull/2397)),
-and in stable with the next release. FOG now adds them after it saves
+FOG 1.7.0
+([fogproject#2397](https://github.com/FOGProject/fogproject/pull/2397))
+fixes this. FOG now adds them after it saves
 the group.
 
 ## Workaround for older versions

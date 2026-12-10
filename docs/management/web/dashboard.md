@@ -89,7 +89,7 @@ A certificate from Let's Encrypt or your own CA is not renewed by FOG. Renew it 
         -   A multicast job takes one slot, on the master node of the
             job's storage group. The master sends the multicast, so the
             other nodes in the group keep their slots for unicast tasks.
-            Before FOG 1.6.2, every node counted every multicast job,
+            Before FOG 1.7.0, every node counted every multicast job,
             and counted each host in the job again.
 
 ## Disk Information
@@ -108,18 +108,18 @@ A certificate from Let's Encrypt or your own CA is not renewed by FOG. Renew it 
 -   This graph shows how many machines were imaged each day.
 -   Click **30 Days**, **60 Days**, **90 Days**, **6 Months** or **1 Year** to change the window.
 
->[!info] Applies to FOG 1.6.2 and later
+>[!info] Applies to FOG 1.7.0 and later
 >Each day is a stacked bar, with one color for each job type:
 >-   **Deploy**: a unicast deploy, including the debug and "no snapins" deploys.
 >-   **Capture**: a capture, including a debug capture.
 >-   **Multicast**: a host's part of a multicast session.
 >-   **Other**: any other type, or a run whose type FOG cannot tell.
 >
->The bar height is the total for that day. A **Computers Imaged** line also shows the daily total, as the graph did before 1.6.2. Point at a day to see the total and the count for each type.
+>The bar height is the total for that day. A **Computers Imaged** line also shows the daily total, as the graph did before 1.7.0. Point at a day to see the total and the count for each type.
 >
 >Click a type or **Computers Imaged** in the legend to hide it from the graph, and click it again to show it. The graph keeps your choice when it refreshes.
 >
->A run recorded before 1.6.2 counts as **Other** when its task is gone and its recorded type name matches no current task type. Deleting a host deletes its tasks.
+>A run recorded before 1.7.0 counts as **Other** when its task is gone and its recorded type name matches no current task type. Deleting a host deletes its tasks.
 >
 >Some older multicast runs recorded no image, so the graph did not count them. The update to schema 514 gives each such run the image of its multicast session, when that session still exists. After the update, the graph counts those runs, so the totals for past days can go up.
 
@@ -127,11 +127,11 @@ A certificate from Let's Encrypt or your own CA is not renewed by FOG. Renew it 
 
 -   This graph shows the transmit or receive rate of each storage node interface, live.
 -   Click a node in the legend to hide its line, and click it again to show it.
--   From FOG 1.6.2, the graph keeps your choice when it refreshes. Before 1.6.2, the line came back on the next refresh.
+-   From FOG 1.7.0, the graph keeps your choice when it refreshes. Before 1.7.0, the line came back on the next refresh.
 
 ## Agent Versions
 
-From FOG 1.6.2, the **Agent Versions** card is on **Hosts** → **Overview**, not on the dashboard. See [[1.6/management/web/hosts#Hosts Overview|Hosts Overview]].
+From FOG 1.7.0, the **Agent Versions** card is on **Hosts** → **Overview**, not on the dashboard. See [[1.6/management/web/hosts#Hosts Overview|Hosts Overview]].
 
 ## Menu Bar
 

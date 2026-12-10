@@ -186,7 +186,7 @@ Each try is in the audit log: `ipxemenu.unlocked` for a right password and
 
 ## Menu items for one network
 
->[!info] Applies to FOG 1.6.2 and later.
+>[!info] Applies to FOG 1.7.0 and later.
 
 A menu item or a submenu can show on some networks only. For example, a
 "Full Diagnostics" item can show to clients on the IT network and nowhere
@@ -260,7 +260,7 @@ The REST API runs the same check when it creates or updates a menu item.
 |---|---|
 | A `:label` that is defined twice | FOG refuses the save. The message gives both line numbers. iPXE always jumps to the first copy, so the second copy can never run. |
 | A `goto` to a label that the item does not define | FOG saves the item and shows a warning with the line number. |
-| A `chain`, `imgfetch`, `imgexec` or `kernel` that loads FOG's own `/service/ipxe/` over a fixed `http://` address | FOG saves the item and shows a warning with the line number. On an HTTPS boot, this line moves the menu to HTTP. Use `${boot-url}` instead. An `http://` link to another server, such as an ISO, gets no warning. FOG 1.6 dev-branch builds after 2026-12-04. |
+| A `chain`, `imgfetch`, `imgexec` or `kernel` that loads FOG's own `/service/ipxe/` over a fixed `http://` address | FOG saves the item and shows a warning with the line number. On an HTTPS boot, this line moves the menu to HTTP. Use `${boot-url}` instead. An `http://` link to another server, such as an ISO, gets no warning. FOG 1.7.0 and later. |
 
 A `goto` to a label that is not in the item is not always a mistake. The
 item runs inside the whole boot menu, so it can jump to a label that the
@@ -309,7 +309,7 @@ for a submenu.
 
 #### Copy a fix for the HTTP return warning
 
->[!info] Applies to FOG 1.6 `dev-branch` builds after 2026-12-05.
+>[!info] Applies to FOG 1.7.0 and later.
 
 A `chain`, `imgfetch`, `imgexec` or `kernel` line can load FOG's own
 `/service/ipxe/` over a fixed `http://` address. The panel then shows a short

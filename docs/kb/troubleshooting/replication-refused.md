@@ -16,7 +16,7 @@ tags:
 # Replication Refused — Not Syncing Snapin or Image
 
 > [!note]
-> Applies to FOG 1.6 dev-branch and later.
+> Applies to FOG 1.7.0 and later.
 
 ## Symptom
 

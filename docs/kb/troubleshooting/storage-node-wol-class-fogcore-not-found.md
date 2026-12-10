@@ -15,7 +15,7 @@ tags:
 # Wake-on-LAN Fails Through a Storage Node — Class "FOGCore" not found
 
 >[!info] FOG 1.6 and later
->The fix is on `dev-branch` now ([issue #2594](https://github.com/FOGProject/fogproject/issues/2594)). It reaches stable with the next release.
+>The fix is in FOG 1.7.0 ([issue #2594](https://github.com/FOGProject/fogproject/issues/2594)).
 
 ## Symptom
 

@@ -14,7 +14,7 @@ tags:
 # IPv6-Only Client Stops After default.ipxe — Network unreachable
 
 >[!info] FOG 1.6 and later
->The installer on `dev-branch` fixes this (FOGProject/fogproject#2173). Run the installer again to rewrite `default.ipxe`.
+>The installer in FOG 1.6.1 and later fixes this (FOGProject/fogproject#2173). Run the installer again to rewrite `default.ipxe`.
 
 ## Symptom
 

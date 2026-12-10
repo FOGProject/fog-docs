@@ -14,7 +14,7 @@ tags:
 # Installer Stops at "Adjusting repository ... Failed!" — RPM-GPG-KEY-remi: import read failed
 
 >[!info] FOG 1.6 and later
->Fixed in FOG 1.6 dev-branch builds after [pull request #2307](https://github.com/FOGProject/fogproject/pull/2307) merges. It reaches stable with the next monthly stable release.
+>Fixed in FOG 1.7.0 ([pull request #2307](https://github.com/FOGProject/fogproject/pull/2307)).
 
 ## Symptom
 

@@ -43,7 +43,7 @@ The installer applies the same filter to a package list that an upgrade reuses
 from `.fogsettings`. An Apache rerun over a list that an nginx install saved
 now gets the Apache packages back, including `mod_ssl`, and drops nginx.
 
-On `dev-branch` now; in stable with the next release.
+Fixed in FOG 1.7.0.
 
 The fix comes from FOGProject/fogproject#2564.
 
@@ -52,7 +52,7 @@ The fix comes from FOGProject/fogproject#2564.
 Use one of these workarounds:
 
 - Install with Apache. Apache is the default web server.
-- Update to `dev-branch`, then run the installer again.
+- Update to FOG 1.7.0, then run the installer again.
 - Remove Apache after the install. On Debian and Ubuntu, run
   `systemctl stop apache2`, then `apt purge apache2 libapache2-mod-php*`.
   On RHEL-family systems, run `systemctl stop httpd`, then

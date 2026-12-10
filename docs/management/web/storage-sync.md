@@ -38,8 +38,8 @@ FOG ships two built-in items:
 > items stay on the page, because their storage groups decide which groups
 > share one set of scripts. A group that is associated with the item, when the
 > item has a central (primary) group, uses the set of the central group. Every
-> other group uses its own set. This applies to the next FOS release and FOG
-> 1.6 dev-branch. An older FOS ignores `fosscripts=` and keeps reading the
+> other group uses its own set. This applies to FOS 1.7.0 and FOG
+> 1.7.0. An older FOS ignores `fosscripts=` and keeps reading the
 > share. See
 > [[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
 
@@ -153,7 +153,7 @@ A sync item copies every regular file in its folder. This includes hidden
 files. A hidden file is a file with a name that starts with a dot.
 
 > [!important]
-> **New in FOG 1.6 dev-branch.** Before this change, a sync item skipped
+> **New in FOG 1.7.0.** Before this change, a sync item skipped
 > hidden files.
 
 A sync item never copies these:
@@ -209,7 +209,7 @@ The **General** tab shows the item's setting for **Files only on a target
 node**. The setting is read-only. Both items that FOG ships keep these files.
 
 If an item removes these files, FOG deletes a file that exists only on the
-target. This includes hidden files. This is new in FOG 1.6 dev-branch.
+target. This includes hidden files. This is new in FOG 1.7.0.
 
 FOG never deletes a symlink, a `.key` file, or a `.srvprivate` file on the
 target.
@@ -217,7 +217,7 @@ target.
 ### Snapins
 
 > [!important]
-> **This is new in FOG 1.6 dev-branch.** FOGSyncReplicator also copies the
+> **This is new in FOG 1.7.0.** FOGSyncReplicator also copies the
 > snapins. The separate **FOGSnapinReplicator** service is retired. The
 > installer stops it, disables it, and removes it when you update.
 
@@ -259,7 +259,7 @@ The update keeps what your server did before. It changes no item's
 See [Settings](#settings) for the three switches.
 
 > [!note]
-> A server that updated to `dev-branch` on 2026-12-03, before this change,
+> A server that updated to a `dev-branch` build on 2026-12-03, before this change,
 > ran an earlier version of the update. That version cleared **Replicate?**
 > on each snapin, or each sync item, whose replication was off. The next
 > update adds the two kind switches, set to on, and changes nothing else. To
@@ -268,7 +268,7 @@ See [Settings](#settings) for the three switches.
 ### Images
 
 > [!important]
-> **This is new in FOG 1.6 dev-branch.** FOGSyncReplicator also copies the
+> **This is new in FOG 1.7.0.** FOGSyncReplicator also copies the
 > images. The separate **FOGImageReplicator** service is retired. The
 > installer stops it, disables it, and removes it when you update.
 
@@ -411,7 +411,7 @@ group. A file that only the group's own set holds is no longer used.
 ## Overview
 
 > [!important]
-> **This is new in FOG 1.6 dev-branch.**
+> **This is new in FOG 1.7.0.**
 
 **Storage Sync → Overview** shows what the service did with each sync item
 and each snapin on each storage node, at its last pass. Images are not on

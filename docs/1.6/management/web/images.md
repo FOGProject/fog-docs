@@ -21,7 +21,7 @@ tags:
 ## Images Overview
 
 >[!info]
->Applies to FOG 1.6.2 and later.
+>Applies to FOG 1.7.0 and later.
 
 **Images** → **Overview** is a summary page for one image at a time. Use it to
 see where an image is used and when it last ran.
@@ -270,8 +270,8 @@ See [[#Show a PIN again|Show a PIN again]].
 
 #### PIN lifetime
 
->[!info] FOG 1.6 dev-branch builds after 2026-12-09
->The lifetime in human units needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2644.
+>[!info] FOG 1.7.0 and later
+>The lifetime in human units needs FOG 1.7.0 or later (FOGProject/fogproject#2644).
 
 The window has a **Lifetime** number and a unit list. The units are **Minutes**,
 **Hours**, **Days**, **Weeks**, **Months**, and **Years**. The default unit is
@@ -307,8 +307,8 @@ The window shows the expiry time after FOG issues the PIN.
 
 #### Unattended deploy
 
->[!info] FOG 1.6 dev-branch builds after 2026-12-09
->The unattended PIN needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2646. It needs schema step 547. The web updater runs the step.
+>[!info] FOG 1.7.0 and later
+>The unattended PIN needs FOG 1.7.0 or later (FOGProject/fogproject#2646). It needs schema step 547. The web updater runs the step.
 
 By default, the technician sees a confirm screen after the PIN. For a classroom
 or a lab, you can skip it. Tick **Unattended deploy: skip the image
@@ -352,8 +352,8 @@ refuses it before it reads the PIN.
 
 ### Site of the host
 
->[!info] FOG 1.6 dev-branch builds after 2026-12-09
->The site check needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2641.
+>[!info] FOG 1.7.0 and later
+>The site check needs FOG 1.7.0 or later (FOGProject/fogproject#2641).
 
 A boot PIN also checks the site of the host. FOG refuses a registered host that
 is outside the sites of the account that requested the PIN. The boot menu shows
@@ -451,8 +451,7 @@ API. See [[1.6/kb/integrations/api#Boot PINs|Boot PINs in the API page]].
 ## Integrity verification
 
 >[!info]
->Applies to FOG 1.6 and later. On `dev-branch` now; in stable with the next
->release.
+>Applies to FOG 1.7.0 and later.
 
 FOG can check that the image files on each storage node are the files that
 were captured. The check does not change any file.
@@ -600,8 +599,7 @@ The refusal text is in
 ### Scheduled full re-read
 
 >[!info]
->Applies to FOG 1.6 and later. On `dev-branch` now; in stable with the next
->release.
+>Applies to FOG 1.7.0 and later.
 
 The hourly pass reuses a stored hash when the size and the time stamps of a
 file do not change. Only a full re-read of every byte can find silent disk
@@ -654,8 +652,7 @@ upgrade, a copy has no read time until the next hourly pass records one. While
 ### Repair from a verified copy
 
 >[!info]
->Applies to FOG 1.6 and later. On `dev-branch` now; in stable with the next
->release.
+>Applies to FOG 1.7.0 and later.
 
 The replicator already repairs a replica. It deletes a file whose checksum
 differs from the master and copies it again. It copies only those files. The
@@ -692,8 +689,7 @@ capture the image again, or replace the master files by hand. Then click
 ### Chunk index
 
 >[!info]
->Applies to FOG 1.6 and later. On `dev-branch` now; in stable with the next
->release. A FOG server from before this change has no `IMAGECHUNKINDEX`
+>Applies to FOG 1.7.0 and later. A FOG server from before this change has no `IMAGECHUNKINDEX`
 >setting and builds no index.
 
 The chunk index lists the chunks of each stored image file. A later FOG

@@ -212,8 +212,8 @@ All hosts in the group must have the same image.
 
 #### Site scope of the console login
 
->[!info] FOG 1.6 dev-branch builds after 2026-12-09
->This section needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2641.
+>[!info] FOG 1.7.0 and later
+>This section needs FOG 1.7.0 or later (FOGProject/fogproject#2641).
 
 > -   **Deploy Image**, **Join Multicast Session** and the
 >     [[1.6/management/fos/using-fog-boot-menu#Firmware Inventory and Firmware Update|Firmware entries]]
@@ -241,8 +241,8 @@ The menu can show these messages to the technician:
 
 ### Update Product Key
 
->[!info] FOG 1.6 dev-branch builds after 2026-12-09
->This section needs a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2645.
+>[!info] FOG 1.7.0 and later
+>This section needs FOG 1.7.0 or later (FOGProject/fogproject#2645).
 
 > -   **Update Product Key** asks for a FOG username and password. Before,
 >     the menu wrote the key with no login.
@@ -311,8 +311,8 @@ The menu can show these messages to the technician:
 
 ### Firmware Inventory and Firmware Update
 
->[!info] FOG 1.6 dev-branch builds after 2026-12-09
->These two entries need a FOG 1.6 dev-branch build that includes FOGProject/fogproject#2457 phase 5. They need FOS from the Latest release, like the same tasks in the web UI.
+>[!info] FOG 1.7.0 and later
+>These two entries need FOG 1.7.0 or later (FOGProject/fogproject#2457 phase 5). They need FOS from the Latest release, like the same tasks in the web UI.
 
 > -   A technician at the boot console can start a Firmware Inventory task or a
 >     Firmware Update task without the web UI.
@@ -350,8 +350,8 @@ The menu can show these messages to the technician:
 
 ## Setting the order of the menu items
 
->[!info] FOG 1.6 dev-branch builds after 2026-11-29
->Menu item order needs a FOG 1.6 dev-branch build after 2026-11-29. Before that, the menu shows the items in the order that you created them.
+>[!info] FOG 1.7.0 and later
+>Menu item order needs FOG 1.7.0 or later. Before that, the menu shows the items in the order that you created them.
 
 You choose the order in which the boot menu shows its items. There are two ways to do it: the **Display Order** field of one item, or the **Order Boot Menu** page for all items.
 

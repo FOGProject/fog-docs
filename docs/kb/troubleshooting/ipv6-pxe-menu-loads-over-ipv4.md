@@ -19,7 +19,7 @@ tags:
 
 You select the UEFI IPv6 PXE entry in the firmware boot menu. The FOG menu still loads over IPv4.
 
->[!info] Fixed in FOG 1.6 dev-branch builds after 2026-11-29
+>[!info] Fixed in FOG 1.7.0
 >Run the installer again to rewrite `default.ipxe` and the DHCP configuration. An external DHCPv4 server needs the change in [[#Workaround for an external DHCPv4 server]].
 
 ## Symptom

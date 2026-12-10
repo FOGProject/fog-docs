@@ -27,13 +27,13 @@ The FOG DHCP configuration sent `default.ipxe` to every client that identifies a
 
 ## Fixed in
 
-On `dev-branch` now; in stable with the next release.
+Fixed in FOG 1.7.0.
 
 The DHCP configuration no longer sends `default.ipxe` to a legacy BIOS iPXE client. That client gets the BIOS boot file, which loads the FOG iPXE build. UEFI iPXE clients still get `default.ipxe`.
 
 ## Workaround for older versions
 
-Run the installer again on `dev-branch`. The installer writes the new DHCP configuration.
+Update to FOG 1.7.0, and run the installer again. The installer writes the new DHCP configuration.
 
 To edit the class by hand instead, change the iPXE class so that it skips legacy BIOS clients (architecture `00000`). Then restart the DHCP service.
 

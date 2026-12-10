@@ -16,7 +16,7 @@ tags:
 # Primary Storage Group Cannot Be Removed — The Removed Storage Group Comes Back
 
 >[!info] FOG 1.6 and later
->The fix is in FOG 1.6 dev-branch builds (the Patches channel) after 2026-12-02. It reaches `stable` with the next monthly stable release.
+>The fix is in FOG 1.7.0.
 
 ## Symptom
 

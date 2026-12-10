@@ -41,8 +41,8 @@ from the FOG server over HTTPS on every boot. No share holds a copy, and
 [[management/web/storage-sync|Storage Sync]] does not copy them. The editor
 does not open a connection to a storage node.
 
-> [!info] FOG 1.6 dev-branch and the next FOS release
-> The script store applies to the next FOS release and FOG 1.6 dev-branch. An
+> [!info] FOG 1.7.0 and FOS 1.7.0
+> The script store applies to FOS 1.7.0 and FOG 1.7.0. An
 > older FOS ignores `fosscripts=` and keeps reading the share. It runs the
 > copy on the share, not the copy in the script store.
 

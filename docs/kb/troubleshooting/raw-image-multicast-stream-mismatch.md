@@ -17,7 +17,7 @@ tags:
 A multicast deploy of a Raw image stops on every client. A unicast deploy of the same image works.
 
 >[!info] FOG 1.6.0 and 1.6.1
->Fixed on `dev-branch`, and in `stable` with the next release. FOGProject/fogproject#2422.
+>Fixed in FOG 1.7.0. FOGProject/fogproject#2422.
 
 ## Symptom
 
@@ -39,7 +39,7 @@ The fixed server names a Raw image stream `myimage`. It sends all `myimage.000`,
 
 ## Workaround for 1.6.0 and 1.6.1
 
-Deploy the Raw image with a unicast task, or update the server to `dev-branch`.
+Deploy the Raw image with a unicast task, or update the server to FOG 1.7.0.
 
 ## Related
 

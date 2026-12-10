@@ -15,7 +15,7 @@ tags:
 # Storage Node Not in Storage Management After Install
 
 >[!info] FOG 1.6 and later
->The fix is on `dev-branch` now ([issue #2523](https://github.com/FOGProject/fogproject/issues/2523)). It reaches stable with the next release.
+>The fix is in FOG 1.7.0 ([issue #2523](https://github.com/FOGProject/fogproject/issues/2523)).
 
 ## Symptom
 

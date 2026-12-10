@@ -14,7 +14,7 @@ tags:
 # Imaging Speed Shows a Number With No Unit, Such as "13.11/min"
 
 >[!info] FOG 1.6 and later
->The fix is in FOG 1.6 dev-branch builds after 2026-12-02. It ships in the next stable release after 1.6.1.
+>The fix is in FOG 1.7.0.
 
 ## Symptom
 

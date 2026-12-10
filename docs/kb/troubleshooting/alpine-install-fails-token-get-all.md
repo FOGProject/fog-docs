@@ -14,7 +14,7 @@ tags:
 # Alpine Install Fails With "Call to undefined function FOG\Items\token_get_all()"
 
 >[!info] FOG 1.6 and later
->The fix is on `dev-branch` now. It reaches stable with the next release. Alpine support is experimental.
+>The fix is in FOG 1.7.0. Alpine support is experimental.
 
 ## Symptom
 

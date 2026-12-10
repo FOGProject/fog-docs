@@ -30,7 +30,7 @@ listed none.
 
 ## Fixed in
 
-FOG 1.6 dev-branch now. In stable with the next release.
+FOG 1.7.0.
 
 The fixed viewer lists each transfer log as `<item> (<node>)`, for example
 `Win10 (node2) Image Transfer Log`.
