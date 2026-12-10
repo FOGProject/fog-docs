@@ -182,8 +182,9 @@ The server counts failed sign-ins for each IP address and each presented
 identity together. The identity is the Bearer token, the `fog-user-token`
 header, the basic-auth user name or the `fog-api-token` header, in that order.
 The first one present is the identity. The server reads it from the request
-headers and stores only a hash of it. A basic-auth user name counts without
-regard to case, because FOG finds the account the same way.
+headers and stores only a hash of it. For basic auth the limit counts for each
+account, not for each spelling of the user name: `admin`, `Admin` and `admin `
+are one account and share one count.
 
 The server checks that count before it tests any credential. When the IP
 address and identity are at the limit, the server answers 429 and tests
