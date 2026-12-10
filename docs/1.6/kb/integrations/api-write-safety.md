@@ -38,8 +38,16 @@ document. See [[1.6/kb/integrations/api-problems|API Errors (Problem Documents)]
 
 ## ETag, If-None-Match and If-Match
 
-`GET /{class}/{id}` sends an `ETag` header. The tag is a hash of the stored
-fields of the object. It changes when any field changes.
+`GET /{class}/{id}` sends an `ETag` header. The tag is a keyed hash (HMAC-SHA256)
+of the stored fields of the object. It changes when any field changes, a field
+that the response does not show included.
+
+The key is a secret of the server, `FOG_API_ETAG_KEY` in FOG Settings → API System.
+The server generates it the first time it needs it. The key is never shown in the
+API or in the settings page. Do not edit it. A tag is not computable without the
+key, so a tag does not confirm a guess at a hidden value such as a password.
+If you change the key, the only effect is that the tags that clients hold stop
+matching.
 
 ```
 $ curl -si -H "Authorization: Bearer $TOKEN" https://fog.example.com/fog/api/v1/os/1
@@ -151,7 +159,7 @@ and `Retry-After`, the number of seconds to wait.
 |---|---|---|---|
 | Per caller | Each request of a signed-in API token, or of a user who signs in with basic auth or the fog-api-token and fog-user-token headers. | 1200 each minute | [[1.6/kb/integrations/api-problems#rate_limit.exceeded\|rate_limit.exceeded]] |
 | Per IP, no sign-in | Each request to a route that needs no sign-in, such as `system/status`. | 300 each minute | [[1.6/kb/integrations/api-problems#rate_limit.exceeded\|rate_limit.exceeded]] |
-| Failed sign-ins per IP | Each request whose credential fails with a 401, and each request with no credential. | 20 each 300 seconds | [[1.6/kb/integrations/api-problems#rate_limit.auth_failures\|rate_limit.auth_failures]] |
+| Failed sign-ins per IP | Each request that presents a credential and gets a 401: a bad token, a bad password. A request with no credential at all also gets a 401, but it is not counted. | 20 each 300 seconds | [[1.6/kb/integrations/api-problems#rate_limit.auth_failures\|rate_limit.auth_failures]] |
 
 The IP address is the address that connects to the server. The server never
 reads `X-Forwarded-For`, because a client can write it.
@@ -186,8 +194,9 @@ Under FOG Configuration → FOG Settings → API System:
 | `FOG_API_RATE_LIMIT_ENABLED` | on | The switch for all three limits. |
 | `FOG_API_RATE_LIMIT_PER_MINUTE` | 1200 | Requests each minute for one token or user. 0 turns this limit off. |
 | `FOG_API_RATE_LIMIT_ANON_PER_MINUTE` | 300 | Requests each minute for one IP on a route that needs no sign-in. 0 turns this limit off. |
-| `FOG_API_AUTH_FAIL_LIMIT` | 20 | Failed sign-ins from one IP in a window. 0 turns this limit off. |
-| `FOG_API_AUTH_FAIL_WINDOW` | 300 | Seconds in the failed sign-in window. |
+| `FOG_API_AUTH_FAIL_LIMIT` | 20 | Failed sign-ins from one IP in a window. `FOG_API_AUTH_FAIL_LIMIT=0` disables the failed sign-in limit; the window is at least 1 second. |
+| `FOG_API_AUTH_FAIL_WINDOW` | 300 | Seconds in the failed sign-in window. The window is at least 1 second. A 0 here does not disable the limit: use `FOG_API_AUTH_FAIL_LIMIT=0`. |
+| `FOG_API_ETAG_KEY` | generated | The key of the ETags (see above). Do not edit. |
 
 A value that is not a number reads as its default.
 

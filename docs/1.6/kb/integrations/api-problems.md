@@ -110,7 +110,7 @@ the notes say.
 | <a id="server.internal"></a>`server.internal` | 500 | Internal error | An unexpected failure. Use the request id to find the cause in the server log. |
 | <a id="server.database"></a>`server.database` | 500 | Internal error | The database refused or failed the operation. Use the request id to find the cause in the server log. |
 | <a id="server.not_implemented"></a>`server.not_implemented` | 501 | Not implemented | The server does not do what the request asks. |
-| <a id="server.unavailable"></a>`server.unavailable` | 503 | Service unavailable | The server cannot answer now, for example while it applies a schema update. |
+| <a id="server.unavailable"></a>`server.unavailable` | 503 | Service unavailable | The server cannot answer now, for example while it applies a schema update, or when a request that carries an `Idempotency-Key` cannot use the key store (the request does not run). The `detail` of a 503 is the title of its code, not the text of an internal error. |
 | <a id="server.busy"></a>`server.busy` | 503 | The server is busy | Another request holds the lock of this object for more than 5 seconds. `Retry-After` is 1. Send the request again. |
 
 ### Not found for a class
