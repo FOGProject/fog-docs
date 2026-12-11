@@ -17,12 +17,38 @@ tags:
 
 ## Overview
 
-![[Dashboard.png]]
+![[Dashboard-1.6.png]]
 
 -   The FOG dashboard is the first page you are presented with after
     login.
 -   This page just gives you an overview of what is happening on your
     FOG server.
+
+## Changes from FOG 1.5
+
+>[!info] Applies to FOG 1.6 and later
+
+FOG 1.6 has a new web UI, so the dashboard looks different. It shows the same five cards, in the same places:
+
+| Card | Position | Same data as FOG 1.5 |
+|---|---|---|
+| System Overview | top row, left | yes, without the user name |
+| Storage Group Activity | top row, middle | yes |
+| Storage Node Disk Usage | top row, right | yes |
+| Imaging Over the last | middle row | yes, plus more time ranges |
+| Bandwidth | bottom row | yes |
+
+What changed:
+
+-   The main navigation is a menu on the left side. The icon bar at the top of FOG 1.5 is gone. Click ☰ at the top to collapse the menu.
+-   The name of the signed-in user is at the top of the left menu, not in **System Overview**.
+-   The group and node selectors are in the top right corner of their cards.
+-   **Imaging Over the last** has **60 Days**, **90 Days**, **6 Months** and **1 Year** next to **30 Days**.
+-   **Bandwidth** has a **Real Time** switch and a **5 Minutes** range.
+
+FOG 1.6 has no setting that brings back the FOG 1.5 layout. The FOG 1.5 dashboard looked like this:
+
+![[Dashboard.png]]
 
 ## Certificate expiry warning
 
@@ -48,21 +74,19 @@ A certificate from Let's Encrypt or your own CA is not renewed by FOG. Renew it 
 
 ## System overview
 
--   The system overview box is the the top left hand box on this page.
+-   The **System Overview** card is the top left card on this page.
 
--   The information presented in this box is
+-   The information presented in this card is
 
-    > -   the current user
-    > -   the server IP addresses or hostnames for your web server
-    > -   the server IP addresses or hostnames for your tftp server
-    > -   the server IP addresses or hostnames for your storage server
-    > -   This section also gives you the system uptime or how long the
-    >     system has been running without restart
-    > -   The system load
+    > -   **Web Server**: the IP address or hostname of your web server
+    > -   **Load Average**: the system load
+    > -   **System Uptime**: how long the system has been running
+    >     without restart
 
-## System Activity
+## Storage Group Activity
 
--   The system activity box is in the top row, the middle box.
+-   The **Storage Group Activity** card is in the top row, the middle card.
+-   Select the storage group in the top right corner of the card.
 - This section shows the unicast queue, or the number of unicast deploys that are currently in progress.
 	- The queue size can change and is based on the the Storage Group(s).
         -  Each storage node has a setting **Max Clients** making this the maximum number of hosts that this node can image to.
@@ -93,14 +117,14 @@ A certificate from Let's Encrypt or your own CA is not renewed by FOG. Renew it 
             Before FOG 1.7.0, every node counted every multicast job,
             and counted each host in the job again.
 
-## Disk Information
+## Storage Node Disk Usage
 
--   The disk information box is the top, right hand section of the
+-   The **Storage Node Disk Usage** card is the top right card of the
     dashboard page.
 -   This is a semi-realtime display of the storage remaining on the
     storage server.
--   There is also a drop-down box that can be changed to your storage
-    nodes to monitor their Disk Information.
+-   Select a storage node in the top right corner of the card to
+    monitor its disk usage.
 -   If you get an error in this box, please see \[\[Dashboard Error:
     Permission denied\...\]\] #page doesn't exist in rst yet
 
@@ -136,9 +160,11 @@ From FOG 1.7.0, the **Agent Versions** card is on **Hosts** → **Overview**, no
 
 ## Menu Bar
 
+On FOG 1.6 and later, the menu on the left side of every page replaces this menu bar. The links in the table below are the same.
+
 ![[MenuBar.png]]
 
-This menu appears at the top of every page on Fog's web UI. The icons
+On FOG 1.5, this menu appears at the top of every page on Fog's web UI. The icons
 are, from left to right:
 
 Menu Logo | Name | Description
