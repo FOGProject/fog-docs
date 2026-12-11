@@ -84,8 +84,15 @@ Two paths serve the same document:
 | `https://your-fog-server/fog/system/openapi` | Canonical, alongside the other `system/*` endpoints |
 | `https://your-fog-server/fog/swagger.json` | The filename most tooling looks for first |
 
-Both are unauthenticated, so a client can discover the server before it has credentials. They expose
-only the *shape* of the API — class names, field names and types — and no data.
+Both need a login, like every other API route. Send the two API token headers, or sign in to the web
+UI first. Any signed-in caller may read the document. A request with no credentials gets 401.
+
+The document carries no data, but it describes your server: the plugins you installed, the FOG build,
+and the server's address. That is why it needs a login.
+
+> [!note] On dev-branch now, and in stable releases after 1.7.0
+> FOG 1.7.0 and older serve both paths with no login. A tool that fetched the document with no
+> credentials must send the token headers once the server runs a newer build.
 
 Replace `/fog/` with your own web root if you changed it at install time.
 
@@ -121,22 +128,32 @@ cannot reach your server directly.
 ```bash
 npx @openapitools/openapi-generator-cli generate \
   -i https://your-fog-server/fog/swagger.json \
+  --auth "fog-api-token:$FOG_API_TOKEN,fog-user-token:$FOG_USER_TOKEN" \
   -g python -o fog-client
 ```
+
+`--auth` sends the two token headers with the fetch. Put the tokens in environment variables, not on
+the command line, so they stay out of your shell history.
 
 `openapi-generator` supports 50+ languages. Swap `-g python` for `go`, `java`, `csharp`, `rust` and
 so on.
 
 **Import into Postman or Insomnia** — both read an OpenAPI URL directly and build a request
-collection from it.
+collection from it. The fetch needs the token headers; if the tool cannot send headers on import,
+download the document first and import the file.
 
 **Read it offline** in [Swagger Editor](https://editor.swagger.io/) or
 [Redocly](https://redocly.com/), by pasting the downloaded document in.
 
 > [!tip] Self-signed certificates
 > A default FOG install uses a self-signed certificate, so a tool fetching the URL may refuse it.
-> Either trust the FOG CA on the machine running the tool, or download the document with
-> `curl -k` and feed the tool the local file.
+> Either trust the FOG CA on the machine running the tool, or download the document with `curl -k`
+> and feed the tool the local file:
+>
+> ```bash
+> curl -k -H "fog-api-token: $FOG_API_TOKEN" -H "fog-user-token: $FOG_USER_TOKEN" \
+>   -o fog-openapi.json https://your-fog-server/fog/swagger.json
+> ```
 
 ## What the document does and does not cover
 
