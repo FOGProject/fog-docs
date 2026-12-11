@@ -87,10 +87,10 @@ group wins over the bundle. See [[#What a host gets]].
 ### Add snapins and printers
 
 1. Open the **Snapins** tab or the **Printers** tab.
-2. Select the items to add. Click the add button.
+2. Select the items to add. Click **Add selected**.
 3. Set the order in the **Snapin Run Order** card or the **Printer Order**
    card. Click **Save order**.
-4. To remove an item, select it and click the remove button.
+4. To remove an item, select it and click **Remove selected**.
 
 Adding a snapin to a bundle does not run it. Deploy the snapin from the
 **Tasks** tab when you want it to run. Order only changes how snapins run when
@@ -105,7 +105,7 @@ You grant a bundle from a group or from a host.
 
 1. Open the group or the host.
 2. Open **Associations**, then the **Bundles** tab.
-3. Select the bundles to add. Click the add button.
+3. Select the bundles to add. Click **Add selected**.
 4. Set the order in the **Bundle Order** card. Click **Save order**.
 
 You can also click **Create New Bundle** on this tab. FOG creates the bundle
