@@ -49,4 +49,5 @@ again and save.
 
 ## Fixed in
 
-This behavior is in FOG 1.7.0 and later.
+This behavior is on `dev-branch` now. It reaches `stable` with the next
+release after 1.7.0.
