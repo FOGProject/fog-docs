@@ -622,10 +622,28 @@ either, the file downloads whole. `/proc/meminfo` does not show a container
 memory limit, so on a node in a container, keep the container limit well above
 what the largest image file needs.
 
-**How much it saves.** The saving depends on how much two files share. FOS
-compresses each image with `zstd --rsyncable`, so a change in a partition
-changes only nearby compressed bytes. A later FOS release can raise the
-saving further. The node log shows what each pull downloaded.
+**How much it saves.** The saving depends on how much two files share, and on
+the FOS that captured them. The node log shows what each pull downloaded.
+
+- FOS `20261211-214152` and later write each zstd image (formats 5 and 6) as one
+  zstd frame per chunk. A change in a partition then changes only its own
+  frames. In a lab test, a node downloaded 1.28 GB of a changed 28 GB
+  Windows 11 partition.
+- An older FOS compresses each image with `zstd --rsyncable`. A change also
+  changes compressed bytes after it. In the same test, the node downloaded
+  6.68 GB.
+
+Deploy and multicast do not change. The frames form one zstd stream, so an
+older FOS deploys an image from a newer one.
+
+The saving applies only to images captured with the newer FOS. Updating FOS
+does not rewrite the images you already have. The first capture with the newer
+FOS shares almost no chunks with an older capture, so its first replication
+downloads most of the file. From the next capture of that image, a node
+downloads only the changed chunks.
+
+A frame-per-chunk image is about 2% larger, and its capture uses about 24%
+more CPU time. In the lab, capture did not take longer on 12 CPUs.
 
 ## Master Node Status 
  
