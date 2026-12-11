@@ -1,0 +1,142 @@
+---
+title: API Errors (Problem Documents)
+aliases:
+    - API Errors
+    - API Problem Codes
+    - Problem Documents
+description: The body of every FOG REST API error, the code that identifies it, and the request id that finds it in the server log
+context_id: api-problems
+tags:
+    - 1_6-changes
+    - kb
+    - integrations
+    - api
+---
+
+# API errors (problem documents)
+
+> [!note]
+> This page applies to FOG 1.6 and later.
+
+Every error from the FOG REST API has a body that follows RFC 9457
+("problem details"). The body also keeps the `error` key that older scripts read.
+
+## The body
+
+```json
+{
+  "type": "https://docs.fogproject.org/en/latest/1.6/kb/integrations/api-problems#host.not_found",
+  "title": "Not found",
+  "status": 404,
+  "detail": "No such host.",
+  "instance": "urn:fog:request:6f0c2a9e1b7d4c35a8e2f19d03b7c6aa",
+  "code": "host.not_found",
+  "error": "No such host."
+}
+```
+
+| Member | Meaning |
+|---|---|
+| `code` | The stable key of the error. **Branch on this member.** |
+| `title` | A short name for the code. It is translated, so never branch on it. |
+| `detail` | What went wrong in this request. It is translated, so never branch on it. |
+| `status` | The HTTP status code. |
+| `type` | A link to the explanation of the code on this page. |
+| `instance` | `urn:fog:request:<id>`. The request id. |
+| `error` | The same text as `detail`. Older scripts and the web UI read it. |
+| `errors` | On a field validation failure: a list of `{"field", "code", "message"}`. |
+
+A few errors add members of their own at the top level. For example, an unknown
+filter lists the fields that are valid in `valid`. A conflict lists the blocking
+items in `conflicts`.
+
+## Media types
+
+The body is the same for every caller. Only the `Content-Type` changes:
+
+- `application/problem+json` when the request sends `Accept: application/problem+json`.
+- `application/problem+json` always, on the versioned prefix `/api/v1`. See
+  [[1.6/kb/integrations/api-versioning|API Versioning]].
+- `application/json` in all other cases, so a client that checks the media
+  type exactly keeps working.
+
+## The request id
+
+Every response carries the request id in the `FOG-Request-Id` header. An error
+also carries it in `instance`. The server never takes an id from the client.
+
+A 5xx body never carries the cause. To find the cause, search the PHP error
+log of the FOG server for the id:
+
+```
+grep 6f0c2a9e1b7d4c35a8e2f19d03b7c6aa /var/log/php-fpm/error.log
+```
+
+Quote the id when you ask for help in the forum.
+
+## Codes
+
+A code has the form `area.condition`. A new code can appear in any release.
+A client must treat an unknown code as the generic error for its status.
+The status in the table is the default. On `/api/v1` some statuses differ, as
+the notes say.
+
+| Code | Status | Title | Meaning |
+|---|---|---|---|
+| <a id="request.invalid"></a>`request.invalid` | 400 | Bad request | The request is malformed, and no more specific code applies. |
+| <a id="request.body_not_object"></a>`request.body_not_object` | 400 | The request body must be a JSON object | The body is valid JSON but is a list or a value, not an object. |
+| <a id="request.unknown_filter"></a>`request.unknown_filter` | 400 | Unknown filter field | A `filter` names a field the class does not have. `valid` lists the fields that exist. |
+| <a id="request.method_not_allowed"></a>`request.method_not_allowed` | 405 | Method not allowed | The route exists, but not for this HTTP method. The `Allow` header lists the methods that work. |
+| <a id="request.refused"></a>`request.refused` | 406 on unversioned routes, 422 on `/api/v1` | The request was refused | The server understood the request and will not act on it, for example removing the last administrator. |
+| <a id="request.conflict"></a>`request.conflict` | 409 | Conflict | The request conflicts with the current state, for example a name that is already in use. |
+| <a id="request.precondition_failed"></a>`request.precondition_failed` | 412 | A precondition failed | The `If-Match` header of a PUT or a DELETE does not match the current `ETag` of the object. The response carries the current `ETag`. See [[1.6/kb/integrations/api-write-safety\|API Write Safety]]. |
+| <a id="request.too_large"></a>`request.too_large` | 413 | The request is too large | The body is larger than the server accepts. |
+| <a id="idempotency.key_invalid"></a>`idempotency.key_invalid` | 400 | The Idempotency-Key is not valid | The key is empty, is longer than 255 characters, or has a character that is not printable ASCII. |
+| <a id="idempotency.key_reused"></a>`idempotency.key_reused` | 422 | The Idempotency-Key was used for another request | The key was already used with a different method, path or body. |
+| <a id="idempotency.in_progress"></a>`idempotency.in_progress` | 409 | The first request with this key is still running | Wait for `Retry-After` seconds and send the same request again. |
+| <a id="rate_limit.exceeded"></a>`rate_limit.exceeded` | 429 | Too many requests | The token, the user or the IP address sent more requests than its limit in the current minute. `Retry-After` gives the seconds to wait. |
+| <a id="rate_limit.auth_failures"></a>`rate_limit.auth_failures` | 429 | Too many failed sign-ins | The IP address sent too many requests with the same credential or user name, and it failed each time. The server does not test the credential of a request it refuses for this reason. `Retry-After` gives the seconds to wait. |
+| <a id="auth.unauthenticated"></a>`auth.unauthenticated` | 401 | Authentication required | The request has no credential, or the credential is not complete. |
+| <a id="auth.token_invalid"></a>`auth.token_invalid` | 401 | The token is not valid | The token is unknown or malformed. |
+| <a id="auth.token_revoked"></a>`auth.token_revoked` | 401 | The token was revoked | The token existed and its owner or an administrator revoked it. |
+| <a id="auth.forbidden"></a>`auth.forbidden` | 403 | Forbidden | The credential is valid, and the role does not give the permission this route needs. |
+| <a id="auth.csrf_invalid"></a>`auth.csrf_invalid` | 403 | The CSRF token is not valid | A request that used a browser session did not carry a valid CSRF token. |
+| <a id="auth.out_of_scope"></a>`auth.out_of_scope` | 403 on unversioned routes, 404 on `/api/v1` | The object is outside your scope | The object belongs to a site the user cannot see. On `/api/v1` the answer is the same as for an object that does not exist, with the code of that class. |
+| <a id="auth.network_denied"></a>`auth.network_denied` | 403 | Access from this network is denied | The role of the user limits API access to certain networks, and the request came from another one. |
+| <a id="validation.required"></a>`validation.required` | 400 on unversioned routes, 422 on `/api/v1` | A required field is empty | A required field is missing or empty. `errors` names it. |
+| <a id="validation.invalid"></a>`validation.invalid` | 400 on unversioned routes, 422 on `/api/v1` | A field value is not valid | A field value is not accepted. `errors` names it. |
+| <a id="validation.failed"></a>`validation.failed` | 422 | Validation failed | The request is well formed, and one or more checks failed. |
+| <a id="route.not_found"></a>`route.not_found` | 404 | Not found | No route matches the path. |
+| <a id="server.internal"></a>`server.internal` | 500 | Internal error | An unexpected failure. Use the request id to find the cause in the server log. |
+| <a id="server.database"></a>`server.database` | 500 | Internal error | The database refused or failed the operation. Use the request id to find the cause in the server log. |
+| <a id="server.not_implemented"></a>`server.not_implemented` | 501 | Not implemented | The server does not do what the request asks. |
+| <a id="server.unavailable"></a>`server.unavailable` | 503 | Service unavailable | The server cannot answer now, for example while it applies a schema update, or when a request that carries an `Idempotency-Key` cannot use the key store (the request does not run). The `detail` of a 503 is the title of its code, not the text of an internal error. |
+| <a id="server.busy"></a>`server.busy` | 503 | The server is busy | Another request holds the lock of this object for more than 5 seconds. `Retry-After` is 1. Send the request again. |
+
+### Not found for a class
+
+<a id="class.not_found"></a>
+
+An object that does not exist answers 404 with the code `<class>.not_found`.
+For example, `host.not_found`, `image.not_found` and `os.not_found`. The
+title is "Not found". All of these codes share this entry, because the list of
+classes depends on the server and its plugins.
+
+### Plugin codes
+
+<a id="plugin-codes"></a>
+
+A plugin can register its own codes. A plugin code always starts with
+`plugin.<name>.`, where `<name>` is the name of the installed plugin, for
+example `plugin.demo.quota_exceeded`. The plugin documents what its codes mean.
+The server refuses a plugin code outside this namespace, and it refuses a code
+that has the name of a core code.
+
+## What a body never contains
+
+A 5xx body never carries an exception message, a SQL statement, a file path or
+a node address. These go to the server log only, under the request id.
+A 4xx body keeps its message, because the message tells you what to correct.
+
+The fog-agent channel (`/agent/v1/`) keeps its own error body. It is not a
+problem document.
