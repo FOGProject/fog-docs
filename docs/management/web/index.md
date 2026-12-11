@@ -44,6 +44,7 @@ Documentation related to how to use the web management ui.
 - [[snapins|Snapin Management]]
 - [[software|Software Management]] — FOG 1.6 and later
 - [[printers|Printer Management]]
+- [[bundles|Bundles]] — FOG 1.6 and later
 - [[registration-profiles|Quick Registration Profiles]] — FOG 1.6 and later
 
 **Operations**

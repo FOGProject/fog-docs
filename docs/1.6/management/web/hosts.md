@@ -313,6 +313,9 @@ $subnets | ForEach-Object { # loop through each subnet
     display all the properties that were shown during host creation with
     the addition of snapin, printers, active directory, service
     settings, hardware, and login information.
+-   A host can also grant a bundle: a named list of software, snapins and
+    printers. Use **Associations** → **Bundles** on the host. See
+    [[bundles|Bundles]].
 -   The entire host object can be removed from the FOG system by
     clicking on the delete option at the bottom of the Host Menu.
 

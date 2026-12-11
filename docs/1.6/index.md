@@ -78,6 +78,7 @@ docs tree rather than moving here: [[oidc|OpenID Connect Sign-in]],
 [[secure-boot-setup-mode-enrollment|Secure Boot: Setup Mode Enrollment]],
 [[api-openapi-reference|OpenAPI Reference]],
 [[group-shared-state|Group Shared State]],
+[[bundles|Bundles]],
 [[storage-node-selection-hooks|Storage Node Selection Hooks]],
 [[plugin-schema-migrations|Plugin Schema Migrations]], and
 [[roles|Roles & Permissions]] (1.5's equivalent is the accesscontrol plugin,
