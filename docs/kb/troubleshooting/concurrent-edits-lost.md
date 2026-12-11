@@ -51,7 +51,7 @@ read was not in that list, so FOG removed it.
 
 ## Fixed in
 
-The fix is on `dev-branch` now. It reaches `stable` with the next release.
+The fix is in FOG 1.7.1 and later.
 
 - A save of an existing item writes only the fields that the writer changed
   and that differ from the stored value.

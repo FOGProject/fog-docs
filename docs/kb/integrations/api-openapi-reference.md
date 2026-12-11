@@ -90,7 +90,7 @@ UI first. Any signed-in caller may read the document. A request with no credenti
 The document carries no data, but it describes your server: the plugins you installed, the FOG build,
 and the server's address. That is why it needs a login.
 
-> [!note] On dev-branch now, and in stable releases after 1.7.0
+> [!note] FOG 1.7.1 and later
 > FOG 1.7.0 and older serve both paths with no login. A tool that fetched the document with no
 > credentials must send the token headers once the server runs a newer build.
 

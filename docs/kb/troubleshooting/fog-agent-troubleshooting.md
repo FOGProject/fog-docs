@@ -516,7 +516,7 @@ the agent renames the machine back to the FOG name.
 
 **Fix.** Turn on `FOG_AGENT_NAME_FROM_CLIENT` under **FOG Configuration → FOG
 Settings → FOG Agent**. FOG then takes the name the agent reports. This needs
-a FOG server with the setting (`dev-branch` now), and fog-agent 0.1.44 or
+a FOG server with the setting (FOG 1.7.1 and later), and fog-agent 0.1.44 or
 later. On Windows, FOG takes the new name at the first
 check-in after the machine reboots. FOG renames only when **Hostname Changer**
 and **AD join** are off for the host. See
