@@ -414,6 +414,9 @@ for the same package from one of its groups. Builds before this rule sent
 both entries; see
 [[software-installs-and-uninstalls-repeatedly|Software Installs and Uninstalls on Every Check]].
 
+To give the same list of entries to many groups or hosts, put the entries in
+a bundle and grant the bundle. See [[bundles|Bundles]].
+
 ### Install or uninstall on one host or one group
 
 The entry's **State** applies everywhere the entry is assigned. A host or a

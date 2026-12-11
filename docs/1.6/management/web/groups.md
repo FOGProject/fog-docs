@@ -253,6 +253,8 @@ there is no second step, and no button to press afterwards.
   members here, or from the Hosts list as above.
 - **Associations → Printer Associations** — the group's printers, plus which
   of them is the group's default.
+- **Associations → Bundles** — the bundles the group grants. A bundle is a named
+  list of software, snapins and printers. See [[bundles|Bundles]].
 - **Associations → Snapin Associations** — the group's snapins, plus the
   **Snapin Run Order** card, which orders the group's own snapins. A host runs
   its own snapins first, then these, in this order. Order only changes

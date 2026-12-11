@@ -78,6 +78,7 @@ page itself: [[oidc|OpenID Connect Sign-in]], [[local-login|The Local Login Page
 [[certificates|The Certificates Page]],
 [[supported-customizations|Supported customizations]],
 [[group-shared-state|Group Shared State]],
+[[bundles|Bundles]],
 [[host-identity|Host Identity]],
 [[ad-rejoin-placement|AD Rejoin and OU Placement]],
 [[storage-node-selection-hooks|Storage Node Selection Hooks]],
