@@ -152,6 +152,14 @@ tftp-root=/tftpboot
 # The default boot filename (BIOS / legacy), Server name, Server Ip Address
 dhcp-boot=undionly.kkpxe,,<fog_server_IP>
 
+# iPXE sends user class "iPXE" in its own DHCP request. UEFI iPXE gets FOG's
+# boot script, default.ipxe, from this proxy offer. The pxe-service lines below
+# exclude iPXE: a matching pxe-service line makes dnsmasq skip every dhcp-boot
+# line, and FOG's EFI iPXE has no PXE menu support. Without the exclusion,
+# iPXE uses the next-server of your main DHCP server instead of FOG.
+dhcp-userclass=set:ipxe,iPXE
+dhcp-boot=tag:ipxe,tag:!BIOS,default.ipxe,,<fog_server_IP>
+
 # Disable re-use of the DHCP servername and filename fields as extra
 # option space. That's to avoid confusing some old or broken DHCP clients.
 dhcp-no-override
@@ -192,11 +200,14 @@ pxe-prompt="Booting FOG Client", 1
 # "PXEBS ... Connection timed out" while dnsmasq's log cheerfully shows the
 # right filename being offered. Naming the FOG server sends it to FOG's tftpd.
 # This option is first and will be the default if there is no input from the user.
-pxe-service=X86PC, "Boot to FOG", undionly.kkpxe, <fog_server_IP>
-pxe-service=IA32_EFI, "Boot to FOG UEFI 32", i386-efi/snponly.efi, <fog_server_IP>
-pxe-service=x86-64_EFI, "Boot to FOG UEFI", secureboot/snponly-shimx64.efi, <fog_server_IP>
-pxe-service=BC_EFI, "Boot to FOG UEFI PXE-BC", secureboot/snponly-shimx64.efi, <fog_server_IP>
-pxe-service=ARM64_EFI, "Boot to FOG ARM64", secureboot/arm64-efi/snponly-shimaa64.efi, <fog_server_IP>
+#
+# tag:!ipxe keeps iPXE's own DHCP request off these lines. iPXE then gets
+# default.ipxe (UEFI) or undionly.kkpxe (BIOS) from the dhcp-boot lines above.
+pxe-service=tag:!ipxe,X86PC, "Boot to FOG", undionly.kkpxe, <fog_server_IP>
+pxe-service=tag:!ipxe,IA32_EFI, "Boot to FOG UEFI 32", i386-efi/snponly.efi, <fog_server_IP>
+pxe-service=tag:!ipxe,x86-64_EFI, "Boot to FOG UEFI", secureboot/snponly-shimx64.efi, <fog_server_IP>
+pxe-service=tag:!ipxe,BC_EFI, "Boot to FOG UEFI PXE-BC", secureboot/snponly-shimx64.efi, <fog_server_IP>
+pxe-service=tag:!ipxe,ARM64_EFI, "Boot to FOG ARM64", secureboot/arm64-efi/snponly-shimaa64.efi, <fog_server_IP>
 
 dhcp-range=<fog_server_ip>,proxy
 ```
@@ -246,6 +257,32 @@ Either way the script chainloads `tftp://<fog_server_IP>/default.ipxe`, which in
 turn chainloads your FOG server's boot script over HTTP or HTTPS. Which of those
 two it is depends on `BOOT_url_proto`, not on how you reach the web interface —
 see [[1.6/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]].
+
+### iPXE asks your router for default.ipxe
+
+The client loads iPXE, then shows this, with your router's IP and not FOG's:
+
+```
+Trying proxy DHCP...
+Checking for next-server...
+starting netboot to default.ipxe...
+tftp://<router_IP>/default.ipxe... Connection timed out
+Chainloading failed, hit 's' for the iPXE shell; reboot in 10 seconds
+```
+
+iPXE sends its own DHCP request, and that request also carries the client's
+architecture. If a `pxe-service` line matches it, dnsmasq answers from that
+line and skips the `dhcp-boot` line for iPXE. FOG's EFI iPXE has no PXE menu
+support, so it discards that answer. It then takes the next-server from your
+main DHCP server's offer. Many routers put their own IP in that field.
+
+The fault can show on one model and not on another on the same network.
+
+To fix it, add `tag:!ipxe,` to each `pxe-service` line and add the
+`dhcp-userclass` and `dhcp-boot=tag:ipxe,...` lines, as the config above shows.
+Then restart dnsmasq. A FOG server that runs dnsmasq itself
+(`--dhcp-engine dnsmasq --dhcp-proxy`, FOG 1.7.0 and later) writes this
+config for you.
 
 If the client loads iPXE but then hangs or errors when contacting FOG, the
 dnsmasq config is usually fine and the problem is downstream:
