@@ -84,9 +84,9 @@ These other lines can also show. They are not in the `The ... scripts` form:
   characters in a row: a blank line, an indented line, a space at the end of a
   line, or two spaces. So the SHA-256 never matches, and
   every task that runs that script stops. A script without those passes.
-  This is fixed on `dev-branch` now
-  (FOGProject/fogproject#2670), and in stable with the next release. To get
-  the fix, update the FOG server to `dev-branch`. Do not edit the scripts to
+  This is fixed in FOG 1.7.1
+  (FOGProject/fogproject#2670). To get
+  the fix, update the FOG server to FOG 1.7.1 or later. Do not edit the scripts to
   work around it: the change joins lines, so a reformatted script can still
   break.
 - **"differs from the listing", now and then.** A file in the store changed

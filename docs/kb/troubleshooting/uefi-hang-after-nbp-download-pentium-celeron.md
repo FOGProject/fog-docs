@@ -59,5 +59,4 @@ it, so copy it back after each install.
 
 ## Fixed in
 
-The fix is on `dev-branch` now. It reaches `stable` with the next release
-after 1.7.0. (fogproject#2716, fog-ipxe#16)
+The fix is in FOG 1.7.1 and later. (fogproject#2716, fog-ipxe#16)

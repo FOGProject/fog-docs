@@ -44,9 +44,9 @@ install turns it on.
 
 ## Fixed in
 
-FOG 1.7.0
+FOG 1.7.1
 ([fogproject#2671](https://github.com/FOGProject/fogproject/pull/2671))
-fixes this. The fix is on `dev-branch` now.
+fixes this.
 
 - A FOG Agent check-in marks the host online and records the address that the
   check-in came from.

@@ -260,7 +260,7 @@ through the coordinator above.
 ### Let the machine own its name
 
 >[!info] Applies to FOG 1.6 and later
->This needs a FOG server with the setting (`dev-branch` now), and fog-agent
+>This needs a FOG server with the setting (FOG 1.7.1 and later), and fog-agent
 >0.1.44 or later. An older fog-agent sends no name, and the host keeps
 >its name in FOG.
 
