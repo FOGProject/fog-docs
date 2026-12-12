@@ -47,7 +47,8 @@ have done the following:
 -   On FOG 1.6, install the FOG Agent instead of the FOG client. Leave
     its service running through Sysprep. See
     [[install-fog-agent#Capturing an image with the agent installed|Capturing an image with the agent installed]]
--   Sysprep the machine and shut it down
+-   Sysprep the machine and shut it down. To run Sysprep from the FOG web
+    UI, see [[sysprep-with-a-snapin-pack|Sysprep a reference machine with a snapin pack]].
 
 We're assuming here that you have a running FOG server, that you are
 able to log in on the FOG Web UI.
