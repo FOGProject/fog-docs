@@ -373,6 +373,26 @@ task with a `taskTypeID` key, for example:
 
 A successful task call returns an empty string (`""`).
 
+>[!info] Version 1 names the tasks it made (FOG 1.7.2)
+>On `/fog/api/v1/`, a task call answers `201 Created` with the tasks it made:
+>
+>```json
+>{"tasks": [{"id": 412, "url": "/fog/api/v1/task/412"}]}
+>```
+>
+>- When the call made exactly one task, the answer also carries
+>  `Location: /fog/api/v1/task/<id>`.
+>- A group or multicast task lists every task.
+>- A host task can reuse the task that the host already holds, for example a
+>  Single Snapin added to a queued snapin task. That answer is `200` with that
+>  task and no `Location`, because nothing was created.
+>- A task type that makes no task, such as a group Wake-Up, answers `200` with
+>  an empty `tasks`.
+>
+>To follow a task, read `GET /fog/api/v1/task/<id>`. Read `state.name` and
+>`percent`. `pct` is a zero-padded string, for example `"0000000042"`.
+>The unversioned call keeps the empty string.
+
 >[!info] Multi-Cast for a group in more than one storage group
 >Applies to FOG 1.7 and later. A Multi-Cast task for a group (`/fog/group/<id>/task`)
 >starts one session for each storage group that its hosts use. If the hosts use
@@ -400,6 +420,18 @@ Edit a host: `/fog/host/<id>/edit`. Example body:
 ```
 
 A successful edit returns the full JSON of the updated host object.
+
+A PUT changes only the fields in the body. Every other field keeps its value.
+This is a known difference from RFC 9110, where PUT replaces the whole object.
+
+### PATCH
+
+From FOG 1.7.2, `PATCH /fog/host/<id>` is the same partial update as PUT. It
+also works on `/edit` and `/update`, and on `/fog/api/v1/`. Use PATCH in new
+scripts, because it names what the call does.
+
+PATCH needs the same permission as PUT, and the same token scope. It takes
+`If-Match` the same way. PATCH does not work on `/join`.
 
 ## Boot PINs
 
