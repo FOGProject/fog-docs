@@ -112,6 +112,7 @@ the notes say.
 | <a id="server.not_implemented"></a>`server.not_implemented` | 501 | Not implemented | The server does not do what the request asks. |
 | <a id="server.unavailable"></a>`server.unavailable` | 503 | Service unavailable | The server cannot answer now, for example while it applies a schema update, or when a request that carries an `Idempotency-Key` cannot use the key store (the request does not run). The `detail` of a 503 is the title of its code, not the text of an internal error. |
 | <a id="server.busy"></a>`server.busy` | 503 | The server is busy | Another request holds the lock of this object for more than 5 seconds. `Retry-After` is 1. Send the request again. |
+| <a id="webhook.key_unavailable"></a>`webhook.key_unavailable` | 503 | The webhook signing key is not available | A webhook create or secret rotation needs the signing key file, and it is missing or bad. Run the installer. From 1.7.2. See [[1.6/kb/integrations/webhooks\|Webhooks]]. |
 
 ### Not found for a class
 
