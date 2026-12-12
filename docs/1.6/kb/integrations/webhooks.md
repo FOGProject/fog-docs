@@ -184,7 +184,9 @@ FOG refuses a URL that points at:
 
 - loopback, link-local or unspecified addresses, in every spelling;
 - this FOG server: its interface addresses, the `FOG_WEB_HOST` address,
-  and the installer's `--extra-server-ip` and `--extra-server-name` values.
+  its hostname, the installer's `--extra-server-ip` and
+  `--extra-server-name` values, and the names on the DNS Names page. FOG
+  knows the `--extra-server-ip` list after the 1.7.2 installer runs.
 
 Private ranges, such as `10.0.0.0/8`, are allowed. Every address a name
 resolves to must pass, and FOG connects only to the address it checked.
