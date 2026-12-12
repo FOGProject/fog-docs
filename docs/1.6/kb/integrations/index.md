@@ -16,6 +16,7 @@ tags:
 - [[1.6/kb/integrations/api-versioning|API Versioning]]
 - [[1.6/kb/integrations/api-problems|API Errors (Problem Documents)]]
 - [[1.6/kb/integrations/api-write-safety|API Write Safety (ETag, Idempotency-Key, Rate Limits)]]
+- [[1.6/kb/integrations/webhooks|Webhooks]]
 
 Also 1.6-only, with no 1.5 fork:
 [[api-openapi-reference|OpenAPI Reference]].
