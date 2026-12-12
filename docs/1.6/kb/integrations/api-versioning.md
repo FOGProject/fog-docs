@@ -8,6 +8,7 @@ description: The /api/v1 prefix of the FOG REST API, what the unversioned routes
 context_id: api-versioning
 tags:
     - 1_6-changes
+    - 1_7-changes
     - kb
     - integrations
     - api
@@ -52,8 +53,8 @@ scripts keep working.
 
 ## What version 1 changes
 
-Version 1 is the same contract with the errors corrected. Everything else is
-the same, and a success body is byte for byte the same.
+Version 1 is the same contract with the errors corrected. From FOG 1.7.2,
+version 1 also corrects the data layer.
 
 | | `/api/v1` | Unversioned |
 |---|---|---|
@@ -64,9 +65,39 @@ the same, and a success body is byte for byte the same.
 | A refusal with no specific code | 422 | 406 |
 | Everything else | Same | Same |
 
-New integrations should use `/api/v1`. The OpenAPI document of the server lists
-`<base>/api/v1` first in `servers`, so a client you generate from it targets
-version 1.
+New integrations should use `/api/v1`. Generate a version 1 client from
+`<base>/api/v1/system/openapi`. That document lists the version 1 server and
+the version 1 shapes. From FOG 1.7.2, the unversioned document lists only the
+unversioned server.
+
+### The data layer of version 1 (FOG 1.7.2)
+
+These changes apply to entity lists (list, search, current, pendingmacs) and to
+entity bodies (a GET, and the body after a create or an edit). Count, names,
+ids, unisearch and `system/*` keep the unversioned bodies.
+
+| | `/api/v1` | Unversioned |
+|---|---|---|
+| Time out | RFC 3339 in UTC, for example `2026-12-12T14:03:00Z` | `2026-12-12 14:03:00`, no zone |
+| Time you send | Must carry `Z` or `+hh:mm`. A time with no zone is 422 | No zone |
+| Filter time | Must carry a zone, for `=`, IN and the operators. A time with no zone is 422 | No zone |
+| `tinyint(1)` column | `true` or `false` | `0` or `1` |
+| Empty date, id or optional text | `null` | `""` or `0000-00-00 00:00:00` |
+| List body | `{"data", "page": {"start", "length", "returned"}, "links": {"next", "prev"}}` | `data`, `recordsTotal`, `nextUrl` and more |
+| `DT_RowId` on a row | Not sent | Sent |
+| Create | `201 Created` and `Location: /fog/api/v1/<class>/<id>` | `200`, no `Location` |
+
+To page a version 1 list, follow `links.next` until it is `null`. In cursor
+mode, `page.start` is `null`.
+
+A time stored before the server moved to UTC is converted from the install time
+zone. Some times stored near the move can be local or UTC. FOG cannot know
+which, so version 1 sends `null` for them. These times fall between the move
+and the install zone's offset after it. An install at or west of UTC has no
+such times.
+
+An `Idempotency-Key` belongs to one prefix. A key sent on `/fog/` and then on
+`/fog/api/v1/` answers 422 `idempotency.key_reused`.
 
 ## The contract version in the OpenAPI document
 
