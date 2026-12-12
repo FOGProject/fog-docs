@@ -35,6 +35,7 @@ or github issues to report the problem and get help.
 - [[macos-web-certificate-not-standards-compliant|Safari Rejects the FOG Web Certificate — Not Standards Compliant]] — fixed in FOG 1.7.0
 - [[log-viewer-no-transfer-logs|Log Viewer Lists No Transfer Log]] — fixed in FOG 1.7.0
 - [[no-disk-intel-raid-mode|FOS Finds No Disk on an Intel Machine in RAID Mode]] — fixed in FOS kernels built after 2026-12-01
+- [[wake-up-completes-queued-snapin-task|A Wake-up Task Completes the Host's Queued Snapin Task]] — fixed on dev-branch (#2745)
 - [[check-tasks-use-only-one-disk|Disk Surface Test, Test Disk or File Recovery Uses Only One Disk]] — fixed in FOS Latest 20261203-135316
 - [[set-e-script-stops-at-funcs-sh|A set -e Script Stops When It Sources funcs.sh]] — fixed in the next FOS release, promoted to Latest
 - [[dhcp-engine-switch-keeps-old-engine|Switching the DHCP Engine Leaves the Old Engine Running]] — fixed in FOG 1.7.0
