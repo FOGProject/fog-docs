@@ -106,6 +106,67 @@ The same card lists your existing tokens with their creation date and when each
 was last used, so a token nothing has touched in months is easy to spot and
 delete. Deleting a user deletes that user's tokens with it.
 
+#### Scopes and expiry
+
+From FOG 1.7.2, a token can carry less than its owner's full access, and it can
+expire. The issue form has two new fields. The token list shows them in the
+**Scope** and **Expires** columns.
+
+**Access** sets what the token can do:
+
+| Mode | What the token can do |
+|---|---|
+| Full access | Everything its owner can do. This is the default, and every token issued before 1.7.2 keeps it. |
+| Read-only | Only the `view` permissions its owner holds, for example `host.view`. |
+| Custom | Only the permissions you pick, in the same words as `x-fog-permission` in the API document: `host.view`, `host.*`, `*`. |
+
+The token acts with the owner's permissions that a scope also covers. A role
+change that removes a permission from the owner removes it from the token at
+once. A role change that adds a permission never adds it to a scoped token.
+
+A request outside the token's scope answers `403 Forbidden`. Scopes apply to
+Bearer tokens only. The `fog-api-token` and `fog-user-token` headers, basic
+auth and a browser session keep the owner's full permissions.
+
+**Expires** is optional. The token stops working at the end of the day you
+pick, in your own time zone. An expired token answers `401` with the problem
+code `auth.token_expired` and this header:
+
+```
+WWW-Authenticate: Bearer error="invalid_token", error_description="The access token expired"
+```
+
+A disabled or unknown token still answers `401` with `auth.token_invalid`.
+
+The setting `FOG_API_TOKEN_MAX_DAYS` (FOG Configuration → FOG Settings → API
+System) caps the lifetime of a new token. The default, `0`, means no limit.
+With a limit set, a token issued with no date gets the maximum, and a later
+date is refused. The setting never changes a token that already exists.
+
+#### Issuing a token for another user
+
+An administrator can issue a token on behalf of another user, for a service
+account or an unattended integration. Use FOG Configuration → **API Tokens**,
+or the **API** tab of that user.
+
+From FOG 1.7.2, the person who issues the token must hold every permission it
+carries:
+
+- A Full access token for another user needs that user's permissions to fit
+  inside yours. This is the same rule as impersonation.
+- A Custom token may list only permissions you also hold.
+- A Read-only token keeps only the view permissions you also hold.
+
+A refused request shows "The token cannot carry a permission that its owner, or
+you, do not hold."
+
+>[!warning] Delegated token issuing changed in 1.7.2
+>Before 1.7.2, any role with `apitoken.create` could issue a Full access token
+>for any user it could see, the main administrator included. That token acted
+>as that user. If a helpdesk or automation role issues tokens for service
+>accounts, give each service account a role that fits inside the issuing role.
+>A `*` administrator can still issue a token for any user.
+
 >[!tip] `Bearer` with nothing after it
 >If you build the header from a config value that turns out to be unset, you
 >send a bare `Authorization: Bearer`. FOG answers `401 Unauthorized` for that
