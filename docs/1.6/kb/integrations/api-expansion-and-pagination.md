@@ -9,6 +9,7 @@ aliases:
     - Plugin Items
 tags:
     - 1_6-changes
+    - 1_7-changes
     - kb
     - integrations
     - api
@@ -210,6 +211,100 @@ end
 
 puts "total collected: #{hosts.length}"
 ```
+
+---
+
+## Sorting, fields, filter operators and cursor paging
+
+From FOG 1.7.2, a list route takes four more query parameters. The unversioned
+routes and `/api/v1/` both accept them. Each one is optional. A request without
+them gets the same response as before.
+
+### Sorting (`?sort`)
+
+`sort` orders a list by one or more fields. Put `-` before a field for
+descending order. Use at most 5 different fields. FOG always adds `id` as the
+last key, so two rows never tie.
+
+```bash
+curl -H 'Authorization: Bearer fog_...' \
+     'http://fog-server/fog/host?sort=-createdTime,name&length=20'
+```
+
+A field must be a declared field of the class. A masked field, for example a
+host's `ADPass` or a setting's `value`, is refused like an unknown field.
+
+### Sparse fields (`?fields`)
+
+`fields` trims each row to the fields you name. `id` always stays. The keys of a
+requested `expand` token stay too. A single GET takes `fields` as well.
+
+```bash
+curl -H 'Authorization: Bearer fog_...' \
+     'http://fog-server/fog/host?fields=name,ip&length=50'
+curl -H 'Authorization: Bearer fog_...' \
+     'http://fog-server/fog/host/237?fields=name,ip'
+```
+
+### Filter operators
+
+The `filter` parameter and the `/list/<filter>` path form take an operator in
+brackets after the field:
+
+| Operator | Meaning |
+|---|---|
+| `gt`, `gte` | greater than, greater than or equal |
+| `lt`, `lte` | less than, less than or equal |
+| `ne` | not equal. A row whose field is NULL never matches. |
+| `like` | pattern match. `*` matches any text. |
+
+Two operators on one field make a window. URL-encode the filter value:
+
+```bash
+# Hosts created in January 2026
+curl -H 'Authorization: Bearer fog_...' \
+     'http://fog-server/fog/host?filter=createdTime%5Bgte%5D%3D2026-01-01%26createdTime%5Blt%5D%3D2026-02-01'
+```
+
+A date or datetime field takes `YYYY-MM-DD` or `YYYY-MM-DD HH:MM:SS` only.
+`/fog/<class>/count` takes operators. `/names` and `/ids` refuse them.
+
+>[!note] `field[x]=value` changed meaning in 1.7.2
+>Before 1.7.2, FOG read `createdTime[gte]=2026-01-01` as "equals
+>2026-01-01", because of how PHP parses brackets. FOG now applies the
+>operator. An unknown operator answers 400.
+
+### Cursor paging (`?cursor`)
+
+Offset paging (`start` and `length`) skips or repeats rows when rows are added
+or removed between requests. Cursor paging does not. Send an empty `cursor` for
+the first page. Then send the `nextCursor` or `prevCursor` from the response.
+
+```bash
+curl -H 'Authorization: Bearer fog_...' \
+     'http://fog-server/fog/host?sort=-id&length=100&cursor='
+# -> {"data": [...], "nextCursor": "eyJ2Ijox...", "prevCursor": null, ...}
+curl -H 'Authorization: Bearer fog_...' \
+     'http://fog-server/fog/host?sort=-id&length=100&cursor=eyJ2Ijox...'
+```
+
+- Keep the same `sort` and `filter` on every page. A cursor from another sort
+  is refused.
+- Do not send `start` with `cursor`.
+- Every sort field must be NOT NULL. An enum, text or blob field cannot be a
+  cursor sort field. `id` always works.
+- `nextCursor` is `null` on the last page. `prevCursor` is `null` on the first.
+- `nextUrl` and `prevUrl` carry the cursor too, so a loop on `nextUrl` works in
+  both modes.
+- `recordsFiltered` still counts every row that matches the filter.
+
+### Errors
+
+| Request | Unversioned | `/api/v1/` |
+|---|---|---|
+| `sort` or `fields` names an unknown or masked field | 400 `validation.unknown_field` | 422 |
+| A bad operator, date, sort list or cursor, or `start` with `cursor` | 400 `validation.invalid` | 422 |
+| `filter` names an unknown field | 400 `request.unknown_filter` | 400 |
 
 ---
 
@@ -432,3 +527,7 @@ sensitive fields stripped.
 | Page an expanded list                  | Send an explicit `length` ≤ 2500.                            |
 | Read plugin associations               | Look under `pluginItems`.                                    |
 | Get decrypted secrets                  | Direct single-entity GET only (never lists/expansions).      |
+| Sort a list (1.7.2)                    | `?sort=-createdTime,name`                                     |
+| Return only some fields (1.7.2)        | `?fields=name,ip`                                             |
+| Filter a date window (1.7.2)           | `?filter=createdTime[gte]=…&createdTime[lt]=…` (URL-encoded) |
+| Page without skips or repeats (1.7.2)  | `?cursor=` first, then the returned `nextCursor`.            |
