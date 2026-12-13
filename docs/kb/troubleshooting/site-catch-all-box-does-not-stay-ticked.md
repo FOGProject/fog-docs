@@ -37,7 +37,7 @@ A ticked box sets the flag, and an unticked box clears it. The flag changes only
 
 ## Update to `dev-branch`
 
-Updating a FOG server to `dev-branch` is a supported update path. After the update, tick **Catch-All Site** on the site you want and click **Update**.
+Updating a FOG server to `dev-branch` is a supported update path. The update does not restore a flag that an earlier save cleared. After the update, check that the site you want is still the catch-all. If it is not, tick **Catch-All Site** on that site and click **Update**.
 
 ## Workaround for older versions
 
