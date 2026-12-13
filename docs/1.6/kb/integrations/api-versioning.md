@@ -82,6 +82,10 @@ ids, unisearch and `system/*` keep the unversioned bodies.
 | Time you send | Must carry `Z` or `+hh:mm`. A time with no zone is 422 | No zone |
 | Filter time | Must carry a zone, for `=`, IN and the operators. A time with no zone is 422 | No zone |
 | `tinyint(1)` column | `true` or `false` | `0` or `1` |
+| Other integer column | A JSON number, from FOG 1.7.2 | A number or a string, for example `"007"` |
+| Task `pct` | A number, `0` when unset | A string such as `"007"`, or a number |
+| A multicast session with no image | `image` is `""` | `image` is an object whose fields are `null` |
+| Empty user preferences | `prefs` is `{}` | `prefs` is `[]` |
 | Empty date, id or optional text | `null` | `""` or `0000-00-00 00:00:00` |
 | List body | `{"data", "page": {"start", "length", "returned"}, "links": {"next", "prev"}}` | `data`, `recordsTotal`, `nextUrl` and more |
 | `DT_RowId` on a row | Not sent | Sent |
