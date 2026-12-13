@@ -88,3 +88,4 @@ or github issues to report the problem and get help.
 - [[firmware-update-capsule-skipped-or-not-applied|Firmware Update Skips a Capsule or the Capsule Is Not Applied]] — FOG 1.7 and later
 - [[group-task-no-image|Group Task Fails With "No hosts are assigned an image"]] — fixed on dev-branch (#2755)
 - [[ad-tab-save-blanks-product-key|Saving a Host's Active Directory Tab Blanks Its Windows Product Key]] — fixed on dev-branch (#2754)
+- [[ad-tab-save-clears-or-changes-ou|Saving a Host's Active Directory Tab Clears or Changes Its OU]] — fixed on dev-branch (#2759)
