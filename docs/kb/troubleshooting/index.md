@@ -86,3 +86,4 @@ or github issues to report the problem and get help.
 - [[host-edit-saves-then-host-is-not-valid|A Host Change Saves, Then Shows "Host is not valid!"]] — fixed in FOG 1.7.0
 - [[secure-boot-dbx-update-refused|Secure Boot dbx Update Refused]] — FOG 1.7 and later
 - [[firmware-update-capsule-skipped-or-not-applied|Firmware Update Skips a Capsule or the Capsule Is Not Applied]] — FOG 1.7 and later
+- [[group-task-no-image|Group Task Fails With "No hosts are assigned an image"]] — fixed on dev-branch (#2755)
