@@ -117,7 +117,7 @@ green tick, a yellow warning or a red cross. The checks are in two groups.
 |---|---|---|
 | On the source server | The source answers with the confirmed pin. | Check that the source is on. If its certificate changed, confirm the new pin. |
 | On the source server | The source accepts the token and offers images ready to pull. | Give the token's user `imagetransfer.pull`. Tick **Allow remote pull** on each image to share. |
-| On the source server | The token can read `group.view` and `host.view`. | Give the token's user both. Only **Pull group** needs them. |
+| On the source server | The token can read `group.view` and `host.view`. | Give the token's user both. Only **Pull group** needs them. A source on an older FOG release cannot be checked for this: update the source. |
 | On this server | The master node of the storage group is on this machine. It shows the free space. | Pick a storage group whose master node is this server. |
 | On this server | Image replication is on. | Turn on `SYNCREPLICATORGLOBALENABLED` and `SYNCREPLICATORIMAGESENABLED` in **FOG Settings**. |
 
