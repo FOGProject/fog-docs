@@ -107,6 +107,20 @@ downloadable slots and no way to name a file.
 A row reading "N certificates in this file" is a bundle rather than a single
 certificate; the download gives you the whole bundle.
 
+### Web server certificate
+
+The **Web server certificate** tab has the line **TLS pin for remote FOG
+servers**. It shows the pin of the key that this server's web address serves. The
+admin of another FOG server compares this pin with the pin that the other server
+read. Then the admin confirms the pin and saves an API token. See
+[[remote-fog-servers|Remote FOG Servers]].
+
+If the web server does not serve HTTPS on this address, the line says that the
+pin is not available.
+
+This applies to FOG 1.7.2 and later, and to `dev-branch` now. An older server
+shows no such line.
+
 ### External root CA
 
 Upload a root CA in PEM and FOG installs it into the server's OS trust store,

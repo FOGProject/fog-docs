@@ -1,0 +1,228 @@
+---
+title: Remote FOG Servers
+aliases:
+    - Remote FOG Servers
+    - Pull images from another FOG server
+    - Independent server image pull
+description: Connect this FOG server to another, independent FOG server, confirm its TLS pin, save an API token, and pull its images onto a local storage group
+context_id: remote-fog-servers
+tags:
+    - 1_7-changes
+    - management
+    - web-management
+    - web-ui
+    - images
+    - storage
+    - security
+---
+
+# Remote FOG Servers
+
+>[!note] FOG 1.7.2 and later
+>This page applies to FOG 1.7.2 and later, and to `dev-branch` now. Both
+>servers need it. An older source server lists no images. An older puller has
+>no **Remote FOG Servers** page.
+
+The **Remote FOG Servers** entry is in the sidebar, after the storage group
+entries. The page lets this server pull images from another FOG server. The other server is independent. It has its own
+database, its own storage and its own DHCP.
+
+Use it to load a portable server. Connect the portable server to the network of
+the source server. Pick the images. Take the portable server to a place with no
+uplink.
+
+The server that holds the images is the **source**. The server that pulls them
+is the **puller**. The puller always starts the transfer. The source never
+pushes.
+
+Set up the source first. See
+[[image-transfer-between-fog-servers|Image transfer between FOG servers]] for the
+source steps and for what every default install needs.
+
+## Permissions
+
+The page uses the `remoteserver` permission node. No role holds it after an
+upgrade. Only a user with `*` can open the page until you grant it. See
+[[roles|Roles & Permissions]].
+
+| Action | Permission |
+|---|---|
+| Open the page and read the lists | `remoteserver.view` |
+| Add a server | `remoteserver.create` |
+| Edit a server, confirm a pin, save a token, pull, unlink | `remoteserver.edit` |
+| Delete a server | `remoteserver.delete` |
+| Pick an image | `remoteserver.edit` and `image.create` |
+
+## Add a server
+
+1. Open **Remote FOG Servers**.
+2. Enter a **Name**.
+3. Enter the **Web address** of the source. This is the address of its web
+   root, for example `https://source.example.com/fog`.
+4. Select the **Pull into storage group**.
+5. Click **Add server**.
+
+The address must use HTTPS. It must have no user name in it. It must not resolve
+to a loopback, link-local or unspecified address. A private address is allowed.
+
+The master node of the storage group must be on this machine. The pull helper
+writes to a local path. The form refuses any other group.
+
+FOG reads the TLS key of the source and shows its pin. FOG sends no token yet.
+
+## Confirm the pin
+
+The first connection trusts the pin that you confirm. This step protects the
+token.
+
+1. On the source server, open **FOG Configuration → Certificates**.
+2. Read the line **TLS pin for remote FOG servers**. See
+   [[certificates|The Certificates Page]].
+3. On the puller, type that pin in the field.
+4. Click **Confirm pin**.
+
+FOG compares the pin that you typed with the pin that it read. If they differ,
+FOG confirms nothing. The token field stays hidden until you confirm a pin.
+
+If the source later presents another key, the server card shows both pins and a
+**Confirm new pin** button. Pulls from that server stop until you confirm. Compare
+the new pin with the source before you click.
+
+## Save a token
+
+1. On the source, create an API token for a user whose role holds
+   `imagetransfer.pull`. See
+   [[image-transfer-between-fog-servers|Image transfer between FOG servers]].
+2. On the puller, paste the token in **API token**.
+3. Click **Save token and test**.
+
+FOG sends one request to the source, pinned to the confirmed key. FOG saves the
+token only when the source answers with a list. FOG encrypts the token with the
+key in `remote.key`. The page never shows the token again.
+
+If `remote.key` is missing, FOG refuses to save the token. Run the FOG installer
+again. It creates the key.
+
+## Pull an image
+
+The server card lists the images that the source offers. Each row shows the
+generation, the size and **Ready to pull**.
+
+1. Click **Pull** on an image.
+2. Check the **Local image path**. FOG proposes the source name made safe. It adds
+   a suffix when the name is in use.
+3. Tick **Pull again when the source has a new generation** to keep the image
+   current. This is the **Auto** setting.
+4. Click **Pull**.
+
+FOG creates a local image. The image is disabled and has **Allow remote pull** off.
+The next pull pass fetches the files. When the first pull finishes, FOG enables
+the image if it was enabled on the source. FOG also adds the image to the storage
+group, so replication carries it to the other nodes of the group.
+
+FOG refuses a pick when:
+
+- an image of that name exists already;
+- the local path is not one new folder name, or is a reserved name such as `dev`,
+  `postdownloadscripts`, `postinitscripts`, `.fog-pull` or `.chunks`;
+- this server has no operating system, image type or partition type of the name
+  that the source uses.
+
+A pick needs `image.create` as well as `remoteserver.edit`.
+
+## How a pull runs
+
+The pull runs in the FOGSyncReplicator service, once for each pass.
+
+- With **Auto** on, FOG lists the source every pass. It pulls when the source
+  lists a new generation. It does not ask for a grant when nothing changed.
+- With **Auto** off, FOG pulls only when you click **Pull now**.
+- FOG downloads each missing or changed file into a staging folder,
+  `.fog-pull/<image id>`, on the storage root. FOG checks each file there.
+- FOG leaves the live image folder alone until every file is checked.
+- Then FOG disables the image, moves the staged files into place, removes the
+  files that the source does not name, and enables the image again.
+
+A pull that stops during the download leaves the old copy whole. The image stays
+enabled and deployable. The state shows **Pulling** with a message that starts
+with `Paused`. The next pass resumes from the staged files.
+
+A pull that stops during the move leaves the image disabled. The state shows
+**Moving files**. The next pass finishes the moves. A deploy of the image is
+refused until then.
+
+If a task or a multicast session uses the image, FOG waits. The message says
+`Waiting: a task uses this image`. FOG tries again at the next pass.
+
+The pull needs free space on the storage root for the changed files plus
+256 MiB. With less space, the image fails and the message names the space needed
+and the space free. FOG changes nothing in that case.
+
+## The state of a linked image
+
+| State | Meaning |
+|---|---|
+| New | The pick is saved. The first pull has not started. |
+| Pulling | The pull is in progress, or paused. The message says which. |
+| Moving files | The staged files are moving. The image is disabled. |
+| Up to date | The local copy is the generation that the source lists. |
+| Local copy changed | Someone changed the local image after the last pull. FOG stops. |
+| Gone from the source | The source does not list the image now. The local copy stays as it is. |
+| Failed | A file did not match, the manifest was not safe, or there was not enough space. |
+
+An automatic pull that failed does not run again until the source lists another
+generation. **Pull now** runs it at once. A paused pull is not a failure. It runs
+again at every pass.
+
+### Local copy changed
+
+FOG never overwrites local work. Before it pulls a new generation, FOG compares
+the local image with the copy that it pulled last. A new local generation or a
+changed file list stops the pull.
+
+- Click **Unlink** to keep the image as a local image.
+- Click **Accept source copy** to replace the local copy with the source copy.
+
+### Unlink
+
+**Unlink** works in every state. The image stays on this server as a local image.
+In the **Moving files** state, the image stays disabled, and its folder holds
+files of two generations.
+
+## Edit or delete a server
+
+Click **Edit** on the server card to change the name, the address, the storage
+group, or **Enabled**.
+
+- FOG refuses a change of address or storage group while images are linked to
+  the server. Unlink the images first.
+- A new address drops the confirmed pin and the saved token. Confirm the new pin
+  and save the token again.
+
+**Delete server** removes the server and its links. The images stay on this
+server as local images.
+
+## When the source does not answer
+
+- A DNS error, no route or a time-out shows **Unreachable since** and the last
+  error. FOG changes no image. It tries again at the next pass.
+- A changed pin, a 401 or a 403 shows on the server card and on each linked
+  image. These need an action from you.
+
+## An image that is pulled
+
+The edit page of a pulled image shows **Pulled from** and the server and image
+name. The page refuses to enable the image while its files move, or before its
+first pull finishes. A pulled image shows the state **Pulling** on its
+**Integrity** tab during a move. The API reports that state as **Not Verified**.
+
+A stolen portable server holds the token and the key that protects it. Revoke the
+token on the source if you lose a puller.
+
+## See also
+
+- [[image-transfer-between-fog-servers|Image transfer between FOG servers]]
+- [[images|Image Management]]
+- [[storage-node|Storage Node Management]]
+- [[certificates|The Certificates Page]]
+- [[roles|Roles & Permissions]]

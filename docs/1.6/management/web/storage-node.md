@@ -559,6 +559,35 @@ pull fails. A failed pull shows as **Failed** for that node on the image's
 replication cycle. To go back to FTP, uncheck **Pull images over HTTPS** on the
 node.
 
+### A pull stages its files and needs free space
+
+A node pull no longer writes into the live image folder while it downloads. This
+holds for the pull from a master, and for the pull from another FOG server. See
+[[remote-fog-servers|Remote FOG Servers]].
+
+- The node downloads each missing or changed file into
+  `.fog-pull/<image id>` on its storage root, and checks it there.
+- The node leaves the live image folder alone until every file is checked.
+- Then the node moves the staged files into place, and removes the files that
+  the manifest does not name.
+
+A pull that stops before the move leaves the old copy of the image whole. The
+next cycle resumes from the staged files that are still right.
+
+The node needs free space on its storage root for the changed files of the new
+generation, plus 256 MiB. A recapture changes almost every file, so plan for
+free space about the size of the largest image. This is the same headroom the
+master needs to capture that image. With less space, the pull fails and changes
+nothing. The node keeps serving the old copy, whole, until the pull succeeds.
+The **Integrity** tab shows this message:
+
+    Not enough free space on /images for the pull: it needs 5.3 GiB and 2 GiB is free
+
+Free space or remove other files, then wait for the next cycle.
+
+A node pull that used to run in place needs this free space now. This applies
+to FOG 1.7.2 and later, and to `dev-branch` now.
+
 ### How the master knows the node
 
 The node signs each request with the storage node database password and the

@@ -41,6 +41,7 @@ Documentation related to how to use the web management ui.
 - [[groups|Group Management]] — differs between FOG 1.5 and 1.6
 - [[images|Image Management]] — differs between FOG 1.5 and 1.6
 - [[storage-node|Storage Node Management]] — differs between FOG 1.5 and 1.6
+- [[remote-fog-servers|Remote FOG Servers]] — FOG 1.7.2 and later
 - [[snapins|Snapin Management]]
 - [[software|Software Management]] — FOG 1.6 and later
 - [[printers|Printer Management]]

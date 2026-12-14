@@ -503,6 +503,7 @@ The log file is `/opt/fog/log/fogimageverify.log`. Find the settings in
 |---|---|
 | Not Verified | The node has no result for the image. There is no manifest yet, or the service has not checked the node yet. |
 | Pending | A Verify Image request is open. The service has not answered yet. |
+| Pulling | A pull from a remote server or a storage node is moving the files of this copy into place. See [Pulling images from another FOG server](#pulling-images-from-another-fog-server). |
 | Verified | Every file of the node matches the manifest of the current generation. |
 | Stale | The result is Verified or Failed, but for an older generation. The image was captured again after that check. |
 | Failed | A file is missing, has a different size, has a different checksum, or is not in the manifest. |
@@ -888,6 +889,37 @@ every good replica. The FOGSyncReplicator log shows "the copy on this node
 failed verification; it is not replicated until it verifies". Fix or capture
 the master copy again, then click **Verify Image**. Replication starts again when
 the master verifies.
+
+## Pulling images from another FOG server
+
+>[!note] FOG 1.7.2 and later
+>This section applies to FOG 1.7.2 and later, and to `dev-branch` now. Both
+>servers need it. An older source server lists no images.
+
+An independent FOG server can pull an image from this server. See
+[[remote-fog-servers|Remote FOG Servers]] for the puller and
+[[image-transfer-between-fog-servers|Image transfer between FOG servers]] for the
+source setup.
+
+### Allow remote pull
+
+The image edit page has an **Allow remote pull** box. The box is off for every
+image. Tick it and click **Update** to let a remote server list and pull the
+image. An image without the box is not listed, and a grant for it answers 404.
+
+The remote server still needs an API token with the `imagetransfer.pull`
+permission. The image must also be verified at its current generation on a node
+that serves images over HTTPS.
+
+### Pulled from
+
+An image that this server pulled shows a **Pulled from** line on its edit page.
+It names the remote server and the name of the image on that server.
+
+The page refuses to enable the image while its files move, and before its first
+pull finishes. A picked image starts disabled. FOG enables it when the first pull
+finishes, if it was enabled on the source. During a move, the **Integrity** tab
+shows the state **Pulling**. The API reports that state as **Not Verified**.
 
 ## Deleting an Image object (1.6)
 

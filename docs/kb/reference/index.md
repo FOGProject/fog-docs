@@ -41,6 +41,7 @@ These all differ between FOG 1.5 and 1.6; each page links to both versions.
 **1.6-only features**
 
 - [[group-shared-state|Group Shared State]]
+- [[image-transfer-between-fog-servers|Image Transfer Between FOG Servers]]
 - [[host-identity|Host Identity]]
 - [[fog-agent-reference|FOG Agent Reference]]
 - [[SFTP|SFTP]]
