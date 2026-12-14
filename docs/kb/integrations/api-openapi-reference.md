@@ -155,8 +155,13 @@ We checked the v1 document with these tools on 2026-12-14:
 |---|---|
 | Redocly CLI, swagger-parser | Valid, no errors |
 | openapi-generator (python) | Builds a client; it marks 3.1 support "beta" |
-| Postman | Imports every operation with Bearer auth. It drops the `webhooks` section. It does not use the examples: the bodies show placeholders such as `<string>`. |
+| Postman | Imports every operation with Bearer auth. It drops the `webhooks` section. It does not use FOG's examples: it fills each body with its own placeholders and random numbers. |
 | Insomnia (npm importer) | Refuses 3.1. Import the unversioned 3.0.3 document instead. |
+
+> [!warning] Postman bodies are not FOG's safe examples
+> Postman makes up its own value for every id in a body. For example, an imported
+> `POST /hostdirectory` can carry `hostID: 7452`, and host 7452 may exist on your server. Check
+> every id and value in a Postman request before you press Send.
 
 A generator that reads only 3.0 may mishandle the type arrays. Use a 3.1-capable version, or
 generate from the unversioned document.
