@@ -749,6 +749,105 @@ The FOGImageVerify log (`fogimageverify.log`) shows the progress:
 To turn the index off, clear the setting. FOG keeps the `.idx` files that
 exist. It does not read them yet, so you can delete the `.chunks` folder.
 
+### Image archive
+
+When a capture replaces an image, the old generation moves to a pending
+folder on the storage node. FOGImageVerify turns each pending generation into
+an archive. The archive holds the chunks of the generation once, in a chunk
+store that all generations and images of the node share. This step only builds
+the archive. It does not restore an old generation.
+
+#### What must be on
+
+A default install does nothing new. All of these must hold:
+
+- `IMAGEARCHIVEGENERATIONS` is above 0. With it above 0, a capture writes the
+  replaced generation to the pending folder. A default install does not have
+  this setting.
+- `IMAGEVERIFYGLOBALENABLED` is on, and the FOGImageVerify service runs on the
+  storage node.
+- The node runs 64-bit PHP.
+
+If one of these is not true, FOG archives nothing and writes no archive error.
+
+#### The folders
+
+All folders are below `<ftppath>/.chunks`, where `<ftppath>` is the image
+folder of the storage node.
+
+| Path | Holds |
+|---|---|
+| `.chunks/pending/` | The generations that wait to be archived. |
+| `.chunks/store/<aa>/<bb>/<sha256>` | One raw file for each chunk. FOG keeps one copy of each chunk. |
+| `.chunks/archive/<imageID>/<gen>/<file>.idx` | One recipe for each file of the generation. It lists the chunks of the file in order. |
+| `.chunks/archive/<imageID>/<gen>/.done` | The marker that the generation is archived. It records the bytes that the generation added to the store. |
+
+FOG does not write a chunk again if the store has it. So generations of
+the same image, and different images, share the chunks that are the same. FOG
+checks each chunk against its SHA-256 before it writes the chunk. FOG deletes
+the pending folder last.
+
+If an archive step fails, FOG deletes the partial recipe folder. The
+generation stays pending, and FOG tries it again later. FOG waits to try a generation that
+failed until the node has no other generation to archive.
+
+#### The archive states
+
+Each archived generation has a state:
+
+| State | Meaning |
+|---|---|
+| `pending` | The generation waits in `.chunks/pending`. |
+| `archived` | The generation is in the chunk store. FOG read its `.done` file. |
+| `deleting` | The generation is older than the newest `IMAGEARCHIVEGENERATIONS` generations. The sweep deletes its recipe folder. |
+| `broken` | The pending folder is gone and the generation was never archived. |
+
+When a new generation is archived, FOG sets the older archived generations of
+that image beyond the newest `IMAGEARCHIVEGENERATIONS` to `deleting`. If the
+setting is 0, FOG trims nothing. FOG drops a `deleting` generation, with its
+verify manifest rows, after its recipe folder is gone.
+
+If `.chunks/pending` does not exist, for example when the storage is not
+mounted, FOG marks no generation `broken`. The generation waits.
+
+#### The sweep
+
+The sweep keeps every generation that is not `deleting`. It keeps them for
+every node that uses the same `<ftppath>`, disabled nodes included. It
+deletes:
+
+- The recipe folders that no generation uses.
+- The pending folders of generations that are archived.
+- The pending folders that no generation names and that are more than 24
+  hours old.
+- Every chunk in the store that no kept recipe lists.
+
+The sweep stops before it deletes a chunk if it cannot read a recipe, or if
+the kept recipe folders hold a symbolic link. The sweep runs again only when
+the list of kept generations or the list of pending folders to delete
+changes, or after FOG archives a new generation.
+
+The archive child processes run as the storage account, never as root. They
+share the one child process of the [[#Chunk index]]. So at most one child
+process runs on a machine. No step follows a symbolic link.
+
+>[!note]
+>Replication never copies `.chunks`. A node that pulls images does not copy the
+>archive of another node.
+
+The FOGImageVerify log (`fogimageverify.log`) shows the progress:
+
+| Log line | Meaning |
+|---|---|
+| `Archive started for generation … of image ID … on …` | A child process starts to archive a generation. |
+| `Archived generation … of image ID … on …: … bytes stored` | The generation is archived. |
+| `Archive failed for generation … of image ID … on …; the next pass tries again` | The child ended with an error. |
+| `Archive of generation … of image ID … on … is broken: its pending folder is gone` | FOG set the generation to `broken`. |
+| `Archive sweep started for …` | A sweep starts. |
+| `Archive sweep done for …` | The sweep ends with no error. |
+| `Archive sweep failed for …` | The sweep ends with an error. |
+| `Deleted archived generation … of image ID … on …` | FOG dropped a `deleting` generation. |
+
 ### Audit events
 
 The audit log records these events for an image. The verification service
