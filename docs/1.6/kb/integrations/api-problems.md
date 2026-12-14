@@ -89,7 +89,7 @@ the notes say.
 | <a id="request.method_not_allowed"></a>`request.method_not_allowed` | 405 | Method not allowed | The route exists, but not for this HTTP method. The `Allow` header lists the methods that work. |
 | <a id="request.refused"></a>`request.refused` | 406 on unversioned routes, 422 on `/api/v1` | The request was refused | The server understood the request and will not act on it, for example removing the last administrator. |
 | <a id="request.conflict"></a>`request.conflict` | 409 | Conflict | The request conflicts with the current state, for example a name that is already in use. |
-| <a id="resource.duplicate"></a>`resource.duplicate` | 409 | A row with this value already exists | The create collides with an existing row on a unique key. `errors` names the field. The response does not echo the value. |
+| <a id="resource.duplicate"></a>`resource.duplicate` | 409 | A row with this value already exists | A create or an update collides with an existing row on a unique key. Updates answer this on FOG 1.7.2 and later; before, they answered 500. `errors` names the field. The response does not echo the value. |
 | <a id="request.precondition_failed"></a>`request.precondition_failed` | 412 | A precondition failed | The `If-Match` header of a PUT or a DELETE does not match the current `ETag` of the object. The response carries the current `ETag`. See [[1.6/kb/integrations/api-write-safety\|API Write Safety]]. |
 | <a id="request.too_large"></a>`request.too_large` | 413 | The request is too large | The body is larger than the server accepts. |
 | <a id="idempotency.key_invalid"></a>`idempotency.key_invalid` | 400 | The Idempotency-Key is not valid | The key is empty, is longer than 255 characters, or has a character that is not printable ASCII. |
