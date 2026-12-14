@@ -265,13 +265,16 @@ catch-all site. The catch-all flag changes what every member sees, so
 FOG records a denied `site.catchall` entry in the audit log. An API token
 whose owner has full access but whose scopes are narrower is refused too.
 
-A user without full access may change a site's members or grants, or delete
-a site, only for a site they belong to. They can never do it for the
+A user without full access may change a site's name, description, members or
+grants, or delete a site, only for a site they belong to. They can never do it for the
 catch-all site, even if they belong to it. The one exception is an install
 with no site except the catch-all: scoping is off there, so FOG does not
-check changes to members and grants. Deleting the catch-all site and changing
-the **Catch-All Site** box stay refused on every install. This covers:
+check changes to the name, description, members and grants. Deleting the
+catch-all site and changing the **Catch-All Site** box stay refused on every
+install. This covers:
 
+- the **General** tab of the site's own edit page and `PUT` or `PATCH
+  /site/{id}`, when they change the name or the description;
 - the **Hosts**, **Users**, **Groups**, **User Groups**, **Grant Roles** and
   **Grant User Groups** tabs of the site's own edit page;
 - the **Site** tab of a host, user, group or user group. FOG checks the site
