@@ -43,6 +43,7 @@ web UI (FOG Configuration → FOG Settings
 ## Authentication
 
 There are three ways to authenticate. Pick one &mdash; you do not combine them.
+A fourth way, [[1.6/kb/integrations/api#OAuth 2.0 client credentials|OAuth 2.0 client credentials]], trades a client ID and a secret for a Bearer token.
 
 | Method | What you send | Also needs `fog-api-token`? |
 | --- | --- | --- |
@@ -251,6 +252,150 @@ from an external directory (LDAP) can authenticate this way too, provided
 >`fog-api-token` / `fog-user-token` pair travels in its own headers, is
 >unaffected, and needs no reinstall — so it is also the quickest way to
 >tell this problem apart from a genuinely bad credential.
+
+### OAuth 2.0 client credentials
+
+>[!info] FOG 1.7.2 and later
+>An older FOG server answers `404 Not Found` on the token URL.
+
+A machine client can exchange a client ID and a secret for a short-lived Bearer
+token. Any standard OAuth 2.0 client library can do this. FOG supports only the
+client credentials grant (RFC 6749 section 4.4). FOG issues no refresh token.
+
+An administrator creates the client in the web UI. See
+[[management/web/users#OAuth clients|User Management]]. The client acts as one API-only user.
+FOG shows the secret once.
+
+#### Request a token
+
+Send a `POST` to `{webroot}/api/v1/oauth/token`. For a default install, this is
+`http://fogserver/fog/api/v1/oauth/token`.
+
+| Part | Value |
+|---|---|
+| Content type | `application/x-www-form-urlencoded` |
+| `grant_type` | `client_credentials` (required) |
+| `scope` | Optional. A space-separated list of permissions. |
+| Client authentication | HTTP Basic, or `client_id` and `client_secret` in the body. |
+
+Use HTTP Basic when your client can send it. Send the credentials one way only.
+A request that uses both methods answers `invalid_request`. A body `client_id`
+that equals the Basic client ID is accepted.
+
+Never put `client_id` or `client_secret` in the query string. The web server
+logs query strings, so FOG refuses the request with `invalid_request`. Send each
+parameter once.
+
+With no `scope`, the token gets every scope of the client. With a `scope`, the
+token gets only those permissions. They must be inside the client's scopes.
+FOG also drops a scope that the bound user no longer holds.
+
+```bash
+curl -X POST http://fogserver/fog/api/v1/oauth/token \
+     -u 'EXAMPLE_CLIENT_ID:EXAMPLE_CLIENT_SECRET' \
+     -d 'grant_type=client_credentials' \
+     -d 'scope=host.view'
+```
+
+The same request with the credentials in the body:
+
+```bash
+curl -X POST http://fogserver/fog/api/v1/oauth/token \
+     -d 'grant_type=client_credentials' \
+     -d 'client_id=EXAMPLE_CLIENT_ID' \
+     -d 'client_secret=EXAMPLE_CLIENT_SECRET'
+```
+
+#### The response
+
+A good request answers `200 OK` with this JSON body. The response carries
+`Cache-Control: no-store`.
+
+```json
+{
+  "access_token": "EXAMPLE_ACCESS_TOKEN",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "scope": "host.view"
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `access_token` | The token. Send it as `Authorization: Bearer <access_token>`. |
+| `token_type` | Always `Bearer`. |
+| `expires_in` | The seconds until the token expires. |
+| `scope` | The permissions the token holds, separated by spaces. |
+
+The access token is an ordinary API token. It acts as the API-only user that the
+client is bound to, with the permissions that its scopes allow. It is not
+stronger than that user. Request a new token before `expires_in` ends.
+
+The setting `FOG_OAUTH_TOKEN_TTL` (FOG Configuration → FOG Settings → API
+System) sets the token lifetime in seconds. The default is `3600`. The allowed
+range is `60` to `86400`. `FOG_API_TOKEN_MAX_DAYS` still caps the lifetime. A
+change applies to tokens that FOG issues afterward.
+
+#### Errors
+
+An error from the grant itself uses the RFC 6749 body. A client library can
+parse it.
+
+```json
+{"error": "invalid_client", "error_description": "Client authentication failed."}
+```
+
+| Error | Status | When |
+|---|---|---|
+| `invalid_request` | 400 | A parameter is missing or sent twice. The content type is wrong. Credentials are in the query string or sent two ways. The server limits the token lifetime so none can be issued. |
+| `invalid_client` | 401 with `WWW-Authenticate: Basic realm="fog"` when the client used HTTP Basic, otherwise 400 | The credentials fail. |
+| `unsupported_grant_type` | 400 | The `grant_type` is not `client_credentials`. |
+| `invalid_scope` | 400 | A requested scope is outside the client's scopes. Or the bound user holds none of them. |
+
+`invalid_client` has one answer for every cause: an unknown client ID, a wrong
+secret, a disabled client, a bound user who is disabled or no longer API-only,
+and a network that the user's role refuses. The answer never tells which one.
+
+The other errors use the normal problem document:
+
+| Status | When |
+|---|---|
+| `404 Not Found` | The API is off (`FOG_API_ENABLED`), or you used the unversioned URL `/fog/oauth/token`. The route exists on `/api/v1` only. |
+| `405 Method Not Allowed` | The method is not `POST`. |
+| `429 Too Many Requests` | Too many failed sign-ins from one address or for one client ID. Even the correct secret is refused until the window ends. |
+| `429 Too Many Requests` with `Retry-After` | The client holds 100 live tokens. Retry after the time in the header. |
+
+A live token is a token that is enabled and has not expired.
+
+#### What a client token can do
+
+A client token gets exactly what its scopes allow. FOG adds no second list of
+blocked routes. This includes machine credentials:
+
+- With `host.create` and `host.edit`, a token can mint an agent enrollment token.
+  It can also approve or deny an enrollment.
+- With `task.task`, a token can mint a boot PIN.
+- With `webhook.create` or `webhook.edit`, a token can create a webhook. It can
+  also rotate a webhook signing secret.
+
+A person's API token with the same scopes can do the same. Give a client only the
+scopes its job needs.
+
+One rule is fixed. A client token can never write to the `apitoken`,
+`oauthclient`, `user`, `usergroup` or `role` permissions, even if its scope list
+is edited by hand.
+
+#### When a token stops working
+
+A token from a client stops working at once when:
+
+- you disable or delete the client;
+- you rotate the client secret;
+- the bound user stops being API-only.
+
+Enabling a disabled client again does not bring its old tokens back. The client
+requests a new token. The token list marks these tokens as `OAuth`. You can
+disable one there, but you cannot enable it again.
 
 ### Example
 
