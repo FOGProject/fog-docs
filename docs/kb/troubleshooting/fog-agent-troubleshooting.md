@@ -381,6 +381,18 @@ and let FOG create a new one. Do not make the join account a domain admin:
 that turns the check off, so a wrong host name can take over another
 computer's account.
 
+**Directory: `failed: The system cannot find the file specified. (native
+0x00000002)`, or Native status `0x00000002` on the Active Directory tab.**
+During a join, Windows could not find the OU that FOG asked it to create
+the computer in. The OU does not exist, it is not a full distinguished
+name, or its `DC=` parts spell a different domain from the domain name on
+the tab. For example, the OU `CN=Computers,DC=corp,DC=example,DC=com`
+works only with the domain name `corp.example.com`. On the host's **Active
+Directory** tab, fix the OU or the domain name, or clear the OU to use the
+default Computers container. From fog-agent 0.1.46, the log says `the OU
+was not found in the domain being joined (ERROR_FILE_NOT_FOUND)`. Then
+release the failed attempt as the next entry describes.
+
 **Directory: after a failed join, the log repeats "directory rejoin: blocked
 (directory_local_operation_requires_review)", even after you fixed the cause
 in AD.** The host's **Active Directory** tab shows the failed attempt. The
