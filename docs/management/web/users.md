@@ -129,6 +129,64 @@ account *to* a directory takes its local password away, which is how an
 install locks itself out, and that is not something a general-details form
 should do as a side effect. See [[local-login|The Local Login Page]].
 
+## OAuth clients
+
+>[!info] FOG 1.7.2 and later
+>An older FOG server has no OAuth clients and no token URL. It answers
+>`404 Not Found` on `/api/v1/oauth/token`.
+
+An OAuth client lets a script or an integration get a short-lived API token
+with a client ID and a secret. The API page describes the token request. See
+[[1.6/kb/integrations/api#OAuth 2.0 client credentials|API]].
+
+A client is bound to one **API-only** user. A user who is not API-only cannot
+have a client. A client of a user who stops being API-only stops working.
+
+### Create a client
+
+1.  Open the **API** tab of the API-only user.
+2.  Find the **OAuth Clients** card.
+3.  Click **Create Client**.
+4.  Enter a **Name** that says what the client is for.
+5.  Pick one or more **Permissions**. These are the client's scopes.
+6.  Click **Create Client**.
+7.  Copy the **Client ID** and the **Client secret**.
+
+>[!warning] FOG shows the secret once
+>FOG stores only a hash of the secret. You cannot read it again. If you lose it,
+>rotate the secret.
+
+A client always names its scopes. A client cannot hold `*`, `apitoken`,
+`oauthclient`, `user`, `usergroup` or `role`. Both the bound user and you must
+hold each scope you pick.
+
+You need the `oauthclient.create` permission to create a client. `oauthclient.view`,
+`oauthclient.edit` and `oauthclient.delete` control the other actions.
+
+A client token gets exactly what its scopes allow. This includes agent enrollment
+(`host.create`, `host.edit`), boot PINs (`task.task`) and webhook secrets
+(`webhook.*`). Pick only the scopes the job needs.
+
+### Rotate, enable, disable and delete
+
+Select a client in the card, then click the button.
+
+| Button | What happens |
+|---|---|
+| **Rotate secret** | FOG makes a new secret and shows it once. The old secret stops working. Every token the client holds stops working. |
+| **Disable selected** | The client cannot get tokens. Every token it holds stops working. |
+| **Enable selected** | The client can get tokens again. Its old tokens stay disabled. |
+| **Delete selected** | FOG deletes the client and every token it issued. You cannot undo this. |
+
+To rotate or enable a client, you must hold every scope of the client. The bound
+user's permissions must also fit inside yours. FOG answers `403` if they do not.
+Disable and delete need only `oauthclient.edit` and `oauthclient.delete`,
+because they hand nothing over.
+
+The **Enabled** column and the **Last Used** column show the state of each
+client. Change how long a token lives with the setting `FOG_OAUTH_TOKEN_TTL`
+(default 3600 seconds) in **FOG Configuration → FOG Settings → API System**.
+
 ## Restricting what a user can do
 
 Starting with FOG 1.6, each user account has a **Roles** tab where you
