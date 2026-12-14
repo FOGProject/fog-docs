@@ -13,3 +13,4 @@ tags:
 
 - [[1.6/kb/troubleshooting/database-schema-update|Database Schema Update]]
 - [[1.6/kb/troubleshooting/primary-mac-address-issues|Primary MAC Address Issues]]
+- [[1.6/kb/troubleshooting/site-tab-removes-site|Site Tab Save Removes Every Site]]
