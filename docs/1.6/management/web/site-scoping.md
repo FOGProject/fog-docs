@@ -291,6 +291,15 @@ log (`site.catchall` for the catch-all, `site.manage` for a site you do not
 belong to). If FOG cannot read your own sites, it refuses the change. A user
 with full access can do all of this for any site.
 
+A user without full access can add a host, user, group or user group to a
+site only if they can already see that object. An object is visible when it
+is in one of your sites, the same rule the lists use. So you cannot add a
+host from another site to your own site and so gain reach over it. FOG
+answers 403, writes nothing, and records a denied `site.manage` entry. A user
+who belongs to the catch-all site sees every object, so this check does not
+refuse them. While the catch-all is the only site, scoping is off and FOG does
+not check the add.
+
 >[!info] Changed in FOG 1.7.2 by fogproject#2748
 >Earlier builds let any user with `site.edit` change the flag, and any user
 >with `site.delete` delete the catch-all site. They also let such a user
