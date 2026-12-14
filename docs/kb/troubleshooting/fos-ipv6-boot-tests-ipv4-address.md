@@ -30,7 +30,7 @@ Either DHCP failed or we were unable to access http://192.168.0.1/fog//index.php
 Waiting for Spanning Tree timeout on eno1...
 ```
 
-The `udhcpc6: received DHCP NAK` lines before it come from a DHCPv6 server with no address for FOS. FOS then uses its SLAAC address. See [[fos-stops-at-dhcpv6-nak|FOS stops at network setup with "received DHCP NAK"]].
+The `udhcpc6: received DHCP NAK` lines before it come from a DHCPv6 server with no address for FOS. FOS then uses its SLAAC address. FOS builds after 2026-12-14 use the SLAAC address first, so they print no NAK lines. See [[fos-stops-at-dhcpv6-nak|FOS stops at network setup with "received DHCP NAK"]].
 
 ## Cause
 

@@ -43,6 +43,8 @@ FOS first asks DHCPv6 for an address. When none comes, it is meant to fall back 
 
 FOS now stops the DHCPv6 request after 10 seconds and continues with its SLAAC address.
 
+FOS builds after 2026-12-14 first wait up to 4 seconds for a SLAAC address. When one comes up, FOS prints `Using the SLAAC address on <interface>` and sends no DHCPv6 address request. So the NAK lines and the 10-second wait do not occur. A DHCPv6-only network gives no SLAAC address, so FOS still asks DHCPv6 for an address there.
+
 ## Workaround for an older init
 
 Give FOS a stateful DHCPv6 address. With fog-dnsmasq, use a stateful pool for all clients: `--dhcp6-range START,END`, alone or with `--dhcp6-slaac`.
