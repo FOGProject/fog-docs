@@ -73,8 +73,9 @@ exact model — for example:
 ### Battery and AC power status
 
 The x64 and x86 FOS kernels build in the ACPI AC and battery drivers
-(`CONFIG_ACPI_AC` and `CONFIG_ACPI_BATTERY`). On a laptop, FOS now fills
-`/sys/class/power_supply/` with `BAT*` and `AC*` entries. A
+(`CONFIG_ACPI_AC` and `CONFIG_ACPI_BATTERY`). FOS fills `/sys/class/power_supply/` with
+`BAT*` and `AC*` entries. Without these drivers, the directory has no such
+entries, and a script cannot read the battery health. A
 [[post-init-scripts|post-init script]] or a
 [[post-download-scripts|post-download script]] can read these entries, for
 example to record the battery health of the machine.
