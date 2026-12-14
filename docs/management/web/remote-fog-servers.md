@@ -47,7 +47,7 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 
 | Action | Permission |
 |---|---|
-| Open the page and read the lists | `remoteserver.view` |
+| Open the page, read the lists, run Test | `remoteserver.view` |
 | Add a server | `remoteserver.create` |
 | Edit a server, confirm a pin, save a token, pull, unlink | `remoteserver.edit` |
 | Delete a server | `remoteserver.delete` |
@@ -103,6 +103,29 @@ key in `remote.key`. The page never shows the token again.
 
 If `remote.key` is missing, FOG refuses to save the token. Run the FOG installer
 again. It creates the key.
+
+## Check the setup
+
+Click **Test** on a server card. FOG checks what a pull from that server needs.
+Use it when you add a server, and when a pull does not start. You do not have to
+remember the steps.
+
+Test only reads. It changes nothing here or on the source. Each check shows a
+green tick, a yellow warning or a red cross. The checks are in two groups.
+
+| Group | Check | What to do when it fails |
+|---|---|---|
+| On the source server | The source answers with the confirmed pin. | Check that the source is on. If its certificate changed, confirm the new pin. |
+| On the source server | The source accepts the token and offers images ready to pull. | Give the token's user `imagetransfer.pull`. Tick **Allow remote pull** on each image to share. |
+| On the source server | The token can read `group.view` and `host.view`. | Give the token's user both. Only **Pull group** needs them. A source on an older FOG release cannot be checked for this: update the source. |
+| On this server | The master node of the storage group is on this machine. It shows the free space. | Pick a storage group whose master node is this server. |
+| On this server | Image replication is on. | Turn on `SYNCREPLICATORGLOBALENABLED` and `SYNCREPLICATORIMAGESENABLED` in **FOG Settings**. |
+
+A failed check has a link to the page where you fix it. A link to the source
+opens the source's own page in a new tab. Sign in there as the source
+administrator. After the fix, click **Test** again.
+
+`remoteserver.view` is enough to run Test.
 
 ## Pull an image
 
