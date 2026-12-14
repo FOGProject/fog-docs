@@ -768,7 +768,7 @@ A default install does nothing new. All of these must hold:
   storage node.
 - The node runs 64-bit PHP.
 
-If one of these is not true, FOG archives nothing and writes no error.
+If one of these is not true, FOG archives nothing and writes no archive error.
 
 #### The folders
 
