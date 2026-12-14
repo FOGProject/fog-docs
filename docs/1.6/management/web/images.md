@@ -782,14 +782,14 @@ folder of the storage node.
 | `.chunks/archive/<imageID>/<gen>/<file>.idx` | One recipe for each file of the generation. It lists the chunks of the file in order. |
 | `.chunks/archive/<imageID>/<gen>/.done` | The marker that the generation is archived. It records the bytes that the generation added to the store. |
 
-A chunk that is already in the store is not written again. So generations of
+FOG does not write a chunk again if the store has it. So generations of
 the same image, and different images, share the chunks that are the same. FOG
 checks each chunk against its SHA-256 before it writes the chunk. FOG deletes
 the pending folder last.
 
 If an archive step fails, FOG deletes the partial recipe folder. The
-generation stays pending, and FOG tries it again later. A generation that
-failed waits until the node has no other generation to archive.
+generation stays pending, and FOG tries it again later. FOG waits to try a generation that
+failed until the node has no other generation to archive.
 
 #### The archive states
 
@@ -805,7 +805,7 @@ Each archived generation has a state:
 When a new generation is archived, FOG sets the older archived generations of
 that image beyond the newest `IMAGEARCHIVEGENERATIONS` to `deleting`. If the
 setting is 0, FOG trims nothing. FOG drops a `deleting` generation, with its
-manifest rows, after its recipe folder is gone.
+verify manifest rows, after its recipe folder is gone.
 
 If `.chunks/pending` does not exist, for example when the storage is not
 mounted, FOG marks no generation `broken`. The generation waits.
@@ -823,12 +823,13 @@ deletes:
 - Every chunk in the store that no kept recipe lists.
 
 The sweep stops before it deletes a chunk if it cannot read a recipe, or if
-the kept archive holds any link. It runs only when its inputs change, or after
-a new generation is archived.
+the kept recipe folders hold a symbolic link. The sweep runs again only when
+the list of kept generations or the list of pending folders to delete
+changes, or after FOG archives a new generation.
 
-The archive steps run as the storage account, never as root. The archive
-steps share the one child process of the [[#Chunk index]]. So at most one
-child process runs on a machine. No step follows a symbolic link.
+The archive child processes run as the storage account, never as root. They
+share the one child process of the [[#Chunk index]]. So at most one child
+process runs on a machine. No step follows a symbolic link.
 
 >[!note]
 >Replication never copies `.chunks`. A node that pulls images does not copy the
