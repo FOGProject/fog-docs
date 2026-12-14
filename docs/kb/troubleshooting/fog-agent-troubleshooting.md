@@ -136,6 +136,32 @@ certificate was re-minted since the agent was installed needs the new
 bundle: run `fog-agent run --once --ca newbundle.pem` (Windows: re-run the
 MSI with `CA=`) and the agent stores it for every later poll.
 
+**"x509: certificate signed by unknown authority" after the web
+certificate changed to a corporate or self-signed one.** The agent does
+not read the Windows certificate store, so importing the CA there does not
+help. Give the agent the root CA of the new certificate with `--ca` or
+`CA=`, as the entry before this one describes. Export the root as Base-64
+from the browser's Certification Path tab. If the error stays with the
+root CA, the web server does not send its intermediate certificate.
+Browsers fetch a missing intermediate, but the agent does not. Add
+`SSLCertificateChainFile /path/to/intermediate.pem` under the
+`SSLCertificateFile` line in FOG's Apache vhost, and reload Apache. Check
+it with `openssl s_client -connect <server>:443 -showcerts`, which must
+list the server certificate and the intermediate. A later FOG installer
+run keeps that line.
+
+**Setup shows "Setup could not decide which certificate to trust".** The
+wizard checked the server with no CA file. The server's certificate is not
+issued by the CA FOG publishes, and this PC does not trust its issuer.
+That is the case for a corporate certificate on a PC that is not yet on
+the domain. The wizard has no field for a CA file. Run the MSI from an
+administrator command prompt with
+`msiexec /i fog-agent.msi SERVER=https://<server>/fog CA="C:\path\root.cer"`.
+Or put the root CA in the PC's Local Machine Trusted Root store before the
+install, for example in the image. The **External root CA** tab on FOG
+Configuration does not help here. It makes the server trust a root, and
+the agent never sees it.
+
 **Nothing at all in the log.** The service is not running or cannot reach
 the server. `fog-agent service status` on Windows, `systemctl status
 fog-agent` on Linux. Then try `fog-agent run --once` from an administrator
