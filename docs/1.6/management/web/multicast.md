@@ -470,6 +470,23 @@ with an error. A failed host leaves the session, so the other hosts do not wait
 for it. For example, a host can fail the
 [[disk-health-check|disk health check]] before the transfer starts.
 
+### Read the failure report of a host
+
+>[!info]
+>Applies to FOG 1.7 and later.
+
+A host with the state `Failed` shows its state as a link. Click the link to open the **Failure report** window. The window shows:
+
+| Field | What it shows |
+|---|---|
+| Host | The host name. |
+| Time | The time of the newest error row of the task in Task Logs. |
+| Message | The full error report that FOS sent, from Task Logs. |
+
+Click **Copy** to copy the message. Click **Close** to close the window.
+
+When the task has no error row, the message reads `No error report was recorded for this task.`
+
 ### See the switch and port of each host
 
 >[!info]
