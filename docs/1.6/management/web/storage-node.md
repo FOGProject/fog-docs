@@ -771,6 +771,22 @@ states and counts. The user does not see the failure details. Those are on the
 **Integrity** tab of the image. See
 [[1.6/management/web/images#Integrity verification|Integrity verification]].
 
+### Archive status on the overview pages
+
+A node that has archived generations shows this line:
+"Archive: N kept, SIZE; N waiting".
+
+- **N kept** is the number of Archived generations on the node.
+- **SIZE** is the total size of those generations.
+- **N waiting** is the number of generations that wait to be chunked at full
+  size.
+
+On **Storage Groups** → **Overview**, the line is under the integrity
+summary in the **Nodes** table. On **Storage Nodes** → **Overview**, the line
+is in the header of the **Images in the Storage Group** card. A node with no
+archive rows shows no line. See
+[[1.6/management/web/images#Generations tab|Generations tab]] for the states.
+
 ### Imaging runs before the upgrade
 
 FOG 1.7.0 starts to record the storage group and the storage node on each
