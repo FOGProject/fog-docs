@@ -52,6 +52,7 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 | Edit a server, confirm a pin, save a token, pull, unlink | `remoteserver.edit` |
 | Delete a server | `remoteserver.delete` |
 | Pick an image | `remoteserver.edit` and `image.create` |
+| Pull a host group | `remoteserver.edit`, `group.create` and `host.create` |
 
 ## Add a server
 
@@ -188,6 +189,38 @@ changed file list stops the pull.
 **Unlink** works in every state. The image stays on this server as a local image.
 In the **Moving files** state, the image stays disabled, and its folder holds
 files of two generations.
+
+## Pull a host group
+
+Available in FOG 1.7.2 and later, and on `dev-branch` now.
+
+**Pull group** copies one host group of the source, and the hosts in it, to
+this server. It copies the records only. It copies no image files: pick the
+images the hosts use as shown above.
+
+The source token also needs `group.view` and `host.view`.
+
+1. On the server card, click **Show source groups**.
+2. On the row of the group, click **Pull group**.
+3. Click **OK** to confirm.
+
+FOG reads the source's group export and host export, narrowed to the group,
+and runs this server's own import. The group is imported first, so each host
+joins it.
+
+- A group or a host whose name exists on this server is skipped. FOG never
+  overwrites a local record.
+- A host keeps an association, such as its image or a snapin, only when an
+  item with the same name exists on this server. The import skips any other
+  name, and the result message lists it.
+- A pull is one-shot. A later change on the source does not reach this server.
+  Click **Pull group** again to add hosts that are new on the source.
+- If the source cuts its host export short at the row cap, FOG imports nothing
+  and shows a message.
+
+The same narrowed export is on the API:
+`GET /api/v1/host/export?group=<name>` and `GET /api/v1/group/export?group=<name>`.
+An unknown group name answers 404.
 
 ## Edit or delete a server
 
