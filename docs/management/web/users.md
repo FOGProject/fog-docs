@@ -50,6 +50,13 @@ FOG accounts can be modified from within the users section.
     -   Use the tabbed navigation to find the general, password, and
         api settings
 
+>[!info] Applies to FOG 1.7.2 and later
+>The API tab does not show the user's stored API token. The token field is
+>empty, and its placeholder says `Unchanged - use Reset Token to replace`. Leave
+>it empty to keep the stored token. Click **Reset Token** to make a new one. To
+>stop the user from using the API, clear **User API Enable**. You cannot clear the
+>token from this page. Before 1.7.2, the tab showed the token.
+
 ## Password rules
 
 Three settings in **FOG Configuration → FOG Settings → User Management**
