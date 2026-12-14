@@ -78,6 +78,8 @@ page itself: [[oidc|OpenID Connect Sign-in]], [[local-login|The Local Login Page
 [[certificates|The Certificates Page]],
 [[supported-customizations|Supported customizations]],
 [[group-shared-state|Group Shared State]],
+[[remote-fog-servers|Remote FOG Servers]],
+[[image-transfer-between-fog-servers|Image Transfer Between FOG Servers]],
 [[bundles|Bundles]],
 [[host-identity|Host Identity]],
 [[ad-rejoin-placement|AD Rejoin and OU Placement]],
