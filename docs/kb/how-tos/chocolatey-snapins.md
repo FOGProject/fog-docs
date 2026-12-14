@@ -25,7 +25,9 @@ tags:
 >If your hosts run the [[install-fog-agent|FOG Agent]], assign packages
 >through [[software|Software Management]] instead. It uses the same
 >Chocolatey, but knows what is installed, corrects drift, and reports the
->installed version per host. The templates below run once and cannot.
+>installed version per host. The templates below run once and cannot. For a
+>custom package, use the Snapin backend of Software. See
+>[[management/web/software#Snapin (a custom package)|Snapin (a custom package)]].
 
 [Chocolatey](https://chocolatey.org/) is a package manager for Windows. If
 your hosts already have it, you can let it do the fetching and installing and
