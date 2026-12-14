@@ -44,6 +44,12 @@ A plain value that is also valid base64, for example `QUJD`, still reads as base
 
 Updating a FOG server to `dev-branch` is a supported update path. After the update, the legacy client and FOS receive the value as typed.
 
+## The LDAP plugin
+
+The LDAP plugin read its stored bind password with the same loose test. So a plain bind password such as `admin` was sent to the directory server as other bytes, and every LDAP sign-in failed with "Cannot bind to the LDAP server" in the web server's error log.
+
+The fix is in FOGProject/fog-plugins#61. It works with every FOG 1.6 or later server, so an update of the plugins is enough. A server update is not necessary.
+
 ## Workaround for older versions
 
 Store the Active Directory password and the product key base64-encoded, or encrypted the way the FOG web UI stores them. For an imported key, put the plain key in the CSV.
