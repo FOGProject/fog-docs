@@ -381,6 +381,30 @@ and let FOG create a new one. Do not make the join account a domain admin:
 that turns the check off, so a wrong host name can take over another
 computer's account.
 
+**Directory: after a failed join, the log repeats "directory rejoin: blocked
+(directory_local_operation_requires_review)", even after you fixed the cause
+in AD.** The host's **Active Directory** tab shows the failed attempt. The
+agent keeps its own record of the failed join on the machine, in
+`directory-rejoin-attempt.json` in the agent's state folder. The record
+stops the agent from repeating a change that may have touched the
+directory. From fog-agent 0.1.43, Agent Activity also shows `directory
+failed ... rename and domain join held:` with this reason after two
+check-ins. Up to fog-agent 0.1.44, nothing on the server could release it,
+so only a new Deploy freed the machine. Fixed in fog-agent 0.1.45 with FOG
+`dev-branch` now, and in stable with the release after 1.7.1
+(forum topic 18363). Fix the cause first, for example the
+`NERR_AccountReuseBlockedByPolicy` entry above. Then, on the host's
+**Active Directory** tab, select **Clear directory operation review** and
+save. At its next check-in the agent keeps the failed record as history and
+joins again. Do not clear or edit the host's directory rows in the database
+instead: the server then has no record of your clear, and the agent stays
+blocked. On an older agent or server, deploy the host again.
+
+A workgroup machine that FOG joins with no Deploy behind it was also refused
+up to fog-agent 0.1.44, with "directory rejoin plan invalid: invalid task
+join plan" in the log. That includes the join after **Clear directory
+operation review**. Update the agent to 0.1.45 or later.
+
 **Directory: the machine is never renamed or joined, and the log repeats
 "directory rejoin: directory rejoin domain mismatch".** The agent refused
 the server's directory plan, because the plan does not fit the domain the
