@@ -20,6 +20,7 @@ or github issues to report the problem and get help.
 - [[fog-agent-host-shows-offline|FOG Agent Host Shows Offline While the Agent Checks In]] — fixed in FOG 1.7.0
 - [[troubleshoot-ftp|Troubleshooting FTP]]
 - [[sector-size-mismatch|Deploy Refused — Sector Size Mismatch]]
+- [[fogstorage-grants-incomplete|Installer Shows fogstorage Grants Incomplete]]
 - [[storage-node-certificate-name-refused|Storage Node Certificate Refused — Name Outside the Web CA]]
 - [[ipxe-menu-needs-https-boot|iPXE Menu Says "This menu item needs HTTPS boot"]] — FOG 1.6 and later
 - [[ipxe-password-with-plus|iPXE Menu Refuses a Password That Contains "+"]]

@@ -478,7 +478,8 @@ GRANT INSERT,UPDATE ON fog.syncStates TO 'fogstorage'@'%';
 ```
 
 Until the grant is in place, the nodes of a group whose master is a storage
-node show **Not checked yet**.
+node show **Not checked yet**. To run the grant, see
+[[fogstorage-grants-incomplete|fogstorage Grants Incomplete]].
 
 ## Settings
 
