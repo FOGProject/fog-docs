@@ -323,6 +323,10 @@ check a classroom or a lab before you deploy to it, and to watch the deploy.
 -   The left list shows the groups you can see, with each group's member count.
     Type in the search box to filter the list by name. The list shows up to 200
     groups at a time.
+    The list refreshes every 10 seconds while the browser tab is visible. The
+    member counts update without a page reload. Your search text, filters,
+    selection, and scroll position stay. The Images, Snapins, Storage Groups,
+    Storage Nodes, Software, and Sync Paths Overview pages use the same list.
 -   Click a group to show its summary on the right. The summary refreshes every
     10 seconds.
 -   To open the page with a group already selected, click **Overview** on the

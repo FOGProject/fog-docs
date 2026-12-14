@@ -50,6 +50,7 @@ or github issues to report the problem and get help.
 - [[failed-install-leaves-no-status-row|A Failed Install Leaves No Status Row]] — fixed in FOG 1.7.0
 - [[cron-schedule-runs-at-the-wrong-time|Cron Schedule Runs at the Wrong Time]] — FOG 1.6 and later
 - [[secure-boot-dhcp-ipv6-router-advertisement|Secure Boot Client Stops on the Wrong NIC or Waits for DHCP]] — FOG 1.6 and later
+- [[ipv4-storage-network-unreachable|Client Cannot Mount the Image Share Over IPv4 — Network is unreachable]] — fixed in the next FOS release
 - [[ipv6-storage-by-name-network-unreachable|IPv6 Client Cannot Mount Storage by Name — Network is unreachable]] — FOG 1.6 and later
 - [[ipv6-ipxe-cannot-reach-boot-php|IPv6-Only Client Stops After default.ipxe — Network unreachable]] — FOG 1.6 and later
 - [[ipv6-pxe-menu-loads-over-ipv4|UEFI IPv6 PXE boot loads the FOG menu over IPv4]] — fixed in FOG 1.7.0
