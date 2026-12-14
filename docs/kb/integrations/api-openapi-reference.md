@@ -22,6 +22,11 @@ FOG 1.6 describes its own REST API. The server generates an
 metadata, and renders it in the web UI with Swagger UI, so you can read every endpoint and try
 calls against your own server without leaving it.
 
+From FOG 1.7.2, the `/api/v1` routes have their own document in
+[OpenAPI 3.1.0](https://spec.openapis.org/oas/v3.1.0). It also describes the webhook requests FOG
+sends, and it gives an example body for every create and update. See
+[The v1 document](#the-v1-document).
+
 > [!note] FOG 1.6 and newer
 > The generator relies on the schema manifest introduced in 1.6. There is no equivalent on 1.5.
 
@@ -104,18 +109,57 @@ describe the classes FOG ships with instead, which on a server running plugins i
 
 A typical install produces around 510 paths and 716 operations across some 69 classes.
 
-### Why 3.0.3 and not 3.1
+### Why the page shows 3.0.3
 
-The document uses no JSON Schema feature that 3.0.3 cannot express, and declaring 3.1 costs about a
-second of frozen page every time you expand an operation: Swagger UI resolves a 3.1 document through
-its JSON-Schema-2020-12 resolver, which re-resolves the whole document on each subtree request, so
-the cost tracks the size of the document rather than the size of the thing you clicked. On a
-document this size that is 1798ms per expansion against 156ms. Nullable fields are therefore spelled
-3.0's `nullable: true`, and the handful of genuinely multi-type fields as `oneOf`.
+The **API Documentation** page renders the unversioned 3.0.3 document. Swagger UI resolves a 3.1
+document through its JSON Schema 2020-12 resolver. That resolver re-reads the whole document each
+time you expand an operation. On a document this size, one expansion took 1798 ms against 156 ms.
+So the page stays on 3.0.3, and a line on the page gives the URL of the v1 document.
 
-The side benefit is reach: client generators still have open bugs handling 3.1's
-`type: [x, "null"]`, so a 3.0.3 document generates working clients in more places than a 3.1 one
-would.
+The unversioned routes are frozen (see [[1.6/kb/integrations/api-versioning|API Versioning]]), so
+their document stays 3.0.3. Nullable fields there are spelled `nullable: true`.
+
+## The v1 document
+
+> [!note] FOG 1.7.2 and later
+
+The `/api/v1` routes have their own document, in OpenAPI 3.1.0:
+
+| Path | Notes |
+|---|---|
+| `https://your-fog-server/fog/api/v1/system/openapi` | Canonical |
+| `https://your-fog-server/fog/api/v1/swagger.json` | The same document |
+
+It needs the same login as the unversioned document. It differs from the unversioned document in
+four ways:
+
+- **Nullable fields are type arrays.** A field that can be null reads `type: [integer, "null"]`,
+  not `nullable: true`. A nullable field with an `enum` lists `null` in the enum.
+- **Webhooks.** A top-level `webhooks` section describes the requests FOG sends to your webhook
+  endpoint: `task.completed`, `task.failed`, `task.canceled` and `webhook.test`. Each one lists
+  the `X-FOG-Event`, `X-FOG-Delivery`, `X-FOG-Timestamp` and `X-FOG-Signature` headers, the body,
+  and how to check the signature. They are tagged `webhook-event`.
+- **Request examples.** Every create and update operation has an example body.
+- **Every tag is declared** in the top-level `tags`, and `info.version` is `1.1.0`.
+
+> [!warning] The examples are samples
+> An example names no real record. Every id in it is `2147483647`, every flag is off, and a task
+> example uses Hardware Inventory. Sending one as it is does nothing to an existing host, user or
+> image. Set the ids and values before you send it.
+
+### Tools and 3.1
+
+We checked the v1 document with these tools on 2026-12-14:
+
+| Tool | Result |
+|---|---|
+| Redocly CLI, swagger-parser | Valid, no errors |
+| openapi-generator (python) | Builds a client; it marks 3.1 support "beta" |
+| Postman | Imports every operation with Bearer auth. It drops the `webhooks` section. It does not use the examples: the bodies show placeholders such as `<string>`. |
+| Insomnia (npm importer) | Refuses 3.1. Import the unversioned 3.0.3 document instead. |
+
+A generator that reads only 3.0 may mishandle the type arrays. Use a 3.1-capable version, or
+generate from the unversioned document.
 
 ## Using it with other tools
 
@@ -170,9 +214,9 @@ including a class contributed by a plugin.
 
 The *shape* of each operation is written by hand, though — the ten generic routes every class gets,
 and the fixed `system/*` endpoints. An endpoint that follows neither pattern has to be described
-deliberately, so a route added without that step is served but not documented. Two are in that
-state today: `POST /snapin/createwithfile` and `POST /storagegroup/{id}/uploadsnapinfiles`, both
-multipart uploads rather than the JSON bodies the rest of the API takes.
+deliberately, so a route added without that step is served but not documented. The two multipart
+uploads, `POST /snapin/createwithfile` and `POST /storagegroup/{id}/uploadsnapinfiles`, are
+described by hand in the same way.
 
 Some things are described in prose on the operations they affect rather than as strict schema,
 because no metadata backs them:
