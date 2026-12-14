@@ -35,6 +35,12 @@ The catch-all flag also moved before the rest of the save ran. A save that was t
 
 A ticked box sets the flag, and an unticked box clears it. The flag changes only after the rest of the save succeeds.
 
+## Who can change the catch-all site
+
+Only a user with full access can tick or untick the **Catch-All Site** box, or delete the catch-all site. Full access means a role with **Administrator (full access)** ticked. Anyone else gets a 403, nothing is saved or deleted, and FOG writes a denied `site.catchall` entry to the audit log. A save that leaves the box as it was still works for a user with `site.edit`.
+
+FOG 1.6.0 through 1.7.1 have the box problem above and do not have this check. Any user with `site.edit` could change the flag, and any user with `site.delete` could delete the catch-all site. Both are fixed on `dev-branch` now, and in stable with FOG 1.7.2.
+
 ## Update to `dev-branch`
 
 Updating a FOG server to `dev-branch` is a supported update path. The update does not restore a flag that an earlier save cleared. After the update, check that the site you want is still the catch-all. If it is not, tick **Catch-All Site** on that site and click **Update**.
