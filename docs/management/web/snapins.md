@@ -109,6 +109,15 @@ See also: [Troubleshoot Web Interface](https://wiki.fogproject.org/wiki/index.p
 5.  If you want the computer to restart after the snapin is installed click on the "Reboot after install"
 6.  Click "Add"
 
+>[!info] Applies to FOG 1.7.2 and later
+>FOG refuses an upload when another snapin already uses a file of the same name in
+>the same place. The same place is the same storage group, or a group with a node at
+>the same address and snapin path. The page shows an error, and the other snapin's
+>file stays unchanged. Rename the file and upload it again. The check covers every
+>snapin, including snapins on sites you cannot see. The REST route
+>`POST /snapin/createwithfile` answers `409` in the same case. Before 1.7.2, the
+>upload replaced the other snapin's file.
+
   
 
 As of version 0.17, fog supports using typical msi files as snapin files.
