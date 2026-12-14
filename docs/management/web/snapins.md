@@ -147,6 +147,11 @@ The optional **Template** drop-down on the create form is a convenience only: pi
 >setting up to be useful, so they have their own page:
 >[[chocolatey-snapins|Install software with Chocolatey snapins]].
 
+>[!tip] Keep a snapin package in desired state
+>A snapin runs once. To keep a custom package present, with a detection rule
+>and a revision, use a Software entry with the Snapin backend. See
+>[[management/web/software#Snapin (a custom package)|Snapin (a custom package)]].
+
 ## Return Codes
 
 >[!info] Applies to FOG 1.7 and later

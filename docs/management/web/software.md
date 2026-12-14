@@ -369,6 +369,99 @@ The entry carries these parts:
   version is installed.
 - A **revision** number. A higher revision runs the install snapin again.
 
+>[!info] Applies to FOG 1.6 and later
+>The snapin backend needs fog-agent 0.1.45 or later. An older fog-agent
+>reports the entry as `cannot_run: this agent has no snapin backend`.
+
+#### Fields on the edit page
+
+These fields belong to the **Snapin** backend. Each one has the help text
+"Snapin backend only." An entry on another backend ignores them.
+
+| Field | Meaning |
+|---|---|
+| Install snapin | Required. The snapin that installs the package and runs it again for a new revision |
+| Uninstall snapin | Optional. The snapin that removes the package. Required when the **State** is *Absent*. **None** means no uninstall snapin |
+| Detection type | `registry`, `fileversion`, `msi` or `script`. See [[#Detection rules]] |
+| Detection value | The value of the rule. Required. At most 65,535 bytes |
+| Revision | A whole number. Start at 1 and raise it to run the install snapin again |
+
+Set the other fields as follows:
+
+- **Package** is your own id for the package, for example `acme-vpn`. It must
+  be unique among the Snapin entries. The comparison ignores case.
+- **Version** is empty for any version, or an exact version. FOG refuses
+  `latest`, because a snapin has no source to track.
+- **Source** is not used.
+- **Timeout** applies to the install snapin and to the uninstall snapin. The
+  timeout, the OS filter and the reboot or shutdown action of the snapin are
+  not used.
+
+FOG checks these rules at every save, in the web page and in the REST API. A
+save that breaks one rule shows its message:
+
+| Message | Cause |
+|---|---|
+| A snapin entry needs an install snapin. | No valid install snapin |
+| A snapin entry needs a detection rule. | The type is not one of the four, or the value is empty |
+| The detection rule is too long. | The value is more than 65,535 bytes |
+| A snapin entry has no source to track; set an exact version or leave it empty. | The version is `latest` |
+| An absent snapin entry needs an uninstall snapin. | The **State** is *Absent* and no uninstall snapin is set |
+| Another snapin entry already uses this package id. | The package id is not unique |
+
+If you delete a snapin that an entry uses, the entry keeps its other fields
+and loses that link. The agent then reports `cannot_run` for the action that
+needs the snapin. Later saves of the entry, such as a host assignment, still
+work.
+
+#### Example: Acme VPN
+
+The package is a PSAppDeployToolkit folder, zipped as a snapin pack named
+"Acme VPN PSADT". The deployment script writes
+`HKLM\SOFTWARE\Acme\VPN\Version` when it finishes.
+
+1. Create the snapin "Acme VPN PSADT" as a snapin pack, and upload the zip.
+2. Go to **Software → Create New Software**.
+3. Set **Software Name** to `Acme VPN`, **Backend** to *Snapin* and **Package**
+   to `acme-vpn`.
+4. Set **Install snapin** to "Acme VPN PSADT".
+5. Set **Detection type** to `registry`. Set **Detection value** to
+   `HKLM\SOFTWARE\Acme\VPN\Version`.
+6. Set **Revision** to `1`. Click **Create**.
+7. On the group "Lab", open the **Software** tab. Link "Acme VPN". Click
+   **Save changes**.
+
+At the next poll, each host in Lab reads the value. A host without the value
+downloads and runs the snapin. A host with the value runs nothing. To roll out
+a change to the package, upload the new zip, then raise the **Revision** to
+`2`. Each host that applied revision 1 runs the snapin again.
+
+#### How the package reaches the host
+
+The host downloads the snapin file from the FOG server, which reads it from
+the storage nodes. The host needs no Internet access and no share
+credentials. The host downloads only the snapins of an enabled entry that
+the host receives. A snapin of any other entry, and a snapin of a disabled
+entry, answers "not found". The agent checks the sha512 of the file before it
+runs it.
+
+The agent unpacks the file into a work folder and deletes the folder after
+the run. Nothing stays on the host, and nothing goes into a captured image.
+
+A **disabled** install snapin is treated as missing. The agent reports
+`cannot_run` for the action that needs it.
+
+#### Unassigning and removing
+
+Unassigning a snapin entry does not uninstall the package. The host stops
+receiving the entry, and the snapins of the entry answer "not found" to that
+host. To remove the package, set the **State** to *Absent* first. The entry
+needs an uninstall snapin for that. Unassign the entry after the hosts report
+the package as removed.
+
+Return codes, reboot handling, assignment to hosts, groups and bundles, and
+the status pages work as for the other backends.
+
 #### Detection rules
 
 | Type | Value | Present when | Version |
@@ -482,8 +575,8 @@ set is unknown.
 | Field | Meaning |
 |---|---|
 | Software Name, Description | For you |
-| Backend | Chocolatey, Flatpak or Snap. See [[#Backends]] |
-| Package | The id the package manager knows, for example `googlechrome` or `7zip` for Chocolatey, `org.videolan.VLC` for Flatpak, `code` for Snap |
+| Backend | Chocolatey, WinGet, Flatpak, Snap or Snapin. See [[#Backends]] |
+| Package | The id the package manager knows, for example `googlechrome` or `7zip` for Chocolatey, `org.videolan.VLC` for Flatpak, `code` for Snap. For Snapin, your own unique id, for example `acme-vpn` |
 | Version policy | **Any version**: present, whatever version is there. **Latest (upgrade at each check)**: `choco upgrade` at every check. **Pinned**: install exactly this version, and reinstall if the machine has another. Chocolatey only: Flatpak and Snap refuse a pinned entry at save |
 | Version | Required for a pinned entry |
 | State | **Present** or **Absent**. Absent removes the package if it is installed and does nothing otherwise |
@@ -494,6 +587,7 @@ set is unknown.
 | Enabled | Disabled entries are not sent to any host |
 | Stop snapins if this fails | Off by default. When it is on and this entry fails, the host's snapins wait until the entry succeeds. See [[#Software runs before snapins]] |
 | Cache on this server | WinGet only, off by default. The FOG server downloads the installer once, and hosts download it from the FOG server. Public `winget` packages only. See [[#Caching the installer on the FOG server]] |
+| Install snapin, Uninstall snapin, Detection type, Detection value, Revision | Snapin backend only. See [[#Fields on the edit page]] |
 
 ## Assigning it
 
