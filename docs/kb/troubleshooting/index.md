@@ -95,3 +95,4 @@ or github issues to report the problem and get help.
 - [[site-catch-all-box-does-not-stay-ticked|The Catch-All Site Box Does Not Stay Ticked]] — fixed on dev-branch (#2748)
 - [[wrong-final-block-length-error|A Page or Client Request Shows "wrong final block length"]] — fixed on dev-branch (#2796)
 - [[stored-ad-password-or-key-sent-wrong|The Legacy FOG Client or FOS Gets the Wrong AD Password or Product Key]] — fixed on dev-branch (#2831)
+- [[import-logs-database-save-failed-insertid-0|Host Import Logs "Database save failed ... insertId=0"]] — fixed on dev-branch (#2844)
