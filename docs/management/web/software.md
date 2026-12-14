@@ -55,6 +55,7 @@ entry. The agent never chooses one for you.
 | WinGet | Windows | The WinGet source name. Empty means `winget`. `msstore` is refused | Any, Latest, Pinned |
 | Flatpak | Linux | The Flatpak remote name. Empty means `flathub` | Any, Latest |
 | Snap | Linux | The snap channel. Empty means the default channel of the snap | Any, Latest |
+| Snapin | Any | Not used. The payload is a FOG snapin. See [[#Snapin (a custom package)]] | Any, Pinned |
 
 The agent groups the entries of a host by backend and converges each group
 with its own package manager. A backend that the host cannot run reports
@@ -349,6 +350,118 @@ snap refresh code
 snap remove code
 snap list
 ```
+
+### Snapin (a custom package)
+
+A package manager cannot install every package. A custom package, for example
+a PSAppDeployToolkit pack, has no package manager to say whether it is
+installed. A software entry with the backend `snapin` solves this. The payload
+is a FOG snapin, and the detection rule of the entry decides whether the
+package is present. The agent then holds the package in its desired state at
+every drift check, not only at a one-time run.
+
+The entry carries these parts:
+
+- An **install** snapin and, optionally, an **uninstall** snapin. The agent
+  downloads each one, checks its sha512, and runs it as it runs a snapin task.
+  The timeout of the entry applies.
+- A **detection rule**. It says whether the package is present and which
+  version is installed.
+- A **revision** number. A higher revision runs the install snapin again.
+
+#### Detection rules
+
+| Type | Value | Present when | Version |
+|---|---|---|---|
+| `registry` | `HKLM\<key>\<value name>` | The value exists, in the 64-bit view, else the 32-bit view | The string data, or a DWORD or QWORD in decimal. A value of another type counts as present, with no version |
+| `fileversion` | An absolute path. Environment variables are expanded | The file exists | The file version resource as `a.b.c.d`. Empty when the file has none |
+| `msi` | A product code `{GUID}` | `SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{GUID}` exists, in the 64-bit view, else the 32-bit view | The `DisplayVersion` of that key |
+| `script` | Script text | The script exits 0 | The first non-empty line of the script's output, trimmed, at most 64 characters |
+
+- `registry`, `fileversion` and `msi` work only on Windows. On another OS they
+  report the error "detection type <type> needs Windows".
+- A `registry` rule reads `HKLM` only. `HKEY_LOCAL_MACHINE` is accepted as the
+  long name. Any other hive is an error. A trailing backslash names the
+  default value of the key. There is no `HKCU` rule, because the agent runs as
+  SYSTEM.
+- A malformed `{GUID}` is an error. An unknown type is an error. A path in a
+  `fileversion` rule that is a folder is an error.
+- The `msi` rule reads the Uninstall key only.
+- A `script` rule runs with a limit of 60 seconds. A non-zero exit means the
+  package is absent. A timeout, an empty script, or a script that cannot start
+  is an error. A pass that is cancelled during the script is also an error, not
+  "absent".
+- On Windows the script runs in Windows PowerShell
+  (`-NoProfile -NonInteractive -ExecutionPolicy Bypass -File`). Elsewhere it
+  runs with `/bin/sh`. The agent writes the script under `software-snapins` in
+  its state directory and deletes it after the run.
+
+A detection error affects only its own entry. The entry reports
+`cannot_run` with the error as its details.
+
+#### How the agent converges a snapin entry
+
+An empty version means any version. An exact version is compared with the
+detected version, and a difference runs the install snapin. `latest` is
+refused, because a snapin has no source to track.
+
+The agent checks each snapin entry in this order. The first check that fails
+reports `cannot_run`, and nothing runs:
+
+| Check | Details it reports |
+|---|---|
+| A second entry has the same package | `duplicate package id <package>` |
+| The version policy is `latest` | `a snapin entry cannot track latest` |
+| The backend is not wired | `snapin backend not wired` |
+| Detection fails, or the server sent no snapin object | The error, for example `the server sent no snapin payload` |
+
+The result of the snapin maps to the report of the entry:
+
+| Snapin result | Report |
+|---|---|
+| The payload never arrived | `cannot_run`, `download failed: …` |
+| Hash mismatch | `cannot_run`, `hash mismatch: …` with the details of the snapin, which give both hashes |
+| Timeout | `timeout` |
+| `cannot_run` | `cannot_run`, with the details of the snapin |
+| The snapin ran | `installed`, `upgraded` or `removed`, with the exit code of the program |
+
+A missing install snapin reports `cannot_run` "the install snapin no longer
+exists". A state of *Absent* with no uninstall snapin reports `cannot_run`
+"this entry has no uninstall snapin". After an uninstall that exits 0, the
+agent runs the detection rule again. If the rule still detects the package,
+the entry reports `timeout`, not `removed`.
+
+#### Revisions and adoption
+
+The agent keeps the revision that each snapin entry applied in its
+`config.json`, as `software_revisions`. The map holds the entry id and the
+revision. The server does not keep it, because a status write from the agent
+must not move the desired-state revision.
+
+- A detected package whose record is below the revision of the entry runs the
+  install snapin again. It reports `upgraded`, even when the version did not
+  change.
+- A detected package with **no** record runs nothing and reports `converged`.
+  The agent records the current revision. This is adoption. A re-imaged PC, a
+  reinstalled agent, or a PC that already has the application does not run
+  every installer at the same time.
+- After the server answers, the agent records the revision when the outcome is
+  `success` or `reboot` and the status is `installed`, `upgraded` or
+  `converged`. It deletes the record after a `removed` report with the outcome
+  `success`. A failed outcome changes nothing, so the next check runs the
+  snapin again.
+- The agent drops the record of an entry that is no longer a snapin entry.
+
+>[!tip]
+>A re-imaged PC that must apply a new configuration needs that configuration
+>in the detection rule, for example a registry value that the package script
+>writes. Adoption trusts the rule.
+
+#### Exclusive management
+
+A snapin backend has no list of installed packages. Under the **Exclusive**
+level, the agent never removes a snapin package. It logs that the protected
+set is unknown.
 
 ### What the agent does not do
 
