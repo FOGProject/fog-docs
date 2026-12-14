@@ -275,6 +275,10 @@ install. This covers:
 
 - the **General** tab of the site's own edit page and `PUT` or `PATCH
   /site/{id}`, when they change the name or the description;
+- the bulk edit `PUT /site/join`, when it changes the name or the description.
+  FOG checks every site in the request before it changes any. If one site is
+  the catch-all or a site you do not belong to, FOG answers 403 and changes
+  none of them;
 - the **Hosts**, **Users**, **Groups**, **User Groups**, **Grant Roles** and
   **Grant User Groups** tabs of the site's own edit page;
 - the **Site** tab of a host, user, group or user group. FOG checks the site
