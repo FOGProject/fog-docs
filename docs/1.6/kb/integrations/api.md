@@ -465,6 +465,11 @@ A successful create returns the full JSON of the saved image object.
 
 #### Creating a task (deploy, capture, etc.)
 
+>[!info] Applies to FOG 1.7.2 and later
+>`POST /fog/api/v1/task` answers `405 Method Not Allowed`. Create a task through
+>`/fog/api/v1/host/<id>/task` or `/fog/api/v1/group/<id>/task`. The unversioned
+>`POST /fog/task` is unchanged, and no create works there.
+
 Put the ID of the host in the URL of the API call: `/fog/host/<id>/task` (this
 also works for other tasking objects, such as groups). The body selects the
 task with a `taskTypeID` key, for example:
@@ -694,6 +699,15 @@ the `<class>.edit` permission. A role that has `<class>.create` and not
 request needs `group.create`. When the name is a group that exists, the request
 also needs `group.edit`.
 
+On FOG 1.7.2 and later, `hosts` must be a JSON list. Any other value that is
+not empty, for example `"abc"` or `{}`, answers `400 Bad Request` (`422` on
+`/api/v1`), and FOG creates no group. Before 1.7.2, the request answered `500`
+and could leave the new group behind.
+
+A bulk edit that sets a unique value on several objects saves them one at a
+time. When one object clashes, the request answers `409`. Objects saved before
+the clash keep the change.
+
 Each object in a bulk edit passes the same checks as a single edit. A field that
 the body does not name keeps its stored value.
 
@@ -713,6 +727,7 @@ An error answers with a JSON body of the form `{"error": "<message>"}`.
 | `405 Method Not Allowed` | The path exists, but not for this HTTP verb. The `Allow` header lists the verbs that work. |
 | `409 Conflict` | A create or an edit uses a name that exists. FOG removes spaces at the start and end of a name before it saves, so `" lab"` conflicts with `lab`. |
 | `409 Conflict` | A delete is refused because another record still refers to the object. See [[1.6/kb/reference/referential-integrity\|Referential Integrity]]. |
+| `409 Conflict` | An edit sets a unique value that another object holds (FOG 1.7.2 and later). It answered `500` before. |
 
 An unrouted path answered `501 Not Implemented` in earlier 1.6 builds. It now
 answers `404`, or `405` for a wrong verb.
