@@ -196,6 +196,24 @@ The page saves the node and shows one of these messages as a warning:
 
 The key message does not appear when the master has no key pair.
 
+### The password and key fields (1.7.2)
+
+>[!info] Applies to FOG 1.7.2 and later
+>The edit page does not show the stored password or the stored node key. Each
+>field is empty. The placeholder `Unchanged - type to replace` tells you that a
+>value is stored. Leave a field empty to keep its stored value. Type a value to
+>replace it.
+>
+>To change the address, the user, the SSH port or the FTP port, type the
+>password again. Otherwise the page refuses the save with
+>`Type the password again to change the node address, user, SSH port or FTP port.`
+>This stops the stored password going to a new address.
+>
+>To clear the node key, click **Remove node key**. The button shows only when a
+>key is stored.
+>
+>Before 1.7.2, the page showed both values, and an empty field cleared the key.
+
 ### Disable password logins for the storage user
 
 Do this only after the save check shows no key warning for every node. Do this
@@ -339,6 +357,10 @@ node can reject requests for that time after the change.
 >Nothing copies this key between the two servers. It is the same as the
 >**Node Service Account** and **Node Service Account Password** fields: if
 >you change the key on one server, change it on the other.
+>
+>On FOG 1.7.2 and later, the master's edit page does not show the stored key.
+>To read it, run `sudo php bin/fog-node-key.php --show` on the node. Or set a
+>new key on both servers.
 
 >[!note]
 >In 1.6.0-RC-14 and earlier, the dashboard disk usage and server information
