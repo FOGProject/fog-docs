@@ -92,3 +92,4 @@ or github issues to report the problem and get help.
 - [[ad-tab-save-blanks-product-key|Saving a Host's Active Directory Tab Blanks Its Windows Product Key]] — fixed on dev-branch (#2754)
 - [[ad-tab-save-clears-or-changes-ou|Saving a Host's Active Directory Tab Clears or Changes Its OU]] — fixed on dev-branch (#2759)
 - [[printer-second-save-reverts-field|A Printer's Second Save Reverts the Port, IP or Driver File]] — fixed on dev-branch (#2769)
+- [[site-catch-all-box-does-not-stay-ticked|The Catch-All Site Box Does Not Stay Ticked]] — fixed on dev-branch (#2748)

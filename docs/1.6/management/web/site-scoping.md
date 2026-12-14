@@ -257,6 +257,62 @@ holder of that role can see, so being able to edit roles is not by
 itself enough to hand out access. Someone with role edit but no site
 edit will not see those tabs at all.
 
+The catch-all site is the exception to the ordinary **Site** permissions.
+Only a user with full access (a role with **Administrator (full access)**
+ticked) can tick or untick the **Catch-All Site** box, or delete the
+catch-all site. The catch-all flag changes what every member sees, so
+`site.edit` and `site.delete` are not enough. Anyone else gets a 403, and
+FOG records a denied `site.catchall` entry in the audit log. An API token
+whose owner has full access but whose scopes are narrower is refused too.
+
+A user without full access may change a site's name, description, members or
+grants, or delete a site, only for a site they belong to. They can never do it for the
+catch-all site, even if they belong to it. The one exception is an install
+with no site except the catch-all: scoping is off there, so FOG does not
+check changes to the name, description, members and grants. Deleting the
+catch-all site and changing the **Catch-All Site** box stay refused on every
+install. This covers:
+
+- the **General** tab of the site's own edit page and `PUT` or `PATCH
+  /site/{id}`, when they change the name or the description;
+- the bulk edit `PUT /site/join`, when it changes the name or the description.
+  FOG checks every site in the request before it changes any. If one site is
+  the catch-all or a site you do not belong to, FOG answers 403 and changes
+  none of them;
+- the **Hosts**, **Users**, **Groups**, **User Groups**, **Grant Roles** and
+  **Grant User Groups** tabs of the site's own edit page;
+- the **Site** tab of a host, user, group or user group. FOG checks the site
+  you choose and every site the object is in now, because the tab replaces
+  all memberships. So the change is refused when any of them is the
+  catch-all or a site you do not belong to, and that includes a blank
+  choice, which removes the object from every site;
+- the **Site Grants** tab of a role or user group;
+- importing hosts from a CSV or JSON file with a site in the **associations**
+  column. FOG checks the site of every row before it imports any row. If one
+  row names the catch-all or a site you do not belong to, FOG answers 403 and
+  imports nothing;
+- deleting a site, in the web UI or through the API.
+
+FOG answers 403, changes nothing, and records a denied entry in the audit
+log (`site.catchall` for the catch-all, `site.manage` for a site you do not
+belong to). If FOG cannot read your own sites, it refuses the change. A user
+with full access can do all of this for any site.
+
+A user without full access can add a host, user, group or user group to a
+site only if they can already see that object. An object is visible when it
+is in one of your sites, the same rule the lists use. So you cannot add a
+host from another site to your own site and so gain reach over it. FOG
+answers 403, writes nothing, and records a denied `site.manage` entry. A user
+who belongs to the catch-all site sees every object, so this check does not
+refuse them. While the catch-all is the only site, scoping is off and FOG does
+not check the add.
+
+>[!info] Changed in FOG 1.7.2 by fogproject#2748
+>Earlier builds let any user with `site.edit` change the flag, and any user
+>with `site.delete` delete the catch-all site. They also let such a user
+>change the members or grants of any site, and delete any site. The
+>restrictions are in FOG 1.7.2.
+
 ## The REST API respects sites
 
 Scoping applies to [[management/web/roles#API tokens follow roles|API tokens]] the
