@@ -849,6 +849,62 @@ The FOGImageVerify log (`fogimageverify.log`) shows the progress:
 | `Archive sweep failed for …` | The sweep ends with an error. |
 | `Deleted archived generation … of image ID … on …` | FOG dropped a `deleting` generation. |
 
+#### Generations tab
+
+Open the image and click the **Generations** tab. The tab comes after the
+**Integrity** tab. It loads its rows each time you open it. It does not
+refresh by itself, so open the tab again to see a change. A link that ends
+in `#image-generations` opens the tab directly.
+
+The tab has two tables.
+
+**Archived Generations** lists the generations that FOG kept when the image
+was captured again. Each row shows these columns:
+
+| Column | What it shows |
+|---|---|
+| Generation | The generation number. |
+| State | The state of the generation. See the table below. |
+| Size | The size of the generation. A generation that waits to be chunked has no size. |
+| Checked against | `capture manifest` or `no capture manifest`. |
+| Created | When the row was created. |
+
+| State on the tab | Meaning |
+|---|---|
+| Waiting to be chunked (full size) | The generation is `pending`. It still waits in the pending folder at its full size. |
+| Archived | The generation is in the chunk store. |
+| Broken | The pending folder is gone and the generation was never archived. |
+| Deleting | The generation is older than the newest `IMAGEARCHIVEGENERATIONS` generations. The sweep deletes it. |
+
+An image with no generations shows "No archived generations."
+
+**Restore Requests** lists the requests to restore a generation. Each row
+shows the generation, the **New image**, the **State**, **Checked against**,
+the **Message** and **Created**. The **New image** is a link to the image
+that the restore made. A restore request has one of these states: Queued,
+Running, Placing, Done or Failed. An image with no request shows "No restore
+requests."
+
+Two buttons act on a generation:
+
+- **Restore** shows only on an Archived row, and only for a user with the
+  `image.create` permission. It makes a new, disabled image from the
+  generation.
+- **Delete** shows on an Archived row or a Broken row, and only for a user
+  with the `image.delete` permission. FOG asks you to confirm first: "Delete
+  generation {generation} of this image? It cannot be restored afterward."
+  The delete cannot be undone.
+
+After either button, the table loads again. The table also loads again after
+a refused action, because the row has usually changed state.
+
+If the `IMAGEARCHIVEGENERATIONS` setting is 0, or the setting does not
+exist, the tab shows this note with the list: "Generation history is off. Set
+IMAGEARCHIVEGENERATIONS under FOG Configuration." The note is a link to the
+`IMAGEARCHIVEGENERATIONS` setting. Generations that FOG already kept still
+show in the list. If the list does not load, the tab shows "Unable to load
+the generations of this image."
+
 ### Audit events
 
 The audit log records these events for an image. The verification service
