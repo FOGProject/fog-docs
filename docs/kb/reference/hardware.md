@@ -70,6 +70,15 @@ exact model — for example:
 
 -   [Surface 3 imaging](https://forums.fogproject.org/topic/6227/surface-3-fails-to-image)
 
+### Battery and AC power status
+
+The x64 and x86 FOS kernels build in the ACPI AC and battery drivers
+(`CONFIG_ACPI_AC` and `CONFIG_ACPI_BATTERY`). On a laptop, FOS now fills
+`/sys/class/power_supply/` with `BAT*` and `AC*` entries. A
+[[post-init-scripts|post-init script]] or a
+[[post-download-scripts|post-download script]] can read these entries, for
+example to record the battery health of the machine.
+
 ## Reporting hardware
 
 If you get a device working (or get stuck), posting the details on the
