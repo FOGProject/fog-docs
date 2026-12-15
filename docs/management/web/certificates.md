@@ -118,7 +118,7 @@ read. Then the admin confirms the pin and saves an API token. See
 If the web server does not serve HTTPS on this address, the line says that the
 pin is not available.
 
-This applies to FOG 1.7.2 and later, and to `dev-branch` now. An older server
+This applies to FOG 1.7.2 and later. An older server
 shows no such line.
 
 ### External root CA

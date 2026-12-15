@@ -14,8 +14,8 @@ tags:
 
 # The Catch-All Site Box Does Not Stay Ticked
 
->[!info] Fixed on `dev-branch` (FOGProject/fogproject#2748)
->The fix is on `dev-branch` now, and in stable with the next release.
+>[!info] Fixed in FOG 1.7.2 (FOGProject/fogproject#2748)
+>The fix is in FOG 1.7.2 and later.
 >FOG 1.7.1 and earlier 1.6 and 1.7 releases have the problem.
 
 ## Symptom
@@ -39,7 +39,7 @@ A ticked box sets the flag, and an unticked box clears it. The flag changes only
 
 Only a user with full access can tick or untick the **Catch-All Site** box, or delete the catch-all site. Full access means a role with **Administrator (full access)** ticked. Anyone else gets a 403, nothing is saved or deleted, and FOG writes a denied `site.catchall` entry to the audit log. A save that leaves the box as it was still works for a user with `site.edit`.
 
-FOG 1.6.0 through 1.7.1 have the box problem above and do not have this check. Any user with `site.edit` could change the flag, and any user with `site.delete` could delete the catch-all site. Both are fixed on `dev-branch` now, and in stable with FOG 1.7.2.
+FOG 1.6.0 through 1.7.1 have the box problem above and do not have this check. Any user with `site.edit` could change the flag, and any user with `site.delete` could delete the catch-all site. Both are fixed in FOG 1.7.2 and later.
 
 ## Update to `dev-branch`
 

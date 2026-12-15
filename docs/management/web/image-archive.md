@@ -19,7 +19,7 @@ tags:
 # Image Archive
 
 >[!note] FOG 1.7.2 and later
->This page applies to FOG 1.7.2 and later, and to `dev-branch` now. The
+>This page applies to FOG 1.7.2 and later. The
 >archive is off by default.
 
 The image archive keeps older generations of an image. Without it, a new

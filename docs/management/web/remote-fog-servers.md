@@ -19,7 +19,7 @@ tags:
 # Remote FOG Servers
 
 >[!note] FOG 1.7.2 and later
->This page applies to FOG 1.7.2 and later, and to `dev-branch` now. Both
+>This page applies to FOG 1.7.2 and later. Both
 >servers need it. An older source server lists no images. An older puller has
 >no **Remote FOG Servers** page.
 
@@ -215,7 +215,7 @@ files of two generations.
 
 ## Pull a host group
 
-Available in FOG 1.7.2 and later, and on `dev-branch` now.
+Available in FOG 1.7.2 and later.
 
 **Pull group** copies one host group of the source, and the hosts in it, to
 this server. It copies the records only. It copies no image files: pick the

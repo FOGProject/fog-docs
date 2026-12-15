@@ -13,8 +13,8 @@ tags:
 
 # A Printer's Second Save Reverts the Port, IP or Driver File
 
->[!info] Fixed on `dev-branch` (FOGProject/fogproject#2769)
->The fix is on `dev-branch` now, and in stable with the next release.
+>[!info] Fixed in FOG 1.7.2 (FOGProject/fogproject#2769)
+>The fix is in FOG 1.7.2 and later.
 >FOG 1.7.1 and earlier 1.6 and 1.7 releases have the problem.
 
 ## Symptom

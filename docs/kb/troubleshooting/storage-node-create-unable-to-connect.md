@@ -40,8 +40,7 @@ already told the three apart.
 
 ## Fixed in
 
-FOG 1.7.2, through fogproject#2866 (issue fogproject#2841). It is on
-`dev-branch` now.
+FOG 1.7.2, through fogproject#2866 (issue fogproject#2841).
 
 Adding a node now runs the same checks as updating one, and names the step
 that failed. See the table in

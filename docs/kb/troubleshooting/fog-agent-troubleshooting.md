@@ -429,8 +429,7 @@ directory. From fog-agent 0.1.43, Agent Activity also shows `directory
 failed ... rename and domain join held:` with this reason after two
 check-ins. Up to fog-agent 0.1.44, nothing on the server could release it,
 so only a new Deploy freed the machine. Fixed in fog-agent 0.1.45 with FOG
-`dev-branch` now, and in stable with the release after 1.7.1
-(forum topic 18363). Fix the cause first, for example the
+1.7.2 and later (forum topic 18363). Fix the cause first, for example the
 `NERR_AccountReuseBlockedByPolicy` entry above. Then, on the host's
 **Active Directory** tab, select **Clear directory operation review** and
 save. At its next check-in the agent keeps the failed record as history and
