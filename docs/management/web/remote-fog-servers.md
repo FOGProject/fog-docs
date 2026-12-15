@@ -236,6 +236,15 @@ joins it.
 - A host keeps an association, such as its image or a snapin, only when an
   item with the same name exists on this server. The import skips any other
   name, and the result message lists it.
+- When this server has sites, a **Put the group and its hosts in site** list
+  shows above the source groups. Choose a site to put the group and every
+  host in it. A user who is limited to sites sees only their own sites.
+- Leave the list blank to use the source's site names. A host or a group goes
+  to the site of the same name on this server. When this server has no site of
+  that name, a user who is limited to sites gets their own site. A user with
+  more than one site must choose a site in the list, or the pull is refused and
+  imports nothing. This is the rule of the import, see
+  [[csv_import_export|CSV Import / Export]].
 - A pull is one-shot. A later change on the source does not reach this server.
   Click **Pull group** again to add hosts that are new on the source.
 - If the source cuts its host export short at the row cap, FOG imports nothing

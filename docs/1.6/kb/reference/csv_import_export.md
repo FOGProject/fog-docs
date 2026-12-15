@@ -319,6 +319,16 @@ only **unescaped** delimiters split the cell. Labels (`groups`, `printers`,
   item this server's lowest storage group as its primary group, and the row
   warns with the group name. See
   [[import-storage-group-not-found|Imported Snapin Is Not Replicated]].
+- **A site-limited user's host or group always gets a site.** This applies
+  to a user who is not in the catch-all site. A site that the row names must
+  be one of that user's sites. Otherwise the import answers 403 and imports
+  nothing. When a row names no site, or a site this server does not have, the
+  item goes to the user's site, and the row warns with the site name. A user
+  with more than one site must name one in each row: otherwise the import
+  answers 403 and imports nothing. An item in no site is hidden from a
+  site-limited user. See
+  [[import-hidden-from-site-limited-user|Imported Host or Group Is Not Visible to a Site-Limited User]].
+  Available in FOG 1.7.2 and later, and on `dev-branch` now.
 - **Export emits names**, not ids, for portability.
 
 ### Supported labels per class
@@ -328,7 +338,7 @@ only **unescaped** delimiters split the cell. Labels (`groups`, `printers`,
 | Host | `groups`, `snapins`, `printers`, `modules`, `location`¹, `site`² | Group, Snapin, Printer, Module, Location, Site — by name |
 | Image | `storagegroups` | Storage Group — by name |
 | Snapin | `storagegroups` | Storage Group — by name |
-| Group | `hosts` | Host — by name (the group's members) |
+| Group | `hosts`, `site`³ | Host — by name (the group's members); Site — by name |
 | Printer | `hosts` | Host — by name (hosts the printer is assigned to) |
 | User, Module, Storage Group, Storage Node | *(none)* | — |
 
@@ -338,6 +348,10 @@ used.
 
 ² `site` is provided by the **Site** plugin and only appears when that plugin
 is installed. A host has a single site, so only the first value is used.
+
+³ A group's `site` is available in FOG 1.7.2 and later, and on `dev-branch`
+now. The import sets it only on a group it creates, and uses only the first
+value.
 
 > **Note:** because `;`, `:` and `|` are structural, an object **name** that
 > literally contains one of those characters must be **escaped** with a
@@ -424,7 +438,7 @@ Associations: `groups`, `snapins`, `printers`, `modules`, `location`¹, `site`²
 
 `0:name` `1:description` `2:createdBy` `3:createdTime` `4:building`
 `5:kernel` `6:kernelArgs` `7:kernelDevice` `8:init`
-`9:associations` *(optional → `hosts`)*
+`9:associations` *(optional → `hosts`, `site`)*
 
 ### Printer
 
