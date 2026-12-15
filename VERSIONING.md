@@ -135,6 +135,33 @@ Settle each callout with the code, not with a guess:
 When the behavior of an older feature changed in 1.7, keep the "1.6 and
 later" callout. Say what changed, and name the version, in the text under it.
 
+## 1.8 features are not forked
+
+FOG 1.8 continues the 1.7 line. The split in this repo is still 1.5 against
+the rest. Do not add a forked `docs/1.8/` tree, and do not change a
+`context_id`. The 1.8 landing page lives at `docs/1.8/index.md` and lists the
+1.8-callout pages. The `1_8-changes` tag marks them.
+
+A feature that first ships in FOG 1.8 stays on its 1.6-line page, or at its
+unversioned path. It takes the callout `>[!info] Applies to FOG 1.8 and
+later`. Keep a trailing qualifier that is already there, for example
+`, with FOS Latest`.
+
+Settle each callout with the code, not with a guess:
+
+1. Find the fogproject pull request that added the feature.
+2. Run `git -C <fogproject> merge-base --is-ancestor <merge commit> 1.7.2`.
+   Use the last 1.7 tag (`git tag -l '1.7*'`).
+3. Exit 0 means the feature shipped in 1.7.x. Leave the callout.
+   Exit 1 means it is new in 1.8. Use "Applies to FOG 1.8 and later".
+
+When the behavior of an older feature changed in 1.8, keep the earlier
+callout. Say what changed, and name the version, in the text under it.
+
+The header "FOG 1.8" pill is not added yet, because 1.8 is not released. Add
+it at release, in `quartz/quartz.config.yaml` beside the "FOG 1.7" pill, as
+was done for 1.7.
+
 ## Linking rules
 
 - **Inside a version tree, a link to a forked page must carry that same
