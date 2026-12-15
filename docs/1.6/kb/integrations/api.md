@@ -61,6 +61,44 @@ outside those networks gets `403 Forbidden` with
 whichever method it uses. See
 [[roles#Limiting where a role can sign in from|Roles & Permissions]].
 
+## HTTPS
+
+From FOG 1.7.2, `/fog/api/v1/` refuses a credential sent over plain HTTP:
+
+| Request over plain HTTP | Answer |
+| --- | --- |
+| `POST /fog/api/v1/oauth/token` | `400` with `"error": "invalid_request"`, always |
+| Any other `/fog/api/v1/` route with `Authorization: Bearer` | `403` with the problem code `auth.tls_required` |
+
+FOG refuses the request before it reads the token. The refusal writes no
+audit row and does not count as a failed sign-in.
+
+An older script that calls `/fog/api/v1/` over `http://` stops working after
+the upgrade. Change its base URL to `https://`. If a site cannot use HTTPS yet,
+set `FOG_API_ALLOW_HTTP` to on (FOG Configuration → FOG Settings → API System).
+That lets a Bearer token through over plain HTTP again. It never lets
+`oauth/token` through. The default is off.
+
+Not covered: a browser session, HTTP Basic and the `fog-api-token` headers on
+`/fog/api/v1/` still work over plain HTTP.
+
+**Behind a reverse proxy.** When a proxy ends TLS and talks plain HTTP to
+FOG, every request looks like plain HTTP. List the proxy's address in
+`FOG_API_TRUSTED_PROXIES`, for example `10.0.0.5` or `10.0.0.0/24`. FOG then
+believes the proxy's `X-Forwarded-Proto: https`. The proxy must overwrite that
+header, not add to it. The default is empty, so FOG believes no proxy. FOG
+refuses a `/0` entry, because it would trust every client.
+
+**The unversioned routes** (`/fog/host`, `/fog/image` and the rest) still work
+over plain HTTP. Each answer over plain HTTP carries these headers:
+
+```
+Deprecation: @1797206400
+Link: <https://docs.fogproject.org/en/latest/1.6/kb/integrations/api#https>; rel="deprecation"; type="text/html"
+```
+
+They mean the same thing as this section: move the script to HTTPS.
+
 ### Bearer token (recommended)
 
 An **API token** is issued from the web UI, shown to you once, and sent in the
@@ -372,8 +410,13 @@ A live token is a token that is enabled and has not expired.
 A client token gets exactly what its scopes allow. FOG adds no second list of
 blocked routes. This includes machine credentials:
 
-- With `host.create` and `host.edit`, a token can mint an agent enrollment token.
-  It can also approve or deny an enrollment.
+- With `agent.enroll`, a token can mint an agent enrollment token. With
+  `agent.approve`, it can approve or deny an enrollment. With `agent.revoke`,
+  it can revoke an agent token or seat. From FOG 1.7.2, `host.*` and `*` do not
+  include these: the scope list must name `agent.<action>` or `agent.*`, and
+  the owner must hold the permission too. This applies to every scoped token,
+  a person's included. A browser session, basic auth and a token with full
+  access keep their permission checks.
 - With `task.task`, a token can mint a boot PIN.
 - With `webhook.create` or `webhook.edit`, a token can create a webhook. It can
   also rotate a webhook signing secret.
@@ -574,6 +617,12 @@ A successful edit returns the full JSON of the updated host object.
 A PUT changes only the fields in the body. Every other field keeps its value.
 This is a known difference from RFC 9110, where PUT replaces the whole object.
 
+**Storage nodes.** From FOG 1.7.2, an edit of a storage node that changes its
+address, user, SSH port or FTP port must also send a new, non-empty `pass`.
+Without it, the edit answers `400` (`422` on `/api/v1`) and changes nothing.
+The edit page applies the same rule. It stops FOG sending the stored password
+to a new address. The rule applies to PUT, PATCH and `PUT /fog/storagenode/join`.
+
 ### PATCH
 
 From FOG 1.7.2, `PATCH /fog/host/<id>` is the same partial update as PUT. It
@@ -704,9 +753,11 @@ not empty, for example `"abc"` or `{}`, answers `400 Bad Request` (`422` on
 `/api/v1`), and FOG creates no group. Before 1.7.2, the request answered `500`
 and could leave the new group behind.
 
-A bulk edit that sets a unique value on several objects saves them one at a
-time. When one object clashes, the request answers `409`. Objects saved before
-the clash keep the change.
+From FOG 1.7.2, a bulk edit is all or nothing. When one object clashes on a
+unique value, the request answers `409` and no object changes. When one object
+is refused, for example by a check on its name, the request answers `400`
+(`422` on `/api/v1`) and no object changes. Before 1.7.2, the objects saved
+before the clash kept the change.
 
 Each object in a bulk edit passes the same checks as a single edit. A field that
 the body does not name keeps its stored value.
