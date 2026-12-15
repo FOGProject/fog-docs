@@ -471,6 +471,10 @@ The **site storage nodes** of a scope are one of these:
 Choose the nodes when they are on another network than the clients, for
 example a server VLAN.
 
+Site storage nodes can also serve cached WinGet installers to the hosts of the
+scope. See
+[[management/web/software#Serving the cache from storage nodes|Serving the cache from storage nodes]].
+
 FOG picks the node when the client PXE boots, because the client mounts that
 node and does not ask again. The rule applies to a unicast deploy: a deploy
 task, **Deploy Image** and **Quick Image** from the boot menu, a deploy by

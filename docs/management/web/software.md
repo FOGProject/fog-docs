@@ -180,7 +180,8 @@ How it works:
   installs.
 
 **The FOG Agent Release Sync service must be on.** The cache step runs inside
-that service, on the master node of the storage group. When the service is
+that service, on the FOG server. Storage nodes run their own pass of the same
+service. See [[#Serving the cache from storage nodes]]. When the service is
 off (the global setting `AGENTRELEASESYNCGLOBALENABLED` is 0), the server
 caches nothing. The host does not fall back to the internet. It reports
 "Waiting for the FOG server to cache this package" until the service runs.
@@ -219,6 +220,62 @@ yet". Install it without the cache.
 
 The installer adds the PHP `pdo_sqlite` and `zip` extensions, which the server
 needs to read the WinGet index.
+
+##### Serving the cache from storage nodes
+
+>[!info] Applies to FOG 1.7.3 and later
+
+A storage node can serve the cached installers to the hosts of its site. The
+hosts then download from the node, not from the FOG server. This saves
+bandwidth on the WAN link to the FOG server.
+
+This feature is off by default. A default install changes nothing. All hosts
+download from the FOG server, as before.
+
+To use it, do these steps:
+
+- Go to **FOG Configuration → FOG Settings**. Open the category **FOG Client**.
+  Turn on `FOG_SOFTWARECACHE_NODES`.
+- Keep the **FOG Linux Service Enabled** setting `AGENTRELEASESYNCGLOBALENABLED`
+  on. This is the same switch that the cache on the FOG server needs.
+- Make sure the network scope of the host names the node. Use **Site storage
+  nodes** on the scope, or give the node an address inside the scope. See
+  [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
+
+The node must meet all of these conditions:
+
+- The node is enabled and has an address.
+- The node is not the FOG server itself.
+- The node reaches `cdn.winget.microsoft.com` over HTTPS.
+- The node reaches the FOG server over HTTP.
+- The disk of the node store has 5 GiB or more free.
+
+Each node runs its own pass in the FOG Agent Release Sync service. The node
+downloads each installer from the FOG server. It reads the package manifest
+from the Microsoft CDN, to learn which installers the current version needs.
+The node checks every file against the SHA-256 in the manifest. It keeps only
+a file that matches.
+
+The FOG server offers a node to a host only when all of these are true:
+
+- The node holds every installer of the current manifest.
+- The node checked its files within the last 3 times the **Release Sync**
+  interval. The interval is `AGENTRELEASESYNCSLEEPTIME`. The default is 3600
+  seconds, so the default time is 3 hours.
+
+Otherwise the host downloads from the FOG server. If several nodes qualify,
+the node with the lowest ID serves the host.
+
+**The node serves the files over plain HTTP, with no sign-in.** Any device on
+the network can download them. This is the same as on the FOG server. Every
+node that serves the cache shares the same public installers. WinGet checks
+the SHA-256 of each file, so a wrong file fails to install.
+
+**An older storage node never reports what it holds.** The FOG server never
+offers it to a host. The hosts download from the FOG server.
+
+This feature needs no change to the FOG Agent. The agent installs from the link
+in the manifest, as before.
 
 #### Doing it by hand
 

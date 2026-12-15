@@ -579,6 +579,7 @@ All under **FOG Configuration → FOG Settings**, in the category named.
 | `FOG_SOFTWARE_DRIFT_INTERVAL` | FOG Agent | 21600 | Seconds between software re-checks when the set has not changed. Shown as *Re-check Interval* on the Software module's settings |
 | `FOG_SOFTWARE_CHOCO_BOOTSTRAP_URL` | FOG Agent | empty | Chocolatey install script for hosts with software assigned but no Chocolatey. Empty means never install it |
 | `FOG_SOFTWARE_CHOCO_NUPKG_URL` | FOG Agent | empty | A `.nupkg` the bootstrap script installs Chocolatey from, for hosts with no route to the community feed |
+| `FOG_SOFTWARECACHE_NODES` | FOG Client | 0 | Whether storage nodes serve the cached WinGet installers to the hosts of their site. See [[management/web/software#Serving the cache from storage nodes\|Serving the cache from storage nodes]] |
 | `FOG_CLIENT_AUTOLOGOFF_WARN` | FOG Client - Auto Log Off | 60 | Seconds of warning before an automatic log out |
 | `FOG_USERTRACKING_COMPAT_WRITE` | FOG Agent | 1 | Also write agent sessions to the legacy user tracking table |
 | `FOG_HOSTUSERSESSION_RETENTION_DAYS` | FOG Audit | 365 | Days of agent-reported sessions to keep. 0 keeps them forever |
