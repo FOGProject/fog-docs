@@ -13,8 +13,8 @@ tags:
 
 # Host Import Logs "Database save failed ... insertId=0"
 
->[!info] Fixed on `dev-branch` (FOGProject/fogproject#2844)
->The fix is on `dev-branch` now, and in stable with the next release.
+>[!info] Fixed in FOG 1.7.2 (FOGProject/fogproject#2844)
+>The fix is in FOG 1.7.2 and later.
 
 ## Symptom
 

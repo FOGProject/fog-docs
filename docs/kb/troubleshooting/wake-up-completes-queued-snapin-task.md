@@ -14,8 +14,8 @@ tags:
 
 # A Wake-up Task Completes the Host's Queued Snapin Task
 
->[!info] Fixed on `dev-branch` (FOGProject/fogproject#2745)
->The fix is on `dev-branch` now, and in stable with the next release.
+>[!info] Fixed in FOG 1.7.2 (FOGProject/fogproject#2745)
+>The fix is in FOG 1.7.2 and later.
 >Versions 1.6.0 and later before the fix have the problem.
 
 ## Symptom

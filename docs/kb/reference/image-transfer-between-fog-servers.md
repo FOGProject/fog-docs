@@ -17,7 +17,7 @@ tags:
 # Image transfer between FOG servers
 
 >[!note] FOG 1.7.2 and later
->This page applies to FOG 1.7.2 and later, and to `dev-branch` now. Both
+>This page applies to FOG 1.7.2 and later. Both
 >servers need it. An older source server lists no images. An older puller has
 >no **Remote FOG Servers** page.
 

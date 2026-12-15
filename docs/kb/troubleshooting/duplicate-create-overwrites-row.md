@@ -36,7 +36,7 @@ updated the existing row instead of refusing the create.
 
 ## Fixed in
 
-The fix is on `dev-branch` now. It is in stable with the next release.
+The fix is in FOG 1.7.2 and later (fogproject#2846).
 
 - A create is a plain `INSERT`. A duplicate answers 409 `resource.duplicate`
   on `/api/v1` and on the unversioned routes. See

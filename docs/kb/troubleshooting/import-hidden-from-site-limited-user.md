@@ -42,7 +42,7 @@ not find the hidden group, so it skipped the membership.
 
 ## Fixed in
 
-FOG 1.7.2, through fogproject#2867. It is on `dev-branch` now.
+FOG 1.7.2, through fogproject#2867.
 
 The import now gives the item a site. A row that names no site, or a site
 this server does not have, goes to the user's own site, and the row warns
