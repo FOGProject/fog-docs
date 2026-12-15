@@ -159,8 +159,9 @@ The new image is a link.
 
 FOG makes a new image that is disabled. Its name is the old name with
 ` (generation N)` at the end. Its path is the old path with `_genN` at the
-end. The new image copies only the description, OS, image type, partition type,
-compression, and format of the source. When the name is too long, FOG
+end. The new image copies the storage groups, description, OS, image type,
+partition type, compression, and format of the source. No other setting is
+copied. When the name is too long, FOG
 shortens the source name so that the new name fits in 40 characters.
 
 The service rebuilds the files from the chunks. It checks every file. FOG
