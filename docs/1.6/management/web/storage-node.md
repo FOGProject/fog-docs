@@ -527,6 +527,10 @@ An older FOS never asks for HTTPS. It deploys over NFS with no error.
 [[https-deploy|HTTPS Image Deploy]] explains how a deploy fails closed, the
 way back to NFS and the limits.
 
+On FOG 1.7.3 and later, a node with this box checked can also serve firmware
+files to the hosts of its site. See
+[[management/web/tasks#Firmware files from storage nodes|Firmware files from storage nodes]].
+
 ### The TLS pin
 
 The TLS pin is the fingerprint of the node's web certificate key. FOS checks the
