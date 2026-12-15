@@ -150,10 +150,12 @@ later`. Keep a trailing qualifier that is already there, for example
 Settle each callout with the code, not with a guess:
 
 1. Find the fogproject pull request that added the feature.
-2. Run `git -C <fogproject> merge-base --is-ancestor <merge commit> 1.7.2`.
-   Use the last 1.7 tag (`git tag -l '1.7*'`).
-3. Exit 0 means the feature shipped in 1.7.x. Leave the callout.
-   Exit 1 means it is new in 1.8. Use "Applies to FOG 1.8 and later".
+2. Run `git -C <fogproject> merge-base --is-ancestor <merge commit> origin/dev-branch`.
+   `dev-branch` is the 1.7 patch line, so it holds every 1.7.x change,
+   released or not.
+3. Exit 0 means the feature is on the 1.7 line. Leave the callout.
+   Exit 1 means it is only on `working-1.8`. Use "Applies to FOG 1.8 and
+   later".
 
 When the behavior of an older feature changed in 1.8, keep the earlier
 callout. Say what changed, and name the version, in the text under it.
