@@ -269,6 +269,17 @@ curl -H 'Authorization: Bearer fog_...' \
 A date or datetime field takes `YYYY-MM-DD` or `YYYY-MM-DD HH:MM:SS` only.
 `/fog/<class>/count` takes operators. `/names` and `/ids` refuse them.
 
+A value that holds `&`, `=`, `%` or `+` needs two layers. Encode the value
+first, then encode the whole filter. For the name `a&b`, the filter is
+`name=a%26b`, and the request is `?filter=name%3Da%2526b`. The path form takes
+the same encoding.
+
+>[!info] FOG 1.7.3 and later
+>In FOG 1.7.2 and earlier, the server decoded `?filter=` one more time. A
+>value with `&` or `=` failed with 400 "Unknown filter field(s)", and a value
+>with `%XX` matched a different value. A plain value works the same in every
+>version.
+
 >[!note] `field[x]=value` changed meaning in 1.7.2
 >Before 1.7.2, FOG read `createdTime[gte]=2026-01-01` as "equals
 >2026-01-01", because of how PHP parses brackets. FOG now applies the
