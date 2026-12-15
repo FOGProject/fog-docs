@@ -311,6 +311,40 @@ The schema update adds only what is missing, so it continues from where the
 failed run stopped. After the next patch release, run `git checkout stable`
 to go back to the stable line.
 
+### "Another schema update is running on this database. Wait for it to finish."
+
+>[!info] Applies to FOG 1.7.3 and later
+
+Only one schema update runs at a time. A second update that starts while the
+first is still running, for example the installer and a browser at the same
+moment, stops with this message and changes nothing.
+
+Wait for the first update to finish, then load the schema page again. If no
+other update is running, the lock was held by a connection that has since
+closed. The database releases it when that connection ends, so the next try
+works.
+
+### "This database ran schema steps this version does not know"
+
+>[!info] Applies to FOG 1.7.3 and later
+
+The full message names the steps, for example: "This database ran schema
+steps this version does not know: gh2651-hardware-models. Update FOG on this
+server."
+
+The database was updated by a newer FOG, usually the Beta channel
+(`working-*` branch), and then this server's code went back to an older
+release. The schema updater refuses to run, because it cannot tell what those
+newer steps changed. The installer stops with the same step names.
+
+Fix it in one of two ways:
+
+- Update this server to the version that ran those steps, for example
+  `sudo ./updatefog.sh --channel beta`.
+- Restore a database backup taken before the newer version ran.
+
+FOG keeps working while it waits. The refusal only stops the schema updater.
+
 ### The installer says the schema is still at an old version
 
 The installer verifies the deployed schema against the version the code
