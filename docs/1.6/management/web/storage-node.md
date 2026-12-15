@@ -210,7 +210,28 @@ The key message does not appear when the master has no key pair.
 >This stops the stored password going to a new address.
 >
 >To clear the node key, click **Remove node key**. The button shows only when a
->key is stored.
+>key is stored. The server then signs requests to this node with the
+>server-wide key.
+>
+>To make a new random key, click **Regenerate node key**. FOG shows the new key
+>once, with a **Copy** button. Copy it before you close the window. FOG never
+>shows it again.
+>
+>A typed key, **Remove node key** and **Regenerate node key** each ask you to
+>confirm first. The change takes effect at once:
+>
+>- A node that shares this server's database follows the change on its own.
+>- A standalone FOG server stops working with this server in both directions.
+>  On that server, run `php bin/fog-node-key.php --set` with the new key. Its
+>  services read the change within 5 minutes.
+>
+>Each change writes a `storagenode.key` row to the audit log. The row says
+>`node key set`, `node key cleared` or `node key regenerated`. It never holds
+>the key.
+>
+>If another administrator changed the key after you opened the page,
+>**Regenerate node key** refuses with
+>`The node key changed since this page loaded. Reload the page, then regenerate again if you still need to.`
 >
 >Before 1.7.2, the page showed both values, and an empty field cleared the key.
 

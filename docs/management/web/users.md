@@ -57,6 +57,35 @@ FOG accounts can be modified from within the users section.
 >stop the user from using the API, clear **User API Enable**. You cannot clear the
 >token from this page. Before 1.7.2, the tab showed the token.
 
+### Who can set or issue a token for another user (1.7.2)
+
+>[!info] Applies to FOG 1.7.2 and later
+>You can always change your own token. To set or issue a token for another
+>user, you need two things:
+>
+>- the `apitoken.create` permission, and
+>- every permission and every site of that user. A user with full access (`*`)
+>  meets this for any user.
+>
+>The rule applies to each place that hands over a credential for another user:
+>
+>- **Reset Token** on the user's API tab;
+>- **Issue Token** on the user page;
+>- issuing a token for a user on the API Tokens page;
+>- creating, rotating or enabling an OAuth client for a user.
+>
+>If you do not meet the rule, FOG refuses with
+>`You can only set a token for a user whose permissions and sites are within your own.`
+>If you lack `apitoken.create`, FOG refuses with
+>`You do not have permission to issue API tokens.`
+>FOG hides **Reset Token** when it would refuse.
+>
+>Each refusal writes a denied row to the audit log, with the reason. The row
+>never holds a token.
+>
+>Before 1.7.2, `user.edit` was enough to set another user's legacy token. An
+>issuer could also issue a token for a user in sites outside their own.
+
 ## Password rules
 
 Three settings in **FOG Configuration → FOG Settings → User Management**
