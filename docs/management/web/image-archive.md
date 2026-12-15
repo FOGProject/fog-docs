@@ -300,30 +300,42 @@ capture on the second server deletes the replaced files, and the run shows
 >Some CIFS or SMB mounts and some FUSE file systems do not. On this storage,
 >the archive does not keep any history.
 
-FOG claims the `.chunks/fog-<FOG_UUID>` folder with a hard link. It writes the
+When the archive is on, the **FOGImageVerify** service claims the
+`.chunks/fog-<FOG_UUID>` folder before any capture uses it. It writes the
 `owner` file to a temporary file, and links the temporary file to `owner`.
-When the link fails, the service cannot claim the folder, and it does nothing
-else with the archive.
+When the link fails, the folder has no owner. A capture then archives nothing
+into it.
 
 The signs are:
 
-- The log `fogimageverify.log` on the node has this line:
-  `Archive cannot write the file: <path>/.chunks/fog-<FOG_UUID>/owner`
-- The log then has this line for each try:
-  `Archive failed for generation N of image ID N on <path>; the next pass tries again`
-- The generation stays **Waiting to be chunked (full size)** and never
-  becomes **Archived**.
-- The capture does not show **PARTIAL** for this cause. The capture hands the
-  replaced files to the `pending` folder, and the folder stays at full size.
+- The log `fogimageverify.log` on the node has this line, once an hour:
+  `Archive folder cannot be claimed on <path>; the archive stays off there (does the storage support hard links?)`
+- Each capture on this storage succeeds, and the run shows **PARTIAL**. The
+  note reads:
+  `Image captured; the previous copy was not archived and is deleted: the storage node has not claimed its archive folder yet`
 
-Each new capture adds another full-size generation to the `pending` folder.
-Set **Generations to keep** to `0` on the images that use this storage, or set
-**IMAGEARCHIVEGENERATIONS** to `0`. Move the images to a storage path on a file
-system that supports hard links to use the archive.
+FOG deletes the replaced files, as it does with no archive. No full-size copy
+stays behind. To use the archive, move the images to a storage path on a file
+system that supports hard links.
 
-When the hand-off to the `pending` folder itself fails, FOG deletes the
-replaced files as it does with no archive. The capture succeeds, and the
-run shows **PARTIAL**. The note reads:
+>[!note] Pending folders from an earlier dev-branch build
+>A `dev-branch` build from before this check could leave full-size copies in
+>`.chunks/fog-<FOG_UUID>/pending/` on this storage. FOG does not remove them,
+>because no machine can claim the folder. Delete them by hand.
+
+The service claims a folder only when the storage path holds the `.mntcheck`
+file that the installer creates. A storage path without it gets no claim, and
+the log has this line once an hour:
+
+    Archive step skipped on <path>: no .mntcheck file (is the storage mounted?)
+
+The first capture after you turn the archive on can come before the service's
+first pass. That capture is not archived, and the run shows the same
+**PARTIAL** note.
+
+When any other part of the hand-off to the `pending` folder fails, FOG also
+deletes the replaced files. The capture succeeds, and the run shows
+**PARTIAL**. The note reads:
 
     Image captured; the previous copy was not archived and is deleted: <reason>
 
