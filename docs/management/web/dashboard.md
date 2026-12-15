@@ -128,6 +128,22 @@ A certificate from Let's Encrypt or your own CA is not renewed by FOG. Renew it 
 -   If you get an error in this box, please see \[\[Dashboard Error:
     Permission denied\...\]\] #page doesn't exist in rst yet
 
+## Active Tasks
+
+>[!info] Applies to FOG 1.8 and later
+
+The **Active tasks** card sits above the **Imaging Over the Last** graph. It shows
+the tasks that are queued, checked in or in progress, with the host, the task
+type, the status and the progress.
+
+-   The card shows at most 10 tasks. When more are active, it says how many
+    more are not shown.
+-   **View all tasks** opens **Tasks** → **Active Tasks**. Scheduled tasks,
+    multicast sessions and cancel actions are on that page.
+-   The card refreshes every 5 seconds.
+-   The card shows only to a user who may view tasks (the `task.view`
+    permission). For other users it is not on the dashboard.
+
 ## Imaging Over the Last
 
 -   This graph shows how many machines were imaged each day.
@@ -161,6 +177,22 @@ From FOG 1.7.0, the **Agent Versions** card is on **Hosts** → **Overview**, no
 ## Menu Bar
 
 On FOG 1.6 and later, the menu on the left side of every page replaces this menu bar. The links in the table below are the same.
+
+>[!info] Applies to FOG 1.8 and later
+>The left menu groups its entries under headings. Every page keeps its address; only its place in the menu changes.
+>
+>| Heading | Entries |
+>| --- | --- |
+>| (none) | Dashboard |
+>| **Inventory** | Hosts, Groups, Tasks, Registration Profiles |
+>| **Imaging** | Images, Post-download Scripts, FOS Secrets, iPXE Menu |
+>| **Infrastructure** | Storage Groups, Storage Nodes, Storage Sync, Remote FOG Servers, Network |
+>| **Agent** | Client Settings, Modules, Bundles, Software, Snapins, Printers, FOG Client |
+>| **Reports** | Reports, Firmware, Logging |
+>| **Administration** | FOG Configuration, Users, User Groups, Roles, Sites, API Documentation, Plugins |
+>| **Plugins** | menu entries that a plugin adds |
+>
+>A heading shows only when you may open at least one entry under it. Users, User Groups and Roles were under a **User Administration** entry before 1.8. A plugin's options stay in the **Plugin Options** part of the menu.
 
 ![[MenuBar.png]]
 
