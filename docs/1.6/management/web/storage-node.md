@@ -179,13 +179,9 @@ node after you add it.
 
 ### The check when you save a node
 
-When you add a node, FOG tries one SSH login. If it fails, the page shows
-`Unable to connect using ip, user, and/or password provided!` and still creates
-the node.
-
-When you update a node, FOG checks the node over SSH in two steps. FOG checks
-the password first, with the key switched off. Then it checks the key alone.
-The page saves the node and shows one of these messages as a warning:
+When you add or update a node, FOG checks the node over SSH in two steps. FOG
+checks the password first, with the key switched off. Then it checks the key
+alone. The page saves the node and shows one of these messages as a warning:
 
 | Message | Meaning |
 |---|---|
@@ -195,6 +191,12 @@ The page saves the node and shows one of these messages as a warning:
 | `The node accepted the password but not the FOG SSH key: <ip>.` followed by `Re-run the installer on that node to install the key. After that, you can disable password logins.` | The password works. The node does not have the key. |
 
 The key message does not appear when the master has no key pair.
+
+On FOG 1.7.1 and earlier, adding a node tries one SSH login only. Any failure
+shows `Unable to connect using ip, user, and/or password provided!`, whatever
+the cause. See
+[[storage-node-create-unable-to-connect|Storage Node Add Says "Unable to connect using ip, user, and/or password provided!"]].
+FOG 1.7.2 and later, and `dev-branch` now, show the messages above on add too.
 
 ### The password and key fields (1.7.2)
 
