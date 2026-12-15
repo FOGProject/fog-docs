@@ -96,4 +96,5 @@ or github issues to report the problem and get help.
 - [[wrong-final-block-length-error|A Page or Client Request Shows "wrong final block length"]] — fixed on dev-branch (#2796)
 - [[stored-ad-password-or-key-sent-wrong|The Legacy FOG Client or FOS Gets the Wrong AD Password or Product Key]] — fixed on dev-branch (#2831)
 - [[storage-node-create-unable-to-connect|Storage Node Add Says "Unable to connect using ip, user, and/or password provided!"]] — fixed on dev-branch (#2866)
+- [[import-hidden-from-site-limited-user|Imported Host or Group Is Not Visible to a Site-Limited User]] — fixed on dev-branch (#2867)
 - [[import-logs-database-save-failed-insertid-0|Host Import Logs "Database save failed ... insertId=0"]] — fixed on dev-branch (#2844)
