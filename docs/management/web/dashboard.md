@@ -7,6 +7,7 @@ aliases:
   - Dashboard
 tags:
   - 1_7-changes
+  - 1_8-changes
   - dashboard
   - management
   - web-management
