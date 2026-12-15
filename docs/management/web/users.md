@@ -184,9 +184,33 @@ have a client. A client of a user who stops being API-only stops working.
 2.  Find the **OAuth Clients** card.
 3.  Click **Create Client**.
 4.  Enter a **Name** that says what the client is for.
-5.  Pick one or more **Permissions**. These are the client's scopes.
+5.  Choose the **Access**. The choices are below this procedure.
 6.  Click **Create Client**.
 7.  Copy the **Client ID** and the **Client secret**.
+
+>[!info] FOG 1.7.3 and later
+>In FOG 1.7.2, the form has one list of permission names and no Access choice.
+>You pick each scope by name.
+
+The **Access** choice sets the client's scopes:
+
+| Access | Scopes the client gets |
+|---|---|
+| Everything this client can hold | Every permission that the bound user and you both hold. Managing users, user groups, roles, API tokens and OAuth clients is never included. This is the default. |
+| Read-only | Only the `view` permissions that the bound user and you both hold. |
+| Custom | Only the permissions you tick in the grid. |
+
+FOG saves the scopes as a list when you create the client. A permission added
+later, for example by a plugin, is not in that list. To give a client the new
+permission, create a new client.
+
+The **Custom** grid has one row for each area, such as **Hosts** or **Images**.
+The columns are **All**, **View**, **Create**, **Edit**, **Delete** and
+**Task**. **Other** holds the actions that only one area has, such as **Enroll**
+for agent credentials or one box for each task type. **All** gives every action
+of the area (`host.*`), and it locks the other boxes of the row. A box that is
+greyed out is a permission that the bound user or you do not hold. FOG would
+refuse it.
 
 >[!warning] FOG shows the secret once
 >FOG stores only a hash of the secret. You cannot read it again. If you lose it,
