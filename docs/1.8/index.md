@@ -14,7 +14,10 @@ tags:
 
 FOG 1.8 is in development on the `working-1.8` branch. It continues the 1.7
 line. Everything in the 1.6 and 1.7 docs applies to 1.8. This page gathers the
-pages that describe what is new in 1.8.
+pages that describe what is new in 1.8. Each page below has an "Applies to FOG
+1.8 and later" note on the section or feature that is new.
 
-No 1.8 page is documented yet. Each 1.8 page gets a link here, and an "Applies
-to FOG 1.8 and later" note on the section or feature that is new.
+## Management
+
+- [[management/web/dashboard|Dashboard]]: the Active tasks card and the menu
+  headings
