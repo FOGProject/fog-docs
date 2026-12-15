@@ -272,7 +272,8 @@ A date or datetime field takes `YYYY-MM-DD` or `YYYY-MM-DD HH:MM:SS` only.
 A value that holds `&`, `=`, `%` or `+` needs two layers. Encode the value
 first, then encode the whole filter. For the name `a&b`, the filter is
 `name=a%26b`, and the request is `?filter=name%3Da%2526b`. The path form takes
-the same encoding.
+the same encoding. A `%`, `+` or `*` in a value is still a wildcard after it
+is decoded.
 
 >[!info] FOG 1.7.3 and later
 >In FOG 1.7.2 and earlier, the server decoded `?filter=` one more time. A
