@@ -536,10 +536,53 @@ files to the hosts of its site. See
 The TLS pin is the fingerprint of the node's web certificate key. FOS checks the
 node against it. The node's edit page shows the pin in the read-only **TLS
 Pin** field; the field is empty until the node has a pin. Only the server
-writes the pin, when the node requests its certificate. The REST API refuses
-to set the pin. The CSV export leaves it out.
-To give a node a pin, run the installer on the node again after you add the
-node to **Storage Management**.
+writes the pin. The REST API refuses to set the pin. The CSV export leaves it
+out. See [[#The TLS pin of a node]] for how a node gets its pin.
+
+### The TLS pin of a node
+
+>[!info] Applies to FOG 1.7.3 and later
+
+A storage-node install records the pin by itself. The node requests its web
+certificate from the FOG server, and the server records the pin. You do
+nothing.
+
+A full FOG server that you add as a storage node does not request a
+certificate this way. It has no pin until you give it one. To give it a pin, do
+these steps:
+
+- Open the node in **Storage Management**.
+- Click **Read the current pin**. FOG reads the key that the node serves now
+  and shows its pin. FOG saves nothing.
+- Compare the pin with the pin that the node shows on its own **Certificates**
+  page. See
+  [[management/web/certificates#Web server certificate|Web server certificate]]
+  for the line **TLS pin for remote FOG servers**. This is the same check as
+  in [[management/web/remote-fog-servers#Confirm the pin|Confirm the pin]].
+- If the pins are the same, click **Confirm pin**.
+
+When you click **Confirm pin**, FOG reads the live key again. FOG saves the
+pin only if it equals the pin that you confirmed. FOG records the save in the
+audit log. You need the `storagenode.edit` permission.
+
+A node with no pin gets no HTTPS offers from FOG, and FOG shows no error. These
+things stay off for that node:
+
+- Snapin downloads by the agent. See
+  [[management/web/fog-agent#Download a snapin from a storage node|Download a snapin from a storage node]].
+- Firmware files for FOS. See
+  [[management/web/tasks#Firmware files from storage nodes|Firmware files from storage nodes]].
+- Image deploys over HTTPS. The deploy uses NFS.
+
+These messages can appear:
+
+| Message | Cause |
+|---|---|
+| The TLS key of the node could not be read. Check the address and that the node answers on HTTPS. | The node has no address, does not answer on HTTPS, or serves no key. |
+| This node is this server. The server does not pin itself this way. | The node address is the address of this FOG server. |
+| The pin does not match the key the node presents. Nothing was saved. | The pin changed between the read and the confirm, or the pin is not a valid pin. |
+
+While the node has no pin, the **TLS Pin** field shows this text: "None yet. A storage node install records the pin when it requests its web certificate. For any other node, use Read the current pin."
 
 ### The read token
 
