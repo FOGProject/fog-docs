@@ -1,0 +1,20 @@
+---
+title: FOG 1.8 Changes
+aliases:
+    - FOG 1.8 Changes
+    - 1.8 Docs
+description: The pages that describe what is new in FOG 1.8, gathered in one place
+context_id: fog-1-8-changes-home
+tags:
+    - 1_8-changes
+    - home
+---
+
+# FOG 1.8 Changes
+
+FOG 1.8 is in development on the `working-1.8` branch. It continues the 1.7
+line. Everything in the 1.6 and 1.7 docs applies to 1.8. This page gathers the
+pages that describe what is new in 1.8.
+
+No 1.8 page is documented yet. Each 1.8 page gets a link here, and an "Applies
+to FOG 1.8 and later" note on the section or feature that is new.
