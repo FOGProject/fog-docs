@@ -322,6 +322,25 @@ check the host's **Active Directory** tab for the rejoin result. The
 [[1.6/management/web/reports#The Directory Membership Join column|Join column]]
 table lists every value.
 
+**Directory: the log repeats "directory rejoin: blocked
+(directory_observation_required)" and the PC never joins.** One such line
+after a check-in is normal: the server asks for a fresh observation, and the
+agent sends it at the next poll. When the line repeats, the PC cannot find a
+domain controller for the **Domain Name** on the host's **Active Directory**
+tab, so it never sends the observation. The usual cause is a stale copy.
+FOG copies **FOG Configuration → FOG Settings → Active Directory Defaults**
+into a host only when the host is created. A later change to the defaults
+does not change existing hosts. From fog-agent 0.1.50, the log line and the
+host's Agent Activity say `could not find a domain controller for
+<domain>, the Domain Name on the host's Active Directory tab in FOG`. An
+earlier agent logs only `directory observation: directory controller
+discovery failed`. To fix it, correct the **Domain Name** on the host's
+**Active Directory** tab. Check **Domain Username**, **Domain Password** and
+**Organizational Unit** at the same time, because they are copies too.
+The PC joins at its next poll. If the
+**Domain Name** is right, check that the PC's DNS server can resolve the
+domain.
+
 **Directory: "rejoin: blocked (directory_observation_unknown)" and the
 workgroup PC never joins.** The host's **Active Directory** tab can also show
 "Current directory observation does not match this host". That line is normal
