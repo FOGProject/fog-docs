@@ -32,6 +32,7 @@ or github issues to report the problem and get help.
 - [[uefi-hang-after-nbp-download-pentium-celeron|UEFI Client Hangs After "Succeed to download NBP file" (Pentium and Celeron)]] — fixed in FOG 1.7.1
 - [[fos-scripts-fetch-failed|FOS Stops With "The postinit scripts from the FOG server failed"]] — FOS 1.7.0 and FOG 1.7.0
 - [[fos-scripts-no-tls-pin|FOS Refuses to Fetch the Scripts — Cannot Verify the TLS Certificate]] — FOS 1.7.0 and FOG 1.7.0
+- [[storage-node-cert-refused-name-not-permitted|Storage Node Web Certificate Refused — The FOG Web CA Does Not Permit the Name]] — FOG 1.7.0 and later
 - [[replication-cannot-run-as-storage-account|Replication Cannot Run as the Storage Account]]
 - [[macos-web-certificate-not-standards-compliant|Safari Rejects the FOG Web Certificate — Not Standards Compliant]] — fixed in FOG 1.7.0
 - [[log-viewer-no-transfer-logs|Log Viewer Lists No Transfer Log]] — fixed in FOG 1.7.0
