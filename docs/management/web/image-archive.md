@@ -1,0 +1,373 @@
+---
+title: Image Archive
+aliases:
+    - Image Archive
+    - Image Generations
+    - Archived Generations
+description: Keep older generations of an image as chunks, restore one as a new image, and see what the archive costs on disk
+context_id: image-archive
+tags:
+    - 1_7-changes
+    - management
+    - web-management
+    - web-ui
+    - images
+    - storage
+    - storage-node
+---
+
+# Image Archive
+
+>[!note] FOG 1.7.2 and later
+>This page applies to FOG 1.7.2 and later, and to `dev-branch` now. The
+>archive is off by default.
+
+The image archive keeps older generations of an image. Without it, a new
+capture of an image deletes the files that the capture replaces. With it,
+FOG keeps those files as an **archived generation**.
+
+An archived generation is not a full copy. FOG cuts the files into chunks and
+stores each chunk once. Generations of one image share the chunks that did not
+change. A kept generation costs about the chunks that changed.
+
+The archive adds disk use compared with no archive. It is a cheap history of
+older generations. It is not a way to save disk space.
+
+## How it works
+
+1. An admin captures an image that has history on.
+2. The capture replaces the files of the image. FOG moves the replaced files
+   to a `pending` folder on the storage node. This move is fast.
+3. The **FOGImageVerify** service on the node cuts the pending files into
+   chunks. It then deletes the pending folder.
+4. The generation shows as **Archived** on the **Generations** tab.
+
+Until step 3 ends, the generation keeps its full size on disk. The tab shows
+it as **Waiting to be chunked (full size)**.
+
+A **restore** makes a new image from one generation. A restore never changes
+the live image. The new image is disabled until FOG checks every file.
+
+>[!warning] Free space for a pending generation
+>Turn history on only when the node has free space for one extra full copy of
+>your largest image. The replaced files stay at full size until the service
+>chunks them.
+
+## What the archive needs
+
+| What | Default | Without it |
+|---|---|---|
+| History on, in the global setting or on the image | Off | FOG archives nothing and deletes the replaced files |
+| The **FOGImageVerify** service runs on the master node of the image's primary storage group | On | Generations stay **Waiting to be chunked (full size)** |
+| The master node archives the image | Master node only | A restore of the generation is refused |
+| A storage file system that supports hard links | Depends on the mount | See [[management/web/image-archive#Storage that does not support hard links\|Hard links]] |
+| 64-bit PHP on the node | Every supported distribution | The service refuses to chunk, and generations stay waiting |
+
+Only the master node of the image's primary storage group keeps the archive.
+Other nodes keep the live generation only. Replication does not copy the
+archive.
+
+## Turn history on
+
+### The global setting
+
+Set **IMAGEARCHIVEGENERATIONS** in **FOG Configuration → FOG Settings**, in the
+**Image Verification** category. The number is how many older generations of
+each image FOG keeps. The default is `0`.
+
+| Value | Result |
+|---|---|
+| `0` | FOG archives no new generation. FOG keeps the history that exists. |
+| `3` | FOG keeps the 3 newest older generations of each image. |
+
+Setting the value to `0` does not delete history. Existing generations stay
+until an admin deletes them.
+
+### One image
+
+An image can use its own number. Open the image, and open the **General** tab.
+Use the field **Generations to keep**.
+
+| Field | Result |
+|---|---|
+| Empty | The image uses the global setting. The field shows `Inherit (global N)`. |
+| `0` | History is off for this image. |
+| `1` to `100` | The image keeps that many older generations. |
+
+FOG refuses any other value.
+
+Example: the global setting is `0` and an image has `5`. That image keeps
+history. All other images do not.
+
+>[!info] When a change takes effect
+>A change takes effect at the next archived capture of that image. FOG trims
+>old generations only when a new generation reaches the archive. A lower
+>number does not delete anything at once.
+
+## The Generations tab
+
+Open an image, and open the **Generations** tab. The tab has two tables.
+
+### Archived generations
+
+| Column | What it shows |
+|---|---|
+| Generation | The generation number. |
+| State | The state of the generation. See the table below. |
+| Size | The size of the generation. Blank while the generation is waiting. |
+| Checked against | What FOG compares the restored files with. See [[management/web/image-archive#Restore checks\|Restore checks]]. |
+| Created | When FOG archived the generation. |
+| Label | A name that you give the generation. |
+
+The states are:
+
+| State | Meaning |
+|---|---|
+| Waiting to be chunked (full size) | The replaced files wait in the `pending` folder. The service has not chunked them. |
+| Archived | The generation is in the archive. You can restore it. |
+| Broken | FOG cannot restore the generation. For example, a chunk is missing, or the pending folder is gone. |
+| Deleting | The service removes the generation. |
+
+The tab shows these notes when the archive is empty or off:
+
+- `No archived generations.`
+- `Generation history is off for this image.` The image has `0`.
+- `Generation history is off. Set IMAGEARCHIVEGENERATIONS under FOG Configuration.`
+  The image uses the global setting, and the setting is `0`.
+
+When history is off, FOG still lists the generations that it keeps.
+
+### Restore requests
+
+The second table lists the restores of this image. Each row shows the
+generation, the new image, the state, what FOG checked against, a message, and
+the time. The restore states are Queued, Running, Placing, Done, and Failed.
+The new image is a link.
+
+## Restore a generation
+
+1. Open the image, and open the **Generations** tab.
+2. Click **Restore** on an **Archived** generation.
+3. Read the confirmation. When FOG knows the size, it names the free space
+   that the restore needs on the storage node.
+4. Confirm.
+
+FOG makes a new image that is disabled. Its name is the old name with
+` (generation N)` at the end. Its path is the old path with `_genN` at the
+end. The new image uses the same storage groups and settings as the source.
+
+The service rebuilds the files from the chunks. It checks every file. FOG
+enables the new image only when every file passes. When a file fails, the new
+image stays disabled and the **Message** column names the cause.
+
+A restore is refused when:
+
+- An image with the new name already exists.
+- An image already uses the new path.
+- The archive is not on the master node of the image's primary storage group.
+- The generation is not **Archived**.
+
+A restore does not archive or change the live image.
+
+### Restore checks
+
+FOG checks each rebuilt file against a SHA-256 checksum.
+
+| Checked against | The checksum comes from |
+|---|---|
+| capture manifest | The manifest that FOG recorded when the image was captured. |
+| no capture manifest | The checksum that FOG recorded when it archived the generation. |
+
+The second case is weaker. The checksum proves that FOG rebuilt what it
+archived. It does not prove that the archived files matched the capture.
+
+### Free space for a restore
+
+Before the rebuild writes any file, FOG adds up the size of the files. It
+then checks the free space where the rebuild writes.
+
+The restore needs the size plus a margin. The margin is 1 GiB or 5% of the
+size, whichever is larger. When the space is smaller, the restore fails. The
+new image stays disabled, and the **Message** column says how much space the
+restore needs and how much is free. When FOG cannot read the free space, the
+restore also fails.
+
+>[!note] Limits of the space check
+>The check shows one moment in time. A capture, a replication, or another
+>writer can use the space during the rebuild. A full disk then fails the
+>restore. The check does not see a quota on an NFS or CIFS server. The
+>restore can fail on that quota even when the check passes.
+
+## Delete a generation
+
+Click **Delete** on an **Archived** or **Broken** generation. FOG asks you to
+confirm. A deleted generation cannot be restored.
+
+FOG refuses the delete when:
+
+- The generation is waiting to be chunked.
+- A restore of the generation is queued or running.
+- The generation is protected.
+
+The service removes the generation on its next pass. It then deletes the chunks
+that no other generation uses.
+
+## Protect and label a generation
+
+Use **Protect** on a generation to keep it. FOG never trims a protected
+generation. A protected generation does not count toward the **Generations to
+keep** number. You cannot delete a protected generation. Click **Unprotect**
+first.
+
+Type a name in the **Label** column, and click **Save label**. A label has
+255 characters or fewer and has no control characters.
+
+You can protect or label a generation that is **Archived** or **Broken**. You
+cannot change a generation that is waiting or deleting.
+
+Example: an image keeps 2 generations, and generations 1 to 5 are archived.
+Generation 1 is protected. After the next trim, FOG keeps 5 and 4, and keeps
+1 because it is protected. FOG removes 3 and 2.
+
+>[!warning] Deleting an image deletes its history
+>Deleting an image removes all its archived generations. This includes
+>protected generations. Protection guards against the trim and against the
+>**Delete** button. It does not guard against deleting the image.
+
+## Permissions
+
+The Generations tab and the routes use these permissions.
+
+| Action | Permission |
+|---|---|
+| See the generations and restore requests | `image.view` |
+| Restore a generation | `image.create` |
+| Delete a generation | `image.delete` |
+| Protect, unprotect, or label a generation | `image.edit` |
+| Change **Generations to keep** | `image.edit` |
+
+The tab hides a button when you lack the permission. The server checks the
+permission again on every request. See [[management/web/roles|Roles & Permissions]].
+
+## What the archive costs on disk
+
+Open the storage group overview, or the overview of one storage node. The page
+shows one line for each node that has archive rows:
+
+    Archive: 3 kept, 41.2 GiB; 1 waiting; store 38.5 GiB on disk, 612345 chunks, saving 74% against full copies
+
+| Part | Meaning |
+|---|---|
+| `kept` and the size | The archived generations on this node, and the sum of their sizes. |
+| `waiting` | The generations that wait to be chunked. A waiting generation uses its full size on disk. |
+| `store ... on disk` and `chunks` | The disk that the chunk store uses, and the number of chunk files. |
+| `saving` | How much smaller the store is than full copies of every kept generation. |
+
+The store numbers appear after the service finishes a full pass over the
+store. The saving does not appear until the numbers exist. A node with no
+archive rows shows no line.
+
+A growing `waiting` count means the service does not chunk the generations.
+Check that **FOGImageVerify** runs on the master node. Read
+`fogimageverify.log` on the node.
+
+## Shared storage
+
+Two FOG servers can use one storage path. Each server keeps its own folder in
+the `.chunks` folder of the path:
+
+    .chunks/fog-<FOG_UUID>/
+
+`<FOG_UUID>` is the **FOG_UUID** setting of the server. FOG removes every
+character outside letters, digits, `.`, `_`, and `-` from it. Each folder
+holds a file named `owner`. The `owner` file names the machine whose service
+sweeps the folder. Two servers on one share do not use each other's chunks.
+
+A folder belongs to the first machine that writes its `owner` file. Another
+machine leaves the folder alone and logs this line:
+
+    Archive folder claimed by another FOG server (<owner>): <path>
+
+Two FOG servers that were cloned from one database have the same
+**FOG_UUID**. They share one folder. The second server cannot archive. A
+capture on the second server deletes the replaced files, and the run shows
+**PARTIAL**.
+
+## Storage that does not support hard links
+
+>[!warning] History does not work without hard links
+>The archive needs a storage path on a file system that supports hard links.
+>Some CIFS or SMB mounts and some FUSE file systems do not. On this storage,
+>the archive does not keep any history.
+
+FOG claims the `.chunks/fog-<FOG_UUID>` folder with a hard link. It writes the
+`owner` file to a temporary file, and links the temporary file to `owner`.
+When the link fails, the service cannot claim the folder, and it does nothing
+else with the archive.
+
+The signs are:
+
+- The log `fogimageverify.log` on the node has this line:
+  `Archive cannot write the file: <path>/.chunks/fog-<FOG_UUID>/owner`
+- The log then has this line for each try:
+  `Archive failed for generation N of image ID N on <path>; the next pass tries again`
+- The generation stays **Waiting to be chunked (full size)** and never
+  becomes **Archived**.
+- The capture does not show **PARTIAL** for this cause. The capture hands the
+  replaced files to the `pending` folder, and the folder stays at full size.
+
+Each new capture adds another full-size generation to the `pending` folder.
+Set **Generations to keep** to `0` on the images that use this storage, or set
+**IMAGEARCHIVEGENERATIONS** to `0`. Move the images to a storage path on a file
+system that supports hard links to use the archive.
+
+When the hand-off to the `pending` folder itself fails, FOG deletes the
+replaced files as it does with no archive. The capture succeeds, and the
+run shows **PARTIAL**. The note reads:
+
+    Image captured; the previous copy was not archived and is deleted: <reason>
+
+## REST API
+
+The routes need the same authentication as other routes. See [[1.6/kb/integrations/api|API]].
+Each route needs the permission in the [[management/web/image-archive#Permissions|Permissions]] table.
+The id `{id}` is the id of the source image.
+
+| Method and path | What it does | Answer |
+|---|---|---|
+| `GET /image/{id}/generations` | Lists the generations and the restore requests. | `200` |
+| `POST /image/{id}/generations/{gen}/restore` | Requests a restore of generation `{gen}`. | `202` |
+| `DELETE /image/{id}/generations/{gen}` | Requests the delete of generation `{gen}`. | `202` |
+| `PATCH /image/{id}/generations/{gen}` | Protects, unprotects, or labels generation `{gen}`. | `200` |
+
+The restore answer holds `restoreID` and `imageID`. `imageID` is the id of the
+new image. The new image is disabled until the restore ends.
+
+The list answer has a `generations` list and a `restores` list. Each
+generation has `generation`, `state`, `bytes`, `size`, `created`, `protected`,
+`label`, `checked`, and `restoreSize`. `checked` is `manifest` or `ingest`.
+`state` is `pending`, `archived`, `broken`, or `deleting`.
+
+The `PATCH` body is JSON. It needs `protected`, `label`, or both:
+
+    {"protected": true, "label": "Before the 2026 update"}
+
+`protected` must be a JSON boolean. FOG refuses a `label` that is not text,
+has a control character, or has more than 255 characters.
+
+These answers are the same for the page and the API:
+
+| Status | Cause |
+|---|---|
+| `400` | The body is invalid. |
+| `404` | The image or the generation does not exist, or the generation is not archived (restore). |
+| `409` | The generation is waiting, deleting, or protected. A restore of it is open. The new name or path is in use. The archive is not on the master node. |
+
+To keep a number for one image, write `archiveKeep` on the image. A `PUT` or
+`PATCH` to `/image/{id}` with a value outside `0` to `100` returns `400`.
+`null` or an empty value inherits the global setting.
+
+## See also
+
+- [[1.6/management/web/images|Image Management]]
+- [[1.6/management/web/storage-node|Storage Node Management]]

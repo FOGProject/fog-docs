@@ -998,3 +998,11 @@ Deleting an image definition no longer leaves anything pointing at it:
 >[!note]
 >This removes the image *definition* from the FOG database. It does not
 >delete the image files on the storage node — see [[1.6/kb/reference/referential-integrity|Referential Integrity]] for the full set of delete rules.
+
+## Image archive
+
+>[!info]
+>Applies to FOG 1.7.2 and later, and to `dev-branch` now.
+
+FOG can keep older generations of an image as an archive. An admin restores one
+as a new image. See [[management/web/image-archive|Image Archive]].

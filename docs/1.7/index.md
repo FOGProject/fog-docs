@@ -29,6 +29,7 @@ feature that is new. For the full list of changes, read the
 - [[1.6/management/web/groups|Group Management]]
 - [[1.6/management/web/hosts|Host Management]]
 - [[1.6/management/web/images|Image Management]]
+- [[management/web/image-archive|Image Archive]]
 - [[1.6/management/web/storage-node|Storage Node Management]]
 - [[management/web/storage-sync|Storage Sync]]
 - [[management/web/post-download-scripts-editor|Post-download Scripts Editor]]
