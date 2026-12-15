@@ -483,6 +483,53 @@ The FOG server needs outbound HTTPS access to `cdn.fwupd.org` and `r2.fwupd.org`
 
 Only a host that has a Firmware Update task or a Secure Boot dbx Update task in progress can fetch from the cache. Any other request gets a 404.
 
+#### Firmware files from storage nodes
+
+>[!info] Applies to FOG 1.7.3 and later
+
+A storage node can serve the firmware CAB files to the hosts of its site. The host then downloads each CAB from the node, not from the FOG server. This saves bandwidth on the WAN link to the FOG server.
+
+This feature is off by default. A default install changes nothing. Every host downloads from the FOG server, as before.
+
+To use it, do these steps:
+
+- Go to **FOG Configuration → FOG Settings**. Open the category **Firmware**. Turn on `FOG_FIRMWARECACHE_NODES`.
+- Make sure the network scope of the host names the node. Use **Site storage nodes** on the scope, or give the node an address inside the scope. See [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
+- On the node, check **Serve images over HTTPS**. See [[1.6/management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]].
+
+The setting applies to the same tasks as the cache on the FOG server: Firmware Update, Deploy with **Update firmware first**, and Secure Boot dbx Update.
+
+The node must meet all of these conditions:
+
+- The node is enabled and has an address.
+- The node is not the FOG server itself.
+- The node serves HTTPS and has a recorded TLS pin. The node records its pin when it requests its web certificate.
+- The node reaches `cdn.fwupd.org` and `r2.fwupd.org` over HTTPS. If you set a proxy in the FOG settings, the node uses it.
+- The disk of the node has the free space that the cache on the FOG server needs.
+
+The node downloads a CAB from the LVFS when the first host asks for it. The node keeps the file for the next host. It uses the same cache rules as the FOG server. The node needs no extra setup.
+
+The FOG server names the node to FOS when the task starts. If several nodes qualify, the node with the lowest ID serves the host. The FOG server never names itself, and never names a node that FOS cannot check.
+
+FOS downloads the LVFS metadata and its signature from the FOG server in every case. Only the CAB files come from the node. FOS checks every CAB against the SHA-256 in the signed metadata, whatever its source. A wrong file never installs.
+
+FOS pins the TLS connection to the node with the recorded pin. The node needs no sign-in. The request carries the MAC address of the host, so the node log shows it.
+
+If the node fails, FOS downloads that file from the FOG server. A failure is a connection error, a TLS pin mismatch, an HTTP reply other than 200, or a CAB with a wrong SHA-256. The fallback is for one file. FOS tries the node again for the next file. The task does not fail.
+
+FOS prints one of these lines in the task output:
+
+| Line | Meaning |
+|---|---|
+| `* Firmware files from storage node <address>` | FOS downloaded the CAB from the node. |
+| `* Storage node: <reason>; using the FOG server` | The node failed for this file. FOS downloaded it from the FOG server. |
+| `* Storage node offer ignored: fwcacheurl is not valid; using the FOG server` | FOS refused the address of the node. All files come from the FOG server. |
+| `* Storage node offer ignored: fwcachepin is not valid; using the FOG server` | FOS refused the pin of the node. All files come from the FOG server. |
+
+If the node cannot reach the LVFS, every file fails once on the node, then comes from the FOG server. The log of the node shows each failed download.
+
+This feature needs FOG 1.7.3 or later on the server, and a FOS release that includes it (FOGProject/fos#277). An older FOS ignores the node fields and downloads from the FOG server, with no error.
+
 #### How FOG checks trust
 
 FOS checks the files, not the FOG server.

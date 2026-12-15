@@ -474,6 +474,8 @@ example a server VLAN.
 Site storage nodes can also serve cached WinGet installers to the hosts of the
 scope. See
 [[management/web/software#Serving the cache from storage nodes|Serving the cache from storage nodes]].
+They can also serve firmware files to the hosts of the scope. See
+[[management/web/tasks#Firmware files from storage nodes|Firmware files from storage nodes]].
 
 FOG picks the node when the client PXE boots, because the client mounts that
 node and does not ask again. The rule applies to a unicast deploy: a deploy
