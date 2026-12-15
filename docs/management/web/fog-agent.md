@@ -435,6 +435,46 @@ it on whichever OS polls first. A snapin set to an OS that has no agent on
 the host stays queued and never runs, so leave the field at Any unless the
 snapin needs one OS.
 
+### Download a snapin from a storage node
+
+>[!info] Applies to FOG 1.7.3 and FOG Agent v0.1.49 and later
+
+The agent can download a snapin from a storage node in the host's site. It
+uses HTTPS. By default, it downloads from the main server.
+
+The agent falls back to the main server on any failure of the node. A failure
+is one of these: no answer, an error status, a redirect, a TLS pin mismatch,
+or a stall. A file with a wrong SHA-512 is also a failure. The SHA-512 check
+covers every source, the node and the main server. A fallback writes one line
+to the agent log.
+
+The agent trusts the node by its TLS public-key pin. The main server sends the
+pin in the desired state of the agent. The node certificate does not need to
+chain to a CA.
+
+All of these must be true before the agent uses a node:
+
+- The FOG server is 1.7.3 or later.
+- The agent is v0.1.49 or later.
+- The storage node has **Serve images over HTTPS** on, and it has a **TLS
+  Pin**. These are the node settings that FOS uses to pull images over HTTPS.
+  See [[1.6/management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]].
+- A scope under **DHCP Scopes** covers the address of the host. It lists the
+  node in **Site storage nodes**, or the node address is inside the scope. See
+  [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
+- The node is in the storage group of the snapin.
+- The node is not on the main server itself.
+
+If several nodes qualify, the agent uses the node with the lowest ID.
+
+This feature has no new setting. The server makes a secret setting,
+`FOG_AGENT_CONTENT_SECRET`, by itself. The UI hides it.
+
+A default single-server install changes nothing. No node qualifies, so the
+agent downloads from the main server as before. An older agent ignores the
+node and downloads from the main server. A FOG server older than 1.7.3 never
+names a node, so a new agent downloads from the main server.
+
 ## Power
 
 Power Management on the host and group pages is unchanged. Scheduled
