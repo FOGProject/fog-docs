@@ -24,11 +24,22 @@ An update of the main FOG server finishes, but the installer prints:
 
 ```text
 * Granting access to fogstorage database user.........Incomplete
-  * Storage nodes cannot record Image Verify or Storage Sync
-    results until the database root user runs:
+  * Storage nodes cannot record Image Verify, Storage Sync, software cache,
+    image archive or image restore results until the database root user runs:
     GRANT INSERT,UPDATE ON fog.imageVerifications TO 'fogstorage'@'%';
     GRANT INSERT,UPDATE ON fog.fileHashes TO 'fogstorage'@'%';
     GRANT INSERT,UPDATE ON fog.syncStates TO 'fogstorage'@'%';
+```
+
+After the #2964 fix, the list can also hold the image archive and restore
+grants. Some of them name columns:
+
+```text
+    GRANT UPDATE(irState,irMessage,irChecked) ON fog.imageRestore TO 'fogstorage'@'%';
+    GRANT UPDATE(iaState,iaBytes,iaPendingPath),DELETE ON fog.imageArchive TO 'fogstorage'@'%';
+    GRANT INSERT,DELETE ON fog.imageArchiveStats TO 'fogstorage'@'%';
+    GRANT INSERT,DELETE ON fog.imageManifestFiles TO 'fogstorage'@'%';
+    GRANT UPDATE(imageEnabled) ON fog.images TO 'fogstorage'@'%';
 ```
 
 The list shows only the tables that are missing a grant. The database name is
@@ -41,7 +52,8 @@ yet** for the nodes of a group whose master is a storage node.
 ## Cause
 
 Storage nodes sign in to the main database as the `fogstorage` account. FOG
-gives that account INSERT and UPDATE on a short list of tables. When a release
+gives that account INSERT and UPDATE on a short list of tables, and a few
+column-level rights for image archive and restore. When a release
 adds a table to the list, only the database **root** account can grant it. The
 `fogmaster` account in `.fogsettings` cannot.
 
