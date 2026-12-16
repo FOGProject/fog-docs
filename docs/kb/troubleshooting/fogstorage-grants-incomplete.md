@@ -45,6 +45,19 @@ grants. Some of them name columns:
 The list shows only the tables that are missing a grant. The database name is
 your `DB_name`, usually `fog`.
 
+On FOG 1.8 the five archive and restore grants are not in the list. A 1.8
+storage node sends those results to the main server instead (fogproject#2974).
+If the account still holds them from an earlier release, the list ends with
+REVOKE lines, for example:
+
+```text
+    REVOKE UPDATE (`irState`, `irMessage`, `irChecked`) ON `fog`.`imageRestore` FROM 'fogstorage'@'%';
+```
+
+Run those lines too. On a server with an external database (`DB_external`),
+the installer prints every possible REVOKE line on each run. A line that fails
+with error 1141 or 1147 names a right the account does not hold. Skip it.
+
 Until the grants are in place, storage nodes cannot record Image Verify
 results, and the [[storage-sync|Storage Sync Overview]] shows **Not checked
 yet** for the nodes of a group whose master is a storage node.
