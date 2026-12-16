@@ -32,3 +32,6 @@ pages that describe what is new in 1.8. Each page below has an "Applies to FOG
 - [[management/web/network#Boot files from site nodes|Boot files from site nodes]]:
   an iPXE client loads the FOS kernel and init from a site node of its scope,
   after the main server proves the node's files
+- [[1.6/management/web/storage-node#The report key of a node|Storage node report key]]:
+  a storage node signs its image archive and restore results with its own key,
+  and the main server makes the change
