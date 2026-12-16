@@ -414,6 +414,7 @@ has an IPv4 address, except the FOG interface.
 | Lease time | Optional, 300 to 2592000 seconds. Empty uses the Primary network's lease time. |
 | Registration profile | Optional. The [[management/web/registration-profiles#A profile for each network\|registration profile]] for unregistered clients on this subnet. FOG then refuses that profile on other subnets. |
 | Site storage nodes | Optional. The storage nodes that clients on this subnet deploy from. Empty uses every node whose address is in the subnet. See [[#Storage nodes for a scope]]. |
+| Site nodes from storage group | Optional (FOG 1.8). A storage group whose enabled nodes are the site nodes, read at each boot. Use it or **Site storage nodes**, not both. See [[#Storage nodes for a scope]]. |
 | Serve boot files from site nodes | Checkbox, off by default. An iPXE client in the scope loads the FOS kernel and init from a site node. See [[#Boot files from site nodes]]. |
 
 ### Counts for each network
@@ -464,13 +465,23 @@ a client does not image across the WAN from the node of another site.
 The **site storage nodes** of a scope are one of these:
 
 - The nodes you choose in **Site storage nodes** on the scope.
-- If you choose none, every storage node whose address is inside the scope's
-  network. For example, the scope `172.16.2.0/24` gets the nodes at
+- The enabled nodes of the group you choose in **Site nodes from storage
+  group** (FOG 1.8). FOG reads the group at each boot, so a node that you add
+  to the group serves the scope with no change to the scope. A disabled node
+  is not used.
+- If you choose neither, every storage node whose address is inside the
+  scope's network. For example, the scope `172.16.2.0/24` gets the nodes at
   `172.16.2.5` and `172.16.2.6` with no setup. A node entered by host name
   matches when its name resolves to an address inside the network.
 
 Choose the nodes when they are on another network than the clients, for
 example a server VLAN.
+
+A scope takes one source: the page refuses a scope with both chosen nodes and a
+storage group. A group with no enabled nodes gives the scope no site nodes, so
+its clients get the least-loaded node in the image's group. If you delete the
+group (FOG refuses to delete a group that still has nodes), the scope uses the
+nodes inside its network again.
 
 Site storage nodes can also serve cached WinGet installers to the hosts of the
 scope. See
@@ -1447,7 +1458,7 @@ own.
 | Section | What it holds |
 |---|---|
 | `settings` | The values that the **Settings** page edits. |
-| `scopes` | The DHCP scopes, with the registration profile and the chosen site storage nodes of each scope by name. A scope with no chosen nodes has no `storageNodes` key, so the file imports on a server older than 1.7.0. |
+| `scopes` | The DHCP scopes, with the registration profile and the chosen site storage nodes of each scope by name. A scope with no chosen nodes has no `storageNodes` key, so the file imports on a server older than 1.7.0. A scope with a storage group carries its name in `storageGroup` (FOG 1.8). A scope may not carry both `storageNodes` and `storageGroup`. |
 | `reservations` | The reservations, with whether each is on or off. |
 | `vlans` | The confirmed VLANs. |
 | `menuLimits` | Which iPXE menu entry is limited to which scope. |
