@@ -212,6 +212,14 @@ them into a model. A machine that sent the strings of another model could
 otherwise pick a looser policy for itself. With this rule, the worst it can do
 is fall back to `FOG_FIRMWARE_APPROVAL`.
 
+>[!warning] A model policy is not a lock
+>A machine that reports different inventory strings, or matches no rule,
+>loses its model. It then gets `FOG_FIRMWARE_APPROVAL`, even when its old model
+>was stricter. For example, the setting is `off` and the T590 model is set to
+>**No firmware updates**. A T590 that reports other strings can still install
+>offered releases. To be sure a machine never installs a release, set
+>`FOG_FIRMWARE_APPROVAL` to `required`, or exclude the release.
+
 More details:
 
 - The policy applies to a host that a rule gave the model, and to a host
