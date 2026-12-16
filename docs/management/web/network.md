@@ -512,12 +512,54 @@ move to a node outside the site, because that node can be at another site.
 
 Some things do not change:
 
-- A capture and a multicast task use the master node of the group.
+- A capture goes to the host's site master, as [[#Where a capture goes]]
+  says. A multicast task uses the master node of the group.
 - A debug, wipe or inventory task picks its node as before.
 - A plugin that sets the node, for example the Location plugin, wins over the
   scope.
 - A client on the Primary network is not in a scope, so it keeps the
   least-loaded node.
+
+#### Where a capture goes
+
+>[!info] Applies to FOG 1.8 and later
+
+A capture goes to the host's site master: a site node of the host that is the
+master node of one of the image's storage groups. The host's **Site scope**
+counts first, then its address. If no site node qualifies, the capture goes to
+the master node of the image's primary group, as before. A capture never goes
+to a group that the image is not in.
+
+The group that took the capture holds the **newest copy** of the image. The
+image's **Storage Groups** tab shows it with a **Newest copy** badge.
+
+- **The branch sends the copy to the main site first.** While a group other
+  than the primary group holds the newest copy, its master node copies the
+  image to the master node of the primary group only.
+- **Then the primary group takes over again.** When every file on the primary
+  group's master node matches the newest copy, the badge clears. The primary
+  group's master node then copies the image to the other groups, as before.
+- **Replication does not overwrite the capture.** While a capture runs, and
+  while a branch holds the newest copy, the primary group's master node does
+  not copy that image into the branch's group.
+- **Deploys do not change.** A deploy outside every scope, and a group deploy,
+  still use the primary group.
+
+Other sites get the new image one step later: from the branch to the main site,
+then from the main site to them. If the branch's master node is offline before
+its copy reaches the main site, no other site gets the new image until it is
+back.
+
+One image can have only one capture task at a time. A second capture task is
+refused with "Image NAME already has a capture task (host HOST). Cancel it
+first."
+
+A capture goes only to a master node that is enabled and online. If the node
+stops being the master during the upload, the task does not complete. The
+upload stays on the node, and FOS retries.
+
+A replication pass that started before the capture can still be copying into
+the branch when a short capture completes. The next pass stops it.
 
 A scope counts whether it is enabled or not. The scope list calls that switch
 **DHCP enabled**: it turns the scope's DHCP on or off, nothing else. So a site that has its own DHCP

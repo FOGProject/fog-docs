@@ -37,6 +37,7 @@ Set each of these on **Network** > **DHCP Scopes**, on the scope of the site:
 | Kernel and init from the site's node (**Kernels/Inits from location**) | **Serve boot files from site nodes** (FOG 1.8) | [[management/web/network#Boot files from site nodes\|Boot files from site nodes]] |
 | Snapins from the site's node | The scope's site storage nodes (FOG 1.8) | [[management/web/network#Snapins from site nodes\|Snapins from site nodes]] |
 | Use the least-loaded node of a storage group | **Site nodes from storage group** on the scope (FOG 1.8) | [[management/web/network#Storage nodes for a scope\|Storage nodes for a scope]] |
+| Capture to the master node of the site | The host's site master takes the capture when it is the master node of one of the image's storage groups (FOG 1.8) | [[management/web/network#Where a capture goes\|Where a capture goes]] |
 
 A scope does not need FOG to run DHCP for the site. A [[management/web/network#Site-only scopes|site-only scope]] only names the subnet and its nodes.
 
@@ -52,7 +53,6 @@ These Location features have no scope equivalent:
 |---|---|
 | The pin of a host to a site | **Site scope** on the host (FOG 1.8). Take the host out of its location after you set it. |
 | **Storage Node Protocol** on a location | A scope follows the scheme of the boot. See [[management/web/network#HTTPS\|HTTPS]]. |
-| A capture to the master node of the location's group | A capture goes to the master node of the image's storage group. |
 | The Location report | No scope report lists the hosts by site. |
 
 ## VPN clients

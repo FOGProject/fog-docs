@@ -62,6 +62,49 @@ The summary matches such a run by its recorded image name.
 >An image renamed before the update keeps a gap. A run that recorded the old
 >name, and whose task is gone, cannot be linked to the image.
 
+### Newest copy
+
+FOG 1.8 and later. On the image's **Storage Groups** tab, a **Newest copy**
+badge under the primary group selector names the group that holds the newest
+copy of the image, when that group is not the primary group. The image's info
+card shows the same group as **Newest copy**. This happens after a host at a site captures the image
+to its site's master node. That group sends the image to the primary group's
+master. When the primary group holds the same copy, the badge goes away, and
+the primary group sends the image to the other groups as before. See
+[[management/web/network#Where a capture goes|Where a capture goes]].
+
+While the badge shows, the primary group stays the default for deploys. The
+**Storage Sync** page shows the same group in its **Newest Copy** column.
+
+#### When the landing is not confirmed
+
+A capture lands in two steps. FOG moves the upload into the image folder,
+then it records the new generation. If the server stops between the two
+steps, or the database refuses the second write, FOG cannot tell which copy
+is newest. The capture's group then stays the only group that sends the
+image, and the primary group does not copy it to the other groups.
+
+FOG shows this state 15 minutes after the capture finished, when no capture
+of the image is pending:
+
+- The badge and the info card read **Newest copy: *group* (landing not
+  confirmed)**. The **Newest Copy** column on **Storage Sync** shows the same
+  text.
+- The image replicator log on that group's master names the image, the
+  group, and the node in each cycle.
+
+To settle it, check the image folder on the named node. Then, on the
+image's **Storage Groups** tab, click one of the two buttons. They show
+only to a user with the `image.edit` permission.
+
+| Button | Use it when | What happens |
+|---|---|---|
+| **Confirm branch copy** | The folder on the node holds the new capture. | That copy is the newest copy. The primary group's copy is replaced by it. Then the primary group sends the image to the other groups as usual. |
+| **Use primary copy** | The folder on the node is old or incomplete. | The primary group's copy is the newest copy again. The copy in the branch group is replaced by it. |
+
+Both buttons ask you to confirm first, and both are recorded in the audit
+log. To capture the image again also settles it.
+
 
 ## Creating Image objects
 
@@ -463,7 +506,9 @@ were captured. The check does not change any file.
   on the server adds 1. An image captured before this feature has generation 0.
 - A **manifest** is the list of the files of one generation. For each file it
   holds the path, the size, and the SHA-256 checksum. The master node of the
-  image's primary storage group records the manifest after a capture. The
+  group that holds the newest copy records the manifest after a capture. That
+  is the primary storage group unless a branch took the capture (FOG 1.8; see
+  [[management/web/network#Where a capture goes|Where a capture goes]]). The
   manifest is the reference. Every other node compares its files with it.
 
 A new capture makes the older manifest and the older results out of date.

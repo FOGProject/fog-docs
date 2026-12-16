@@ -59,12 +59,14 @@ the live image. The new image is disabled until FOG checks every file.
 | What | Default | Without it |
 |---|---|---|
 | History on, in the global setting or on the image | Off | FOG archives nothing and deletes the replaced files |
-| The **FOGImageVerify** service runs on the master node of the image's primary storage group | On | FOG archives nothing: each capture deletes the replaced files and shows **PARTIAL**. Generations stay **Waiting to be chunked (full size)** only when the service stops after it claims the folder. |
+| The **FOGImageVerify** service runs on the master node that took the capture | On | FOG archives nothing: each capture deletes the replaced files and shows **PARTIAL**. Generations stay **Waiting to be chunked (full size)** only when the service stops after it claims the folder. |
 | The master node archives the image | Master node only | A restore of the generation is refused |
 | A storage file system that supports hard links | Depends on the mount | See [[management/web/image-archive#Storage that does not support hard links\|Hard links]] |
 | 64-bit PHP on the node | Every supported distribution | The service ends its pass before it claims the folder. FOG archives nothing: each capture deletes the replaced files and shows **PARTIAL**. |
 
-Only the master node of the image's primary storage group keeps the archive.
+Only the master node that took the capture keeps the archive. That is the
+master node of the image's primary storage group, or, in FOG 1.8 and later,
+the master node of the site group that took a branch capture.
 Other nodes keep the live generation only. Replication does not copy the
 archive.
 
@@ -172,7 +174,7 @@ A restore is refused when:
 
 - An image with the new name already exists.
 - An image already uses the new path.
-- The archive is not on the master node of the image's primary storage group.
+- The archive is not on the master node of one of the image's storage groups.
 - The generation is not **Archived**.
 
 A restore does not archive or change the live image.
