@@ -332,18 +332,50 @@ The full message names the steps, for example: "This database ran schema
 steps this version does not know: gh2651-hardware-models. Update FOG on this
 server."
 
-The database was updated by a newer FOG, usually the Beta channel
-(`working-*` branch), and then this server's code went back to an older
-release. The schema updater refuses to run, because it cannot tell what those
-newer steps changed. The installer stops with the same step names.
+The database ran a schema step that the code on this server does not carry.
+There are two usual causes:
 
-Fix it in one of two ways:
+- The server ran a newer FOG and then went back to an older release.
+- The server switched lines. The Beta channel (a `working-*` branch) and the
+  `patches` channel (`dev-branch`) each add their own schema steps. A server
+  that ran a step on one line, then moved to the other line before that step
+  reached it, has a step the new line does not know.
 
-- Update this server to the version that ran those steps, for example
-  `sudo ./updatefog.sh --channel beta`.
-- Restore a database backup taken before the newer version ran.
+The schema updater refuses to run, because it cannot tell what those steps
+changed. The installer stops with the same step names:
+
+    * ERROR: schema step gh2651-hardware-models is recorded in this database, but this release does not carry it. The database ran newer code, so the schema update ran nothing.
 
 FOG keeps working while it waits. The refusal only stops the schema updater.
+
+Fix it in one of two ways.
+
+**Go back to the line that ran the step.** Update this server to it again, for
+example `sudo ./updatefog.sh --channel beta`. Or check out the commit that
+last installed cleanly, then run the installer:
+
+    cd /root/fogproject/bin
+    sudo ./revertupdate.sh --checkout
+    sudo ./installfog.sh
+
+**Stay on this line, and restore a database dump from before the step ran.**
+`bin/revertupdate.sh` lists the dumps in `fogDBbackups` and says which one
+matches the code that is checked out. Run it with no option first. It changes
+nothing:
+
+    cd /root/fogproject/bin
+    sudo ./revertupdate.sh
+
+Restore a dump marked "matches the checked-out code -- restorable now", then
+run the installer:
+
+    sudo ./revertupdate.sh --restore-db /home/fogDBbackups/fog_sql_<version>_<timestamp>.sql
+    sudo ./installfog.sh
+
+The dump this failed update took is not one of them: it was taken after the
+step ran, so it names the step too, and `revertupdate.sh` refuses it. You need
+a dump from before the server first ran that step. Everything written to the
+database since that dump is lost. If no dump matches, use the first fix.
 
 ### The installer says the schema is still at an old version
 
