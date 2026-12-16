@@ -846,6 +846,30 @@ is highlighted.
   the installer lists the option 67 file for each architecture in its settings
   summary, before the install starts.
 
+>[!info] Applies to FOG 1.8 and later
+
+The card shows a table of the option 67 boot file for each client type: BIOS,
+UEFI 32-bit, UEFI x64, ARM64, and `default.ipxe` for the second request that
+iPXE sends. Each row names the vendor class that the client sends, for example
+`PXEClient:Arch:00007`. The names are the ones the installer recorded on this
+server, so they include the Secure Boot and boot delay choices.
+
+Two examples follow the table, with this server's address and boot files:
+
+- **ISC dhcpd example**: a `next-server` line and the `class` blocks that the
+  installer writes when FOG serves DHCP.
+- **dnsmasq ProxyDHCP example**: the configuration from
+  [[1.6/installation/network-setup/proxy-dhcp|ProxyDHCP with dnsmasq]], for a
+  network where you cannot change the DHCP server.
+
+Every site uses the same values. Clients load the boot file from the main
+server. A site storage node serves only the FOS kernel and init (see
+[Boot files from site nodes](#boot-files-from-site-nodes)).
+
+The card leaves out the examples in two cases, and shows one line that says
+why: the installer recorded no address for this server, or it recorded no
+boot file names.
+
 [[1.6/installation/network-setup/dhcp-server-settings|DHCP server settings]]
 shows how to set the options on Windows DHCP and other servers.
 
