@@ -79,7 +79,7 @@ share. A script that runs a file from a share reopens the hole. See
     3. Click on **Add Storage Nodes**. 
     4. For the **Storage Node Name**, enter any alpha numeric string to represent the storage node. 
     5. Enter any description you wish 
-    6. Enter the IP address of the storage node you are adding. This must be the IP address of the node, DO NOT use a hostname here or the node will not function correctly.
+    6. Enter the IP address of the storage node you are adding. This must be the IP address of the node, DO NOT use a hostname here or the node will not function correctly. Each node needs its own address. If another node already uses it, FOG refuses the save with `Storage node <name> already uses this address.` (the API answers 409). The storage node installer adds the node for you, so check the node list before you add it by hand.
     7. Enter the maximum number of unicast clients you would like this node to handle at one time. The value that we recommend is 10. 
     8. Is Master Node is a very dangerous settings, but for right now leave it unchecked, for more details please see: [[1.6/management/web/storage-node#Master Node Status|Master Node Status]] 
     9. Next, select the storage group you would like this member to be a part of, in our example we will pick **Default**

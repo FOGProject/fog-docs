@@ -196,14 +196,17 @@ FOG hides a WinPE entry from the boot menu when:
 
 - The media is **Incomplete**, or the set no longer exists.
 - The client is ARM (arm64). `wimboot` is an x86 program.
+- The client is 32-bit UEFI. The shipped `wimboot` runs on BIOS and on 64-bit
+  UEFI only.
 
 A hidden entry makes no error. See
 [[kb/troubleshooting/winpe-entry-not-in-boot-menu|The WinPE Entry Is Not in the Boot Menu]].
 The form says the same: `An entry whose media is not Ready is not shown in the boot menu. WinPE boots on x86 clients only.`
 
-FOG ships the `wimboot` build that runs on BIOS and on 64-bit UEFI clients. A
-32-bit UEFI client still shows the entry, but `wimboot` cannot start there, and
-iPXE goes back to the boot menu.
+FOG tells a 32-bit UEFI client by the iPXE build that it runs, which the boot
+script sends with each menu request. A server whose installer has not run
+since FOG 1.8 keeps an older `default.ipxe`: its first menu still shows the
+entry to a 32-bit UEFI client, and choosing it returns to the menu.
 
 ### Export, import and the Recycle Bin
 

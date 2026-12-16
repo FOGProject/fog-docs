@@ -28,6 +28,8 @@ checks:
 - The media is **Incomplete**. A file is missing, or a replace of a file is in
   progress or failed.
 - The client is ARM (arm64). `wimboot` is an x86 program.
+- The client is 32-bit UEFI. The shipped `wimboot` runs on BIOS and on 64-bit
+  UEFI only.
 
 Also check the usual reasons that any entry is hidden: who sees the entry (all
 hosts, registered hosts or unregistered hosts), a limit to a network, and the
