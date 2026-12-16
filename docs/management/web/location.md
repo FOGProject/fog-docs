@@ -41,15 +41,15 @@ A scope does not need FOG to run DHCP for the site. A [[management/web/network#S
 
 ## What Location still does
 
-**A host whose site is not its address.** A scope knows only the client's address. To pin a host to a site that its address does not show, keep the host in a location. A host in a location uses the location, even when its address is in a scope.
+**A host whose site is not its address.** From FOG 1.8, pin the host on its **General** tab with **Site scope**. See [[management/web/network#Pin a host to a site scope|Pin a host to a site scope]]. A host in a location still uses the location, even when it has a pin or its address is in a scope.
 
-So keep a host in a location only when you need that pin. Remove every other host from its location, and the scope decides for it. The migration helper does this for you. See [[#What Move hosts does]].
+So keep a host in a location only while you move its pin to **Site scope**. Remove every other host from its location, and the scope decides for it. The migration helper does this for you. See [[#What Move hosts does]].
 
 These Location features have no scope equivalent:
 
 | Feature | What happens without Location |
 |---|---|
-| The pin of a host to a site | Keep the host in a location. |
+| The pin of a host to a site | **Site scope** on the host (FOG 1.8). Take the host out of its location after you set it. |
 | **Storage Node Protocol** on a location | A scope follows the scheme of the boot. See [[management/web/network#HTTPS\|HTTPS]]. |
 | A location that names only a storage group, and uses whichever node of the group is least loaded | A scope names its nodes. The migration helper copies the group's enabled nodes when it creates the scope. A node that you add to the group later is not in the scope until you add it. |
 | A capture to the master node of the location's group | A capture goes to the master node of the image's storage group. |

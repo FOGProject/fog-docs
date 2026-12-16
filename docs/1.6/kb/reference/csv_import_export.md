@@ -369,6 +369,7 @@ object:
 | Class | Column(s) | Points at |
 |-------|-----------|-----------|
 | Host | `imageID` | Image |
+| Host | `siteScopeID` (FOG 1.8 and later) | Network scope |
 | Image | `osID`, `imageTypeID`, `imagePartitionTypeID` | OS, Image Type, Image Partition Type |
 | Storage Node | `storagegroupID` | Storage Group |
 
