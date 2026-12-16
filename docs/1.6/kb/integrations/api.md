@@ -69,18 +69,35 @@ From FOG 1.7.2, `/fog/api/v1/` refuses a credential sent over plain HTTP:
 | --- | --- |
 | `POST /fog/api/v1/oauth/token` | `400` with `"error": "invalid_request"`, always |
 | Any other `/fog/api/v1/` route with `Authorization: Bearer` | `403` with the problem code `auth.tls_required` |
+| From FOG 1.8: any other `/fog/api/v1/` route with HTTP Basic, or with the `fog-api-token` or `fog-user-token` header | `403` with the problem code `auth.tls_required` |
 
-FOG refuses the request before it reads the token. The refusal writes no
-audit row and does not count as a failed sign-in.
+FOG refuses the request before it reads the credential. The refusal writes no
+audit row and does not count as a failed sign-in. FOG counts a header as sent,
+before it decodes it, so a malformed value is refused too. An empty header is
+not a credential.
 
 An older script that calls `/fog/api/v1/` over `http://` stops working after
 the upgrade. Change its base URL to `https://`. If a site cannot use HTTPS yet,
 set `FOG_API_ALLOW_HTTP` to on (FOG Configuration → FOG Settings → API System).
-That lets a Bearer token through over plain HTTP again. It never lets
+That lets every credential through over plain HTTP again. It never lets
 `oauth/token` through. The default is off.
 
-Not covered: a browser session, HTTP Basic and the `fog-api-token` headers on
-`/fog/api/v1/` still work over plain HTTP.
+From FOG 1.8, this also applies to:
+
+- **FogApi** (the PowerShell module), which sends the `fog-api-token` and
+  `fog-user-token` pair. Over `http://` it gets 403 on every `/fog/api/v1/` call,
+  including `system/info` and `system/status` when it sends its tokens.
+- **Basic auth that a web server sets in front of FOG.** An Apache
+  `AuthType Basic` gate hands the user name to PHP, and FOG reads it as an API
+  credential. On plain HTTP, a browser call to `/fog/api/v1/` behind such a gate
+  is refused. The FOG web UI does not call `/fog/api/v1/`.
+
+Match the refusal on the code `auth.tls_required`, not on its text. FOG 1.8
+changed the title to "An API credential needs HTTPS".
+
+Not covered: a browser session on its own still works over plain HTTP on
+`/fog/api/v1/`. Before FOG 1.8, HTTP Basic and the `fog-api-token` headers also
+still worked over plain HTTP.
 
 **Behind a reverse proxy.** When a proxy ends TLS and talks plain HTTP to
 FOG, every request looks like plain HTTP. List the proxy's address in
