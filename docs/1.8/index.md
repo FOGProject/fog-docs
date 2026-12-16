@@ -26,3 +26,6 @@ pages that describe what is new in 1.8. Each page below has an "Applies to FOG
   policy per model that can only make the firmware rule stricter
 - [[1.6/management/web/multicast#Site storage nodes in one storage group|Multicast Sessions]]:
   a site storage node sends the multicast for its site's hosts
+- [[management/web/network#Boot files from site nodes|Boot files from site nodes]]:
+  an iPXE client loads the FOS kernel and init from a site node of its scope,
+  after the main server proves the node's files
