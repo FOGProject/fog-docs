@@ -588,6 +588,61 @@ These messages can appear:
 
 While the node has no pin, the **TLS Pin** field shows this text: "None yet. A storage node install records the pin when it requests its web certificate. For any other node, use Read the current pin."
 
+### The report key of a node
+
+>[!info] Applies to FOG 1.8 and later
+
+A storage node sends the results of its image archive and restore work to the
+FOG server. It does not write them to the database itself. The node signs each
+result with its own report key. The FOG server checks the signature. Then it
+makes the change, but only for archives and restores that belong to that node.
+
+The storage-node install makes the key and enrolls it with the FOG server. You
+do nothing. The key file is `node/identity.key` under the PKI folder of the
+node (`/etc/fog/pki` by default). Only root can read it.
+
+The node's edit page shows the key state in the **Report Key** row:
+
+| State | What it means |
+|---|---|
+| Enrolled | The FOG server accepts results signed with this key. |
+| A different key is waiting for approval | The node sent a key that is not the enrolled key. The FOG server refuses its results until you approve the new key. |
+| Not enrolled | The node has no key on the FOG server. The FOG server refuses its results. Run the installer on the node again. |
+
+The FOG server trusts the first key that a node enrolls. A later, different
+key is new, for example after you rebuild the node. To approve it, do these
+steps:
+
+- Make sure that you rebuilt or reinstalled the node. A new key that you did
+  not expect can come from a different machine at the node's address.
+- Open the node in **Storage Management**.
+- Click **Approve pending key** in the **Report Key** row.
+
+FOG approves only the key that the page showed, and it records the approval in
+the audit log. You need the `storagenode.edit` permission. Approve the key on
+each node record that has the node's address.
+
+While the FOG server refuses the results, nothing is lost. The node keeps
+them and sends them again on its next pass.
+
+The node sends its results only over HTTPS, and only after it checks the key
+of the FOG server against the server's TLS pin. It never falls back to HTTP.
+A default install meets every condition. These conditions must all be true:
+
+| Condition | Default |
+|---|---|
+| The FOG server serves HTTPS. The install mode is not `http-only`. | Yes. The `standard` install mode serves HTTPS. |
+| The **FOG_WEB_HOST** setting is an IP address of the FOG server, not a host name. | Yes. The installer writes the server's IP address. |
+| An enabled storage node record on the FOG server has that address. The server writes its own TLS pin to that record. | Yes. The install makes the record, and the FOGSyncReplicator service writes the pin at the start of each cycle. |
+| The node enrolled its report key. | Yes. The storage-node install enrolls it. |
+
+If one condition is false, the node archives nothing and shows no error on
+the page. The node log shows "The archive results are not sent: no pin for
+the main server" once an hour.
+
+See
+[[kb/troubleshooting/archive-results-not-sent-report-key|Storage Node Log Shows "The archive results are not sent"]].
+
 ### The read token
 
 FOG makes one read token for each deploy task. These rules apply to it:
