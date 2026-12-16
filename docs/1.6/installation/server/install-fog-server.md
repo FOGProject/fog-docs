@@ -232,6 +232,19 @@ The channels map to branches like this:
 > (`--channel beta`), move to `--channel stable`. `rc-1.6.0` and
 > `working-1.6` are retired.
 
+> [!warning] Switching channels
+> Applies to FOG 1.7.3 and later. Each line adds its own database schema
+> steps: `beta` has steps that `patches` does not have yet, and `patches` has
+> steps that `stable` does not have yet. If this server ran a step on one
+> line, an update to a line without that step stops with "schema step ... is
+> recorded in this database, but this release does not carry it". The schema
+> update runs nothing, and FOG keeps working on the database as it is.
+>
+> To recover, go back to the line you came from, or restore a database dump
+> from before the step ran with `bin/revertupdate.sh`. See [[1.6/kb/troubleshooting/database-schema-update#this-database-ran-schema-steps-this-version-does-not-know|Database Schema Updates]].
+> Before you switch, check that `fogDBbackups` still holds a dump from before
+> this server joined the line you are leaving.
+
 `staging` and `dev` still work as names, and always will, because servers
 installed before the names changed have one of them recorded. Be careful with
 `dev`: it means **`beta`**, not `dev-branch`. Use `patches` if you want
