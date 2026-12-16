@@ -65,10 +65,16 @@ Extract the ISO on your workstation and upload the three files. FOG does not
 take the ISO. Take all three files from the same media: the BCD store has to
 match the `boot.wim`.
 
->[!note] Not verified
->The Windows ADK and Windows install paths in the table are from the usual
->layout of that media. They are not read from FOG. If your media has a
->different layout, find the three files by name.
+An installed Windows 10 or 11 also has a set that boots Windows RE:
+
+| Form field | Path on the installed Windows |
+| --- | --- |
+| **BCD store (bcd)** | `C:\Windows\Boot\DVD\EFI\BCD` |
+| **boot.sdi** | `C:\Windows\Boot\DVD\EFI\boot.sdi` |
+| **boot.wim** | `C:\Windows\System32\Recovery\Winre.wim`, or `\Recovery\WindowsRE\Winre.wim` on the recovery partition |
+
+FOG's own tests booted Windows RE on a UEFI client from this set. If your media
+has a different layout, find the three files by name.
 
 ## Create a set of media
 
@@ -111,7 +117,8 @@ The upload of boot.wim failed. The file may be larger than the server accepts.
 ```
 
 The installer sets the web server and PHP to accept request bodies up to 3000
-MiB. A `boot.wim` is often several hundred MiB. If a custom web server in front
+MiB. The form sends the files you choose in one request, so their total must
+fit. A `boot.wim` is often several hundred MiB. If a custom web server in front
 of FOG has a lower limit, raise it.
 
 ## Where FOG stores the files
@@ -194,9 +201,9 @@ A hidden entry makes no error. See
 [[kb/troubleshooting/winpe-entry-not-in-boot-menu|The WinPE Entry Is Not in the Boot Menu]].
 The form says the same: `An entry whose media is not Ready is not shown in the boot menu. WinPE boots on x86 clients only.`
 
->[!note] Not verified
->FOG ships the x86_64 build of `wimboot`. The menu hides the entry only for ARM.
->FOG does not test 32-bit UEFI clients. Test one before you rely on it.
+FOG ships the `wimboot` build that runs on BIOS and on 64-bit UEFI clients. A
+32-bit UEFI client still shows the entry, but `wimboot` cannot start there, and
+iPXE goes back to the boot menu.
 
 ### Export, import and the Recycle Bin
 
@@ -283,9 +290,8 @@ on BIOS clients. For a Windows ISO, use WinPE boot media. See
 entry options, and [[kb/customization/ipxe-menu-variables|iPXE Menu Variables]]
 for the values that FOG sets before the menu.
 
->[!note] Not verified
->The `kernel`, `initrd`, `boot` and `sanboot` lines are standard iPXE. They are
->examples. FOG does not test them with each payload.
+The `kernel`, `initrd`, `boot` and `sanboot` lines are standard iPXE examples.
+FOG does not test them with each payload.
 
 ## Security
 
@@ -303,19 +309,16 @@ for the values that FOG sets before the menu.
   storage node, who hold the storage account's password. This is the same trust
   as the FOS boot files.
 - **Secure Boot.** The installer countersigns `wimboot` with the server's
-  signing key, like the FOS kernels, when Secure Boot signing is on. A client
-  that has the server's key enrolled for the FOS kernels loads `wimboot` the
-  same way. Without signing, a Secure Boot client refuses `wimboot`. See
+  signing key, like the FOS kernels, when Secure Boot signing is on. Without
+  signing, a Secure Boot client refuses `wimboot`. FOG's WinPE boot tests ran
+  with Secure Boot off, so test one Secure Boot client before you rely on it.
+  See
   [[1.6/kb/how-tos/secure-boot-signing|Secure Boot - signing FOS with your own key (1.6)]].
 - **Old Windows media and the dbx.** Windows PE has its own boot manager
   inside the image, and the firmware checks it against Microsoft's keys. A
   client whose `dbx` list revokes old Windows boot managers can refuse media
   that was built from an old Windows version. Build the media from a current
   ADK or Windows ISO.
-
->[!note] Not verified
->The Secure Boot enrollment sentence follows from FOG signing `wimboot` with
->the same key as the kernels. A lab test on your own hardware is the proof.
 
 ## Site nodes
 
