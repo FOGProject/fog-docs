@@ -4,7 +4,7 @@ aliases:
     - Location
     - Location Plugin
     - Move from Location to scopes
-description: The Location plugin is deprecated in FOG 1.8. Network scopes send each client to its own site by address. This page tells you what moved, what Location still does, and how to move from Location to scopes.
+description: The Location plugin is retired in FOG 1.8. Network scopes send each client to its own site by address. This page tells you what moved, what Location still does, and how to move from Location to scopes.
 context_id: location-plugin
 tags:
     - management
@@ -17,7 +17,7 @@ tags:
 
 # Location Plugin
 
->[!warning] Deprecated in FOG 1.8
+>[!warning] Retired in FOG 1.8
 >Network scopes now do the job of the Location plugin, by the client's address. The plugin still works in 1.8. A later release decides when to remove it.
 
 ## Overview
@@ -45,7 +45,7 @@ A scope does not need FOG to run DHCP for the site. A [[management/web/network#S
 
 **A host whose site is not its address.** From FOG 1.8, pin the host on its **General** tab with **Site scope**. See [[management/web/network#Pin a host to a site scope|Pin a host to a site scope]]. A host in a location still uses the location, even when it has a pin or its address is in a scope.
 
-So keep a host in a location only while you move its pin to **Site scope**. Remove every other host from its location, and the scope decides for it. The migration helper does this for you. See [[#What Move hosts does]].
+Remove each host from its location, and the scope decides for it. The migration helper moves each host to its new scope, or pins it to its site when no new scope covers it. See [[#What Move hosts does]].
 
 These Location features have no scope equivalent:
 
@@ -78,7 +78,7 @@ The plugin proposes one site-only scope for each network of each location. You c
 6. Check **Create** on each row to create.
 7. Click **Create selected scopes**.
 
-FOG creates each scope as a site-only scope. The message says how many scopes it created and how many hosts it took out of their location.
+FOG creates each scope as a site-only scope. The message says how many scopes it created, how many hosts it took out of their location, and how many hosts it pinned to their site. If a host cannot leave its location, the message also gives the number of those hosts. Location still decides for them.
 
 After you create the scopes, check them on **Network** > **DHCP Scopes**.
 
@@ -86,12 +86,32 @@ After you create the scopes, check them on **Network** > **DHCP Scopes**.
 
 A host in a location ignores every scope. So a new scope does nothing for a host until the host leaves its location.
 
-With **Move hosts** checked, FOG takes some hosts out of the location after it creates the scope. It takes each host of that location whose last address is inside the new scope's network. The scope then decides for those hosts.
+With **Move hosts** checked, FOG takes hosts out of the location after it creates the scope. It takes each host of that location whose last address is inside the new scope's network. The scope then decides for those hosts.
 
-For example, the location `Annex` has three hosts: `10.1.1.20`, `10.1.1.21` and `10.7.7.7`. You create the scope `10.1.1.0/24` with **Move hosts** checked. The first two hosts leave `Annex`. The host at `10.7.7.7` is at another site, so it stays in `Annex`, which pins it to the `Annex` node.
+FOG also pins each host that the moves leave behind, with any address or none. It sets **Site scope** on the host to the lowest new scope of its location, and takes the host out of the location. A host that you moved is not pinned again.
 
-The helper also proposes a row for `10.7.7.0/24`, because a host of `Annex` checked in from there. Do not create that row for a roaming host. If you create it with **Move hosts** checked, the host leaves `Annex` and loses its pin.
+For example, the location `Annex` has three hosts: `10.1.1.20`, `10.1.1.21` and `10.7.7.7`. You create the scope `10.1.1.0/24` with **Move hosts** checked. The first two hosts leave `Annex`. The host at `10.7.7.7` is at another site. It gets the pin of `Annex 10.1.1.0/24` and leaves `Annex`.
+
+The helper also proposes a row for `10.7.7.0/24`, because a host of `Annex` checked in from there. Do not create that row for a roaming host. If you create it with **Move hosts** checked, the host moves to that scope and has no pin.
+
+Clear **Move hosts** on a row to keep only the hosts of that row's network in the location. FOG still pins the other hosts of the location if another row of it has **Move hosts** checked.
 
 FOG takes hosts out only when the scope was created. A row that fails changes no host.
 
-Two locations can have hosts on one network. Then only the first location's row can create the scope, and the other row overlaps it. The hosts of the other location stay in that location, so the location still decides for them. If the scope should decide, take those hosts out on that location's **Hosts** tab. To put a host back, add it to the location again on the location's **Hosts** tab.
+Two locations can have hosts on one network. Then only the first location's row can create the scope, and the other row overlaps it. No host of the other location moves to that scope. If the scope should decide, take those hosts out on that location's **Hosts** tab. To put a host back, add it to the location again on the location's **Hosts** tab.
+
+A location gets no pin when no row of it can be created with **Move hosts** checked. This happens when all its hosts have no address, or when its only network is in the scope of another location. Set **Site scope** on each of its hosts, then take them out of the location on its **Hosts** tab.
+
+## Uninstall
+
+On FOG 1.8, uninstall stops while any host is in a location. It also stops when Location cannot count its host links. It deletes and drops nothing in that case.
+
+The message reads "Location still links N host(s). Run Move from Location to scopes, or remove the hosts from their locations, then uninstall." It ends with "Activate Location again to run the helper."
+
+To uninstall, do these steps:
+
+1. Activate Location again, if the plugin is inactive.
+2. Run [[#Move from Location to scopes]], or remove the hosts from their locations by hand.
+3. Uninstall Location again.
+
+With no host in a location, uninstall works as before.
