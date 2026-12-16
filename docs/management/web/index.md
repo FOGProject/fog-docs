@@ -47,6 +47,7 @@ Documentation related to how to use the web management ui.
 - [[printers|Printer Management]]
 - [[bundles|Bundles]] — FOG 1.6 and later
 - [[registration-profiles|Quick Registration Profiles]] — FOG 1.6 and later
+- [[hardware-models|Hardware Models]] — FOG 1.8 and later
 
 **Operations**
 

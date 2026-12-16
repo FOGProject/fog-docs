@@ -397,6 +397,7 @@ The **Host devices** table on the **Firmware** page lists each device of each ho
 - **Offered** is a newer release that fwupd offered for the device. A device with two offered releases shows two rows. A device with no offered release shows one row with Offered empty.
 - **Decision** is the decision on the **Firmware** page for the offered release: `approved`, `excluded`, or empty.
 - **Manufacturer** and **Model** come from the host's inventory. A host with no inventory shows `(blank)`.
+- **Hardware model** is the model of the host, in FOG 1.8 and later. See [[management/web/hardware-models|Hardware Models]].
 
 Type in the box under a column header to filter that column. For example, type `Dell` under Manufacturer and `7090` under Model. Select **Update offered only** to show only the devices with an offered release. Click a host name to open the host's Firmware tab.
 

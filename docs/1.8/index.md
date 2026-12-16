@@ -21,3 +21,5 @@ pages that describe what is new in 1.8. Each page below has an "Applies to FOG
 
 - [[management/web/dashboard|Dashboard]]: the Active tasks card and the menu
   headings
+- [[management/web/hardware-models|Hardware Models]]: named kinds of machine,
+  and the rules that give a host its model from its inventory
