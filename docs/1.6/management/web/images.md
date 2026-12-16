@@ -76,6 +76,35 @@ the primary group sends the image to the other groups as before. See
 While the badge shows, the primary group stays the default for deploys. The
 **Storage Sync** page shows the same group in its **Newest Copy** column.
 
+#### When the landing is not confirmed
+
+A capture lands in two steps. FOG moves the upload into the image folder,
+then it records the new generation. If the server stops between the two
+steps, or the database refuses the second write, FOG cannot tell which copy
+is newest. The capture's group then stays the only group that sends the
+image, and the primary group does not copy it to the other groups.
+
+FOG shows this state 15 minutes after the capture finished, when no capture
+of the image is pending:
+
+- The badge and the info card read **Newest copy: *group* (landing not
+  confirmed)**. The **Newest Copy** column on **Storage Sync** shows the same
+  text.
+- The image replicator log on that group's master names the image, the
+  group, and the node in each cycle.
+
+To settle it, check the image folder on the named node. Then, on the
+image's **Storage Groups** tab, click one of the two buttons. They show
+only to a user with the `image.edit` permission.
+
+| Button | Use it when | What happens |
+|---|---|---|
+| **Confirm branch copy** | The folder on the node holds the new capture. | That copy is the newest copy. The primary group's copy is replaced by it. Then the primary group sends the image to the other groups as usual. |
+| **Use primary copy** | The folder on the node is old or incomplete. | The primary group's copy is the newest copy again. The copy in the branch group is replaced by it. |
+
+Both buttons ask you to confirm first, and both are recorded in the audit
+log. To capture the image again also settles it.
+
 
 ## Creating Image objects
 
