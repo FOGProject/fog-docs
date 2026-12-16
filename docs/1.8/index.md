@@ -23,3 +23,5 @@ pages that describe what is new in 1.8. Each page below has an "Applies to FOG
   headings
 - [[management/web/hardware-models|Hardware Models]]: named kinds of machine,
   and the rules that give a host its model from its inventory
+- [[1.6/management/web/multicast#Site storage nodes in one storage group|Multicast Sessions]]:
+  a site storage node sends the multicast for its site's hosts
