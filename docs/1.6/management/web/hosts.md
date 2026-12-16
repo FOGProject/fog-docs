@@ -316,6 +316,9 @@ $subnets | ForEach-Object { # loop through each subnet
 -   A host can also grant a bundle: a named list of software, snapins and
     printers. Use **Associations** → **Bundles** on the host. See
     [[bundles|Bundles]].
+-   The **General** tab has a **Site scope** choice in FOG 1.8 and later.
+    It pins the host to the site of a network scope, whatever its address.
+    See [[management/web/network#Pin a host to a site scope|Pin a host to a site scope]].
 -   The **Inventory** tab has a **Hardware model** choice in FOG 1.8 and
     later. See [[management/web/hardware-models|Hardware Models]].
 -   The entire host object can be removed from the FOG system by

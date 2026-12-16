@@ -658,6 +658,45 @@ When FOG manages DHCP, the page refuses to enable a scope that has no range:
 "Add an address range before you enable this scope." Edit the scope and add a
 range first.
 
+### Pin a host to a site scope
+
+>[!info] Applies to FOG 1.8.0 and later
+
+A scope finds a host's site from the host's address. Some hosts are at a site
+that their address does not show. For example, a laptop of the `Annex` site
+gets its address from the VPN pool of the main site. To keep that host on its
+own site, pin it to the site's scope.
+
+On the host, open the **General** tab. Set **Site scope** to the scope of the
+host's site, then click **Update**. The blank choice, **None: use the host
+address**, removes the pin.
+
+A pinned host uses the pinned scope for everything a scope decides:
+
+- The node that it deploys from, and the multicast child session.
+- The kernel and init, when the pinned scope has **Serve boot files from site nodes** on.
+- The snapins, the software cache and the firmware files.
+
+The pin replaces the address. If the pinned scope has no site nodes, the host
+uses the usual storage group pick, not the scope of its address.
+
+You can pin a host to any scope: a site-only scope, a scope that FOG serves
+DHCP on, or an IPv6 scope. Each host still needs its own network segment to
+PXE boot. The pin chooses only which nodes serve the host.
+
+What wins, in this order:
+
+1. The Location plugin, when it is installed and the host is in a location.
+2. The pin.
+3. The scope of the host's address.
+
+When you delete a scope, FOG removes the pin from each host pinned to it. The
+host then uses the scope of its address.
+
+The pin is also the **Site scope** column of the host list, the `siteScopeID`
+column of the host CSV file (it holds the scope's name), and the `siteScopeID`
+field of the host in the [[1.6/kb/integrations/api|REST API]].
+
 ### IPv6 scopes
 
 >[!info] Applies to FOG 1.7.0 and later
