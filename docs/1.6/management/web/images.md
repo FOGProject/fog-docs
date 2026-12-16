@@ -463,7 +463,9 @@ were captured. The check does not change any file.
   on the server adds 1. An image captured before this feature has generation 0.
 - A **manifest** is the list of the files of one generation. For each file it
   holds the path, the size, and the SHA-256 checksum. The master node of the
-  image's primary storage group records the manifest after a capture. The
+  group that holds the newest copy records the manifest after a capture. That
+  is the primary storage group unless a branch took the capture (FOG 1.8; see
+  [[management/web/network#Where a capture goes|Where a capture goes]]). The
   manifest is the reference. Every other node compares its files with it.
 
 A new capture makes the older manifest and the older results out of date.

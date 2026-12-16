@@ -133,6 +133,9 @@ An image transfer log keeps its old name,
 
 - **Group to group.** The master node of the primary group copies the folder
   to the master node of each other group that is associated with the item.
+  For an image that a branch captured, the branch's master node first copies
+  it to the primary group's master node only. See
+  [[management/web/network#Where a capture goes|Where a capture goes]].
 - **Group to node.** The master node of every group copies the folder to the
   other storage nodes of its own group. This happens for every group, whether
   or not the group is associated with the item.
@@ -286,7 +289,7 @@ only if you can view images.
 |---|---|
 | Name, Path | The image's name and its folder. |
 | Enabled, Replicate | The image's own settings. |
-| Primary Storage Group | The group, or groups, set as primary on the image. The service copies the image from this group to the other groups. |
+| Primary Storage Group | The group, or groups, set as primary on the image. The service copies the image from this group to the other groups, except while another group holds the image's newest copy (FOG 1.8). |
 | Other Storage Groups | The other groups associated with the image. |
 
 **None** in **Primary Storage Group** means that no group is flagged as

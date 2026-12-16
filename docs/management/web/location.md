@@ -36,6 +36,8 @@ Set each of these on **Network** > **DHCP Scopes**, on the scope of the site:
 | Multicast from the site's node | A child session on the site node (FOG 1.8) | [[1.6/management/web/multicast\|Multicast]] |
 | Kernel and init from the site's node (**Kernels/Inits from location**) | **Serve boot files from site nodes** (FOG 1.8) | [[management/web/network#Boot files from site nodes\|Boot files from site nodes]] |
 | Snapins from the site's node | The scope's site storage nodes (FOG 1.8) | [[management/web/network#Snapins from site nodes\|Snapins from site nodes]] |
+| Use the least-loaded node of a storage group | **Site nodes from storage group** on the scope (FOG 1.8) | [[management/web/network#Storage nodes for a scope\|Storage nodes for a scope]] |
+| Capture to the master node of the site | The host's site master takes the capture when it is the master node of one of the image's storage groups (FOG 1.8) | [[management/web/network#Where a capture goes\|Where a capture goes]] |
 
 A scope does not need FOG to run DHCP for the site. A [[management/web/network#Site-only scopes|site-only scope]] only names the subnet and its nodes.
 
@@ -51,8 +53,6 @@ These Location features have no scope equivalent:
 |---|---|
 | The pin of a host to a site | **Site scope** on the host (FOG 1.8). Take the host out of its location after you set it. |
 | **Storage Node Protocol** on a location | A scope follows the scheme of the boot. See [[management/web/network#HTTPS\|HTTPS]]. |
-| A location that names only a storage group, and uses whichever node of the group is least loaded | A scope names its nodes. The migration helper copies the group's enabled nodes when it creates the scope. A node that you add to the group later is not in the scope until you add it. |
-| A capture to the master node of the location's group | A capture goes to the master node of the image's **primary** storage group. To capture at a site, make the site's group the image's primary group. See [[management/web/network#Where a capture goes\|Where a capture goes]]. |
 | The Location report | No scope report lists the hosts by site. |
 
 ## VPN clients
@@ -70,7 +70,7 @@ The plugin proposes one site-only scope for each network of each location. You c
 3. Read the proposals. Each row is one location and one network:
     - **Network** comes from the addresses that the location's hosts last checked in from. FOG proposes the `/24` of each IPv4 address and the `/64` of each IPv6 address.
     - **Hosts** is the number of the location's hosts in that network. A host that never checked in has no address, and FOG proposes nothing for it.
-    - **Site nodes** is the storage node of the location. A location with only a storage group proposes every enabled node of that group.
+    - **Site nodes** is the storage node of the location. A location with only a storage group proposes that group, so the scope reads the group's enabled nodes at each boot (FOG 1.8; older versions copy the enabled nodes).
     - **Boot files from site nodes** is **Yes** when the location has **Kernels/Inits from location** on. The new scope then has **Serve boot files from site nodes** on.
     - A row that overlaps a scope you already have shows the reason, and you cannot select it.
 4. Change the **Prefix** or the **Name** of a row if you need to. For example, use `/22` for a site that has four `/24` networks, and do not select the other three rows.

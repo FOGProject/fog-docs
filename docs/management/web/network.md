@@ -414,6 +414,7 @@ has an IPv4 address, except the FOG interface.
 | Lease time | Optional, 300 to 2592000 seconds. Empty uses the Primary network's lease time. |
 | Registration profile | Optional. The [[management/web/registration-profiles#A profile for each network\|registration profile]] for unregistered clients on this subnet. FOG then refuses that profile on other subnets. |
 | Site storage nodes | Optional. The storage nodes that clients on this subnet deploy from. Empty uses every node whose address is in the subnet. See [[#Storage nodes for a scope]]. |
+| Site nodes from storage group | Optional (FOG 1.8). A storage group whose enabled nodes are the site nodes, read at each boot. Use it or **Site storage nodes**, not both. See [[#Storage nodes for a scope]]. |
 | Serve boot files from site nodes | Checkbox, off by default. An iPXE client in the scope loads the FOS kernel and init from a site node. See [[#Boot files from site nodes]]. |
 
 ### Counts for each network
@@ -464,13 +465,23 @@ a client does not image across the WAN from the node of another site.
 The **site storage nodes** of a scope are one of these:
 
 - The nodes you choose in **Site storage nodes** on the scope.
-- If you choose none, every storage node whose address is inside the scope's
-  network. For example, the scope `172.16.2.0/24` gets the nodes at
+- The enabled nodes of the group you choose in **Site nodes from storage
+  group** (FOG 1.8). FOG reads the group at each boot, so a node that you add
+  to the group serves the scope with no change to the scope. A disabled node
+  is not used.
+- If you choose neither, every storage node whose address is inside the
+  scope's network. For example, the scope `172.16.2.0/24` gets the nodes at
   `172.16.2.5` and `172.16.2.6` with no setup. A node entered by host name
   matches when its name resolves to an address inside the network.
 
 Choose the nodes when they are on another network than the clients, for
 example a server VLAN.
+
+A scope takes one source: the page refuses a scope with both chosen nodes and a
+storage group. A group with no enabled nodes gives the scope no site nodes, so
+its clients get the least-loaded node in the image's group. If you delete the
+group (FOG refuses to delete a group that still has nodes), the scope uses the
+nodes inside its network again.
 
 Site storage nodes can also serve cached WinGet installers to the hosts of the
 scope. See
@@ -501,8 +512,8 @@ move to a node outside the site, because that node can be at another site.
 
 Some things do not change:
 
-- A capture uses the master node of the image's primary group. A multicast
-  task uses the master node of the group.
+- A capture goes to the host's site master, as [[#Where a capture goes]]
+  says. A multicast task uses the master node of the group.
 - A debug, wipe or inventory task picks its node as before.
 - A plugin that sets the node, for example the Location plugin, wins over the
   scope.
@@ -511,18 +522,44 @@ Some things do not change:
 
 #### Where a capture goes
 
-A capture always goes to the master node of the image's **primary** storage
-group. A site node does not change this, even when it is the master node of
-another of the image's groups.
+>[!info] Applies to FOG 1.8 and later
 
-The reason is replication. Only the master node of the primary group copies an
-image to the other groups. It makes each copy the same as its own, so it
-replaces files that differ. A capture on another group's master node would be
-replaced by the older copy at the next replication.
+A capture goes to the host's site master: a site node of the host that is the
+master node of one of the image's storage groups. The host's **Site scope**
+counts first, then its address. If no site node qualifies, the capture goes to
+the master node of the image's primary group, as before. A capture never goes
+to a group that the image is not in.
 
-To capture at a site, make the site's storage group the image's primary group.
-The capture then goes to that site's master node, and replication copies it to
-the other groups. Deploys at the other sites still use their own site nodes.
+The group that took the capture holds the **newest copy** of the image. The
+image's **Storage Groups** tab shows it with a **Newest copy** badge.
+
+- **The branch sends the copy to the main site first.** While a group other
+  than the primary group holds the newest copy, its master node copies the
+  image to the master node of the primary group only.
+- **Then the primary group takes over again.** When every file on the primary
+  group's master node matches the newest copy, the badge clears. The primary
+  group's master node then copies the image to the other groups, as before.
+- **Replication does not overwrite the capture.** While a capture runs, and
+  while a branch holds the newest copy, the primary group's master node does
+  not copy that image into the branch's group.
+- **Deploys do not change.** A deploy outside every scope, and a group deploy,
+  still use the primary group.
+
+Other sites get the new image one step later: from the branch to the main site,
+then from the main site to them. If the branch's master node is offline before
+its copy reaches the main site, no other site gets the new image until it is
+back.
+
+One image can have only one capture task at a time. A second capture task is
+refused with "Image NAME already has a capture task (host HOST). Cancel it
+first."
+
+A capture goes only to a master node that is enabled and online. If the node
+stops being the master during the upload, the task does not complete. The
+upload stays on the node, and FOS retries.
+
+A replication pass that started before the capture can still be copying into
+the branch when a short capture completes. The next pass stops it.
 
 A scope counts whether it is enabled or not. The scope list calls that switch
 **DHCP enabled**: it turns the scope's DHCP on or off, nothing else. So a site that has its own DHCP
@@ -1463,7 +1500,7 @@ own.
 | Section | What it holds |
 |---|---|
 | `settings` | The values that the **Settings** page edits. |
-| `scopes` | The DHCP scopes, with the registration profile and the chosen site storage nodes of each scope by name. A scope with no chosen nodes has no `storageNodes` key, so the file imports on a server older than 1.7.0. |
+| `scopes` | The DHCP scopes, with the registration profile and the chosen site storage nodes of each scope by name. A scope with no chosen nodes has no `storageNodes` key, so the file imports on a server older than 1.7.0. A scope with a storage group carries its name in `storageGroup` (FOG 1.8). A scope may not carry both `storageNodes` and `storageGroup`. |
 | `reservations` | The reservations, with whether each is on or off. |
 | `vlans` | The confirmed VLANs. |
 | `menuLimits` | Which iPXE menu entry is limited to which scope. |
