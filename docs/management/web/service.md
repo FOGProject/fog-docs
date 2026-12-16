@@ -125,6 +125,8 @@ Allows you to set the path to the netdom.exe file. In some cases the file does n
 
 As of version 0.29, this module will only add additional mac address to a host that is already registered, and add them to the pending mac address table, where they need to be approved in the FOG UI.
 
+From FOG 1.8, a machine whose name matches an existing host, and that shares no MAC address with that host, also gets its MAC addresses added as pending MAC addresses of that host. This applies when the host is still pending too. Before 1.8, a pending host took the machine's MAC address as a primary MAC address. See [[kb/troubleshooting/fog-client-mac-in-pending-macs|A FOG Client's MAC Address Is in Another Host's Pending MACs]].
+
 ### Task Reboot
 
 This module periodically checks in with the FOG server to see if the client has an imaging task assigned to it. If a task is found AND no one is logged into the workstation, then the client will restart and join the task.
