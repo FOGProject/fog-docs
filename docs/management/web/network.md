@@ -560,6 +560,30 @@ Some TLS proxies send none of the `HTTPS`, `X-Forwarded-Proto` and `Forwarded` h
 - With Secure Boot, the node serves the countersigned files of the main server byte for byte.
 - U-Boot gets a second menu label that loads from the main server.
 
+### Snapins from site nodes
+
+>[!info] Applies to FOG 1.8 and later
+
+A FOG client in a scope downloads its snapins from a site node of that scope. There is no setting to turn on. This applies to the legacy FOG client (0.13) and to fog-agent. fog-agent did this before 1.8, over HTTPS only.
+
+The legacy FOG client uses a site node only when all of these are true:
+
+| Precondition | Default |
+|---|---|
+| The client's address is in a scope that has a site node. See [[#Storage nodes for a scope]]. | A scope has none until a node is in its network or you choose one. |
+| The node is enabled and is in one of the snapin's storage groups. | A node is enabled when you create it. |
+| The node has the snapin file. Snapin replication copies it to every node of the group. | FOGSnapinReplicator runs on the main server. |
+| The node runs the FOG web server, because the client fetches the file from the node's `service/snapins.file.php`. | Every storage node install includes it. |
+| For a client that talks HTTPS: the node has **Serve images over HTTPS** on, and the main server proved the node's pin. | Off. The client then downloads from the main server, as before. |
+
+If two site nodes qualify, the client uses the one with the lowest ID. If none qualifies, the client downloads from the main server, as before.
+
+A client whose address the main server sees through NAT or a proxy matches no scope. It downloads from the main server.
+
+The main server never sends the file through itself from a site node, because the file would then cross the WAN twice. A site node sends the file only when the client asks that node directly.
+
+A plugin that sets the snapin's storage group or node wins. The Location plugin is an example. Its **Enable Sending via Location** setting on the snapin client service (`FOG_SNAPIN_LOCATION_SEND_ENABLED`) still controls the Location plugin only.
+
 ### Site-only scopes
 
 >[!info] Applies to FOG 1.7.0 and later
