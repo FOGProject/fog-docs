@@ -9,6 +9,7 @@ context_id: multicast
 tags:
     - 1_6-changes
     - 1_7-changes
+    - 1_8-changes
     - management
     - web-management
     - web-ui
@@ -673,6 +674,56 @@ example, the storage group of the host does not hold the image.
 >A location can change after you save a schedule. If the hosts then use two or
 >more storage groups when it runs, FOG skips it. The task scheduler log says
 >`the multicast spans N storage groups`.
+
+### Site storage nodes in one storage group
+
+>[!info] Applies to FOG 1.8 and later
+>A storage node that a scope names as a site storage node sends the
+>multicast for that site's hosts. The sites can share one storage group.
+
+You do not need a storage group per site, or the Location plugin. Keep one
+storage group, and set the **Site storage nodes** of each site's scope (see
+[[management/web/network#Storage nodes for a scope|Storage nodes for a scope]]).
+
+You start one multicast, as usual. FOG starts one session on the master node of
+the storage group. When a host boots, FOG picks its storage node from its scope,
+the same way it does for a unicast deploy:
+
+-   If the node is the master, the host joins the master's session.
+-   If the node is a site storage node, the host joins a **site session** on
+    that node. FOG creates one site session for each site node, when the first
+    host of that site boots. Its name is the session name, a dash, and the node
+    name, for example `Multi-Cast Task - Lab - Building 2 Node`. It has its own
+    port. The site node sends it on its own network.
+
+The master's session and its site sessions start together. They wait for every
+host of the task to boot and connect, or until the session's wait time ends.
+
+A host stays in the master's session in these cases:
+
+-   The Location plugin gives the host a storage node. Location still decides.
+-   You joined the session from the boot menu, by name or with a PIN.
+-   The site node has no address in the session's IP family.
+-   The server is at `FOG_MULTICAST_MAX_SESSIONS`.
+-   The host boots after the session's wait time ended.
+
+What each site node needs:
+
+-   The image file. Set the image's replication so that the site nodes hold it.
+-   `FOGMulticastManager`, running on the node.
+-   The database right to remove the task links of a session it ends. The
+    installer gives this right. **Run the installer again on each existing
+    storage node after you update to 1.8.**
+
+If no node starts a site session for two passes of the multicast service, the
+**Tasks** list shows a note on that session. The note names the two usual
+causes: `FOGMulticastManager` is not running on the site node, or the image is
+missing on the site node. The site node's multicast log names the session and
+the image path it checked.
+
+If you create a multicast while another session is being created, FOG can wait
+up to 5 seconds for it. After that, the page shows "Another multicast session
+is being created. Try again." and creates nothing. The API answers `503`.
 
 >[!warning] Before FOG 1.6
 >Cross-site multicast could not be made to work by configuration alone. A
