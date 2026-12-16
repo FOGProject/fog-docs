@@ -190,10 +190,12 @@ On FOG 1.6 and later, the menu on the left side of every page replaces this menu
 >| **Infrastructure** | Storage Groups, Storage Nodes, Storage Sync, Remote FOG Servers, Network |
 >| **Agent** | Client Settings, Modules, Bundles, Software, Snapins, Printers, FOG Client |
 >| **Reports** | Reports, Firmware, Logging |
->| **Administration** | FOG Configuration, Users, User Groups, Roles, Sites, API Documentation, Plugins |
+>| **Administration** | FOG Configuration, Users, User Groups, Roles, Sites, Plugins |
 >| **Plugins** | menu entries that a plugin adds |
+>| **Plugin Options** | the options pages of the installed plugins |
+>| **Resources** | API Documentation, Donate, News, Forums, Documentation |
 >
->A heading shows only when you may open at least one entry under it. Users, User Groups and Roles were under a **User Administration** entry before 1.8. A plugin's options stay in the **Plugin Options** part of the menu.
+>A heading shows only when you may open at least one entry under it. No heading collapses. Users, User Groups and Roles were under a **User Administration** entry before 1.8.
 
 ![[MenuBar.png]]
 
