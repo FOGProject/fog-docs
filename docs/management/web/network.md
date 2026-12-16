@@ -414,6 +414,7 @@ has an IPv4 address, except the FOG interface.
 | Lease time | Optional, 300 to 2592000 seconds. Empty uses the Primary network's lease time. |
 | Registration profile | Optional. The [[management/web/registration-profiles#A profile for each network\|registration profile]] for unregistered clients on this subnet. FOG then refuses that profile on other subnets. |
 | Site storage nodes | Optional. The storage nodes that clients on this subnet deploy from. Empty uses every node whose address is in the subnet. See [[#Storage nodes for a scope]]. |
+| Serve boot files from site nodes | Checkbox, off by default. An iPXE client in the scope loads the FOS kernel and init from a site node. See [[#Boot files from site nodes]]. |
 
 ### Counts for each network
 
@@ -511,6 +512,53 @@ A scope counts whether it is enabled or not. So a site that has its own DHCP
 server can add a [[#Site-only scopes|site-only scope]] to name its subnet and
 its nodes. If you delete a node, it leaves the list of every scope that names
 it.
+
+### Boot files from site nodes
+
+>[!info] Applies to FOG 1.8 and later
+
+When you check **Serve boot files from site nodes** on a scope, an iPXE client in that scope loads the FOS kernel and init from a site node of the scope. Without the checkbox, the client loads them from the main server. The checkbox is off by default. A new or upgraded scope changes nothing until you check it.
+
+FOG uses a node for a boot file only when all of these are true:
+
+| Precondition | Default |
+|---|---|
+| The scope has a site node. See [[#Storage nodes for a scope]]. | A scope has none until a node is in its network or you choose one. |
+| The node is enabled and has an IP address. FOG never uses a node that you entered by host name. | A node is enabled when you create it. |
+| The FOGAgentReleaseSync service runs on the main server and on the node. | The installer starts it on each server. |
+| The main server's address (`FOG_WEB_HOST`) is an IP address. The node uses the main server's key pin to trust it, and FOG looks up a pin by IP address only. | The installer sets the address that you gave it. |
+| The storage account of the node can write to `service/ipxe` over SFTP. | The storage account that you set on the node. |
+
+The node copies the exact kernel and init files of the main server. The main server then fetches each file from the node and compares the SHA-256 hash. FOG uses the node only when the hashes match. The main server checks again on each pass of FOGAgentReleaseSync. A node is not used when its last good check is older than three times the sleep time of that service (setting `AGENTRELEASESYNCSLEEPTIME`, 3600 seconds by default).
+
+A new node is not used until the main server has proved its files. After a Kernel Update, clients load from the main server until the node has the new files and the main server has proved them.
+
+The **Boot files** column of the scope list shows the state:
+
+| Column value | Meaning |
+|---|---|
+| No | The checkbox is off. |
+| Yes (N of M nodes ready) | The checkbox is on. M is the site nodes of the scope. N is the nodes whose files the main server proved. |
+| Yes | The checkbox is on, and the page cannot read the count. |
+
+#### HTTPS
+
+A client that booted over HTTP loads the files from the node over HTTP. A client that booted over HTTPS uses a node only when both of these are true:
+
+- The node has **Serve images over HTTPS** on. See [[1.6/management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]].
+- The node has a certificate that FOG issued, and the main server proved the files over HTTPS with the node's pin.
+
+Otherwise the client loads from the main server over HTTPS. FOG never moves a client from HTTPS to HTTP. HTTPS to a node over IPv6 is off, so an IPv6 client uses a node over HTTP only.
+
+Some TLS proxies send none of the `HTTPS`, `X-Forwarded-Proto` and `Forwarded` headers. FOG then treats the boot as HTTP.
+
+#### Fallback and precedence
+
+- If the node does not answer, iPXE loads the file from the main server. The timeout is 10 seconds.
+- A plugin that sets its own kernel, init or web server wins. The Location plugin is an example.
+- FOG does not rewrite a host that has a custom kernel path.
+- With Secure Boot, the node serves the countersigned files of the main server byte for byte.
+- U-Boot gets a second menu label that loads from the main server.
 
 ### Site-only scopes
 

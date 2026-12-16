@@ -531,6 +531,10 @@ On FOG 1.7.3 and later, a node with this box checked can also serve firmware
 files to the hosts of its site. See
 [[management/web/tasks#Firmware files from storage nodes|Firmware files from storage nodes]].
 
+On FOG 1.8 and later, a site node can also serve the FOS kernel and init to iPXE
+clients. See
+[[management/web/network#Boot files from site nodes|Boot files from site nodes]].
+
 ### The TLS pin
 
 The TLS pin is the fingerprint of the node's web certificate key. FOS checks the
