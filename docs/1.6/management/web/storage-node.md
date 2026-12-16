@@ -625,6 +625,21 @@ each node record that has the node's address.
 While the FOG server refuses the results, nothing is lost. The node keeps
 them and sends them again on its next pass.
 
+The node sends its results only over HTTPS, and only after it checks the key
+of the FOG server against the server's TLS pin. It never falls back to HTTP.
+A default install meets every condition. These conditions must all be true:
+
+| Condition | Default |
+|---|---|
+| The FOG server serves HTTPS. The install mode is not `http-only`. | Yes. The `standard` install mode serves HTTPS. |
+| The **FOG_WEB_HOST** setting is an IP address of the FOG server, not a host name. | Yes. The installer writes the server's IP address. |
+| An enabled storage node record on the FOG server has that address. The server writes its own TLS pin to that record. | Yes. The install makes the record, and the FOGSyncReplicator service writes the pin at the start of each cycle. |
+| The node enrolled its report key. | Yes. The storage-node install enrolls it. |
+
+If one condition is false, the node archives nothing and shows no error on
+the page. The node log shows "The archive results are not sent: no pin for
+the main server" once an hour.
+
 See
 [[kb/troubleshooting/archive-results-not-sent-report-key|Storage Node Log Shows "The archive results are not sent"]].
 

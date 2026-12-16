@@ -52,8 +52,11 @@ change only for a key that it has enrolled and approved. See
 - If it shows **Not enrolled**, run the installer on the node again. The
   installer prints "The master accepted this node's report key." when the
   enrollment works.
-- For **no pin for the main server**, run the installer on the node again. It
-  fetches the pin of the FOG server.
+- For **no pin for the main server**, check the conditions in
+  [[1.6/management/web/storage-node#The report key of a node|The report key of a node]].
+  The FOG server must serve HTTPS (an `http-only` install sends nothing), its
+  **FOG_WEB_HOST** setting must be its IP address, and an enabled storage node
+  record at that address must hold the server's TLS pin.
 
 Nothing is lost while the results wait. The node sends them again on its next
 pass after the fix.
