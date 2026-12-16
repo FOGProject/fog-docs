@@ -501,12 +501,28 @@ move to a node outside the site, because that node can be at another site.
 
 Some things do not change:
 
-- A capture and a multicast task use the master node of the group.
+- A capture uses the master node of the image's primary group. A multicast
+  task uses the master node of the group.
 - A debug, wipe or inventory task picks its node as before.
 - A plugin that sets the node, for example the Location plugin, wins over the
   scope.
 - A client on the Primary network is not in a scope, so it keeps the
   least-loaded node.
+
+#### Where a capture goes
+
+A capture always goes to the master node of the image's **primary** storage
+group. A site node does not change this, even when it is the master node of
+another of the image's groups.
+
+The reason is replication. Only the master node of the primary group copies an
+image to the other groups. It makes each copy the same as its own, so it
+replaces files that differ. A capture on another group's master node would be
+replaced by the older copy at the next replication.
+
+To capture at a site, make the site's storage group the image's primary group.
+The capture then goes to that site's master node, and replication copies it to
+the other groups. Deploys at the other sites still use their own site nodes.
 
 A scope counts whether it is enabled or not. The scope list calls that switch
 **DHCP enabled**: it turns the scope's DHCP on or off, nothing else. So a site that has its own DHCP

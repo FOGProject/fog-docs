@@ -52,7 +52,7 @@ These Location features have no scope equivalent:
 | The pin of a host to a site | **Site scope** on the host (FOG 1.8). Take the host out of its location after you set it. |
 | **Storage Node Protocol** on a location | A scope follows the scheme of the boot. See [[management/web/network#HTTPS\|HTTPS]]. |
 | A location that names only a storage group, and uses whichever node of the group is least loaded | A scope names its nodes. The migration helper copies the group's enabled nodes when it creates the scope. A node that you add to the group later is not in the scope until you add it. |
-| A capture to the master node of the location's group | A capture goes to the master node of the image's storage group. |
+| A capture to the master node of the location's group | A capture goes to the master node of the image's **primary** storage group. To capture at a site, make the site's group the image's primary group. See [[management/web/network#Where a capture goes\|Where a capture goes]]. |
 | The Location report | No scope report lists the hosts by site. |
 
 ## VPN clients
