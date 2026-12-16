@@ -1,0 +1,244 @@
+---
+title: Hardware Models
+aliases:
+    - Hardware Models
+    - Hardware Model
+    - Hardware Model Rules
+description: Named kinds of machine. Rules over the inventory strings of a host give the host a model, and you can pin a model by hand
+context_id: hardware-models
+tags:
+    - 1_8-changes
+    - management
+    - web-management
+    - inventory
+---
+
+# Hardware Models
+
+>[!info] Applies to FOG 1.8 and later
+>Hardware models do not exist in FOG 1.7 and earlier.
+
+A **hardware model** is a name for a kind of machine, for example `ThinkPad
+T580`. A host holds one model, or none.
+
+The inventory of a host holds free text from the machine. A vendor spells its
+own name in several ways. A model gives all those spellings one name. You can
+then see which hosts are the same kind of machine.
+
+FOG gives a host its model with **rules**. A rule compares one inventory
+string of the host with a pattern. You can also choose the model of a host by
+hand.
+
+## Where to find it
+
+Select **Hardware Models** in the sidebar. It is in the **Inventory** section.
+The page has these items:
+
+| Item | What it shows |
+| --- | --- |
+| List All Hardware Models | The models, with the columns Name, Description, Rules and Hosts |
+| Create New Hardware Model | A form with a name and a description |
+| Manufacturers and Aliases | The vendor names that rules use. See [[#Manufacturers and aliases\|Manufacturers and aliases]] |
+| Hosts With No Model | The hosts that have an inventory and no model. See [[#Hosts With No Model\|Hosts With No Model]] |
+
+Select a model in the list to edit it. The edit page has three tabs:
+
+| Tab | What it does |
+| --- | --- |
+| General | Change the name and the description. Delete the model. |
+| Rules | Add and remove the rules of the model. |
+| Hosts | List the hosts that hold the model, and who set it. |
+
+The **Model set by** column on the **Hosts** tab shows **Rules** when a rule
+gave the host the model. It shows **A person** when a person chose the model.
+
+When you delete a model, FOG deletes its rules. The hosts that held it return to
+**Automatic**.
+
+## Manufacturers and aliases
+
+A rule belongs to a **manufacturer**. FOG reads the **System Manufacturer**
+string of the host. It looks for a manufacturer with that name, or with an alias
+of that name. Only the rules of that manufacturer apply to the host.
+
+The same product string from two vendors is two different machines. The
+manufacturer keeps them apart.
+
+An **alias** is another spelling of the manufacturer name. For example, add the
+alias `LENOVO INC` to the manufacturer `LENOVO`.
+
+Select **Manufacturers and Aliases** to do these tasks:
+
+- Add a manufacturer.
+- Rename a manufacturer.
+- Delete a manufacturer. FOG deletes its aliases too.
+- Add an alias to a manufacturer.
+- Remove an alias.
+
+FOG refuses to delete a manufacturer that a rule still names. The message
+gives the number of rules. Remove those rules first.
+
+## Rules
+
+Open a model and select the **Rules** tab. Each rule has four fields:
+
+| Field | What it does |
+| --- | --- |
+| Manufacturer | The manufacturer that the host must have. |
+| Source | The inventory string to compare. It is **System product**, **System version** or **Board product name**. |
+| Mode | How to compare. It is **Equals**, **Starts with**, **Ends with** or **Contains**. |
+| Pattern | The text to look for. |
+
+FOG refuses a rule that is not valid. The message names the problem.
+
+### How FOG compares
+
+FOG normalizes the pattern, the alias and the inventory string in the same way
+before it compares them:
+
+- It decodes HTML entities.
+- It removes spaces from both ends.
+- It turns each run of spaces into one space.
+- It ignores the case of the letters A to Z.
+
+So `ThinkPad  T580` and `THINKPAD T580` are the same text.
+
+The pattern is plain text. The characters `%`, `_` and `*` are ordinary
+characters. They are not wildcards. The pattern has 250 characters at most.
+
+The modes **Starts with**, **Ends with** and **Contains** need a pattern of at
+least 4 characters. A shorter pattern matches too many machines. FOG refuses
+it. **Equals** has no minimum.
+
+An empty inventory string never matches a rule.
+
+### Which rule wins
+
+- An **Equals** rule beats every other rule. If an **Equals** rule matches the
+  host, FOG ignores the other modes.
+- If no **Equals** rule matches, FOG uses the matching **Starts with**, **Ends
+  with** and **Contains** rules.
+- In the winning group, the matching rules must name one model. Two rules for
+  the same model are not a conflict.
+- If the matching rules name two or more models, the match is **ambiguous**.
+  The host gets no model.
+
+The order of the rules never changes the answer. To fix an ambiguous match,
+add an **Equals** rule for the right model, or remove a rule.
+
+## How a host gets a model
+
+FOG looks for a model each time a host sends its inventory:
+
+- FOS sends the inventory during registration, an inventory task and a deploy.
+- The FOG Agent sends it when it reports.
+
+A host that never sends an inventory gets no model from the rules.
+
+On the **Inventory** tab of the host edit page, the **Hardware model** choice
+has three kinds of value. You need the `host.edit` permission to see and set it.
+
+| Choice | What it does |
+| --- | --- |
+| Automatic | The rules choose. The choice shows the model that the rules give now. If the rules give none, it shows the reason. |
+| None | The host has no model. The rules never change it. |
+| A model name | The host holds this model. The rules never change it. |
+
+The reasons that Automatic shows are:
+
+- A rule matches.
+- The manufacturer is not in the catalog.
+- No rule matches.
+- Rules of more than one model match.
+- The inventory is blank.
+
+Rules never change a host that is set to **None** or to a model. Set the host
+back to **Automatic** to let the rules choose again.
+
+A change to a rule changes no host. The host gets the new rule the next time it
+sends its inventory, or when you select **Apply rules now**.
+
+## Hosts With No Model
+
+Select **Hosts With No Model**. The table lists the hosts that are set to
+**Automatic**, have an inventory, and have no model. The columns are Host,
+Manufacturer string, System product, System version, Board product name and Why
+no model.
+
+Select **Create rule** on a row. FOG opens a rule form with the strings of that
+host filled in. Choose the model and the mode, and save the rule. Then select
+**Apply rules now** to give the model to the hosts that match.
+
+## Apply rules now
+
+**Apply rules now** runs the rules over the hosts that are set to
+**Automatic**. It is on the model list and on **Hosts With No Model**. FOG asks
+you to confirm.
+
+FOG skips every host that is set to **None** or to a model. It writes one audit
+entry for each host whose model changes.
+
+When it finishes, FOG shows the counts in one message:
+
+| Count | Meaning |
+| --- | --- |
+| changed | The host got a different model, or lost its model. |
+| unchanged | The host already held the model that the rules give. |
+| with no match | No rule matched, or the manufacturer is not in the catalog. |
+| ambiguous | Rules of more than one model matched. |
+
+## The Hardware model column
+
+The **Host devices** table on the **Firmware** page has a **Hardware model**
+column. It shows the model of each host. See
+[[management/web/tasks#Find hosts with outdated firmware|Find hosts with outdated firmware]].
+
+## Permissions
+
+The page uses the `hardwaremodel` permission. Set it on a role. See
+[[roles|Roles & Permissions]].
+
+| Permission | What it allows |
+| --- | --- |
+| `hardwaremodel.view` | See the models, the rules and the manufacturers |
+| `hardwaremodel.create` | Create models, rules, manufacturers and aliases |
+| `hardwaremodel.edit` | Change a model or a manufacturer, and use **Apply rules now** |
+| `hardwaremodel.delete` | Delete models, rules, manufacturers and aliases |
+
+More rules apply:
+
+- No role has `hardwaremodel` after an upgrade. Only a role with full access
+  has it until an administrator grants it.
+- **Apply rules now** needs `hardwaremodel.edit` and `host.edit`.
+- The **Hosts** tab of a model and **Hosts With No Model** need `host.view`.
+  Without it, FOG hides the tab and the menu item. If the user opens the
+  page anyway, FOG sends the user to the home page with a message.
+- The host lists, the host counts and **Apply rules now** include only the hosts
+  in the sites of the user. See [[management/web/site-scoping|Site Scoping]].
+  The catalog itself (models, rules and manufacturers) has no site.
+- The **Hardware model** choice on the host **Inventory** tab saves through
+  `host.edit`, like the other inventory fields.
+- A user with `host.view` sees the model name on the **Host devices** table and
+  in the host export. A user with `host.edit` sees it on the **Inventory** tab.
+  Neither needs `hardwaremodel.view`.
+
+The REST API uses the same permission. The route classes are `hardwaremodel`,
+`hardwaremodelrule`, `hardwaremanufacturer` and `hardwaremanufactureralias`.
+
+## Before you start
+
+A default install gives no host a model. Do these steps first:
+
+1. Add a manufacturer, and an alias for each other spelling.
+2. Create a model.
+3. Add a rule to the model.
+4. Select **Apply rules now**, or wait for the hosts to send an inventory.
+
+With no rules, **Apply rules now** changes nothing. A host also needs an
+inventory. Run **Quick Registration and Inventory**, or an inventory task, or
+install the FOG Agent. See [[management/web/fog-agent|The FOG Agent]].
+
+>[!note] FOG_HOST_IDENTIFY_SMBIOS
+>When the setting `FOG_HOST_IDENTIFY_SMBIOS` is `register`, FOG can match an
+>inventory to a different host than the one that sent it. The model goes to the
+>host that FOG saved the inventory for.

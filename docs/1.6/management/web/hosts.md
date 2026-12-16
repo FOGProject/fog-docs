@@ -316,6 +316,8 @@ $subnets | ForEach-Object { # loop through each subnet
 -   A host can also grant a bundle: a named list of software, snapins and
     printers. Use **Associations** → **Bundles** on the host. See
     [[bundles|Bundles]].
+-   The **Inventory** tab has a **Hardware model** choice in FOG 1.8 and
+    later. See [[management/web/hardware-models|Hardware Models]].
 -   The entire host object can be removed from the FOG system by
     clicking on the delete option at the bottom of the Host Menu.
 

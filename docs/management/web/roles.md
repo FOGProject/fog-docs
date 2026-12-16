@@ -39,7 +39,9 @@ Each permission is an **area** plus an **action**:
 
 - **Areas** are the sections of FOG: Hosts, Groups, Images, Snapins,
   Printers, Tasks, Users, Roles, Storage Nodes, Storage Groups, Client
-  Settings, FOG Settings, Reports, Plugins, System, and so on.
+  Settings, FOG Settings, Reports, Plugins, System, and so on. In FOG 1.8
+  and later, Hardware Models (`hardwaremodel`) is an area too. No role holds
+  it after an upgrade. See [[hardware-models#Permissions|Hardware Models]].
 - **Actions** are what can be done there: **View**, **Create**,
   **Edit**, **Delete**, and **Task** (starting imaging/snapin tasks).
 
