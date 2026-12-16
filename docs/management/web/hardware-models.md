@@ -38,8 +38,8 @@ The page has these items:
 | --- | --- |
 | List All Hardware Models | The models, with the columns Name, Description, Rules and Hosts |
 | Create New Hardware Model | A form with a name and a description |
-| Manufacturers and Aliases | The vendor names that rules use. See [[#Manufacturers and aliases|Manufacturers and aliases]] |
-| Hosts With No Model | The hosts that have an inventory and no model. See [[#Hosts With No Model|Hosts With No Model]] |
+| Manufacturers and Aliases | The vendor names that rules use. See [[#Manufacturers and aliases\|Manufacturers and aliases]] |
+| Hosts With No Model | The hosts that have an inventory and no model. See [[#Hosts With No Model\|Hosts With No Model]] |
 
 Select a model in the list to edit it. The edit page has three tabs:
 
