@@ -97,6 +97,7 @@ or github issues to report the problem and get help.
 - [[group-task-no-image|Group Task Fails With "No hosts are assigned an image"]] — fixed in FOG 1.7.2
 - [[ad-tab-save-blanks-product-key|Saving a Host's Active Directory Tab Blanks Its Windows Product Key]] — fixed in FOG 1.7.2
 - [[ad-tab-save-clears-or-changes-ou|Saving a Host's Active Directory Tab Clears or Changes Its OU]] — fixed in FOG 1.7.2
+- [[ad-tab-update-freezes-with-directory-groups|Host Active Directory Tab Freezes on Update With the Directory Groups Plugin]] — fixed in FOG 1.7.3
 - [[printer-second-save-reverts-field|A Printer's Second Save Reverts the Port, IP or Driver File]] — fixed in FOG 1.7.2
 - [[site-catch-all-box-does-not-stay-ticked|The Catch-All Site Box Does Not Stay Ticked]] — fixed in FOG 1.7.2
 - [[wrong-final-block-length-error|A Page or Client Request Shows "wrong final block length"]] — fixed in FOG 1.7.2
