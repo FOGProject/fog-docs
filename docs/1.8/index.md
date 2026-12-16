@@ -22,6 +22,7 @@ pages that describe what is new in 1.8. Each page below has an "Applies to FOG
 - [[management/web/dashboard|Dashboard]]: the Active tasks card and the menu
   headings
 - [[management/web/hardware-models|Hardware Models]]: named kinds of machine,
-  and the rules that give a host its model from its inventory
+  the rules that give a host its model from its inventory, and a firmware
+  policy per model that can only make the firmware rule stricter
 - [[1.6/management/web/multicast#Site storage nodes in one storage group|Multicast Sessions]]:
   a site storage node sends the multicast for its site's hosts

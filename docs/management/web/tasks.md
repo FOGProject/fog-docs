@@ -386,6 +386,8 @@ The task installs the updates that fwupd offers for the devices of the host. Whe
 
 When the setting is `required`, the task installs only a release that an administrator approved on the **Firmware** page. The page is in the main menu. A release is one version of a device firmware, shown with its device name. To approve a release, select its row and click **Approve**. To block a release, click **Exclude**. To remove a decision, click **Clear**. An excluded release is never installed, in either mode. FOS gets the list of decisions from the server and skips a release that is not approved. The server also refuses to send the CAB file of such a release. The permission `firmware.approve` is needed to approve, exclude or clear.
 
+A hardware model can make this rule stricter for its hosts, never looser. In FOG 1.8 and later, see [[management/web/hardware-models#Firmware policy|Firmware policy]].
+
 Under `required`, the first Firmware Update task on a host flashes nothing. FOS reports the releases it is offered, and they appear on the **Firmware** page. Approve the releases you want, then run the task again.
 
 To let firmware tasks start only during set hours, or to limit how many hosts update at once, see [[1.6/management/web/config#Firmware update window and limit|Firmware update window and limit]].
@@ -556,7 +558,7 @@ A Deploy task can install the firmware updates before it writes the disk. Select
 
 - The box shows only for a Deploy task, and only to a user whose role grants both the Deploy task and `tasktype.30`. The server refuses the option from any other user, in the web UI and in the API.
 - The box is not offered for a multicast deploy, and not for a scheduled deploy.
-- The host installs the same updates as a Firmware Update task, with the same approval rule (`FOG_FIRMWARE_APPROVAL`).
+- The host installs the same updates as a Firmware Update task, with the same approval rule (`FOG_FIRMWARE_APPROVAL`, or the stricter firmware policy of its hardware model in FOG 1.8 and later).
 
 What the host does:
 
