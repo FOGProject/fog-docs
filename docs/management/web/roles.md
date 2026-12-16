@@ -42,6 +42,8 @@ Each permission is an **area** plus an **action**:
   Settings, FOG Settings, Reports, Plugins, System, and so on. In FOG 1.8
   and later, Hardware Models (`hardwaremodel`) is an area too. No role holds
   it after an upgrade. See [[hardware-models#Permissions|Hardware Models]].
+  WinPE Boot Media (`winpe`) is a 1.8 area too, and no role holds it after an
+  upgrade either. See [[winpe-media#Permissions|WinPE Boot Media]].
 - **Actions** are what can be done there: **View**, **Create**,
   **Edit**, **Delete**, and **Task** (starting imaging/snapin tasks).
 
