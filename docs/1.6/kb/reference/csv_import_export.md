@@ -251,6 +251,7 @@ position**, in the exact order Export produces (the per-class tables below).
 | `primac` | Host | **Required**, first column. Pipe-separated MAC list; the first MAC becomes primary, the rest are added as additional MACs. |
 | `productKey` | Host | Auto-detected: accepts plaintext, base64, or the AES-encrypted form an export produces. |
 | `password` | User | Stored encrypted on import. |
+| `pass`, `key` | Storage node | An export leaves both out. From FOG 1.8, a row with no `pass` fails with *"No password in this row. An export leaves it out; add the node password in the pass column."* The other rows still import. Add the node's FTP password in a `pass` column before you import an exported file on another server. `key` is optional and is written when present. |
 | `imageID`, `osID`, `imageTypeID`, … | various | Numeric foreign keys. **Name-resolved** like the associations column: Export emits the referenced object's *name*, and Import accepts an id **or** a (case-insensitive) name. See *[Foreign-key columns](#foreign-key-columns)* below. |
 
 ---
@@ -473,6 +474,10 @@ Associations: `groups`, `snapins`, `printers`, `modules`, `location`¹, `site`²
 `16:key` `17:interface` `18:bandwidth` `19:webroot` `20:graphcolor`
 
 *(No associations column.)*
+
+An export leaves `pass` and `key` empty. From FOG 1.8, the import refuses a row
+with no `pass`: every imported node is new, and a new node needs its password.
+See *[A note on sensitive / special fields](#a-note-on-sensitive--special-fields)*.
 
 ---
 
