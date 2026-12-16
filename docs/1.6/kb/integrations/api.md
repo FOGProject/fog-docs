@@ -163,8 +163,23 @@ The token acts with the owner's permissions that a scope also covers. A role
 change that removes a permission from the owner removes it from the token at
 once. A role change that adds a permission never adds it to a scoped token.
 
-A request outside the token's scope answers `403 Forbidden`. Scopes apply to
-Bearer tokens only. The `fog-api-token` and `fog-user-token` headers, basic
+A request outside the token's scope answers `403 Forbidden`. From FOG 1.8, that
+answer also names the permission the token missed (RFC 6750 section 3.1):
+
+```
+WWW-Authenticate: Bearer error="insufficient_scope", scope="host.edit"
+```
+
+The status and the body do not change. The header comes only when the token's
+scope list caused the refusal: the owner holds the permission, and a token with
+a wider scope would succeed. So the header tells you which scope to add when
+you issue a new token. A refusal the owner's own roles cause has no header,
+because a wider token would not help. A session, the token-header pair and
+HTTP Basic never get the header. Neither does a scope an OAuth client token
+can never be given. When a request needs several permissions, the header names
+the first one the token missed.
+
+Scopes apply to Bearer tokens only. The `fog-api-token` and `fog-user-token` headers, basic
 auth and a browser session keep the owner's full permissions.
 
 **Expires** is optional. The token stops working at the end of the day you
