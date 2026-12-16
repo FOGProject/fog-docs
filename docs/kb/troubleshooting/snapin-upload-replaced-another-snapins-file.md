@@ -49,6 +49,11 @@ A snapin can still upload its own file name again to replace its own file.
 When two snapins already share one file, neither can replace it, because the
 other still names it.
 
+The check covers the storage group the file is uploaded to. A snapin can also
+belong to other storage groups, and Storage Sync copies its file into them.
+From FOG 1.8, Storage Sync does not replace a file there that another snapin
+names (fogproject#2926). See [[kb/troubleshooting/snapin-replication-refused-file-named-by-another-snapin|Storage Sync Refused a Snapin File Another Snapin Names]].
+
 A 409 can tell you that a file name is taken by a snapin you cannot see
 because of your site. To upload, the API needs `snapin.create` and the edit
 page needs `snapin.edit`.
