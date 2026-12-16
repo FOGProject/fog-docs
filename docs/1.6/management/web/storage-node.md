@@ -946,6 +946,91 @@ still exists. So the activity chart can show fewer runs than the
 **Images** → **Overview** chart for the days before your upgrade. The page says
 so under the chart.
 
+## Storage node database access (1.8)
+
+>[!info] Applies to FOG 1.8 and later
+
+From FOG 1.8, a storage node does not write to the database of the FOG server.
+It also does not read the main database. This section describes the change
+and the order in which to update.
+
+### Upgrade order
+
+Update the FOG server first. Then update every storage node.
+
+- A node that updates first falls back to the main database. It logs this
+  once. The fallback works only while the node's grant on the main database
+  lasts.
+- After the FOG server updates, a node on an older release cannot start a
+  multicast session until the node updates.
+- After the FOG server revokes the node's grant on the main database, an older
+  node reads nothing. Its services and `content.php` fail. Site-node imaging
+  stops until the node updates.
+- A node on this release that talks to an older FOG server writes directly to
+  the database for one release. That write fails after the installer revokes
+  the write grants.
+
+### What changed for a node
+
+- **Writes.** The node writes nothing to the database. Every write is a named
+  operation. The node signs it with its own key. The FOG server makes the
+  change, and only for the node's own work.
+- **Registration.** The FOG server writes the node's record in
+  `nfsGroupMembers` for the node. The node does not write it.
+- **Reads.** The node reads the `<db>_node` database. It holds one view for
+  each table that the node reads. A view has the same name and columns as the
+  table. Every secret column reads as an empty string. The storage account
+  (`fogstorage`) has no `SELECT` on the main database. Users, API tokens,
+  roles, LDAP and plugin tables have no view.
+- **Secrets.** The node gets its own key, its snapin content key, and the FTP
+  login of its push targets from the FOG server. It caches them in `creds.json`
+  in its PKI folder.
+- **Sign-in menu items.** On a node, a menu item that needs a sign-in goes to
+  the `boot.php` of the FOG server. The node does not see the password of the
+  user.
+- **Master-only services.** Webhooks, the plugin runner, retention, network
+  services, the file deleter, image size, snapin hash, ping hosts and remote
+  image pull stay idle on a storage node.
+
+### Preconditions
+
+A default install meets all of them.
+
+| Condition | Default |
+|---|---|
+| The FOG server serves HTTPS. The install mode is not `http-only`. | Yes. The `standard` install mode serves HTTPS. |
+| The **FOG_WEB_HOST** setting is an IP address, not a host name. | Yes. The installer writes the server's IP address. |
+| The FOG server holds its own TLS pin in its node record. | Yes. The first replicator pass writes it. |
+| The node reaches the FOG server from its own address, with no NAT. | Depends on your network. |
+| The node enrolled its report key, and you approved it if it is pending. | Yes for a new node. See [[1.6/management/web/storage-node#The report key of a node\|The report key of a node]]. |
+| The web server of the node can read the node key. | Yes. The installer sets `/etc/fog/pki/node/identity.key` to 0640 and its folder to 0750. The group is the group of the web user. |
+| Clients at a site can reach the web server of the FOG server. | Yes. FOS already needs this, because its `web=` names the FOG server. |
+| The installer manages the database. | Yes, unless you use `DB_external`. |
+
+### External database
+
+With `DB_external`, the installer does not change any grant. It prints the
+statements for your database administrator. Run them. They are these:
+
+- The `REVOKE` lines for each write right that `fogstorage` holds.
+- The `GRANT SELECT` line for the database.
+- The `CREATE DATABASE` and `GRANT` lines for `<db>_node`.
+
+If the account of the FOG server cannot create `<db>_node`, the schema deploy
+logs a notice and still finishes. The nodes keep reading the main database until
+you run the grants.
+
+On a first install, the views do not exist when the grants run. The installer
+leaves `SELECT` on the main database and prints the next step. After the first
+schema deploy, run the installer again to revoke it.
+
+For a node, the installer revokes every write grant on the 19 tables that it
+tracks. It also revokes any `INSERT`, `UPDATE` or `ALL PRIVILEGES` on the whole
+database.
+
+See
+[[kb/troubleshooting/node-database-not-found|Storage Node Log Shows "The node database was not found"]].
+
 ## Including multiple PXE / TFTP servers
 
 -   A traditional Master Storage Node, [as described above](https://wiki.fogproject.org/wiki/index.php?title=Managing_FOG#Adding_a_Storage_Node) only provides File Storage redundancy. While this can help increase multicast throughput on a single network, all the machines under FOG management must be within the same subnet/VLAN so that DHCP broadcast requests can be directed to the Main server. (see note below)
