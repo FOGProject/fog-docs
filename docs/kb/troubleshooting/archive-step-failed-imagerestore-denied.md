@@ -37,9 +37,16 @@ the archive step for that folder.
 
 ## Fix
 
-Fixed on `dev-branch` now (FOG 1.6) and in FOG 1.8; in stable with the next
-release (fogproject#2964). Update the **main** FOG server. Its installer adds
-the grants for the storage account. Storage nodes need no update for this.
+Fixed on `dev-branch` now (FOG 1.6); in stable with the next release
+(fogproject#2964). Update the **main** FOG server. Its installer adds the
+grants for the storage account. Storage nodes need no update for this.
+
+>[!info] FOG 1.8 does not use these grants
+>In FOG 1.8 a storage node sends its archive and restore results to the main
+>FOG server, signed with its own report key (fogproject#2974). The 1.8
+>installer removes these five grants from the `fogstorage` account. Do not add
+>them on 1.8. If archives do not update on 1.8, see
+>[[kb/troubleshooting/archive-results-not-sent-report-key|Storage Node Log Shows "The archive results are not sent"]].
 
 If the installer prints `Incomplete`, see
 [[kb/troubleshooting/fogstorage-grants-incomplete|Installer Shows "Granting access to fogstorage database user ... Incomplete"]].
