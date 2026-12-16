@@ -187,6 +187,57 @@ When it finishes, FOG shows the counts in one message:
 | with no match | No rule matched, or the manufacturer is not in the catalog. |
 | ambiguous | Rules of more than one model matched. |
 
+## Firmware policy
+
+A model can make the firmware rule stricter for its hosts. Set it with the
+**Firmware policy** choice on the **General** tab of the model.
+
+| Choice | What a host of the model installs |
+| --- | --- |
+| Use the global setting | What `FOG_FIRMWARE_APPROVAL` allows. This is the default. |
+| Flash any offered release | Every offered release that is not excluded. |
+| Flash approved releases only | Only a release that an administrator approved. |
+| No firmware updates (inventory only) | Nothing. The task still reports the installed and offered versions. |
+
+**A model policy only makes the rule stricter.** A host gets the stricter of
+`FOG_FIRMWARE_APPROVAL` and the policy of its model. For example, the setting
+is `required` and a model is set to **Flash any offered release**. A host of
+that model still installs approved releases only. The page shows the result
+under the choice, as **Effective**.
+
+An excluded release is never installed, whatever the policy.
+
+Why only stricter: a host sends its own inventory strings, and the rules turn
+them into a model. A machine that sent the strings of another model could
+otherwise pick a looser policy for itself. With this rule, the worst it can do
+is fall back to `FOG_FIRMWARE_APPROVAL`.
+
+More details:
+
+- The policy applies to a host that a rule gave the model, and to a host
+  whose model you chose by hand.
+- A host with no model, or a model set to **Use the global setting**, follows
+  `FOG_FIRMWARE_APPROVAL`.
+- FOG reads the policy when the host starts the firmware step. A change
+  applies to the next Firmware Update task, and to the next deploy with
+  **Update firmware first**.
+- When you lower `FOG_FIRMWARE_APPROVAL`, every host that a stricter model does
+  not hold gets the lower rule. When you raise it, every host gets the higher
+  rule at once.
+- The policy does not apply to the Secure Boot dbx Update task.
+- Update each storage node with the FOG server. A storage node on an older
+  version checks firmware files against `FOG_FIRMWARE_APPROVAL` only.
+
+Where you see the policy:
+
+- The model list has a **Firmware policy** column. When the global setting is
+  stricter than the policy of a model, the column says so.
+- The **Host devices** table on the **Firmware** page has a **Firmware policy**
+  column. It shows the rule that applies to each host.
+- The **Firmware** tab of a host shows the same rule. It says
+  **from model** when the model made the rule stricter, and **global setting**
+  when it did not.
+
 ## The Hardware model column
 
 The **Host devices** table on the **Firmware** page has a **Hardware model**
@@ -210,6 +261,11 @@ More rules apply:
 - No role has `hardwaremodel` after an upgrade. Only a role with full access
   has it until an administrator grants it.
 - **Apply rules now** needs `hardwaremodel.edit` and `host.edit`.
+- A change to the **Firmware policy** of a model needs `firmware.approve` as
+  well as `hardwaremodel.edit` (or `hardwaremodel.create` for a new model).
+  Without it, the choice is read-only. Only a user who can approve firmware can
+  change what a model's hosts install. The REST API applies the same rule and
+  answers `403`.
 - The **Hosts** tab of a model and **Hosts With No Model** need `host.view`.
   Without it, FOG hides the tab and the menu item. If the user opens the
   page anyway, FOG sends the user to the home page with a message.
