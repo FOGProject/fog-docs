@@ -446,26 +446,26 @@ very high due to PHP FPM.
 
 ## Adding a WindowsPE based image
 
-First of all you need to need WIMBOOT. This is a tool that allows you to
-boot WindowsPE over IPXE and load the files into ram. You can download
-it here:
-`https://github.com/ipxe/wimboot/releases/latest/download/wimboot`
+Use `wimboot` to boot Windows PE or Windows Setup. `wimboot` works on BIOS
+and UEFI clients. `memdisk` works only on BIOS clients, so do not use it
+for a Windows ISO.
 
-place those files on a webserver in a standalone folder.
+1. Download `wimboot` from
+   `https://github.com/ipxe/wimboot/releases/latest/download/wimboot`.
+2. Put it in its own folder on a web server.
+3. Extract the Windows ISO into another folder on the same web server.
+4. Create a menu item with these parameters. Change `URL` and `ISOfolder`
+   to match your server.
 
-After that you can add you unpacked iso the the webserver.
+```
+set URL http://yourwebserver/
+kernel ${URL}wimboot/wimboot
+initrd ${URL}ISOfolder/boot/bcd BCD
+initrd ${URL}ISOfolder/boot/boot.sdi boot.sdi
+initrd ${URL}ISOfolder/sources/boot.wim boot.wim
+boot
+```
 
-Now you need to create a customboot entry.
-
-    #adding webserver as variable
-    set URL http://yourwebserver/
-    #importing wimboot
-    kernel ${URL}wimboot/wimboot
-    #importing your startup proccess executable
-    initrd ${URL}ISOfolder/Boot/BCD BCD
-    #importing boot.sdi
-    initrd ${URL}ISOfolder/Boot/boot.sdi boot.sdi
-    #importing boot.wim
-    initrd ${URL}ISOfolder/Boot/boot.wim boot.wim
-    #tell IPXE to boot files loaded in ram
-    boot
+In a Windows ISO, `boot.wim` is in the `sources` folder, not in the
+`boot` folder. A web server on Linux is case sensitive, so the paths
+must match the extracted files.
