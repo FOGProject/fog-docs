@@ -508,7 +508,8 @@ Some things do not change:
 - A client on the Primary network is not in a scope, so it keeps the
   least-loaded node.
 
-A scope counts whether it is enabled or not. So a site that has its own DHCP
+A scope counts whether it is enabled or not. The scope list calls that switch
+**DHCP enabled**: it turns the scope's DHCP on or off, nothing else. So a site that has its own DHCP
 server can add a [[#Site-only scopes|site-only scope]] to name its subnet and
 its nodes. If you delete a node, it leaves the list of every scope that names
 it.
