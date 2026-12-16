@@ -446,6 +446,13 @@ very high due to PHP FPM.
 
 ## Adding a WindowsPE based image
 
+>[!info] FOG 1.8 and later
+>FOG 1.8 ships `wimboot` and can store the three files for you. Use
+>[[management/web/winpe-media|WinPE Boot Media]] and choose the media on the
+>menu item. The same page shows how to boot other kernels, initrds and ISOs
+>from a custom item. The steps below are the manual way, for FOG 1.7 and
+>earlier.
+
 Use `wimboot` to boot Windows PE or Windows Setup. `wimboot` works on BIOS
 and UEFI clients. `memdisk` works only on BIOS clients, so do not use it
 for a Windows ISO.

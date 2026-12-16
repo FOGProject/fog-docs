@@ -24,6 +24,9 @@ pages that describe what is new in 1.8. Each page below has an "Applies to FOG
 - [[management/web/hardware-models|Hardware Models]]: named kinds of machine,
   the rules that give a host its model from its inventory, and a firmware
   policy per model that can only make the firmware rule stricter
+- [[management/web/winpe-media|WinPE Boot Media]]: upload the three files that
+  `wimboot` needs, and boot Windows PE from an iPXE menu entry. A site node
+  can serve the files to its scope
 - [[1.6/management/web/multicast#Site storage nodes in one storage group|Multicast Sessions]]:
   a site storage node sends the multicast for its site's hosts
 - [[management/web/network#Boot files from site nodes|Boot files from site nodes]]:

@@ -560,6 +560,36 @@ Some TLS proxies send none of the `HTTPS`, `X-Forwarded-Proto` and `Forwarded` h
 - With Secure Boot, the node serves the countersigned files of the main server byte for byte.
 - U-Boot gets a second menu label that loads from the main server.
 
+### WinPE media from site nodes
+
+>[!info] Applies to FOG 1.8 and later
+
+The same checkbox, **Serve boot files from site nodes**, also covers WinPE boot media. See [[management/web/winpe-media|WinPE Boot Media]]. A site node copies each set of media that an iPXE menu entry uses. A client in the scope loads the three files (`bcd`, `boot.sdi` and `boot.wim`) from the node. The main server is the fallback. `wimboot` itself always comes from the main server.
+
+Everything is off by default. A default install changes nothing, and clients load WinPE from the main server with no error. FOG uses a node for WinPE media only when all of these are true:
+
+| Precondition | Default |
+|---|---|
+| The scope has **Serve boot files from site nodes** checked. | Off. |
+| The scope has a site node, and the node meets the conditions in [[#Boot files from site nodes]]. | A scope has none until a node is in its network or you choose one. |
+| An iPXE menu entry uses the media, and the media is **Ready**. | You make the entry. |
+| For an HTTPS boot, the node's key pin, as for the kernel and init files. See [[#HTTPS]]. | Set when the node has a certificate that FOG issued. |
+| The sshd of the node allows password login for the node's storage account. The node copies the files over SFTP, as it copies the kernel files. | Depends on the node's sshd settings. |
+
+Without password login, the mirror does not run, and the node reports "cannot reach this node over SSH".
+
+How the copy works:
+
+- The node copies the exact files of the main server into its own `/opt/fog/winpe/<id>/` folder. It checks the SHA-256 hash of each file before it puts the file in place.
+- The main server fetches each file from the node and compares the hash. FOG uses the node for a set only when the node holds all three files with the right hash. If one file is missing or old, the client loads all three from the main server.
+- Each `initrd` line has the main server as fallback. If the node does not answer in 10 seconds, iPXE loads that file from the main server.
+- The copy needs three passes of FOGAgentReleaseSync: the main server, then the node, then the main server again. The service sleeps one hour by default. So the first copy can take about two hours. A large `boot.wim` also takes transfer time.
+- After you replace a file in the set, the hash of the node's copy no longer matches. Clients use the main server until the node copies the new file and the main server proves it.
+- The node needs free space for the copy. The node writes each file under a temporary name first, and checks the free space before it starts. When a copy replaces an old file, the node holds both files for a short time.
+- FOG does not remove node copies. A set that you delete or stop using stays in `/opt/fog/winpe/<id>/` on the node. Remove the folder by hand if you want the space back.
+
+The same gaps as for the kernel files apply. A node that you do not control can change a file between two checks of the main server. A file that someone changes on the main server outside FOG is not noticed.
+
 ### Snapins from site nodes
 
 >[!info] Applies to FOG 1.8 and later
@@ -887,8 +917,10 @@ Two examples follow the table, with this server's address and boot files:
   network where you cannot change the DHCP server.
 
 Every site uses the same values. Clients load the boot file from the main
-server. A site storage node serves only the FOS kernel and init (see
-[Boot files from site nodes](#boot-files-from-site-nodes)).
+server. A site storage node serves only the FOS kernel and init, and the
+files of WinPE media (see
+[Boot files from site nodes](#boot-files-from-site-nodes) and
+[WinPE media from site nodes](#winpe-media-from-site-nodes)).
 
 The card leaves out the examples in two cases, and shows one line that says
 why: the installer recorded no address for this server, or it recorded no

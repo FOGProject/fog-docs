@@ -1,0 +1,323 @@
+---
+title: WinPE Boot Media
+aliases:
+    - WinPE Boot Media
+    - WinPE Media
+    - WinPE Boot Media Management
+    - Boot Windows PE from FOG
+description: Upload the three files that wimboot needs, then boot Windows PE from an iPXE menu entry
+context_id: winpe-media
+tags:
+    - 1_8-changes
+    - management
+    - web-management
+    - boot-menu
+    - windows
+---
+
+# WinPE Boot Media
+
+>[!info] Applies to FOG 1.8 and later
+>WinPE boot media does not exist in FOG 1.7 and earlier. In those versions,
+>use the manual `wimboot` recipe in
+>[[kb/customization/ipxe#Adding a WindowsPE based image|Adding a WindowsPE based image]].
+
+A **WinPE boot media** is a name, a description and three files. FOG stores the
+files on the server. An iPXE menu entry can then boot Windows PE from them.
+You type no iPXE lines.
+
+FOG ships `wimboot` with the server. `wimboot` is the program that loads a
+Windows PE image over the network. It works on BIOS and UEFI clients. FOG does
+not export a Windows installation share. To run Windows Setup, see
+[[#Customizing startnet.cmd]].
+
+## Permissions
+
+The page uses the `winpe` permission. Set it on a role. See
+[[roles|Roles & Permissions]].
+
+| Permission | What it allows |
+| --- | --- |
+| `winpe.view` | See the list and the edit page |
+| `winpe.create` | Upload a new set of media |
+| `winpe.edit` | Change the name or the description, and replace files |
+| `winpe.delete` | Delete a set of media |
+
+No role has `winpe` after an upgrade. Only a role with full access has it until
+an administrator grants it. Grant it with care: a user who can upload media
+chooses what a client boots, with no login.
+
+The **WinPE media** choice on an iPXE menu entry needs only the iPXE menu
+permissions. It lists names and states, and it gives no access to the files.
+
+## Which files to upload
+
+`wimboot` needs three files. FOG stores them under fixed names and never uses
+the name of the file that you upload.
+
+| Form field | Stored as | Where it comes from |
+| --- | --- | --- |
+| **BCD store (bcd)** | `bcd` | `boot/bcd` in a Windows ISO. `media\Boot\BCD` in a WinPE folder that the Windows ADK made with `copype`. |
+| **boot.sdi** | `boot.sdi` | `boot/boot.sdi` in a Windows ISO. `media\Boot\boot.sdi` in a `copype` folder. |
+| **boot.wim** | `boot.wim` | `sources/boot.wim` in a Windows ISO. `media\sources\boot.wim` in a `copype` folder. A WinRE image also works. |
+
+Extract the ISO on your workstation and upload the three files. FOG does not
+take the ISO. Take all three files from the same media: the BCD store has to
+match the `boot.wim`.
+
+>[!note] Not verified
+>The Windows ADK and Windows install paths in the table are from the usual
+>layout of that media. They are not read from FOG. If your media has a
+>different layout, find the three files by name.
+
+## Create a set of media
+
+1. Click **WinPE Boot Media** in the sidebar, then **Create New WinPE Boot Media**.
+2. Enter a **Name** and, if you want, a **Description**.
+3. Choose the **BCD store (bcd)**, **boot.sdi** and **boot.wim** files.
+4. Save the form.
+
+FOG refuses a set that has fewer than three files:
+`Choose all three files: the BCD store, boot.sdi and boot.wim.`
+
+The list shows each set with a **Status**:
+
+| Status | Meaning |
+| --- | --- |
+| Ready | All three files are stored. |
+| Incomplete: upload all three files | A file is missing. An iPXE entry that uses this set is hidden. |
+
+### What FOG checks
+
+FOG reads the first bytes of each file. It does not use the file name.
+
+| File | The file must start with |
+| --- | --- |
+| BCD store | `regf` (a Windows registry hive) |
+| boot.sdi | `$SDI0001` |
+| boot.wim | `MSWIM` |
+
+A file that fails the check is refused with this message. The file name is
+`BCD store (bcd)`, `boot.sdi` or `boot.wim`:
+
+```
+The file for boot.wim is not the right kind of file. Its first bytes do not match.
+```
+
+A file that the web server or PHP will not accept fails with:
+
+```
+The upload of boot.wim failed. The file may be larger than the server accepts.
+```
+
+The installer sets the web server and PHP to accept request bodies up to 3000
+MiB. A `boot.wim` is often several hundred MiB. If a custom web server in front
+of FOG has a lower limit, raise it.
+
+## Where FOG stores the files
+
+FOG sends the files to the storage host over SFTP, with the same login as the
+Kernel Update page. The files are at:
+
+```
+/opt/fog/winpe/<id>/bcd
+/opt/fog/winpe/<id>/boot.sdi
+/opt/fog/winpe/<id>/boot.wim
+```
+
+`<id>` is the number of the set. The row in the database holds the SHA-256 hash
+and the size of each file. FOG writes the hashes last, so a half-written set
+shows **Incomplete** and is never offered to a client.
+
+The web server serves this folder at `service/ipxe/winpe/`, with PHP off. It
+needs **no login**, like the FOS kernels. iPXE cannot sign in.
+
+>[!warning] Anyone who can reach the boot URL can download these files
+>Do not put a password, a key or any secret in the `boot.wim`, in the BCD store
+>or in a script inside the image. See [[#Security]].
+
+## Edit and delete
+
+Open a set from the list to change its **Name** and **Description**. A file
+input that you leave empty keeps the stored file. A file that you choose
+replaces the stored one. You can replace one, two or all three files. The page
+shows the size and the SHA-256 hash of each stored file.
+
+While a replace runs, the set shows **Incomplete**, and an entry that uses it
+is hidden from the boot menu. If the replace fails, FOG puts the old files
+back. If it cannot, the set stays **Incomplete**, and you upload all three
+files again. Only one change to a set can run at a time. A second change shows
+`Another change to this WinPE media is in progress. Try again when it finishes.`
+
+**Delete** removes the folder from the storage host and the row. The page has
+no multiple-delete.
+
+FOG refuses to delete a set that an iPXE menu entry uses. The message names the
+entry:
+
+```
+This WinPE media is used by the iPXE menu entry <name>. Change or delete that entry first.
+```
+
+See [[kb/troubleshooting/winpe-media-delete-refused|WinPE Media Delete Is Refused]].
+
+## The iPXE menu entry
+
+Open **iPXE Menu**, then add or edit an entry. The **WinPE media** select lists
+each set as `Name (Ready)` or `Name (Incomplete)`.
+
+When you choose a set, the entry becomes a WinPE entry:
+
+- The boot menu runs `wimboot` from the server, then loads the three files of
+  the set. FOG writes the iPXE lines for BIOS and UEFI.
+- The **Parameters** of the entry are not used. Do not put lines there.
+- The menu shows the **Menu Description** of the entry. If the description is
+  empty, it shows the name.
+- The usual entry options still apply: who sees the entry (all hosts,
+  registered hosts or unregistered hosts), the order, a password and the
+  limits to a network.
+
+If the WinPE boot fails, the menu returns to the main menu.
+
+Choose **(none)** to turn the entry back into a normal entry. A normal entry
+with no Parameters boots FOS. Add the Parameters that you want before you
+choose **(none)**.
+
+### When the entry is hidden
+
+FOG hides a WinPE entry from the boot menu when:
+
+- The media is **Incomplete**, or the set no longer exists.
+- The client is ARM (arm64). `wimboot` is an x86 program.
+
+A hidden entry makes no error. See
+[[kb/troubleshooting/winpe-entry-not-in-boot-menu|The WinPE Entry Is Not in the Boot Menu]].
+The form says the same: `An entry whose media is not Ready is not shown in the boot menu. WinPE boots on x86 clients only.`
+
+>[!note] Not verified
+>FOG ships the x86_64 build of `wimboot`. The menu hides the entry only for ARM.
+>FOG does not test 32-bit UEFI clients. Test one before you rely on it.
+
+### Export, import and the Recycle Bin
+
+- The iPXE menu export leaves out the media of an entry. The set and its files
+  stay on this server. An entry that you import has no media. Choose the media
+  on its edit page.
+- **Clone** copies the media choice with the entry.
+- The Recycle Bin does not restore an entry whose media was deleted. It shows
+  `Not restored: the WinPE media of <name> no longer exists.`
+- A set that an entry uses cannot be deleted, so deleting a set never leaves an
+  entry that falls back to FOS.
+
+## Customizing startnet.cmd
+
+Windows PE runs `startnet.cmd` when it starts. It is inside the `boot.wim`, at
+`Windows\System32\startnet.cmd`. FOG does not change or read it. Customizing
+it is a Windows task, outside FOG. Use it to map a share and start a script or
+`setup.exe`.
+
+Do this on a Windows machine with the Windows ADK, in an elevated Command
+Prompt:
+
+```
+mkdir C:\mount
+dism /Get-WimInfo /WimFile:C:\winpe\boot.wim
+dism /Mount-Image /ImageFile:C:\winpe\boot.wim /Index:1 /MountDir:C:\mount
+notepad C:\mount\Windows\System32\startnet.cmd
+dism /Unmount-Image /MountDir:C:\mount /Commit
+```
+
+Mount the index that your BCD store boots. Use `/Discard` in place of
+`/Commit` to throw the changes away. Then upload the new `boot.wim` on the
+edit page of the set.
+
+A short `startnet.cmd`. Start with `wpeinit`, because it starts the network:
+
+```
+wpeinit
+net use Z: \\fileserver\install
+Z:\setup.exe
+```
+
+To run your own script from the share, replace the last line with
+`call Z:\run.cmd`.
+
+Rules for the file:
+
+- Keep `wpeinit` on the first line. Without it, the network does not start.
+- The share must allow the access that you give it. `net use` with no user
+  tries the current WinPE session. A password in `startnet.cmd` can be read by
+  anyone who downloads the `boot.wim`, so use a share that needs none, or ask
+  for the password at the console.
+- The WinPE client needs a network driver for its NIC. Add one to the image
+  with `dism /Add-Driver` if `wpeinit` finds no network.
+- Setup's install files are on your share. FOG does not serve them.
+
+## Booting other things without this feature
+
+A custom iPXE menu entry can boot any kernel and initrd that iPXE can load. You
+do not need a WinPE media for that. Add an entry on **iPXE Menu**, and put
+iPXE commands in **Parameters**:
+
+```
+kernel ${boot-url}/os/vmlinuz initrd=initrd.img console=tty0
+initrd ${boot-url}/os/initrd.img
+boot
+```
+
+`kernel` loads the kernel, `initrd` loads the initial RAM disk and `boot`
+starts them. Use `${boot-url}` for files on the FOG server. It keeps the
+protocol of the menu (HTTP or HTTPS). For a file on another server, write its
+full `http://` or `https://` address. The kernel's own arguments, such as
+`initrd=initrd.img`, depend on that kernel.
+
+To boot an ISO, iPXE has `sanboot`:
+
+```
+sanboot http://yourwebserver/images/tools.iso
+```
+
+How well an ISO boots depends on the ISO and the firmware. `memdisk` works only
+on BIOS clients. For a Windows ISO, use WinPE boot media. See
+[[kb/customization/ipxe|Customizing FOG iPXE Settings]] for the rest of the
+entry options, and [[kb/customization/ipxe-menu-variables|iPXE Menu Variables]]
+for the values that FOG sets before the menu.
+
+>[!note] Not verified
+>The `kernel`, `initrd`, `boot` and `sanboot` lines are standard iPXE. They are
+>examples. FOG does not test them with each payload.
+
+## Security
+
+- **Plain HTTP is not safe for boot files.** Over HTTP, the files cross the
+  network unsigned and unencrypted, like the FOS kernels. Anyone on the network
+  path can change a file that iPXE fetches, and a changed `boot.wim` runs on
+  the client. Secure Boot does not close this gap. The firmware checks the
+  boot manager, not scripts such as `startnet.cmd` inside the image. Use HTTPS
+  boot where you can. See
+  [[kb/how-tos/lets-encrypt-setup|Set up Let's Encrypt on a FOG server]] and
+  [[certificates|The Certificates Page]].
+- **No login.** The files are served without a login. Put no secret in them.
+- **Who can write them.** A user with `winpe.create` or `winpe.edit` can
+  change what clients boot. So can an administrator of the server or of a
+  storage node, who hold the storage account's password. This is the same trust
+  as the FOS boot files.
+- **Secure Boot.** The installer countersigns `wimboot` with the server's
+  signing key, like the FOS kernels, when Secure Boot signing is on. A client
+  that has the server's key enrolled for the FOS kernels loads `wimboot` the
+  same way. Without signing, a Secure Boot client refuses `wimboot`. See
+  [[1.6/kb/how-tos/secure-boot-signing|Secure Boot - signing FOS with your own key (1.6)]].
+- **Old Windows media and the dbx.** Windows PE has its own boot manager
+  inside the image, and the firmware checks it against Microsoft's keys. A
+  client whose `dbx` list revokes old Windows boot managers can refuse media
+  that was built from an old Windows version. Build the media from a current
+  ADK or Windows ISO.
+
+>[!note] Not verified
+>The Secure Boot enrollment sentence follows from FOG signing `wimboot` with
+>the same key as the kernels. A lab test on your own hardware is the proof.
+
+## Site nodes
+
+A site storage node can serve the three files to clients of its network. See
+[[management/web/network#WinPE media from site nodes|WinPE media from site nodes]].
