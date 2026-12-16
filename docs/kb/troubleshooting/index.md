@@ -24,6 +24,7 @@ or github issues to report the problem and get help.
 - [[storage-node-certificate-name-refused|Storage Node Certificate Refused — Name Outside the Web CA]]
 - [[ipxe-menu-needs-https-boot|iPXE Menu Says "This menu item needs HTTPS boot"]] — FOG 1.6 and later
 - [[fos-refuses-scripts-storage-node-boot|FOS Refuses Its Scripts When a Host Boots From a Storage Node]] — fixed on dev-branch
+- [[storage-node-https-unable-to-verify-first-certificate|Storage Node HTTPS Fails — Unable to Verify the First Certificate]] — fixed on dev-branch
 - [[ipxe-password-with-plus|iPXE Menu Refuses a Password That Contains "+"]]
 - [[replication-refused|Replication Refused — Not Syncing Snapin or Image]]
 - [[replication-files-not-confirmed|Replication Log Says Files Are Not Yet Confirmed]] — FOG 1.6 and later
