@@ -186,7 +186,13 @@ have a client. A client of a user who stops being API-only stops working.
 4.  Enter a **Name** that says what the client is for.
 5.  Choose the **Access**. The choices are below this procedure.
 6.  Click **Create Client**.
-7.  Copy the **Client ID** and the **Client secret**.
+7.  Copy the **Token URL**, the **Client ID** and the **Client secret**. The
+    script sends the ID and the secret to the token URL to get a token.
+
+>[!info] FOG 1.8.0 and later
+>An older FOG server shows only the **Client ID** and the **Client secret**
+>after you create the client. The token URL is in the first sentence of the
+>**OAuth Clients** card. It is `{webroot}/api/v1/oauth/token`.
 
 >[!info] FOG 1.7.3 and later
 >In FOG 1.7.2, the form has one list of permission names and no Access choice.
