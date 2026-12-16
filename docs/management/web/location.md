@@ -1,0 +1,97 @@
+---
+title: Location Plugin
+aliases:
+    - Location
+    - Location Plugin
+    - Move from Location to scopes
+description: The Location plugin is deprecated in FOG 1.8. Network scopes send each client to its own site by address. This page tells you what moved, what Location still does, and how to move from Location to scopes.
+context_id: location-plugin
+tags:
+    - management
+    - web-management
+    - web-ui
+    - plugins
+    - network
+    - storage
+---
+
+# Location Plugin
+
+>[!warning] Deprecated in FOG 1.8
+>Network scopes now do the job of the Location plugin, by the client's address. The plugin still works in 1.8. A later release decides when to remove it.
+
+## Overview
+
+The Location plugin sends a host to the storage node of its site. You put each host in a location by hand, and the location names a storage group or a storage node.
+
+In FOG 1.8, a [[management/web/network#DHCP Scopes|network scope]] does the same job by address. A client whose address is in a scope uses the site storage nodes of that scope. You do not set anything on the host.
+
+## What moved to network scopes
+
+Set each of these on **Network** > **DHCP Scopes**, on the scope of the site:
+
+| Location did | A scope does it with | Docs |
+|---|---|---|
+| Deploy an image from the site's node | The scope's site storage nodes (FOG 1.7 and later) | [[management/web/network#Storage nodes for a scope\|Storage nodes for a scope]] |
+| Multicast from the site's node | A child session on the site node (FOG 1.8) | [[1.6/management/web/multicast\|Multicast]] |
+| Kernel and init from the site's node (**Kernels/Inits from location**) | **Serve boot files from site nodes** (FOG 1.8) | [[management/web/network#Boot files from site nodes\|Boot files from site nodes]] |
+| Snapins from the site's node | The scope's site storage nodes (FOG 1.8) | [[management/web/network#Snapins from site nodes\|Snapins from site nodes]] |
+
+A scope does not need FOG to run DHCP for the site. A [[management/web/network#Site-only scopes|site-only scope]] only names the subnet and its nodes.
+
+## What Location still does
+
+**A host whose site is not its address.** A scope knows only the client's address. To pin a host to a site that its address does not show, keep the host in a location. A host in a location uses the location, even when its address is in a scope.
+
+So keep a host in a location only when you need that pin. Remove every other host from its location, and the scope decides for it. The migration helper does this for you. See [[#What Move hosts does]].
+
+These Location features have no scope equivalent:
+
+| Feature | What happens without Location |
+|---|---|
+| The pin of a host to a site | Keep the host in a location. |
+| **Storage Node Protocol** on a location | A scope follows the scheme of the boot. See [[management/web/network#HTTPS\|HTTPS]]. |
+| A location that names only a storage group, and uses whichever node of the group is least loaded | A scope names its nodes. The migration helper copies the group's enabled nodes when it creates the scope. A node that you add to the group later is not in the scope until you add it. |
+| A capture to the master node of the location's group | A capture goes to the master node of the image's storage group. |
+| The Location report | No scope report lists the hosts by site. |
+
+## VPN clients
+
+A VPN gives its clients addresses from a pool. Add a site-only scope over that pool, with the storage nodes of the main site as its site nodes. Agents on the VPN then use the main site's nodes. You do not need the Location plugin for this.
+
+A client does not image over a VPN, because PXE needs the client's own network segment.
+
+## Move from Location to scopes
+
+The plugin proposes one site-only scope for each network of each location. You choose which proposals to create.
+
+1. Go to **Location Management**.
+2. Click **Propose scopes from locations**. This button shows only if you have the permission to change settings (`settings.edit`), which is the same permission that **Network** > **DHCP Scopes** needs.
+3. Read the proposals. Each row is one location and one network:
+    - **Network** comes from the addresses that the location's hosts last checked in from. FOG proposes the `/24` of each IPv4 address and the `/64` of each IPv6 address.
+    - **Hosts** is the number of the location's hosts in that network. A host that never checked in has no address, and FOG proposes nothing for it.
+    - **Site nodes** is the storage node of the location. A location with only a storage group proposes every enabled node of that group.
+    - **Boot files from site nodes** is **Yes** when the location has **Kernels/Inits from location** on. The new scope then has **Serve boot files from site nodes** on.
+    - A row that overlaps a scope you already have shows the reason, and you cannot select it.
+4. Change the **Prefix** or the **Name** of a row if you need to. For example, use `/22` for a site that has four `/24` networks, and do not select the other three rows.
+5. Leave **Move hosts** checked, or clear it for a row whose hosts must stay in the location. See [[#What Move hosts does]].
+6. Check **Create** on each row to create.
+7. Click **Create selected scopes**.
+
+FOG creates each scope as a site-only scope. The message says how many scopes it created and how many hosts it took out of their location.
+
+After you create the scopes, check them on **Network** > **DHCP Scopes**.
+
+### What Move hosts does
+
+A host in a location ignores every scope. So a new scope does nothing for a host until the host leaves its location.
+
+With **Move hosts** checked, FOG takes some hosts out of the location after it creates the scope. It takes each host of that location whose last address is inside the new scope's network. The scope then decides for those hosts.
+
+For example, the location `Annex` has three hosts: `10.1.1.20`, `10.1.1.21` and `10.7.7.7`. You create the scope `10.1.1.0/24` with **Move hosts** checked. The first two hosts leave `Annex`. The host at `10.7.7.7` is at another site, so it stays in `Annex`, which pins it to the `Annex` node.
+
+The helper also proposes a row for `10.7.7.0/24`, because a host of `Annex` checked in from there. Do not create that row for a roaming host. If you create it with **Move hosts** checked, the host leaves `Annex` and loses its pin.
+
+FOG takes hosts out only when the scope was created. A row that fails changes no host.
+
+Two locations can have hosts on one network. Then only the first location's row can create the scope, and the other row overlaps it. The hosts of the other location stay in that location, so the location still decides for them. If the scope should decide, take those hosts out on that location's **Hosts** tab. To put a host back, add it to the location again on the location's **Hosts** tab.
