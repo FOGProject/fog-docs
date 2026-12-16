@@ -35,3 +35,6 @@ pages that describe what is new in 1.8. Each page below has an "Applies to FOG
 - [[1.6/management/web/storage-node#The report key of a node|Storage node report key]]:
   a storage node signs its image archive and restore results with its own key,
   and the main server makes the change
+- [[1.6/management/web/storage-node#Storage node database access (1.8)|Storage node database access]]:
+  a storage node writes nothing to the database and reads only masked views.
+  Update the FOG server first
