@@ -62,6 +62,20 @@ The summary matches such a run by its recorded image name.
 >An image renamed before the update keeps a gap. A run that recorded the old
 >name, and whose task is gone, cannot be linked to the image.
 
+### Newest copy
+
+FOG 1.8 and later. On the image's **Storage Groups** tab, a **Newest copy**
+badge under the primary group selector names the group that holds the newest
+copy of the image, when that group is not the primary group. The image's info
+card shows the same group as **Newest copy**. This happens after a host at a site captures the image
+to its site's master node. That group sends the image to the primary group's
+master. When the primary group holds the same copy, the badge goes away, and
+the primary group sends the image to the other groups as before. See
+[[management/web/network#Where a capture goes|Where a capture goes]].
+
+While the badge shows, the primary group stays the default for deploys. The
+**Storage Sync** page shows the same group in its **Newest Copy** column.
+
 
 ## Creating Image objects
 
