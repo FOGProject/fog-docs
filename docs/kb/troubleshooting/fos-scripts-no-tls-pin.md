@@ -52,12 +52,29 @@ them only over a connection that it can check:
 Other FOS requests continue without a check when neither holds. The script
 fetch does not. It stops, and it sends no request.
 
-The FOG server sends `fogpin=` whenever `web=` names the FOG server itself, so
-a default install is not affected. A reverse proxy, or a separate web host
+The FOG server sends `fogpin=` whenever `web=` names the FOG server itself. A
+reverse proxy, or a separate web host
 with a private certificate authority, is affected. Then `web=` names a host
 whose key the FOG server does not pin, and the init does not trust the
 certificate. The second line above means the key of that host changed, or
 something other than the FOG server answers.
+
+### The boot menu is fetched over http (FOG 1.7.2 and earlier)
+
+On FOG 1.7.2 and earlier, the FOG server sends `fogpin=` only when the host
+fetches the boot menu over https. The installer default for a server that is
+addressed by IP address, with its own certificate authority, is http for
+network boot and https for the web UI. Then the kernel line carries
+`web=http://<fog server>/fog/` and no `fogpin=`. FOS follows the redirect to
+https, cannot verify the certificate, and refuses. The first line above then
+names an `http://` URL.
+
+From the fix for [fogproject#2935](https://github.com/FOGProject/fogproject/issues/2935),
+the FOG server sends `web=https://<fog server>/fog/` and its own `fogpin=` in
+this case too. The fix is on `dev-branch` now, and in stable with the next
+release. To get it now, update the FOG server to `dev-branch`. When the host
+boots from a storage node, see
+[[kb/troubleshooting/fos-refuses-scripts-storage-node-boot|FOS Refuses Its Scripts When a Host Boots From a Storage Node]].
 
 ## Fix
 
