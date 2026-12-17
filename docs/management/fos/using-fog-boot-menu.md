@@ -24,3 +24,22 @@ line, so it is available on either version.
 >[!info] Which version am I on?
 >Check **FOG Configuration → FOG Settings → General → FOG_VERSION** in the
 >web UI, or the version string printed at the top of `installfog.sh`.
+
+
+## Secure Boot during registration in FOG 1.9
+
+When both the FOG server and FOS support the feature, the administrator can
+enable **FOG_REGISTRATION_SB_SETUP** under **FOG Boot Settings**. After
+successful Full Registration, Quick Registration, or a Quick Registration
+Profile, FOS can enroll Secure Boot keys when the machine is in UEFI Setup
+Mode. A technician enters Setup Mode in the firmware first. Keep the
+BitLocker recovery key handy and check any OEM trust requirements before
+using this option.
+
+FOS verifies the platform key by reading it back. If it attempted a firmware
+write, the client reboots before any deployment. The host record can show
+`registration` as the source of the reported key installation. Verify Secure
+Boot and the boot chain after the restart. The explicit `sbenroll=true` boot
+argument retains its separate behavior, including the possibility of a MOK
+prompt in User Mode. See
+[[kb/how-tos/secure-boot-setup-mode-enrollment#enroll-during-registration-in-fog-19|Setup Mode enrollment during registration]].

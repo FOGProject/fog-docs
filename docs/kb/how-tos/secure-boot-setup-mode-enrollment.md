@@ -113,6 +113,44 @@ firmware computes it during POST.
 >of the enrollment task. Secure Boot must be off, or the platform in Setup Mode,
 >for the machine to get far enough to enroll.
 
+## Enroll during registration in FOG 1.9
+
+With a FOG 1.9 server and FOS that both support this feature, open
+**FOG Configuration → FOG Settings → FOG Boot Settings** and enable
+**FOG_REGISTRATION_SB_SETUP**. It is off by default. Configure Secure Boot
+signing and publish the server's enrollment files before enabling it.
+
+On the client, save the BitLocker recovery key where you can reach it without
+the client. Follow the manufacturer's instructions to enter UEFI Setup Mode
+manually. This action and enrollment can trigger BitLocker recovery. Route C
+replaces `db`, `KEK` and `PK`, so OEM entries and trust for vendor utilities or
+other operating systems may be lost. Check those requirements before
+proceeding.
+
+Boot the client into Full Registration, Quick Registration, or a Quick
+Registration Profile. After registration is accepted and FOS sends inventory,
+the setting permits the native write only if firmware reports `SetupMode=1`.
+Disabling Secure Boot while leaving a platform key installed keeps the machine
+in User Mode. In User Mode this setting skips enrollment without staging MOK.
+If `sbenroll=true` is also present, the explicit kernel argument takes
+precedence and retains its behavior, including possible MOK staging in User
+Mode.
+
+**Secure Boot keys enrolled** means FOS read back the expected platform key.
+The host's **Enrolled Via** field shows `registration` when FOG records that
+client report. If reporting fails, FOS reports the local result separately.
+A firmware write attempt defers same-boot deployment to the existing reboot
+flow. After restart, check `SetupMode=0` and `SecureBoot=1` and verify that the
+client boots the expected trusted chain. Enable Secure Boot in firmware if the
+platform requires it.
+
+The file hashes check that the downloads match the registration response.
+Use a trusted boot and provisioning network. When carried over HTTP, the
+response and its hashes rely on the same network trust as the downloads.
+Independent FOG servers can share an existing public trust anchor using
+`--secureboot-ca-cert` and keep separate signing keys. Each server needs its
+own complete local set of signed boot files and enrollment files.
+
 ## Requirements
 
 - **FOS release `20260804` or newer.** Earlier inits have no `fog.enrollsb`.
