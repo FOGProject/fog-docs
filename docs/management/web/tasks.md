@@ -488,7 +488,7 @@ Only a host that has a Firmware Update task or a Secure Boot dbx Update task in 
 
 #### Firmware files from storage nodes
 
->[!info] Applies to FOG 1.7.3 and later
+>[!info] Applies to FOG 1.8.0 and later
 
 A storage node can serve the firmware CAB files to the hosts of its site. The host then downloads each CAB from the node, not from the FOG server. This saves bandwidth on the WAN link to the FOG server.
 
@@ -531,7 +531,7 @@ FOS prints one of these lines in the task output:
 
 If the node cannot reach the LVFS, every file fails once on the node, then comes from the FOG server. The log of the node shows each failed download.
 
-This feature needs FOG 1.7.3 or later on the server, and a FOS release that includes it (FOGProject/fos#277). An older FOS ignores the node fields and downloads from the FOG server, with no error.
+This feature needs FOG 1.8.0 or later on the server, and a FOS release that includes it (FOGProject/fos#277). An older FOS ignores the node fields and downloads from the FOG server, with no error.
 
 #### How FOG checks trust
 

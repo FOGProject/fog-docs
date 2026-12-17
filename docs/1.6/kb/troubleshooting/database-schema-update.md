@@ -313,7 +313,7 @@ to go back to the stable line.
 
 ### "Another schema update is running on this database. Wait for it to finish."
 
->[!info] Applies to FOG 1.7.3 and later
+>[!info] Applies to FOG 1.8.0 and later
 
 Only one schema update runs at a time. A second update that starts while the
 first is still running, for example the installer and a browser at the same
@@ -326,7 +326,7 @@ works.
 
 ### "This database ran schema steps this version does not know"
 
->[!info] Applies to FOG 1.7.3 and later
+>[!info] Applies to FOG 1.8.0 and later
 
 The full message names the steps, for example: "This database ran schema
 steps this version does not know: gh2651-hardware-models. Update FOG on this

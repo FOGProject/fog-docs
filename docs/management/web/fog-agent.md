@@ -437,7 +437,7 @@ snapin needs one OS.
 
 ### Download a snapin from a storage node
 
->[!info] Applies to FOG 1.7.3 and FOG Agent v0.1.49 and later
+>[!info] Applies to FOG 1.8.0 and FOG Agent v0.1.49 and later
 
 The agent can download a snapin from a storage node in the host's site. It
 uses HTTPS. By default, it downloads from the main server.
@@ -454,7 +454,7 @@ chain to a CA.
 
 All of these must be true before the agent uses a node:
 
-- The FOG server is 1.7.3 or later.
+- The FOG server is 1.8.0 or later.
 - The agent is v0.1.49 or later.
 - The storage node has **Serve images over HTTPS** on, and it has a **TLS
   Pin**. These are the node settings that FOS uses to pull images over HTTPS.
@@ -472,7 +472,7 @@ This feature has no new setting. The server makes a secret setting,
 
 A default single-server install changes nothing. No node qualifies, so the
 agent downloads from the main server as before. An older agent ignores the
-node and downloads from the main server. A FOG server older than 1.7.3 never
+node and downloads from the main server. A FOG server older than 1.8.0 never
 names a node, so a new agent downloads from the main server.
 
 ## Power

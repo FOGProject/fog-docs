@@ -30,7 +30,7 @@ deleted every cached installer, because no entry needed them.
 
 ## Fixed in
 
-FOG 1.7.3. The fix is on `dev-branch` now. A failed read now stops the sync
+FOG 1.8.0. A failed read now stops the sync
 and deletes nothing. No schema update and no FOG Agent update are needed.
 
 ## Workaround for older versions

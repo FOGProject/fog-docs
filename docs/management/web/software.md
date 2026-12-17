@@ -223,7 +223,7 @@ needs to read the WinGet index.
 
 ##### Serving the cache from storage nodes
 
->[!info] Applies to FOG 1.7.3 and later
+>[!info] Applies to FOG 1.8.0 and later
 
 A storage node can serve the cached installers to the hosts of its site. The
 hosts then download from the node, not from the FOG server. This saves

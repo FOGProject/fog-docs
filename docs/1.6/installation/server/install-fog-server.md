@@ -233,7 +233,7 @@ The channels map to branches like this:
 > `working-1.6` are retired.
 
 > [!warning] Switching channels
-> Applies to FOG 1.7.3 and later. Each line adds its own database schema
+> Applies to FOG 1.8.0 and later. Each line adds its own database schema
 > steps: `beta` has steps that `patches` does not have yet, and `patches` has
 > steps that `stable` does not have yet. If this server ran a step on one
 > line, an update to a line without that step stops with "schema step ... is

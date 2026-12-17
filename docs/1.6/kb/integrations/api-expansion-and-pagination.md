@@ -275,7 +275,7 @@ first, then encode the whole filter. For the name `a&b`, the filter is
 the same encoding. A `%`, `+` or `*` in a value is still a wildcard after it
 is decoded.
 
->[!info] FOG 1.7.3 and later
+>[!info] FOG 1.8.0 and later
 >In FOG 1.7.2 and earlier, the server decoded `?filter=` one more time. A
 >value with `&` or `=` failed with 400 "Unknown filter field(s)", and a value
 >with `%XX` matched a different value. A plain value works the same in every

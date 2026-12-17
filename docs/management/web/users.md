@@ -194,7 +194,7 @@ have a client. A client of a user who stops being API-only stops working.
 >after you create the client. The token URL is in the first sentence of the
 >**OAuth Clients** card. It is `{webroot}/api/v1/oauth/token`.
 
->[!info] FOG 1.7.3 and later
+>[!info] FOG 1.8.0 and later
 >In FOG 1.7.2, the form has one list of permission names and no Access choice.
 >You pick each scope by name.
 
