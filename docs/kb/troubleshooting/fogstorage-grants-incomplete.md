@@ -17,8 +17,82 @@ tags:
 
 >[!info] Applies to FOG 1.7.0 and later
 >FOG 1.7.0 added the `syncStates` grant and the check that prints this message.
+>FOG 1.8 changed what the message asks for. Read the section for your release.
 
-## Symptom
+## FOG 1.8 and later
+
+### Symptom
+
+An update of the main FOG server finishes, but the installer prints:
+
+```text
+ * Granting access to fogstorage database user.................Incomplete
+   * Storage nodes cannot read the database until the database root user runs:
+     CREATE DATABASE IF NOT EXISTS fog_node;
+     GRANT ALL ON fog_node.* TO 'fogmaster'@'<its host>';
+     GRANT SELECT ON fog_node.* TO 'fogstorage'@'%';
+    * FOG 1.8 storage nodes write nothing to the database; they report each
+   result to the main server, so the storage account keeps SELECT only.
+     The database root user runs:
+     REVOKE INSERT, UPDATE ON `fog`.`hosts` FROM 'fogstorage'@'%' ;
+     ...
+```
+
+A release with the fix (fogproject `dev-branch` now, stable with the next
+release) prints the master account by name, such as `'fogmaster'@'localhost'`,
+and says that storage nodes read all of the database until the grants run.
+
+### What this means
+
+Nothing stops working. From FOG 1.8, a storage node reads `fog_node`: views
+of the main database with the secret columns removed (fogproject#2998). Until
+`fog_node` holds those views, a node falls back to the whole main database,
+secrets included. The storage account also keeps the write rights that earlier
+releases gave it.
+
+>[!warning] The installer does not apply this by itself on most upgraded servers
+>Building `fog_node` and changing the storage account's rights needs the
+>database **root** account. The installer does not store the root password, and
+>an update does not stop to ask for it. On a server whose database root account
+>has a password (most installs upgraded from 1.5.8 or later), every update
+>prints `Incomplete` and the storage nodes keep reading the whole database. The
+>lockdown applies only after an administrator runs the steps below.
+
+### Fix
+
+1. Sign in to the database as root. [[kb/troubleshooting/fogstorage-grants-incomplete#Fix for FOG 1.7|Fix for FOG 1.7]]
+   says how, also when you do not have the root password.
+2. Run the printed `CREATE DATABASE` and `GRANT` lines. Use your own master
+   account where the output shows `<its host>`. On the main server it is
+   usually `'fogmaster'@'localhost'`.
+3. Run the printed `REVOKE` lines.
+4. Run the installer again. Its schema deploy builds the views in `fog_node`.
+   A release before the fix builds them only when a schema step runs.
+5. The second run prints one more line, `REVOKE SELECT ON fog.* FROM
+   'fogstorage'@'%'`, if root still needs a password. Run it as root.
+6. Run the installer a third time. It prints `Skipped` when the account holds
+   SELECT on `fog_node` only.
+
+To check the result, run this as root:
+
+```sql
+SHOW GRANTS FOR 'fogstorage'@'%';
+```
+
+The account must hold `USAGE ON *.*` and `SELECT ON fog_node.*`, and nothing
+else.
+
+Older installs also granted write rights on `imagingLog`, a table that FOG
+1.6 removed. A release before the fix does not list a REVOKE for it. If
+`SHOW GRANTS` still lists `imagingLog`, run:
+
+```sql
+REVOKE INSERT, UPDATE ON `fog`.`imagingLog` FROM 'fogstorage'@'%';
+```
+
+## FOG 1.7
+
+### Symptom
 
 An update of the main FOG server finishes, but the installer prints:
 
@@ -62,7 +136,7 @@ Until the grants are in place, storage nodes cannot record Image Verify
 results, and the [[storage-sync|Storage Sync Overview]] shows **Not checked
 yet** for the nodes of a group whose master is a storage node.
 
-## Cause
+### Cause
 
 Storage nodes sign in to the main database as the `fogstorage` account. FOG
 gives that account INSERT and UPDATE on a short list of tables, and a few
@@ -78,7 +152,7 @@ Root usually needs a password because an earlier install set one. When the
 installer finds a blank database root password, it asks for a new one, or it
 generates one and prints it once. It never stores that password.
 
-## Fix
+### Fix for FOG 1.7
 
 Run the printed GRANT lines as the database root user, then run the installer
 again. The installer checks the grants and prints `Skipped` when they are all
