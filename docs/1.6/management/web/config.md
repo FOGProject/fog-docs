@@ -18,7 +18,7 @@ tags:
 
 much more content is needed here
 
->[!info] Applies to FOG 1.8.1 and later
+>[!info] Applies to FOG 1.8.1 and later, and to `dev-branch` now
 >**FOG Configuration** holds **Home** (the FOG servers and their versions),
 >**Certificates**, **MAC Address List**, **FOG Settings** and **Database Backup
 >& Restore**. In FOG 1.8.0 and earlier, it also held the pages in the table
