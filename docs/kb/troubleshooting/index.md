@@ -49,13 +49,13 @@ or github issues to report the problem and get help.
 - [[bios-ipxe-gets-default-ipxe-params-not-found|Legacy BIOS iPXE Client Fails with "params: command not found"]] — fixed in FOG 1.7.0
 - [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]] — FOG 1.6 and later
 - [[database-schema-update|Database Schema Updates]] — differs between FOG 1.5 and 1.6
-- [[schema-update-shows-completed-after-an-error|Schema Update Page Shows Completed After an Error]] — fixed in FOG 1.7.3
+- [[schema-update-shows-completed-after-an-error|Schema Update Page Shows Completed After an Error]] — fixed in FOG 1.8.0
 - [[primary-mac-address-issues|Primary Mac Address Issues]] — differs between FOG 1.5 and 1.6
 - [[concurrent-edits-lost|Concurrent Edits Silently Lost]]
 - [[import-storage-group-not-found|Imported Snapin Is Not Replicated — Storage Group Not Found]]
 - [[software-installs-and-uninstalls-repeatedly|Software Installs and Uninstalls on Every Check]] — FOG 1.6 and later
 - [[winget-cached-install-fails-0x8a150004|Cached WinGet Install Fails with 0x8A150004]] — fixed in FOG 1.7.0
-- [[winget-cache-empties-after-database-read-error|WinGet Cache Empties After a Database Read Error]] — fixed in FOG 1.7.3
+- [[winget-cache-empties-after-database-read-error|WinGet Cache Empties After a Database Read Error]] — fixed in FOG 1.8.0
 - [[failed-install-leaves-no-status-row|A Failed Install Leaves No Status Row]] — fixed in FOG 1.7.0
 - [[cron-schedule-runs-at-the-wrong-time|Cron Schedule Runs at the Wrong Time]] — FOG 1.6 and later
 - [[secure-boot-dhcp-ipv6-router-advertisement|Secure Boot Client Stops on the Wrong NIC or Waits for DHCP]] — FOG 1.6 and later
@@ -99,7 +99,7 @@ or github issues to report the problem and get help.
 - [[group-task-no-image|Group Task Fails With "No hosts are assigned an image"]] — fixed in FOG 1.7.2
 - [[ad-tab-save-blanks-product-key|Saving a Host's Active Directory Tab Blanks Its Windows Product Key]] — fixed in FOG 1.7.2
 - [[ad-tab-save-clears-or-changes-ou|Saving a Host's Active Directory Tab Clears or Changes Its OU]] — fixed in FOG 1.7.2
-- [[ad-tab-update-freezes-with-directory-groups|Host Active Directory Tab Freezes on Update With the Directory Groups Plugin]] — fixed in FOG 1.7.3
+- [[ad-tab-update-freezes-with-directory-groups|Host Active Directory Tab Freezes on Update With the Directory Groups Plugin]] — fixed in FOG 1.8.0
 - [[printer-second-save-reverts-field|A Printer's Second Save Reverts the Port, IP or Driver File]] — fixed in FOG 1.7.2
 - [[site-catch-all-box-does-not-stay-ticked|The Catch-All Site Box Does Not Stay Ticked]] — fixed in FOG 1.7.2
 - [[wrong-final-block-length-error|A Page or Client Request Shows "wrong final block length"]] — fixed in FOG 1.7.2

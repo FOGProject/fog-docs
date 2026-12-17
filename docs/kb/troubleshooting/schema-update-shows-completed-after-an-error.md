@@ -34,7 +34,7 @@ correct. The completed panel is not.
 
 ## Fixed in
 
-FOG 1.7.3. The fix is on `dev-branch` now (FOGProject/fogproject#2979). The
+FOG 1.8.0 (FOGProject/fogproject#2979). The
 page now shows the completed panel only after a successful update.
 
 ## Workaround for older versions
@@ -55,6 +55,6 @@ The schema is fine, and nothing failed. The server answered "Update not
 required" with HTTP 204. A 204 carries no message, so the page reported an
 unreadable answer.
 
-Fixed in FOG 1.7.3. The fix is on `dev-branch` now
+Fixed in FOG 1.8.0
 (FOGProject/fogproject#2983). The page now shows **Update Not Required**. No
 workaround is needed: ignore the toast.

@@ -127,7 +127,7 @@ document, see [[api-openapi-reference|the API reference]].
 |---|---|
 | `POST /agent/v1/enroll` | Server-authenticated TLS only; the agent has no certificate yet. Idempotent: the agent repeats the identical request until it gets `issued` or `denied` |
 | `POST /agent/v1/poll` | The heartbeat. Carries the agent version, the machine's name (`hostname`), the desired-state revision it applied, and any facts or sessions that changed. The answer carries the poll interval, and the full desired state only when the revision the agent applied is not current |
-| `GET /agent/v1/payload/{capability}/{id}` | Fetches a payload over the authenticated session: a snapin, checked against the SHA-512 the desired state declared, or the server's copy of an agent release (`update`), checked against the SHA-256 in the signed manifest. From FOG 1.7.3 and agent v0.1.49, a snapin can come from a storage node first; this route is the fallback (see [[management/web/fog-agent#Download a snapin from a storage node\|Download a snapin from a storage node]]) |
+| `GET /agent/v1/payload/{capability}/{id}` | Fetches a payload over the authenticated session: a snapin, checked against the SHA-512 the desired state declared, or the server's copy of an agent release (`update`), checked against the SHA-256 in the signed manifest. From FOG 1.8.0 and agent v0.1.49, a snapin can come from a storage node first; this route is the fallback (see [[management/web/fog-agent#Download a snapin from a storage node\|Download a snapin from a storage node]]) |
 | `POST /agent/v1/result` | What the agent did with one capability at one revision. The server answers with the outcome, which is what the agent acts on |
 | `POST /agent/v1/renew` | A new certificate for the same key |
 

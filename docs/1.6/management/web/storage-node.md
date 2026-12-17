@@ -527,7 +527,7 @@ An older FOS never asks for HTTPS. It deploys over NFS with no error.
 [[https-deploy|HTTPS Image Deploy]] explains how a deploy fails closed, the
 way back to NFS and the limits.
 
-On FOG 1.7.3 and later, a node with this box checked can also serve firmware
+On FOG 1.8.0 and later, a node with this box checked can also serve firmware
 files to the hosts of its site. See
 [[management/web/tasks#Firmware files from storage nodes|Firmware files from storage nodes]].
 
@@ -545,7 +545,7 @@ out. See [[#The TLS pin of a node]] for how a node gets its pin.
 
 ### The TLS pin of a node
 
->[!info] Applies to FOG 1.7.3 and later
+>[!info] Applies to FOG 1.8.0 and later
 
 A storage-node install records the pin by itself. The node requests its web
 certificate from the FOG server, and the server records the pin. You do

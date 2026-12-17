@@ -71,8 +71,8 @@ names an `http://` URL.
 
 From the fix for [fogproject#2935](https://github.com/FOGProject/fogproject/issues/2935),
 the FOG server sends `web=https://<fog server>/fog/` and its own `fogpin=` in
-this case too. The fix is on `dev-branch` now, and in stable with the next
-release. To get it now, update the FOG server to `dev-branch`. When the host
+this case too. The fix is in FOG 1.8.0. To get it, update the FOG server
+to FOG 1.8.0 or later. When the host
 boots from a storage node, see
 [[kb/troubleshooting/fos-refuses-scripts-storage-node-boot|FOS Refuses Its Scripts When a Host Boots From a Storage Node]].
 

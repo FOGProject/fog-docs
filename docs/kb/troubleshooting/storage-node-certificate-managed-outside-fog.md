@@ -14,7 +14,7 @@ tags:
 
 # Storage Node Re-Install Says Its Web Certificate Is Managed Outside FOG
 
->[!info] Applies to FOG 1.6.0 through 1.7.2. Fixed on `dev-branch`; in stable with the next release.
+>[!info] Applies to FOG 1.6.0 through 1.7.2. Fixed in FOG 1.8.0.
 
 ## Symptom
 
@@ -39,7 +39,7 @@ yours and relinked the certificate paths.
 
 ## Fix
 
-Update the storage node to `dev-branch` (or to the next stable release) and
+Update the storage node to FOG 1.8.0 or later and
 run the installer on the node again. The check now also accepts a certificate
 that chains to the main server's chain, which the node keeps in
 `/etc/fog/pki/web/ca/.nodeChain.pem`.

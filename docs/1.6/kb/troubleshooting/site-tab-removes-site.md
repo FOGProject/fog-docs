@@ -35,7 +35,7 @@ browser tab), the check failed after the removal. The removal stayed.
 
 ## Fixed in
 
-FOG 1.7.2, through fogproject#2791. It is on `dev-branch` now.
+FOG 1.7.2, through fogproject#2791.
 
 The Site tab now checks the chosen site before it changes anything. The
 removal and the new membership save together, or not at all. A refused save

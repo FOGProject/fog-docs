@@ -40,7 +40,7 @@ so it stayed locked.
 
 ## Fixed in
 
-FOG 1.7.3. The fix is on `dev-branch` now
+FOG 1.8.0
 (FOGProject/fogproject#2973). The form check now reads an empty list as
 empty. If the form check fails for any other reason, the form and the
 **Update** button unlock again.

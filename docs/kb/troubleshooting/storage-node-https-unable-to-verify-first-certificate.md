@@ -14,7 +14,7 @@ tags:
 
 # Storage Node HTTPS Fails — Unable to Verify the First Certificate
 
->[!info] Applies to FOG 1.6.0 through 1.7.2. Fixed on `dev-branch`; in stable with the next release.
+>[!info] Applies to FOG 1.6.0 through 1.7.2. Fixed in FOG 1.8.0.
 
 ## Symptom
 
@@ -44,7 +44,7 @@ has 30 days or fewer left.
 
 ## Fix
 
-Update the storage node to `dev-branch` (or to the next stable release) and
+Update the storage node to FOG 1.8.0 or later and
 run the installer on the node again.
 
 ## Workaround
