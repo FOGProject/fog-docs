@@ -60,7 +60,7 @@ so a role that manages plugins does not thereby get to add one. See
 [[1.6/management/web/plugins#Installing a plugin from an archive|Plugins]].
 
 **System** works the same way. Its only action is **Export**, and it controls
-the whole-database dump on **FOG Configuration → Configuration Save**. That is
+the whole-database dump on **FOG Configuration → Database Backup & Restore** (**Configuration Save** in FOG 1.8.0 and earlier). That is
 every host, every user, every stored credential and every setting in one
 file, so it is a far larger authority than editing a setting is — and it
 is held separately from **FOG Settings → Edit** for exactly that reason.
@@ -84,7 +84,7 @@ and `GET /api/system/export` answers 403.
 >Applies to FOG 1.7 and later.
 
 `bootpin.reveal` lets a user show an active image boot PIN again, from
-**FOG Configuration → Boot PINs**. A full-access role has it. No other role
+**Imaging → Boot → Boot PINs**. A full-access role has it. No other role
 gets it by default. Each reveal is recorded in the audit log. See
 [[1.6/management/web/images#Show a PIN again|Show a PIN again]].
 

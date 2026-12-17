@@ -309,7 +309,7 @@ covers that case specifically.
 # Migrating the Secure Boot signing material
 
 Skip this entirely if you are not signing FOS kernels for UEFI Secure Boot —
-check whether the old server's **FOG Configuration → Secure Boot** page shows
+check whether the old server's Secure Boot page (**Imaging → Boot → Secure Boot**, or **FOG Configuration → Secure Boot** in FOG 1.8.0 and earlier) shows
 a certificate fingerprint, or whether `/opt/fog/pki/secureboot/` (post-PKI) or
 `/opt/fog/secureboot/` (pre-PKI) exists there.
 
@@ -560,7 +560,7 @@ Remaining manual steps:
     "Reconciling IP-dependent settings" below.
   - Update DHCP/DNS to point at this server — see "If FOG isn't doing DHCP".
   - If Secure Boot material was copied above, confirm the fingerprint on this
-    server's FOG Configuration -> Secure Boot page matches what the old
+    server's Secure Boot page matches what the old
     server showed. A pre-PKI flat MOK is the exception: it is expected to
     change, and every enrolled machine needs enrolling once more.
   - Test a PXE boot and a live capture/deploy before retiring ${OLD_HOST}.

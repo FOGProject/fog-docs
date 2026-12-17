@@ -100,7 +100,7 @@ rule each is what keeps "FOG's copy" and "yours" distinguishable.
 
 **Automatic**, including when you have renamed the file.
 
-`FOG_IPXE_BG_FILE` (Web UI → FOG Configuration → iPXE Menu Settings) names
+`FOG_IPXE_BG_FILE` (Web UI → FOG Configuration → FOG Settings; in FOG 1.8.0 and earlier, FOG Configuration → iPXE Menu Configuration) names
 the background image. FOG reads that setting's actual value, so a renamed
 file is protected — not just the stock `bg.png`.
 

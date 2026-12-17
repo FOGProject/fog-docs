@@ -15,7 +15,7 @@ tags:
 # IPv6 Client Cannot Mount Storage by Name — Network is unreachable
 
 >[!info] FOG 1.6 and later
->This affects FOS builds up to and including `EXP_20261125-194004`. The next FOS release fixes it. Get it with **FOG Configuration → Kernel Update**.
+>This affects FOS builds up to and including `EXP_20261125-194004`. The next FOS release fixes it. Get it with **Imaging → Boot → Kernels & Inits** (**FOG Configuration → Kernel Update** in FOG 1.8.0 and earlier).
 
 ## Symptom
 

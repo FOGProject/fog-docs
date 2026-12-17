@@ -41,7 +41,7 @@ FOG sends three events:
 
 ## Create a webhook
 
-1. Go to **FOG Configuration** > **Webhooks**.
+1. Go to **Administration** > **API** > **Webhooks**. In FOG 1.8.0 and earlier, go to **FOG Configuration** > **Webhooks**.
 2. Click **Create Webhook**.
 3. Enter the **URL** and an optional **Name**.
 4. Tick the **Events** to send. If none is ticked, every event is sent.

@@ -16,7 +16,7 @@ tags:
 # Client that booted over IPv6 cannot mount IPv4 storage — Network is unreachable
 
 >[!info] Fixed in FOS Latest from 2026-12-14 (EXP_20261213-155550)
->On **FOG Configuration > Kernel Update**, install the latest kernel and init.
+>On **Imaging > Boot > Kernels & Inits** (**FOG Configuration > Kernel Update** in FOG 1.8.0 and earlier), install the latest kernel and init.
 
 ## Symptom
 

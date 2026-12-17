@@ -375,7 +375,7 @@ An unattended PIN skips the confirm screen only. It keeps every other check:
 
 A multicast session PIN has no unattended mode. The audit entries
 `bootpin.issued` and `bootpin.used` add `unattended=1` for an unattended PIN.
-**FOG Configuration → Boot PINs** shows the mode of each PIN in the **Mode**
+**Imaging → Boot → Boot PINs** shows the mode of each PIN in the **Mode**
 column.
 
 ### Use the PIN at the boot menu
@@ -450,7 +450,7 @@ A PIN that is right but refused does not count as a wrong PIN. See
 You need the `bootpin.reveal` permission. A role with full access (`*`) has it.
 You can give it to other roles. See [[roles|Roles & Permissions]].
 
-1. Go to **FOG Configuration → Boot PINs**.
+1. Go to **Imaging → Boot → Boot PINs**. In FOG 1.8.0 and earlier, go to **FOG Configuration → Boot PINs**.
 2. Find the image PIN. Click **Reveal** in its **PIN** column.
 3. Read the PIN in the window.
 
@@ -487,7 +487,7 @@ Those PINs still work at the boot menu.
 
 ### Revoke a PIN
 
-Go to **FOG Configuration → Boot PINs**. Select the PINs. Click **Revoke
+Go to **Imaging → Boot → Boot PINs**. Select the PINs. Click **Revoke
 selected**, then confirm. See
 [[1.6/management/web/config#Boot PINs|Boot PINs]]. You can also revoke with the
 API. See [[1.6/kb/integrations/api#Boot PINs|Boot PINs in the API page]].

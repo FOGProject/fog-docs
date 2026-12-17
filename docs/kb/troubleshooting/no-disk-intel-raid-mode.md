@@ -21,7 +21,7 @@ A capture, deploy, or registration stops before it starts. The machine has
 an NVMe SSD, and the BIOS storage mode is **RAID On**.
 
 >[!info] Fixed in FOS kernels built after 2026-12-01
->On **FOG Configuration > Kernel Update**, install the latest kernel and init.
+>On **Imaging > Boot > Kernels & Inits** (**FOG Configuration > Kernel Update** in FOG 1.8.0 and earlier), install the latest kernel and init.
 
 ## Symptom
 

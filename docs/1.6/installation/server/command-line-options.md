@@ -698,7 +698,7 @@ both channels.
 
 >[!note] Applies to FOG 1.7.0 and later. Before that,
 >`updatefog.sh --channel stable --fos-channel latest` updates without
->the option and says so. Use the **Kernel Update** page in the web UI instead.
+>the option and says so. Use the **Kernel Update** tab on **Imaging → Boot → Kernels & Inits** in the web UI instead.
 
 ## See also
 

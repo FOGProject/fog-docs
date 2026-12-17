@@ -17,7 +17,7 @@ tags:
 The client boots over IPv6. FOS then repeats its IPv6 network setup and tests the FOG server at an IPv4 address.
 
 >[!info] Fixed in FOS builds after 2026-12-01
->On **FOG Configuration > Kernel Update**, install the latest init.
+>On **Imaging > Boot > Kernels & Inits** (**FOG Configuration > Kernel Update** in FOG 1.8.0 and earlier), install the latest init.
 
 ## Symptom
 
