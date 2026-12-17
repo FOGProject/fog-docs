@@ -37,6 +37,22 @@ keys, because MOK enrollment is
 the platform is in Setup Mode, the running OS can write the real Secure Boot
 databases directly, and FOS does it unattended.
 
+>[!warning] Route C replaces the keys. It does not append to them.
+>The task writes `PK`, `KEK` and `db` whole, and anything that was in them is
+>gone:
+>
+>- `PK` becomes this FOG server's PK.
+>- `KEK` becomes Microsoft's KEK CAs plus this server's KEK.
+>- `db` becomes Microsoft's db CAs (2011 and 2023) plus FOG's certificate.
+>- `dbx` is not touched.
+>
+>Microsoft's entries survive because FOG writes them back. An entry that only
+>the machine's maker added, such as a vendor certificate in `db` or a vendor
+>`KEK`, does not. Before you use this route on a model, dump its `db` and `KEK`
+>(`efi-readvar`, or `mokutil --db` and `mokutil --kek`). If it holds entries you
+>must keep, add FOG's certificate to `db` from the firmware menu instead, which
+>keeps the maker's `PK` and `KEK`.
+
 For the concepts behind any of this (why signing is needed, the CA/leaf
 split), start at [[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]].
 
