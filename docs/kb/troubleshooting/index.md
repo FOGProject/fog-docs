@@ -98,6 +98,7 @@ or github issues to report the problem and get help.
 - [[firmware-update-capsule-skipped-or-not-applied|Firmware Update Skips a Capsule or the Capsule Is Not Applied]] — FOG 1.7 and later
 - [[group-task-no-image|Group Task Fails With "No hosts are assigned an image"]] — fixed in FOG 1.7.2
 - [[ad-tab-save-blanks-product-key|Saving a Host's Active Directory Tab Blanks Its Windows Product Key]] — fixed in FOG 1.7.2
+- [[secure-boot-enroll-already-trusted-setup-mode|Secure Boot Enrollment Says "Already Trusted" and the Machine Stays in Setup Mode]] — fixed in FOS Latest (fos#278)
 - [[ad-tab-save-clears-or-changes-ou|Saving a Host's Active Directory Tab Clears or Changes Its OU]] — fixed in FOG 1.7.2
 - [[ad-tab-update-freezes-with-directory-groups|Host Active Directory Tab Freezes on Update With the Directory Groups Plugin]] — fixed in FOG 1.8.0
 - [[printer-second-save-reverts-field|A Printer's Second Save Reverts the Port, IP or Driver File]] — fixed in FOG 1.7.2
