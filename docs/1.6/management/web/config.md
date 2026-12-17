@@ -18,6 +18,39 @@ tags:
 
 much more content is needed here
 
+>[!info] Applies to FOG 1.8.1 and later, and to `dev-branch` now
+>**FOG Configuration** holds **Home** (the FOG servers and their versions),
+>**Certificates**, **MAC Address List**, **FOG Settings** and **Database Backup
+>& Restore**. In FOG 1.8.0 and earlier, it also held the pages in the table
+>below. The old links redirect to the new pages. Who can open each page did not
+>change.
+
+| Page | FOG 1.8.1 and later | FOG 1.8.0 and earlier |
+| --- | --- | --- |
+| License | **Resources → License** | **FOG Configuration → License** |
+| API Tokens | **Administration → API → API Tokens** | **FOG Configuration → API Tokens** |
+| Webhooks | **Administration → API → Webhooks** | **FOG Configuration → Webhooks** |
+| API Documentation | **Administration → API → API Documentation** | **Resources** |
+| Kernel Update and Initrd Update | **Imaging → Boot → Kernels & Inits** | **FOG Configuration → Kernel Update** and **Initrd Update** |
+| Secure Boot | **Imaging → Boot → Secure Boot** | **FOG Configuration → Secure Boot** |
+| Boot PINs | **Imaging → Boot → Boot PINs** | **FOG Configuration → Boot PINs** |
+| iPXE Menu and WinPE Boot Media | **Imaging → Boot** | **Imaging** |
+| Recently Deleted | **Imaging → Boot → iPXE Menu → Deleted Menu Items** | **FOG Configuration → Recently Deleted** |
+| iPXE Menu Configuration | removed. The settings are on **FOG Configuration → FOG Settings**. | **FOG Configuration → iPXE Menu Configuration** |
+| Configuration Save | **FOG Configuration → Database Backup & Restore** | **FOG Configuration → Configuration Save** |
+
+The sidebar shows **API Tokens** to users with `apitoken.view`, **Webhooks** to
+users with `webhook.view`, **Boot PINs** to users with `task.task`, and
+**Deleted Menu Items** to users with `ipxe.view`.
+
+## iPXE settings
+
+In FOG 1.8.1 and later, the **iPXE Menu Configuration** page is gone. Its 16
+settings are on **FOG Configuration → FOG Settings**. Search for `ipxe` to find
+them. The settings that hold several lines (the colors, `cpairs` and the
+advanced menu) are text areas there. In earlier versions, they are on
+**FOG Configuration → iPXE Menu Configuration**.
+
 ## Certificates
 
 The Certificates tab has its own page: [[management/web/certificates|The Certificates Page]].
@@ -40,7 +73,8 @@ These are documented in full, with their upgrade implications, on the
 
 ## Boot PINs
 
-**FOG Configuration → Boot PINs** lists every PIN requested for a multicast
+**Imaging → Boot → Boot PINs** (**FOG Configuration → Boot PINs** in FOG 1.8.0
+and earlier) lists every PIN requested for a multicast
 session or for an image. It shows the scope (**Multicast session** or
 **Image**), the target (the session or the image), who requested the PIN, when
 it was created and expires, its state, and its mode. The **Mode** column shows
@@ -61,7 +95,8 @@ who requests a PIN can give it a different lifetime, up to
 
 ## Recently Deleted
 
-**FOG Configuration → Recently Deleted** lists the iPXE menu items that were
+**Imaging → Boot → iPXE Menu → Deleted Menu Items** (**FOG Configuration →
+Recently Deleted** in FOG 1.8.0 and earlier) lists the iPXE menu items that were
 deleted. FOG keeps a copy of each item when you delete it, from the item's
 page, from the list, or through the API. The copy includes the item's
 password and its network restrictions.
@@ -513,8 +548,9 @@ drivers as the KS kernel.
 You can update the client kernel from the FOG web UI. Do these steps:
 
 -   Log in to the FOG web UI.
--   Go to **FOG Configuration**.
--   Select **Kernel Update**. The **Available downloads** tab lists the
+-   Go to **Imaging → Boot → Kernels & Inits**. In FOG 1.8.0 and earlier, go
+    to **FOG Configuration → Kernel Update**.
+-   Select the **Kernel Update** tab. The **Available downloads** tab lists the
     releases. The newest releases are at the top.
 -   Find the release and architecture that you want. Click **Download** in
     the **Action** column of that row.
@@ -537,6 +573,6 @@ download fails, FOG installs nothing, and your current files stay in place.
 Before FOG replaces a file, it copies the old file to the `backup`
 directory.
 
-The **Initrd Update** page works the same way. Its option downloads the
+The **Initrd Update** tab works the same way. Its option downloads the
 matching kernel. If a release has no matching file, the window says so and
 downloads one file only.

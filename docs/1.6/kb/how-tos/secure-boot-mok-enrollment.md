@@ -32,7 +32,7 @@ what "MOK" actually refers to), start at
 Repeat per machine. **You do not need to turn Secure Boot off to do this**,
 and you should not: both routes below work with it left on.
 
-The FOG web UI has a **FOG Configuration → Secure Boot** page. It shows your
+The FOG web UI has a Secure Boot page at **Imaging → Boot → Secure Boot** (**FOG Configuration → Secure Boot** in FOG 1.8.0 and earlier). It shows your
 certificate's fingerprint (SHA-256, and SHA-1 for MokManager's own "view key"
 screen — see [[1.6/kb/reference/pki-glossary#fingerprint-aka-thumbprint|fingerprint]]), offers a
 small **enrollment kit**, and links back to this guide for the full per-client

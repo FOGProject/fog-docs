@@ -217,7 +217,7 @@ date is refused. The setting never changes a token that already exists.
 #### Issuing a token for another user
 
 An administrator can issue a token on behalf of another user, for a service
-account or an unattended integration. Use FOG Configuration → **API Tokens**,
+account or an unattended integration. Use **Administration → API → API Tokens** (**FOG Configuration → API Tokens** in FOG 1.8.0 and earlier),
 or the **API** tab of that user.
 
 From FOG 1.7.2, the person who issues the token must hold every permission it

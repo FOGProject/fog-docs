@@ -362,7 +362,7 @@ affected.
 
 ### Revoke a PIN
 
-Go to **FOG Configuration → Boot PINs**. Select the PINs. Click **Revoke
+Go to **Imaging → Boot → Boot PINs**. Select the PINs. Click **Revoke
 selected**, then confirm. The PIN stops working at once.
 
 The list has these columns:
@@ -792,7 +792,7 @@ The session works the same way as an IPv4 session. It waits for the hosts in the
 ### Requirements
 
 - The server needs the udpcast that the installer builds from this release. Run the installer again to upgrade.
-- The clients need the matching FOS init. Use **Kernel Update** to get it.
+- The clients need the matching FOS init. Use **Kernel Update** (on **Imaging → Boot → Kernels & Inits**) to get it.
 - All hosts in a session use the family of the storage node. A session with mixed families is not supported.
 
 ### Multicast addresses
@@ -1000,7 +1000,7 @@ environment.
 
 A longer lifetime gives more time to guess a PIN. The wrong-PIN lockout still
 applies. A lower maximum does not shorten PINs that were already issued. Revoke
-those on **FOG Configuration → Boot PINs**.
+those on **Imaging → Boot → Boot PINs**.
 
 ## Troubleshooting
 

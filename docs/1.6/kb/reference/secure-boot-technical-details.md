@@ -163,7 +163,7 @@ because `sbsign` will not cleanly re-sign an already-signed image. Leave them
 alone; they are refreshed on every download.
 
 >[!note] The web Kernel Update page is covered too
->Downloading a kernel from **FOG Configuration → Kernel Update** signs it
+>Downloading a kernel from **Kernel Update** (on **Imaging → Boot → Kernels & Inits**; **FOG Configuration → Kernel Update** in FOG 1.8.0 and earlier) signs it
 >before it is sent to the TFTP server, so that route cannot leave you with an
 >unsigned kernel either. It signs through a small root-only helper
 >(`$fogprogramdir/bin/fog-sign-kernel`, `/opt/fog/bin/…` by default) rather

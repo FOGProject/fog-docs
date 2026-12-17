@@ -17,7 +17,7 @@ tags:
 # A set -e Script Stops When It Sources funcs.sh
 
 >[!info] Fixed in the next FOS release, promoted to Latest
->A FOG server gets the fix when it installs the FOS init from that release. **FOG Configuration → Kernel Update** and **initrd (Initial Ramdisk) Update** install it.
+>A FOG server gets the fix when it installs the FOS init from that release. The **Initrd Update** tab on **Imaging → Boot → Kernels & Inits** installs it (**FOG Configuration → Initrd Update** in FOG 1.8.0 and earlier).
 
 ## Symptom
 

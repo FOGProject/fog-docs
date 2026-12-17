@@ -40,7 +40,7 @@ The server side needs no configuration. On first install FOG:
 
 Nothing in that directory is served to anyone until you point DHCP at it, which
 is Step 1. To see the certificate your clients will need to trust, open
-**FOG Configuration → Secure Boot** in the web UI — it shows the fingerprint and
+**Imaging → Boot → Secure Boot** (**FOG Configuration → Secure Boot** in FOG 1.8.0 and earlier) in the web UI — it shows the fingerprint and
 offers a small enrollment kit.
 
 >[!note] If `/tftpboot/secureboot/` is missing
@@ -246,7 +246,7 @@ The quickest route needs no USB stick and no live image:
 3. `Enroll key from disk`.
 4. Pick `MOK.der` — it is already in the list.
 5. `Continue` → `Yes`. **Compare the fingerprint MokManager shows against the
-   one on FOG Configuration → Secure Boot before confirming.** That manual
+   one on the Secure Boot page before confirming.** That manual
    comparison is the actual security check.
 6. `Reboot`.
 

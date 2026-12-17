@@ -21,7 +21,7 @@ tags:
 
 ## Symptom
 
-On **FOG Configuration > Kernel Update**, the kernel downloads, and then the update stops with this message:
+On **Imaging > Boot > Kernels & Inits** (**FOG Configuration > Kernel Update** in FOG 1.8.0 and earlier), the kernel downloads, and then the update stops with this message:
 
 ```
 Kernel Update Fail
@@ -66,4 +66,4 @@ Skip a line if its file does not exist on your server. Do not add these lines on
 
 Do not use `Defaults:apache !requiretty`. That line removes the terminal check from every command the web server user runs, not only from the FOG helpers.
 
-After the change, download the kernel again on **FOG Configuration > Kernel Update**.
+After the change, download the kernel again on the same page.
