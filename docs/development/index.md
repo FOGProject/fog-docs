@@ -15,6 +15,7 @@ These are pages related to fog development, including guidelines on contributing
 - [[install-script-architecture|Install Script Architecture]]
 - [[fos-release-workflows|FOS Release Workflows]]
 - [[plugin-schema-migrations|Plugin Schema Migrations]]
+- [[named-schema-steps|Named Schema Steps]]
 - [[storage-node-selection-hooks|Storage Node Selection Hooks]]
 - [[version-sync-automation|Version Sync Automation]]
 - [[stable-release-workflow|Stable Release Workflow]]
