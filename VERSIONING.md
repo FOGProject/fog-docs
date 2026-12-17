@@ -160,9 +160,13 @@ Settle each callout with the code, not with a guess:
 When the behavior of an older feature changed in 1.8, keep the earlier
 callout. Say what changed, and name the version, in the text under it.
 
-The header "FOG 1.8" pill is not added yet, because 1.8 is not released. Add
-it at release, in `quartz/quartz.config.yaml` beside the "FOG 1.7" pill, as
-was done for 1.7.
+The header "FOG 1.8" pill sits beside the "FOG 1.7" pill in
+`quartz/quartz.config.yaml`. It was added when 1.8.0 was released. Add the
+pill for the next release line the same way.
+
+1.5 has no header pill, because 1.5 is headed for end of life. Its pages stay
+reachable through the version choosers and search. `docs/1.5/index.md` stays,
+and search still finds it.
 
 ## Linking rules
 
@@ -185,8 +189,8 @@ was done for 1.7.
 
 The Explorer's `filterFn` hides `docs/1.5/` and `docs/1.6/` from the tree. Their
 pages are reached three ways: the chooser that sits at each forked topic's
-normal place in the tree, the pinned **FOG 1.5** / **FOG 1.6** pills above the
-tree, and search.
+normal place in the tree, the pinned version pills above the tree (**FOG 1.6**
+and later; 1.5 has no pill), and search.
 
 This is deliberate. When the trees were shown, the sidebar had six top-level
 sections instead of four, and every forked page appeared in it three times —
@@ -206,7 +210,7 @@ Two things follow, and both are enforced by `check-version-split.mjs`:
   is correct: they are reached deliberately from a chooser, not by reading the
   site in order.
 
-The pills stay. The two landing pages list every difference in one place, which
+The pills stay for 1.6 and later. The landing pages list every difference in one place, which
 is the right entry point for "what changed overall" as opposed to one topic.
 
 ## The two nav-order tables
@@ -287,7 +291,7 @@ surviving pages need **no front-matter edits** — they already hold the final
 5. Drop the `>[!info]` version callouts from the moved pages, and the "applies
    to FOG 1.6 and later" callouts from the 1.6-only pages — they no longer say
    anything.
-6. Remove the **FOG 1.5** and **FOG 1.6** pills from `section-shortcuts` in
+6. Remove the **FOG 1.6** pill from `section-shortcuts` in
    `quartz/quartz.config.yaml`.
 7. Remove `1.5`/`1.6` from the `sortFn`'s `topOrder` and every `1.5/…` and
    `1.6/…` key from `explicitOrder`. Mirror it in `prev-next-nav`. The
