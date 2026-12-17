@@ -377,6 +377,13 @@ echo " * example.sh: no Windows partition found"
   before it tells the server that the task is complete. The host then shows
   the task as still running.
 - **Unmount what you mount.** Unmount each partition before your script ends.
+- **Mount a Windows partition with `ntfs-3g`, not `mount -t ntfs3`.** FOS
+  mounts Windows partitions with `ntfs-3g -o remove_hiberfile,rw`, as the
+  skeleton in this page does. `mount -t ntfs3` uses the NTFS driver in the
+  Linux kernel instead. That driver mounts a hibernated volume, or one that
+  Windows did not shut down cleanly, read-only and reports no error, so your
+  changes fail. One user also reported a `sed -i` on an `ntfs3` mount that
+  hung, so the task never finished. The same write through `ntfs-3g` worked.
 
 ## Post-init scripts
 

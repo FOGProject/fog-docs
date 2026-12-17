@@ -204,7 +204,7 @@ script that runs a file from a share reopens the hole.
 # clean "set up your PIN" on first sign-in.
 getPartitions "$hd"
 for part in $parts; do
-    ntfs-3g -o rw "$part" /mnt >/dev/null 2>&1 || continue
+    ntfs-3g -o remove_hiberfile,rw "$part" /mnt >/dev/null 2>&1 || continue
     ngc=/mnt/Windows/ServiceProfiles/LocalService/AppData/Local/Microsoft/Ngc
     if [[ -d $ngc ]]; then
         echo " * Clearing Windows Hello container on $part"
