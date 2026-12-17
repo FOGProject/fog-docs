@@ -37,8 +37,7 @@ the archive step for that folder.
 
 ## Fix
 
-Fixed on `dev-branch` now (FOG 1.6); in stable with the next release
-(fogproject#2964). Update the **main** FOG server. Its installer adds the
+Fixed in FOG 1.8.0 (fogproject#2964). Update the **main** FOG server. Its installer adds the
 grants for the storage account. Storage nodes need no update for this.
 
 >[!info] FOG 1.8 does not use these grants

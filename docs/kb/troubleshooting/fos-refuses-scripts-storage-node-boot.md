@@ -15,7 +15,7 @@ tags:
 
 # FOS Refuses Its Scripts When a Host Boots From a Storage Node
 
->[!info] Applies to FOG 1.7.2 and earlier with FOS Latest (init 20261215 or later). Fixed on `dev-branch`; in stable with the next release.
+>[!info] Applies to FOG 1.7.2 and earlier with FOS Latest (init 20261215 or later). Fixed in FOG 1.8.0.
 
 ## Symptom
 

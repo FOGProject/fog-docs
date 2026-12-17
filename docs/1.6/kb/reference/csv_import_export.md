@@ -329,7 +329,7 @@ only **unescaped** delimiters split the cell. Labels (`groups`, `printers`,
   answers 403 and imports nothing. An item in no site is hidden from a
   site-limited user. See
   [[import-hidden-from-site-limited-user|Imported Host or Group Is Not Visible to a Site-Limited User]].
-  Available in FOG 1.7.2 and later, and on `dev-branch` now.
+  Available in FOG 1.7.2 and later.
 - **Export emits names**, not ids, for portability.
 
 ### Supported labels per class

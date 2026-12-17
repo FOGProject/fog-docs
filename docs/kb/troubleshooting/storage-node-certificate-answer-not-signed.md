@@ -15,7 +15,7 @@ tags:
 
 # Storage Node Certificate — The Master's Answer Is Not Signed
 
->[!info] Applies to the storage node check added on `dev-branch` after FOG 1.7.2; in stable with the next release.
+>[!info] Applies to the storage node check added after FOG 1.7.2, in FOG 1.8.0.
 
 ## Symptom
 
