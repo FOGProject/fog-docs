@@ -109,6 +109,15 @@ release) does it as follows:
 | A password, `-y` run | Changes nothing, and prints the statement below for you to run once. |
 | MySQL, MariaDB before 10.4, or a remote database | Changes nothing. The steps above stay manual. |
 
+>[!warning] A program that signed in as root with no password can stop working
+>After the switch, only the Linux root user signs in as `root@localhost`. A
+>backup script or a web tool that signed in as root with no password gets
+>`Access denied`. What changed, why, and the fixes:
+>[[kb/troubleshooting/db-root-access-denied-after-update|Access Denied for
+>root@localhost After a FOG Update]].
+
+#### Add socket sign-in yourself
+
 To add socket sign-in yourself, sign in as root and run this once. It is for a
 root on `mysql_native_password`, and it keeps the same password without you
 typing it:
