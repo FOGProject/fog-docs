@@ -3,6 +3,7 @@ title: Access Denied for root@localhost After a FOG Update
 aliases:
     - Access denied for user 'root'@'localhost'
     - ERROR 1698
+    - ERROR 4151
     - database root socket sign-in
 description: Why a program that signed in to the database as root with no password gets Access denied after a FOG update, and how to fix it
 context_id: db-root-access-denied-after-update
@@ -15,7 +16,7 @@ tags:
 
 # Access Denied for root@localhost After a FOG Update
 
->[!info] Applies to releases with fogproject#3057
+>[!info] Applies to releases with fogproject#3057 and fogproject#3058
 >FOG `dev-branch` now, stable with the next release. Local MariaDB 10.4 or
 >later only.
 
@@ -28,26 +29,40 @@ password fails with:
 ERROR 1698 (28000): Access denied for user 'root'@'localhost'
 ```
 
+A program that signs in over TCP (`-h 127.0.0.1`, or from another computer) as
+`root` with no password fails with:
+
+```text
+ERROR 4151 (HY000): Access denied, this account is locked
+```
+
 Examples are a backup script that runs as a normal Linux user, phpMyAdmin on
 the FOG server, or a monitoring agent. `sudo mariadb` still works.
 
 ## What changed
 
-The FOG installer found that the database account `root@localhost` had no
-password. It switched that account to **socket sign-in**: only the Linux root
-user can sign in as `root@localhost`, and it needs no password. Before, anyone
-on the server could sign in as `root@localhost` with no password.
+The FOG installer found database root accounts with no password, and changed
+them:
 
-An unattended update (`-y`) makes this change without a question. An
+- **`root@localhost`** now uses **socket sign-in**: only the Linux root user
+  can sign in as `root@localhost`, and it needs no password. Before, anyone on
+  the server could sign in as `root@localhost` with no password
+  (fogproject#3057).
+- **Root accounts for other hosts**, such as `root@127.0.0.1`, `root@::1` or
+  `root@%`, are now **locked**. Socket sign-in cannot apply to a sign-in over
+  TCP. Before, anyone who reached the database over TCP could sign in as root
+  with no password. The account, its grants and its settings stay
+  (fogproject#3058).
+
+An unattended update (`-y`) makes these changes without a question. An
 interactive update asks first, and Enter means Yes. The installer prints a line
-when it makes the change.
+for each change, with the accounts it changed.
 
 The installer does not change:
 
-- a `root@localhost` that has a password (it can add socket sign-in and keep
-  the password, but only when you type the password in an interactive run);
-- root accounts for other hosts, such as `root@127.0.0.1` or `root@%`
-  (fogproject#3058);
+- a root account that has a password. For `root@localhost`, it can add socket
+  sign-in and keep the password, but only when you type the password in an
+  interactive run;
 - MySQL, MariaDB before 10.4, or a database on another server.
 
 ## Why
@@ -56,7 +71,8 @@ The installer does not change:
   every program on the server, read and change every database, FOG's included:
   host records, image definitions, user accounts and the stored credentials.
   With socket sign-in, only someone who is already Linux root gets database
-  root.
+  root. A root account for another host with no password is worse: `root@%`
+  lets in anyone on the network who can reach the database port.
 - **Updates finish on their own.** Some update steps need database root, for
   example the storage node lockdown in
   [[kb/troubleshooting/fogstorage-grants-incomplete|fogstorage Grants
@@ -88,9 +104,20 @@ ALTER USER 'root'@'localhost' IDENTIFIED VIA unix_socket OR mysql_native_passwor
 Linux root still signs in with no password, so FOG updates keep working. The
 program then signs in with that password.
 
+**For a locked account** (`ERROR 4151`), give it a password, then unlock it.
+Use the host from the error, here `127.0.0.1`:
+
+```sql
+ALTER USER 'root'@'127.0.0.1' IDENTIFIED BY '<a new password>';
+ALTER USER 'root'@'127.0.0.1' ACCOUNT UNLOCK;
+```
+
+The installer does not lock an account that has a password.
+
 ## Keep the old behavior
 
 On a server whose database root has no password, run the installer
-interactively (without `-y`) and answer `n` to the socket sign-in question. The
+interactively (without `-y`). Answer `n` to the socket sign-in question: the
 installer then asks you to set a root password instead, as it did before. It
-does not leave root with no password.
+does not leave `root@localhost` with no password. Answer `n` to the lock
+question: the other root accounts stay as they are, with no password.
