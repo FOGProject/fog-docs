@@ -148,12 +148,14 @@ plugins:
           target: kb/index
         - text: Development
           target: development/index
-        - text: FOG 1.5
-          target: 1.5/index
+        # No FOG 1.5 pill: 1.5 is headed for EOL. Its pages stay reachable
+        # through each forked topic's version chooser and through search.
         - text: FOG 1.6
           target: 1.6/index
         - text: FOG 1.7
           target: 1.7/index
+        - text: FOG 1.8
+          target: 1.8/index
         - text: Tags
           target: tags/index
     layout:
@@ -164,7 +166,8 @@ plugins:
     options:
       # Keep the 1.5/1.6 version trees out of the sidebar. Their pages are
       # reached through the version chooser that sits at each forked topic's
-      # normal place in the tree, through the pinned FOG 1.5 / FOG 1.6 pills
+      # normal place in the tree, through the pinned version pills (1.6 and
+      # later; 1.5 has none)
       # above it, and through search. Showing the trees here as well listed
       # every forked page three times -- once as its chooser and once inside
       # each version tree -- which is more nav, not less, and buries the topic
@@ -343,6 +346,8 @@ plugins:
         FOG Project GitHub: https://github.com/FOGProject
         Release Notes: https://github.com/FOGProject/fogproject/releases
         Security Advisories: https://github.com/FOGProject/fogproject/security/advisories?state=published
+        Forums: https://forums.fogproject.org/
+        Donate: https://fogproject.org/donate
     layout:
       position: footer
       priority: 50
