@@ -79,7 +79,7 @@ case $osClass in
             case $fstype in
                 ntfs)
                     dots "Testing partition $part"
-                    ntfs-3g -o force,rw $part /ntfs
+                    ntfs-3g -o remove_hiberfile,rw $part /ntfs
                     ntfsstatus="$?"
                     if [[ ! $ntfsstatus -eq 0 ]]; then
                         echo "Skipped"
