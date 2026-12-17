@@ -39,11 +39,44 @@ another submenu, to any depth.
 
 To make a submenu:
 
-1. In **iPXE Management**, create a menu item and select **Submenu**.
-2. For each item that goes in it, set **Parent menu** to that submenu.
+1. In the sidebar, open **iPXE Menu**, then create a menu item.
+2. Select **Submenu**.
+3. Set **Show with** to **All Hosts**. The next paragraphs say why.
+4. Save the item.
+5. For each item that goes in it, edit the item and set **Parent menu** to that submenu.
 
 An item with no parent shows on the top menu. The **Parameters** of a
 submenu are not used.
+
+Show a submenu to all hosts. **Show with** on a submenu limits every item
+inside it. A submenu set to **Registered Hosts** hides all of its items from
+an unregistered host, even an item set to **All Hosts**. The item's own
+setting then decides only among the hosts that can see the submenu. The stock
+submenus use **All Hosts**.
+
+>[!info] Applies to FOG 1.8.2 and later.
+
+A submenu with no item that the booting host can see does not show. This
+applies to a submenu that you made and to a stock submenu. For example, a
+submenu that holds only **Registered Hosts** items does not show on an
+unregistered host. A submenu with no items does not show at all. Before this
+release, such a submenu showed a screen with only **Back**. A submenu that
+holds only empty submenus is hidden too.
+
+The stock menu uses submenus: **Registration**, **Imaging**, **Secure Boot
+Enrollment** and **Tools**. See
+[[1.6/management/fos/using-fog-boot-menu#Menu layout|Menu layout]].
+
+To flatten the menu, move the items out of a submenu, then delete it:
+
+1. In the sidebar, open **iPXE Menu**, then **Order Boot Menu**.
+2. Click the left arrow (**Move out of this submenu**) on each item in the
+   submenu, until the submenu is empty.
+3. Click **Save order**.
+4. Open the empty submenu and delete it.
+
+An update does not move an item you moved out. Only an unchanged stock entry
+moves into a stock submenu.
 
 When a client chooses a submenu, the boot menu asks the FOG server for
 that submenu's items. So the top menu stays small, however many items the
@@ -61,8 +94,6 @@ You cannot save these:
 - An item more than 31 submenus deep.
 - An item named `MENU`, `bootme` or `fog.back`. The boot menu uses these
   labels itself.
-
-When you delete a submenu, its items move to the level above.
 
 Inside an item in a submenu, `goto MENU` returns to that submenu.
 

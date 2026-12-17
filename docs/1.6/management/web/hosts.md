@@ -49,7 +49,8 @@ The page needs the same permission as **List All Hosts**. A user limited to some
 
     -   When at the client computer, during the boot up process when
         you see the PXE/iPXE boot menu select **Perform Full Host
-        Registration and Inventory**.
+        Registration and Inventory**. In FOG 1.8.2 and later, select
+        **Registration → Full Registration** instead.
     -   During this phase you will be prompted for information about
         the host like hostname, operation system, image, groups,
         Product Key, and other information.
@@ -79,6 +80,7 @@ The page needs the same permission as **List All Hosts**. A user limited to some
     registration screen. When the host is added to the FOG server, it
     will be named with the hosts primary mac address. This method is
     great for adding a lab of 30 computers to FOG quickly and easily.
+-   In FOG 1.8.2 and later, the menu entry is **Registration → Quick Registration**.
 -   This feature is disabled by default, to enable this feature:
 
 1.  Go to **FOG Configuration**

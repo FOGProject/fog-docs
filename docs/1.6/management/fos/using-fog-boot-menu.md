@@ -41,6 +41,47 @@ entries and background on top of the built-in commands below.
     > | Quick Registration and Inventory
     > | Perform Full Registration and Inventory
 
+### Menu layout
+
+>[!info] Applies to FOG 1.8.2 and later.
+>Before that release, every entry below shows on the top menu.
+
+The stock menu groups related entries into submenus. This is the layout:
+
+- **Boot from hard disk**
+- **Registration**
+    - **Full Registration**
+    - **Quick Registration**
+    - A **Quick Registration** entry for each custom quick registration profile
+- **Imaging**
+    - **Deploy Image**
+    - **Deploy Image by PIN**
+    - **Join Multicast Session**
+    - **Join Multicast Session by PIN**
+- **Secure Boot Enrollment**
+    - **Enroll Secure Boot Key (MOK)**
+    - **Enroll Secure Boot Key (Unattended)**
+- **Tools**
+    - **Client System Information (Compatibility)**
+    - **Memory Test**
+    - **Debug**
+    - **Firmware Inventory**
+    - **Firmware Update**
+- **Update Product Key**
+- **Advanced Menu**
+
+These rules apply:
+
+- A grouped action takes one more keypress. Choose the submenu, then the entry.
+- A submenu with no entry that the booting host can see does not show. For
+  example, **Registration** does not show on a registered host. **Secure Boot
+  Enrollment** does not show on a client that booted in BIOS mode.
+- An update moves only a stock entry that you have not changed. A changed
+  entry stays where it is. An entry with a hotkey stays where it is. An entry
+  that you added stays where it is. A WinPE entry stays where it is.
+- You can move any entry back. See
+  [[kb/customization/ipxe#Submenus|Submenus]].
+
 ### Memtest86
 
 > -   This command will run the memtest86+ on the client computer.

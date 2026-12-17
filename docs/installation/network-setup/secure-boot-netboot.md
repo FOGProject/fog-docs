@@ -241,7 +241,8 @@ Secure Boot's security property, not a limitation.
 The quickest route needs no USB stick and no live image:
 
 1. PXE-boot the client. Secure Boot on or off makes no difference to this step.
-2. Choose **Enroll Secure Boot Key** from the FOG boot menu. FOG fetches
+2. Choose **Enroll Secure Boot Key** from the FOG boot menu. In FOG 1.8.2 and
+   later, open **Secure Boot Enrollment** first. FOG fetches
    `MOK.der` into iPXE's memory and hands off to MokManager.
 3. `Enroll key from disk`.
 4. Pick `MOK.der` — it is already in the list.
