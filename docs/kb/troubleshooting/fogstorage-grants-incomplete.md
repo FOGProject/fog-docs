@@ -90,6 +90,46 @@ Older installs also granted write rights on `imagingLog`, a table that FOG
 REVOKE INSERT, UPDATE ON `fog`.`imagingLog` FROM 'fogstorage'@'%';
 ```
 
+### Let later updates do this on their own
+
+On a server with a local MariaDB 10.4 or later, the installer can sign in as
+the database root user through the socket. The Linux root user then signs in
+to `root@localhost` with no password, and the root password, if there is one,
+keeps working. The installer runs as Linux root, so every later update does
+the root steps itself and prints `Skipped`. Nothing is stored
+(fogproject#3057).
+
+A release with this change (fogproject `dev-branch` now, stable with the next
+release) does it as follows:
+
+| Database root account | What the installer does |
+|---|---|
+| No password | Switches it to socket sign-in, with no password. `-y` does this without a question; an interactive run asks, and Enter means Yes. |
+| A password, interactive run | Asks for the password once (Enter skips), then adds socket sign-in and keeps the same password. |
+| A password, `-y` run | Changes nothing, and prints the statement below for you to run once. |
+| MySQL, MariaDB before 10.4, or a remote database | Changes nothing. The steps above stay manual. |
+
+>[!warning] A program that signed in as root with no password can stop working
+>After the switch, only the Linux root user signs in as `root@localhost`. A
+>backup script or a web tool that signed in as root with no password gets
+>`Access denied`. What changed, why, and the fixes:
+>[[kb/troubleshooting/db-root-access-denied-after-update|Access Denied for
+>root@localhost After a FOG Update]].
+
+#### Add socket sign-in yourself
+
+To add socket sign-in yourself, sign in as root and run this once. It is for a
+root on `mysql_native_password`, and it keeps the same password without you
+typing it:
+
+```sql
+SET @h = (SELECT authentication_string FROM mysql.user WHERE User='root' AND Host='localhost');
+SET @s = CONCAT('ALTER USER ''root''@''localhost'' IDENTIFIED VIA unix_socket OR mysql_native_password USING ''', @h, '''');
+PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
+```
+
+Check it from a root shell: `sudo mariadb` signs in with no password.
+
 ## FOG 1.7
 
 ### Symptom
