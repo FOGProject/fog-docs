@@ -86,7 +86,8 @@ mokutil --list-enrolled | grep -A2 "FOG"
 
 MokManager can read a certificate straight off a FAT filesystem, so a Linux
 session is not required at all. The boot menu carries an **Enroll Secure Boot
-Key** entry that takes you straight there — and the boot menu fetches
+Key** entry (**Secure Boot Enrollment → Enroll Secure Boot Key** in FOG 1.8.2
+and later) that takes you straight there — and the boot menu fetches
 `MOK.der` into iPXE's memory before chaining to MokManager, the same way a
 normal netboot already puts the FOS kernel and initrd there. MokManager's own
 file browser walks that same in-memory image list, so the certificate shows up
@@ -129,7 +130,8 @@ and you're off without needing to touch secure boot settings.
 
 1. PXE-boot the client as normal — Secure Boot on or off, it makes no
    difference to this step.
-2. Choose **Enroll Secure Boot Key** — from the boot menu, or from a task
+2. Choose **Enroll Secure Boot Key** — from the boot menu (**Secure Boot
+   Enrollment → Enroll Secure Boot Key** in FOG 1.8.2 and later), or from a task
    scheduled against the host or a group from **Task Scheduling**, which
    chains into the exact same flow without you having to find the menu item
    on each machine (see the tip below). FOG fetches `MOK.der` into memory,

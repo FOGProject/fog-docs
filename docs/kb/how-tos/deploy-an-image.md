@@ -47,7 +47,8 @@ Use your arrow keys to move the selection up and down. The default,
 In red you see the the statement that the host is NOT registered. It
 means that the host is not known by Fog.
 
-Choose 'Perform Full Host Registration and Inventory'.
+Choose 'Perform Full Host Registration and Inventory'. In FOG 1.8.2 and later, open
+**Registration** first, then choose **Full Registration**.
 
 In the text modus, you will be asked several questions:
 
