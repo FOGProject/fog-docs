@@ -653,6 +653,42 @@ FOG makes one read token for each deploy task. These rules apply to it:
 - A new request for the host information of the task replaces the earlier
   token. The earlier token stops working.
 
+## Accept captures over HTTPS
+
+>[!info] Applies to FOG 1.8.1 and later
+
+The **Accept captures over HTTPS** checkbox is on the node create and edit
+pages. It is beside **Serve images over HTTPS**. When it is checked, a capture
+task on that node can write its image to the node over HTTPS, with a token for
+each task, instead of the NFS `dev/` share. The box is off by default. An
+upgrade changes nothing for a node until you check the box.
+
+The node checks the size and the SHA-256 of each file that it receives. The
+files go to a staging folder, `dev-https/<MAC>/`, that NFS clients cannot
+write. At the end of the capture, FOG moves the files into place, as it does
+for an NFS capture.
+
+### When FOG offers an HTTPS capture
+
+The capture uses HTTPS only when all of these are true:
+
+- The box is checked on the node that receives the capture.
+- **Serve images over HTTPS** is on for the node, and the node has a TLS pin.
+  See [[#The TLS pin]].
+- The FTP path and the image path of the node are the same folder.
+- The host boots with HTTPS (`web=https`) and the server pin.
+- The FOS is a FOS release with HTTPS capture. An older FOS ignores the
+  setting and captures over NFS.
+- The task is a unicast capture. It is not a USB boot and not a hostless task.
+
+If one of these is not true, the capture uses NFS. FOG shows no error. The NFS
+`dev/` share stays, and FOG does not remove it.
+
+### Limits
+
+- A dropped upload fails the task. The upload has no resume.
+- Multicast capture does not use this setting.
+
 ## Pull images over HTTPS (1.6)
 
 >[!note] FOG 1.7.0 and later
