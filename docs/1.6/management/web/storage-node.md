@@ -655,7 +655,7 @@ FOG makes one read token for each deploy task. These rules apply to it:
 
 ## Accept captures over HTTPS
 
->[!info] Applies to FOG 1.9 and later
+>[!info] Applies to FOG 1.8.1 and later
 
 The **Accept captures over HTTPS** checkbox is on the node create and edit
 pages. It is beside **Serve images over HTTPS**. When it is checked, a capture
