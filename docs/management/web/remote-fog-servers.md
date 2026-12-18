@@ -301,3 +301,4 @@ token on the source if you lose a puller.
 - [[storage-node|Storage Node Management]]
 - [[certificates|The Certificates Page]]
 - [[roles|Roles & Permissions]]
+- [[server-identity|Server Identity]]
