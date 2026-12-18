@@ -22,6 +22,7 @@ Documentation related to how to use the web management ui.
 - [[list-layout|Arranging Lists]]
 - [[saved-filters|Saved Filters]]
 - [[display-timezone|Display Timezone]]
+- [[server-identity|Server Identity]] — FOG 1.9 and later
 - [[unadjusted-timestamps|Timestamps Before the UTC Change]]
 
 **Access & Security**
