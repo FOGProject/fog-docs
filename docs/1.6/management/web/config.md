@@ -307,6 +307,26 @@ stable release.
 [[host-identity|Host Identity]] covers the matching rules, the log lines and
 how to read them, and a step-by-step procedure for moving from Log to Enforce.
 
+## Capture auto-repair
+
+>[!info] Applies to FOG 1.9 and later
+>An older FOG server has no such setting. It sends nothing, so FOS repairs the
+>source disk. On an older FOS the setting has no effect.
+
+> Other Settings → FOG Settings → General Settings → FOG_CAPTURE_AUTO_REPAIR
+
+This checkbox is on by default. When a capture finds a damaged partition table
+on the source disk, FOS runs `fixparts` on that disk. The repair changes the
+source disk. FOS sends a warning to the Task Log for each repair.
+
+Clear the checkbox to stop this. The server then sends the kernel argument
+`captureautorepair=0` on capture tasks. FOS stops the capture and does not
+change the disk.
+
+[[hybrid-mbr|Hybrid MBR disks (Boot Camp, isohybrid)]] describes the checks and
+the warning text. [[hybrid-mbr-capture-errors|Capture stops - GPT-HYBRID or a failed partition table check]]
+covers the stop messages.
+
 ## Boot Image Key Map
 
 It is possible to change the keymap or keyboard layout of the linux boot
