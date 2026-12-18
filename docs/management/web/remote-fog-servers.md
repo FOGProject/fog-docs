@@ -118,6 +118,7 @@ green tick, a yellow warning or a red cross. The checks are in two groups.
 | On the source server | The source answers with the confirmed pin. | Check that the source is on. If its certificate changed, confirm the new pin. |
 | On the source server | The source accepts the token and offers images ready to pull. | Give the token's user `imagetransfer.pull`. Tick **Allow remote pull** on each image to share. |
 | On the source server | The token can read `group.view` and `host.view`. | Give the token's user both. Only **Pull group** needs them. A source on an older FOG release cannot be checked for this: update the source. |
+| On the source server | The token sees one or more groups on the source. A yellow warning means it sees none, so **Pull group** has nothing to offer. | If the source uses sites, put the token's user in a site that holds the groups to pull. A user in no site sees no groups. The link opens the source's user list. In releases after FOG 1.8.1.30. |
 | On this server | The master node of the storage group is on this machine. It shows the free space. | Pick a storage group whose master node is this server. |
 | On this server | Image replication is on. | Turn on `SYNCREPLICATORGLOBALENABLED` and `SYNCREPLICATORIMAGESENABLED` in **FOG Settings**. |
 
@@ -226,6 +227,11 @@ this server. It copies the records only. It copies no image files: pick the
 images the hosts use as shown above.
 
 The source token also needs `group.view` and `host.view`.
+
+When the source uses sites, the token sees only the groups in the sites of its
+user. Put the token's user in a site that holds the groups to pull. A user in no
+site sees no groups, and **Show source groups** comes back empty with no error.
+**Test** warns about this in releases after FOG 1.8.1.30.
 
 1. On the server card, click **Show source groups**.
 2. On the row of the group, click **Pull group**.
