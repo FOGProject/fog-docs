@@ -262,6 +262,42 @@ A printer shared through a linux CUPS setup
     printers and hitting the **Remove** button (refresh the page to see
     the printers gone).
 
+## Recover a deleted printer
+
+>[!info] Applies to FOG 1.9 and later
+>Open **Administration → Recently Deleted** to recover a printer definition
+>that was deleted from Printer Management or through the API.
+
+1. In **Recently Deleted**, set **Object type** to **Printer**. The table shows
+   the printer name, who deleted it, when it was deleted, and the time left
+   before it is removed automatically.
+2. Select the printer and click **Restore**. FOG restores the original ID and
+   configuration and reconnects the host, group, and bundle assignments it can
+   still restore.
+3. Read **Restore notes** if it appears. FOG lists assignments it skipped
+   because the target was removed, is outside your sites, or already holds
+   the printer. If restoring a host or group assignment would conflict with
+   its current default printer, FOG restores that assignment with the default
+   flag off. Restored bundle items are added at the end of the bundle.
+
+If a live printer already uses the saved ID or name, FOG refuses the restore
+and keeps the saved copy. If the name is the conflict, rename the live printer
+before retrying. To discard a copy without restoring it, select it, click
+**Delete permanently**, then confirm. You cannot recover a purged copy from
+Recently Deleted.
+
+You need `printer.view` to see printer entries, `printer.create` to restore one,
+and `printer.delete` to remove a saved copy permanently. When you delete a live
+printer, FOG also checks its assignments. If an assigned host, group, or bundle
+is outside your sites, FOG refuses to delete the printer. Ask an administrator
+with access to the affected sites to handle the deletion.
+
+FOG keeps deleted records for the number of days in
+`FOG_RECYCLEBIN_RETENTION_DAYS` under **FOG Configuration → FOG Settings →
+Logging Settings**. The default is 30 days. Set it to `0` to keep copies until
+someone deletes them permanently. FOG audits deletions, restores, and permanent
+removals.
+
 ## Creating a Samba Based Printer Store on Fog
 
 If you do not have a public sever where you can store your printer

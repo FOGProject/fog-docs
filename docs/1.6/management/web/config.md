@@ -35,7 +35,7 @@ much more content is needed here
 | Secure Boot | **Imaging → Boot → Secure Boot** | **FOG Configuration → Secure Boot** |
 | Boot PINs | **Imaging → Boot → Boot PINs** | **FOG Configuration → Boot PINs** |
 | iPXE Menu and WinPE Boot Media | **Imaging → Boot** | **Imaging** |
-| Recently Deleted | **Imaging → Boot → iPXE Menu → Deleted Menu Items** | **FOG Configuration → Recently Deleted** |
+| Deleted Menu Items (iPXE) | **Imaging → Boot → iPXE Menu → Deleted Menu Items** | **FOG Configuration → Recently Deleted** |
 | iPXE Menu Configuration | removed. The settings are on **FOG Configuration → FOG Settings**. | **FOG Configuration → iPXE Menu Configuration** |
 | Configuration Save | **FOG Configuration → Database Backup & Restore** | **FOG Configuration → Configuration Save** |
 
@@ -116,7 +116,10 @@ The page needs `ipxe.view`. Restore needs `ipxe.create`, and **Delete
 permanently** needs `ipxe.delete`. Each delete, restore and permanent delete
 writes an audit entry.
 
-Only iPXE menu items use Recently Deleted for now.
+In FOG 1.9 and later, **Administration → Recently Deleted** also lists deleted
+printers and iPXE menu items. **Deleted Menu Items** remains available under
+**iPXE Menu**. The two views share the same retention setting. See
+[[management/web/printers#Recover a deleted printer|Recover a deleted printer]].
 
 ## Network
 
