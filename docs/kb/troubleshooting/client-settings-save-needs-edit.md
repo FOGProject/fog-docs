@@ -19,8 +19,8 @@ tags:
 
 >[!info] Fixed in FOG 1.8.1.30 (FOGProject/fogproject#3070)
 >FOG `dev-branch` now, stable with the next release.
->Every release from 1.6.0 through 1.8.1 has the problem. Tracked as a
->security advisory.
+>Every release from 1.6.0 through 1.8.1 has the problem. See security
+>advisory [GHSA-m76c-wxrx-h7w8](https://github.com/FOGProject/fogproject/security/advisories/GHSA-m76c-wxrx-h7w8).
 
 ## Symptom
 
