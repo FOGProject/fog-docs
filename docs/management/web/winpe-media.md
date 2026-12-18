@@ -9,6 +9,7 @@ description: Upload the three files that wimboot needs, then boot Windows PE fro
 context_id: winpe-media
 tags:
     - 1_8-changes
+    - 1_9-changes
     - management
     - web-management
     - boot-menu
@@ -159,14 +160,60 @@ files again. Only one change to a set can run at a time. A second change shows
 **Delete** removes the folder from the storage host and the row. The page has
 no multiple-delete.
 
-FOG refuses to delete a set that an iPXE menu entry uses. The message names the
-entry:
+In FOG 1.9 and later, the delete also removes the set's own entry in the
+**WinPE** submenu. See [[#The WinPE submenu (FOG 1.9)]].
+
+FOG refuses to delete a set that another iPXE menu entry uses. The message
+names the entry:
 
 ```
 This WinPE media is used by the iPXE menu entry <name>. Change or delete that entry first.
 ```
 
 See [[kb/troubleshooting/winpe-media-delete-refused|WinPE Media Delete Is Refused]].
+
+## The WinPE submenu (FOG 1.9)
+
+>[!info] Applies to FOG 1.9 and later
+>In FOG 1.8, you add each entry by hand. See [[#The iPXE menu entry]].
+
+FOG adds a boot menu entry for each set by itself. You do not open
+**iPXE Menu**. The boot menu shows the sets in a **WinPE** submenu inside the
+**Imaging** submenu:
+
+```
+Imaging
+  Deploy Image
+  ...
+  WinPE
+    <name of each set>
+```
+
+- **When you create a set**, FOG adds its entry. The entry is named
+  `fog.winpe.<id>`, and its description is the name of the set. All hosts see
+  it, as they see the other Imaging entries.
+- **When no set can boot**, the **WinPE** submenu is not shown. A set that is
+  **Incomplete** does not count, and neither does any set on an ARM or 32-bit
+  UEFI client. See [[#When the entry is hidden]].
+- **When you rename a set**, the entry's description changes too. If you
+  changed the description yourself, FOG keeps your text.
+- **When you delete a set**, FOG deletes its entry. An entry that you made by
+  hand still blocks the delete.
+- **You can edit the entries** on **iPXE Menu**, like any other entry: the
+  order, the description, a password, a network limit, or the submenu they
+  are in. A password or a network limit on the **WinPE** submenu covers every
+  entry in it. If you move or delete an entry, FOG does not put it back.
+
+If the menu has no single **Imaging** submenu, the **WinPE** submenu goes on the
+top menu.
+
+On an upgrade to FOG 1.9, FOG makes the **WinPE** submenu. It adds an entry for
+each set that no entry boots yet. A set that you already put on the menu by
+hand in FOG 1.8 keeps its entry, and FOG does not add a second one.
+
+>[!warning] Hiding the entry does not hide the files
+>The files are served with no login. A client that does not see the entry can
+>still download the files by their URL. See [[#Security]].
 
 ## The iPXE menu entry
 
@@ -217,7 +264,9 @@ entry to a 32-bit UEFI client, and choosing it returns to the menu.
 - The Recycle Bin does not restore an entry whose media was deleted. It shows
   `Not restored: the WinPE media of <name> no longer exists.`
 - A set that an entry uses cannot be deleted, so deleting a set never leaves an
-  entry that falls back to FOS.
+  entry that falls back to FOS. In FOG 1.9 and later, the set's own entry in
+  the **WinPE** submenu is deleted with the set. It does not go to the Recycle
+  Bin.
 
 ## Customizing startnet.cmd
 
