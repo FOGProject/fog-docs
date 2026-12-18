@@ -111,6 +111,7 @@ or github issues to report the problem and get help.
 - [[stored-ad-password-or-key-sent-wrong|The Legacy FOG Client or FOS Gets the Wrong AD Password or Product Key]] — fixed in FOG 1.7.2
 - [[storage-node-create-unable-to-connect|Storage Node Add Says "Unable to connect using ip, user, and/or password provided!"]] — fixed in FOG 1.7.2
 - [[import-hidden-from-site-limited-user|Imported Host or Group Is Not Visible to a Site-Limited User]] — fixed in FOG 1.7.2
+- [[pull-group-adds-existing-local-host|Pull Group Adds an Existing Local Host to the Pulled Group]] — fixed after FOG 1.8.1.30
 - [[import-logs-database-save-failed-insertid-0|Host Import Logs "Database save failed ... insertId=0"]] — fixed in FOG 1.7.2
 - [[winpe-media-delete-refused|WinPE Media Delete Is Refused — "This WinPE media is used by the iPXE menu entry"]] — FOG 1.8 and later
 - [[winpe-entry-not-in-boot-menu|The WinPE Entry Does Not Show in the Boot Menu]] — FOG 1.8 and later
