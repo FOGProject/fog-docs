@@ -38,8 +38,7 @@ An update of the main FOG server finishes, but the installer prints:
      ...
 ```
 
-A release with the fix (fogproject `dev-branch` now, stable with the next
-release) prints the master account by name, such as `'fogmaster'@'localhost'`,
+A release with the fix (FOG 1.8.1.30 and later) prints the master account by name, such as `'fogmaster'@'localhost'`,
 and says that storage nodes read all of the database until the grants run.
 
 ### What this means
@@ -99,8 +98,7 @@ keeps working. The installer runs as Linux root, so every later update does
 the root steps itself and prints `Skipped`. Nothing is stored
 (fogproject#3057).
 
-A release with this change (fogproject `dev-branch` now, stable with the next
-release) does it as follows:
+A release with this change (FOG 1.8.1.30 and later) does it as follows:
 
 | Database root account | What the installer does |
 |---|---|

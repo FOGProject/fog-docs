@@ -18,7 +18,7 @@ tags:
 # A Role That Can Only View Client Settings Could Save Them
 
 >[!info] Fixed in FOG 1.8.1.30 (FOGProject/fogproject#3070)
->FOG `dev-branch` now, stable with the next release.
+>The fix is in FOG 1.8.1.30 and later, on the Stable and Patches channels.
 >Every release from 1.6.0 through 1.8.1 has the problem. See security
 >advisory [GHSA-m76c-wxrx-h7w8](https://github.com/FOGProject/fogproject/security/advisories/GHSA-m76c-wxrx-h7w8).
 
@@ -46,12 +46,11 @@ did not close this.
 Opening Client Settings needs the view permission. Saving it needs the edit
 permission. A role that holds the edit permission is unchanged.
 
-## Update to `dev-branch`
+## Update to 1.8.1.30
 
-Updating a FOG server to `dev-branch` (the Patches channel) is a supported
-update path. The fix is on `dev-branch` as of 1.8.1.30 and reaches the Stable
-channel at its next promotion. After the update, saving Client Settings needs
-the edit permission.
+Update the server to 1.8.1.30 or later. The Stable channel and the Patches
+channel (`dev-branch`) both carry it. After the update, saving Client Settings
+needs the edit permission.
 
 ## Workaround for older versions
 
