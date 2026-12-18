@@ -43,7 +43,7 @@ entries and background on top of the built-in commands below.
 
 ### Menu layout
 
->[!info] Applies to FOG 1.8.2 and later.
+>[!info] Applies to FOG 1.8.1.30 and later.
 >Before that release, every entry below shows on the top menu.
 
 The stock menu groups related entries into submenus. This is the layout:
@@ -67,8 +67,14 @@ The stock menu groups related entries into submenus. This is the layout:
     - **Debug**
     - **Firmware Inventory**
     - **Firmware Update**
-- **Update Product Key**
+    - **Update Product Key**
 - **Advanced Menu**
+
+**Update Product Key** is in **Tools** in releases after FOG 1.8.1.30
+(FOGProject/fogproject#3095). In FOG 1.8.1.30 it shows on the top menu.
+It shows only on a registered host, as before. The update does not move it
+when you gave **Tools** a menu password or a network limit, because the entry
+would then take that password or limit.
 
 These rules apply:
 

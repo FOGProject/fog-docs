@@ -54,7 +54,7 @@ an unregistered host, even an item set to **All Hosts**. The item's own
 setting then decides only among the hosts that can see the submenu. The stock
 submenus use **All Hosts**.
 
->[!info] Applies to FOG 1.8.2 and later.
+>[!info] Applies to FOG 1.8.1.30 and later.
 
 A submenu with no item that the booting host can see does not show. This
 applies to a submenu that you made and to a stock submenu. For example, a
