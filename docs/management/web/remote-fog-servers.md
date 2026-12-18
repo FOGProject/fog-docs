@@ -94,6 +94,8 @@ the new pin with the source before you click.
 1. On the source, create an API token for a user whose role holds
    `imagetransfer.pull`. See
    [[image-transfer-between-fog-servers|Image transfer between FOG servers]].
+   In FOG 1.9 and later, you can create the user, the role and the token in
+   one click. See [[#Create a replication token on the source|Create a replication token on the source]].
 2. On the puller, paste the token in **API token**.
 3. Click **Save token and test**.
 
@@ -110,7 +112,9 @@ Click **Test** on a server card. FOG checks what a pull from that server needs.
 Use it when you add a server, and when a pull does not start. You do not have to
 remember the steps.
 
-Test only reads. It changes nothing here or on the source. Each check shows a
+Test only reads. It changes nothing here or on the source. In FOG 1.9 and
+later, a failed check on this server can show a **Fix** button. See
+[[#Fix a check from the Test line|Fix a check from the Test line]]. Each check shows a
 green tick, a yellow warning or a red cross. The checks are in two groups.
 
 | Group | Check | What to do when it fails |
@@ -120,13 +124,103 @@ green tick, a yellow warning or a red cross. The checks are in two groups.
 | On the source server | The token can read `group.view` and `host.view`. | Give the token's user both. Only **Pull group** needs them. A source on an older FOG release cannot be checked for this: update the source. |
 | On the source server | The token sees one or more groups on the source. A yellow warning means it sees none, so **Pull group** has nothing to offer. | If the source uses sites, put the token's user in a site that holds the groups to pull. A user in no site sees no groups. The link opens the source's user list. In releases after FOG 1.8.1.30. |
 | On this server | The master node of the storage group is on this machine. It shows the free space. | Pick a storage group whose master node is this server. |
-| On this server | Image replication is on. | Turn on `SYNCREPLICATORGLOBALENABLED` and `SYNCREPLICATORIMAGESENABLED` in **FOG Settings**. |
+| On this server | Image replication is on. | Turn on `SYNCREPLICATORGLOBALENABLED` and `SYNCREPLICATORIMAGESENABLED` in **FOG Settings**. In FOG 1.9 and later, click **Fix**. |
+| On this server | The master node serves images over HTTPS. A yellow warning means it does not, so pulled images deploy to hosts here over NFS. In FOG 1.9 and later. | Turn on **Serve images over HTTPS** on the master node. In FOG 1.9 and later, click **Fix**. |
+| On this server | Chunk index is on. A yellow warning shows when an image of this server pulls each new generation and Chunk index is off, so each file of a new generation downloads whole. In FOG 1.9 and later. | Turn on `IMAGECHUNKINDEX`. The source needs it on too. It needs 64-bit PHP. In FOG 1.9 and later, click **Fix**. |
 
 A failed check has a link to the page where you fix it. A link to the source
 opens the source's own page in a new tab. Sign in there as the source
 administrator. After the fix, click **Test** again.
 
 `remoteserver.view` is enough to run Test.
+
+## Fix a check from the Test line
+
+>[!info] Applies to FOG 1.9 and later
+
+A failed check on **this server** can show a **Fix** button beside its text.
+Click it to turn the setting on. FOG then runs **Test** again, so you see the
+new result at once. A check on the source never has a button, because FOG
+never writes to the source. Those checks keep their link.
+
+| Check | What **Fix** does | Permission needed |
+|---|---|---|
+| Image replication is on | Turns on `SYNCREPLICATORGLOBALENABLED` and `SYNCREPLICATORIMAGESENABLED`. | `remoteserver.edit` and `settings.edit` |
+| The master node serves images over HTTPS | Turns on **Serve images over HTTPS** on the master node of the storage group. | `remoteserver.edit` and `storagenode.edit` |
+| Chunk index is on | Turns on `IMAGECHUNKINDEX`. | `remoteserver.edit` and `settings.edit` |
+
+The button shows only to a user who holds both permissions. Without them, the
+user sees the text and the link, as before.
+
+FOG tells the sync daemons about a changed setting. You do not restart a service.
+FOGSyncReplicator pulls on its next pass.
+
+Each Fix writes an audit entry that names the user who clicked it.
+
+## Create a replication token on the source
+
+>[!info] Applies to FOG 1.9 and later
+>Run this on the **source** server. The source needs FOG 1.9 for the card.
+>The puller needs only FOG 1.7.2 or later.
+
+The **Let another FOG server pull from this one** card is on the
+**Remote FOG Servers** page of the source. It replaces the manual steps of
+making a user, a role and a token. The card shows only to a user who holds
+`user.create`, `imagetransfer.pull`, `group.view` and `host.view`, as well as
+`remoteserver.view` for the page.
+
+1. Enter the **Name of the other server**. Use 1 to 38 characters: lowercase
+   letters, digits, dots and hyphens. The name must start and end with a letter
+   or a digit.
+2. Check **Expires**. FOG fills in the date 365 days ahead. If the setting
+   `FOG_API_TOKEN_MAX_DAYS` is shorter, FOG uses that limit. You can pick an
+   earlier day. The date is required.
+3. If the source uses sites, pick one or more **Sites of the user**. The list
+   holds only your own sites. A user with no site restriction sees all sites
+   except the all-sites entry. The token then sees only the groups and hosts of
+   those sites.
+4. Click **Create replication token**.
+
+FOG creates these in one step:
+
+- An API-only user named `remote-pull-<name>`. It has a random password that
+  nobody sees. It has no legacy API token and no legacy API access.
+- A role named **Remote Image Replication** granted to that user. The role
+  holds exactly `imagetransfer.pull`, `group.view` and `host.view`. Nothing
+  else.
+- One API token. The token holds the same three permissions, has the expiry
+  that you set, and is limited to the sites that you picked.
+
+If any part fails, FOG makes none of them. FOG refuses a name that an existing
+user holds. FOG refuses a token that has more rights than your own account.
+
+FOG shows the token **once**, with a **Copy** button. FOG does not keep the
+token and cannot show it again. Paste it into **API token** on the puller. See
+[[#Save a token|Save a token]]. If you lose it, revoke it and create a new one.
+
+To revoke the token, open the user `remote-pull-<name>` in **Users**, then the
+**API Tokens** tab, and delete the token. The puller then gets a 401. Delete the
+user to remove the account as well.
+
+The card creates the user, the role grant and the token as separate audit
+entries. Each entry names the user who clicked.
+
+If the role **Remote Image Replication** is missing or someone changed its
+permissions, the card says so and has no button. Make the role again with the
+exact three permissions.
+
+## HTTPS by default for new installs
+
+>[!info] Applies to FOG 1.9 and later
+
+A new storage node, and the master node that a fresh install creates, has
+**Serve images over HTTPS** on. An upgrade changes no existing node. Turn it on
+by hand for a node that you want to change, or use **Fix** on the Test line for
+the master node.
+
+On the master node of the FOG server, a deploy of a verified image goes over
+HTTPS as soon as the setting is on. A remote node also needs its TLS pin
+before it serves over HTTPS.
 
 ## Pull an image
 
