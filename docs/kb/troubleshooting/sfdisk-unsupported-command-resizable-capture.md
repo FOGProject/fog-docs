@@ -18,7 +18,7 @@ tags:
 # Resizable Capture Fails — sfdisk Failed to Apply the Partition Table
 
 >[!info] Fixed in FOS Latest
->The fix is in FOS (FOGProject/fos#287). A FOG server gets it when it uses the FOS kernel and init from the **Latest** release that contains that change. The **Kernel Update** and **Initrd Update** tabs on **Imaging → Boot → Kernels & Inits** install it (**FOG Configuration → Kernel Update** in FOG 1.8.0 and earlier).
+>The fix is in FOS (FOGProject/fos#287 and FOGProject/fos#289). A FOG server gets it when it uses the FOS kernel and init from the **Latest** release that contains those changes. The **Kernel Update** and **Initrd Update** tabs on **Imaging → Boot → Kernels & Inits** install it (**FOG Configuration → Kernel Update** in FOG 1.8.0 and earlier).
 
 ## Symptom
 
@@ -74,8 +74,13 @@ shrink the partitions and does not rewrite the partition table. See
 >partitions after the end of the file system. The other image types copy only
 >file system blocks, so a deployed Chromebook can fail verified boot.
 >FOGProject/fos#288 tracks a raw capture of these partitions in every image
->type. FOGProject/fos#286 tracks a second capture failure on the ChromeOS
->partition layout.
+>type.
+>
+>A resizable capture on the ChromeOS partition layout also failed after the
+>first error, with `Sector ... already used` when FOS moved a root partition.
+>FOS Latest fixes that too (FOGProject/fos#289): FOS leaves a partition in place
+>when a move would overlap another partition. The source disk keeps its table.
+>Use the raw image type for a Chromebook until fos#288 is fixed.
 
 ## See also
 
