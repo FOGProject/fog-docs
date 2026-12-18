@@ -41,6 +41,8 @@ write, the client reboots before any deployment. The host record can show
 `registration` as the source of the reported key installation. Verify Secure
 Boot and the boot chain after the restart. The explicit `sbenroll=true` boot
 argument can still prompt for MOK in User Mode. With the web option enabled,
-the Setup Mode path verifies the enrollment file hashes even when that
-argument is set. See
+a refusal to register skips enrollment even with that argument. In Setup Mode,
+a missing manifest stops enrollment before any write. FOS presents the nonce
+from the registration reply when reporting the result. The host record
+reflects the client's report. See
 [[kb/how-tos/secure-boot-setup-mode-enrollment#enroll-during-registration-in-fog-19|Setup Mode enrollment during registration]].
