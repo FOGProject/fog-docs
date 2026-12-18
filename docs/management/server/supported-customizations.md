@@ -296,7 +296,7 @@ mid-install.
 >[!note]
 >**`--no-secure-boot` declines enrollment, not signatures.** It stops the server
 >publishing `MOK.der` and the `PK`/`KEK`/`db` variable updates, and with them the
->*Secure Boot Enrollment → Enroll Secure Boot Key* PXE menu entry (FOG 1.8.2 and later; the entry
+>*Secure Boot Enrollment → Enroll Secure Boot Key* PXE menu entry (FOG 1.8.1.30 and later; the entry
 >is on the top menu before that), which is gated on `MOK.der` existing.
 >The signing key is still generated and the binaries are still signed.
 >
