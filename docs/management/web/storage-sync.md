@@ -464,6 +464,79 @@ once each pass, so a faster refresh shows nothing new.
 
 You need `syncpath.view` to open the page.
 
+### Remote image synchronization
+
+>[!info] Applies to FOG 1.9 and later
+
+The **Overview** page has a second tab, **Remote Image Synchronization**. It
+shows the images that this server pulls from a remote FOG server. The first
+tab, **Sync Items and Snapins**, stays the default view. See
+[[remote-fog-servers|Remote FOG Servers]] for how to link and pull an image.
+
+The tab is read only. It reads the pull records in the local database. It
+does not contact the source server, and it starts no pull. The FOGSyncReplicator
+service owns the pulls.
+
+You see the tab only if you hold all four of these permissions:
+
+- `syncpath.view`
+- `remoteserver.view`
+- `image.view`
+- `storagegroup.view`
+
+A user without all four sees the page as before, with no tab. A role that
+limits a user to some servers, images or storage groups also limits the rows
+in the tab.
+
+The tab shows one row for each linked image. A remote server with no linked
+image shows one row with the status **No linked images**.
+
+| Column | Meaning |
+|---|---|
+| Source Server | The name of the remote server. **Disabled** follows the name when the server is disabled. **Unreachable since** *time* follows it when the source did not answer. |
+| Storage Group | The storage group that the server is tied to. |
+| Image | The name of the local image. **Image deleted** means that the local image is gone, but the link is still there. |
+| Recorded Source Generation | The generation of the image at the source, as FOG last recorded it. |
+| Local Generation | The generation of the local image. |
+| Status | The state of the link. See the next table. |
+| Requested | **Yes** when someone asked for a pull and it has not finished. |
+| Automatic | **Yes** when the link pulls a new generation by itself. |
+| Last Attempt | When the service last tried a pull. |
+| Last Success | When a pull last finished. |
+| Details | The message of the pull and the last error from the source, as FOG recorded them. |
+
+An empty cell shows a dash.
+
+| Status | Meaning |
+|---|---|
+| Requested, awaiting a pull | Someone asked for a pull. The link is **New** or **Up to date**, and the service has not started the pull. |
+| Interruption or wait recorded | The link is pulling and has a message. The pull is paused, cut, or waiting. The **Details** column gives the reason. |
+| New link | The pick is saved. The first pull has not started. |
+| Pull recorded, activity unconfirmed | The record says a pull runs. The service gives no proof that a worker is still active. |
+| Move recorded, activity unconfirmed | The record says the staged files move. The service gives no proof that a worker is still active. |
+| Last pull completed | The last pull finished. |
+| Failed | The last pull failed. The **Details** column gives the reason. |
+| Conflict | Someone changed the local image after the last pull. FOG stops. |
+| Unavailable at source | The source does not list the image now. The local copy stays as it is. |
+| No linked images | The remote server has no linked image. |
+| Unknown | The record holds a state that this page does not know. |
+
+The two **activity unconfirmed** statuses are a reading of the stored record.
+They do not prove that a pull runs now. A stopped service leaves the record as
+it was.
+
+Two controls narrow the table. The search box matches the source server, the
+image and the storage group, and ignores letter case. The **Status** list shows
+one status or all statuses. The search and the status filter change the rows at
+once and need no new request.
+
+The tab loads when you open it. While it is open, the page reads the rows again
+every minute. A refresh keeps the search text and the status filter. If the
+read fails, the tab shows **Unable to load remote image synchronization
+status.** If you can see no remote server, the tab shows **No remote FOG
+servers are visible.** If the filters match no row, it shows **No remote
+synchronization entries match.**
+
 ### Storage nodes need a database grant
 
 A storage node's services sign in to the main database as the `fogstorage`
@@ -548,3 +621,4 @@ See [[management/web/roles|Roles]].
 
 - [[management/web/post-download-scripts-editor|Post-download Scripts Editor]]
 - [[management/web/storage-node|Storage Node Management]]
+- [[management/web/remote-fog-servers|Remote FOG Servers]]

@@ -198,6 +198,10 @@ An automatic pull that failed does not run again until the source lists another
 generation. **Pull now** runs it at once. A paused pull is not a failure. It runs
 again at every pass.
 
+In FOG 1.9 and later, **Storage Sync → Overview** lists every linked image in
+one table. See
+[[management/web/storage-sync#Remote image synchronization|Remote image synchronization]].
+
 ### Local copy changed
 
 FOG never overwrites local work. Before it pulls a new generation, FOG compares
