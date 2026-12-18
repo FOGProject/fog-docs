@@ -52,4 +52,10 @@ its edit page.
 The last line of each group, **See all results**, opens the full list for that
 kind of object, filtered by what you typed.
 
+The **settings** group also matches a setting's category. Type a category
+name, for example `Rebranding`, to get the settings in that category. **See all
+results** opens **FOG Configuration → FOG Settings** with every setting of that
+category shown. The search box on the FOG Settings page matches category names
+the same way.
+
 To search one list by column instead, see [[filtering-lists|Filtering Lists]].
