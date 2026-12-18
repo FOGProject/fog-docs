@@ -132,13 +132,20 @@ Registration Profile. After registration is accepted and FOS sends inventory,
 the setting permits the native write only if firmware reports `SetupMode=1`.
 Disabling Secure Boot while leaving a platform key installed keeps the machine
 in User Mode. In User Mode this setting skips enrollment without staging MOK.
-If `sbenroll=true` is also present, the explicit kernel argument takes
-precedence and retains its behavior, including possible MOK staging in User
-Mode.
+With `sbenroll=true` also present, the explicit kernel argument still permits
+MOK staging in User Mode. A Route C enrollment under the web option checks
+the server's enrollment file hashes even when the kernel argument is set.
+It stops before writing if the server refuses enrollment or the files fail
+verification.
 
 **Secure Boot keys enrolled** means FOS read back the expected platform key.
 The host's **Enrolled Via** field shows `registration` when FOG records that
-client report. If reporting fails, FOS reports the local result separately.
+client report. Skipping or failing enrollment closes the reporting window
+without recording enrollment. If the completion request fails, FOS retries
+the request once and reports a locally installed key separately from the
+server acknowledgement. Firmware writes are attempted only once. The server
+accepts a new success report for 15 minutes after authorizing enrollment.
+
 A firmware write attempt defers same-boot deployment to the existing reboot
 flow. After restart, check `SetupMode=0` and `SecureBoot=1` and verify that the
 client boots the expected trusted chain. Enable Secure Boot in firmware if the

@@ -40,6 +40,7 @@ FOS verifies the platform key by reading it back. If it attempted a firmware
 write, the client reboots before any deployment. The host record can show
 `registration` as the source of the reported key installation. Verify Secure
 Boot and the boot chain after the restart. The explicit `sbenroll=true` boot
-argument retains its separate behavior, including the possibility of a MOK
-prompt in User Mode. See
+argument can still prompt for MOK in User Mode. With the web option enabled,
+the Setup Mode path verifies the enrollment file hashes even when that
+argument is set. See
 [[kb/how-tos/secure-boot-setup-mode-enrollment#enroll-during-registration-in-fog-19|Setup Mode enrollment during registration]].
