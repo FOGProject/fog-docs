@@ -18,8 +18,8 @@ tags:
 
 >[!info] Fixed in FOG 1.8.1 (FOGProject/fogproject#3037)
 >The fix is in FOG 1.8.1 and later.
->Every release from 1.6.0 through 1.8.0 has the problem. Tracked as a
->security advisory.
+>Every release from 1.6.0 through 1.8.0 has the problem. See security
+>advisory [GHSA-f2j6-xwwq-pggw](https://github.com/FOGProject/fogproject/security/advisories/GHSA-f2j6-xwwq-pggw).
 
 ## Symptom
 
