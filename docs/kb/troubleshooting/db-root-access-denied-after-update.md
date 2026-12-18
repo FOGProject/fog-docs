@@ -17,7 +17,7 @@ tags:
 # Access Denied for root@localhost After a FOG Update
 
 >[!info] Applies to releases with fogproject#3057 and fogproject#3058
->FOG `dev-branch` now, stable with the next release. Local MariaDB 10.4 or
+>FOG 1.8.1.30 and later, on the Stable and Patches channels. Local MariaDB 10.4 or
 >later only.
 
 ## Symptom
