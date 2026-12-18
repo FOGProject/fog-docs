@@ -18,7 +18,7 @@ tags:
 # Resizable Capture Fails — sfdisk Failed to Apply the Partition Table
 
 >[!info] Fixed in FOS Latest
->The fix is in FOS (FOGProject/fos#287 and FOGProject/fos#289). A FOG server gets it when it uses the FOS kernel and init from the **Latest** release that contains that change. The **Kernel Update** and **Initrd Update** tabs on **Imaging → Boot → Kernels & Inits** install it (**FOG Configuration → Kernel Update** in FOG 1.8.0 and earlier).
+>The fix is in FOS (FOGProject/fos#287 and FOGProject/fos#289). A FOG server gets it when it uses the FOS kernel and init from the **Latest** release that contains those changes. The **Kernel Update** and **Initrd Update** tabs on **Imaging → Boot → Kernels & Inits** install it (**FOG Configuration → Kernel Update** in FOG 1.8.0 and earlier).
 
 ## Symptom
 
