@@ -53,6 +53,7 @@ The stock menu groups related entries into submenus. This is the layout:
     - **Full Registration**
     - **Quick Registration**
     - A **Quick Registration** entry for each custom quick registration profile
+    - **Replace Existing Host** (FOG 1.9 and later)
 - **Imaging**
     - **Deploy Image**
     - **Deploy Image by PIN**
@@ -286,6 +287,83 @@ The menu can show these messages to the technician:
 | `This host is not in a site this account manages.` | The host is registered, but not in a site the account manages. **Deploy Image**, **Join Multicast Session** and the Firmware entries refuse it. |
 | `That image is not in a site this account manages.` | **Deploy Image** refuses an image outside the sites of the account. The image list on the console shows only the images the account may deploy. |
 | `That session's image is not in a site this account manages.` | **Join Multicast Session** and Create Session refuse when a session with that name uses an image outside the sites of the account. |
+
+### Replace Existing Host
+
+>[!info] Applies to FOG 1.9 and later
+>Both the FOG server and FOS need the 1.9 release. An older FOS has no
+>**Replace Existing Host** entry.
+
+Use this entry when a registered host gets new hardware, for example a new
+motherboard or a replacement computer. The new computer takes over the record
+of the old host. You do not delete the host and register it again.
+
+The host keeps its ID, name, image, groups, snapins, printers, Active
+Directory settings, site and history. Only the hardware changes.
+
+**Who can do it.** The FOG account that you sign in with needs the `host.edit`
+permission. The host must be in a site that the account manages. An account
+with no site restriction can pick any host. See
+[[1.6/management/fos/using-fog-boot-menu#Site scope of the console login|Site scope of the console login]].
+
+**Steps.**
+
+1.  PXE boot the new computer. It must not be registered. **Registration**
+    shows on an unregistered computer only.
+2.  Choose **Registration**, then **Replace Existing Host**.
+3.  Enter the FOG user name and password.
+4.  Enter the name of the host to replace. FOS shortens a name of more than
+    15 characters to 15.
+5.  Read the preview. It shows the host, the MAC addresses that FOG will
+    remove, and the MAC addresses of this computer that FOG will add.
+    If the host is the wrong one, answer `y` to "Try another hostname?" and
+    enter another name.
+6.  At "Replace the hardware of *host* with this computer? (y/N)", type `y`.
+    Any other answer changes nothing.
+7.  If the host has an image, FOS asks "Deploy *image* to this computer now?
+    (y/N)". Type `y` to start a deploy. FOG queues a normal deploy task named
+    `Replace Host Deploy - <host>`. Type `n` to stop after the replace.
+
+If the reply to your confirmation is lost, run the replace again. FOG finds
+that this computer already is the host, says so, and changes nothing.
+
+**What FOG keeps and what it resets.**
+
+| Kept | Reset |
+|---|---|
+| Host ID and name | MAC addresses: the old ones go, the ones of this computer replace them |
+| Image, operating system and kernel settings | The hardware inventory of the old computer, and its firmware identity |
+| Groups, snapins and printers | The agent registration and the seats of the old computer |
+| Active Directory settings | The legacy client key |
+| Site | The Secure Boot state |
+| Task history and audit history | The architecture and the hardware model |
+| Primary user and other tags | |
+
+The reset parts belong to the old computer. This computer reports its own
+values the next time it runs inventory or the agent. The hardware model comes
+again from the rules in [[management/web/hardware-models|Hardware Models]].
+
+**The old computer.** The old computer has no MAC address on the host now.
+When it boots, FOG treats it as unregistered.
+
+**When FOG refuses.** FOG changes nothing and shows the reason:
+
+| Message | Meaning |
+|---|---|
+| `That FOG account may not edit hosts.` | The account lacks `host.edit`. |
+| `No host named <name> in your sites.` | The host does not exist, or it is outside the sites of the account. FOG gives the same answer for both. |
+| `<name> has an active task. Cancel it first.` | A task of any type is queued or running on the host. |
+| `MAC <address> belongs to another host.` | A MAC address of this computer is on another host record. |
+| `This computer's firmware matches another host.` | The firmware identity of this computer belongs to another host. |
+| `<name> changed since you confirmed it. Start again.` | Someone changed the host between the preview and your confirmation. |
+| `Error: Too many failed logins. Wait a few minutes and try again.` | The login limit for the address of this computer. It is the same limit as the other console logins. |
+
+**Audit.** Each replace writes one `host.replace` entry to the audit log, with
+one change row for each field. The old MAC addresses, firmware identity and
+hardware model are in it. A refusal writes a denied entry.
+
+For the host side of this task, see
+[[1.6/management/web/hosts#Replacing a host's hardware|Replacing a host's hardware]].
 
 ### Update Product Key
 
