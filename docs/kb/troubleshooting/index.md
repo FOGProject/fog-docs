@@ -46,6 +46,7 @@ or github issues to report the problem and get help.
 - [[no-disk-intel-raid-mode|FOS Finds No Disk on an Intel Machine in RAID Mode]] — fixed in FOS kernels built after 2026-12-01
 - [[wake-up-completes-queued-snapin-task|A Wake-up Task Completes the Host's Queued Snapin Task]] — fixed in FOG 1.7.2
 - [[check-tasks-use-only-one-disk|Disk Surface Test, Test Disk or File Recovery Uses Only One Disk]] — fixed in FOS Latest 20261203-135316
+- [[sfdisk-unsupported-command-resizable-capture|Resizable Capture Fails — sfdisk Failed to Apply the Partition Table]] — fixed in FOS Latest
 - [[set-e-script-stops-at-funcs-sh|A set -e Script Stops When It Sources funcs.sh]] — fixed in the next FOS release, promoted to Latest
 - [[dhcp-engine-switch-keeps-old-engine|Switching the DHCP Engine Leaves the Old Engine Running]] — fixed in FOG 1.7.0
 - [[bios-ipxe-gets-default-ipxe-params-not-found|Legacy BIOS iPXE Client Fails with "params: command not found"]] — fixed in FOG 1.7.0
@@ -88,6 +89,7 @@ or github issues to report the problem and get help.
 - [[slow-imaging-performance|Slow Imaging — How to Measure Where the Time Goes]] — the Performance Test task is FOG 1.6 and later
 - [[imaging-speed-shows-no-unit|Imaging Speed Shows a Number With No Unit, Such as "13.11/min"]] — fixed in FOG 1.7.0
 - [[export-cell-starts-with-apostrophe|An Exported Cell Starts With an Apostrophe]] — FOG 1.7.0 and later
+- [[export-software-page-shows-no-table|Export Software Page Shows No Table and No Export Buttons]] — fixed on `dev-branch`, FOG 1.8
 - [[save-succeeds-but-change-does-not-stick|A Save Reports Success, but the Change Does Not Stick]] — fault log line in FOG 1.7.0 and later
 - [[task-history-shows-in-progress-after-failure|Task History Shows In-Progress for a Task That Failed]] — fixed in FOG 1.7.0
 - [[nginx-install-fails|Install With nginx Fails or Shows PHP Source]] — fixed in FOG 1.7.0
