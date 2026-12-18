@@ -425,6 +425,21 @@ FOG shows "Cannot move the MAC address while *host* has an active task.
 Cancel or finish the task first." A scheduled task is not an active task
 until it starts, so it does not block a move.
 
+### Replacing a host's hardware
+
+>[!info] Applies to FOG 1.9 and later
+
+When a computer gets new hardware, keep the host. Do not delete it and
+register it again. PXE boot the new computer and choose **Registration**, then
+**Replace Existing Host**. The host keeps its ID, name, image, groups, snapins,
+printers, Active Directory settings, site and history. Only the MAC addresses
+and the hardware data change.
+
+The account that signs in needs `host.edit` on a host in its sites. FOG refuses
+a host with an active task. See
+[[1.6/management/fos/using-fog-boot-menu#Replace Existing Host|Replace Existing Host]]
+for the steps, what FOG resets, and the refusals.
+
 ### Host Status
 
 The **Ping Status** column on the host list shows whether the `FOGPingHosts`
