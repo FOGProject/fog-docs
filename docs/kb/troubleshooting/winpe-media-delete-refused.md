@@ -43,6 +43,10 @@ fall back to booting FOS, which is not what the entry says.
 If you choose **(none)**, the entry becomes a normal entry. A normal entry with
 no Parameters boots FOS. Add Parameters first, or delete the entry.
 
+In FOG 1.9 and later, the entry that FOG made for the set in the **WinPE**
+submenu (named `fog.winpe.<id>`) never blocks the delete: FOG deletes it with
+the set. Only an entry that you made, or that you pointed at the set, blocks it.
+
 An entry that you deleted and that is still in the Recycle Bin does not block
 the delete. After the media is gone, the Recycle Bin refuses to restore that
 entry.

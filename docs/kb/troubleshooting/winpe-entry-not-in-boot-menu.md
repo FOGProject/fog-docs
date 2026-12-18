@@ -35,6 +35,10 @@ Also check the usual reasons that any entry is hidden: who sees the entry (all
 hosts, registered hosts or unregistered hosts), a limit to a network, and the
 entry's submenu.
 
+In FOG 1.9 and later, FOG makes the entry for each set by itself, in
+**Imaging → WinPE** on the boot menu. When no set can boot on the client, the
+whole **WinPE** submenu is hidden.
+
 ## Fix
 
 1. Open **WinPE Boot Media**. The **Status** of the set must be **Ready**. If it
