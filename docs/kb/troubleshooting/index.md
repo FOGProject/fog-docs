@@ -20,6 +20,7 @@ or github issues to report the problem and get help.
 - [[fog-agent-host-shows-offline|FOG Agent Host Shows Offline While the Agent Checks In]] — fixed in FOG 1.7.0
 - [[troubleshoot-ftp|Troubleshooting FTP]]
 - [[sector-size-mismatch|Deploy Refused — Sector Size Mismatch]]
+- [[hybrid-mbr-capture-errors|Capture stops - GPT-HYBRID or a failed partition table check]]
 - [[fogstorage-grants-incomplete|Installer Shows fogstorage Grants Incomplete]]
 - [[db-root-access-denied-after-update|Access Denied for root@localhost After a FOG Update]]
 - [[archive-step-failed-imagerestore-denied|Storage Node Log Shows Archive Step Failed, imageRestore Denied]]
