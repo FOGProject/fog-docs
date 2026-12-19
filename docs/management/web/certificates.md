@@ -132,7 +132,7 @@ A storage node shows no Web server certificate tab, because its web address
 names the main server. If the key cannot be read, the line says that the
 value is not available.
 
-The SPKI line applies to FOG VERSION-TBD and later.
+The SPKI line applies to FOG 1.8.1.77 and later.
 
 ### External root CA
 
