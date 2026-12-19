@@ -358,6 +358,91 @@ The same narrowed export is on the API:
 `GET /api/v1/host/export?group=<name>` and `GET /api/v1/group/export?group=<name>`.
 An unknown group name answers 404.
 
+## Approve FOG Agent enrollment from another server
+
+>[!info] Applies to FOG 1.9 and later
+>Both servers need FOG 1.9 or later. The setting is off by default.
+
+This setting lets an independent server accept an approval that another
+server already gave. The two servers keep their own databases, certificate
+authorities and seats. They never exchange certificates, private keys or
+seats.
+
+When a device asks to enroll its FOG Agent, this server can ask the source
+if the source already approved the same device key. If the source approved
+it, this server enrolls the device. This server signs its own certificate and
+creates its own seat. The device still needs a registered host on this server.
+
+### Set it up
+
+Only a user with `*` sees these fields and can save them. They are on the
+**Edit** form of the server card.
+
+On the source:
+
+1. Create an API token that holds the `agentpeer.read` permission. Limit its
+   user to the hosts that the other server may enroll. A token with no limit
+   does not grant this permission.
+2. Click **Edit** on the card of the other server.
+3. Enter the ID of the token in **Local API token ID issued to this server
+   for agent approval checks**.
+4. Click **Save**.
+
+On the server that receives the approval:
+
+1. Confirm the pin of the source. See [[#Confirm the pin|Confirm the pin]].
+2. Save the token from the source. See [[#Save a token|Save a token]]. Use
+   the token with `agentpeer.read`.
+3. Click **Edit** on the server card.
+4. Tick **Use this server for agent enrollment approval**.
+5. Click **Save**.
+
+FOG refuses the save when the pin is not confirmed, when no token is saved,
+or when the token ID has no `agentpeer.read` permission.
+
+The setting works in one direction. Set it on the server that receives the
+approval. The source does not need the setting.
+
+### What counts as an approval on the source
+
+The source answers yes only when the exact device key has an active seat
+there. The seat must come from an enrollment that the source issued itself.
+An approval counts when it came from:
+
+- an administrator;
+- an enrollment token;
+- a deploy.
+
+An approval that came from another server never counts. Approvals do not
+pass from server to server.
+
+### Local rules win
+
+A local deny or a local seat removal always wins. A device that this server
+denied stays denied. A device with no usable approval stays **Pending**. If
+you remove a seat here, the device must enroll again. To withdraw a
+certificate at once, remove its seat on the server that issued it.
+
+If you set up more than one source, this server asks them in pairing order.
+It stops at the first source that approves. An unreachable source does not
+block the next one.
+
+### Turn it off
+
+FOG turns the setting off and clears the token ID when you change the
+**Web address**. It does the same when you confirm a different pin. Set it up
+again after you confirm the new pin. Deleting the token also clears the token
+ID. The server entry stays.
+
+### Audit
+
+Both servers write audit rows.
+
+- The source writes one row for each approval it gives. The row names the
+  pairing, the user of the token, the enrollment and the host.
+- This server writes the enrollment audit row. It names the source and the
+  pairing that it used.
+
 ## Edit or delete a server
 
 Click **Edit** on the server card to change the name, the address, the storage
