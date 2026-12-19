@@ -121,6 +121,19 @@ pin is not available.
 This applies to FOG 1.7.2 and later. An older server
 shows no such line.
 
+The tab also shows **Web certificate SPKI (SHA-256)**, with a **Copy**
+button. This is the same served key as the pin above, written as 64
+lowercase hex characters. Compare it with the value that
+`fog-agent profiles probe` prints before you trust this server in a FOG
+Agent credential profile. The installer prints the same value in its
+summary when it finishes.
+
+A storage node shows no Web server certificate tab, because its web address
+names the main server. If the key cannot be read, the line says that the
+value is not available.
+
+The SPKI line applies to FOG 1.8.1.77 and later.
+
 ### External root CA
 
 Upload a root CA in PEM and FOG installs it into the server's OS trust store,
