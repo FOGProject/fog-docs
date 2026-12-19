@@ -92,6 +92,10 @@ The FOG Agent reports the same serials when it enrolls, so a host that the
 agent enrolls has the fingerprint too. A memory change never blocks an agent
 that is already enrolled.
 
+When an agent enrolls, a host that matches only on the asset tag or the
+memory fingerprint is not a candidate. It does not block the host that the
+machine's MAC address names.
+
 The boot log shows the raw serials behind a fingerprint (see
 [[kb/reference/host-identity#Reading the log|Reading the log]]), so you can
 see which value to add to `FOG_HOST_IDENTIFY_SMBIOS_IGNORE` if your hardware
