@@ -84,6 +84,10 @@ when the machine reports the same set of modules. Add, remove or replace a
 module and the fingerprint stops matching. The other fields or the MAC then
 identify the host, and that boot records the new fingerprint.
 
+The fingerprint is a tiebreaker. It counts only for a host that already
+matches on the UUID, the system serial or the board serial. A fingerprint
+match alone identifies no host, and the MAC decides instead.
+
 The FOG Agent reports the same serials when it enrolls, so a host that the
 agent enrolls has the fingerprint too. A memory change never blocks an agent
 that is already enrolled.
@@ -178,9 +182,8 @@ What survives is compared against the `inventory` table:
 1. **One point per field that matches, compared field to field.** A serial
    that matches is only a match *in the same column*. A system serial that
    happens to equal some other host's board serial scores nothing.
-2. **At least one of the UUID, system serial, board serial or memory
-   fingerprint must match**
-   before the asset tag counts at all.
+2. **At least one of the UUID, system serial or board serial must match**
+   before the asset tag or the memory fingerprint counts at all.
 3. **The chassis asset tag breaks ties but cannot win alone.** It is the one
    value a person sets by hand, which makes it the right tiebreaker for
    machines whose other three fields are all placeholders - and the wrong
@@ -188,9 +191,12 @@ What survives is compared against the `inventory` table:
    tag breaks a tie only when one stored host holds it. A tag that two or
    more hosts hold, such as a company name typed into every machine, scores
    nothing.
-4. **The memory fingerprint scores like a serial.** It is one value for the
-   whole set of modules, so it scores one point and can identify a host by
-   itself. Each memory serial is checked against the placeholder list and
+4. **The memory fingerprint breaks ties but cannot win alone.** It is one
+   value for the whole set of modules, so it scores one point, but only for
+   a host that also matches on the UUID, the system serial or the board
+   serial. A machine whose UUID and serials are blank or placeholders is
+   therefore never identified by its memory. The MAC identifies it instead.
+   Each memory serial is checked against the placeholder list and
    your own list before the fingerprint is built, so an empty-slot value
    never counts.
 
@@ -210,6 +216,8 @@ Worked examples:
 | Asset tag `TAG-1` only | Host A: that asset tag, nothing else | **No opinion** - the asset tag cannot win by itself |
 | UUID `aaaa1111-…`, asset tag `ACME` | Host A and Host B: both hold that UUID. Host A and Host C: both hold `ACME` | **No opinion** - two hosts hold the tag, so it cannot break the tie |
 | System serial `SAME` | Host A: `SAME` in its *board* serial column | **No opinion** - fields are compared to their own kind |
+| Memory fingerprint only | Host A: that fingerprint, blank serials | **No opinion** - the fingerprint cannot win by itself |
+| System serial `SN-1`, memory fingerprint | Host A and Host B: both hold `SN-1`. Only Host A holds the fingerprint | **Host A** - the fingerprint breaks the serial tie |
 | UUID `FFFFFFFF-FFFF-…`, board serial `ABC1234` | Host A: that board serial | **Host A** - the junk UUID was discarded before the search, so only the board serial was in play |
 
 **No MAC address takes part in any of this.** The lookup runs against the
