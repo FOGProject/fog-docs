@@ -113,9 +113,67 @@ firmware computes it during POST.
 >of the enrollment task. Secure Boot must be off, or the platform in Setup Mode,
 >for the machine to get far enough to enroll.
 
+## Enroll during registration in FOG 1.9
+
+With a FOG 1.9 server and FOS that both support this feature, open
+**FOG Configuration → FOG Settings → FOG Boot Settings** and enable
+**FOG_REGISTRATION_SB_SETUP**. It is off by default. Configure Secure Boot
+signing and publish the server's enrollment files before enabling it.
+
+On the client, save the BitLocker recovery key where you can reach it without
+the client. Follow the manufacturer's instructions to enter UEFI Setup Mode
+manually. This action and enrollment can trigger BitLocker recovery. Route C
+replaces `db`, `KEK` and `PK`, so OEM entries and trust for vendor utilities or
+other operating systems may be lost. Check those requirements before
+proceeding.
+
+Boot the client into Full Registration, Quick Registration, or a Quick
+Registration Profile. After registration is accepted and FOS sends inventory,
+the setting permits the native write only if firmware reports `SetupMode=1`.
+Disabling Secure Boot while leaving a platform key installed keeps the machine
+in User Mode. In User Mode this setting skips enrollment without staging MOK.
+With the web option enabled, a server refusal to register the host also
+skips enrollment requested through `sbenroll=true`. In Setup Mode, FOS
+requires a usable manifest and verifies all four files before any write,
+even with `sbenroll=true`. In User Mode after accepted registration,
+the explicit argument still permits MOK staging. Older servers without
+the web option retain the explicit argument's existing behavior.
+
+**Secure Boot keys enrolled** means FOS read back the expected platform key.
+The host's **Enrolled Via** field shows `registration` when FOG records that
+client report. The server issues a one-time nonce with the manifest and
+accepts completion within 15 minutes. The nonce binds the report to the
+registration reply. It does not independently attest the firmware state.
+Anyone able to read the registration reply can obtain the nonce, so use a
+trusted provisioning network and boot chain.
+
+A skipped or unsuccessful attempt sends a completion without enrollment
+data. When the option remains enabled, FOG consumes the nonce for either
+outcome. FOS retries a failed request once, and an identical accepted
+retry receives the same acknowledgement. Firmware writes are attempted
+only once. FOS shows whether registration reporting was confirmed
+separately from local enrollment.
+
+A firmware write attempt defers same-boot deployment to the existing reboot
+flow. After restart, check `SetupMode=0` and `SecureBoot=1` and verify that the
+client boots the expected trusted chain. Enable Secure Boot in firmware if the
+platform requires it.
+
+The file hashes check that the downloads match the registration response.
+Use a trusted boot and provisioning network. When carried over HTTP, the
+response and its hashes rely on the same network trust as the downloads.
+Independent FOG servers can share an existing public trust anchor using
+`--secureboot-ca-cert` and keep separate signing keys. Each server needs its
+own complete local set of signed boot files and enrollment files.
+
 ## Requirements
 
 - **FOS release `20260804` or newer.** Earlier inits have no `fog.enrollsb`.
+- **Enrollment during registration requires a compatible FOG 1.9 server
+  and a FOS build with nonce-based registration completion.** Use a FOS
+  build that includes [the FOS registration change](https://github.com/FOGProject/fos/pull/281).
+  The minimum numbered FOS release for registration will be set when the
+  change ships. The earlier minimum above applies to the standalone task.
 - **`efitools` on the server.** The installer installs it and builds the signed
   variable updates (`PK.auth`, `KEK.auth`, `db.auth`, via
   `cert-to-efi-sig-list`, `sign-efi-sig-list`, `efi-updatevar`) automatically.
