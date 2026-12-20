@@ -170,10 +170,9 @@ own complete local set of signed boot files and enrollment files.
 
 - **FOS release `20260804` or newer.** Earlier inits have no `fog.enrollsb`.
 - **Enrollment during registration requires a compatible FOG 1.9 server
-  and a FOS build with nonce-based registration completion.** Use a FOS
-  build that includes [the FOS registration change](https://github.com/FOGProject/fos/pull/281).
-  The minimum numbered FOS release for registration will be set when the
-  change ships. The earlier minimum above applies to the standalone task.
+  and FOS release `20261220` or newer.** That release adds nonce-based
+  registration completion ([FOS #281](https://github.com/FOGProject/fos/pull/281)).
+  The earlier minimum above applies to the standalone task.
 - **`efitools` on the server.** The installer installs it and builds the signed
   variable updates (`PK.auth`, `KEK.auth`, `db.auth`, via
   `cert-to-efi-sig-list`, `sign-efi-sig-list`, `efi-updatevar`) automatically.
