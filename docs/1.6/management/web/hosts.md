@@ -532,6 +532,41 @@ where the two disagree:
 The second row is the one worth acting on. Full detail, including how to pick a
 port for a mixed fleet: [[1.6/kb/reference/ping-hosts-service|The Ping Hosts Service]].
 
+### Secure Boot state
+
+The **General** tab shows **Secure Boot (reported)**: the state the machine
+last reported, and when. The host list has a **Secure Boot** column for the
+same value.
+
+| Shown | What the machine reported |
+|---|---|
+| Secure Boot ON | UEFI, User Mode, Secure Boot enforcing |
+| Secure Boot OFF | UEFI, User Mode, Secure Boot off |
+| Setup Mode (unattended enrollment) | UEFI with no platform key, so FOG can write the keys with nobody at the console |
+| UEFI, state unreadable | UEFI, but the firmware variables could not be read |
+| Legacy BIOS (no Secure Boot) | a BIOS or CSM boot |
+| Never reported | nothing has reported a state for this host yet |
+
+Three things report the state:
+
+- **FOS, on every run.** In FOG 1.8.x and later with FOS from Latest, FOS
+  sends it when a task checks in, and with the inventory post of a Full or
+  Quick Registration. So a host with no operating system and no FOG agent
+  reports its state the first time it registers or runs any task.
+- **The FOG agent**, on its regular poll. See
+  [[management/web/fog-agent|FOG Agent]].
+- **The Enroll Secure Boot Key task**, when it finishes.
+
+An older FOS sends no state, so the field keeps its last value.
+
+A report changes only this field and its time. It never changes the
+**Secure Boot Enrolled** fields, which record what FOG enrolled and how.
+
+>[!warning] Advisory only
+>The machine reports its own state, and FOG does not verify it. FOG uses it
+>to filter hosts and to choose enrollment targets, never for a security
+>decision.
+
 ### Disk Health tab
 
 >[!info]
