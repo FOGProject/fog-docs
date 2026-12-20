@@ -277,6 +277,14 @@ via Users → List All Users →
 Enable** checkbox on that tab must be ticked, or the token is rejected even when
 sent.
 
+>[!important] From FOG 1.9, both tokens are shown once
+>FOG stores only a hash of each token. The settings page and the user's API
+>tab show the field empty. To get a token you can copy, click **Reset Token**:
+>the new token shows once. Copy it before you leave the page, then update
+>every script that sends the old one. The upgrade keeps every existing token
+>working. A new 1.9 install shows no global token, so click **Reset Token**
+>once before you first use the token pair.
+
 This is **not** the same credential as an API token. The two are separate, with
 separate properties; see [Bearer token](#bearer-token-recommended) above. This
 one is unchanged from 1.5.x and keeps working exactly as it always has.
