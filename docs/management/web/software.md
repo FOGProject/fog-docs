@@ -1000,3 +1000,18 @@ happens when another enabled entry has the same backend and package. The agent
 gets only one of the two entries on a host, the one linked first. **Hosts
 Targeted** leaves out the hosts that get the other entry. The left list does
 not.
+
+### Clickable counts
+
+>[!info]
+>Applies to FOG 1.8.x and later.
+
+On **Software** → **Overview**, the **Hosts Targeted** tile and each status
+tile are buttons. Click one to open a small dialog that lists the hosts the
+tile counts, sorted by name. A status tile lists the targeted hosts in that
+status. Each name links to the edit page of the host. The list is read-only and
+scrolls. Close the dialog to stay on the page.
+
+A count of 0 is not a button. A tile is a button only when you hold the view
+permission for hosts (`host.view`). When site scoping is on, the list shows
+only the hosts in your sites.

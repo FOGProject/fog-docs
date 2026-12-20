@@ -419,6 +419,26 @@ hosts the group should hold, such as the seats in a classroom. 0 means not set.
 >[[#Members that already have a task]]). A `Mixed images` badge means the
 >group deploy asks which image to send.
 
+### Clickable counts
+
+>[!info]
+>Applies to FOG 1.8.x and later.
+
+A count tile that counts hosts is a button. Click it to open a small dialog
+that lists the hosts the tile counts, sorted by name. Each name links to the
+edit page of the host. The list is read-only and scrolls. Close the dialog to
+stay on the page.
+
+-   The tiles **Members**, **Online**, **Offline** and **Disk issues** are
+    buttons.
+-   On the edit page of a group, the **Members** count in the info card is also
+    a button. It updates when you add hosts to the group or remove them.
+-   A count of 0 is not a button. The dialog for an empty group says "No hosts
+    in this group."
+-   A count is a button only when you hold the view permission for hosts
+    (`host.view`). Without it, the count stays plain text.
+-   When site scoping is on, the list shows only the hosts in your sites.
+
 ## Deploying an image to a group
 
 A group **Deploy** or **Multi-Cast** task asks which image to send, in the
