@@ -438,6 +438,13 @@ Click an item to see its nodes on the right:
 - A table with one row for each node: its storage group, its role, its
   state, when the service last checked it, and the message.
 
+In FOG 1.8.x and later, the **Nodes in Sync** and **Problems** tiles are
+buttons. Click one to open a small, read-only dialog that lists the nodes the
+tile counts, sorted by name. Each name links to the edit page of the node. The
+dialog scrolls. Close it to stay on the page. A count of 0 is not a button. A
+tile is a button only when you hold the view permission for storage nodes.
+**Last Copy** is not a button.
+
 The service writes a state only when it decides something for a node:
 
 | State | Meaning |

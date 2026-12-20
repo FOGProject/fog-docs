@@ -318,4 +318,18 @@ under a job canceled later still counts by its return code. See
 FOG does not record the size of a snapin on each storage node, so the Storage
 card shows no size.
 
+### Clickable counts
+
+>[!info]
+>Applies to FOG 1.8.x and later.
+
+On **Snapins** → **Overview**, the **Hosts Assigned** tile is a button. Click
+it to open a small dialog that lists the hosts the tile counts, sorted by name.
+Each name links to the edit page of the host. The list is read-only and
+scrolls. Close the dialog to stay on the page.
+
+A count of 0 is not a button. The tile is a button only when you hold the view
+permission for hosts (`host.view`). When site scoping is on, the list shows
+only the hosts in your sites.
+
 The next time you image the computer the FOG Service will attempt to install that snapin. If you have problems, please see the fog log file located at c:\fog.log on the client PC.

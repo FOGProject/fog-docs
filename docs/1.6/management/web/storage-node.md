@@ -926,6 +926,14 @@ The badge in the list is the number of nodes in the group. The summary shows:
 | Nodes | Each node: its role (Master or Member), whether it is enabled, its load, and its free disk space. Load is the used slots plus the queued slots, out of **Max Clients**. Click a node name to open the node's edit page. |
 | Integrity (in the Nodes table) | The count of the group's images for each integrity state on that node, for example "12 Verified · 1 Failed". A state with a count of zero is left out. |
 
+The **Nodes**, **Images** and **Snapins** tiles are buttons. Click one to open
+a small, read-only dialog that lists what the tile counts, sorted by name. The
+**Nodes** tile lists the enabled nodes. Each name links to its edit page. The
+dialog scrolls. Close it to stay on the page. A count of 0 is not a button.
+A tile is a button only when you hold the view permission of the kind it lists:
+storage nodes, `image.view` or `snapin.view`. When site scoping is on, the list
+shows only what your sites reach.
+
 ### Storage Nodes Overview
 
 The list shows each node with its storage group in brackets. The badge is the
@@ -941,6 +949,15 @@ node's used slots, the same number as **Active Now**. The summary shows:
 | Disk Use | The free and total space of the node's image store. |
 | FOG Version | The FOG version the node reports. |
 | Images in the Storage Group | The images assigned to the node's group, with their size on the server. The table has an **Integrity** column. It shows one badge for each image, for this node. Click the badge to open the **Integrity** tab of the image. A disabled image shows "—". |
+
+The **Active Now** and **Queued** tiles are buttons. Click one to open a small,
+read-only dialog with one row for each slot. A row shows a host and its task
+type. A multicast session is one row. Each host name links to its edit page.
+The dialog scrolls. Close it to stay on the page. A count of 0 is not a
+button. A tile is a button only when you hold the view permission for hosts
+(`host.view`). When site scoping is on, a task of a host outside your sites
+shows as "A host outside your sites", so the list still matches the count. This
+is FOG 1.8.x and later.
 
 The page reads **Disk Use** and **FOG Version** from the node itself, once each
 time you select the node. **FOG Version** can show two other values:

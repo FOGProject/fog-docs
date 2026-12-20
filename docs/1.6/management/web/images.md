@@ -105,6 +105,19 @@ only to a user with the `image.edit` permission.
 Both buttons ask you to confirm first, and both are recorded in the audit
 log. To capture the image again also settles it.
 
+### Clickable counts
+
+>[!info]
+>Applies to FOG 1.8.x and later.
+
+On **Images** → **Overview**, the **Hosts Assigned** tile is a button. Click it
+to open a small dialog that lists the hosts the tile counts, sorted by name.
+Each name links to the edit page of the host. The list is read-only and
+scrolls. Close the dialog to stay on the page.
+
+A count of 0 is not a button. The tile is a button only when you hold the view
+permission for hosts (`host.view`). When site scoping is on, the list shows
+only the hosts in your sites.
 
 ## Creating Image objects
 

@@ -39,6 +39,15 @@ Online and offline come from the `FOGPingHosts` service, as the **Ping Status** 
 
 The page needs the same permission as **List All Hosts**. A user limited to some sites sees the numbers for the hosts in those sites only.
 
+### Clickable counts
+
+>[!info]
+>Applies to FOG 1.8.x and later.
+
+The **Online**, **Offline** and **Agents Enrolled** tiles are buttons. Click one to open a small dialog that lists the hosts the tile counts, sorted by name. Each name links to the edit page of the host. The list is read-only and scrolls. Close the dialog to stay on the page.
+
+A count of 0 is not a button. A count is a button only when you hold the view permission for hosts (`host.view`). When site scoping is on, the list shows only the hosts in your sites. The **Hosts**, **Disk issues**, **Pending Approval** and **Active Tasks** tiles keep their links to the full pages.
+
 ## Adding a new host
 
 [[1.6/management/web/storage-node#Adding a Storage Node|Adding a Storage Node]]
