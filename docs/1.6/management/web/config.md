@@ -43,6 +43,75 @@ The sidebar shows **API Tokens** to users with `apitoken.view`, **Webhooks** to
 users with `webhook.view`, **Boot PINs** to users with `task.task`, and
 **Deleted Menu Items** to users with `ipxe.view`.
 
+## FOG Version Information
+
+>[!info] Applies to FOG 1.9 and later
+>The expanded version overview and the FOS channel selector are new in FOG 1.9.
+
+Open **FOG Configuration → Home** to see the installed FOG version and the
+installed FOS kernels and initrds. FOG shows each boot file's version and release
+tag when it can identify them. A file can be present even when its metadata is
+unavailable.
+
+The table lists the available FOG server version in each channel.
+
+| Channel | Version shown |
+| --- | --- |
+| **Stable** | The published FOG release. |
+| **Patches** | The stable release base and patch build from the development branch. |
+| **Beta** | The build on the newest numbered Beta branch. |
+
+**Update available** means FOG found a newer comparable version. Stable and
+Patches use release versions, while Beta uses Beta versions. A comparison
+across these families leaves the status blank. FOG reports **Version
+comparison unavailable** when it cannot identify or parse a version needed
+for the comparison. **Not published** means there is no version for that
+channel. **Unavailable** means the lookup did not supply a version.
+
+Users with `remoteserver.view` also see **Paired FOG Servers**, with installed
+FOG and FOS versions, applicable update notices and the time of the last
+successful check in the current page view. The local overview loads separately
+from the peer requests. See [[management/web/remote-fog-servers#Version information|Version information for paired servers]].
+
+FOG reuses a usable GitHub response for up to 15 minutes. The next request
+after it expires checks GitHub again. The FOG channel versions and each FOS
+catalog selection are cached separately. Failed lookups are eligible for
+another attempt on the next request.
+
+## Choose a FOS channel
+
+Open **Imaging → Boot → Kernels & Inits**, then **Kernel Update** or **Initrd
+Update**. Under **Available downloads**, choose a **FOS channel**.
+
+| Selection | Catalog |
+| --- | --- |
+| **FOS Release** | The FOS tag matching the three-part FOG release. On a build with a longer version, it uses the three-part release base shipped with that build. |
+| **Latest** | The current release returned by the FOS project's Latest endpoint. FOG displays its concrete tag. |
+| **Release history** | The available catalog of earlier releases. |
+
+The initial selection is **FOS Release** for a three-part FOG release and
+**Latest** for a version with a build suffix. The web selection is independent
+of the installer's channel preference.
+
+>[!note] Four-part Stable versions
+>On a four-part Stable build, choosing **FOS Release** in the web UI uses
+>the shipped three-part base tag. For example, a build of `1.8.1.30` based on
+>`1.8.1` uses FOS tag `1.8.1`. The current installer falls through to Latest
+>for a four-part version even when invoked with `--fos-channel release`.
+
+Choose a row for the client architecture and check the tag and component
+versions in the confirmation. Keep **Also download the matching initrd from
+this release** or **Also download the matching kernel from this release**
+selected to install a pair. FOG offers the companion only when its release
+tag and architecture match. If it is unavailable, choose a release that
+contains both files before replacing the pair used by clients.
+
+Installing boot files requires `settings.edit` and uses the existing FOS
+download, signing and upload paths. When installing a pair, FOG downloads both
+files before either enters installation. The version overview and channel
+selector leave FOG server updates to the administrator. The overview never
+changes a paired server.
+
 ## iPXE settings
 
 In FOG 1.8.1 and later, the **iPXE Menu Configuration** page is gone. Its 16

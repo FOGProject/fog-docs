@@ -134,6 +134,23 @@ administrator. After the fix, click **Test** again.
 
 `remoteserver.view` is enough to run Test.
 
+## Version information
+
+>[!info] Applies to FOG 1.9 and later
+
+Open **FOG Configuration → Home** and look under **Paired FOG Servers**. The
+overview uses the existing confirmed TLS pin and saved API token with
+`imagetransfer.pull`. It reads the peer's installed version and boot file
+information. When versions are comparable, it checks for updates using the
+same channel versions as the local overview.
+
+A reachable older server can still be paired and offer images through its
+existing image-transfer API. If it lacks the newer version operation, the
+overview reports **Server API does not provide version information**. A
+missing token, pin mismatch, or unreachable server has its own status. Local
+version information remains available independently of a peer's response.
+See [[1.6/management/web/config#FOG Version Information|FOG Version Information]].
+
 ## Fix a check from the Test line
 
 >[!info] Applies to FOG 1.9 and later
