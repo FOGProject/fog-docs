@@ -45,9 +45,8 @@ users with `webhook.view`, **Boot PINs** to users with `task.task`, and
 
 ## FOG Version Information
 
->[!info] Availability
->The expanded version overview and FOS channel selector are available on builds
->that include [FOG PR #3130](https://github.com/FOGProject/fogproject/pull/3130).
+>[!info] Applies to FOG 1.9 and later
+>The expanded version overview and the FOS channel selector are new in FOG 1.9.
 
 Open **FOG Configuration → Home** to see the installed FOG version and the
 installed FOS kernels and initrds. FOG shows each boot file's version and release
