@@ -113,5 +113,6 @@ or github issues to report the problem and get help.
 - [[import-hidden-from-site-limited-user|Imported Host or Group Is Not Visible to a Site-Limited User]] — fixed in FOG 1.7.2
 - [[pull-group-adds-existing-local-host|Pull Group Adds an Existing Local Host to the Pulled Group]] — fixed after FOG 1.8.1.30
 - [[import-logs-database-save-failed-insertid-0|Host Import Logs "Database save failed ... insertId=0"]] — fixed in FOG 1.7.2
+- [[import-authfailcount-set-by-server-warning|Host Import Warns "authFailCount is set by the server" on Every Row]] — fixed after FOG 1.8.1.199
 - [[winpe-media-delete-refused|WinPE Media Delete Is Refused — "This WinPE media is used by the iPXE menu entry"]] — FOG 1.8 and later
 - [[winpe-entry-not-in-boot-menu|The WinPE Entry Does Not Show in the Boot Menu]] — FOG 1.8 and later
