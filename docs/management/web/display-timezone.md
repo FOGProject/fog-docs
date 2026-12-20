@@ -57,6 +57,9 @@ you back on `FOG_TZ_INFO`.
 
 Every signed-in user can set this, including an account with no role assigned.
 
+The format the dates are written in (12-hour or 24-hour, the order of the
+date) is a separate choice: see [[date-time-format|Date and Time Format]].
+
 ### What it covers
 
 - dates on any list — tasks, hosts, images, snapins, the audit log
