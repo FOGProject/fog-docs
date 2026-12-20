@@ -549,9 +549,9 @@ same value.
 
 Three things report the state:
 
-- **FOS, on every run.** In FOG 1.8.x and later with FOS from Latest, FOS
-  sends it when a task checks in, and with the inventory post of a Full or
-  Quick Registration. So a host with no operating system and no FOG agent
+- **FOS, on every run.** In FOG 1.8.1.239 and later, with FOS from Latest,
+  FOS sends it when a task checks in, and with the inventory post of a Full
+  or Quick Registration. So a host with no operating system and no FOG agent
   reports its state the first time it registers or runs any task.
 - **The FOG agent**, on its regular poll. See
   [[management/web/fog-agent|FOG Agent]].
