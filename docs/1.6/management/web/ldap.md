@@ -357,6 +357,121 @@ whether accounts authenticated through that server may use the
 still carries only their role's permissions — see
 [[management/web/roles#API tokens follow roles|API tokens follow roles]].
 
+## Kerberos sign-in
+
+A user on a domain-joined PC already holds a Kerberos ticket. With Kerberos
+sign-in on, FOG accepts that ticket, so the user does not type a password.
+Apache checks the ticket (SPNEGO). FOG then finds the user on the LDAP
+server and applies the same group mappings as a password login.
+
+Requires LDAP plugin 1.7.0 or later, and Apache. FOG does not support
+Kerberos sign-in behind nginx.
+
+### How FOG decides
+
+1. The browser opens `/fog/ext/ldap/kerberos`. Apache asks for a ticket
+   and checks it against the FOG server's keytab.
+2. Apache passes the principal, for example `jdoe@CORP.EXAMPLE.COM`, to
+   FOG. FOG reads it on this one URL only, and only when Apache used
+   Negotiate.
+3. FOG asks each LDAP server that has **Kerberos sign-in** on and lists the
+   realm (`CORP.EXAMPLE.COM`). It finds `jdoe` with the server's bind
+   account and matches the groups.
+4. No server finds the user, or the groups grant nothing: no session. The
+   user returns to the sign-in form with a message.
+
+A local account with the same name is never taken over. The role network
+limits and the API-only refusal apply as they do to a password login. The
+login history shows the session with the source `kerberos`.
+
+### Server settings
+
+| Setting | What it does |
+|---|---|
+| **Kerberos sign-in** | This server answers Kerberos sign-ins. It needs a bind DN and bind password, because FOG does not have the user's password to search the directory with. |
+| **Kerberos realms** | The realms this server answers for, comma-separated, for example `CORP.EXAMPLE.COM`. FOG stores them in capital letters and compares them without regard to case. |
+
+The global setting `FOG_PLUGIN_LDAP_KERBEROS_REDIRECT` (FOG Configuration,
+category **Plugin: LDAP**) sends the login page straight to Kerberos
+sign-in. It is off by default. A browser without a ticket returns to the
+sign-in form, and **Log out** goes to the sign-in form, so local password
+login always stays available. Turn on automatic redirect for one provider
+only. When an OpenID Connect provider also has it on, the login page goes
+to one of them, and which one is not fixed.
+
+### Set up the domain side
+
+1. Create a service account for the FOG web server, for example
+   `svc-fogweb`. Set its password to never expire.
+2. Register the SPN for the name users type in the browser:
+   `setspn -S HTTP/fog.corp.example.com svc-fogweb`
+3. Create the keytab:
+   `ktpass -princ HTTP/fog.corp.example.com@CORP.EXAMPLE.COM -mapuser CORP\svc-fogweb -crypto AES256-SHA1 -ptype KRB5_NT_PRINCIPAL -pass * -out fog-http.keytab`
+4. Copy the keytab to the FOG server, for example to
+   `/etc/apache2/fog-http.keytab` (`/etc/httpd/` on Red Hat family systems).
+   Give it to root and the Apache group, mode `0640`.
+5. Add the FOG name to the browsers' intranet zone (Edge and Chrome on
+   Windows read the Local intranet zone; Firefox reads
+   `network.negotiate-auth.trusted-uris`).
+
+Use the name in the SPN to open FOG. A browser asks for a ticket for the
+name in its address bar. An IP address gets no ticket.
+
+### Set up Apache
+
+Install the module: `libapache2-mod-auth-gssapi` (Debian, Ubuntu; then
+`a2enmod auth_gssapi`) or `mod_auth_gssapi` (Red Hat family). Put this
+block in its own file, not in the FOG site file. The FOG installer writes
+the FOG site file again on every install and update, and does not touch
+a separate file.
+
+- Debian, Ubuntu: `/etc/apache2/conf-available/fog-kerberos.conf`, then
+  `a2enconf fog-kerberos`.
+- Red Hat family: `/etc/httpd/conf.d/fog-kerberos.conf`.
+
+A `<Location>` block at this level applies to every site on the server,
+the FOG HTTPS site included.
+
+```apache
+<Location "/fog/ext/ldap/kerberos">
+    AuthType GSSAPI
+    AuthName "FOG Kerberos sign-in"
+    GssapiCredStore keytab:/etc/apache2/fog-http.keytab
+    GssapiAllowedMech krb5
+    GssapiLocalName Off
+    GssapiBasicAuth Off
+    Require valid-user
+    ErrorDocument 401 "<html><head><meta http-equiv='refresh' content='0;url=/fog/management/login.php'></head><body><a href='/fog/management/login.php'>Sign in</a></body></html>"
+</Location>
+```
+
+- `GssapiLocalName Off` keeps the realm in the principal. FOG needs it to
+  pick the LDAP server, and refuses a principal without one.
+- `GssapiBasicAuth Off` keeps the browser password box away. FOG refuses a
+  Basic sign-in on this URL anyway.
+- The `ErrorDocument` line sends a browser without a ticket to the sign-in
+  form. It must be a quoted string. A URL there makes Apache send a
+  redirect in place of the 401, and the browser then never offers its
+  ticket.
+
+Change `/fog/` if FOG is not at the default web root. Run
+`apachectl configtest`, then reload Apache.
+
+### When it does not sign in
+
+The reason is in the web server error log, with the prefix
+`FOG LDAP Kerberos`. The browser only shows "Kerberos sign-in did not
+complete", so the page does not tell a visitor about your setup.
+
+| Log says | Fix |
+|---|---|
+| `AUTH_TYPE is not Negotiate` | The `<Location>` block is missing, or it does not match the URL. |
+| `REMOTE_USER has no realm` | Set `GssapiLocalName Off`. |
+| `no LDAP server accepts the realm` | Add the realm to **Kerberos realms** on the server, and turn on **Kerberos sign-in**. |
+| `Kerberos sign-in needs a bind account` | Set the bind DN and bind password on the server. |
+| `no directory vouches for` | The user is not in the directory, or is in none of the mapped groups. |
+| `belongs to another sign-in provider` | A local or OpenID Connect account has the same name. FOG does not take it over. |
+
 ## Upgrade notes
 
 - **Existing directory accounts are not given a role by the upgrade.**
