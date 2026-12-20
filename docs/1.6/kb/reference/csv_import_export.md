@@ -64,6 +64,7 @@ as CSV files from each object's **Import** / **Export** page — see
   - [Module](#module)
   - [Storage Group](#storage-group)
   - [Storage Node](#storage-node)
+- [Reading the import result](#reading-the-import-result)
 - [Plugin extensibility](#plugin-extensibility)
 
 ---
@@ -502,6 +503,53 @@ field is the associations column.
 primac,name,description,associations
 00:11:22:33:44:55|00:11:22:33:44:66,PC-Lab-01,Front lab PC,"groups:Lab A|Lab B;snapins:7zip|Chrome|VLC;printers:FrontDesk"
 ```
+
+---
+
+## Reading the import result
+
+>[!info] New with FOGProject/fogproject#3170
+>The result is on the Patches channel (`dev-branch`) now, and on Stable with
+>the next release. Older versions list every row message in one list, with
+>no counts.
+
+An import always runs every row. One bad row does not stop the rows after
+it. The result starts with the counts, then lists the rows that need a look,
+in three groups:
+
+```
+Imported: 1. Already exist: 2. Failed: 1.
+
+Failed rows:
+Row #5: No viable macs to use
+
+Already exist:
+Row #3: Host "PC-Lab-02" already exists
+Row #4: One or more macs are associated with a host
+
+Warnings:
+Row #2: siteScopeID value "No Such Scope" did not match any NetworkScope by id or name; left unset
+```
+
+| Group | What it means |
+|---|---|
+| **Failed rows** | The row was not imported. Fix the row and import it again. |
+| **Already exist** | The row was not imported, because an item with that name is already on this server. For a host, its primary MAC (the first MAC in `primac`) can also already belong to a host. Importing the same file again lists every row here. |
+| **Warnings** | The row was imported, but part of it was not applied, for example an association that did not resolve. |
+
+The row number counts the header row, so it is the row number a spreadsheet
+shows.
+
+The title says how the import ended:
+
+- **Import Succeeded:** every row was imported, with no warnings.
+- **Import Succeeded With Warnings:** every row was imported, and some rows
+  have warnings.
+- **Import Partially Succeeded:** at least one row failed or already exists.
+
+An extra MAC (the second or later MAC in `primac`) that another host holds
+fails the row. It does not count as "already exist", because the row's own
+host is not on this server.
 
 ---
 
