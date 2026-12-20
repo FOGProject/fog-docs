@@ -293,6 +293,11 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
                                                 of all RFC1918 ranges
               --web-ca-cert/-key/-root  Bring your own CA for the WEB zone only
                                                 (equivalent to --external-ca --ca-*)
+              --client-cert/--client-key Your own CLIENT COMMUNICATION keypair,
+                                                the one every registered fog-client pins. Both
+                                                or neither. Swapping it warns and proceeds --
+                                                every client must then be reinstalled or
+                                                re-pinned
               --secureboot-ca-cert      Your own SECURE BOOT intermediate: the
                                                 certificate enrolled in firmware. Pair it with
                                                 --secure-boot-key/--secure-boot-cert, which name
@@ -515,6 +520,42 @@ sudo ./installfog.sh --extra-server-ip 192.168.1.20
 - A certificate you manage yourself is not re-issued. Re-issue it yourself.
 
 Available in FOG 1.7.0.
+
+### The client communication keypair
+
+The `--web-ca-*` options cover the certificate that a browser and iPXE see. They
+do not cover the keypair that FOG uses to encrypt and decrypt what it exchanges
+with fog-client. That keypair is a separate zone.
+
+| Option | Use it when |
+| --- | --- |
+| `--client-cert` + `--client-key` | You want FOG to use a client communication keypair that you supply, not the one it generates. Give both or neither. The installer refuses half a pair, and it refuses a key that does not match its certificate. |
+
+>[!warning] Every registered client pins this keypair
+>The installer accepts a different valid pair on a server that already has
+>one. It warns and continues. Then **every registered host must have
+>fog-client reinstalled or re-pinned**. Until then, that host fails to check
+>in, and the server reports nothing.
+>
+>The same pair given again is not a re-pin and gives no warning. An upgrade
+>that repeats the flags is safe.
+
+The installer records the paths. It does not copy the files. `.fogsettings`
+keeps them as `PKI_client_encrypt_cert` and `PKI_client_encrypt_key`, and FOG
+reads the files where you put them. The names in `pki/client/` are symlinks to
+your files. Two consequences:
+
+- **Keep the files where they are.** If a recorded file is gone, the next
+  install falls back to FOG's own keypair in `pki/client/leaf/`. Every
+  registered client then fails to check in until it is re-pinned.
+- **The installer sets the owner and mode of the private key** to
+  `root:<web user>` and `0640`. The web server reads the key on every
+  fog-client check-in, and a stricter mode fails each check-in with
+  `Private key not readable`. The installer does not change the folder that
+  holds the files, so the web user must be able to enter that folder. A folder
+  under `/opt/fog` works. A folder under a home directory usually does not.
+
+See [[1.6/kb/reference/pki-zones|FOG's Certificate Zones]] for the zone layout.
 
 ### Name constraints
 
