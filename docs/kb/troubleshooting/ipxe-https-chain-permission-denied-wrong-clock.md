@@ -53,6 +53,14 @@ Certificate checks stay on. The installer writes `default.ipxe`, so run the inst
 
 You must also send option 42 from your DHCP server. When FOG runs your DHCP server, give the installer your NTP servers, and it writes option 42.
 
+If you cannot add option 42, for example with ProxyDHCP, give the installer a fallback server:
+
+```
+./installfog.sh --ipxe-ntp <ntp_server>
+```
+
+`<ntp_server>` is an IPv4 address or a host name. iPXE then uses option 42 first, and the fallback server when DHCP sends no option 42 or that server does not answer. The installer keeps the value for later updates. `--ipxe-ntp no` clears it.
+
 ## Check the clock
 
 1. At the error, press `s` to open the iPXE shell.
