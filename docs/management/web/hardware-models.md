@@ -11,6 +11,8 @@ tags:
     - management
     - web-management
     - inventory
+    - 1_9-changes
+    - bundles
 ---
 
 # Hardware Models
@@ -246,6 +248,39 @@ Where you see the policy:
   **from model** when the model made the rule stricter, and **global setting**
   when it did not.
 
+## Bundles
+
+>[!info] Applies to FOG 1.9 and later
+
+A model can grant [[management/web/bundles|bundles]]. Every host of the model
+then gets the items of each bundle. A new host gets them when a rule or a
+person gives it the model. The host needs no other change.
+
+1. Open the model.
+2. Open the **Bundles** tab.
+3. In the **Grant a bundle** card, select a **Bundle**.
+4. Optional: select an **Image OS**. The grant then applies only to a host
+   whose image has that OS. Leave it empty for every host of the model. The
+   list shows such a grant with the OS **Any**.
+5. Click **Grant bundle**.
+
+To stop a grant, click **Remove** on its row.
+
+Example. The model `Latitude 5440` grants the bundle `Dock drivers` with no OS,
+and the bundle `Office` with the OS Windows. A Latitude 5440 host with a
+Windows image gets both bundles. A Latitude 5440 host with a Linux image gets
+only `Dock drivers`. A host with no image gets only `Dock drivers`.
+
+A model grants a bundle once. A second grant of the same bundle is refused.
+To change the OS of a grant, remove it and add it again.
+
+The **Bundles** tab of a host shows the bundles that its model grants it, in
+the card **Bundles from the hardware model**. The card is read only. See
+[[management/web/bundles#What a host gets|What a host gets]] for the order.
+
+When you delete a model, FOG removes its grants. When you delete a bundle, FOG
+removes every grant of the bundle.
+
 ## The Hardware model column
 
 The **Host devices** table on the **Firmware** page has a **Hardware model**
@@ -280,6 +315,11 @@ More rules apply:
 - The host lists, the host counts and **Apply rules now** include only the hosts
   in the sites of the user. See [[management/web/site-scoping|Site Scoping]].
   The catalog itself (models, rules and manufacturers) has no site.
+- The **Bundles** tab of a model needs `bundle.view`. To add or remove a
+  grant, the user needs `bundle.edit` and `hardwaremodel.edit`. A model grant
+  reaches hosts in every site, so a site-limited admin cannot add or remove
+  one. A site-limited admin also cannot change or delete a bundle that a model
+  grants, or delete a model that grants a bundle. FOG answers `403`.
 - The **Hardware model** choice on the host **Inventory** tab saves through
   `host.edit`, like the other inventory fields.
 - A user with `host.view` sees the model name on the **Host devices** table and
@@ -287,7 +327,8 @@ More rules apply:
   Neither needs `hardwaremodel.view`.
 
 The REST API uses the same permission. The route classes are `hardwaremodel`,
-`hardwaremodelrule`, `hardwaremanufacturer` and `hardwaremanufactureralias`.
+`hardwaremodelrule`, `hardwaremanufacturer`, `hardwaremanufactureralias` and
+`hardwaremodelbundleassociation` (the bundle grants).
 
 ## Before you start
 

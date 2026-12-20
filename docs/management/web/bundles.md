@@ -101,7 +101,10 @@ link on the host or the group.
 
 ## Grant a bundle
 
-You grant a bundle from a group or from a host.
+You grant a bundle from a group, from a host, or from a hardware model. A
+model grants a bundle to every host of the model. See
+[[management/web/hardware-models#Bundles|Hardware Models]]. The steps below
+are for a group or a host.
 
 1. Open the group or the host.
 2. Open **Associations**, then the **Bundles** tab.
@@ -126,6 +129,9 @@ in this order:
 3. The bundles that the host grants, in the host's bundle order.
 4. The bundles that each group of the host grants, in the group's bundle
    order.
+5. The bundles that the hardware model of the host grants, in the order you
+   added them. FOG skips a grant with an OS that the host's image does not
+   have. This source applies to FOG 1.9 and later.
 
 Inside a bundle, the items keep the order you set on the bundle.
 
@@ -146,7 +152,8 @@ action Uninstall, because the direct link on G wins.
 ## The Granted to tab
 
 The **Granted to** tab of a bundle lists the groups and the hosts that grant
-it. The tab is read only.
+it. From FOG 1.9 it also lists the hardware models that grant it, in the card
+**Hardware models that grant this bundle**. The tab is read only.
 
 A site-limited admin sees only the groups and hosts in their own sites. The
 tab shows one more line with the number of the others, for example "2 more
