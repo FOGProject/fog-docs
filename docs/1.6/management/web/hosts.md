@@ -547,8 +547,12 @@ same value.
 | Legacy BIOS (no Secure Boot) | a BIOS or CSM boot |
 | Never reported | nothing has reported a state for this host yet |
 
-Three things report the state:
+Four things report the state:
 
+- **iPXE, on every PXE boot.** With iPXE v2.0.0-fog.12 or later, which the
+  FOG installer installs, the boot menu request carries the firmware's
+  `SecureBoot` and `SetupMode` values. So a host that only PXE-boots to the
+  menu still reports its state.
 - **FOS, on every run.** In FOG 1.8.1.239 and later, with FOS from Latest,
   FOS sends it when a task checks in, and with the inventory post of a Full
   or Quick Registration. So a host with no operating system and no FOG agent
