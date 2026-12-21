@@ -109,15 +109,38 @@ describe the classes FOG ships with instead, which on a server running plugins i
 
 A typical install produces around 510 paths and 716 operations across some 69 classes.
 
-### Why the page shows 3.0.3
+### Why the page shows 3.0
 
-The **API Documentation** page renders the unversioned 3.0.3 document. Swagger UI resolves a 3.1
+> [!note] FOG 1.9 (Beta) and later
+> Before FOG 1.9, the page showed only the unversioned document. See
+> [Choose the API version](#choose-the-api-version) for the 1.9 page.
+
+The **API Documentation** page renders OpenAPI 3.0 documents. Swagger UI resolves a 3.1
 document through its JSON Schema 2020-12 resolver. That resolver re-reads the whole document each
 time you expand an operation. On a document this size, one expansion took 1798 ms against 156 ms.
-So the page stays on 3.0.3, and a line on the page gives the URL of the v1 document.
+So the page stays on 3.0, and a line on the page gives the URL of the full v1 document.
 
 The unversioned routes are frozen (see [[1.6/kb/integrations/api-versioning|API Versioning]]), so
 their document stays 3.0.3. Nullable fields there are spelled `nullable: true`.
+
+### Choose the API version
+
+> [!note] FOG 1.9 (Beta) and later
+
+The page has a **Select a definition** list above the reference. It has two entries:
+
+| Entry | What it shows |
+|---|---|
+| **API v1** | The `/api/v1` routes. This is the default. |
+| **Unversioned (frozen)** | The frozen routes with no version prefix. |
+
+Switching the entry changes the document. It also changes the server that **Try it out** sends the
+call to. For **API v1** the server is `<base>/api/v1`. For **Unversioned (frozen)** it is `<base>`.
+`<base>` is the address of your FOG server, for example `https://your-fog-server/fog`.
+
+The page shows v1 in OpenAPI 3.0 form, so an operation opens fast. This display document has no
+webhook definitions. The webhook definitions are only in the full v1 document, in OpenAPI 3.1, at
+`<base>/api/v1/system/openapi`. The page links to it. See [The v1 document](#the-v1-document).
 
 ## The v1 document
 
