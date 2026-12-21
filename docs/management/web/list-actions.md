@@ -1,0 +1,40 @@
+---
+title: Actions on List Rows
+aliases:
+    - Actions on List Rows
+    - Row Actions
+    - Selecting Rows
+description: how FOG lists act on rows. You select the rows, then press one button below the list
+context_id: list-actions
+tags:
+    - management
+    - web-management
+    - web-ui
+---
+
+# Actions on List Rows
+
+A row in a FOG list does not carry buttons. You select the rows, then press
+one button below the list. The button works on every selected row.
+
+To select a row, click it, or tick its box when the list has a box column.
+Hold Shift to select a range in a list that allows more than one row. A
+button below a list stays off until the selection fits what it does.
+
+## Lists that follow this pattern
+
+| List | Select | Button below the list |
+|------|--------|-----------------------|
+| Host, group and bundle Software tab | one or more packages | **Remove selected** asks whether to stop managing the package or uninstall it. The answer applies to every selected package. **Link software** and **Create** are in the footer. |
+| Active tasks | tasks that wait for a slot | **Force start selected** starts each of them now. A forced task shows (Forced) in its Status column. |
+| Active multicast sessions | one session | **Request PIN** |
+| Kernels and initrds | one build | **Download** |
+| DHCP leases | one lease | **Reserve selected** reserves the address. **Create host from selected** opens the new host page with the lease filled in. |
+| Boot PINs | one PIN that FOG can still show | **Reveal PIN** |
+| Plugins | the plugins to change | A plugin with a newer version shows an **Update available** badge. **Apply pending updates** updates the selected plugins. |
+| Webhook deliveries | deliveries that are dead or delivered | **Redeliver selected** queues them again. FOG refuses the whole request if one of them is still pending. |
+
+## What stays on the row
+
+The order arrows of the iPXE menu and of snapins, and the move handles in the
+Software tab, change the order and not the data. They stay on the row.

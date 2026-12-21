@@ -20,6 +20,7 @@ Documentation related to how to use the web management ui.
 - [[sidebar-search|Searching from the Sidebar]]
 - [[filtering-lists|Filtering Lists]]
 - [[list-layout|Arranging Lists]]
+- [[list-actions|Actions on List Rows]]
 - [[saved-filters|Saved Filters]]
 - [[display-timezone|Display Timezone]]
 - [[date-time-format|Date and Time Format]] — FOG 1.8.1.N and later
