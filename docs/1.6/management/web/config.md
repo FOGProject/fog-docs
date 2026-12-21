@@ -420,14 +420,15 @@ the logo on a light tile, so dark text in the logo stays readable.
 
 ### File limits
 
-- **PNG or JPEG only.** The file extension must match the file content. FOG
-  refuses SVG, because the sign-in page shows the logo to visitors who are not
-  signed in.
+- **PNG or JPEG only.** The file name must end in `.png`, `.jpg` or `.jpeg`,
+  and the extension must match the file content. FOG refuses SVG, because the
+  sign-in page shows the logo to visitors who are not signed in.
 - **2 MiB or smaller.**
 - **2048 pixels or fewer on each side.**
 
-FOG decodes the image and saves a new copy. The copy keeps the PNG
-transparency. It does not keep the file's metadata.
+FOG decodes the image and saves a new copy under a name it makes. The copy
+keeps the PNG transparency. It does not keep the file's metadata, or any data
+after the end of the image, such as a camera trailer.
 
 ### Sharp logos on HiDPI screens
 
