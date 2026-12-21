@@ -412,8 +412,8 @@ logo shows in two places:
 
 - **The sign-in page.** The logo shows above "FOG Project", over the sign-in
   form.
-- **The sidebar.** The logo shows to the left of "FOG Project". When you
-  collapse the sidebar, only the logo shows.
+- **The sidebar.** The logo takes the place of the brand text. When you
+  collapse the sidebar, the logo stays.
 
 With the setting empty, FOG shows its default branding. The dark theme puts
 the logo on a light tile, so dark text in the logo stays readable.
@@ -447,6 +447,23 @@ You need the `settings.edit` permission to change the logo. The REST API
 cannot set or delete this setting. Use the FOG Settings page.
 
 The installer keeps the logo when you update FOG.
+
+### Brand text
+
+> Other Settings → FOG Settings → Rebranding → FOG_WEB_BRAND_TEXT
+
+This setting sets the text in the sidebar when no logo is set. The page title
+in the browser tab ends with the same text, for example `Dashboard | FOG
+Project`.
+
+- The default is `FOG Project`. FOG translates the default into the language
+  you choose.
+- Other text shows as you type it.
+- Leave the setting empty to show no text. The sidebar then shows nothing in
+  that place, and the page title has no suffix.
+
+When you set a logo, the logo shows in the sidebar in place of the text. The
+page title still uses the text.
 
 ## Boot Image Key Map
 
