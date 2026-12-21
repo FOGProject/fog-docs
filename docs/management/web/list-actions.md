@@ -26,6 +26,8 @@ button below a list stays off until the selection fits what it does.
 | List | Select | Button below the list |
 |------|--------|-----------------------|
 | Host, group and bundle Software tab | one or more packages | **Remove selected** asks whether to stop managing the package or uninstall it. The answer applies to every selected package. **Link software** and **Create** are in the footer. |
+| Hosts | one or more hosts | **Deploy** and **Capture** work on one host. **Deploy** and **Multi-Cast** work on two or more. Each starts the task at once, and **Multi-Cast** opens the Queue Task form to ask for an image. |
+| Recent tasks | one finished task | **Run this task again** opens the deploy form for the same host and task type. |
 | Active tasks | tasks that wait for a slot | **Force start selected** starts each of them now. A forced task shows (Forced) in its Status column. |
 | Active multicast sessions | one session | **Request PIN** |
 | Kernels and initrds | one build | **Download** |
