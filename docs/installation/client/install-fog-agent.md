@@ -274,6 +274,108 @@ session inside the last 120 days. If the host is deleted from FOG, or a
 different key is approved for the same OS of that host, the old certificate
 stops working at once and the agent goes back to pending.
 
+## Several FOG servers on one name
+
+>[!info] fog-agent 0.1.51 and later
+>Credential profiles are off by default. An agent without them works as
+>described above, with one server.
+
+Some sites run independent FOG servers behind one HTTPS name, for example
+one server for each building, with DNS that sends each client to its local
+server. Each server issues its own agent certificates. Without credential
+profiles, the agent keeps one certificate. A DNS move to the other server
+makes that certificate useless there.
+
+With credential profiles, the agent keeps one profile for each server. The
+agent identifies a server by the SHA-256 hash of the public key (SPKI) of
+its verified web certificate. Each profile holds its own certificate, host
+id and state. A DNS move selects the profile of the server that answers.
+The agent never sends a certificate to a server that has no approved profile.
+
+All the servers must use the same HTTPS name, and their web certificates
+must pass the agent's normal CA and hostname check.
+
+### Get each server's SPKI
+
+On each FOG server, open **FOG Configuration → Certificates → Web server
+certificate** and copy **Web certificate SPKI (SHA-256)**. See
+[[management/web/certificates#Web server certificate|The Certificates Page]].
+The installer also prints this value when it finishes.
+
+On the machine, while the DNS name reaches one server, run:
+
+```
+fog-agent profiles probe
+```
+
+It prints the SPKI of the server that answers now. Compare it with the value
+you copied from that server. Do not approve a value that you did not compare.
+
+### First setup, with no enrollment yet
+
+1. Install the agent, but do not start the service yet. On Windows, stop it
+   with `fog-agent service stop`.
+2. Turn on profiles and save the server name and CA:
+
+   ```
+   fog-agent profiles enable --server https://fog.example.com/fog --ca ca.pem
+   ```
+
+3. While the name reaches server A, approve it:
+
+   ```
+   fog-agent profiles allow --spki <SPKI of server A>
+   ```
+
+4. Do step 3 again for each other server, while the name reaches that server.
+5. Start the service.
+
+The agent enrolls separately with each server it reaches. Profile mode never
+sends an enrollment token, so the request waits on **Host Management →
+Pending Agents** of that server. An admin of that server approves it, or a
+deploy that server just finished approves it, as described above.
+
+### An agent that is already enrolled
+
+The existing certificate becomes the profile of the server that issued it.
+The agent does not enroll again.
+
+1. Stop the service. `profiles enable` refuses while the service runs.
+2. While the name reaches the server that issued the certificate, run
+   `fog-agent profiles probe` and compare the value with that server.
+3. Bind the existing enrollment to that server:
+
+   ```
+   fog-agent profiles enable --spki <SPKI of that server>
+   ```
+
+4. Start the service.
+5. Add the other servers with `fog-agent profiles allow --spki <SPKI>`, while
+   the name reaches each one.
+
+`profiles enable` also refuses while a self-update is in its probation time.
+Wait until the update completes, then run it again.
+
+The running service reads a new approval at its next selection attempt. To
+use the new approval at once, restart the service.
+
+### When a server changes its web key
+
+A server with a new web key has a new SPKI. The agent has no profile for it,
+so the agent sends no certificate there and polls nothing. It logs
+`server SPKI has no approved credential profile` with the new value and
+waits. Compare the new value with the server, then run `fog-agent profiles
+allow --spki <new SPKI>`. A renewed certificate that keeps the same key keeps
+the same SPKI and needs nothing.
+
+### When a server removes the agent
+
+When one server refuses the certificate, for example after an admin removes
+the agent seat or deletes the host, the agent drops the certificate of that
+profile only. It asks that server to enroll again with the same key, and the
+request waits for an admin there. The other profiles keep working. See the
+`seat-removed` reason above.
+
 ## Check that it worked
 
 On the machine:
