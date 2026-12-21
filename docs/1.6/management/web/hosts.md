@@ -326,7 +326,9 @@ available.
 
 FOG leaves deployment and snapin tasks, executable schedules, and host
 credentials out of recovery. Reconfigure credentials and schedule any
-needed jobs after reviewing the restored host.
+needed jobs after reviewing the restored host. FOG does not restore
+agent-reported data, such as software and hardware facts, because the agent
+sends it again.
 
 Viewing entries requires `host.view`. **Restore** requires `host.create` and
 **Delete permanently** requires `host.delete`. Your current site access
