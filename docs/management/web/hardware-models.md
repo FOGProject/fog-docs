@@ -196,6 +196,14 @@ Select **Hosts With No Model**. The table lists the hosts that are set to
 Manufacturer string, System product, System version, Board product name and Why
 no model.
 
+The table shows one page of hosts at a time, so a long list loads fast. The
+count under the table is the number of hosts that FOG found. Select a column
+heading to sort the whole list by that column. Type in the search box to find
+a host by its name or by any of its inventory strings. A user who can see only
+some sites sees only the hosts of those sites, in the rows and in the count.
+**Why no model** is worked out for the hosts on the page, so you cannot sort or
+search by it.
+
 Select one host in the table. Then select **Create rule from selected**, which
 is below the rows on the right. The button stays disabled until one host is
 selected. FOG opens a rule form with the strings of that host filled in. Choose
