@@ -6,6 +6,7 @@ aliases:
 context_id: storage-node
 tags:
     - 1_7-changes
+    - 1_9-changes
     - storage
     - storage-node
     - management
@@ -390,6 +391,60 @@ node can reject requests for that time after the change.
 >check only the IP address of the caller, not the key. A node that is its own
 >FOG server shows **Access Denied** there even with the key set. The image,
 >snapin, and log file listings use the key in those releases.
+
+## External storage (no FOG software)
+
+>[!info] Applies to FOG 1.9 and later
+
+A storage node can be a NAS or other storage that runs no FOG software, for
+example a Synology with NFS and SFTP. Check **External storage** on the node.
+The FOG server then does the work that FOG software on the node does:
+
+| Work | How FOG does it for an external node |
+|---|---|
+| The image size on the server | The FOG server measures it over SFTP. |
+| The image and snapin file lists | The FOG server reads them over SFTP. |
+| The log file list | Empty. A NAS keeps no FOG logs. |
+| Dashboard disk usage | Shows **External storage**. Free space is not available. |
+| Dashboard bandwidth graph | Leaves the node out. |
+
+The node needs these services:
+
+- **NFS**, exported at the node's **Storage Node Image Path**, for FOS to deploy and capture.
+- **SFTP** for the node's **Node Service Account**, with the images at the
+  node's **Storage Node FTP Path**. Capture finalization already uses this login and this
+  path. On a Synology, turn on SFTP in **File Services**. The user needs no
+  other SSH access.
+
+Some work still needs FOG software on the group's master node, so it does not
+run for a group whose master is an external node:
+
+- Snapin hashes. The hash that the upload sets stays. See
+  [issue #3259](https://github.com/FOGProject/fogproject/issues/3259).
+- Multicast.
+- Replication from the master to the other nodes of the group.
+
+### One NAS on several networks
+
+A NAS often has one address on each client network. Make one storage group,
+and add one external node for each address. Then add a site-only scope for
+each network. See
+[[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
+A client then deploys from the address on its own network, and each image is
+in one group.
+
+**Max Clients** counts for each node, so for each address. Set it on each node
+to the number of clients that one network may image at once.
+
+### Image size on a remote master
+
+The FOG server measures the image size for every storage group whose master
+node is another machine: an external node, or a separate FOG storage node. It
+reads the size over SFTP, at the master's **Storage Node FTP Path**, once each image size
+pass.
+
+If the login or a read fails, FOG writes nothing, and the image keeps its last
+known size. So a NAS that is asleep does not show its images as empty.
 
 ## Addresses (1.6)
 
