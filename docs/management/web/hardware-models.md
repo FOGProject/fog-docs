@@ -38,7 +38,7 @@ The page has these items:
 
 | Item | What it shows |
 | --- | --- |
-| List All Hardware Models | The models, with the columns Name, Description, Rules and Hosts |
+| List All Hardware Models | The models, with the columns Name, Description, Rules and Hosts. Select one or more rows and use **Delete selected**, which is below the rows on the left. |
 | Create New Hardware Model | A form with a name and a description |
 | Manufacturers and Aliases | The vendor names that rules use. It is a page of its own in FOG 1.9. See [[#Manufacturers and aliases\|Manufacturers and aliases]] |
 | Hosts With No Model | The hosts that have an inventory and no model. See [[#Hosts With No Model\|Hosts With No Model]] |
@@ -114,6 +114,11 @@ Open a model and select the **Rules** tab. Each rule has four fields:
 | Source | The inventory string to compare. It is **System product**, **System version** or **Board product name**. |
 | Mode | How to compare. It is **Equals**, **Starts with**, **Ends with** or **Contains**. |
 | Pattern | The text to look for. |
+
+To add a rule, select **Add rule**, which is below the rows on the right. FOG
+opens a form with the four fields. To remove rules, select one or more rows and
+select **Remove selected**, which is below the rows on the left. FOG asks you to
+confirm.
 
 FOG refuses a rule that is not valid. The message names the problem.
 
@@ -191,9 +196,11 @@ Select **Hosts With No Model**. The table lists the hosts that are set to
 Manufacturer string, System product, System version, Board product name and Why
 no model.
 
-Select **Create rule** on a row. FOG opens a rule form with the strings of that
-host filled in. Choose the model and the mode, and save the rule. Then select
-**Apply rules now** to give the model to the hosts that match.
+Select one host in the table. Then select **Create rule from selected**, which
+is below the rows on the right. The button stays disabled until one host is
+selected. FOG opens a rule form with the strings of that host filled in. Choose
+the model and the mode, and save the rule. Then select **Apply rules now** to
+give the model to the hosts that match.
 
 ## Apply rules now
 
@@ -282,13 +289,15 @@ person gives it the model. The host needs no other change.
 
 1. Open the model.
 2. Open the **Bundles** tab.
-3. In the **Grant a bundle** card, select a **Bundle**.
-4. Optional: select an **Image OS**. The grant then applies only to a host
+3. Click **Grant bundle**, which is below the rows on the right.
+4. In the form, select a **Bundle**.
+5. Optional: select an **Image OS**. The grant then applies only to a host
    whose image has that OS. Leave it empty for every host of the model. The
    list shows such a grant with the OS **Any**.
-5. Click **Grant bundle**.
+6. Click **Grant bundle** in the form.
 
-To stop a grant, click **Remove** on its row.
+To stop grants, select one or more rows and click **Remove selected**, which is
+below the rows on the left. FOG asks you to confirm.
 
 Example. The model `Latitude 5440` grants the bundle `Dock drivers` with no OS,
 and the bundle `Office` with the OS Windows. A Latitude 5440 host with a
