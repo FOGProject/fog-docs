@@ -102,7 +102,12 @@ Rules:
 
 - `If-Match` takes one tag, a list of tags, or `*`. `*` matches any object that
   exists.
-- A weak tag (`W/"..."`) never matches `If-Match`.
+- A tag that a web server changed when it compressed the response still
+  matches. nginx sends `W/"..."`, Apache sends `"...-gzip"` or `"...-br"`.
+  The server compares the tag without those changes. Before this fix
+  ([fogproject#3238](https://github.com/FOGProject/fogproject/issues/3238)),
+  a client that accepted gzip got 412 on every `If-Match`. Update to
+  `dev-branch`, or send `Accept-Encoding: identity` on the `GET`.
 - With no `If-Match`, the request is unconditional, as before.
 - With `If-Match`, the server holds a lock on the object while it compares and
   writes, so two requests with the same tag cannot both succeed. One gets 200
