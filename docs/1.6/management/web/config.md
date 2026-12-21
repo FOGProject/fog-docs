@@ -7,6 +7,7 @@ description: Documentation on the configuration settings in the web ui
 context_id: config
 tags:
     - 1_7-changes
+    - 1_9-changes
     - in-progress
     - management
     - web-management
@@ -398,6 +399,53 @@ change the disk.
 [[hybrid-mbr|Hybrid MBR disks (Boot Camp, isohybrid)]] describes the checks and
 the warning text. [[hybrid-mbr-capture-errors|Capture stops - GPT-HYBRID or a failed partition table check]]
 covers the stop messages.
+
+## Organization logo
+
+>[!info] Applies to FOG 1.9 and later
+>An older FOG server has no such setting.
+
+> Other Settings → FOG Settings → Rebranding → FOG_WEB_LOGO
+
+Upload your organization's logo so staff can recognize the FOG server. The
+logo shows in two places:
+
+- **The sign-in page.** The logo shows above "FOG Project", over the sign-in
+  form.
+- **The sidebar.** The logo shows to the left of "FOG Project". When you
+  collapse the sidebar, only the logo shows.
+
+With the setting empty, FOG shows its default branding. The dark theme puts
+the logo on a light tile, so dark text in the logo stays readable.
+
+### File limits
+
+- **PNG or JPEG only.** The file extension must match the file content. FOG
+  refuses SVG, because the sign-in page shows the logo to visitors who are not
+  signed in.
+- **2 MiB or smaller.**
+- **2048 pixels or fewer on each side.**
+
+FOG decodes the image and saves a new copy. The copy keeps the PNG
+transparency. It does not keep the file's metadata.
+
+### Sharp logos on HiDPI screens
+
+The page shows the logo small: at most 3 by 2 rem in the sidebar, and at
+most 14 by 6 rem on the sign-in page. Upload the PNG at two or three times that size. The
+browser scales it down, so it stays sharp on a HiDPI screen.
+
+### Replace or remove the logo
+
+- **Replace:** choose a new file. The new logo replaces the old one, and FOG
+  deletes the old file.
+- **Remove:** click **Remove logo**. FOG deletes the file and shows the
+  default branding again.
+
+You need the `settings.edit` permission to change the logo. The REST API
+cannot set or delete this setting. Use the FOG Settings page.
+
+The installer keeps the logo when you update FOG.
 
 ## Boot Image Key Map
 
