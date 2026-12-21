@@ -30,6 +30,7 @@ These all differ between FOG 1.5 and 1.6; each page links to both versions.
 - [[csv_import_export|CSV Import / Export]]
 - [[ping-hosts-service|The Ping Hosts Service]]
 - [[referential-integrity|Referential Integrity]]
+- [[stored-secrets|Stored Secrets and stored.key]]
 
 **Imaging internals**
 
