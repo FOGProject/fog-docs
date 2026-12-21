@@ -40,7 +40,7 @@ The page has these items:
 | --- | --- |
 | List All Hardware Models | The models, with the columns Name, Description, Rules and Hosts |
 | Create New Hardware Model | A form with a name and a description |
-| Manufacturers and Aliases | The vendor names that rules use. See [[#Manufacturers and aliases\|Manufacturers and aliases]] |
+| Manufacturers and Aliases | The vendor names that rules use. It is a page of its own in FOG 1.9. See [[#Manufacturers and aliases\|Manufacturers and aliases]] |
 | Hosts With No Model | The hosts that have an inventory and no model. See [[#Hosts With No Model\|Hosts With No Model]] |
 
 Select a model in the list to edit it. The edit page has three tabs:
@@ -69,16 +69,40 @@ manufacturer keeps them apart.
 An **alias** is another spelling of the manufacturer name. For example, add the
 alias `LENOVO INC` to the manufacturer `LENOVO`.
 
-Select **Manufacturers and Aliases** to do these tasks:
+Select **Manufacturers and Aliases** to open the list of manufacturers.
 
-- Add a manufacturer.
-- Rename a manufacturer.
-- Delete a manufacturer. FOG deletes its aliases too.
-- Add an alias to a manufacturer.
-- Remove an alias.
+>[!info] Applies to FOG 1.9 and later
+>In FOG 1.8 the manufacturers and aliases share one page. FOG 1.9 gives each
+>manufacturer its own list and its own edit page. The old address
+>`?node=hardwaremodel&sub=manufacturers` still works. It opens the new list.
 
-FOG refuses to delete a manufacturer that a rule still names. The message
-gives the number of rules. Remove those rules first.
+The list has the columns Name, Aliases, Alias count and Rules. FOG sorts,
+searches and pages the list on the server, so it stays fast with many
+manufacturers. The search also finds a manufacturer by one of its aliases. The
+buttons are below the rows:
+
+| Button | What it does |
+| --- | --- |
+| Delete selected | Delete the selected manufacturers. It is on the left. |
+| Add | Open a form with a name. It is on the right. |
+
+FOG refuses a name that exists. The message says that the name is in use.
+
+Select a manufacturer in the list to edit it. The edit page has three tabs:
+
+| Tab | What it does |
+| --- | --- |
+| General | Rename the manufacturer, or delete it. FOG deletes its aliases too. |
+| Aliases | Add an alias. Select one or more rows and use **Remove selected**, which is below the rows on the left. |
+| Rules | A read-only list of the rules that name this manufacturer, with the model of each rule. |
+
+FOG refuses to rename a manufacturer to a name that exists. It also refuses to
+delete a manufacturer that a rule still names. The message gives the number of
+rules. Remove or move those rules on the page of their model first. The rule
+list on the **Rules** tab shows which models to open.
+
+FOG shows an alias in upper case, because it compares names without regard to
+case.
 
 ## Rules
 
