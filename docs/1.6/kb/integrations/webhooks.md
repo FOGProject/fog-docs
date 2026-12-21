@@ -4,7 +4,7 @@ aliases:
     - Webhooks
     - API Webhooks
     - Task webhooks
-description: Signed HTTP messages that FOG sends when a task completes, fails or is canceled, with the signature check, the retry schedule and the settings
+description: Signed HTTP messages that FOG sends when a task completes, fails or is canceled (and, from FOG 1.9, when a host, image or snapin changes), with the signature check, the retry schedule and the settings
 context_id: webhooks
 tags:
     - 1_6-changes
@@ -171,12 +171,49 @@ example with `express.raw({type: 'application/json'})`.
   duration. With `webhook.edit`, it also shows the error text and the
   first 1 KiB of a non-2xx answer. **Redeliver** queues a delivery again.
 
+## Host, image and snapin events
+
+> [!note] FOG 1.9 and later
+
+From FOG 1.9, FOG sends nine more events:
+
+| Class | Events |
+|---|---|
+| Host | `host.created`, `host.updated`, `host.deleted` |
+| Image | `image.created`, `image.updated`, `image.deleted` |
+| Snapin | `snapin.created`, `snapin.updated`, `snapin.deleted` |
+
+The `data` member holds the id of the object: `hostID`, `imageID` or `snapinID`. A
+`*.updated` event also holds `fields`. This is a sorted list of the names of the properties that
+changed. It never holds a value. Read the object through the API to get the new values.
+
+A `*.updated` event does not report a property that the server writes by itself. Examples are
+the ping status and the last check-in of a host, and the size of an image. A change to only those
+properties sends no event. If a user change comes with one of them, `fields` leaves that
+property out.
+
+FOG sends these events on a best-effort basis, after the change is saved. A crash between the
+save and the event can lose an event.
+
+### The event list
+
+An endpoint with an empty event list receives every event. That includes the nine new events
+and every event that FOG adds later. A receiver must ignore an event type that it does not know.
+To receive only task events, name them in the event list. You can name the nine new events one
+by one. `task.*` is the one prefix that an event list accepts.
+
 ## Which events a webhook receives
 
 A webhook receives an event only for a task on a host in a site its owner
 can read. See [[1.6/management/web/site-scoping|Site Scoping]]. A hostless task
 has no site, so its events go only to an owner with no site limit. FOG
 checks the owner again when it sends, so a role change stops the next send.
+
+From FOG 1.9, a host, image or snapin event goes to an owner who holds `webhook.view` and the
+`view` permission for that class. A site-limited owner receives a host event for a host in its
+sites. A site-limited owner receives `*.deleted` when the object was in its sites at the moment
+of the delete. An image or a snapin is not site-scoped, so a site-limited owner always qualifies
+for those.
 
 ## Which URLs are refused
 

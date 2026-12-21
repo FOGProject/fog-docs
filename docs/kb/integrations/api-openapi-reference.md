@@ -283,21 +283,9 @@ The refusal does not check the credential. It does not count as a failed sign-in
 
 ### Alias paths
 
-Some operations have more than one path. The old spellings still work. Each one now answers with
-`Deprecation` and a `Link` header with `rel="successor-version"` that names the canonical path.
-FOG also writes one `FOG API deprecated` log line for each use.
-
-| Operation | Canonical path | Deprecated spellings |
-|---|---|---|
-| Create | `POST /{class}` | `/create`, `/new` |
-| Update | `PUT` or `PATCH /{class}/{id}` | `/update`, `/edit` |
-| Delete | `DELETE /{class}/{id}` | `/delete`, `/remove` |
-| List | `GET /{class}` | `/list`, `/all` |
-| Filter | the `?filter=` query parameter | the filter in the path, as the last segment of list, count and names |
-| Active tasks | `GET /{class}/current` | `/active` |
-| Search everything | `/unisearch?q=` | `/search`, `/unisearch/{item}/{limit}` |
-
-`/{class}/ids/{whereItems}/{getField}` is not deprecated. It has no query spelling yet.
+Some operations have more than one path. The old spellings still work. Each one now answers with `Deprecation` and a `Link` header that
+names the canonical path. The table of canonical paths and deprecated spellings is in
+[[1.6/kb/integrations/api-versioning#Duplicate paths|API Versioning]].
 
 The OpenAPI document shows one path for each operation. Each canonical operation lists its
 deprecated spellings in `x-fog-deprecated-aliases`. The one alias that is a path of its own,
