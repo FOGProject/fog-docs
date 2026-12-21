@@ -309,6 +309,23 @@ $subnets | ForEach-Object { # loop through each subnet
 
 ## Managing Hosts
 
+### Quick tasks on the host list
+
+>[!info] Applies to FOG 1.9 and later
+
+Select hosts in the list. The **Deploy**, **Capture** and **Multi-Cast**
+buttons below the list start that task on the selected hosts with one click.
+Each button stays off until the selection fits it:
+
+| Selected hosts | Buttons on |
+|----------------|------------|
+| One | Deploy, Capture |
+| Two or more | Deploy, Multi-Cast |
+
+**Multi-Cast** opens the **Queue Task** form, because one session needs one
+image. A button shows only for a user who may task hosts and may start that
+task type. Use **Queue Task** for a task that needs options.
+
 ### Recover a deleted host
 
 >[!info] Applies to FOG 1.9 and later
