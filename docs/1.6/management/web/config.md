@@ -190,6 +190,36 @@ In FOG 1.9 and later, **Administration → Recently Deleted** lists deleted
 hosts, printers, and iPXE menu items. **Deleted Menu Items** remains available
 under **iPXE Menu**. Both views use the same retention setting.
 
+From FOG 1.9, the page also lists these types:
+
+| Type | The copy also holds |
+| --- | --- |
+| Bundle | Its items, and its host, group and hardware model assignments |
+| Software | Its bundle items, and its host and group assignments and status |
+| Client module | Its host and group settings |
+| Hardware model | Its match rules and bundle assignments, and the hosts set to it |
+| Hardware manufacturer | Its aliases |
+| Sync path | Its storage group assignments |
+| Architecture | The hosts and images set to it |
+| OS, image type, image partition type, key sequence | Only the item |
+
+Set **Object type** to filter the list by type. To restore an item you need
+the create permission of the page that manages it. For example, an OS needs
+`image.create`.
+
+- A restore puts the item back with its original id.
+- FOG refuses the restore, and changes nothing, when a live item now has the
+  same name or path. The message names that item if you can see it.
+- A row that belongs to an item that no longer exists, or to an item outside
+  your sites, is not restored. The result lists each row that was skipped.
+- A host or image that was set to the deleted item is set to it again, if
+  nobody set a different value in the meantime. A host that was pinned to a
+  hardware model is pinned again.
+- If the plugin that owns a type is removed, an administrator still sees its
+  copies. FOG refuses to restore them, and names the plugin. Only an
+  administrator can delete them permanently.
+- A built-in sync path cannot be deleted, so it never reaches this list.
+
 - [[1.6/management/web/hosts#Recover a deleted host|Recover a deleted host]]
 - [[management/web/printers#Recover a deleted printer|Recover a deleted printer]]
 
