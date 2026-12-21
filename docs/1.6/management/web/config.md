@@ -185,10 +185,12 @@ The page needs `ipxe.view`. Restore needs `ipxe.create`, and **Delete
 permanently** needs `ipxe.delete`. Each delete, restore and permanent delete
 writes an audit entry.
 
-In FOG 1.9 and later, **Administration → Recently Deleted** also lists deleted
-printers and iPXE menu items. **Deleted Menu Items** remains available under
-**iPXE Menu**. The two views share the same retention setting. See
-[[management/web/printers#Recover a deleted printer|Recover a deleted printer]].
+In FOG 1.9 and later, **Administration → Recently Deleted** lists deleted
+hosts, printers, and iPXE menu items. **Deleted Menu Items** remains available
+under **iPXE Menu**. Both views use the same retention setting.
+
+- [[1.6/management/web/hosts#Recover a deleted host|Recover a deleted host]]
+- [[management/web/printers#Recover a deleted printer|Recover a deleted printer]]
 
 ## Network
 

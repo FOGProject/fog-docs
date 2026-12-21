@@ -309,6 +309,33 @@ $subnets | ForEach-Object { # loop through each subnet
 
 ## Managing Hosts
 
+### Recover a deleted host
+
+>[!info] Applies to FOG 1.9 and later
+>Open **Administration → Recently Deleted** to recover a deleted host.
+
+1. Set **Object type** to **Host**.
+2. Select the host and click **Restore**.
+3. Read any restore notes, then open the host to verify its configuration.
+
+The host keeps its original ID, saved MAC addresses, and available
+associations. FOG reports assignments it skips when the other object has
+been removed or is outside your sites. If the saved host ID, name, or a MAC
+address is already in use, the restore stops and the archived entry stays
+available.
+
+FOG leaves deployment and snapin tasks, executable schedules, and host
+credentials out of recovery. Reconfigure credentials and schedule any
+needed jobs after reviewing the restored host. FOG does not restore
+agent-reported data, such as software and hardware facts, because the agent
+sends it again.
+
+Viewing entries requires `host.view`. **Restore** requires `host.create` and
+**Delete permanently** requires `host.delete`. Your current site access
+applies to the archived host. FOG records these actions in the audit log.
+The shared retention window also applies to hosts. See
+[[1.6/management/web/config#Recently Deleted|Recently Deleted]].
+
 ### General
 
 -   Once hosts have been added to the FOG database you can modify or
