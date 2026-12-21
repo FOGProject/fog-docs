@@ -174,7 +174,7 @@ expire. The issue form has two new fields. The token list shows them in the
 |---|---|
 | Full access | Everything its owner can do. This is the default, and every token issued before 1.7.2 keeps it. |
 | Read-only | Only the `view` permissions its owner holds, for example `host.view`. |
-| Custom | Only the permissions you pick, in the same words as `x-fog-permission` in the API document: `host.view`, `host.*`, `*`. From FOG 1.8.0, you pick them in a grid with one row for each area. See [[management/web/users#Create a client|User Management]]. |
+| Custom | Only the permissions you pick, in the same words as `x-fog-permission` in the API document: `host.view`, `host.*`, `*`. From FOG 1.8.0, you pick them in a grid with one row for each area. See [[management/web/users#Create a client\|User Management]]. |
 
 The token acts with the owner's permissions that a scope also covers. A role
 change that removes a permission from the owner removes it from the token at

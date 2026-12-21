@@ -48,8 +48,14 @@ get a new number.
 The routes without a prefix keep today's status codes and today's body keys.
 FOG can add a key to a response, as it always could. It does not remove or
 rename one, and it does not change a status code.
-The unversioned routes are **not** marked deprecated in 1.x. Your existing
-scripts keep working.
+Your existing scripts keep working.
+
+> [!note] FOG 1.9
+> From FOG 1.9 every answer on the unversioned prefix carries a `Deprecation` header, on
+> HTTPS as well as on plain HTTP. Its `Link` header with `rel="successor-version"` names the
+> same path under `/api/v1`. FOG sends no `Sunset` header, because no removal date is
+> decided. FOG writes no log line for this, because the web interface uses these routes on
+> every page. The routes stay frozen.
 
 ## What version 1 changes
 
@@ -152,6 +158,33 @@ grep 'FOG API deprecated' /var/log/php-fpm/error.log
 ```
 
 The line never contains a token or a password.
+
+## Duplicate paths
+
+> [!note] FOG 1.9 and later
+
+Some operations have more than one path. The old spellings still work, on both prefixes.
+From FOG 1.9 each one answers with a `Deprecation` header and a `Link` header with
+`rel="successor-version"` that names the canonical path. FOG also writes one
+`FOG API deprecated` log line for each use. FOG sends no `Sunset` header.
+
+| Operation | Canonical path | Deprecated spellings |
+|---|---|---|
+| Create | `POST /{class}` | `/create`, `/new` |
+| Update | `PUT` or `PATCH /{class}/{id}` | `/update`, `/edit` |
+| Delete | `DELETE /{class}/{id}` | `/delete`, `/remove` |
+| List | `GET /{class}` | `/list`, `/all` |
+| Filter | the `?filter=` query parameter | the filter in the path, as the last segment of list, count and names |
+| Active tasks | `GET /{class}/current` | `/active` |
+| Search everything | `/unisearch?q=` | `/search`, `/unisearch/{item}/{limit}` |
+
+`/{class}/ids/{whereItems}/{getField}` is not deprecated. It has no query spelling yet.
+
+The canonical path is always under `/api/v1`, on either prefix.
+
+The OpenAPI document shows one path for each operation. Each canonical operation lists its
+deprecated spellings in `x-fog-deprecated-aliases`. The one alias that is a path of its own,
+`/unisearch/{item}`, has `deprecated: true`.
 
 ## Column names in a request body
 

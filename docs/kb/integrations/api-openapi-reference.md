@@ -136,7 +136,9 @@ four ways:
 - **Nullable fields are type arrays.** A field that can be null reads `type: [integer, "null"]`,
   not `nullable: true`. A nullable field with an `enum` lists `null` in the enum.
 - **Webhooks.** A top-level `webhooks` section describes the requests FOG sends to your webhook
-  endpoint: `task.completed`, `task.failed`, `task.canceled` and `webhook.test`. Each one lists
+  endpoint: `task.completed`, `task.failed`, `task.canceled` and `webhook.test`. From FOG 1.9 it
+  also lists nine host, image and snapin events (see
+  [Changes to the API in FOG 1.9](#changes-to-the-api-in-fog-19)). Each one lists
   the `X-FOG-Event`, `X-FOG-Delivery`, `X-FOG-Timestamp` and `X-FOG-Signature` headers, the body,
   and how to check the signature. They are tagged `webhook-event`.
 - **Request examples.** Every create and update operation has an example body.
@@ -239,6 +241,162 @@ Fields withheld from list responses but returned on a single GET by id are marke
 
 Every property is also addressable by its raw database column name, since the model layer accepts
 either spelling. The document uses the property name and records the column as `x-fog-column`.
+
+## Changes to the API in FOG 1.9
+
+> [!note] FOG 1.9 and later
+> Everything in this section is new in FOG 1.9. A call that worked before still works the same
+> way. FOG only adds headers, and one setting that is off by default.
+
+### Deprecation headers
+
+FOG tells a caller that it uses something that is deprecated. It does this with the `Deprecation`
+header (RFC 9745) and a `Link` header. The `Link` header points to the replacement or to an
+explanation. FOG sends no `Sunset` header, because no removal date is decided. See
+[[1.6/kb/integrations/api-versioning#How FOG announces a deprecation|API Versioning]].
+
+### Legacy credentials
+
+Two ways to sign in to the API are now deprecated:
+
+- Basic auth with the account password.
+- The legacy token pair: the `fog-api-token` and `fog-user-token` headers.
+
+A request that uses one of them gets the `Deprecation` and `Link` headers. FOG sends them whether
+or not the credential works. FOG also writes one `FOG API deprecated` line to the PHP error log for
+each use. Search that log to find the scripts that still use a legacy credential.
+
+The replacements are a `fog_` Bearer token or OAuth client credentials. See
+[[1.6/kb/integrations/api#Bearer token (recommended)|API]].
+
+An administrator can refuse the legacy credentials. Set `FOG_API_REFUSE_LEGACY_AUTH` to `1` under
+**FOG Configuration → FOG Settings → API System**. The setting is off by default.
+
+With the setting on:
+
+- Basic auth and the legacy token pair get a 401 response.
+- The problem code is `auth.legacy_refused`.
+- The refusal applies to `/api/v1` and to the unversioned prefix.
+- A request with a Bearer token is not affected.
+
+The refusal does not check the credential. It does not count as a failed sign-in.
+
+### Alias paths
+
+Some operations have more than one path. The old spellings still work. Each one now answers with `Deprecation` and a `Link` header that
+names the canonical path. The table of canonical paths and deprecated spellings is in
+[[1.6/kb/integrations/api-versioning#Duplicate paths|API Versioning]].
+
+The OpenAPI document shows one path for each operation. Each canonical operation lists its
+deprecated spellings in `x-fog-deprecated-aliases`. The one alias that is a path of its own,
+`/unisearch/{item}`, has `deprecated: true`.
+
+### The unversioned prefix
+
+A call to `/api` without `/v1` now gets a `Deprecation` header on HTTPS as well. Before, only plain
+HTTP got it. The `Link` header with `rel="successor-version"` names the same path under `/api/v1`.
+The routes stay frozen. FOG sends no `Sunset` header yet.
+
+FOG does not write a log line for the prefix. The web interface uses these routes on every page.
+
+When a response has several deprecations, FOG sends one `Deprecation` value. It is the earliest
+date. Each item keeps its own `Link` header.
+
+### Trace ids
+
+You can send your own trace id with a request. Use one of these headers:
+
+- A W3C `traceparent` header. FOG uses its trace-id.
+- An `X-Request-Id` header of 1 to 128 characters. Use only `A-Z`, `a-z`, `0-9`, `.`, `_`, `:`
+  and `-`.
+
+If you send both, a valid `traceparent` wins.
+
+FOG puts a valid value in the `FOG-Trace-Id` response header. A valid `X-Request-Id` also comes
+back in `X-Request-Id`. A problem response also carries the value as the member `traceId`. The
+server log lines show it as `<request id> trace=<id>`.
+
+`FOG-Request-Id` stays the id that the server makes. You cannot choose it. Use it to find the
+request in the server log.
+
+FOG ignores a malformed value. The request runs as it would without the header. It is never
+refused for it.
+
+### Idempotency-Key on more routes
+
+Before FOG 1.9, the `Idempotency-Key` header worked on create and task requests. It now works on
+these POST routes as well, on both prefixes. See
+[[1.6/kb/integrations/api-write-safety#Idempotency-Key|API Write Safety]] for the rules.
+
+| Route | What it does |
+|---|---|
+| `POST /{class}/join` | Creates the join records for a class |
+| `POST /{class}/import` | Imports records |
+| `POST /snapin/createwithfile` | Creates a snapin with its file |
+| `POST /storagegroup/{id}/uploadsnapinfiles` | Uploads snapin files |
+| `POST /plugin/{id}/install` | Installs a plugin |
+| `POST /image/{id}/generations/{gen}/restore` | Restores an image generation |
+| `POST /image/{id}/verify` | Verifies an image |
+| `POST /network/leases/import` | Imports DHCP leases |
+| `POST /webhook/{id}/test` | Sends a test event |
+| `POST /webhook/delivery/{id}/redeliver` | Queues a delivery again |
+| `POST /agent/enrollment/{id}/{action}` | Decides an agent enrollment |
+| `POST /host/{id}/seat/remove` | Removes an agent seat |
+| `POST /system/savedfilters` | Saves a filter |
+| `POST /system/userpref/{key}` | Saves a user preference |
+| `POST /settings/cache/flush` | Flushes the settings cache |
+| `POST /settings/cache/refresh` | Refreshes the settings cache |
+
+A multipart upload has no body that FOG can compare. FOG compares the form fields, and the name,
+size and SHA-256 of each file. One key with a different file gives a 422 response, not a replay.
+
+These routes do not read the key:
+
+- Routes that answer a secret. A replay stores the answer, so a secret must never be replayed.
+  They are `POST /oauth/token`, `POST /agent/token`, `POST /image/{id}/pin`,
+  `POST /multicastsession/{id}/pin`, `POST /imagetransfer/{id}`, `POST /webhook` and
+  `POST /webhook/{id}/rotate`.
+- Read-only routes, such as `POST /unisearch`.
+- The agent routes under `/agent/v1` and the FOS routes under `/fos/v1`. They have their own
+  protocol.
+
+A POST route that a plugin adds does not read the key.
+
+The v1 document names the header, and the 400, 409, 422 and 503 responses, on each of these
+operations. The unversioned document is frozen and does not.
+
+### Webhook events for hosts, images and snapins
+
+FOG sends nine new webhook events:
+
+| Class | Events |
+|---|---|
+| Host | `host.created`, `host.updated`, `host.deleted` |
+| Image | `image.created`, `image.updated`, `image.deleted` |
+| Snapin | `snapin.created`, `snapin.updated`, `snapin.deleted` |
+
+The `data` member of the event holds the id of the object: `hostID`, `imageID` or `snapinID`. A
+`*.updated` event also holds `fields`. This is a sorted list of the names of the properties that
+changed. It never holds a value. Read the object through the API to get the new values.
+
+A `*.updated` event does not report a property that the server writes by itself. Examples are the
+ping status and the last check-in of a host, and the size of an image. A change to only those
+properties sends no event. If a user change comes with one of them, the event leaves that property
+out of `fields`.
+
+An endpoint with an empty event list receives every event. That includes the nine new events, and
+every event that FOG adds later. A receiver must ignore an event type that it does not know. To
+receive only task events, name them in the event list. `task.*` is the one prefix that an event
+list accepts. You can also name the nine events one by one.
+
+An endpoint owner receives an event only if the owner holds `webhook.view` and the `view`
+permission for the class. A site-limited owner receives an event for an object in its sites. A
+site-limited owner receives `*.deleted` when the object was in its sites at the moment of the
+delete. Images and snapins are not site-scoped, so a site-limited owner always qualifies for them.
+See [[1.6/kb/integrations/webhooks|Webhooks]].
+
+FOG sends these events on a best-effort basis, after the change is saved. A crash between the save
+and the event can lose an event.
 
 ## Related
 

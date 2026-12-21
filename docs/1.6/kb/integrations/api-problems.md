@@ -43,6 +43,7 @@ Every error from the FOG REST API has a body that follows RFC 9457
 | `status` | The HTTP status code. |
 | `type` | A link to the explanation of the code on this page. |
 | `instance` | `urn:fog:request:<id>`. The request id. |
+| `traceId` | The trace id that you sent with the request. New in FOG 1.9. Absent when you sent none that is valid. |
 | `error` | The same text as `detail`. Older scripts and the web UI read it. |
 | `errors` | On a field validation failure: a list of `{"field", "code", "message"}`. |
 
@@ -64,6 +65,11 @@ The body is the same for every caller. Only the `Content-Type` changes:
 
 Every response carries the request id in the `FOG-Request-Id` header. An error
 also carries it in `instance`. The server never takes an id from the client.
+
+From FOG 1.9 you can send your own trace id with `traceparent` or `X-Request-Id`. FOG
+echoes it in `FOG-Trace-Id` and, in an error, in `traceId`. It never replaces the request
+id. See
+[[kb/integrations/api-openapi-reference#Trace ids|API Documentation Page & OpenAPI Spec]].
 
 A 5xx body never carries the cause. To find the cause, search the PHP error
 log of the FOG server for the id:
@@ -103,6 +109,7 @@ the notes say.
 | <a id="auth.forbidden"></a>`auth.forbidden` | 403 | Forbidden | The credential is valid, and the role does not give the permission this route needs. |
 | <a id="auth.csrf_invalid"></a>`auth.csrf_invalid` | 403 | The CSRF token is not valid | A request that used a browser session did not carry a valid CSRF token. |
 | <a id="auth.out_of_scope"></a>`auth.out_of_scope` | 403 on unversioned routes, 404 on `/api/v1` | The object is outside your scope | The object belongs to a site the user cannot see. On `/api/v1` the answer is the same as for an object that does not exist, with the code of that class. |
+| <a id="auth.legacy_refused"></a>`auth.legacy_refused` | 401 | Basic auth and the legacy token headers are turned off | New in FOG 1.9. An administrator set `FOG_API_REFUSE_LEGACY_AUTH` to `1`. Use a `fog_` Bearer token or OAuth client credentials. |
 | <a id="auth.network_denied"></a>`auth.network_denied` | 403 | Access from this network is denied | The role of the user limits API access to certain networks, and the request came from another one. |
 | <a id="validation.required"></a>`validation.required` | 400 on unversioned routes, 422 on `/api/v1` | A required field is empty | A required field is missing or empty. `errors` names it. |
 | <a id="validation.invalid"></a>`validation.invalid` | 400 on unversioned routes, 422 on `/api/v1` | A field value is not valid | A field value is not accepted. `errors` names it. |
