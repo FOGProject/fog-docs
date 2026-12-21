@@ -419,8 +419,9 @@ group. A file that only the group's own set holds is no longer used.
 
 **Storage Sync → Overview** shows what the service did with each sync item
 and each snapin on each storage node, at its last pass. Images are not on
-this page. The **Images** overview and the image's **Integrity** tab show
-the image copies.
+the **Sync Items and Snapins** tab. The **Images** overview and the image's
+**Integrity** tab show the image copies. In FOG 1.9, the **Background
+Operations** tab shows the image work that the services do.
 
 The list on the left holds every sync item, then every snapin. You see the
 snapins only if you can view snapins. A badge on an item counts its nodes
@@ -471,48 +472,70 @@ once each pass, so a faster refresh shows nothing new.
 
 You need `syncpath.view` to open the page.
 
-### Remote image synchronization
+### Background Operations
 
 >[!info] Applies to FOG 1.9 and later
 
-The **Overview** page has a second tab, **Remote Image Synchronization**. It
-shows the images that this server pulls from a remote FOG server. The first
-tab, **Sync Items and Snapins**, stays the default view. See
-[[remote-fog-servers|Remote FOG Servers]] for how to link and pull an image.
+The **Overview** page has a second tab, **Background Operations**. It lists
+the background work that FOG services do on images. The first tab, **Sync Items
+and Snapins**, stays the default view. In FOG 1.9, the old tab **Remote Image
+Synchronization** is one operation in this tab.
 
-The tab is read only. It reads the pull records in the local database. It
-does not contact the source server, and it starts no pull. The FOGSyncReplicator
-service owns the pulls.
+The tab is read only. It reads the records in the local database. It does not
+contact a source server, and it starts no operation. The FOG services own the
+work. For how to link and pull an image, see
+[[remote-fog-servers|Remote FOG Servers]].
 
-You see the tab only if you hold all four of these permissions:
+The tab shows three operations:
 
-- `syncpath.view`
-- `remoteserver.view`
-- `image.view`
-- `storagegroup.view`
+| Operation | What the rows show |
+|---|---|
+| Remote Image Synchronization | The images that this server pulls from a remote FOG server. |
+| Image Integrity Verification | The verification state of each image on each storage node. |
+| Chunk Index Generation | The state of the chunk index of each image on each storage node. |
 
-A user without all four sees the page as before, with no tab. A role that
-limits a user to some servers, images or storage groups also limits the rows
-in the tab.
+#### Who sees the tab
 
-The tab shows one row for each linked image. A remote server with no linked
-image shows one row with the status **No linked images**.
+You see the tab if you hold the permissions of at least one operation. You see
+only the rows of the operations that you may view. A role that limits a user to
+some servers, images, storage groups or storage nodes also limits the rows.
+
+Every operation needs `syncpath.view`. Each operation also needs these
+permissions:
+
+| Operation | Permissions |
+|---|---|
+| Remote Image Synchronization | `remoteserver.view`, `image.view`, `storagegroup.view` |
+| Image Integrity Verification | `image.view`, `storagegroup.view`, `storagenode.view` |
+| Chunk Index Generation | `image.view`, `storagegroup.view`, `storagenode.view` |
+
+A user who holds none of these sees the page as before, with no tab.
+
+#### The table
+
+All operations share one table:
 
 | Column | Meaning |
 |---|---|
-| Source Server | The name of the remote server. **Disabled** follows the name when the server is disabled. **Unreachable since** *time* follows it when the source did not answer. |
-| Storage Group | The storage group that the server is tied to. |
+| Operation | The name of the operation. |
+| Source | The name of the remote server. **Disabled** follows the name when the server is disabled. **Unreachable since** *time* follows it when the source did not answer. Only Remote Image Synchronization fills this column. |
+| Destination | Where the work goes: the storage node, and its storage group when the group name differs. For a remote pull, the destination is the storage group. |
 | Image | The name of the local image. **Image deleted** means that the local image is gone, but the link is still there. |
-| Recorded Source Generation | The generation of the image at the source, as FOG last recorded it. |
-| Local Generation | The generation of the local image. |
-| Status | The state of the link. See the next table. |
-| Requested | **Yes** when someone asked for a pull and it has not finished. |
+| Recorded Generation | The generation that the record names. For a remote pull, this is the generation at the source, as FOG last recorded it. |
+| Current Local Generation | The generation of the local image. |
+| Status | The state of the operation. See the tables below. |
+| Requested | **Yes** when someone asked for the work and it has not finished. |
 | Automatic | **Yes** when the link pulls a new generation by itself. |
-| Last Attempt | When the service last tried a pull. |
-| Last Success | When a pull last finished. |
-| Details | The message of the pull and the last error from the source, as FOG recorded them. |
+| Last Attempt | When the service last tried the work. |
+| Last Success | When the work last finished. |
+| Details | The message that the service recorded, and the last error from the source. |
 
 An empty cell shows a dash.
+
+#### Remote Image Synchronization rows
+
+The tab shows one row for each linked image. A remote server with no linked
+image shows one row with the status **No linked images**.
 
 | Status | Meaning |
 |---|---|
@@ -532,17 +555,63 @@ The two **activity unconfirmed** statuses are a reading of the stored record.
 They do not prove that a pull runs now. A stopped service leaves the record as
 it was.
 
-Two controls narrow the table. The search box matches the source server, the
-image and the storage group, and ignores letter case. The **Status** list shows
-one status or all statuses. The search and the status filter change the rows at
-once and need no new request.
+#### Image Integrity Verification rows
+
+The tab shows one row for each image on each storage node that holds it. The
+status is the state that the **FOGImageVerify** service recorded. It is the
+same state as on the image's **Integrity** tab. The tab reads the record. It
+does not read the image files. A file-level failure stays on the **Integrity**
+tab.
+
+The statuses are **Not Verified**, **Pending**, **Verified**, **Failed**,
+**Unavailable**, **Stale**, **Expired**, and **Pull recorded, activity
+unconfirmed**. See [[1.6/management/web/images#Integrity verification|Integrity verification]]
+for what each one means.
+
+#### Chunk Index Generation rows
+
+The tab shows one row for each enabled image on each storage node that holds
+it. The row shows what FOG observes in the manifest files of the image's current
+generation. It does not show that a worker is queued or active. The
+**FOGImageVerify** service builds the index.
+
+| Status | Meaning |
+|---|---|
+| Index available | Every manifest file has a current index header. |
+| Awaiting index, activity unconfirmed | The copy is verified, and an index is missing. FOG does not know if a worker started. |
+| Index missing | An index is missing, and the copy is not verified for this generation. |
+| Index needs rebuild | An index header is out of date. |
+| Indexing disabled | Indexing is off, or the node is disabled. |
+| Index state unknown | FOG cannot judge the state. |
+
+Only the local node is checked. A remote storage node, or a file that FOG
+cannot read, shows **Index state unknown**. The service does not store a
+completion time, an error, or live progress for an index. The **Last Attempt**,
+**Last Success**, and **Details** columns stay empty for these rows.
+
+#### Filters, limit and refresh
+
+Three controls narrow the table:
+
+- The search box matches the image, the source, the destination and the
+  storage group. It ignores letter case.
+- The **Operation** list shows one operation or **All operations**.
+- The **Status** list shows one status or **All statuses**. When you pick an
+  operation, the list holds only the statuses of that operation.
+
+The controls change the rows at once and need no new request. They filter the
+rows that the page already loaded. **Filters apply to the displayed snapshot.**
+
+Each operation returns at most 1,000 rows. If an operation has more, the tab
+says `Showing up to 1000 rows per operation. Metadata limits may leave some
+states unknown. Filters apply to the displayed snapshot.` Search and filters do
+not reach the rows that the snapshot left out.
 
 The tab loads when you open it. While it is open, the page reads the rows again
-every minute. A refresh keeps the search text and the status filter. If the
-read fails, the tab shows **Unable to load remote image synchronization
-status.** If you can see no remote server, the tab shows **No remote FOG
-servers are visible.** If the filters match no row, it shows **No remote
-synchronization entries match.**
+every minute. A refresh keeps the search text and the filters. If the read
+fails, the tab shows **Unable to load background operations.** If no row
+exists, it shows **No background operations are visible.** If the filters match
+no row, it shows **No background operations match.**
 
 ### Storage nodes need a database grant
 
