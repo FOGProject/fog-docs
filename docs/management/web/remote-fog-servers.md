@@ -312,7 +312,7 @@ again at every pass.
 
 In FOG 1.9 and later, **Storage Sync → Overview** lists every linked image in
 one table. See
-[[management/web/storage-sync#Remote image synchronization|Remote image synchronization]].
+[[management/web/storage-sync#Background Operations|Background Operations]].
 
 ### Local copy changed
 
