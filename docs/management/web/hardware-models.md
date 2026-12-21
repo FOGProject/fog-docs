@@ -196,6 +196,20 @@ inventory row for the host.
 A change to a rule changes no host. The host gets the new rule the next time it
 sends its inventory, or when you select **Apply rules now**.
 
+## Set the model of many hosts
+
+On the **Hosts** list, select the hosts and select **Set hardware model**, below
+the rows. Choose **Automatic**, **None** or a model. The choice works as the
+**Hardware model** choice of the **Inventory** tab, for every selected host:
+
+- A model, or **None**, is a manual choice. The rules never change it.
+- **Automatic** hands the hosts back to the rules.
+
+The action needs the `host.edit` permission, and it checks each host against the
+sites of the user, as a change to one host does. If one selected host is outside
+the sites of the user, or does not exist, FOG refuses the whole request and
+changes no host.
+
 ## Hosts With No Model
 
 Select **Hosts With No Model**. The table lists the hosts that are set to
@@ -210,6 +224,11 @@ a host by its name or by any of its inventory strings. A user who can see only
 some sites sees only the hosts of those sites, in the rows and in the count.
 **Why no model** is worked out for the hosts on the page, so you cannot sort or
 search by it.
+
+To give a model to hosts by hand, select one or more hosts. Then select
+**Assign model to selected**, below the rows. Choose a model, or **None**, and
+save. FOG sets the choice on every selected host as a manual choice, so the rules
+never change it. You need the `host.edit` permission to see the button.
 
 Select one host in the table. Then select **Create rule from selected**, which
 is below the rows on the right. The button stays disabled until one host is

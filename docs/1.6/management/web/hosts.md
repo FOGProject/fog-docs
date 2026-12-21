@@ -318,6 +318,15 @@ $subnets | ForEach-Object { # loop through each subnet
 }
 ```
 
+### Set the hardware model of many hosts
+
+*FOG 1.9 and later.* Tick the hosts on the Hosts list and click **Set hardware
+model**, below the rows. Choose **Automatic**, **None** or a model. A model or
+**None** is a manual choice, so the rules never change it. You need the
+`host.edit` permission, and every selected host must be in your sites. One host
+outside your sites refuses the whole request. See
+[[management/web/hardware-models#Set the model of many hosts|Set the model of many hosts]].
+
 ## Managing Hosts
 
 ### Quick tasks on the host list
