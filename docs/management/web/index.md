@@ -37,6 +37,7 @@ Documentation related to how to use the web management ui.
 - [[ad-rejoin-placement|AD Rejoin and OU Placement]] — FOG 1.6.0.N and later
 - [[ldap|LDAP Authentication]] — differs between FOG 1.5 and 1.6
 - [[site-scoping|Site Scoping]] — differs between FOG 1.5 and 1.6
+- [[webhooks|Webhooks]] — FOG 1.9 and later
 
 **Imaging Objects**
 
