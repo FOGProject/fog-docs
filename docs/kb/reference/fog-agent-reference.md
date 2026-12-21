@@ -222,7 +222,7 @@ is not sent again once the host reports it is joined.
 | Printer set re-check | Hourly, plus at every change of the assigned set |
 | Power schedules | On their own cron minute, on the machine's clock |
 | Update probation | 15 minutes from the swap. One successful authenticated poll clears it; the deadline passing without one puts the previous binary back |
-| Credential profile check (profiles on) | The name is looked up every 10 seconds through the system resolver. A TLS check runs when the addresses change, when a poll fails (at most once every 10 seconds), and every 15 minutes with jitter |
+| Credential profile check (profiles on) | The name is looked up every 10 seconds. A TLS check runs when the addresses change or a poll fails, at most once every 10 seconds, and every 15 minutes with jitter |
 | Credential profile selection retry (profiles on) | While the server is not reachable or has no approved profile: from 10 seconds, doubling to 5 minutes, with jitter |
 | Release sync, on the server | `AGENTRELEASESYNCSLEEPTIME`, default 3600 seconds. A new release reaches a host at the first poll after the sync that sees it and the host's ring delay |
 
