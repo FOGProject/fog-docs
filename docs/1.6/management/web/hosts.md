@@ -246,6 +246,17 @@ Hosts can also include, but are not required:
 
 ------------------------------------------------------------------------
 
+#### Hardware model and Other Tags
+
+*FOG 1.9 and later.* The form also has **Other Tag #1**, **Other Tag #2** and
+**Hardware model**. They are the same fields as on the **Inventory** tab of the
+host edit page, and you need the `host.create` permission to see them. Leave
+them empty and the host is created as before.
+
+A model that you choose here is a manual choice: the rules never change it. To
+let the rules choose, leave **Automatic**. See
+[[management/web/hardware-models#How a host gets a model|How a host gets a model]].
+
 >[!note]
 >This page also allows for configuration of Active Directory integration,
 >but this topic will be covered later.

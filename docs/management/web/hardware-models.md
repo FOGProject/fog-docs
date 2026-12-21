@@ -186,6 +186,13 @@ The reasons that Automatic shows are:
 Rules never change a host that is set to **None** or to a model. Set the host
 back to **Automatic** to let the rules choose again.
 
+The **Create New Host** form has the same **Hardware model** choice, with
+**Other Tag #1** and **Other Tag #2**. You need the `host.create` permission to
+see them. A model that you choose there is a manual choice, the same as on the
+**Inventory** tab. If you leave the choice on **Automatic**, the rules choose
+when the host sends its inventory. If you leave the tags empty, FOG saves no
+inventory row for the host.
+
 A change to a rule changes no host. The host gets the new rule the next time it
 sends its inventory, or when you select **Apply rules now**.
 
