@@ -35,6 +35,9 @@ platform's state directory below.
 | `fog-agent run [--server URL] [--ca FILE] [--token T] [--once]` | The service loop: enroll if there is no certificate, then poll. `--server` and `--ca` are needed only the first time; both are remembered. `--once` does one poll and exits |
 | `fog-agent status` | Prints the state directory, server URL, host id, whether a key exists and whether the machine is enrolled |
 | `fog-agent renew` | Renews the certificate now for the same key, regardless of expiry |
+| `fog-agent profiles probe` | Prints the SHA-256 SPKI of the server the HTTPS name reaches now, after the normal CA and hostname check. It sends no certificate. See [[#Credential profiles]] |
+| `fog-agent profiles enable [--spki SHA256] [--server URL --ca FILE]` | Turns on credential profiles. With `--spki`, binds the existing enrollment to that server, after it checks that the live server has that SPKI. Refuses while the Windows service runs, or while a self-update is in probation |
+| `fog-agent profiles allow --spki SHA256` | Approves a profile for a server. Refuses unless the server the name reaches now has that SPKI |
 | `fog-agent version` | Prints the version, OS and architecture |
 | `fog-agent update --to VERSION [--manifest URL]` | Verifies and installs a version now, instead of waiting for a poll. Takes the same path the server-driven update takes — same signature check, same rollback arming, same swap. It takes an exact version only. The server resolves Latest mode, see [[management/web/agent-self-update#Update modes\|Agent Self-Update]] |
 | `fog-agent update-revert` | Puts back the binary an update replaced. A separate command on purpose: the code that reverts must not live inside a process too broken to run |
@@ -101,6 +104,8 @@ that refusal, drops its certificate and goes back to enrolling.
 The agent trusts only the CA bundle it was given at install, never the
 operating system trust store, and it talks to exactly one server. A
 different server with a valid public certificate is still not its server.
+Credential profiles, below, are the one opt-in exception: the agent then
+talks to each server you approved, and only to those.
 
 Self-update is the one narrow exception, and it costs nothing. From 0.1.8,
 the agent first takes the release manifest and the file from its own FOG
@@ -116,6 +121,51 @@ mirror at all: the transport is bandwidth and privacy, not a trust decision.
 
 Where the FOG certificate authorities sit relative to each other is on
 [[1.6/kb/reference/pki-zones|FOG PKI Infrastructure]].
+
+## Credential profiles
+
+>[!info] fog-agent 0.1.51 and later
+>Off by default. The setup steps are on
+>[[installation/client/install-fog-agent#Several FOG servers on one name|Install the FOG Agent]].
+
+Credential profiles let one agent keep a separate enrollment with each of
+several independent FOG servers that share one HTTPS name.
+
+**Which server is this?** The agent opens a TLS connection with no client
+certificate and checks the web certificate against its CA bundle and the
+server name, as for any request. It then takes the SHA-256 hash of the
+verified leaf certificate's public key (SPKI). That hash names the server.
+Two servers with the same web key are the same profile. A renewed
+certificate with the same key keeps its profile.
+
+**Which servers may it use?** Only an SPKI that you approved with `profiles
+enable --spki` or `profiles allow --spki`. Both commands check the value
+against the live server first. The agent never adds a profile by itself.
+
+**What does each profile hold?** Its own certificate, host id and operating
+state, in `profiles/<SPKI>/` under the state directory. A new profile starts
+with the device key and the firmware identity record, and nothing else from
+another profile. A bound legacy enrollment stays in the state directory
+itself. Self-update and its probation are for the whole device: a
+successful poll on any profile ends the probation.
+
+**What does each connection check?** Every connection of a profile checks
+the CA, the name and the selected SPKI before it sends the client
+certificate or any request. A server with a different SPKI gets nothing.
+
+**When does the agent change profile?** The running service checks which
+server the name reaches on a separate connection with no certificate. It
+checks when the name resolves to different addresses, when a poll fails,
+and every 15 minutes with random jitter. When the server has changed, the
+agent ends the session for the old profile and starts the profile of the
+new server. If the new server has no approved profile, the agent waits and
+logs its SPKI.
+
+**What does a refusal do?** When one server refuses the certificate, the
+agent drops that profile's certificate only and enrolls again there with the
+same key. The request waits for an admin of that server. Profile mode never
+sends an enrollment token. On Windows, if Directory Identity on that server
+needs a new key, the agent makes a new key for that profile only.
 
 ## The protocol
 
@@ -172,6 +222,8 @@ is not sent again once the host reports it is joined.
 | Printer set re-check | Hourly, plus at every change of the assigned set |
 | Power schedules | On their own cron minute, on the machine's clock |
 | Update probation | 15 minutes from the swap. One successful authenticated poll clears it; the deadline passing without one puts the previous binary back |
+| Credential profile check (profiles on) | The name is looked up every 10 seconds through the system resolver. A TLS check runs when the addresses change, when a poll fails (at most once every 10 seconds), and every 15 minutes with jitter |
+| Credential profile selection retry (profiles on) | While the server is not reachable or has no approved profile: from 10 seconds, doubling to 5 minutes, with jitter |
 | Release sync, on the server | `AGENTRELEASESYNCSLEEPTIME`, default 3600 seconds. A new release reaches a host at the first poll after the sync that sees it and the host's ring delay |
 
 ## Snapin outcomes
