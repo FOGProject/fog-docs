@@ -215,6 +215,26 @@ hand in FOG 1.8 keeps its entry, and FOG does not add a second one.
 >The files are served with no login. A client that does not see the entry can
 >still download the files by their URL. See [[#Security]].
 
+## Use for WIM imaging (FOG 1.9)
+
+>[!info] Applies to FOG 1.9 and later
+>WIM imaging is in development on the 1.9 Beta line (#3029). The checkbox
+>is on the form now. WIM deploy and capture tasks use it when they ship.
+
+The create and edit forms have a **Use for WIM imaging** checkbox. A WIM
+deploy or capture task boots a media that has this box checked.
+
+- Check the box only on a media that holds the WinPE PowerShell components.
+  FOG's WIM script runs in PowerShell inside WinPE.
+- When more than one media has the box checked, FOG uses the oldest one that
+  shows **Ready**.
+- A media that is **Incomplete** is never used. A media whose files are being
+  replaced is **Incomplete** until the replace ends, so FOG uses the next
+  checked media.
+- No media is used on an ARM client or a 32-bit UEFI client. See
+  [[#When the entry is hidden]].
+- The box is off for every media after an upgrade.
+
 ## The iPXE menu entry
 
 Open **iPXE Menu**, then add or edit an entry. The **WinPE media** select lists
