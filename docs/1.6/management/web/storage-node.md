@@ -419,8 +419,6 @@ The node needs these services:
 Some work still needs FOG software on the group's master node, so it does not
 run for a group whose master is an external node:
 
-- Snapin hashes. The hash that the upload sets stays. See
-  [issue #3259](https://github.com/FOGProject/fogproject/issues/3259).
 - Multicast.
 - Replication from the master to the other nodes of the group.
 
@@ -445,6 +443,23 @@ pass.
 
 If the login or a read fails, FOG writes nothing, and the image keeps its last
 known size. So a NAS that is asleep does not show its images as empty.
+
+### Snapin hash on a remote master
+
+The FOG server also keeps the snapin hash for a group whose master is another
+machine. Each snapin hash pass reads the size and the modified time of each
+snapin file over SFTP. It reads the whole file again only when one of these
+changed, when the group's master or its **Storage Node Snapin Path** changed, or when the
+snapin has no hash yet. A file replaced by hand on the NAS gets a new hash on
+the next pass.
+
+If the login or the read fails, or the file changes while FOG reads it, FOG
+writes nothing, and the snapin keeps its last hash. The next pass tries again.
+
+FOG does not see a replacement file that has the same size and the same
+modified time as the old one. This happens only when a copy keeps an old
+timestamp, for example a restore from a backup. After such a copy, upload the
+snapin again in the web UI, or run `touch` on the file.
 
 ## Addresses (1.6)
 
