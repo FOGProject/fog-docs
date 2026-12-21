@@ -402,6 +402,28 @@ change the disk.
 the warning text. [[hybrid-mbr-capture-errors|Capture stops - GPT-HYBRID or a failed partition table check]]
 covers the stop messages.
 
+## Other Tag labels
+
+>[!info] Applies to FOG 1.9 and later
+>An older FOG server has no such settings and always shows **Other Tag #1**
+>and **Other Tag #2**.
+
+> Other Settings → FOG Settings → General Settings → FOG_OTHER_TAG_1_LABEL
+>
+> Other Settings → FOG Settings → General Settings → FOG_OTHER_TAG_2_LABEL
+
+Each host has two free text fields, Other Tag #1 and Other Tag #2. Many sites
+use them for an asset tag or a cost center. These two settings give the fields
+your own names, for example `Asset Tag` and `Cost Center`.
+
+The name shows on Host create, on the **Inventory** tab of Host edit, on the
+group inventory, and in the **Hardware Report** headings and its CSV, Copy and
+Excel exports. The stored data and the database columns do not change.
+
+Leave a setting empty to keep the default name. The default is **Other Tag #1**
+or **Other Tag #2** on the host pages, and **Other Primary** or **Other
+Secondary** in the Hardware Report.
+
 ## Organization logo
 
 >[!info] Applies to FOG 1.9 and later
