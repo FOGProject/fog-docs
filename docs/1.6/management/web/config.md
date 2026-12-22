@@ -317,8 +317,13 @@ types the same way.
 | LDAP | Its LDAP groups, and their role and user group mappings, and its sealed bind password as it was stored |
 | LDAPGroup | Its role and user group mappings |
 
-- To restore a plugin item you need the create permission of its page. An
-  LDAP server needs `ldap.create`, and an LDAP group needs `ldapgroup.create`.
+- To restore a plugin item you need the create permission of its page. For
+  example, an LDAP server with no groups needs `ldap.create`.
+- If the copy holds a role or user group mapping, the restore needs the full
+  administrator permission (`*`). A mapping gives a role or a user group to
+  the people the plugin signs in. So the create permission is not enough. An
+  LDAP server with mapped groups and an LDAP group with a mapping both need
+  `*`. **Restore** is off for these items if you do not have `*`.
 - An LDAP server comes back with its bind password exactly as it was stored.
   You do not have to enter it again.
 - A mapping to a role or a user group that no longer exists is not restored.
