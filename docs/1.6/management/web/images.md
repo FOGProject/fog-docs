@@ -1085,9 +1085,20 @@ select it in the list with other images: FOG refuses the whole request with
 `Unable to remove protected items` and deletes nothing. Clear **Protected** on
 the image first. The same rule covers snapins.
 
+FOG 1.8.1 also refuses every capture onto a protected image, because a capture
+replaces its files. That covers a capture from a host, the host list, a group, a
+schedule and the REST API, which answers `400` with `Image is protected`. A
+schedule that you made before you set **Protected** is skipped when it is due,
+and the scheduler log says why. A capture that waits in the queue already still
+runs: cancel its task if you do not want it. Deploys are not affected.
+
 >[!note]
 >This removes the image *definition* from the FOG database. It does not
 >delete the image files on the storage node — see [[1.6/kb/reference/referential-integrity|Referential Integrity]] for the full set of delete rules.
+
+>[!note] Two images that use one folder
+>When you delete an image with its files, FOG 1.8.1 keeps the folder while
+>another image still uses it, or uses a folder inside it.
 
 ## Image archive
 
