@@ -83,6 +83,11 @@ and FOG refuses the request.
 >unaffected. Deny-by-default is deliberate: a new permission that quietly
 >arrives already granted is not a permission.
 
+>[!warning] The export holds secrets
+>The file has every password hash and every token of the server. Give
+>**System → Export** only to people you trust with full access. From FOG 1.8.1
+>the **Permissions** tab of a role says so too.
+
 ### Boot PIN → Reveal
 
 >[!info]
@@ -191,6 +196,11 @@ that grants every action of an area (`host.*`) needs the whole area, not only
 some of its actions. An API token can assign only what its own scopes cover.
 Removing a role, and roles from an LDAP or OpenID Connect sign-in, are not
 affected.
+
+From FOG 1.8.1 the rule covers sites too. If the role or the user group has a
+site, you must belong to that site. FOG refuses with this message:
+
+> You cannot assign a role that grants a site you do not belong to.
 
 ## Users without a role
 

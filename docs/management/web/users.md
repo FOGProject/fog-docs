@@ -112,6 +112,16 @@ FOG accounts can be modified from within the users section.
 >Before 1.7.2, `user.edit` was enough to set another user's legacy token. An
 >issuer could also issue a token for a user in sites outside their own.
 
+>[!info] Changed in FOG 1.8.1
+>- **The User API Token of another user** (the field on the **API** tab, and
+>  **Reset Token**) needs full access (`*`). This older token cannot carry
+>  limits. Use **Issue Token** instead: it makes a `fog_` token.
+>- **A `fog_` token for another user** that you issue without a scope list gets
+>  the permissions you hold as its scopes. It does not gain more when that user
+>  gets a new role. A user with full access can still issue a token with no
+>  limits.
+>- Tokens that exist already do not change.
+
 ## Password rules
 
 Three settings in **FOG Configuration → FOG Settings → User Management**

@@ -92,6 +92,28 @@ share. A script that runs a file from a share reopens the hole. See
  - If you would like to view the status of the image replication, you can do so on the storage node by switching to tty3, by typing ctl + alt + f3. Output is also logged to a file in the **/opt/fog/log** directory. 
  - On FOG 1.7.0 and later, the image cycle lines are in `fogsyncreplicator.log`. Image transfer logs are in ![[Config.png]] **Fog Configuration** -> **Log Viewer**, as `<image> (<node>) Image Transfer Log`. 
 
+### Who can add a node or change its connection (1.8.1)
+
+>[!info] Applies to FOG 1.8.1 and later
+>These actions need full access (`*`):
+>
+>- adding a storage node;
+>- changing its IP address, web root, image path, FTP path, snapin path or SSL
+>  path;
+>- changing its management user name, password or key;
+>- adding, changing or removing an extra address on the **Addresses** tab.
+>
+>FOG refuses with
+>`Only a user with full access can create a storage node or change its paths, address, web root or sign-in fields.`
+>and the API answers 403. FOG does not connect to the new address first.
+>A user with `storagenode.edit` can still change the other fields, such as the
+>name or the number of clients. The storage node installer still adds its own
+>node.
+
+The snapin path has one more rule, for every user. It cannot be the FOG web
+folder or one of FOG's own folders, a folder in one, or a folder above one. The
+default, `/opt/fog/snapins`, is allowed.
+
 ## SSH access to storage nodes (1.6)
 
 >[!info] FOG 1.5
@@ -484,8 +506,9 @@ To add an address:
 3. Enter the **Interface** if you want to record it. It is optional.
 4. Click **Add**.
 
-To remove addresses, select their rows and click **Remove selected**. The tab
-needs the `storagenode.edit` permission.
+To remove addresses, select their rows and click **Remove selected**. From
+FOG 1.8.1, adding and removing need full access (`*`). Before 1.8.1 they needed
+the `storagenode.edit` permission.
 
 FOG refuses these addresses. Each refusal shows a message.
 

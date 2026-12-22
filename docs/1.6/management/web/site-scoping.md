@@ -156,6 +156,13 @@ site limit is not refused. See
 >site-limited user delete the image, which cleared the image from the
 >hosts of every site.
 
+### Deleting the last site needs full access (1.8.1)
+
+>[!info] Applies to FOG 1.8.1 and later
+>With no sites left, FOG stops limiting users by site. So only a user with full
+>access (`*`) can delete the last site. FOG refuses another user with
+>`Only a user with full access can delete the last site, because site limits then stop for every user.`
+
 ### Group actions reach only the hosts in your sites
 
 A group can hold hosts from several sites, because its site is its own
