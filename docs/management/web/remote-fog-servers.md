@@ -460,6 +460,132 @@ Both servers write audit rows.
 - This server writes the enrollment audit row. It names the source and the
   pairing that it used.
 
+## Settings comparison and apply
+
+>[!info] Applies to FOG 1.9 and later
+>Both servers need FOG 1.9 or later. The source needs the settings route.
+>An older source leaves this server unchanged.
+
+The **Settings** tab on a server card compares eight display settings of this
+server with the same settings on the source. You choose which values to copy.
+FOG copies only the rows that you select. The source never pushes a value. This
+server always starts the pull.
+
+The pull uses the same pairing as an image pull: the confirmed TLS pin and the
+saved API token. The token needs `imagetransfer.pull` on the source. The
+replication token from the source card has it. Settings travel over HTTPS only.
+
+### What FOG compares
+
+FOG compares only these settings. A new setting stays local until FOG adds it
+to this list.
+
+| Setting | Type |
+|---|---|
+| `FOG_OTHER_TAG_1_LABEL` | Text |
+| `FOG_OTHER_TAG_2_LABEL` | Text |
+| `FOG_WEB_BRAND_TEXT` | Text |
+| `FOG_TIME_FORMAT` | List of formats |
+| `FOG_TABLE_SCROLL_MODE` | `infinite` or `paged` |
+| `FOG_VIEW_DEFAULT_SCREEN` | `-1`, `10`, `25`, `50`, `100`, `250` or `500` |
+| `FOG_DATA_RETURNED` | Whole number |
+| `FOG_USE_ANIMATION_EFFECTS` | `0` or `1` |
+
+### What FOG never copies
+
+FOG never copies a network setting, a storage setting, a credential, a token, a
+key or the identity of the server. FOG never copies a setting that is not in the
+table above. The source does not send those values, even to a token that holds
+`imagetransfer.pull`.
+
+### Permissions
+
+| Action | Permission |
+|---|---|
+| See the **Settings** tab and click **Compare with this server** | `remoteserver.view` and `settings.view` |
+| Click **Apply selected** | `remoteserver.view` and `settings.edit` |
+
+A user with `settings.view` but without `settings.edit` sees the comparison
+with no check boxes and no **Apply selected** button. A user without
+`settings.view` does not see the tab.
+
+### Compare, choose and apply
+
+1. Open **Remote FOG Servers**.
+2. On the server card, click **Settings**. The default tab is **Overview**.
+3. Click **Compare with this server**.
+4. Read the table. The columns are **Setting**, **Local value**,
+   **Source value** and **Status**. An empty value shows as **Empty**.
+5. Tick **Select** on each row to copy. Only a row with the status **Differs**
+   has a check box.
+6. Click **Apply selected**.
+
+The message shows **Applied N of M settings.** Each selected row shows its own
+result in the **Status** column. FOG writes an audit entry for the pull and an
+entry for each setting that it changes. The entries name the source.
+
+The comparison holds for a short time and only for you. When it expires, or when
+you open the page again, click **Compare with this server** again.
+
+### Status of a row
+
+| Status | Meaning |
+|---|---|
+| **Same** | The values match. The row has no check box. |
+| **Differs** | The values differ. You can select the row. |
+| **Not on source** | The source sent no value for this setting. This server keeps its value. |
+| **Unsupported: this setting is not installed here.** | This server has no row for the setting. |
+| **Unsupported: setting type differs.** | The source and this server use different types for the setting. |
+| **Unsupported: source value is invalid here.** | The source value fails the rule of this server for the setting. |
+| **Unsupported: this setting is not shareable here.** | The source sent a setting that is not in the table above. FOG ignores it. |
+
+A row with an **Unsupported** status has no check box.
+
+### A missing value and an empty value
+
+FOG treats these two cases as different.
+
+- A setting that the source does not send is missing. The row shows **Not on
+  source**. FOG never clears the local value for a missing setting.
+- A setting that the source stores as an empty string is a value. The row shows
+  **Empty** in **Source value**. If the local value differs, you can select the
+  row. Apply then sets the local value to empty.
+
+### Refusals
+
+FOG refuses the whole comparison, or the whole apply, in these cases. No local
+value changes.
+
+| Message | Cause and what to do |
+|---|---|
+| **The source sent duplicate settings keys.** | The source listed one setting key two times. FOG cannot tell which value is right. Fix the source. Compare again. |
+| **Enable the source, confirm its pin, and save a token first.** | The pairing is not ready. See [[#Confirm the pin\|Confirm the pin]] and [[#Save a token\|Save a token]]. |
+| **This server does not offer settings sync. Update it to use this.** | The source is older than FOG 1.9. Update the source. |
+| **Server rejected the pairing token or its permission.** | The token lacks `imagetransfer.pull`, or the source rejected it. Save a new token. |
+| **Server key does not match the confirmed pin.** | The source presents another TLS key. Confirm the new pin. |
+| **Compare settings again before applying.** | The comparison expired, or it belongs to another server, user or pairing. Click **Compare with this server**. |
+| **The pairing changed. Compare settings again.** | Someone edited the server card during the apply. Compare again. |
+
+FOG also refuses the apply when a selected value changed after the comparison.
+FOG checks the source again when you click **Apply selected**. If one selected
+row changed, FOG applies none of the selected rows. The rows that were still
+current show **Skipped: compare settings again before applying.** The rows that
+changed show one of these results:
+
+- **Local value changed since comparison.** Someone changed the value on this
+  server.
+- **Source value changed since comparison.** The source value is not the one that
+  you saw.
+- **Setting disappeared from the source since comparison.** The source no longer
+  sends the setting.
+- **Skipped: source value is incompatible.** The source value is no longer valid
+  here.
+
+Click **Compare with this server**, check the new values, and select again.
+
+If the source is off, FOG shows **Server unreachable.** or **Server request
+timed out.** FOG changes no local value.
+
 ## Edit or delete a server
 
 Click **Edit** on the server card to change the name, the address, the storage
