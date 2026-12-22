@@ -219,6 +219,14 @@ shows the box, and a scheduled deploy still starts one session.
 >A multicast task that you create through the API ignores this setting. It
 >starts one session, as before, whether the setting is on or off.
 
+## A session with hosts of several sites
+
+A user who is limited to sites can act on a session only when every host in it
+is in those sites. This applies to **Start Now**, **Request PIN**, a retry of
+hosts, and **Shutdown after deploy**. For any other session FOG shows
+`No such multicast session, or it has hosts outside your sites.` A session that
+has no host yet is allowed. This applies from the first FOG release after 1.8.1.
+
 ## Joining a session
 
 A machine joins by selecting the multicast join option at the boot menu, logging
