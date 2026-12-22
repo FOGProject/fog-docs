@@ -298,6 +298,10 @@ group, that is every role of the user group. A mapping gives the role to other
 people, so the rule in [[roles|Roles & Permissions]] for assigning a role
 applies. It also applies when you rename a mapped group.
 
+The provider itself needs full access (`*`), because it decides who each person is
+and which groups they are in. Without full access, you cannot add a provider, and
+you can change only the name and the description of one.
+
 ### Getting the group values right
 
 The value has to match what your provider actually *sends*, which is

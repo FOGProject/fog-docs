@@ -212,6 +212,10 @@ Options**. FOG refuses the change, and the REST API answers `403 Forbidden`. See
 [[roles|Roles & Permissions]] for the rule. A mapping that is already stored is
 not affected.
 
+The server itself needs full access (`*`), because it decides who each person is
+and which groups they are in. Without full access, you cannot add a server, and
+you can change only the name and the description of one.
+
 ### Grants are re-evaluated on every login
 
 The roles and user groups above are recomputed from the directory each
