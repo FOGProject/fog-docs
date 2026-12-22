@@ -67,6 +67,10 @@ is held separately from **FOG Settings → Edit** for exactly that reason.
 Without it the Export button is not rendered, the page refuses the request,
 and `GET /api/system/export` answers 403.
 
+**Import** on the same page runs the uploaded file on the database, so from
+FOG 1.8.1 it needs full access (`*`). Without it the Import button is not
+rendered and the page refuses the request.
+
 >[!warning] This changed during the 1.6 beta
 >
 >Earlier 1.6 builds gated the database export on **FOG Settings → Edit**.
