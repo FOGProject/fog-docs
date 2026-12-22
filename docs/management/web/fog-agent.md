@@ -251,6 +251,28 @@ A BIOS machine has no boot manager to ask, so the agent arms nothing and
 reboots anyway, relying on the firmware boot order reaching the network as
 it always has.
 
+#### WIM tasks start from the local disk
+
+>[!info] Applies to FOG 1.9 and later, with agent v0.1.52 or later
+
+For a WIM task on Windows, the agent first tries to start WinPE from the local
+disk, without PXE. It downloads the WinPE media, checks each file, and restarts
+the computer into WinPE once through Windows Boot Manager. When this is not
+possible, the agent arms the network boot as described above. See
+[[wim-imaging#Start WinPE without a network boot|Start WinPE without a network boot]]
+for the conditions.
+
+The log has one line for each step:
+
+| Log line | Meaning |
+|---|---|
+| `winpe: task <id>: staging WinPE on the local disk` | The download and the checks started |
+| `winpe: task <id>: WinPE is staged` | The files are ready. The computer restarts by the rules in [[#How and when it reboots\|How and when it reboots]] |
+| `winpe: armed the local WinPE for one boot` | The next start is WinPE |
+| `winpe: task <id> uses PXE: <reason>` | The task uses the network boot. The reason names what to check |
+
+When the task is canceled, the agent deletes the files and the boot entries.
+
 ## Hostname and directory membership
 
 The hostname comes from the host's name in FOG, compared
