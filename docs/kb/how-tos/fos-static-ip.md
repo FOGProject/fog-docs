@@ -31,9 +31,12 @@ FOS gets its address from DHCP. On a network with no DHCP server, set the addres
 
 - `staticip=` needs the prefix length. `/24` is the netmask `255.255.255.0`.
 - `staticdns=` takes one or more addresses, with commas and no spaces between them.
+- Type the values without quotes. FOS refuses a quoted value.
 - The addresses are IPv4 only.
 
 With `staticip=`, FOS sends no DHCP request. It does not go back to DHCP when the address fails, so a typing error shows as an error.
+
+One case still uses DHCPv6. When the storage node address is IPv6, FOS turns on IPv6 for the image mount. It then asks for a DHCPv6 address if the router gives it none.
 
 ## On the FOS USB stick
 
