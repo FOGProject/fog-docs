@@ -530,7 +530,7 @@ Those PINs still work at the boot menu.
 Go to **Imaging → Boot → Boot PINs**. Select the PINs. Click **Revoke
 selected**, then confirm. See
 [[1.6/management/web/config#Boot PINs|Boot PINs]]. You can also revoke with the
-API. See [[1.6/kb/integrations/api#Boot PINs|Boot PINs in the API page]].
+API. See [[kb/integrations/api-v1#Boot PINs|Boot PINs in the API page]].
 
 ## Integrity verification
 

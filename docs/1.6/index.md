@@ -50,6 +50,14 @@ apply to you as written — [[index|start there]].
 - [[1.6/management/server/install-fogsettings|.fogsettings]]
 - [[1.6/management/fos/using-fog-boot-menu|Using the FOG Boot Menu]]
 
+## API
+
+Start at [[kb/integrations/api|the API page]]. FOG 1.6 added:
+
+- [[kb/integrations/api-v1#Bearer token (recommended)|Bearer API tokens]]
+- [[kb/integrations/api-expansion-and-pagination|Pagination and expansion]]: `?expand`, paging and `pluginItems`
+- [[kb/integrations/api-openapi-reference|API Documentation Page]]: the OpenAPI document
+
 ## Knowledge Base
 
 - [[1.6/kb/reference/ping-hosts-service|The Ping Hosts Service]]
@@ -64,8 +72,6 @@ apply to you as written — [[index|start there]].
 - [[1.6/kb/reference/pki-glossary|PKI Glossary]]
 - [[1.6/kb/how-tos/secure-boot-mok-enrollment|Secure Boot: MOK Enrollment]]
 - [[1.6/kb/how-tos/secure-boot-signing|Secure Boot Signing]]
-- [[1.6/kb/integrations/api|The REST API]]
-- [[1.6/kb/integrations/api-expansion-and-pagination|API Expansion and Pagination]]
 - [[1.6/kb/troubleshooting/database-schema-update|Database Schema Update]]
 - [[1.6/kb/troubleshooting/primary-mac-address-issues|Primary MAC Address Issues]]
 

@@ -4,6 +4,7 @@ aliases:
     - API Errors
     - API Problem Codes
     - Problem Documents
+    - 1.6/kb/integrations/api-problems
 description: The body of every FOG REST API error, the code that identifies it, and the request id that finds it in the server log
 context_id: api-problems
 tags:
@@ -16,7 +17,15 @@ tags:
 # API errors (problem documents)
 
 > [!note]
-> This page applies to FOG 1.6 and later.
+> This page applies to FOG 1.7.1 and later.
+
+## What your FOG version has
+
+| FOG version | Error features |
+|---|---|
+| 1.7.1 | Problem documents, `code` and request ids |
+| 1.7.2 | More codes, such as `auth.tls_required` |
+| 1.9 (Beta) | Trace ids, `auth.legacy_refused`, and [[kb/integrations/api-v2\|version 2]] bodies with no `error` key |
 
 Every error from the FOG REST API has a body that follows RFC 9457
 ("problem details"). The body also keeps the `error` key that older scripts read.
@@ -57,7 +66,7 @@ The body is the same for every caller. Only the `Content-Type` changes:
 
 - `application/problem+json` when the request sends `Accept: application/problem+json`.
 - `application/problem+json` always, on the versioned prefix `/api/v1`. See
-  [[1.6/kb/integrations/api-versioning|API Versioning]].
+  [[kb/integrations/api-versioning|API Versioning]].
 - `application/json` in all other cases, so a client that checks the media
   type exactly keeps working.
 
@@ -96,7 +105,7 @@ the notes say.
 | <a id="request.refused"></a>`request.refused` | 406 on unversioned routes, 422 on `/api/v1` | The request was refused | The server understood the request and will not act on it, for example removing the last administrator. |
 | <a id="request.conflict"></a>`request.conflict` | 409 | Conflict | The request conflicts with the current state, for example a name that is already in use. |
 | <a id="resource.duplicate"></a>`resource.duplicate` | 409 | A row with this value already exists | A create or an update collides with an existing row on a unique key. Updates answer this on FOG 1.7.2 and later; before, they answered 500. `errors` names the field. The response does not echo the value. |
-| <a id="request.precondition_failed"></a>`request.precondition_failed` | 412 | A precondition failed | The `If-Match` header of a PUT or a DELETE does not match the current `ETag` of the object. The response carries the current `ETag`. See [[1.6/kb/integrations/api-write-safety\|API Write Safety]]. |
+| <a id="request.precondition_failed"></a>`request.precondition_failed` | 412 | A precondition failed | The `If-Match` header of a PUT or a DELETE does not match the current `ETag` of the object. The response carries the current `ETag`. See [[kb/integrations/api-write-safety\|API Write Safety]]. |
 | <a id="request.too_large"></a>`request.too_large` | 413 | The request is too large | The body is larger than the server accepts. |
 | <a id="idempotency.key_invalid"></a>`idempotency.key_invalid` | 400 | The Idempotency-Key is not valid | The key is empty, is longer than 255 characters, or has a character that is not printable ASCII. |
 | <a id="idempotency.key_reused"></a>`idempotency.key_reused` | 422 | The Idempotency-Key was used for another request | The key was already used with a different method, path or body. |
@@ -105,6 +114,9 @@ the notes say.
 | <a id="rate_limit.auth_failures"></a>`rate_limit.auth_failures` | 429 | Too many failed sign-ins | The IP address sent too many requests with the same credential or user name, and it failed each time. The server does not test the credential of a request it refuses for this reason. `Retry-After` gives the seconds to wait. |
 | <a id="auth.unauthenticated"></a>`auth.unauthenticated` | 401 | Authentication required | The request has no credential, or the credential is not complete. |
 | <a id="auth.token_invalid"></a>`auth.token_invalid` | 401 | The token is not valid | The token is unknown or malformed. |
+| <a id="auth.token_expired"></a>`auth.token_expired` | 401 | The token expired | New in FOG 1.7.2. The token passed its expiry date. Issue a new one. |
+| <a id="auth.bearer_required"></a>`auth.bearer_required` | 401 | This route needs a Bearer API token | New in FOG 1.7.2. The route takes no other credential, for example [[kb/integrations/prometheus-metrics\|metrics]] or version 2. |
+| <a id="auth.tls_required"></a>`auth.tls_required` | 403 | An API credential needs HTTPS | New in FOG 1.7.2. See [[kb/integrations/api-v1#HTTPS\|HTTPS]]. |
 | <a id="auth.token_revoked"></a>`auth.token_revoked` | 401 | The token was revoked | The token existed and its owner or an administrator revoked it. |
 | <a id="auth.forbidden"></a>`auth.forbidden` | 403 | Forbidden | The credential is valid, and the role does not give the permission this route needs. |
 | <a id="auth.csrf_invalid"></a>`auth.csrf_invalid` | 403 | The CSRF token is not valid | A request that used a browser session did not carry a valid CSRF token. |
@@ -113,6 +125,7 @@ the notes say.
 | <a id="auth.network_denied"></a>`auth.network_denied` | 403 | Access from this network is denied | The role of the user limits API access to certain networks, and the request came from another one. |
 | <a id="validation.required"></a>`validation.required` | 400 on unversioned routes, 422 on `/api/v1` | A required field is empty | A required field is missing or empty. `errors` names it. |
 | <a id="validation.invalid"></a>`validation.invalid` | 400 on unversioned routes, 422 on `/api/v1` | A field value is not valid | A field value is not accepted. `errors` names it. |
+| <a id="validation.unknown_field"></a>`validation.unknown_field` | 400 on unversioned routes, 422 on `/api/v1` and `/api/v2` | Unknown field | New in FOG 1.7.2. A field, sort or `fields` name does not exist. |
 | <a id="validation.failed"></a>`validation.failed` | 422 | Validation failed | The request is well formed, and one or more checks failed. |
 | <a id="route.not_found"></a>`route.not_found` | 404 | Not found | No route matches the path. |
 | <a id="server.internal"></a>`server.internal` | 500 | Internal error | An unexpected failure. Use the request id to find the cause in the server log. |
@@ -120,7 +133,9 @@ the notes say.
 | <a id="server.not_implemented"></a>`server.not_implemented` | 501 | Not implemented | The server does not do what the request asks. |
 | <a id="server.unavailable"></a>`server.unavailable` | 503 | Service unavailable | The server cannot answer now, for example while it applies a schema update, or when a request that carries an `Idempotency-Key` cannot use the key store (the request does not run). The `detail` of a 503 is the title of its code, not the text of an internal error. |
 | <a id="server.busy"></a>`server.busy` | 503 | The server is busy | Another request holds the lock of this object for more than 5 seconds. `Retry-After` is 1. Send the request again. |
-| <a id="webhook.key_unavailable"></a>`webhook.key_unavailable` | 503 | The webhook signing key is not available | A webhook create or secret rotation needs the signing key file, and it is missing or bad. Run the installer. From 1.7.2. See [[1.6/kb/integrations/webhooks\|Webhooks]]. |
+| <a id="imagetransfer.not_verified"></a>`imagetransfer.not_verified` | 409 | No server holds a verified copy of this image | New in FOG 1.7.2. A pull between servers needs a verified image. |
+| <a id="imagetransfer.no_serving_node"></a>`imagetransfer.no_serving_node` | 409 | No server that holds this image can serve it over HTTPS | New in FOG 1.7.2. |
+| <a id="webhook.key_unavailable"></a>`webhook.key_unavailable` | 503 | The webhook signing key is not available | A webhook create or secret rotation needs the signing key file, and it is missing or bad. Run the installer. From 1.7.2. See [[kb/integrations/webhooks\|Webhooks]]. |
 
 ### Not found for a class
 

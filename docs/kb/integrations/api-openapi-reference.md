@@ -17,6 +17,14 @@ tags:
 
 # API Documentation Page & OpenAPI Spec
 
+## What your FOG version has
+
+| FOG version | OpenAPI document |
+|---|---|
+| 1.6.0 and later | The API Documentation page and the OpenAPI 3.0.3 document |
+| 1.7.2 | Also the OpenAPI 3.1.0 document for `/api/v1` |
+| 1.9 (Beta) | Also the [[kb/integrations/api-v2\|version 2]] document at `/api/v2/openapi` |
+
 FOG 1.6 describes its own REST API. The server generates an
 [OpenAPI 3.0.3](https://spec.openapis.org/oas/v3.0.3) document from its live routing and model
 metadata, and renders it in the web UI with Swagger UI, so you can read every endpoint and try
@@ -33,7 +41,7 @@ sends, and it gives an example body for every create and update. See
 ## Where to find it
 
 **API Documentation** in the main menu. The page needs the API switched on — see
-[[1.6/kb/integrations/api|API]] for that — and, like the rest of the API, it is unavailable while
+[[kb/integrations/api-v1|API]] for that — and, like the rest of the API, it is unavailable while
 `FOG_API_ENABLED` is off. The page will tell you so rather than showing you an empty panel.
 
 Use **Authorize** to enter your tokens before trying a call:
@@ -41,7 +49,7 @@ Use **Authorize** to enter your tokens before trying a call:
 - the server-wide token is under **FOG Configuration → FOG Settings → API System**
 - your personal token is on the **API** tab of your own user account, which needs API access enabled
 
-Paste both exactly as the UI shows them. See [[1.6/kb/integrations/api|API]] for the detail on why.
+Paste both exactly as the UI shows them. See [[kb/integrations/api-v1|API]] for the detail on why.
 
 The reference follows the light/dark toggle in the header along with the rest of the UI.
 
@@ -120,7 +128,7 @@ document through its JSON Schema 2020-12 resolver. That resolver re-reads the wh
 time you expand an operation. On a document this size, one expansion took 1798 ms against 156 ms.
 So the page stays on 3.0, and a line on the page gives the URL of the full v1 document.
 
-The unversioned routes are frozen (see [[1.6/kb/integrations/api-versioning|API Versioning]]), so
+The unversioned routes are frozen (see [[kb/integrations/api-versioning|API Versioning]]), so
 their document stays 3.0.3. Nullable fields there are spelled `nullable: true`.
 
 ### Choose the API version
@@ -276,7 +284,7 @@ either spelling. The document uses the property name and records the column as `
 FOG tells a caller that it uses something that is deprecated. It does this with the `Deprecation`
 header (RFC 9745) and a `Link` header. The `Link` header points to the replacement or to an
 explanation. FOG sends no `Sunset` header, because no removal date is decided. See
-[[1.6/kb/integrations/api-versioning#How FOG announces a deprecation|API Versioning]].
+[[kb/integrations/api-versioning#How FOG announces a deprecation|API Versioning]].
 
 ### Legacy credentials
 
@@ -290,7 +298,7 @@ or not the credential works. FOG also writes one `FOG API deprecated` line to th
 each use. Search that log to find the scripts that still use a legacy credential.
 
 The replacements are a `fog_` Bearer token or OAuth client credentials. See
-[[1.6/kb/integrations/api#Bearer token (recommended)|API]].
+[[kb/integrations/api-v1#Bearer token (recommended)|API]].
 
 An administrator can refuse the legacy credentials. Set `FOG_API_REFUSE_LEGACY_AUTH` to `1` under
 **FOG Configuration → FOG Settings → API System**. The setting is off by default.
@@ -308,7 +316,7 @@ The refusal does not check the credential. It does not count as a failed sign-in
 
 Some operations have more than one path. The old spellings still work. Each one now answers with `Deprecation` and a `Link` header that
 names the canonical path. The table of canonical paths and deprecated spellings is in
-[[1.6/kb/integrations/api-versioning#Duplicate paths|API Versioning]].
+[[kb/integrations/api-versioning#Duplicate paths|API Versioning]].
 
 The OpenAPI document shows one path for each operation. Each canonical operation lists its
 deprecated spellings in `x-fog-deprecated-aliases`. The one alias that is a path of its own,
@@ -349,7 +357,7 @@ refused for it.
 
 Before FOG 1.9, the `Idempotency-Key` header worked on create and task requests. It now works on
 these POST routes as well, on both prefixes. See
-[[1.6/kb/integrations/api-write-safety#Idempotency-Key|API Write Safety]] for the rules.
+[[kb/integrations/api-write-safety#Idempotency-Key|API Write Safety]] for the rules.
 
 | Route | What it does |
 |---|---|
@@ -416,13 +424,13 @@ An endpoint owner receives an event only if the owner holds `webhook.view` and t
 permission for the class. A site-limited owner receives an event for an object in its sites. A
 site-limited owner receives `*.deleted` when the object was in its sites at the moment of the
 delete. Images and snapins are not site-scoped, so a site-limited owner always qualifies for them.
-See [[1.6/kb/integrations/webhooks|Webhooks]].
+See [[kb/integrations/webhooks|Webhooks]].
 
 FOG sends these events on a best-effort basis, after the change is saved. A crash between the save
 and the event can lose an event.
 
 ## Related
 
-- [[1.6/kb/integrations/api|API]] — authentication, tokens, and worked examples
-- [[1.6/kb/integrations/api-expansion-and-pagination|API Pagination, Expansion & Plugin Items]] — paging parameters and
+- [[kb/integrations/api-v1|API]] — authentication, tokens, and worked examples
+- [[kb/integrations/api-expansion-and-pagination|API Pagination, Expansion & Plugin Items]] — paging parameters and
   the response envelope, which the document describes but that page explains

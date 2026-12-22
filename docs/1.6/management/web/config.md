@@ -895,7 +895,7 @@ the worker that handled your click.
 The same actions are available through the FOG API for scripting. Like any FOG
 API call, they need an authenticated request &mdash; an `Authorization: Bearer`
 API token, or the `fog-api-token` + `fog-user-token` pair. See
-[[1.6/kb/integrations/api#Authentication]]:
+[[kb/integrations/api-v1#Authentication]]:
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
