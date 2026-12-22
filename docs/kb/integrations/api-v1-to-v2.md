@@ -267,8 +267,21 @@ the case and the word breaks.
 
 A list of related ids ends in `Ids`. An unknown field name is refused.
 
+## Field values
+
 Values have types, as on `/api/v1`: a flag is `true` or `false`, a number is a
-number, and a time is RFC 3339 with a zone.
+number, and a time is RFC 3339 with a zone. These fields have another value than
+in version 1:
+
+| Field | Version 1 | Version 2 |
+|---|---|---|
+| Host `useAd`. Plugin `state`, `installed`. Snapin `reboot`. Storage node `isMaster`, `isEnabled`. Task `isForced`, `shutdown`. Scheduled task `isGroupTask`, `isActive`, `shutdown` | Text: `""` or `"0"` is off, `"1"` is on | `false` or `true` |
+| Image `format` | A number from 0 to 6, or `null` | `partclone-gzip` (0 or `null`), `partimage` (1), `partclone-gzip-split` (2), `partclone-uncompressed` (3), `partclone-uncompressed-split` (4), `partclone-zstd` (5), `partclone-zstd-split` (6) |
+| Hardware model `firmwarePolicy` | `""` uses the global setting | `inherit` |
+| Plugin `pAnon5`, task `NFSFailures` | Present, not used | Not present |
+
+A field with a fixed list of values refuses any other value with a 422 that names
+the field. Version 1 stores it.
 
 ## List, filter, sort and paging changes
 
@@ -279,7 +292,7 @@ number, and a time is RFC 3339 with a zone.
 | Body | `data`, `page` with `start`, `length`, `returned`, and `links` | `data`, `page` with `limit`, `returned`, `total`, `nextCursor`, `prevCursor`, and `links` |
 | Filter | `?filter=name=lab-01`, one URL-encoded string | `filter[name]=lab-01`, one parameter for each field |
 | Exact match | A `%` or `*` in a value is a wildcard | A plain filter is exact. Only `like` has the wildcard `*` |
-| Operators | `gt`, `gte`, `lt`, `lte`, `ne`, `like` | The same, as `filter[createdTime][gte]=` |
+| Operators | `gt`, `gte`, `lt`, `lte`, `ne`, `like` | The same, as `filter[createdTime][gte]=`. A flag, an image `format` and a `firmwarePolicy` take only an equal test and `ne` |
 | Sort | `sort=-createdTime,name` | The same, with version 2 names. At most 5 fields |
 | Sparse fields | `fields=` | The same, with version 2 names |
 | Related objects | `expand=` | No `expand`. Lists of ids are in the object |
@@ -318,6 +331,7 @@ To replace an object, read it, change it, and send it back.
 | 406, 400 and 403 on unversioned routes | 422 for a refusal or a bad value. 404 for an object outside your sites, as on `/api/v1` |
 | An unknown field or query name can be ignored | 422 |
 | `errors` names version 1 fields | `errors` names version 2 fields |
+| A missing object: the version 1 class, for example `imagearchive.not_found` | The version 2 noun, for example `image_generation.not_found` |
 
 ## Worked example
 

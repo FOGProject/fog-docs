@@ -509,8 +509,8 @@ While many different tools can be used to make API calls, `curl` is one of the
 most basic ones if you are on Linux and want to give it a try:
 
 ```bash
-curl -H 'Authorization: Bearer yourusertoken' \
-     -X GET https://fog.example.com/fog/system/info
+curl -H "Authorization: Bearer $FOG_TOKEN" \
+     -X GET https://fog.example.com/fog/host
 ```
 
 The same call using the token pair:
@@ -518,7 +518,7 @@ The same call using the token pair:
 ```bash
 curl -H 'fog-api-token: yourapitoken' \
      -H 'fog-user-token: yourusertoken' \
-     -X GET https://fog.example.com/fog/system/info
+     -X GET https://fog.example.com/fog/host
 ```
 
 ## Routes and Methods
@@ -554,9 +554,9 @@ pass the following parameters:
 | `path` | The path to the image. |
 | `imageTypeID` | How the image is stored (see the table below). |
 | `osID` | The operating system ID for the image. |
+| `imagePartitionTypeID` | Which partitions the image holds. `1` is Everything. |
 
-Any other Image field (for example `description`, `imagePartitionTypeID`,
-`format`, or `compress`) may also be included in the body.
+Any other Image field (for example `description`, `format`, or `compress`) may also be included in the body.
 
 **Image types** &mdash; the value to pass as `imageTypeID`:
 

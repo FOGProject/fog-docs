@@ -27,7 +27,8 @@ Version 2 is under `https://fog.example.com/fog/api/v2`. The API version does
 not follow the FOG version.
 
 Generate a client from the OpenAPI 3.1 document at `<base>/api/v2/openapi`. It
-lists every path, every field and both list limits.
+lists every path, every field and both list limits. The document needs a token,
+like every other route.
 
 ## Sign in
 
@@ -65,7 +66,8 @@ curl -H "Authorization: Bearer $FOG_TOKEN" \
   "https://fog.example.com/fog/api/v2/storage-groups/1/snapin-files"
 ```
 
-The files go to the master node of the storage group.
+The files go to the master node of the storage group. The FOG server must be
+able to sign in to that node over SSH.
 
 ## Lists
 
