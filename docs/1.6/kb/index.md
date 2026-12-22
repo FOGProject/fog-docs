@@ -13,7 +13,7 @@ tags:
 
 - [[1.6/kb/reference/index|Reference]]
 - [[1.6/kb/how-tos/index|How-Tos]]
-- [[1.6/kb/integrations/index|Integrations]]
+- [[kb/integrations/index|Integrations]]
 - [[1.6/kb/troubleshooting/index|Troubleshooting]]
 
 Also 1.6-only, with no 1.5 fork:

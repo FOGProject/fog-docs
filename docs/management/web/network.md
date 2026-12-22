@@ -748,7 +748,7 @@ host then uses the scope of its address.
 
 The pin is also the **Site scope** column of the host list, the `siteScopeID`
 column of the host CSV file (it holds the scope's name), and the `siteScopeID`
-field of the host in the [[1.6/kb/integrations/api|REST API]].
+field of the host in the [[kb/integrations/api-v1|REST API]].
 
 ### IPv6 scopes
 

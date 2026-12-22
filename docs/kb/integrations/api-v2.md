@@ -15,19 +15,20 @@ tags:
 # API version 2 (preview)
 
 > [!note]
-> This page applies to FOG 1.9 and later.
+> This page applies to FOG 1.9 (Beta) and later.
 
 > [!warning] Preview
 > Version 2 can change without notice until it is frozen. Every answer carries
 > `FOG-API-Stability: preview`. For an integration that must not break, use
 > `/api/v1`. Version 1 stays supported, and no end date is decided. See
-> [[1.6/kb/integrations/api-versioning|API Versioning]].
+> [[kb/integrations/api-versioning|API Versioning]].
 
 Version 2 is under `https://fog.example.com/fog/api/v2`. The API version does
 not follow the FOG version.
 
 Generate a client from the OpenAPI 3.1 document at `<base>/api/v2/openapi`. It
-lists every path, every field and both list limits.
+lists every path, every field and both list limits. The document needs a token,
+like every other route.
 
 ## Sign in
 
@@ -40,37 +41,16 @@ curl -H "Authorization: Bearer $FOG_TOKEN" \
 
 Two tokens work: a `fog_` API token, and a token from OAuth client credentials.
 Get the OAuth token from `/api/v1/oauth/token`, as before. See
-[[1.6/kb/integrations/api|API]].
+[[kb/integrations/api-v1|API]].
 
 Version 2 does not accept a user name and password, the `fog-api-token` and
 `fog-user-token` pair, or the session of the web interface.
 
 ## Paths
 
-Each operation has one path. The noun is plural.
-
-| Version 1 | Version 2 |
-|---|---|
-| `GET /host`, `/host/list`, `/host/all` | `GET /hosts` |
-| `GET /host/12` | `GET /hosts/12` |
-| `POST /host/create` | `POST /hosts` |
-| `PUT /host/12/edit` | `PATCH /hosts/12` |
-| `DELETE /host/12/delete` | `DELETE /hosts/12` |
-| `POST /host/12/task` | `POST /hosts/12/tasks` |
-| `DELETE /host/12/cancel` | `POST /hosts/12/actions/cancel-task` |
-| `GET /storagegroup` | `GET /storage-groups` |
-| A plugin class, `GET /location` | `GET /ext/locations` |
-| `GET /locationassociation` | `GET /ext/location-associations` |
-| `GET /webhook/3/deliveries` | `GET /webhook-deliveries?filter[endpointId]=3` |
-| `POST /webhook/3/test` | `POST /webhooks/3/actions/test` |
-| `POST /webhook/delivery/9/redeliver` | `POST /webhook-deliveries/9/actions/redeliver` |
-| `GET /image/5/generations` | `GET /image-generations?filter[imageId]=5` |
-| `POST /image/5/generations/2/restore` | `POST /image-restores` with `sourceImageId` and `generation` |
-| `GET /image/5/integrity` | `GET /image-verifications?filter[imageId]=5` |
-| `POST /image/5/verify` | `POST /images/5/actions/verify` |
-| `POST /storagegroup/1/uploadsnapinfiles` | `POST /storage-groups/1/snapin-files` |
-| `POST /plugin/4/install` | `POST /plugins/4/actions/install` |
-| `GET /whoami`, `/system/info` | `GET /server-information` |
+Each operation has one path. The noun is plural, for example `GET /hosts/12`.
+The full list of version 1 and version 2 paths is in
+[[kb/integrations/api-v1-to-v2#Resource paths|Move from API Version 1 to Version 2]].
 
 Some work ends after the answer. A test event, a redelivery, an image check and
 the delete of an image generation answer `202`. A deleted generation keeps its
@@ -86,7 +66,8 @@ curl -H "Authorization: Bearer $FOG_TOKEN" \
   "https://fog.example.com/fog/api/v2/storage-groups/1/snapin-files"
 ```
 
-The files go to the master node of the storage group.
+The files go to the master node of the storage group. The FOG server must be
+able to sign in to that node over SSH.
 
 ## Lists
 
@@ -173,7 +154,7 @@ there. You cannot create or delete a link there.
 
 An error is a problem document (RFC 9457) with a `code`. A 422 names each field
 in `errors`. The `error` key of version 1 does not exist. See
-[[1.6/kb/integrations/api-problems|API Errors]].
+[[kb/integrations/api-problems|API Errors]].
 
 ## Not in version 2 yet
 
@@ -181,3 +162,6 @@ Use version 1 for these: the creation of a webhook and the change of its secret,
 the search across all classes, saved filters, user preferences, logs, bandwidth,
 the kernel and initrd lists, the settings cache, CSV import and export, PINs,
 FOG Agent tokens and enrollment, and metrics.
+
+[[kb/integrations/api-v1-to-v2#What stays on version 1|What stays on version 1]]
+gives each route and the reason.

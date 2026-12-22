@@ -4,6 +4,7 @@ aliases:
     - API Versioning
     - API v1
     - API Deprecation
+    - 1.6/kb/integrations/api-versioning
 description: The /api/v1 prefix of the FOG REST API, what the unversioned routes promise, and how FOG announces a deprecation
 context_id: api-versioning
 tags:
@@ -17,7 +18,16 @@ tags:
 # API versioning
 
 > [!note]
-> This page applies to FOG 1.6 and later.
+> This page applies to FOG 1.7.1 and later. An older server has only the
+> unversioned routes.
+
+## What your FOG version has
+
+| FOG version | Versioning features |
+|---|---|
+| 1.7.1 | `/api/v1`, problem documents and the `Deprecation` header for column names |
+| 1.7.2 | The version 1 data layer: typed values, UTC times and new list bodies |
+| 1.9 (Beta) | Deprecated unversioned prefix and duplicate paths, and the version 2 preview |
 
 The FOG REST API has a version in its path. This page explains what the
 version gives you, what stays fixed, and how FOG tells you that something
@@ -64,7 +74,7 @@ version 1 also corrects the data layer.
 
 | | `/api/v1` | Unversioned |
 |---|---|---|
-| Error body | A problem document. See [[1.6/kb/integrations/api-problems\|API Errors]] | The same body |
+| Error body | A problem document. See [[kb/integrations/api-problems\|API Errors]] | The same body |
 | Error media type | `application/problem+json` | `application/json`, unless `Accept` asks for problem+json |
 | A field value is not valid | 422, with `errors` | 400 |
 | An object outside the sites of the caller | 404, the same answer as a missing object | 403 |
@@ -198,7 +208,7 @@ tooling and is informational.
 
 If a create or an update sends a body key that is a column name and not a
 property name, such as `hostName`, the server ignores that key. This is how it
-has always worked: the field is not written. FOG now also sends the
+has always worked: the field is not written. From FOG 1.7.1, FOG also sends the
 `Deprecation` headers and writes the log line above, on both the versioned and
 the unversioned routes. The log line names the keys:
 `column-name body keys: hostName`.
@@ -210,6 +220,8 @@ In a later major version, a body key that is not a property answers 422 with
 the code `validation.unknown_field`.
 
 ## Version 2 of the API
+
+To move a client, see [[kb/integrations/api-v1-to-v2|Move from API Version 1 to Version 2]].
 
 FOG 1.9 and later also serve `/api/v2`, as a preview. Version 1 stays beside it.
 See [[kb/integrations/api-v2|version 2]].

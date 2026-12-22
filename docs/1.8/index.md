@@ -16,6 +16,13 @@ FOG 1.8.0 (released 2026-12-17) continues the 1.7 line. Everything in the 1.6 an
 pages that describe what is new in 1.8. Each page below has an "Applies to FOG
 1.8 and later" note on the section or feature that is new.
 
+## API
+
+Start at [[kb/integrations/api|the API page]]. FOG 1.8 added:
+
+- [[kb/integrations/api-v1#HTTPS|HTTPS]]: every credential and browser session needs HTTPS on `/api/v1`
+- [[kb/integrations/api-expansion-and-pagination#Filter operators|Filters]]: `?filter=` is decoded one time
+
 ## Management
 
 - [[management/web/dashboard|Dashboard]]: the Active tasks card and the menu

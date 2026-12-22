@@ -364,7 +364,7 @@ deletes the replaced files. The capture succeeds, and the run shows
 
 ## REST API
 
-The routes need the same authentication as other routes. See [[1.6/kb/integrations/api|API]].
+The routes need the same authentication as other routes. See [[kb/integrations/api-v1|API]].
 Each route needs the permission in the [[management/web/image-archive#Permissions|Permissions]] table.
 The id `{id}` is the id of the source image.
 

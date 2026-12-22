@@ -200,11 +200,12 @@ restore and permanent delete writes an audit entry.
 | Image | Its storage groups, archived generations and integrity records, and the hosts, registration profiles and schedules set to it |
 | Snapin | Its storage groups, its host and group assignments, and the software set to install or remove it |
 | Storage node | Its paths, addresses and approved node key, and its sealed password and key as they were stored |
-| User | Its roles, user groups and sites, its preferences and its saved filters |
+| User | Its roles, user groups and sites, its preferences, its saved filters, and its sign-in IDs from OIDC providers and LDAP servers |
 | User group | Its members, roles and sites |
 | Role | Its permissions, and the users and user groups that hold it |
 | Site | Its hosts, users, user groups, roles and grants |
-| LDAP (plugin) | Its LDAP groups, and their role and user group mappings, and its sealed bind password as it was stored |
+| LDAP (plugin) | Its LDAP groups, and their role and user group mappings, its sealed bind password as it was stored, and the sign-in IDs of its accounts |
+| OIDC (plugin) | Its groups and their mappings, and the sign-in IDs of its accounts |
 | LDAPGroup (plugin) | Its role and user group mappings |
 
 Set **Object type** to filter the list by type. The list shows a type only
@@ -218,8 +219,9 @@ These items never reach the list:
   first.
 - A protected image or snapin. Remove the protection first.
 - A built-in sync path. FOG refuses to delete it.
-- A plugin's links and sign-in identities. They are not types of their own.
-  For example, an OIDC identity link does not go to Recently Deleted.
+- A plugin's links and sign-in IDs. They are not types of their own. For
+  example, an OIDC sign-in ID that you unlink from a user is gone. The copy of a
+  deleted user, OIDC provider or LDAP server does hold them.
 - Items of other kinds, for example API tokens and webhook endpoints. FOG
   deletes them at once.
 
@@ -227,17 +229,18 @@ These items never reach the list:
 
 | Item | Restore needs | Delete permanently needs |
 | --- | --- | --- |
-| User, user group, role, site | `*` | The delete permission of the type, for example `user.delete` |
+| User, user group, role, site, storage node | `*` | The delete permission of the type, for example `user.delete` |
+| OIDC provider, LDAP server | `*` | The delete permission of the type, for example `ldap.delete` |
 | A plugin item whose copy holds a role or user group mapping | `*` | The delete permission of the type, for example `ldap.delete` |
 | An item of a plugin that is removed | Nobody can restore it | `*` |
 | Every other item | The create permission of the page that manages it, for example `image.create` | The delete permission of that page, for example `image.delete` |
 
-- A restore of a user, a user group, a role or a site gives access back. So
-  the create permission is not enough.
+- A restore of a user, a user group, a role or a site gives access back. A
+  storage node comes back with its approved key. So the create permission is not
+  enough.
 - A plugin mapping gives a role or a user group to the people that the plugin
   signs in. So the create permission is not enough for a copy that holds one.
-  An LDAP server with mapped groups and an LDAP group with a mapping both need
-  `*`. An LDAP server with no groups needs `ldap.create`.
+  An LDAP group with a mapping needs `*`.
 - **Restore** is off for an item that you cannot restore. **Delete
   permanently** is off for an item that you cannot delete.
 - The lookup types use the permission of the page that manages them. For
@@ -302,6 +305,12 @@ when FOG removes the files. See the next section.
 - If a live image names the same folder, **FOGFileDeleter** does not remove
   it. This happens when you make a new image with the same path while the old
   one is in Recently Deleted. The service log names that image.
+- If two deleted images use the same folder, the folder stays until you delete
+  both permanently. The same is true for two snapins with the same file. The
+  service log names the item that still needs it.
+- If FOG cannot read a saved copy, it removes no files of that type, because the
+  damaged copy can name them. The service log names the copy. Delete it
+  permanently to continue.
 - The image archive keeps the archived generations of an image that is in
   Recently Deleted. A restore brings them back.
 - The delete cancels the tasks and boot PINs of an image, and the tasks and
@@ -323,8 +332,11 @@ A restore of these types needs `*`. See
   restore notes say which applies. See
   [[management/web/users#Disabling an account|Disabling an account]].
 - The copy keeps no sign-in credential of a user: API tokens, OAuth clients,
-  remember-me logins, boot PINs and identity links are not restored. The
-  restore notes count them. Create them again if the user needs them.
+  remember-me logins and boot PINs are not restored. The restore notes count
+  them. Create them again if the user needs them.
+- The user's sign-in IDs come back, so the same person can sign in through the
+  directory again after you turn the user on. See
+  [[1.6/management/web/config#Sign-in IDs|Sign-in IDs]].
 - The user's webhook endpoints are not restored either, because each holds a
   signing secret. The restore notes count them.
 - Plugin grants of a user (LDAP and OIDC role grants) are not restored. The
@@ -332,9 +344,30 @@ A restore of these types needs `*`. See
 - If another site is the catch-all site now, a restored catch-all site comes
   back without the catch-all flag. The restore notes say so.
 
+### Sign-in IDs
+
+A sign-in ID is the number or text that an OIDC provider or an LDAP server gives
+to one person. FOG keeps it with the user, so it can tell that person from
+somebody who gets the same username later.
+
+- A restored user gets its sign-in IDs back. A restored OIDC provider or LDAP
+  server gets back the sign-in IDs of all its accounts.
+- If you deleted both the user and the provider, restore them in any order.
+- FOG leaves a sign-in ID out in these cases, and the restore notes say so:
+  - the OIDC provider or the LDAP server is gone, or another one took its place.
+    FOG compares the issuer and the client ID of a provider, and the address of an
+    LDAP server;
+  - the account is gone, or its name or its sign-in source is different now;
+  - the sign-in ID belongs to another account now, or the account has another
+    sign-in ID for that provider or server.
+- The copy of a provider or a server holds up to 25,000 sign-in IDs. With more,
+  the delete works, but the copy holds none of them. The restore notes count
+  them.
+- A copy from before this change holds no sign-in IDs.
+
 ### Storage nodes
 
-A restore of a storage node needs `storagenode.create`.
+A restore of a storage node needs `*`.
 
 - A storage node comes back with its sealed password and key exactly as they
   were stored, and with its approved node key. The node does not have to
@@ -357,8 +390,9 @@ when you delete it. For example, an LDAP server or an LDAP group.
 and `LDAPGroup`. Other plugins that register a delete permission add their
 types the same way.
 
-- A restore needs the create permission of the plugin's page. A copy that
-  holds a role or user group mapping needs `*`. See
+- A restore needs the create permission of the plugin's page. An OIDC provider,
+  an LDAP server, and a copy that holds a role or user group mapping or a sign-in
+  ID need `*`. See
   [[1.6/management/web/config#Who can restore and delete permanently|Who can restore and delete permanently]].
 - An LDAP server comes back with its bind password exactly as it was stored.
   You do not have to enter it again.
@@ -895,7 +929,7 @@ the worker that handled your click.
 The same actions are available through the FOG API for scripting. Like any FOG
 API call, they need an authenticated request &mdash; an `Authorization: Bearer`
 API token, or the `fog-api-token` + `fog-user-token` pair. See
-[[1.6/kb/integrations/api#Authentication]]:
+[[kb/integrations/api-v1#Authentication]]:
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |

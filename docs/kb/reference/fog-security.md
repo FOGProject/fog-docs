@@ -39,7 +39,7 @@ You get the following out of the box — no configuration required:
     using a per-host RSA key pair plus AES encryption, so client/server traffic
     isn't sent in the clear.
 -   **API tokens.** The REST API is gated by a server-wide API token plus
-    per-user tokens — see [[1.6/kb/integrations/api|the API page]].
+    per-user tokens — see [[kb/integrations/api-v1|the API page]].
 -   **Report token.** FOS reports firmware, disk health, network discovery,
     performance test, Secure Boot and inventory data to the server. The
     server stores a report only when it carries the report token of the
@@ -126,6 +126,6 @@ them up.
 -   [[1.6/kb/reference/pki-glossary|PKI & Secure Boot Glossary]]
 -   [[external-ca-lets-encrypt|Using an external CA / Let's Encrypt]]
 -   [[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]]
--   [[1.6/kb/integrations/api|FOG API]]
+-   [[kb/integrations/api-v1|FOG API]]
 -   [Firewall configuration (FOG forums)](https://forums.fogproject.org/topic/6162/firewall-configuration)
 -   [SELinux policy discussion (FOG forums)](https://forums.fogproject.org/topic/6154/selinux-policy)
