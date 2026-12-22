@@ -227,6 +227,20 @@ hosts, and **Shutdown after deploy**. For any other session FOG shows
 `No such multicast session, or it has hosts outside your sites.` A session that
 has no host yet is allowed. This applies from the first FOG release after 1.8.1.
 
+When you start **Multi-Cast** on one host, FOG adds the host to a waiting
+session of the same image and storage group, if there is one. When sites are in
+use, FOG does this only if every host in that session is in the same sites as
+the new host. If not, the host gets a session of its own. This keeps each
+session in the hands of the users who started it. It applies to every user,
+administrators and scheduled tasks included.
+
+- To send one stream to hosts of several sites, start the multicast on a group
+  or on the hosts you select in the host list. You can also join the session by
+  name or by PIN.
+- A session you create in Image Management has no host at first. When sites are
+  in use, hosts join it only by name or by PIN.
+- Each session counts against `FOG_MULTICAST_MAX_SESSIONS`.
+
 ## Joining a session
 
 A machine joins by selecting the multicast join option at the boot menu, logging
