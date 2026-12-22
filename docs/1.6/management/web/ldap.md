@@ -50,9 +50,18 @@ is not its own. FOG refuses the directory sign-in in these cases:
   character such as an emoji.
 
 FOG also checks the password against the entry it finds by the **name
-attribute**. If two people share that value, and the search lists the other
-person first, the sign-in is refused. Choose an attribute that is unique, such
-as `sAMAccountName` or `uid`.
+attribute**. From `v1.6.43`, FOG refuses the sign-in when a server has more than
+one entry for the name. The error log and the audit entry `ldap.signin.refused`
+say *the directory has more than one entry for the name*, with the server and the
+name. Remove the duplicate value in the directory. Choose an attribute that is
+unique and that people cannot change themselves, such as `sAMAccountName`.
+
+### Sign in with a full name
+
+To let people sign in with a name such as `kim@company.com`, set the **name
+attribute** to `userPrincipalName` or `mail`. From `v1.6.43`, this works with
+group matching on and off. For `mail`, enter a bind account too. With
+`sAMAccountName`, people type the short name.
 
 For the last two cases in the list, FOG writes the reason to the web server's error log.
 
@@ -78,7 +87,8 @@ next sign-in. You do not have to do anything.
 
 A user cannot change these attributes. If no server gives an ID, FOG uses the
 username, as before. A server that is down then does not stop a person who has a
-FOG account already.
+FOG account already. So FOG cannot see that the other server has a different person
+with that username. To avoid this, use a directory that gives an ID.
 
 >[!warning] Check your LDAP servers before you update
 >At the first sign-in after the update, FOG asks every other LDAP server for the
