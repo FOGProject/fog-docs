@@ -240,7 +240,7 @@ last key, so two rows never tie.
 
 ```bash
 curl -H 'Authorization: Bearer fog_...' \
-     'http://fog-server/fog/host?sort=-createdTime,name&length=20'
+     'https://fog-server/fog/host?sort=-createdTime,name&length=20'
 ```
 
 A field must be a declared field of the class. A masked field, for example a
@@ -253,9 +253,9 @@ requested `expand` token stay too. A single GET takes `fields` as well.
 
 ```bash
 curl -H 'Authorization: Bearer fog_...' \
-     'http://fog-server/fog/host?fields=name,ip&length=50'
+     'https://fog-server/fog/host?fields=name,ip&length=50'
 curl -H 'Authorization: Bearer fog_...' \
-     'http://fog-server/fog/host/237?fields=name,ip'
+     'https://fog-server/fog/host/237?fields=name,ip'
 ```
 
 ### Filter operators
@@ -275,7 +275,7 @@ Two operators on one field make a window. URL-encode the filter value:
 ```bash
 # Hosts created in January 2026
 curl -H 'Authorization: Bearer fog_...' \
-     'http://fog-server/fog/host?filter=createdTime%5Bgte%5D%3D2026-01-01%26createdTime%5Blt%5D%3D2026-02-01'
+     'https://fog-server/fog/host?filter=createdTime%5Bgte%5D%3D2026-01-01%26createdTime%5Blt%5D%3D2026-02-01'
 ```
 
 A date or datetime field takes `YYYY-MM-DD` or `YYYY-MM-DD HH:MM:SS` only.
@@ -306,10 +306,10 @@ the first page. Then send the `nextCursor` or `prevCursor` from the response.
 
 ```bash
 curl -H 'Authorization: Bearer fog_...' \
-     'http://fog-server/fog/host?sort=-id&length=100&cursor='
+     'https://fog-server/fog/host?sort=-id&length=100&cursor='
 # -> {"data": [...], "nextCursor": "eyJ2Ijox...", "prevCursor": null, ...}
 curl -H 'Authorization: Bearer fog_...' \
-     'http://fog-server/fog/host?sort=-id&length=100&cursor=eyJ2Ijox...'
+     'https://fog-server/fog/host?sort=-id&length=100&cursor=eyJ2Ijox...'
 ```
 
 - Keep the same `sort` and `filter` on every page. A cursor from another sort

@@ -243,7 +243,7 @@ object.
 | `/agent/tokens`, `/agent/token`, `/agent/enrollments`, `/agent/enrollment/{id}/{action}`, `/host/{id}/seat/remove` | They admit a machine or remove its identity |
 | `/system/userprefs`, `/system/userpref/{key}`, `/system/savedfilters`, `/system/savedfilter/{id}`, `/system/savedfiltertargets` | State of the web interface |
 | `/unisearch` | One search over many classes, shaped for the web page |
-| `/system/settings/cache` and its flush and refresh routes | A cache inside this server |
+| `/settings/cache` and its flush and refresh routes | A cache inside this server |
 | `/bandwidth/{dev}`, `/logfiles/{id}`, `/availablekernels`, `/availableinitrds` | Parts of the web interface |
 | `POST /network/leases/import` | A push from a DHCP server script |
 | `/{class}/export`, `/{class}/import` | The CSV format of the web interface |
@@ -262,7 +262,7 @@ the case and the word breaks.
 | `useAD` | `useAd` |
 | `lastcheckin` | `lastCheckin` |
 | `storagegroupID` | `storageGroupId` |
-| `sec_tok` | `secTok` |
+| `srvsize` (image) | `srvSize` |
 | `snapins` (host) | `snapinIds` |
 
 A list of related ids ends in `Ids`. An unknown field name is refused.
@@ -323,7 +323,7 @@ To replace an object, read it, change it, and send it back.
 
 The script finds one host by name, changes its description and starts a deploy
 task. The host must have an image. Both scripts need `curl` and `jq`, and read
-the token from `FOG_TOKEN`.
+the token from `FOG_TOKEN`. The version 2 script also needs `uuidgen`.
 
 Version 1:
 

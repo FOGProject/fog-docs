@@ -229,11 +229,11 @@ download the document first and import the file.
 
 > [!tip] Self-signed certificates
 > A default FOG install uses a self-signed certificate, so a tool fetching the URL may refuse it.
-> Either trust the FOG CA on the machine running the tool, or download the document with `curl -k`
-> and feed the tool the local file:
+> Either trust the FOG CA on the machine running the tool, or download the document with the FOG CA
+> certificate and feed the tool the local file:
 >
 > ```bash
-> curl -k -H "fog-api-token: $FOG_API_TOKEN" -H "fog-user-token: $FOG_USER_TOKEN" \
+> curl --cacert /path/to/fog-ca.pem -H "fog-api-token: $FOG_API_TOKEN" -H "fog-user-token: $FOG_USER_TOKEN" \
 >   -o fog-openapi.json https://your-fog-server/fog/swagger.json
 > ```
 

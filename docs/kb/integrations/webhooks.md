@@ -1,12 +1,11 @@
 ---
 title: Webhooks
 aliases:
-    - Webhooks
     - API Webhooks
     - Task webhooks
     - 1.6/kb/integrations/webhooks
 description: Signed HTTP messages that FOG sends when a task completes, fails or is canceled (and, from FOG 1.9, when a host, image or snapin changes), with the signature check, the retry schedule and the settings
-context_id: webhooks
+context_id: webhook-events
 tags:
     - 1_6-changes
     - kb
@@ -29,7 +28,7 @@ tags:
 A webhook is an HTTP POST that FOG sends to a URL you choose when a task
 ends. Your integration no longer has to poll the task list for the outcome.
 
-FOG sends three events:
+FOG 1.7.2 and later send three task events:
 
 | Event | When |
 |---|---|

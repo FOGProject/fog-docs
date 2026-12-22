@@ -34,7 +34,7 @@ examples on this page use the unversioned spelling.
 | 1.7.1 | `/api/v1`, problem documents, request ids, ETags, `Idempotency-Key` and rate limits |
 | 1.7.2 | Token scopes and expiry, OAuth 2.0, `PATCH`, webhooks, sorting and cursor paging, and HTTPS for Bearer tokens on `/api/v1` |
 | 1.8 | HTTPS for every credential and session on `/api/v1` |
-| 1.9 (Beta) | Tokens stored as hashes, a `Deprecation` header on unversioned routes, trace ids, metrics and the version 2 preview |
+| 1.9 (Beta) | Tokens stored as hashes, a `Deprecation` header on unversioned routes, HTTP Basic and the token pair, trace ids, metrics and the version 2 preview |
 
 FOG 1.5 has its own page: [[1.5/kb/integrations/api|API (1.5)]].
 
@@ -269,8 +269,9 @@ you, do not hold."
 >[!info] Availability
 >API tokens are available from FOG 1.6.0. On older servers, and on 1.5.x, use
 >the token pair below — see the [[1.5/kb/integrations/api|1.5 version]] of
->this page. Both older methods keep working on 1.6 and are not deprecated —
->nothing you have already built needs to change.
+>this page. Both older methods still work. FOG 1.9 (Beta) deprecates them: it
+>answers them with a `Deprecation` header, and an administrator can refuse
+>them. Use an API token for anything new.
 >
 >**If you tried Bearer authentication on an early 1.6.0 beta:** briefly, the
 >**User API Token** was accepted as a Bearer value. It no longer is — a
@@ -881,7 +882,7 @@ own headers, and they are not listed here.
 | `Authorization` | 1.5 | HTTP Basic. From 1.6.0 also a [Bearer token](#bearer-token-recommended) |
 | `fog-api-token`, `fog-user-token` | 1.5 | The [token pair](#token-pair) |
 | `Accept` | 1.7.1 | `application/problem+json` asks for that media type on an error. The metrics route also reads it |
-| `Content-Encoding: gzip` | 1.6.0 | A compressed body. Only the boot PIN and user preference routes read it, among the REST routes |
+| `Content-Encoding: gzip` | 1.6.0 | A compressed body. Only the saved filter routes read it and, from 1.9, the `PATCH` of an image generation |
 | `If-Match` | 1.7.1 | Change an object only if its `ETag` still matches |
 | `If-None-Match` | 1.7.1 | Answer 304 when the object did not change |
 | `Idempotency-Key` | 1.7.1 | Run a `POST` one time, even when you retry it |
