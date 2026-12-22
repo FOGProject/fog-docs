@@ -28,7 +28,7 @@ A storage node with an IPv4 address or a host name does not have this problem.
 
 ## Cause
 
-FOG tests a node with a connection to its SSH port or its web port. The test read the last part of the IPv6 address as a port number, so it always failed.
+FOG tests a node with a connection to its SSH port or its web port. The test split the IPv6 address at a colon and did not use the full address, so it always failed.
 
 FOG also did not find the key of an IPv6 node when it signed a request to that node. The node refuses a request that is not signed with its key.
 
