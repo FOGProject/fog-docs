@@ -142,10 +142,29 @@ menu.
       [Limiting where a role can sign in from](#limiting-where-a-role-can-sign-in-from).
     - **Permissions** — a grid of areas and actions. Tick the boxes the
       role should grant, or tick **Administrator (full access)** to
-      grant everything, then click **Update**.
+      grant everything, then click **Update**. You can add only a
+      permission that you hold. See
+      [Adding permissions to a role](#adding-permissions-to-a-role).
     - **Task Types** — the task types this role may start. See
       [Task type permissions](#task-type-permissions).
     - **Users** — add or remove the user accounts that hold this role.
+
+### Adding permissions to a role
+
+You can add a permission to a role only if you hold that permission. FOG
+refuses the change with this message and the name of the permission, and the
+REST API answers `403 Forbidden`:
+
+> You cannot grant a permission you do not hold
+
+Only an administrator can add **Administrator (full access)**. For another user
+the message is `Only an administrator may grant full access.`, and the REST API
+answers `406` (`422` on `/api/v1`).
+
+Nothing is saved. Ask a user with that permission, or with full access, to make
+the change. You can always remove a permission. You can also narrow a role: a
+role that grants every action of an area (`host.*`) can keep only some of
+those actions, whether or not you hold them.
 
 ### Assigning roles to users
 
