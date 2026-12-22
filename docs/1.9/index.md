@@ -19,6 +19,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[installation/server/native-storage-pools|Native Image Storage Pools]] covers
+  installer provisioning, filesystem UUID validation, and disk replacement.
 - [[1.6/management/web/config#Images and snapins with their files|Held file deletes]]:
   when you delete an image or a snapin and select the box that removes its
   files, the files stay on the storage nodes. FOG removes them when you delete
