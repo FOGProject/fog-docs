@@ -61,6 +61,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 - [[kb/reference/stored-secrets|Stored secrets and stored.key]]: FOG encrypts
   the stored passwords with a key on the server
+- [[kb/integrations/api-v2|API version 2 (preview)]]: a second version of the REST
+  API, beside version 1
 - [[kb/integrations/api-openapi-reference#Changes to the API in FOG 1.9|Changes to the API in FOG 1.9]]
 - [[1.6/kb/integrations/webhooks#Host, image and snapin events|Webhook events]]:
   nine more events
