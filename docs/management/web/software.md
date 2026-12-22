@@ -708,6 +708,39 @@ shows *Install (group Classroom)*. Set its **Action** to **Uninstall**, then
 save. The other PCs keep the package. To undo, set the PC's row back to
 **Inherit**.
 
+### Remove a program from Installed Software
+
+>[!info] Applies to FOG 1.9 and later
+
+Open the host's **Installed Software** tab, find the row for the relevant
+operating system, and select **Remove**. Choose the existing software package
+that manages that program, then confirm **Remove**. You need permission to edit
+the host and view the software catalog.
+
+FOG sets the package to **Absent** on this host. That direct assignment takes
+precedence over **Present** from a group or bundle. The agent uninstalls the
+package on its next software reconciliation if the package is present. If the
+agent already finds it missing, it reports `converged`. Check **Software
+Status** for the agent's result. The inventory updates when the agent reports
+the installed list again.
+
+FOG remembers your selection for that inventory source and program name. The
+picker can suggest the same package on another host. Confirm **Remove** on
+that host to apply it there.
+
+Eligible choices include WinGet on Windows and custom Windows Snapin entries
+with an enabled, Windows-only uninstall snapin and native Registry, MSI, or
+file-version detection. The backend or detector limits where the host's
+policy can act on a dual-boot system.
+
+The Linux inventory reports dpkg and RPM packages. FOG cannot remove those
+packages through this picker. Use the host's **Software** tab to set a managed
+Flatpak or Snap package to **Absent**.
+
+To stop enforcing removal, edit or remove the direct assignment on the host's
+**Software** tab. Check the effective policy afterward because an inherited
+**Present** assignment can apply again.
+
 ### Removing an entry from a host or a group
 
 Removing a link does not uninstall the package. So **Remove** asks which
