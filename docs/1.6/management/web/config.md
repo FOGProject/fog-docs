@@ -266,6 +266,42 @@ the create permission of the page that manages it. For example, an OS needs
   a different image in the meantime. A host outside your sites keeps no
   image, and the restore notes count it.
 
+### Users, user groups, roles, sites and storage nodes
+
+>[!note] Changed in FOG 1.9
+>These five types now go to Recently Deleted when you delete them.
+
+| Type | The copy also holds |
+| --- | --- |
+| User | Its roles, user groups and sites, its preferences and its saved filters |
+| User group | Its members, roles and sites |
+| Role | Its permissions, and the users and user groups that hold it |
+| Site | Its hosts, users, user groups, roles and grants |
+| Storage node | Its paths, addresses and approved node key, and its sealed password and key as they were stored |
+
+- To restore a user, a user group, a role or a site you need the full
+  administrator permission (`*`). A restore of these types gives access back,
+  so the create permission is not enough. A storage node needs
+  `storagenode.create`.
+- A restored user comes back turned off, with no password and no API token.
+  Set a new password, then turn on **Enabled** on the **General** tab. A user
+  that signs in through a directory (LDAP or OIDC) needs no new password. The
+  restore notes say which applies.
+- The copy keeps no sign-in credential of a user: API tokens, OAuth clients,
+  remember-me logins, boot PINs and identity links are not restored. The
+  restore notes count them. Create them again if the user needs them.
+- The user's webhook endpoints are not restored either, because each holds a
+  signing secret. The restore notes count them.
+- A storage node comes back with its sealed password and key exactly as they
+  were stored, and with its approved node key. The node does not have to
+  enroll again.
+- If the storage group of a master node has another master node now, the node
+  comes back as a normal node. The restore notes say so.
+- If another site is the catch-all site now, a restored catch-all site comes
+  back without the catch-all flag. The restore notes say so.
+- Plugin grants of a user (LDAP and OIDC role grants) and the sync state of a
+  storage node are not restored. The restore notes count them.
+
 - [[1.6/management/web/hosts#Recover a deleted host|Recover a deleted host]]
 - [[management/web/printers#Recover a deleted printer|Recover a deleted printer]]
 
