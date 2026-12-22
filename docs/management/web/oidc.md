@@ -530,6 +530,7 @@ administrator made keeps whatever API setting it already had.
 | *Unknown identity provider*, on a provider that is configured and enabled | The provider row failed validation, or the sign-in URL arrived without its `?provider=` parameter. Both were fixed during 1.6 development; update the server and the bundled plugins. |
 | *That identity provider is not enabled* | Checked on the way back as well as on the way out, so disabling a provider ends sign-ins already in progress. |
 | Signs in fine but sees nothing | No mapped group, or the group value does not match what the provider sends. See [[#Getting the group values right]]. |
+| The provider button brings you straight back to the FOG login page, with no message | The REST API is switched off (`FOG_API_ENABLED`) on FOG 1.8.0 or earlier. The sign-in pages went off with it, and so did the Kerberos sign-in of the LDAP plugin. From FOG 1.8.1 both keep working. On an older version, switch the API on. |
 | The login page never appears — it always goes to the provider | **Redirect Login To This Provider** is on. Use [[local-login\|the local login page]] to get in and untick it. |
 | The login page still appears although the redirect is ticked | More than one enabled provider has it ticked, so FOG refused to choose. Check the web server's error log; untick all but one. |
 | Logging out leaves you signed in — the provider button lets you straight back | **Single Logout** is off. That is the default. |
