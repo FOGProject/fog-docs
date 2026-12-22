@@ -218,8 +218,8 @@ hand in FOG 1.8 keeps its entry, and FOG does not add a second one.
 ## Use for WIM imaging (FOG 1.9)
 
 >[!info] Applies to FOG 1.9 and later
->WIM imaging is in development on the 1.9 Beta line (#3029). The checkbox
->is on the form now. WIM deploy and capture tasks use it when they ship.
+>A WIM deploy or capture task boots a media that has this box checked. See
+>[[wim-imaging|WIM Imaging Through WinPE]].
 
 The create and edit forms have a **Use for WIM imaging** checkbox. A WIM
 deploy or capture task boots a media that has this box checked.
@@ -234,6 +234,75 @@ deploy or capture task boots a media that has this box checked.
 - No media is used on an ARM client or a 32-bit UEFI client. See
   [[#When the entry is hidden]].
 - The box is off for every media after an upgrade.
+
+### Build a media for WIM imaging
+
+>[!info] Applies to FOG 1.9 and later
+
+A WIM task runs a PowerShell script in WinPE. The default WinPE image from the
+Windows ADK has no PowerShell. Build the media with the steps below. Run them
+in the **Deployment and Imaging Tools Environment** as an administrator. The
+Windows ADK and its WinPE add-on must be installed.
+
+Create the working folder.
+
+```
+copype amd64 C:\WinPE_amd64
+```
+
+Mount the image.
+
+```
+Dism /Mount-Image /ImageFile:"C:\WinPE_amd64\media\sources\boot.wim" /Index:1 /MountDir:"C:\WinPE_amd64\mount"
+```
+
+Add each package, then its language pack. The packages are in
+`C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Windows Preinstallation Environment\amd64\WinPE_OCs`.
+Add them in this order, because a package needs the ones before it.
+
+| Package | Needed | Why |
+|---|---|---|
+| `WinPE-WMI.cab` | yes | The base for the packages below |
+| `WinPE-NetFX.cab` | yes | The .NET Framework that PowerShell uses |
+| `WinPE-Scripting.cab` | yes | Windows script support |
+| `WinPE-PowerShell.cab` | yes | PowerShell runs the FOG script |
+| `WinPE-StorageWMI.cab` | yes | The disk cmdlets (`Get-Disk`, `Get-Partition`) |
+| `WinPE-DismCmdlets.cab` | no | The DISM PowerShell cmdlets |
+
+```
+Dism /Add-Package /Image:"C:\WinPE_amd64\mount" /PackagePath:"<WinPE_OCs>\WinPE-WMI.cab"
+Dism /Add-Package /Image:"C:\WinPE_amd64\mount" /PackagePath:"<WinPE_OCs>\en-us\WinPE-WMI_en-us.cab"
+```
+
+Repeat the two commands for each package in the table. The language pack of a
+package is in the `en-us` folder and is named `<package>_en-us.cab`. Use the
+language folder of your WinPE if it is not `en-us`.
+
+Add the network and storage drivers that your computers need. FOG needs the
+network driver to reach the server. DISM needs the storage driver to see the
+disk.
+
+```
+Dism /Add-Driver /Image:"C:\WinPE_amd64\mount" /Driver:"C:\Drivers" /Recurse
+```
+
+Save the image and write the files.
+
+```
+Dism /Unmount-Image /MountDir:"C:\WinPE_amd64\mount" /Commit
+```
+
+Then upload the files from `C:\WinPE_amd64\media` as a WinPE media. See
+[[#Which files to upload]]. Edit the media and check **Use for WIM imaging**.
+Check that the media shows **Ready**.
+
+If **WinPE-StorageWMI** is missing, the script stops with this message:
+
+```
+This WinPE media has no PowerShell storage cmdlets; add WinPE-StorageWMI.
+```
+
+See [[kb/troubleshooting/wim-media-no-storage-cmdlets|WIM Task Stops — No PowerShell Storage Cmdlets]].
 
 ## The iPXE menu entry
 

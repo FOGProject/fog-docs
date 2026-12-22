@@ -274,6 +274,33 @@ machine so depending on the CPU it is wise to use compression or not.
 Recent generations of CPUs handle compression more efficienly making it
 a great option to save image space and network transfer volume.
 
+### Imaging Engine
+
+>[!info] Applies to FOG 1.9 and later
+
+The **Imaging Engine** field sets how FOG captures and deploys the image. It
+has two choices.
+
+- **Partclone** is the default. FOS captures and deploys the image.
+- **WIM (WinPE)** captures and deploys the image as a Windows Imaging file.
+  WinPE runs the task. See [[wim-imaging|WIM Imaging Through WinPE]].
+
+When you choose **WIM (WinPE)**, the add form hides these fields, because they
+do not apply: **Image Type**, **Image Partition**, **Image Manager**,
+**Compression** and **Allow remote pull**.
+
+A WIM image has these limits:
+
+- A WIM image cannot use multicast.
+- A WIM image cannot allow remote pull.
+- The engine is fixed after you create the image. The edit page shows the
+  engine as text.
+
+The image folder of a WIM image holds two files: `image.wim` and `image.json`.
+The `image.json` file records the sizes that the deploy needs.
+
+An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
+
 ## Adding Existing Image objects
 
 -   To restore an image to the FOG database:

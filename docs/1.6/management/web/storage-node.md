@@ -759,6 +759,25 @@ If one of these is not true, the capture uses NFS. FOG shows no error. The NFS
 - A dropped upload fails the task. The upload has no resume.
 - Multicast capture does not use this setting.
 
+## WIM imaging needs HTTPS
+
+>[!info] Applies to FOG 1.9 and later
+
+A WIM task runs in WinPE, and WinPE reaches the storage node only over HTTPS.
+The node that serves the task needs these settings:
+
+- **Serve images over HTTPS** is on. A WIM deploy and a WIM capture both need it.
+- **Accept captures over HTTPS** is on. A WIM capture needs it.
+- For a capture, the FTP path of the node is the same folder as its image path.
+- The node has a TLS pin. See [[#The TLS pin]].
+- The node has an IP address.
+- For a deploy, the node holds a verified copy of the image.
+
+The FOG server needs an https web address with a TLS pin.
+
+If one setting is missing, the boot menu shows the matching message and the
+host does not start. See [[wim-imaging#Fix a refused task|Fix a refused task]].
+
 ## Pull images over HTTPS (1.6)
 
 >[!note] FOG 1.7.0 and later
