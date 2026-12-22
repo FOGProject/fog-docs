@@ -182,7 +182,7 @@ plugins:
         (node) => {
           if (node.slugSegment === "tags") return false
           if (node.slugSegments.length === 1) {
-            if (node.slugSegment === "1.5" || node.slugSegment === "1.6" || node.slugSegment === "1.7" || node.slugSegment === "1.8") return false
+            if (node.slugSegment === "1.5" || node.slugSegment === "1.6" || node.slugSegment === "1.7" || node.slugSegment === "1.8" || node.slugSegment === "1.9") return false
           }
           return true
         }
@@ -198,7 +198,7 @@ plugins:
       # See VERSIONING.md for the check that compares them.
       sortFn: |
         (a, b) => {
-          const topOrder = ["installation", "management", "kb", "development", "1.5", "1.6", "1.7", "1.8"]
+          const topOrder = ["installation", "management", "kb", "development", "1.5", "1.6", "1.7", "1.8", "1.9"]
           const rank = (n) => {
             const idx = topOrder.indexOf(n.slugSegment)
             return idx === -1 ? topOrder.length : idx

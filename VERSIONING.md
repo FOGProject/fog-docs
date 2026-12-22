@@ -164,6 +164,21 @@ The header "FOG 1.8" pill sits beside the "FOG 1.7" pill in
 `quartz/quartz.config.yaml`. It was added when 1.8.0 was released. Add the
 pill for the next release line the same way.
 
+## 1.9 features are not forked
+
+FOG 1.9 continues the 1.8 line. Do not add a forked `docs/1.9/` tree, and do
+not change a `context_id`. The 1.9 landing page lives at `docs/1.9/index.md`
+and lists the 1.9-callout pages. The `1_9-changes` tag marks them. The landing
+page is also where a 1.9 behavior change gets its release-note line.
+
+A feature that first ships in FOG 1.9 takes the callout `>[!info] Applies to
+FOG 1.9 and later`. Settle it the same way as a 1.8 callout, with
+`origin/dev-branch` as the 1.8 patch line. Exit 1 means it is only on
+`working-1.9`.
+
+The header "FOG 1.9" pill is not added yet, because 1.9 is not released. Add
+it at release, beside the "FOG 1.8" pill.
+
 1.5 has no header pill, because 1.5 is headed for end of life. Its pages stay
 reachable through the version choosers and search. `docs/1.5/index.md` stays,
 and search still finds it.

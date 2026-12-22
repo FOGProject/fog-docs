@@ -1,0 +1,66 @@
+---
+title: FOG 1.9 Changes
+aliases:
+    - FOG 1.9 Changes
+    - 1.9 Docs
+description: The pages that describe what is new in FOG 1.9, gathered in one place
+context_id: fog-1-9-changes-home
+tags:
+    - 1_9-changes
+    - home
+---
+
+# FOG 1.9 Changes
+
+FOG 1.9 is the Beta line (`working-1.9`). It is not released yet. It continues
+the 1.8 line, so everything in the 1.6, 1.7 and 1.8 docs applies to 1.9. This
+page gathers the pages that describe what is new in 1.9. Each page below has
+an "Applies to FOG 1.9 and later" note on the section that is new.
+
+## Behavior changes
+
+- [[1.6/management/web/config#Images and snapins with their files|Held file deletes]]:
+  when you delete an image or a snapin and select the box that removes its
+  files, the files stay on the storage nodes. FOG removes them when you delete
+  the item permanently from Recently Deleted, or when its copy is older than
+  `FOG_RECYCLEBIN_RETENTION_DAYS` (default 30). So the disk space comes back
+  later than in FOG 1.8.
+- [[1.6/kb/integrations/api-versioning#The unversioned routes are frozen|API versioning]]:
+  every answer on the unversioned API prefix carries a `Deprecation` header
+
+## Management
+
+- [[1.6/management/web/config#Recently Deleted|Recently Deleted]]: restore a
+  deleted item of almost every type, or delete its copy permanently. A restored
+  user comes back turned off
+- [[management/web/users#Disabling an account|Disabling an account]]: turn
+  a user account off without deleting it
+- [[1.6/management/web/hosts#Quick tasks on the host list|Quick tasks on the host list]]:
+  start a deploy, a capture or a multicast on the selected hosts
+- [[1.6/management/fos/using-fog-boot-menu#Replace Existing Host|Replace Existing Host]]:
+  keep a host when its computer gets new hardware
+- [[1.6/management/web/config#FOG Version Information|FOG Version Information]]:
+  the version overview and the FOS channel selector
+- [[1.6/management/web/config#Capture auto-repair|Capture auto-repair]],
+  [[1.6/management/web/config#Other Tag labels|Other Tag labels]] and
+  [[1.6/management/web/config#Organization logo|Organization logo]]: new
+  settings
+- [[1.6/management/web/storage-node#External storage (no FOG software)|External storage]]:
+  a storage node that runs no FOG software, for example a NAS
+- [[management/web/storage-sync#Background Operations|Background Operations]]:
+  the background work that FOG services do on images
+- [[management/web/remote-fog-servers#Version information|Remote FOG Servers]]:
+  the version overview, the **Fix** button, HTTPS by default for new nodes, and
+  FOG Agent enrollment approval from another server
+- [[management/web/hardware-models#Manufacturers and aliases|Manufacturers and aliases]]
+  and [[management/web/hardware-models#Bundles|Bundles for a model]]
+- [[management/web/winpe-media#The WinPE submenu (FOG 1.9)|The WinPE submenu]]:
+  WinPE media show on the boot menu with no manual entry
+
+## Security and the API
+
+- [[kb/reference/stored-secrets|Stored secrets and stored.key]]: FOG encrypts
+  the stored passwords with a key on the server
+- [[kb/integrations/api-openapi-reference#Changes to the API in FOG 1.9|Changes to the API in FOG 1.9]]
+- [[1.6/kb/integrations/webhooks#Host, image and snapin events|Webhook events]]:
+  nine more events
