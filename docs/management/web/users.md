@@ -130,6 +130,51 @@ inline flag such as `(?i)`. See
 >Before FOG 1.7.0, only the User page in the
 >browser checked the rules.
 
+## Disabling an account
+
+>[!info] New in FOG 1.9
+>An account can be turned off without being deleted. Older FOG servers have no
+>**Enabled** box.
+
+To turn an account off, open the user, clear **Enabled** on the **General** tab,
+and click **Update**. To turn it on again, select **Enabled** and click
+**Update**. You need the `user.edit` permission.
+
+A disabled account keeps its roles, groups, sites, API tokens and OAuth
+clients. FOG refuses it everywhere it can be used:
+
+- the web login, the iPXE menu login and the FOS credential check;
+- an open browser session, which ends on its next request;
+- a remember-me cookie;
+- an identity provider sign-in (OpenID Connect, LDAP);
+- the API with a Bearer token, the `fog-user-token` header or Basic
+  authentication;
+- the OAuth token URL, for a client of the account;
+- impersonation, of the account and by the account;
+- a boot PIN the account requested;
+- the webhook endpoints the account owns, which stop getting events.
+
+The refusal is the same answer that a wrong password or a wrong token gets. It
+does not show that the account exists. The audit log records each refusal as
+denied, with the text `account disabled`.
+
+When you enable the account again, all of these work again. FOG keeps the
+tokens and the sessions do not come back: the user signs in again.
+
+The **Users** list shows the state in the **Enabled?** column. The API field is
+`disabled`: `1` is disabled, `0` is enabled.
+
+FOG refuses two changes:
+
+- You cannot disable your own account. On your own account the **Enabled**
+  box is locked.
+- You cannot disable the last enabled administrator. FOG refuses with
+  `This would leave no account able to administer FOG.`
+
+A disabled administrator does not count as an administrator. So FOG also
+refuses to delete the last enabled administrator, or to take its role away,
+when the only other administrators are disabled.
+
 ## Accounts that sign in through a directory
 
 An account created by — or handed to — an identity provider does not have
