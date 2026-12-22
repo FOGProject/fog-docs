@@ -203,6 +203,15 @@ access.
 >targets — which is all those two settings are still for. Nobody's
 >access changes as a result of the conversion.
 
+### Who can map a role
+
+You can map a directory group only to a role whose permissions you all hold. For
+a user group, that is every role of the user group. The same rule applies when
+you rename a mapped group, and when you choose a role in **LDAP → Global
+Options**. FOG refuses the change, and the REST API answers `403 Forbidden`. See
+[[roles|Roles & Permissions]] for the rule. A mapping that is already stored is
+not affected.
+
 ### Grants are re-evaluated on every login
 
 The roles and user groups above are recomputed from the directory each
