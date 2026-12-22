@@ -144,7 +144,7 @@ all sees all of them.
 
 One rule follows from the host scope. An image carries no site, but a
 user limited to some sites cannot delete an image that a host outside
-their sites uses. FOG refuses the delete and names the count, for
+their sites uses, or has an active task for. FOG refuses the delete and names the count, for
 example "2 hosts outside your sites use this image." A user with no
 site limit is not refused. See
 [[kb/troubleshooting/image-delete-refused-hosts-outside-sites|Deleting an Image Is Refused When Hosts Outside Your Sites Use It]].
