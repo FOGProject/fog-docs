@@ -165,35 +165,27 @@ who requests a PIN can give it a different lifetime, up to
 
 ## Recently Deleted
 
-**Imaging → Boot → iPXE Menu → Deleted Menu Items** (**FOG Configuration →
-Recently Deleted** in FOG 1.8.0 and earlier) lists the iPXE menu items that were
-deleted. FOG keeps a copy of each item when you delete it, from the item's
-page, from the list, or through the API. The copy includes the item's
-password and its network restrictions.
+>[!info] Applies to FOG 1.9 and later
+>**Administration → Recently Deleted** keeps a copy of each item that you
+>delete. You can restore the item from its copy, or delete the copy
+>permanently. FOG 1.8 and earlier keep a copy of iPXE menu items only. See
+>[[1.6/management/web/config#Deleted Menu Items|Deleted Menu Items]].
 
-- **Restore selected** puts the item back with its original id, password and
-  networks. FOG refuses the restore, and changes nothing, when another item
-  now has the same name or id, or when the parent menu or a network no longer
-  exists. Restore the parent menu first. If another item is now the default,
-  the restored item comes back as not default.
-- **Delete permanently** removes the copy. This cannot be undone.
+FOG makes the copy when you delete the item from its page, from a list, or
+through the API. The copy holds the item and the rows that belong to it.
 
-A copy stays for the number of days in `FOG_RECYCLEBIN_RETENTION_DAYS`
-(default 30), under **FOG Settings → Logging Settings**. A submenu that still
-has items cannot be deleted, so it never reaches this list.
+A copy stays for the number of days in `FOG_RECYCLEBIN_RETENTION_DAYS`. The
+default is 30. The setting is under **FOG Settings → Logging Settings**. Set it
+to `0` to keep each copy until somebody deletes it permanently. Each delete,
+restore and permanent delete writes an audit entry.
 
-The page needs `ipxe.view`. Restore needs `ipxe.create`, and **Delete
-permanently** needs `ipxe.delete`. Each delete, restore and permanent delete
-writes an audit entry.
-
-In FOG 1.9 and later, **Administration → Recently Deleted** lists deleted
-hosts, printers, and iPXE menu items. **Deleted Menu Items** remains available
-under **iPXE Menu**. Both views use the same retention setting.
-
-From FOG 1.9, the page also lists these types:
+### Types that go to Recently Deleted
 
 | Type | The copy also holds |
 | --- | --- |
+| Host | Its MAC addresses and its assignments. See [[1.6/management/web/hosts#Recover a deleted host\|Recover a deleted host]] |
+| Printer | Its host, group and bundle assignments. See [[management/web/printers#Recover a deleted printer\|Recover a deleted printer]] |
+| iPXE menu item | Its password and its network restrictions |
 | Bundle | Its items, and its host, group and hardware model assignments |
 | Software | Its bundle items, and its host and group assignments and status |
 | Client module | Its host and group settings |
@@ -207,33 +199,89 @@ From FOG 1.9, the page also lists these types:
 | Storage group | Its image, snapin and sync path assignments, and the network scopes and remote servers set to it |
 | Image | Its storage groups, archived generations and integrity records, and the hosts, registration profiles and schedules set to it |
 | Snapin | Its storage groups, its host and group assignments, and the software set to install or remove it |
+| Storage node | Its paths, addresses and approved node key, and its sealed password and key as they were stored |
+| User | Its roles, user groups and sites, its preferences and its saved filters |
+| User group | Its members, roles and sites |
+| Role | Its permissions, and the users and user groups that hold it |
+| Site | Its hosts, users, user groups, roles and grants |
+| LDAP (plugin) | Its LDAP groups, and their role and user group mappings, and its sealed bind password as it was stored |
+| LDAPGroup (plugin) | Its role and user group mappings |
 
-Set **Object type** to filter the list by type. To restore an item you need
-the create permission of the page that manages it. For example, an OS needs
-`image.create`.
+Set **Object type** to filter the list by type. The list shows a type only
+if you have its view permission, for example `image.view`. The list shows
+only the items in your sites.
+
+These items never reach the list:
+
+- A submenu that still has items. FOG refuses to delete it.
+- A storage group that still has storage nodes. Move or delete its nodes
+  first.
+- A protected image or snapin. Remove the protection first.
+- A built-in sync path. FOG refuses to delete it.
+- A plugin's links and sign-in identities. They are not types of their own.
+  For example, an OIDC identity link does not go to Recently Deleted.
+- Items of other kinds, for example API tokens and webhook endpoints. FOG
+  deletes them at once.
+
+### Who can restore and delete permanently
+
+| Item | Restore needs | Delete permanently needs |
+| --- | --- | --- |
+| User, user group, role, site | `*` | The delete permission of the type, for example `user.delete` |
+| A plugin item whose copy holds a role or user group mapping | `*` | The delete permission of the type, for example `ldap.delete` |
+| An item of a plugin that is removed | Nobody can restore it | `*` |
+| Every other item | The create permission of the page that manages it, for example `image.create` | The delete permission of that page, for example `image.delete` |
+
+- A restore of a user, a user group, a role or a site gives access back. So
+  the create permission is not enough.
+- A plugin mapping gives a role or a user group to the people that the plugin
+  signs in. So the create permission is not enough for a copy that holds one.
+  An LDAP server with mapped groups and an LDAP group with a mapping both need
+  `*`. An LDAP server with no groups needs `ldap.create`.
+- **Restore** is off for an item that you cannot restore. **Delete
+  permanently** is off for an item that you cannot delete.
+- The lookup types use the permission of the page that manages them. For
+  example, an OS needs `image.create`.
+- Your sites apply to the copy. FOG refuses to restore an item outside your
+  sites.
+- If the plugin that owns a type is removed, an administrator sees its copies
+  under **Object type → Unavailable types**. FOG refuses to restore them, and
+  names the plugin.
+
+### Restore
+
+Select an item and click **Restore**. Then read the restore notes, if they
+show.
 
 - A restore puts the item back with its original id.
 - FOG refuses the restore, and changes nothing, when a live item now has the
-  same name or path. The message names that item if you can see it.
+  same name, id or path. The message names that item if you can see it.
 - A row that belongs to an item that no longer exists, or to an item outside
-  your sites, is not restored. The result lists each row that was skipped.
+  your sites, is not restored. The restore notes list each row that was
+  skipped.
 - A host or image that was set to the deleted item is set to it again, if
   nobody set a different value in the meantime. A host that was pinned to a
   hardware model is pinned again.
-- If the plugin that owns a type is removed, an administrator still sees its
-  copies. FOG refuses to restore them, and names the plugin. Only an
-  administrator can delete them permanently.
-- A built-in sync path cannot be deleted, so it never reaches this list.
-- A restored group gets back each host that still exists and that you can
-  see. A group's schedules are not restored.
+- Work that was waiting to run is not restored: tasks, scheduled tasks and
+  snapin jobs. The restore notes count what was left out.
+- A restored host, image or snapin sends its `.created` webhook with
+  `restored: true`.
 - If you deleted a host and then its group, restore the group first, then the
   host. The copy of the host holds its group membership.
+- A restored group gets back each host that still exists and that you can
+  see. It comes back in the sites it was in. Its schedules are not restored.
 - A restored registration profile makes its boot menu entry again, after
   Quick Registration, as a save does. Changes made by hand to the old entry
   are not kept. The restore notes say so.
-- A restored group comes back in the sites it was in.
-- A storage group that still has storage nodes cannot be deleted, so it never
-  reaches this list. Move or delete its nodes first.
+
+### Delete permanently
+
+Select an item, click **Delete permanently**, then confirm. FOG removes the
+copy. You cannot undo this.
+
+The retention sweep does the same to each copy that is older than
+`FOG_RECYCLEBIN_RETENTION_DAYS`. For an image or a snapin, this is the time
+when FOG removes the files. See the next section.
 
 ### Images and snapins with their files
 
@@ -247,7 +295,7 @@ the create permission of the page that manages it. For example, an OS needs
 - The file delete is queued with the item, and the copy holds it.
   **FOGFileDeleter** skips a held file delete. The **Queued Path Deletions**
   tab of the task list shows it as queued.
-- **Restore selected** cancels the queued file delete, so the files stay. The
+- **Restore** cancels the queued file delete, so the files stay. The
   restore notes say so.
 - **Delete permanently**, or the retention sweep, releases the file delete.
   **FOGFileDeleter** removes the files on its next cycle.
@@ -259,84 +307,80 @@ the create permission of the page that manages it. For example, an OS needs
 - The delete cancels the tasks and boot PINs of an image, and the tasks and
   jobs of a snapin. A restore does not bring them back. The restore notes say
   so.
-- A protected image or snapin cannot be deleted, so it never reaches this
-  list. Remove the protection first.
 - A snapin with no file goes to Recently Deleted with nothing queued.
 - A restored image is set again on each host that was set to it, if nobody set
   a different image in the meantime. A host outside your sites keeps no
   image, and the restore notes count it.
 
-### Users, user groups, roles, sites and storage nodes
+### Users, user groups, roles and sites
 
->[!note] Changed in FOG 1.9
->These five types now go to Recently Deleted when you delete them.
+A restore of these types needs `*`. See
+[[1.6/management/web/config#Who can restore and delete permanently|Who can restore and delete permanently]].
 
-| Type | The copy also holds |
-| --- | --- |
-| User | Its roles, user groups and sites, its preferences and its saved filters |
-| User group | Its members, roles and sites |
-| Role | Its permissions, and the users and user groups that hold it |
-| Site | Its hosts, users, user groups, roles and grants |
-| Storage node | Its paths, addresses and approved node key, and its sealed password and key as they were stored |
-
-- To restore a user, a user group, a role or a site you need the full
-  administrator permission (`*`). A restore of these types gives access back,
-  so the create permission is not enough. A storage node needs
-  `storagenode.create`.
 - A restored user comes back turned off, with no password and no API token.
   Set a new password, then turn on **Enabled** on the **General** tab. A user
   that signs in through a directory (LDAP or OIDC) needs no new password. The
-  restore notes say which applies.
+  restore notes say which applies. See
+  [[management/web/users#Disabling an account|Disabling an account]].
 - The copy keeps no sign-in credential of a user: API tokens, OAuth clients,
   remember-me logins, boot PINs and identity links are not restored. The
   restore notes count them. Create them again if the user needs them.
 - The user's webhook endpoints are not restored either, because each holds a
   signing secret. The restore notes count them.
+- Plugin grants of a user (LDAP and OIDC role grants) are not restored. The
+  restore notes count them.
+- If another site is the catch-all site now, a restored catch-all site comes
+  back without the catch-all flag. The restore notes say so.
+
+### Storage nodes
+
+A restore of a storage node needs `storagenode.create`.
+
 - A storage node comes back with its sealed password and key exactly as they
   were stored, and with its approved node key. The node does not have to
   enroll again.
 - If the storage group of a master node has another master node now, the node
   comes back as a normal node. The restore notes say so.
-- If another site is the catch-all site now, a restored catch-all site comes
-  back without the catch-all flag. The restore notes say so.
-- Plugin grants of a user (LDAP and OIDC role grants) and the sync state of a
-  storage node are not restored. The restore notes count them.
+- The sync state of a storage node is not restored. The restore notes count
+  it.
 
 ### Plugin types
 
->[!note] Changed in FOG 1.9
->A plugin item that has its own delete permission now goes to Recently
->Deleted when you delete it. For example, an LDAP server or an LDAP group.
-
+A plugin item that has its own delete permission goes to Recently Deleted
+when you delete it. For example, an LDAP server or an LDAP group.
 **Object type** shows the plugin's own name for the type, for example `LDAP`
 and `LDAPGroup`. Other plugins that register a delete permission add their
 types the same way.
 
-| Type | The copy also holds |
-| --- | --- |
-| LDAP | Its LDAP groups, and their role and user group mappings, and its sealed bind password as it was stored |
-| LDAPGroup | Its role and user group mappings |
-
-- To restore a plugin item you need the create permission of its page. For
-  example, an LDAP server with no groups needs `ldap.create`.
-- If the copy holds a role or user group mapping, the restore needs the full
-  administrator permission (`*`). A mapping gives a role or a user group to
-  the people the plugin signs in. So the create permission is not enough. An
-  LDAP server with mapped groups and an LDAP group with a mapping both need
-  `*`. **Restore** is off for these items if you do not have `*`.
+- A restore needs the create permission of the plugin's page. A copy that
+  holds a role or user group mapping needs `*`. See
+  [[1.6/management/web/config#Who can restore and delete permanently|Who can restore and delete permanently]].
 - An LDAP server comes back with its bind password exactly as it was stored.
   You do not have to enter it again.
 - A mapping to a role or a user group that no longer exists is not restored.
   The restore notes name the item that is missing.
-- A plugin's links and sign-in identities are not types of their own. For
-  example, an OIDC identity link does not go to Recently Deleted.
 - FOG refuses the restore, and changes nothing, when a live plugin item now
   has the same name. The message does not name that item.
 - The plugins must be from fog-plugins v1.6.39 or later. An older plugin
   still deletes the item, but its mappings are not kept in the copy.
 
-- [[1.6/management/web/hosts#Recover a deleted host|Recover a deleted host]]
-- [[management/web/printers#Recover a deleted printer|Recover a deleted printer]]
+### Deleted Menu Items
+
+**Imaging → Boot → iPXE Menu → Deleted Menu Items** lists the iPXE menu items
+that were deleted. In FOG 1.8.0 and earlier, this page is **FOG Configuration
+→ Recently Deleted**, and it is the only list of deleted items. In FOG 1.9 and
+later, the same copies also show in **Administration → Recently Deleted**.
+Both views use the same retention setting.
+
+- **Restore selected** puts the item back with its original id, password and
+  networks. FOG refuses the restore, and changes nothing, when another item
+  now has the same name or id, or when the parent menu or a network no longer
+  exists. Restore the parent menu first. If another item is now the default,
+  the restored item comes back as not default.
+- **Delete permanently** removes the copy. You cannot undo this.
+
+The page needs `ipxe.view`. **Restore selected** needs `ipxe.create`, and
+**Delete permanently** needs `ipxe.delete`.
 
 ## Network
 
