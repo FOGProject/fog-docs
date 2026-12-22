@@ -1102,6 +1102,7 @@ fire for page routes too: [ADR 0006](https://github.com/FOGProject/fogproject/bl
 | `PAGE_JS_FILES` | inject JS files for the current page |
 | `PERMISSION_REGISTRY_DATA` | register the node and its actions — **required**, see §4.5 |
 | `API_VALID_CLASSES` | expose the node over the REST API (name classes after your permission node — see §4.5) |
+| `API_CLASS_POLICY`, for `/api/v2` (FOG 1.9 and later) | name your class and its fields in version 2. The default path is `/ext/` and the kebab-case plural of the class name: `LocationAssociation` is `/ext/location-associations`. If that reads badly, add `'v2Path' => 'locations'` to the entry of the class. It must be kebab-case and no other class may have it, else core logs it and uses the default. A field follows the casing rules of version 2 (`hostID` is `hostId`). For a run-together key add `'v2Fields' => ['isdefault' => 'isDefault']`: the same letters, with the word breaks. A name that changes a letter is logged and not used |
 | `API_SENSITIVE_FIELDS` | keep credential columns out of API and boot-endpoint output — see §8 |
 | `OBJECT_SCOPE_CHECK` | deny **one** object the acting user would otherwise reach — see §8a |
 | `API_SCOPE_WHERE` / `API_SCOPE_IDS` | bound a **list** to the objects the acting user may see — see §8a |
