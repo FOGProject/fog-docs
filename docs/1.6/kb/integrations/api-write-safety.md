@@ -262,3 +262,15 @@ anonymous limit of that IP.
 A list now always ends its order with the primary key. Objects that tie on the
 sort field come back in the same order on every page, so paging with `limit` and
 `offset` does not repeat or skip an object.
+
+## Writes that FOG refuses
+
+These rules apply to `/api/v1` and to the unversioned routes, from the first
+FOG release after 1.8.1:
+
+- The name of a setting cannot be changed. FOG finds a setting by its name.
+  A `PUT` that sends the stored name works as before. A different name gets
+  `400`, or `422` on `/api/v1`.
+- A user who is limited to sites can create a snapin task only on a snapin job
+  of a host in those sites. The same rule applies to a multicast session
+  association and its task. Any other job or task gets `404`.
