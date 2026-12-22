@@ -68,8 +68,9 @@ Without it the Export button is not rendered, the page refuses the request,
 and `GET /api/system/export` answers 403.
 
 **Import** on the same page runs the uploaded file on the database, so from
-FOG 1.8.1 it needs full access (`*`). Without it the Import button is not
-rendered and the page refuses the request.
+FOG 1.8.1 it needs full access (`*`). Without it the page shows
+`Only a user with full access can import a database.` in place of the file box,
+and FOG refuses the request.
 
 >[!warning] This changed during the 1.6 beta
 >
