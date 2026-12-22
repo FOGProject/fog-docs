@@ -649,6 +649,27 @@ A successful task call returns an empty string (`""`).
 >`percent`. `pct` is a zero-padded string, for example `"0000000042"`.
 >The unversioned call keeps the empty string.
 
+#### Deploy an archived generation
+
+>[!info] Applies to FOG 1.9 and later
+
+To deploy an archived generation of the host's image, send `generation` with a
+Deploy task:
+
+```json
+{"taskTypeID": 1, "generation": 3}
+```
+
+- `generation` is a JSON integer, 0 or more. A string such as `"3"` answers
+  `400`.
+- It works only for a unicast deploy to one host (`/fog/host/<id>/task`). A
+  group, a multicast or a capture answers `400`.
+- Leave it out to deploy the current image.
+
+In version 2, send it to `POST /hosts/{id}/tasks`. There, a string or a group
+answers `422`. See
+[[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]].
+
 >[!info] Multi-Cast for a group in more than one storage group
 >Applies to FOG 1.7 and later. A Multi-Cast task for a group (`/fog/group/<id>/task`)
 >starts one session for each storage group that its hosts use. If the hosts use
