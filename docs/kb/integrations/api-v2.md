@@ -60,6 +60,33 @@ Each operation has one path. The noun is plural.
 | `DELETE /host/12/cancel` | `POST /hosts/12/actions/cancel-task` |
 | `GET /storagegroup` | `GET /storage-groups` |
 | A plugin class, `GET /location` | `GET /ext/locations` |
+| `GET /locationassociation` | `GET /ext/location-associations` |
+| `GET /webhook/3/deliveries` | `GET /webhook-deliveries?filter[endpointId]=3` |
+| `POST /webhook/3/test` | `POST /webhooks/3/actions/test` |
+| `POST /webhook/delivery/9/redeliver` | `POST /webhook-deliveries/9/actions/redeliver` |
+| `GET /image/5/generations` | `GET /image-generations?filter[imageId]=5` |
+| `POST /image/5/generations/2/restore` | `POST /image-restores` with `sourceImageId` and `generation` |
+| `GET /image/5/integrity` | `GET /image-verifications?filter[imageId]=5` |
+| `POST /image/5/verify` | `POST /images/5/actions/verify` |
+| `POST /storagegroup/1/uploadsnapinfiles` | `POST /storage-groups/1/snapin-files` |
+| `POST /plugin/4/install` | `POST /plugins/4/actions/install` |
+| `GET /whoami`, `/system/info` | `GET /server-information` |
+
+Some work ends after the answer. A test event, a redelivery, an image check and
+the delete of an image generation answer `202`. A deleted generation keeps its
+row, with the state `deleting`, until the server removes the files.
+
+### Send snapin files
+
+Send the files as `multipart/form-data`, in the field `snapinFiles[]`:
+
+```bash
+curl -H "Authorization: Bearer $FOG_TOKEN" \
+  -F "snapinFiles[]=@setup.exe" \
+  "https://fog.example.com/fog/api/v2/storage-groups/1/snapin-files"
+```
+
+The files go to the master node of the storage group.
 
 ## Lists
 
@@ -98,6 +125,9 @@ only these:
 - `/history-entries`: the rows about a host, group, user, user group, task or
   site that the user can see.
 
+- `/webhooks`, and their deliveries, attempts and events: the webhooks the user
+  owns. A user with every permission sees all of them.
+
 A hidden object answers `404`, as an object that does not exist.
 
 ## Field names
@@ -105,6 +135,25 @@ A hidden object answers `404`, as an object that does not exist.
 Names are camelCase, and an acronym is a word: `imageId`, `adDomain`. Related
 objects are lists of ids, such as `snapinIds` and `groupIds`. The first entry
 of `macs` is the primary MAC address.
+
+### Which path writes a relation
+
+Each relation has one writer.
+
+| Relation | Write it with |
+|---|---|
+| The snapins, printers and MAC addresses of a host | `snapinIds`, `printerIds` and `macs` of the host |
+| The storage groups of an image or a snapin | `storageGroupIds` of the image or the snapin |
+| The hosts of a group | `hostIds` of the group. `groupIds` of a host is read-only |
+| The users and the roles of a user group | `userIds` and `roleIds` of the user group |
+| The users of a role | `userIds` of the role |
+| The modules of a host | `/module-associations`. `moduleIds` of a host is read-only |
+| Software and software bundles | Their association paths, such as `/software-associations` |
+
+`/snapin-associations`, `/printer-associations`, `/image-associations`,
+`/snapin-group-associations` and `/mac-address-associations` hold the other data
+of a link, such as the order of a snapin. You can read and change that data
+there. You cannot create or delete a link there.
 
 ## Writes
 
@@ -127,6 +176,7 @@ in `errors`. The `error` key of version 1 does not exist. See
 
 ## Not in version 2 yet
 
-Use version 1 for these: webhooks, search, image actions, snapin file upload,
-user preferences, logs, plugin install, FOG Agent enrollment, system
-information and metrics.
+Use version 1 for these: the creation of a webhook and the change of its secret,
+the search across all classes, saved filters, user preferences, logs, bandwidth,
+the kernel and initrd lists, the settings cache, CSV import and export, PINs,
+FOG Agent tokens and enrollment, and metrics.

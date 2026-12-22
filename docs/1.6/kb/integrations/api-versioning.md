@@ -209,12 +209,7 @@ not `hostName`. The OpenAPI document lists the property names of each class.
 In a later major version, a body key that is not a property answers 422 with
 the code `validation.unknown_field`.
 
-## Version 2.0 of FOG
+## Version 2 of the API
 
-> [!note]
-> This section is provisional.
-
-The planned FOG 2.0 server serves `/api/v2` natively. It is planned to also serve
-`/api/v1` for the generic class routes and for task create and cancel, so one
-client works during the move. It does not serve the unversioned routes.
-The size of that compatibility layer is still being checked.
+FOG 1.9 and later also serve `/api/v2`, as a preview. Version 1 stays beside it.
+See [[kb/integrations/api-v2|version 2]].
