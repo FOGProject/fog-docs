@@ -142,6 +142,20 @@ host it runs against is. Images, snapins and printers are **not**
 scoped — they are shared resources, and every user who can see them at
 all sees all of them.
 
+One rule follows from the host scope. An image carries no site, but a
+user limited to some sites cannot delete an image that a host outside
+their sites uses. FOG refuses the delete and names the count, for
+example "2 hosts outside your sites use this image." A user with no
+site limit is not refused. See
+[[kb/troubleshooting/image-delete-refused-hosts-outside-sites|Deleting an Image Is Refused When Hosts Outside Your Sites Use It]].
+
+>[!info] Fixed on dev-branch
+>This refusal is on `dev-branch` now
+>([fogproject#3299](https://github.com/FOGProject/fogproject/issues/3299)).
+>It is in `stable` with the next release. Earlier builds let a
+>site-limited user delete the image, which cleared the image from the
+>hosts of every site.
+
 ### Group actions reach only the hosts in your sites
 
 A group can hold hosts from several sites, because its site is its own
