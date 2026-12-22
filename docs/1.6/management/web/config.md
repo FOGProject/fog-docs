@@ -302,6 +302,34 @@ the create permission of the page that manages it. For example, an OS needs
 - Plugin grants of a user (LDAP and OIDC role grants) and the sync state of a
   storage node are not restored. The restore notes count them.
 
+### Plugin types
+
+>[!note] Changed in FOG 1.9
+>A plugin item that has its own delete permission now goes to Recently
+>Deleted when you delete it. For example, an LDAP server or an LDAP group.
+
+**Object type** shows the plugin's own name for the type, for example `LDAP`
+and `LDAPGroup`. Other plugins that register a delete permission add their
+types the same way.
+
+| Type | The copy also holds |
+| --- | --- |
+| LDAP | Its LDAP groups, and their role and user group mappings, and its sealed bind password as it was stored |
+| LDAPGroup | Its role and user group mappings |
+
+- To restore a plugin item you need the create permission of its page. An
+  LDAP server needs `ldap.create`, and an LDAP group needs `ldapgroup.create`.
+- An LDAP server comes back with its bind password exactly as it was stored.
+  You do not have to enter it again.
+- A mapping to a role or a user group that no longer exists is not restored.
+  The restore notes name the item that is missing.
+- A plugin's links and sign-in identities are not types of their own. For
+  example, an OIDC identity link does not go to Recently Deleted.
+- FOG refuses the restore, and changes nothing, when a live plugin item now
+  has the same name. The message does not name that item.
+- The plugins must be from fog-plugins v1.6.39 or later. An older plugin
+  still deletes the item, but its mappings are not kept in the copy.
+
 - [[1.6/management/web/hosts#Recover a deleted host|Recover a deleted host]]
 - [[management/web/printers#Recover a deleted printer|Recover a deleted printer]]
 
