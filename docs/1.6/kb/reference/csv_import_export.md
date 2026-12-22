@@ -338,8 +338,8 @@ only **unescaped** delimiters split the cell. Labels (`groups`, `printers`,
 | Class | Labels | Resolves against |
 |-------|--------|------------------|
 | Host | `groups`, `snapins`, `printers`, `modules`, `location`¹, `site`² | Group, Snapin, Printer, Module, Location, Site — by name |
-| Image | `storagegroups` | Storage Group — by name |
-| Snapin | `storagegroups` | Storage Group — by name |
+| Image | `storagegroups` | Storage Group — by name. The first one is the primary (FOG 1.8.1 and later) |
+| Snapin | `storagegroups` | Storage Group — by name. The first one is the primary (FOG 1.8.1 and later) |
 | Group | `hosts`, `site`³ | Host — by name (the group's members); Site — by name |
 | Printer | `hosts` | Host — by name (hosts the printer is assigned to) |
 | User, Module, Storage Group, Storage Node | *(none)* | — |

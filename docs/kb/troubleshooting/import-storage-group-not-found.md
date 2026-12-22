@@ -58,6 +58,21 @@ From that version, an imported image or snapin that names no storage group of
 this server gets the lowest storage group as its primary group. This is the
 same group that the create page selects. The row warning names the group.
 
+## The warning names a group that does exist
+
+FOG 1.7.1 and later could give the same *"names no storage group that exists
+here"* warning for a group that this server has. The import then also left out
+the lowest storage group when the row named it with other groups, and it did not
+keep which group was the primary.
+
+FOG 1.8.1 `dev-branch` builds from 2026-12-23, and later releases, import each
+named group. The first one becomes the primary, and an export writes the primary
+first. A new image or snapin is now only in the groups that you choose. Before,
+it was also in the lowest storage group.
+
+Older export files do not say which group was the primary. After you import one,
+check the primary group on the **Storage Groups** tab of each item.
+
 ## Workaround
 
 On an older version, do this for each imported snapin:
