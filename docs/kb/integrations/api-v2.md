@@ -145,6 +145,7 @@ Each relation has one writer.
 | The snapins, printers and MAC addresses of a host | `snapinIds`, `printerIds` and `macs` of the host |
 | The storage groups of an image or a snapin | `storageGroupIds` of the image or the snapin |
 | The hosts of a group | `hostIds` of the group. `groupIds` of a host is read-only |
+| The snapins, printers and modules a group grants | `snapinIds`, `printerIds` and `moduleIds` of the group |
 | The users and the roles of a user group | `userIds` and `roleIds` of the user group |
 | The users of a role | `userIds` of the role |
 | The modules of a host | `/module-associations`. `moduleIds` of a host is read-only |
@@ -152,7 +153,7 @@ Each relation has one writer.
 
 `/snapin-associations`, `/printer-associations`, `/image-associations`,
 `/snapin-group-associations` and `/mac-address-associations` hold the other data
-of a link, such as the order of a snapin. You can read and change that data
+of a link, such as the order of a snapin or the default printer. You can read and change that data
 there. You cannot create or delete a link there.
 
 ## Writes
