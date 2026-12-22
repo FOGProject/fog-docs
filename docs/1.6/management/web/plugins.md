@@ -185,6 +185,11 @@ Uploading also needs the **`plugin.install`** permission, which is not part of
 `plugin.edit`. Activating code that is already on the server and adding new
 code to it are different authorities — see [[roles|Roles & Permissions]].
 
+From FOG 1.8.1 an upload also needs full access (`*`), because the code in a
+plugin runs with every right that FOG has. Without it FOG refuses with
+`Only a user with full access can upload a plugin.` Installing and activating a
+plugin that is already on the server is unchanged.
+
 ### Doing the upload
 
 **Plugin Management → Upload plugin**, choose the archive, and FOG unpacks it

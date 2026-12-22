@@ -1080,6 +1080,11 @@ Deleting an image definition no longer leaves anything pointing at it:
 - The image's storage-group associations are removed with it, as are Windows
   key associations if that plugin is installed.
 
+A protected image cannot be deleted. From FOG 1.8.1 that is also true when you
+select it in the list with other images: FOG refuses the whole request with
+`Unable to remove protected items` and deletes nothing. Clear **Protected** on
+the image first. The same rule covers snapins.
+
 >[!note]
 >This removes the image *definition* from the FOG database. It does not
 >delete the image files on the storage node — see [[1.6/kb/reference/referential-integrity|Referential Integrity]] for the full set of delete rules.
