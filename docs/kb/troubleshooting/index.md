@@ -128,6 +128,7 @@ or github issues to report the problem and get help.
 - [[wim-no-firmware-first|WIM Tasks Do Not Support Firmware-First Deploys]] — FOG 1.9 and later
 - [[wim-no-media-flagged|No WinPE Media Is Set to Use for WIM Imaging]] — FOG 1.9 and later
 - [[wim-needs-https-web-address|WIM Imaging Needs an https Web Address With a TLS Pin]] — FOG 1.9 and later
+- [[wim-needs-x86-64-client|WIM Imaging Needs an x86_64 Client]] — FOG 1.9 and later
 - [[wim-node-needs-serve-https|WIM Imaging Needs Serve Images Over HTTPS on the Storage Node]] — FOG 1.9 and later
 - [[wim-node-needs-accept-captures-https|WIM Capture Needs Accept Captures Over HTTPS on the Storage Node]] — FOG 1.9 and later
 - [[wim-node-ftp-path-not-image-path|WIM Capture Needs the FTP Path to Be the Image Path]] — FOG 1.9 and later
