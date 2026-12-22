@@ -155,6 +155,19 @@ You can assign roles from either direction:
 - On a user's **Roles** tab (under **Users**), add the roles that user
   should hold.
 
+You can assign a role only if you hold every permission that it grants. This
+also covers adding a role to a user group, and adding a user to a group that
+has a role. FOG refuses the change with this message, and the REST API answers
+`403 Forbidden`:
+
+> You cannot assign a role that grants a permission you do not hold.
+
+Ask a user with that role, or with full access, to make the change. A role
+that grants every action of an area (`host.*`) needs the whole area, not only
+some of its actions. An API token can assign only what its own scopes cover.
+Removing a role, and roles from an LDAP or OpenID Connect sign-in, are not
+affected.
+
 ## Users without a role
 
 A user with **no role at all has no access**. Access in FOG is granted,
