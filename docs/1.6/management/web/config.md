@@ -202,6 +202,9 @@ From FOG 1.9, the page also lists these types:
 | Sync path | Its storage group assignments |
 | Architecture | The hosts and images set to it |
 | OS, image type, image partition type, key sequence | Only the item |
+| Group | Its hosts, sites and registration profiles, and its bundle, snapin, printer, software, module and power settings |
+| Registration profile | Its groups, and the network scopes set to it |
+| Storage group | Its image, snapin and sync path assignments, and the network scopes and remote servers set to it |
 
 Set **Object type** to filter the list by type. To restore an item you need
 the create permission of the page that manages it. For example, an OS needs
@@ -219,6 +222,16 @@ the create permission of the page that manages it. For example, an OS needs
   copies. FOG refuses to restore them, and names the plugin. Only an
   administrator can delete them permanently.
 - A built-in sync path cannot be deleted, so it never reaches this list.
+- A restored group gets back each host that still exists and that you can
+  see. A group's schedules are not restored.
+- If you deleted a host and then its group, restore the group first, then the
+  host. The copy of the host holds its group membership.
+- A restored registration profile makes its boot menu entry again, after
+  Quick Registration, as a save does. Changes made by hand to the old entry
+  are not kept. The restore notes say so.
+- A restored group comes back in the sites it was in.
+- A storage group that still has storage nodes cannot be deleted, so it never
+  reaches this list. Move or delete its nodes first.
 
 - [[1.6/management/web/hosts#Recover a deleted host|Recover a deleted host]]
 - [[management/web/printers#Recover a deleted printer|Recover a deleted printer]]
