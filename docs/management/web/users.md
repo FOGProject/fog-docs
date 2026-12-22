@@ -57,6 +57,32 @@ FOG accounts can be modified from within the users section.
 >stop the user from using the API, clear **User API Enable**. You cannot clear the
 >token from this page. Before 1.7.2, the tab showed the token.
 
+### Who can change how another user signs in (1.8.1)
+
+>[!info] Applies to FOG 1.8.1 and later
+>You can always change your own sign-in fields. To change the name, the
+>password, the type or an API setting of another user, you need every
+>permission and every site of that user. A user with full access (`*`) meets
+>this for any user.
+>
+>Two changes always need full access:
+>
+>- the sign-in source of an account, such as **Return To Local Login**;
+>- the name of an account that signs in through LDAP.
+>
+>If you do not meet the rule, FOG saves nothing and refuses with
+>`You cannot change how an account signs in when it has access that you do not have.`
+>or
+>`Only a user with full access can change the sign-in source of an account, or rename an account that has one.`
+>The API answers HTTP 403. Each refusal writes a denied row to the audit log.
+>
+>For example, a help desk user can reset the password of a user with fewer
+>permissions, but not the password of an administrator. Other fields, such as
+>the display name, need only `user.edit`.
+>
+>An API token with a scope list can change the sign-in fields of its own
+>account only when the list covers everything the account holds.
+
 ### Who can set or issue a token for another user (1.7.2)
 
 >[!info] Applies to FOG 1.7.2 and later
