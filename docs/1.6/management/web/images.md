@@ -289,6 +289,18 @@ When you choose **WIM (WinPE)**, the add form hides these fields, because they
 do not apply: **Image Type**, **Image Partition**, **Image Manager**,
 **Compression** and **Allow remote pull**.
 
+It shows **WIM Compression** instead. This field sets how much WinPE compresses
+the image at the next capture:
+
+| Choice | Effect |
+|---|---|
+| **None** | No compression. The file is the largest. |
+| **Fast (XPRESS)** | Less compression, and a faster capture than **Maximum**. |
+| **Maximum (LZX)** | The default. The smallest file and the slowest capture. |
+
+You can change it later on the edit page. The image that you have keeps its
+compression until you capture it again.
+
 A WIM image has these limits:
 
 - A WIM image cannot use multicast.
