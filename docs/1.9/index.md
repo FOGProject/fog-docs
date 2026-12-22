@@ -19,6 +19,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[installation/server/native-storage-pools|Native Image Storage Pools]] covers
+  installer provisioning, filesystem UUID validation, and disk replacement.
 - [[1.6/management/web/config#Images and snapins with their files|Held file deletes]]:
   when you delete an image or a snapin and select the box that removes its
   files, the files stay on the storage nodes. FOG removes them when you delete
@@ -27,6 +29,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   later than in FOG 1.8.
 - [[1.6/kb/integrations/api-versioning#The unversioned routes are frozen|API versioning]]:
   every answer on the unversioned API prefix carries a `Deprecation` header
+- [[1.6/management/web/config#Recently Deleted|Recently Deleted]] restores saved
+  Location links when you restore a storage node and reports conflicting unique
+  values when you restore plugin records.
 
 ## Management
 
@@ -65,6 +70,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 - [[kb/reference/stored-secrets|Stored secrets and stored.key]]: FOG encrypts
   the stored passwords with a key on the server
+- [[kb/integrations/api-v2|API version 2 (preview)]]: a second version of the REST
+  API, beside version 1
 - [[kb/integrations/api-openapi-reference#Changes to the API in FOG 1.9|Changes to the API in FOG 1.9]]
 - [[1.6/kb/integrations/webhooks#Host, image and snapin events|Webhook events]]:
   nine more events

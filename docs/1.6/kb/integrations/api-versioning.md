@@ -71,7 +71,8 @@ version 1 also corrects the data layer.
 | A refusal with no specific code | 422 | 406 |
 | Everything else | Same | Same |
 
-New integrations should use `/api/v1`. Generate a version 1 client from
+New integrations should use `/api/v1`. From FOG 1.9 there is also a preview of
+[[kb/integrations/api-v2|version 2]]. Generate a version 1 client from
 `<base>/api/v1/system/openapi`. That document lists the version 1 server and
 the version 1 shapes. From FOG 1.7.2, the unversioned document lists only the
 unversioned server.

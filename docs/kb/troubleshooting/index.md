@@ -121,6 +121,7 @@ or github issues to report the problem and get help.
 - [[import-authfailcount-set-by-server-warning|Host Import Warns "authFailCount is set by the server" on Every Row]] — fixed after FOG 1.8.1.199
 - [[winpe-media-delete-refused|WinPE Media Delete Is Refused — "This WinPE media is used by the iPXE menu entry"]] — FOG 1.8 and later
 - [[winpe-entry-not-in-boot-menu|The WinPE Entry Does Not Show in the Boot Menu]] — FOG 1.8 and later
+- [[image-delete-refused-hosts-outside-sites|Deleting an Image Is Refused When Hosts Outside Your Sites Use It]] — fixed on dev-branch
 - [[wim-no-multicast|WIM Images Do Not Support Multicast]] — FOG 1.9 and later
 - [[wim-only-deploy-and-capture|WIM Images Support Only Deploy and Capture Tasks]] — FOG 1.9 and later
 - [[wim-needs-registered-host|A WIM Task Needs a Registered Host]] — FOG 1.9 and later
