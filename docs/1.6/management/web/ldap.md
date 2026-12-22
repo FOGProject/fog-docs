@@ -50,11 +50,83 @@ is not its own. FOG refuses the directory sign-in in these cases:
   character such as an emoji.
 
 FOG also checks the password against the entry it finds by the **name
-attribute**. If two people share that value, and the search lists the other
-person first, the sign-in is refused. Choose an attribute that is unique, such
-as `sAMAccountName` or `uid`.
+attribute**. From `v1.6.43`, FOG refuses the sign-in when a server has more than
+one entry for the name. The error log and the audit entry `ldap.signin.refused`
+say *the directory has more than one entry for the name*, with the server and the
+name. Remove the duplicate value in the directory. A duplicate at one server does
+not stop a person whose account already has an ID from another server that accepts
+them. Choose an attribute that is unique and that people cannot change themselves,
+such as `sAMAccountName`.
+
+### Sign in with a full name
+
+To let people sign in with a name such as `kim@company.com`, set the **name
+attribute** to `userPrincipalName` or `mail`. From `v1.6.43`, this works with
+group matching on and off. For `mail`, enter a bind account too. With
+`sAMAccountName`, people type the short name.
 
 For the last two cases in the list, FOG writes the reason to the web server's error log.
+
+### One account belongs to one person
+
+>[!info] Applies to the LDAP plugin from `v1.6.43`
+
+A username can move to another person. So FOG also keeps the ID that the directory
+gives to each entry, and signs a person in by that ID. FOG stores the ID at the
+next sign-in. You do not have to do anything.
+
+- When somebody's username changes in the directory, the person keeps the FOG
+  account.
+- When a username goes to a new person, FOG refuses the new person. Delete the old
+  FOG account, and the new person gets a new one.
+
+| Server | The ID that FOG reads |
+| --- | --- |
+| Active Directory | `objectGUID` |
+| 389 Directory Server, FreeIPA | `nsUniqueId` |
+| eDirectory | `GUID` |
+| Every other server | `entryUUID` |
+
+A user cannot change these attributes. If no server gives an ID, FOG uses the
+username, as before. A server that is down then does not stop a person who has a
+FOG account already. So FOG cannot see that the other server has a different person
+with that username. To avoid this, use a directory that gives an ID.
+
+>[!warning] Check your LDAP servers before you update
+>At the first sign-in after the update, FOG asks every other LDAP server for the
+>username. If a server is down, or its bind password is wrong, FOG refuses the
+>sign-in, because that server can know another person with that username. So one
+>old server entry that no longer works stops every directory user. Repair it or
+>delete it before you update. Keep a FOG administrator with a local password.
+>
+>A second domain controller of the same domain that is down does not stop the
+>sign-in, if FOG can tell that the two belong together. For this, use the same
+>search base for both, and enter the host name in FOG, not the IP address.
+
+FOG refuses the first sign-in when another LDAP server has a different person with
+the same username. It does not guess. Rename one of the two in its directory, or
+narrow the search base of one server so that it does not find that person. When
+both servers accept the same password, FOG signs the person in and uses both.
+
+A server without a bind account can refuse the search. Then FOG cannot check it,
+accepts the sign-in, and writes a line to the error log.
+
+#### See and remove directory links
+
+Open the user, then **Plugins → Directory Links**. The list shows each directory
+entry that can sign in to the account. A user with full access (`*`) can remove a
+link. Then the next person who signs in with that username gets the account.
+Remove a link only when the username still belongs to the owner of the account.
+
+Remove the link in these cases:
+
+- the person's directory account was deleted and made again, so it has a new ID;
+- the LDAP server entry in FOG now points to another directory. For many people,
+  delete the server entry in FOG and add it again. This also removes its group
+  mappings.
+
+The error log and the audit entry `ldap.signin.refused` say why FOG refused a
+sign-in, and name the servers and the FOG account.
 
 ## What FOG stores for a directory user
 
@@ -366,7 +438,8 @@ cost nothing here, and revoking a token is immediate.
 ## Multiple LDAP servers
 
 If more than one LDAP server is configured, FOG tries them **all** and
-combines the result. Every role and user group earned on every server is
+combines the result. There is no order. See
+[[#One account belongs to one person]] for a username that two servers know. Every role and user group earned on every server is
 granted, the same way multiple group mappings on one server combine.
 
 A server where the account does not exist contributes nothing and never

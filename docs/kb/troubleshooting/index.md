@@ -97,6 +97,7 @@ or github issues to report the problem and get help.
 - [[imaging-speed-shows-no-unit|Imaging Speed Shows a Number With No Unit, Such as "13.11/min"]] — fixed in FOG 1.7.0
 - [[export-cell-starts-with-apostrophe|An Exported Cell Starts With an Apostrophe]] — FOG 1.7.0 and later
 - [[export-software-page-shows-no-table|Export Software Page Shows No Table and No Export Buttons]] — fixed on `dev-branch`, FOG 1.8
+- [[plugin-lists-and-exports-show-no-rows|Task State, Task Type or Directory Export Page Shows No Rows]] — fixed in plugin release `v1.6.43`
 - [[save-succeeds-but-change-does-not-stick|A Save Reports Success, but the Change Does Not Stick]] — fault log line in FOG 1.7.0 and later
 - [[task-history-shows-in-progress-after-failure|Task History Shows In-Progress for a Task That Failed]] — fixed in FOG 1.7.0
 - [[nginx-install-fails|Install With nginx Fails or Shows PHP Source]] — fixed in FOG 1.7.0
