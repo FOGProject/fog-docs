@@ -22,6 +22,7 @@
 // level deeper changes the correct "../" chain to everything it links to.
 import { readdirSync, statSync, readFileSync, writeFileSync, renameSync, mkdirSync, rmSync } from "node:fs"
 import path from "node:path"
+import { addAnchorGuard, addRedirectScript } from "./redirect-stub.mjs"
 
 const outDir = process.argv[2]
 if (!outDir) {
@@ -130,6 +131,9 @@ function rewriteFile(absPath) {
     /(const fetchData = fetch\(")([^"]*)("\))/g,
     (m, a, url, b) => `${a}${fixUrl(url)}${b}`,
   )
+  // After the meta target above is rewritten, so the script gets the new path.
+  html = addRedirectScript(html)
+  html = addAnchorGuard(html)
   if (html !== original) writeFileSync(absPath, html)
 }
 

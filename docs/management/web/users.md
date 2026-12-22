@@ -254,7 +254,7 @@ should do as a side effect. See [[local-login|The Local Login Page]].
 
 An OAuth client lets a script or an integration get a short-lived API token
 with a client ID and a secret. The API page describes the token request. See
-[[1.6/kb/integrations/api#OAuth 2.0 client credentials|API]].
+[[kb/integrations/api-v1#OAuth 2.0 client credentials|API]].
 
 A client is bound to one **API-only** user. A user who is not API-only cannot
 have a client. A client of a user who stops being API-only stops working.

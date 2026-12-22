@@ -183,6 +183,14 @@ it at release, beside the "FOG 1.8" pill.
 reachable through the version choosers and search. `docs/1.5/index.md` stays,
 and search still finds it.
 
+## A topic with its own version is not forked
+
+Some topics have their own version number. The REST API is one. Name such a
+page by that version, not by the FOG version: `kb/integrations/api-v1` and
+`kb/integrations/api-v2`. Do not fork it into the version trees. Start each
+page with a "What your FOG version has" table. An entry page routes the reader
+by FOG version. The FOG 1.5 pages under `docs/1.5/kb/integrations/` stay.
+
 ## Linking rules
 
 - **Inside a version tree, a link to a forked page must carry that same

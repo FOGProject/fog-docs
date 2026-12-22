@@ -158,7 +158,7 @@ a CSV or JSON type from the browser. Any other file stops with
 >[!info] Applies to FOG 1.7 and later.
 
 A script can export and import through the REST API, with the same rules as
-the pages. [[1.6/kb/integrations/api#authentication|API authentication]]
+the pages. [[kb/integrations/api-v1#authentication|API authentication]]
 explains how to send a token.
 
 | Route | Needs | Does |

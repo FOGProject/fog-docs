@@ -45,9 +45,20 @@ feature that is new. For the full list of changes, read the
 - [[management/web/software|Software Management]]
 - [[1.6/management/fos/using-fog-boot-menu|Using the FOG Boot Menu]]
 
+## API
+
+Start at [[kb/integrations/api|the API page]]. The 1.7 line added:
+
+- [[kb/integrations/api-v1#Boot PINs|Boot PIN routes]] (FOG 1.7.0)
+- [[kb/integrations/api-versioning#The prefix|Versioning]]: `/api/v1` (FOG 1.7.1)
+- [[kb/integrations/api-problems|Problem documents]], [[kb/integrations/api-write-safety|ETags and Idempotency-Key]] and [[kb/integrations/api-write-safety#Rate limits|rate limits]] (FOG 1.7.1)
+- [[kb/integrations/api-v1#Scopes and expiry|Token scopes and expiry]] and [[kb/integrations/api-v1#OAuth 2.0 client credentials|OAuth 2.0 client credentials]] (FOG 1.7.2)
+- [[kb/integrations/webhooks|Webhooks]] (FOG 1.7.2)
+- [[kb/integrations/api-expansion-and-pagination#Sorting, fields, filter operators and cursor paging|Sorting, fields, filters and cursor paging]] (FOG 1.7.2)
+- [[kb/integrations/api-v1#HTTPS|HTTPS]]: a Bearer token needs HTTPS on `/api/v1` (FOG 1.7.2)
+
 ## Knowledge Base
 
-- [[1.6/kb/integrations/api|API]]
 - [[1.6/kb/reference/csv_import_export|CSV Import / Export]]
 - [[kb/reference/disk-health-check|Disk Health Check Before Deploy]]
 - [[kb/reference/https-deploy|HTTPS Image Deploy]]

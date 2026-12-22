@@ -40,7 +40,7 @@ The fix is in FOG 1.7.2 and later (fogproject#2846).
 
 - A create is a plain `INSERT`. A duplicate answers 409 `resource.duplicate`
   on `/api/v1` and on the unversioned routes. See
-  [[1.6/kb/integrations/api-problems|API Problem Codes]].
+  [[kb/integrations/api-problems|API Problem Codes]].
 - An import fails the row that collides on a unique key. The row is listed in
   the `warning` of the 202 answer. The existing row is not changed.
 - A web UI **Add** page shows its own failure message with the field names.

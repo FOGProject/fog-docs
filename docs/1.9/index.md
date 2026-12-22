@@ -27,7 +27,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   the item permanently from Recently Deleted, or when its copy is older than
   `FOG_RECYCLEBIN_RETENTION_DAYS` (default 30). So the disk space comes back
   later than in FOG 1.8.
-- [[1.6/kb/integrations/api-versioning#The unversioned routes are frozen|API versioning]]:
+- [[kb/integrations/api-versioning#The unversioned routes are frozen|API versioning]]:
   every answer on the unversioned API prefix carries a `Deprecation` header
 - [[1.6/management/web/config#Recently Deleted|Recently Deleted]] restores saved
   Location links when you restore a storage node and reports conflicting unique
@@ -67,12 +67,21 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   [[management/web/winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]]
   and [[1.6/management/web/images#Imaging Engine|Imaging Engine]]
 
-## Security and the API
+## Security
 
 - [[kb/reference/stored-secrets|Stored secrets and stored.key]]: FOG encrypts
   the stored passwords with a key on the server
-- [[kb/integrations/api-v2|API version 2 (preview)]]: a second version of the REST
-  API, beside version 1
-- [[kb/integrations/api-openapi-reference#Changes to the API in FOG 1.9|Changes to the API in FOG 1.9]]
-- [[1.6/kb/integrations/webhooks#Host, image and snapin events|Webhook events]]:
-  nine more events
+
+## API
+
+Start at [[kb/integrations/api|the API page]]. FOG 1.9 (Beta) adds:
+
+- [[kb/integrations/api-v2|API version 2 (preview)]]: a second version of the REST API, beside version 1
+- [[kb/integrations/api-v1-to-v2|Move from API version 1 to version 2]]
+- [[kb/integrations/prometheus-metrics|Prometheus metrics]]
+- [[kb/integrations/api-versioning#The unversioned routes are frozen|Deprecation header on unversioned routes]]
+- [[kb/integrations/webhooks#Host, image and snapin events|Webhook events]]: nine host, image and snapin events
+- [[kb/integrations/api-openapi-reference#Changes to the API in FOG 1.9|Changes to the API in FOG 1.9]]: tokens stored as hashes and more, in the OpenAPI reference
+- [[kb/integrations/api-v1#API settings|API settings]]: `FOG_API_REFUSE_LEGACY_AUTH` turns HTTP Basic and the token pair off
+- [[kb/integrations/api-v1#Response headers|Trace ids]]: `traceparent`, `X-Request-Id` and `FOG-Trace-Id`
+- [[kb/integrations/api-write-safety#Idempotency-Key|Retries]]: `Idempotency-Key` on more `POST` routes
