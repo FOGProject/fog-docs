@@ -270,6 +270,51 @@ First Login** on the provider. It ships off.
 >the safe combination; the unsafe one is switching provisioning on and
 >then mapping a group broadly.
 
+## When a FOG account with that name exists already
+
+>[!info] Applies to the OIDC plugin from `v1.6.42`
+
+The provider says who somebody is at the provider. It does not prove that the
+FOG account with the same name is theirs. So the first time, FOG asks for proof
+before it links the two. An account that is linked already signs in as before,
+with no question.
+
+**With the FOG password.** After the provider's sign-in, FOG shows **Confirm
+your FOG account**. Enter the FOG password of that account and click **Link and
+sign in**. FOG asks only once. The page waits ten minutes; then start again.
+The account keeps its FOG password.
+
+**Without the FOG password.** The sign-in leaves a request, and a FOG user with
+full access (`*`) decides on it:
+
+1. Open the user, then **Plugins → Identity Provider Links**.
+2. Check the provider and the **Provider Subject** under **Sign-in Link
+   Requests**. Approve only when you know that the person owns the account.
+3. Click **Approve**, read the dialog, and confirm. Or click **Dismiss**.
+4. Ask the person to sign in with the provider again.
+
+An approval changes the account, because nobody proved that they know its
+password:
+
+- a local account signs in only with the provider from then on. Its FOG
+  password is replaced;
+- an account that LDAP owns keeps its LDAP sign-in;
+- its remembered sign-ins, API tokens and OAuth clients are removed;
+- its roles, groups and sites stay the same.
+
+To give the account a FOG password again, tick **Return To Local Login** on its
+**General** tab. Then set a new password.
+
+>[!note] When FOG refuses the approval
+>If somebody signed in to the account with its FOG password before, the account
+>has an owner who knows it. Set a new password on the account and give it to the
+>person. They sign in with the provider again and enter that password.
+
+### See and unlink identities
+
+**Linked Identities**, on the same tab, lists every identity that can sign in to
+the account. Click **Unlink** to remove one. A session that is open stays open.
+
 ## What a provider user gets
 
 Provider users are subject to [[roles|roles]] exactly like anyone else,
@@ -483,10 +528,16 @@ FOG refuses both with *"This would leave no account able to administer
 FOG without its identity provider."* To get past it, give another
 administrator account a local password first.
 
->[!note] Only accounts FOG created are locked to the provider
->An account an administrator made keeps its local password even after
->somebody signs into it through a provider — that password is the way
->back in. An account FOG *provisioned* has no local password to keep
+From `v1.6.42` of the plugin there is a third rule. FOG refuses to unlink an
+identity, to delete a provider, a user or a link, or to disable a provider, when
+no administrator could sign in to FOG afterward. The message says to make sure
+that another administrator can sign in first.
+
+>[!note] Only some accounts are locked to the provider
+>An account an administrator made keeps its local password when its owner
+>links it with that password — it is the way back in. An account that was
+>linked by an approval signs in only through the provider. See
+>[[#When a FOG account with that name exists already]]. An account FOG *provisioned* has no local password to keep
 >(it is created with a random token nobody has ever seen), so it can
 >only be reached through the provider.
 
@@ -525,8 +576,11 @@ administrator made keeps whatever API setting it already had.
 | *No FOG account exists for `name`* | The account has not been created, and **Create Users On First Login** is off. Either create it, or turn provisioning on. |
 | *The provider returned a configuration for a different issuer* | The **Issuer** field does not match what the discovery document says. Copy it from the provider exactly, with a trailing slash only if the provider shows one. On plugins before `v1.6.32`, a provider whose issuer ends in a slash (Authentik) always fails. See [[oidc-issuer-trailing-slash\|OIDC Sign-in Fails — Configuration for a Different Issuer]]. |
 | *The ID token was issued to someone else* | Wrong **Client ID**, or the redirect URI registered at the provider belongs to a different application. |
-| *This identity is linked to a different FOG account* | The recorded subject and the username claim disagree. Somebody's username was probably reassigned; remove the stale identity link from the user. |
-| *The sign-in took too long; please start again* | More than ten minutes between clicking the button and coming back. |
+| *This identity is linked to a different FOG account* | The recorded subject and the username claim disagree. Somebody's username was probably reassigned; unlink the stale identity on the user's **Identity Provider Links** tab. |
+| *The sign-in took too long; please start again* | More than ten minutes between clicking the button and coming back, or before you entered the FOG password. |
+| *Confirm your FOG account* appears | A FOG account with that name exists and is not linked yet. See [[#When a FOG account with that name exists already]]. |
+| *The FOG account changed during the sign-in; please start again* | The account was renamed, deleted or created while the sign-in was in progress. |
+| *The identity provider sent a username that FOG cannot store* | The name is too long, or holds a character such as an emoji. Choose another username claim. |
 | *Unknown identity provider*, on a provider that is configured and enabled | The provider row failed validation, or the sign-in URL arrived without its `?provider=` parameter. Both were fixed during 1.6 development; update the server and the bundled plugins. |
 | *That identity provider is not enabled* | Checked on the way back as well as on the way out, so disabling a provider ends sign-ins already in progress. |
 | Signs in fine but sees nothing | No mapped group, or the group value does not match what the provider sends. See [[#Getting the group values right]]. |

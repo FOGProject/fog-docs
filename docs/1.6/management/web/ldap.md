@@ -38,6 +38,19 @@ You do not create these users by hand. The first time someone signs in
 successfully, FOG creates a matching user account for them
 automatically, and refreshes it on every later login.
 
+### When FOG refuses to create or use the account
+
+From plugin version `v1.6.42`, a directory sign-in never changes an account that
+is not its own. FOG refuses the directory sign-in in these cases:
+
+- a FOG account that LDAP does not own has that name already;
+- a FOG account has a name that differs in more than upper and lower case, for
+  example in an accent, and the directory says that it is another person;
+- FOG cannot store the name unchanged, because it is too long or holds a
+  character such as an emoji.
+
+For the last two, FOG writes the reason to the web server's error log.
+
 ## What FOG stores for a directory user
 
 - **The directory password is never stored.** The account is marked as
