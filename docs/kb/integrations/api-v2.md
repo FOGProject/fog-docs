@@ -86,6 +86,20 @@ A list answers with pages. Follow `links.next` until it is `null`.
 `start` and `length` do not exist. A query name that FOG does not know is an
 error, so a typing error does not return the whole list.
 
+### What a user who is limited to sites sees
+
+A list, its total and a single read leave out what is outside the user's sites.
+Version 1 lists every site, multicast session and history row. Version 2 lists
+only these:
+
+- `/sites`: the sites the user is in.
+- `/multicast-sessions`: the sessions with at least one host in those sites. A
+  session with no host is not listed.
+- `/history-entries`: the rows about a host, group, user, user group, task or
+  site that the user can see.
+
+A hidden object answers `404`, as an object that does not exist.
+
 ## Field names
 
 Names are camelCase, and an acronym is a word: `imageId`, `adDomain`. Related

@@ -280,3 +280,6 @@ FOG release after 1.8.1:
   association, and a task that joins a session by name. The answer is `404`.
 - `FOG_API_ETAG_KEY` takes no value from the API. The server makes it. A value
   gets `400`, or `422` on `/api/v1`.
+- A user who is limited to sites can request a boot PIN for a multicast session
+  only when every host of that session is in those sites. A session with no host
+  yet is allowed. Any other session gets `404`.
