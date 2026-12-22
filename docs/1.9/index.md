@@ -27,6 +27,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   later than in FOG 1.8.
 - [[1.6/kb/integrations/api-versioning#The unversioned routes are frozen|API versioning]]:
   every answer on the unversioned API prefix carries a `Deprecation` header
+- [[1.6/management/web/config#Recently Deleted|Recently Deleted]] restores saved
+  Location links when you restore a storage node and reports conflicting unique
+  values when you restore plugin records.
 
 ## Management
 
