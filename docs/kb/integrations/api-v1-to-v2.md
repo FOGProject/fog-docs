@@ -131,6 +131,11 @@ replaces the object. See [Write changes](#write-changes).
 
 `HEAD` works where `GET` works.
 
+### Webhook events
+
+A webhook that you made for version 1 keeps the version 1 field names. To get the version 2 names,
+set its data format. See [[kb/integrations/webhooks#Data format|Data format]].
+
 ### Webhooks and image generations
 
 Version 1 serves these by fixed routes. Version 2 makes them resources.

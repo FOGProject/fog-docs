@@ -81,6 +81,7 @@ Start at [[kb/integrations/api|the API page]]. FOG 1.9 (Beta) adds:
 - [[kb/integrations/prometheus-metrics|Prometheus metrics]]
 - [[kb/integrations/api-versioning#The unversioned routes are frozen|Deprecation header on unversioned routes]]
 - [[kb/integrations/webhooks#Host, image and snapin events|Webhook events]]: nine host, image and snapin events
+- [[kb/integrations/webhooks#Data format|Webhook data format]]: version 1 or version 2 field names, for each webhook
 - [[kb/integrations/api-openapi-reference#Changes to the API in FOG 1.9|Changes to the API in FOG 1.9]]: tokens stored as hashes and more, in the OpenAPI reference
 - [[kb/integrations/api-v1#API settings|API settings]]: `FOG_API_REFUSE_LEGACY_AUTH` turns HTTP Basic and the token pair off
 - [[kb/integrations/api-v1#Response headers|Trace ids]]: `traceparent`, `X-Request-Id` and `FOG-Trace-Id`

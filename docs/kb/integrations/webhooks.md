@@ -23,7 +23,7 @@ tags:
 | FOG version | Webhook events |
 |---|---|
 | 1.7.2 | `task.completed`, `task.failed`, `task.canceled` and `webhook.test` |
-| 1.9 (Beta) | Also nine [host, image and snapin events](#host-image-and-snapin-events) |
+| 1.9 (Beta) | Also nine [host, image and snapin events](#host-image-and-snapin-events), and a [data format](#data-format) for each webhook |
 
 A webhook is an HTTP POST that FOG sends to a URL you choose when a task
 ends. Your integration no longer has to poll the task list for the outcome.
@@ -52,8 +52,9 @@ FOG 1.7.2 and later send three task events:
 2. Click **Create Webhook**.
 3. Enter the **URL** and an optional **Name**.
 4. Tick the **Events** to send. If none is ticked, every event is sent.
-5. Click **Create**.
-6. Copy the secret, then click **Done**.
+5. In FOG 1.9 and later, choose the **Data format**. See [Data format](#data-format).
+6. Click **Create**.
+7. Copy the secret, then click **Done**.
 
 > [!warning]
 > The secret is shown once. FOG stores it encrypted and cannot show it
@@ -93,6 +94,43 @@ The body is JSON:
 
 `data` holds ids only. Read the task, the host or the image from the API
 with those ids. A hostless task has `hostID` `null`.
+
+### Data format
+
+> [!note] FOG 1.9 and later
+
+Each webhook has a data format. It selects the field names in the body.
+
+| | API v1 (the default) | API v2 (preview) |
+|---|---|---|
+| Task events | `taskID`, `hostID`, `taskTypeID`, `stateID` | `taskId`, `hostId`, `typeId`, `stateId` |
+| Host, image and snapin events | `hostID`, `imageID`, `snapinID` | `hostId`, `imageId`, `snapinId` |
+| `fields` of a `*.updated` event | The property names of [[kb/integrations/api-v1\|version 1]] | The property names of [[kb/integrations/api-v2\|version 2]] |
+| `webhook.test` | `endpoint` | `webhookId` |
+| Beside `type` | | `"apiVersion": "v2"` |
+
+The same event as in the example above, in the API v2 format:
+
+```json
+{
+  "id": "99d79915-24d7-4d62-b3b6-899954af9020",
+  "type": "task.canceled",
+  "apiVersion": "v2",
+  "occurredAt": "2026-12-12T20:46:17Z",
+  "data": {"taskId": 539, "hostId": 105, "typeId": 4, "stateId": 5}
+}
+```
+
+An update does not change a webhook that you already have: it stays on API v1. The event id, the
+headers, the signature and the retries are the same in both formats.
+
+To change the format, edit the webhook, or send `apiVersion` (`v1` or `v2`) with
+`PATCH /api/v2/webhooks/{id}`. The change applies from the next pass of the `FOGWebhookSender`
+service. A delivery that waits for a retry then uses the new format, so make sure that the receiver
+can read both before you change it.
+
+API v2 is a preview, and its names can change until it is final. The rest of this page uses the API
+v1 names.
 
 ### Every event and its data
 
