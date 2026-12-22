@@ -49,7 +49,12 @@ is not its own. FOG refuses the directory sign-in in these cases:
 - FOG cannot store the name unchanged, because it is too long or holds a
   character such as an emoji.
 
-For the last two, FOG writes the reason to the web server's error log.
+FOG also checks the password against the entry it finds by the **name
+attribute**. If two people share that value, and the search lists the other
+person first, the sign-in is refused. Choose an attribute that is unique, such
+as `sAMAccountName` or `uid`.
+
+For the last two cases in the list, FOG writes the reason to the web server's error log.
 
 ## What FOG stores for a directory user
 
