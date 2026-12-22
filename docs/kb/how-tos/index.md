@@ -29,6 +29,7 @@ More advanced/situational guides:
 - [[post-download-scripts|Post Download Scripts]]
 - [[post-init-scripts|Post-init Scripts]]
 - [[customize-the-fos-init|Customize the FOS init]]
+- [[read-bios-settings|Read the BIOS settings of a computer from FOS]]
 - [[tpm-bitlocker-windows-hello|TPM, BitLocker and Windows Hello after imaging]]
 - [[unify-certificates-across-fog-servers|Unify Certificates Across FOG Servers]]
 - [[lets-encrypt-setup|Set up Let's Encrypt on a FOG server]]
