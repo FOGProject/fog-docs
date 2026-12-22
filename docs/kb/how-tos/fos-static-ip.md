@@ -36,7 +36,7 @@ FOS gets its address from DHCP. On a network with no DHCP server, set the addres
 
 With `staticip=`, FOS sends no DHCP request. It does not go back to DHCP when the address fails, so a typing error shows as an error.
 
-One case still uses DHCPv6. When the storage node address is IPv6, FOS turns on IPv6 for the image mount. It then asks for a DHCPv6 address if the router gives it none.
+One case still uses DHCPv6. When the storage node address is IPv6, FOS turns on IPv6 for the image mount. It then asks DHCPv6 for DNS servers, and for an address if the router gives it none.
 
 ## On the FOS USB stick
 
