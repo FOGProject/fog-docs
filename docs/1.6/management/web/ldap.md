@@ -214,8 +214,8 @@ not affected.
 
 The same rule applies when you change the server itself. The server decides who
 is in each group, so you must hold the permissions of every role that its groups
-map to. If group matching is off, you
-also need the permissions of the role for that case. You can always change the name and the description.
+map to. If group matching is off, you also need the permissions of the role for
+that case. You can always change the name and the description.
 
 ### Grants are re-evaluated on every login
 

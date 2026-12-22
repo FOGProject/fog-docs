@@ -298,9 +298,9 @@ group, that is every role of the user group. A mapping gives the role to other
 people, so the rule in [[roles|Roles & Permissions]] for assigning a role
 applies. It also applies when you rename a mapped group.
 
-The same rule applies when you change the provider itself. The provider decides who
-is in each group, so you must hold the permissions of every role that its groups
-map to. You can always change the name and the description.
+The same rule applies when you change the provider itself. The provider decides
+who is in each group, so you must hold the permissions of every role that its
+groups map to. You can always change the name and the description.
 
 ### Getting the group values right
 
