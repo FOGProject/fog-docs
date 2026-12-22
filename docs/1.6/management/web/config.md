@@ -205,6 +205,8 @@ From FOG 1.9, the page also lists these types:
 | Group | Its hosts, sites and registration profiles, and its bundle, snapin, printer, software, module and power settings |
 | Registration profile | Its groups, and the network scopes set to it |
 | Storage group | Its image, snapin and sync path assignments, and the network scopes and remote servers set to it |
+| Image | Its storage groups, archived generations and integrity records, and the hosts, registration profiles and schedules set to it |
+| Snapin | Its storage groups, its host and group assignments, and the software set to install or remove it |
 
 Set **Object type** to filter the list by type. To restore an item you need
 the create permission of the page that manages it. For example, an OS needs
@@ -232,6 +234,37 @@ the create permission of the page that manages it. For example, an OS needs
 - A restored group comes back in the sites it was in.
 - A storage group that still has storage nodes cannot be deleted, so it never
   reaches this list. Move or delete its nodes first.
+
+### Images and snapins with their files
+
+>[!note] Changed in FOG 1.9
+>When you delete an image or a snapin and select the box that removes its
+>files, FOG no longer removes the files at once. The files stay on the storage
+>nodes while the item is in Recently Deleted. The disk space comes back when
+>you delete the item permanently, or when its copy is older than
+>`FOG_RECYCLEBIN_RETENTION_DAYS`.
+
+- The file delete is queued with the item, and the copy holds it.
+  **FOGFileDeleter** skips a held file delete. The **Queued Path Deletions**
+  tab of the task list shows it as queued.
+- **Restore selected** cancels the queued file delete, so the files stay. The
+  restore notes say so.
+- **Delete permanently**, or the retention sweep, releases the file delete.
+  **FOGFileDeleter** removes the files on its next cycle.
+- If a live image names the same folder, **FOGFileDeleter** does not remove
+  it. This happens when you make a new image with the same path while the old
+  one is in Recently Deleted. The service log names that image.
+- The image archive keeps the archived generations of an image that is in
+  Recently Deleted. A restore brings them back.
+- The delete cancels the tasks and boot PINs of an image, and the tasks and
+  jobs of a snapin. A restore does not bring them back. The restore notes say
+  so.
+- A protected image or snapin cannot be deleted, so it never reaches this
+  list. Remove the protection first.
+- A snapin with no file goes to Recently Deleted with nothing queued.
+- A restored image is set again on each host that was set to it, if nobody set
+  a different image in the meantime. A host outside your sites keeps no
+  image, and the restore notes count it.
 
 - [[1.6/management/web/hosts#Recover a deleted host|Recover a deleted host]]
 - [[management/web/printers#Recover a deleted printer|Recover a deleted printer]]
