@@ -19,7 +19,8 @@ tags:
 
 FOS can list the BIOS settings of many Lenovo Think, Dell and HP business
 computers. It needs no vendor tool and no Windows. The Linux kernel in FOS
-reads the settings from the BIOS.
+reads the settings from the BIOS. Dell computers need the 64-bit kernel, which is the
+default for them.
 
 >[!info] Early testing
 >This is the first part of BIOS management in FOG
