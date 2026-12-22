@@ -55,6 +55,7 @@ or github issues to report the problem and get help.
 - [[set-e-script-stops-at-funcs-sh|A set -e Script Stops When It Sources funcs.sh]] — fixed in the next FOS release, promoted to Latest
 - [[dhcp-engine-switch-keeps-old-engine|Switching the DHCP Engine Leaves the Old Engine Running]] — fixed in FOG 1.7.0
 - [[bios-ipxe-gets-default-ipxe-params-not-found|Legacy BIOS iPXE Client Fails with "params: command not found"]] — fixed in FOG 1.7.0
+- [[snapin-page-500-node-offline|Snapins Page Answers 500 When a Storage Node Is Offline]]
 - [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]] — FOG 1.6 and later
 - [[database-schema-update|Database Schema Updates]] — differs between FOG 1.5 and 1.6
 - [[schema-update-shows-completed-after-an-error|Schema Update Page Shows Completed After an Error]] — fixed in FOG 1.8.0
