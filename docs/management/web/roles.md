@@ -157,6 +157,10 @@ REST API answers `403 Forbidden`:
 
 > You cannot grant a permission you do not hold
 
+Only an administrator can add **Administrator (full access)**. For another user
+the message is `Only an administrator may grant full access.`, and the REST API
+answers `406` (`422` on `/api/v1`).
+
 Nothing is saved. Ask a user with that permission, or with full access, to make
 the change. You can always remove a permission. You can also narrow a role: a
 role that grants every action of an area (`host.*`) can keep only some of
