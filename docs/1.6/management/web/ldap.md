@@ -212,10 +212,9 @@ Options**. FOG refuses the change, and the REST API answers `403 Forbidden`. See
 [[roles|Roles & Permissions]] for the rule. A mapping that is already stored is
 not affected.
 
-The same rule applies when you change the server itself. The server decides who
-is in each group, so you must hold the permissions of every role that its groups
-map to. If group matching is off, you also need the permissions of the role for
-that case. You can always change the name and the description.
+The server itself needs full access (`*`), because it decides who each person is
+and which groups they are in. Without full access, you cannot add a server, and
+you can change only the name and the description of one.
 
 ### Grants are re-evaluated on every login
 
