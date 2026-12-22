@@ -53,6 +53,7 @@ Documentation related to how to use the web management ui.
 - [[registration-profiles|Quick Registration Profiles]] — FOG 1.6 and later
 - [[hardware-models|Hardware Models]] — FOG 1.8 and later
 - [[winpe-media|WinPE Boot Media]] — FOG 1.8 and later
+- [[wim-imaging|WIM Imaging Through WinPE]] — FOG 1.9 and later
 
 **Operations**
 

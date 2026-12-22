@@ -56,6 +56,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   and [[management/web/hardware-models#Bundles|Bundles for a model]]
 - [[management/web/winpe-media#The WinPE submenu (FOG 1.9)|The WinPE submenu]]:
   WinPE media show on the boot menu with no manual entry
+- [[management/web/wim-imaging|WIM Imaging Through WinPE]]: capture and deploy
+  a Windows computer as a WIM file. See also
+  [[management/web/winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]]
+  and [[1.6/management/web/images#Imaging Engine|Imaging Engine]]
 
 ## Security and the API
 

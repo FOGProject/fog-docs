@@ -1,0 +1,137 @@
+---
+title: WIM Imaging Through WinPE
+aliases:
+    - WIM Imaging Through WinPE
+    - WIM Imaging
+    - Windows Imaging File Capture and Deploy
+description: Capture and deploy a Windows computer as a WIM file with WinPE, from the media build to the disk layouts
+context_id: wim-imaging
+tags:
+    - 1_9-changes
+    - management
+    - web-management
+    - windows
+    - images
+    - boot-menu
+---
+
+# WIM Imaging Through WinPE
+
+>[!info] Applies to FOG 1.9 and later
+
+A WIM image holds a Windows volume as one `image.wim` file. WinPE captures and
+deploys it with DISM, so FOS does not run the task. This page shows the steps
+from the media build to the first deploy. It also lists the disk layouts and the
+limits.
+
+An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
+
+## What you need
+
+- A WinPE media with the PowerShell packages. See [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]].
+- A storage node with HTTPS settings. See [[1.6/management/web/storage-node#WIM imaging needs HTTPS|WIM imaging needs HTTPS]].
+- An https web address and a TLS pin for the FOG server.
+- A registered host that boots in UEFI or in BIOS mode. The host is an x86_64 computer.
+
+## Set up WIM imaging
+
+Do these steps once.
+
+1. Build the WinPE media with the steps in [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]].
+2. Upload the files as a WinPE media. Edit the media, check **Use for WIM imaging** and save it. The media must show **Ready**.
+3. Open the storage node. Check **Serve images over HTTPS** and **Accept captures over HTTPS**. Make the FTP path equal the image path. Give the node an IP address and a TLS pin.
+4. Open **Images**, then **New Image**. Set **Imaging Engine** to **WIM (WinPE)**. Enter a name and a path, choose the **Operating System** and save. See [[1.6/management/web/images#Imaging Engine|Imaging Engine]].
+5. Register the host. If the host has more than one disk, set its **Host Primary Disk** to the serial or the WWN of the target disk.
+
+## Capture
+
+1. Boot the source computer into Windows and shut it down with `shutdown /s /t 0`. A restart or a Fast Startup shutdown leaves the volume hibernated.
+2. Disable BitLocker on the source computer before the shutdown.
+3. Assign the WIM image to the host and start a **Capture** task.
+4. Boot the host from the network. WinPE starts, the script runs, and the progress shows in FOG.
+
+The capture writes `image.wim` and `image.json` to the image folder on the
+storage node. The Windows volume needs free space for the capture. The free
+space must be 70 % of the used bytes of the volume.
+
+## Deploy
+
+1. Assign the WIM image to the host.
+2. Start a **Deploy** or a **Deploy - No Snapins** task.
+3. Boot the host from the network.
+
+The deploy erases the target disk. The script checks that the disk is large
+enough before it changes the disk.
+
+### The disk layouts
+
+The script partitions the disk by the firmware of the host.
+
+| Firmware | Partition table | Partitions |
+|---|---|---|
+| UEFI | GPT | EFI system, 260 MiB, FAT32, letter `S:`. MSR, 16 MiB. Windows, NTFS, letter `W:` |
+| BIOS | MBR | System, 100 MiB, NTFS, active, letter `S:`. Windows, NTFS, letter `W:` |
+
+The script also makes a temporary partition at the end of the disk. Its label
+is **FOG staging**, and its letter is `T:`. The deploy downloads `image.wim` to
+this partition. DISM applies the image from it to `W:`. The script then deletes
+the partition and gives its space to Windows. The final disk has no staging
+partition.
+
+The deploy creates no recovery partition.
+
+## Limits
+
+- The task is unicast. A WIM image cannot use multicast.
+- The task types are **Deploy**, **Deploy - No Snapins** and **Capture**.
+- The host is registered. A pending host and a Boot PIN do not work.
+- A WIM image cannot allow remote pull.
+- **Choose the target disk at the client** and **Update firmware first** are not offered.
+- The Host Primary Disk is a serial or a WWN. A Linux name such as `/dev/sda` is refused.
+- Files that exist only in the cloud, such as OneDrive Files On-Demand, stop the capture.
+
+See [[tasks#Tasks for a WIM image|Tasks for a WIM image]].
+
+## Fix a refused task
+
+FOG shows a message when it refuses a WIM task. Each message has an entry.
+
+**FOG refuses to create the task**
+
+| Message | Entry |
+|---|---|
+| `WIM images do not support multicast.` | [[kb/troubleshooting/wim-no-multicast\|WIM images do not support multicast]] |
+| `WIM images support only deploy and capture tasks.` | [[kb/troubleshooting/wim-only-deploy-and-capture\|WIM images support only deploy and capture tasks]] |
+| `A WIM task needs a registered host.` | [[kb/troubleshooting/wim-needs-registered-host\|A WIM task needs a registered host]] |
+| `WIM tasks do not support choosing the target disk at the client; set the Host Primary Disk to a serial or WWN.` | [[kb/troubleshooting/wim-no-disk-choice-at-client\|WIM tasks do not support choosing the target disk]] |
+| `WIM tasks do not support firmware-first deploys.` | [[kb/troubleshooting/wim-no-firmware-first\|WIM tasks do not support firmware-first deploys]] |
+
+**The boot menu refuses the task**
+
+| Message | Entry |
+|---|---|
+| `No complete WinPE media is set to "Use for WIM imaging".` | [[kb/troubleshooting/wim-no-media-flagged\|No WinPE media is set to Use for WIM imaging]] |
+| `WIM imaging needs an https web address with a TLS pin for the FOG server.` | [[kb/troubleshooting/wim-needs-https-web-address\|WIM imaging needs an https web address]] |
+| `WIM imaging needs "Serve images over HTTPS" on the storage node %s.` | [[kb/troubleshooting/wim-node-needs-serve-https\|WIM imaging needs Serve images over HTTPS]] |
+| `WIM capture needs "Accept captures over HTTPS" on the storage node %s.` | [[kb/troubleshooting/wim-node-needs-accept-captures-https\|WIM capture needs Accept captures over HTTPS]] |
+| `WIM capture needs the FTP path of the storage node %s to be its image path.` | [[kb/troubleshooting/wim-node-ftp-path-not-image-path\|WIM capture needs the FTP path to be the image path]] |
+| `WIM imaging needs a TLS pin for the storage node %s.` | [[kb/troubleshooting/wim-node-needs-tls-pin\|WIM imaging needs a TLS pin for the node]] |
+| `WIM deploy needs a verified copy of the image on the storage node %s.` | [[kb/troubleshooting/wim-deploy-no-verified-copy\|WIM deploy needs a verified copy of the image]] |
+| `WIM imaging needs an IP address for the storage node %s.` | [[kb/troubleshooting/wim-node-needs-ip-address\|WIM imaging needs an IP address for the node]] |
+| `WIM imaging found no usable storage node for this task.` | [[kb/troubleshooting/wim-no-usable-storage-node\|WIM imaging found no usable storage node]] |
+
+**The WinPE script stops**
+
+| Message | Entry |
+|---|---|
+| `Found a BitLocker signature on <volume>. Disable BitLocker before capturing an image.` | [[kb/troubleshooting/wim-capture-bitlocker\|WIM capture finds a BitLocker signature]] |
+| `Windows is hibernated or shut down with Fast Startup; shut it down with "shutdown /s /t 0" and capture again.` | [[kb/troubleshooting/wim-capture-hibernated\|WIM capture finds a hibernated Windows]] |
+| `The disk is too small for this image: it has <N> bytes and the image needs <M>. The disk was not changed.` | [[kb/troubleshooting/wim-deploy-disk-too-small\|WIM deploy finds the disk too small]] |
+| `Host Primary Disk names a Linux device (<spec>); set a serial or WWN for a WIM deploy.` | [[kb/troubleshooting/wim-deploy-linux-primary-disk\|WIM deploy refuses a Linux Host Primary Disk]] |
+| `This WinPE media has no PowerShell storage cmdlets; add WinPE-StorageWMI.` | [[kb/troubleshooting/wim-media-no-storage-cmdlets\|WIM task stops, no PowerShell storage cmdlets]] |
+| `<N> files on the Windows volume are only in the cloud ...` | [[kb/troubleshooting/wim-capture-cloud-only-files\|WIM capture finds files that are only in the cloud]] |
+| `The Windows volume has <F> bytes free; the capture needs <N> (70 % of the <U> used bytes).` | [[kb/troubleshooting/wim-capture-not-enough-free-space\|WIM capture needs more free space]] |
+
+When the script fails, it opens a command prompt. The full log is
+`X:\fogwinpe.log`. The script also reports the failure to the server, and the
+text shows in the task log.

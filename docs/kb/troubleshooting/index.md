@@ -121,3 +121,24 @@ or github issues to report the problem and get help.
 - [[import-authfailcount-set-by-server-warning|Host Import Warns "authFailCount is set by the server" on Every Row]] — fixed after FOG 1.8.1.199
 - [[winpe-media-delete-refused|WinPE Media Delete Is Refused — "This WinPE media is used by the iPXE menu entry"]] — FOG 1.8 and later
 - [[winpe-entry-not-in-boot-menu|The WinPE Entry Does Not Show in the Boot Menu]] — FOG 1.8 and later
+- [[wim-no-multicast|WIM Images Do Not Support Multicast]] — FOG 1.9 and later
+- [[wim-only-deploy-and-capture|WIM Images Support Only Deploy and Capture Tasks]] — FOG 1.9 and later
+- [[wim-needs-registered-host|A WIM Task Needs a Registered Host]] — FOG 1.9 and later
+- [[wim-no-disk-choice-at-client|WIM Tasks Do Not Support Choosing the Target Disk at the Client]] — FOG 1.9 and later
+- [[wim-no-firmware-first|WIM Tasks Do Not Support Firmware-First Deploys]] — FOG 1.9 and later
+- [[wim-no-media-flagged|No WinPE Media Is Set to Use for WIM Imaging]] — FOG 1.9 and later
+- [[wim-needs-https-web-address|WIM Imaging Needs an https Web Address With a TLS Pin]] — FOG 1.9 and later
+- [[wim-node-needs-serve-https|WIM Imaging Needs Serve Images Over HTTPS on the Storage Node]] — FOG 1.9 and later
+- [[wim-node-needs-accept-captures-https|WIM Capture Needs Accept Captures Over HTTPS on the Storage Node]] — FOG 1.9 and later
+- [[wim-node-ftp-path-not-image-path|WIM Capture Needs the FTP Path to Be the Image Path]] — FOG 1.9 and later
+- [[wim-node-needs-tls-pin|WIM Imaging Needs a TLS Pin for the Storage Node]] — FOG 1.9 and later
+- [[wim-deploy-no-verified-copy|WIM Deploy Needs a Verified Copy of the Image on the Storage Node]] — FOG 1.9 and later
+- [[wim-node-needs-ip-address|WIM Imaging Needs an IP Address for the Storage Node]] — FOG 1.9 and later
+- [[wim-no-usable-storage-node|WIM Imaging Found No Usable Storage Node]] — FOG 1.9 and later
+- [[wim-capture-bitlocker|WIM Capture Finds a BitLocker Signature]] — FOG 1.9 and later
+- [[wim-capture-hibernated|WIM Capture Finds Windows Hibernated or Shut Down With Fast Startup]] — FOG 1.9 and later
+- [[wim-deploy-disk-too-small|WIM Deploy Finds the Disk Too Small for the Image]] — FOG 1.9 and later
+- [[wim-deploy-linux-primary-disk|WIM Deploy Refuses a Linux Host Primary Disk]] — FOG 1.9 and later
+- [[wim-media-no-storage-cmdlets|WIM Task Stops, the WinPE Media Has No PowerShell Storage Cmdlets]] — FOG 1.9 and later
+- [[wim-capture-cloud-only-files|WIM Capture Finds Files That Are Only in the Cloud]] — FOG 1.9 and later
+- [[wim-capture-not-enough-free-space|WIM Capture Needs More Free Space on the Windows Volume]] — FOG 1.9 and later

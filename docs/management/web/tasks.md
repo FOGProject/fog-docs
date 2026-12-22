@@ -194,6 +194,31 @@ USB disks and card readers count as disks. A computer with one internal disk and
 
 An older FOS ignores `diskselect=multi`. It shows no menu and deploys to the usual disk.
 
+### Tasks for a WIM image
+
+>[!info] Applies to FOG 1.9 and later
+
+An image with the engine **WIM (WinPE)** has its own task limits. See
+[[wim-imaging|WIM Imaging Through WinPE]].
+
+- The task is **Deploy**, **Deploy - No Snapins** or **Capture**. No other task type works.
+- The task is unicast.
+- The host is registered. A pending host, a host-less task, a Boot PIN and a Quick Image deploy do not work.
+- **Choose the target disk at the client** is not offered. Set the **Host Primary Disk** of the host to a disk serial or a WWN. A Linux name such as `/dev/sda` is refused.
+- **Update firmware first** is not offered.
+- A Boot PIN cannot be issued for a WIM image.
+
+FOG refuses a task that breaks a limit. The web UI shows the message. The API
+answers with HTTP 400 and the same message. The messages are:
+
+| Message | Entry |
+|---|---|
+| `WIM images do not support multicast.` | [[kb/troubleshooting/wim-no-multicast\|WIM images do not support multicast]] |
+| `WIM images support only deploy and capture tasks.` | [[kb/troubleshooting/wim-only-deploy-and-capture\|WIM images support only deploy and capture tasks]] |
+| `A WIM task needs a registered host.` | [[kb/troubleshooting/wim-needs-registered-host\|A WIM task needs a registered host]] |
+| `WIM tasks do not support choosing the target disk at the client; set the Host Primary Disk to a serial or WWN.` | [[kb/troubleshooting/wim-no-disk-choice-at-client\|WIM tasks do not support choosing the target disk]] |
+| `WIM tasks do not support firmware-first deploys.` | [[kb/troubleshooting/wim-no-firmware-first\|WIM tasks do not support firmware-first deploys]] |
+
 ### Force a queued task to start
 
 >[!info] Applies to FOG 1.7.0 and later
