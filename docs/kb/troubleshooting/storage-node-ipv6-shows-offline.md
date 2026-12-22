@@ -18,7 +18,7 @@ tags:
 
 ## Symptom
 
-The **IP Address** of a storage node is an IPv6 address. The node answers on the network, but FOG shows it as offline:
+The **Storage Node IP** of a storage node is an IPv6 address. The node answers on the network, but FOG shows it as offline:
 
 - The kernel versions of the node show `is not currently online`.
 - The dashboard shows no disk usage for the node.
@@ -38,4 +38,4 @@ Update the FOG server to a version that has the fix. Type the address of the nod
 
 ## Workaround on earlier versions
 
-Set the **IP Address** of the storage node to its IPv4 address, or to a host name that has an IPv4 address.
+Set the **Storage Node IP** of the storage node to its IPv4 address, or to a host name that has an IPv4 address.
