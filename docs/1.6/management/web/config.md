@@ -341,6 +341,11 @@ A restore of a storage node needs `storagenode.create`.
   enroll again.
 - If the storage group of a master node has another master node now, the node
   comes back as a normal node. The restore notes say so.
+- If deleting the node cleared a Location's storage-node setting, FOG puts the
+  link back when the copy includes the link, the Location is still in your
+  scope, and the setting is still empty. The permission to restore the storage
+  node covers this step. Older copies that lack the link can still restore the
+  node, with the Location setting left empty.
 - The sync state of a storage node is not restored. The restore notes count
   it.
 
@@ -359,8 +364,13 @@ types the same way.
   You do not have to enter it again.
 - A mapping to a role or a user group that no longer exists is not restored.
   The restore notes name the item that is missing.
-- FOG refuses the restore, and changes nothing, when a live plugin item now
-  has the same name. The message does not name that item.
+- FOG stops the restore and keeps the copy when a live plugin record already
+  uses a unique value or combination of values from the copy. For example,
+  this happens when another LDAP group on the same LDAP server has taken the
+  saved group's name. The restore returns HTTP 409. The message identifies
+  the record and fields when FOG can identify the record and it is in your
+  scope. A generic conflict message covers records outside your scope and
+  conflicts detected only by the database.
 - The plugins must be from fog-plugins v1.6.39 or later. An older plugin
   still deletes the item, but its mappings are not kept in the copy.
 
