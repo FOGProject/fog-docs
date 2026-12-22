@@ -53,8 +53,10 @@ FOG also checks the password against the entry it finds by the **name
 attribute**. From `v1.6.43`, FOG refuses the sign-in when a server has more than
 one entry for the name. The error log and the audit entry `ldap.signin.refused`
 say *the directory has more than one entry for the name*, with the server and the
-name. Remove the duplicate value in the directory. Choose an attribute that is
-unique and that people cannot change themselves, such as `sAMAccountName`.
+name. Remove the duplicate value in the directory. A duplicate at one server does
+not stop a person whose account already has an ID from another server that accepts
+them. Choose an attribute that is unique and that people cannot change themselves,
+such as `sAMAccountName`.
 
 ### Sign in with a full name
 
