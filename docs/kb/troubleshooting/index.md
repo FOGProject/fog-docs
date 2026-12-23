@@ -36,6 +36,7 @@ or github issues to report the problem and get help.
 - [[storage-node-certificate-managed-outside-fog|Storage Node Re-Install Says Its Web Certificate Is Managed Outside FOG]] — fixed on dev-branch
 - [[ipxe-password-with-plus|iPXE Menu Refuses a Password That Contains "+"]]
 - [[replication-refused|Replication Refused — Not Syncing Snapin or Image]]
+- [[storage-node-master-does-not-replicate|Storage Node Master Does Not Replicate]] — FOG 1.8.0, fixed in later releases
 - [[replication-files-not-confirmed|Replication Log Says Files Are Not Yet Confirmed]] — FOG 1.6 and later
 - [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.7.0
 - [[deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]] — FOG 1.7.0 and later
