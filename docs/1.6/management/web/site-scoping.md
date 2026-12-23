@@ -205,7 +205,7 @@ Three effects are easy to notice:
   `A multicast session outside your sites`.
 
 >[!info] Fixed on dev-branch
->This is on `dev-branch` from build BUILD
+>This is on `dev-branch` from build 1.8.1.793
 >([fogproject#3414](https://github.com/FOGProject/fogproject/issues/3414)).
 >It is in `stable` with the next release.
 
