@@ -7,6 +7,7 @@ description: FOG REST API version 1 and the unversioned routes - authentication,
 context_id: api-v1
 tags:
     - 1_7-changes
+    - 1_9-changes
     - in-progress
     - kb
     - updating-content
@@ -653,8 +654,8 @@ A successful task call returns an empty string (`""`).
 
 >[!info] Applies to FOG 1.9 and later
 
-To deploy an archived generation of the host's image, send `generation` with a
-Deploy task:
+To deploy an archived generation of an image, send `generation` with a Deploy or
+Multi-Cast task:
 
 ```json
 {"taskTypeID": 1, "generation": 3}
@@ -662,13 +663,45 @@ Deploy task:
 
 - `generation` is a JSON integer, 0 or more. A string such as `"3"` answers
   `400`.
-- It works only for a unicast deploy to one host (`/fog/host/<id>/task`). A
-  group, a multicast or a capture answers `400`.
+- It works for a unicast deploy to one host (`/fog/host/<id>/task`), and for a
+  Multi-Cast task of a host or a group (`/fog/group/<id>/task`). A unicast task
+  of a group, or a capture, answers `400`.
 - Leave it out to deploy the current image.
 
-In version 2, send it to `POST /hosts/{id}/tasks`. There, a string or a group
-answers `422`. See
+A group must also name the image that owns the generation, in `imageID`:
+
+```json
+{"taskTypeID": 8, "generation": 3, "imageID": 1}
+```
+
+A multicast needs a capture manifest for the generation. It always starts a new
+session. See
+[[1.6/management/web/multicast#Multicast an archived generation|Multicast an archived generation]].
+
+| Answer | Cause |
+|---|---|
+| `400` | FOG refuses the request. For example, the generation has no capture manifest, or a group names no image. |
+| `403`, `404` | The host, the group or the image is out of your scope, or you lack the permission. |
+| `500` | A server fault. |
+| `503` | Another session is being created. FOG created nothing. Send the request again after the time in the `Retry-After` header. |
+
+In version 2, send it to `POST /hosts/{id}/tasks` or `POST /groups/{id}/tasks`.
+A group names the image in `imageId`. There, a string answers `422`. See
 [[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]].
+
+#### Join a multicast session by name
+
+>[!info] Applies to FOG 1.9 and later
+
+A Multi-Cast task of a host with `"sessionjoin": true` joins the session that
+`taskName` names. The session must send the image of the host. An archived
+session and a current session follow
+[[1.6/management/web/multicast#Which session a name joins|one order]]. If no
+session matches, a new session starts. The task is refused when no current
+session matches and an archived session of another image has the name. A group
+task that names an archived session of an image that it deploys answers `400`.
+
+To be sure of the generation, send `generation` and not the session name.
 
 >[!info] Multi-Cast for a group in more than one storage group
 >Applies to FOG 1.7 and later. A Multi-Cast task for a group (`/fog/group/<id>/task`)

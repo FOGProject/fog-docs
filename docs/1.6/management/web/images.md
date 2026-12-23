@@ -6,6 +6,7 @@ description: index page for images
 context_id: images
 tags:
     - 1_7-changes
+    - 1_9-changes
     - in-progress
     - management
     - web-management
@@ -688,6 +689,9 @@ Under **Require Verified**:
   verified copy is in place. It does not hold a place in the node's queue
   while it waits.
 - A capture is never checked.
+- An archived multicast is not checked against the current copy (FOG 1.9 and
+  later). FOG checks each rebuilt file against the capture manifest of the
+  generation before the transfer. If a file does not match, nothing is sent.
 - The Capone plugin offers an image only from a node with a verified copy. An
   image with no verified copy in its storage group is left out of the Capone
   image list. This needs the Capone plugin from the fog-plugins release that
@@ -1021,15 +1025,19 @@ them. For that one, the deploy uses the present settings of the image.
 - **Two or more hosts:** select them on the Hosts list and use **Queue Task**.
   **Image generation** shows only when all the selected hosts have the same
   image. If FOG refuses one host, it names that host and starts no task.
+- **Multicast:** pick the generation on a host, a group or a named session. See
+  [[1.6/management/web/multicast#Multicast an archived generation|Multicast an archived generation]].
 - **The API:** send `generation` when you start the task. See
   [[kb/integrations/api-v1#Deploy an archived generation|the API page]].
 
 **Current** is the default, and it deploys the image as before. The list shows
 only the generations in the state Archived.
 
-An archived generation works only for a deploy that starts now, to one host per
-task. You cannot pick one for a multicast, a capture or a scheduled task. FOG
-refuses a generation whose imaging engine is not Partclone.
+An archived generation works only for a task that starts now. A unicast task
+takes one host. You cannot pick a generation for a capture or a scheduled task.
+FOG refuses a generation whose imaging engine is not Partclone.
+
+The rest of this section describes a unicast deploy.
 
 **The first boot can wait.** The storage node rebuilds the files of the
 generation before the host can read them. Until they are ready, the boot menu
