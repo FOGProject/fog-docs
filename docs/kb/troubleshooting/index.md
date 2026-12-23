@@ -164,3 +164,4 @@ or github issues to report the problem and get help.
 - [[wim-capture-cloud-only-files|WIM Capture Finds Files That Are Only in the Cloud]] — FOG 1.9 and later
 - [[wim-capture-not-enough-free-space|WIM Capture Needs More Free Space on the Windows Volume]] — FOG 1.9 and later
 - [[list-keeps-old-row-count|A List Keeps the Old Row Count]] — fixed on dev-branch
+- [[menu-item-sends-no-platform|A Custom Menu Item Sends No Computer Fields or Platform]] — fixed on dev-branch
