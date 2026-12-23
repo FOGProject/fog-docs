@@ -689,6 +689,9 @@ Under **Require Verified**:
   verified copy is in place. It does not hold a place in the node's queue
   while it waits.
 - A capture is never checked.
+- An archived multicast is not checked against the current copy (FOG 1.9 and
+  later). FOG checks each rebuilt file against the capture manifest of the
+  generation before the transfer. If a file does not match, nothing is sent.
 - The Capone plugin offers an image only from a node with a verified copy. An
   image with no verified copy in its storage group is left out of the Capone
   image list. This needs the Capone plugin from the fog-plugins release that
