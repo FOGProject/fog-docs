@@ -377,6 +377,58 @@ The same narrowed export is on the API:
 `GET /api/v1/host/export?group=<name>` and `GET /api/v1/group/export?group=<name>`.
 An unknown group name answers 404.
 
+## Export hosts and groups to another server
+
+>[!info] Applies to FOG 1.9 and later
+
+The API of a FOG server can list the hosts and groups that belong to it, for
+another server to read. This is the first step of a later feature. FOG has no
+page yet that reads the list and applies it.
+
+The export only reads. It uses API version 2:
+
+| Path | What it lists |
+|---|---|
+| `GET /fog/api/v2/remote-export/hosts` | ID and name of each host |
+| `GET /fog/api/v2/remote-export/groups` | ID and name of each group |
+| `GET /fog/api/v2/remote-export/mac-address-associations` | The MAC addresses of those hosts |
+| `GET /fog/api/v2/remote-export/inventories` | The hardware inventory of those hosts |
+
+- Send the API token of the source as a bearer token. The token gets nothing
+  more than its user can read on the normal lists, site limits included.
+- Each answer has `serverId`, a random ID of the source server. It names the
+  server. It is not a password.
+- Follow `links.next` until it is empty to read every page.
+- `collectedAt` of an inventory is the time of the last hardware report. It is
+  empty when FOG does not know it.
+- Passwords, tokens and host settings are not in the export. Pending hosts are
+  not in it.
+
+### Export origin
+
+A server exports only its own records. Open a host or a group to see its
+**Export origin**:
+
+| Export origin | Exported | Meaning |
+|---|---|---|
+| **This server** | Yes | Made on this server, or confirmed by a user. |
+| **Another server** | No | **Pull group** made it from another server. You cannot change this. |
+| **Unknown** | No | A CSV or JSON import made it, or FOG cannot tell where it came from. |
+
+After the update to this version, FOG reads the audit log to find what
+**Pull group** made. If the audit log is not complete, the other hosts and groups
+show **Unknown**.
+
+To export the unknown records:
+
+1. Open the **Hosts** or the **Groups** list.
+2. Select the records that this server owns.
+3. Click **These belong to this server**.
+
+You need `host.edit` or `group.edit`, and the records must be in your sites. If
+the selection has a record of another server, FOG refuses it and changes
+nothing.
+
 ## Pull the firmware cache
 
 >[!info] Applies to FOG 1.9 and later

@@ -92,6 +92,7 @@ Start at [[kb/integrations/api|the API page]]. FOG 1.9 (Beta) adds:
 
 - [[kb/integrations/api-v2|API version 2 (preview)]]: a second version of the REST API, beside version 1
 - [[kb/integrations/api-v1-to-v2|Move from API version 1 to version 2]]
+- [[management/web/remote-fog-servers#Export hosts and groups to another server|Remote FOG export]]: read the hosts and groups that a server owns
 - [[kb/integrations/prometheus-metrics|Prometheus metrics]]
 - [[kb/integrations/api-versioning#The unversioned routes are frozen|Deprecation header on unversioned routes]]
 - [[kb/integrations/webhooks#Host, image and snapin events|Webhook events]]: nine host, image and snapin events
