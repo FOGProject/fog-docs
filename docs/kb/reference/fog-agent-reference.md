@@ -53,7 +53,7 @@ from the server on each poll.
 
 | Platform | State directory | Log |
 |---|---|---|
-| Windows | `%ProgramData%\FOG\agent`, ACL cut to SYSTEM and Administrators | `C:\ProgramData\FOG\fog-agent.log`, rolled to `.log.1` at 1 MB; start, stop and fatal errors also in the Application event log, source `fog-agent` |
+| Windows | `%ProgramFiles%\FOG\agent`, SYSTEM and Administrators only. Up to v0.1.51: `%ProgramData%\FOG\agent` | `C:\Program Files\FOG\fog-agent.log` (up to v0.1.51: `C:\ProgramData\FOG\fog-agent.log`), rolled to `.log.1` at 1 MB; start, stop and fatal errors also in the Application event log, source `fog-agent` |
 | Linux | `/var/lib/fog-agent`, root only | Standard error, so the journal of whatever unit runs it |
 | macOS | `/Library/Application Support/fog-agent` | Standard error |
 
