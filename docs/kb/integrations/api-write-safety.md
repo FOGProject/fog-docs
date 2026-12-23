@@ -83,6 +83,11 @@ ETag: "3f1c0a9b6d2e47f8a1b5c0d9e8f7a6b5"
 Send the tag in `If-Match` on a `PUT /{class}/{id}` or a `DELETE /{class}/{id}`.
 The change happens only if the tag still matches.
 
+In [[kb/integrations/api-v2|version 2]] (FOG 1.9), `DELETE /boot-pins/{id}` and
+`DELETE /agent-tokens/{id}` take no `If-Match`. No route gives the `ETag` of a
+boot PIN or an agent token. The server answers 422
+`request.if_match_refused` and deletes nothing.
+
 ```
 $ curl -si -X PUT -H "Authorization: Bearer $TOKEN" \
     -H 'If-Match: "3f1c0a9b6d2e47f8a1b5c0d9e8f7a6b5"' \
