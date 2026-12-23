@@ -43,7 +43,7 @@ waiting computers, about 30 seconds later, starts them.
 
 ## Fixed in
 
-FOG <build> and later releases. A deploy that waits for the window takes no
+FOG 1.8.1.606 and later releases. A deploy that waits for the window takes no
 place in the line. When the window opens, it is in line again with its own start
 time. A deploy that already ran its firmware step does not wait for the window
 again.
