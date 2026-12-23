@@ -5,6 +5,7 @@ aliases:
     - API ETag
     - API Idempotency-Key
     - API Rate Limits
+    - 1.6/kb/integrations/api-write-safety
 description: ETag and If-Match, Idempotency-Key and rate limits of the FOG REST API, with the settings and the exemptions
 context_id: api-write-safety
 tags:
@@ -17,7 +18,14 @@ tags:
 # API write safety
 
 > [!note]
-> This page applies to FOG 1.6 and later.
+> This page applies to FOG 1.7.1 and later.
+
+## What your FOG version has
+
+| FOG version | Write safety features |
+|---|---|
+| 1.7.1 | ETags, `Idempotency-Key` on create and task create, and rate limits |
+| 1.9 (Beta) | `Idempotency-Key` on more `POST` routes |
 
 Three features make a write to the FOG REST API safe. Each one protects
 against a different failure.
@@ -33,8 +41,8 @@ The rate limits are on by default, and the defaults are above what a script or
 an integration sends.
 
 All of this works on the unversioned routes and on `/api/v1`. See
-[[1.6/kb/integrations/api-versioning|API Versioning]]. Every error is a problem
-document. See [[1.6/kb/integrations/api-problems|API Errors (Problem Documents)]].
+[[kb/integrations/api-versioning|API Versioning]]. Every error is a problem
+document. See [[kb/integrations/api-problems|API Errors (Problem Documents)]].
 
 ## ETag, If-None-Match and If-Match
 
@@ -88,7 +96,7 @@ ETag: "9a8b7c6d5e4f30211e0d9c8b7a695847"
 The answer carries the new `ETag`. Keep it for the next change.
 
 If another client changed the object first, the server answers 412 with the code
-[[1.6/kb/integrations/api-problems|`request.precondition_failed`]].
+[[kb/integrations/api-problems|`request.precondition_failed`]].
 The answer carries the current `ETag`. Nothing changed. Read the object again,
 apply your change to the new state, and send it with the new tag.
 
@@ -113,7 +121,7 @@ Rules:
   writes, so two requests with the same tag cannot both succeed. One gets 200
   and the other gets 412.
 - If the lock is held for more than 5 seconds, the server answers 503 with the
-  code [[1.6/kb/integrations/api-problems|`server.busy`]] and
+  code [[kb/integrations/api-problems|`server.busy`]] and
   `Retry-After: 1`. Send the request again.
 
 ## Idempotency-Key
@@ -121,6 +129,12 @@ Rules:
 A `POST /{class}` (create) and a `POST /{class}/{id}/task` (create a task) accept
 an `Idempotency-Key` header. Use a new random value for each operation, for
 example a UUID.
+
+From FOG 1.9, these `POST` routes read it too: join, import, create with file,
+snapin file upload, plugin install, image restore and verify, lease import,
+webhook test and redeliver, enrollment decision, seat removal, saved filters,
+user preferences and the settings cache routes. A route that answers a secret
+never reads it. A plugin route does not read it.
 
 ```
 $ curl -si -X POST -H "Authorization: Bearer $TOKEN" \
@@ -140,9 +154,9 @@ body. The replay carries `Idempotent-Replayed: true`. Nothing is created twice.
 |---|---|
 | The key is new. | The request runs. |
 | The same key, the same request, the first one is done. | The stored answer, with `Idempotent-Replayed: true`. |
-| The same key, the first request is still running. | 409 [[1.6/kb/integrations/api-problems\|`idempotency.in_progress`]] with `Retry-After: 1`. Send it again. |
-| The same key, another method, path or body. | 422 [[1.6/kb/integrations/api-problems\|`idempotency.key_reused`]]. |
-| The key is empty, longer than 255 characters, or not printable ASCII. | 400 [[1.6/kb/integrations/api-problems\|`idempotency.key_invalid`]]. |
+| The same key, the first request is still running. | 409 [[kb/integrations/api-problems\|`idempotency.in_progress`]] with `Retry-After: 1`. Send it again. |
+| The same key, another method, path or body. | 422 [[kb/integrations/api-problems\|`idempotency.key_reused`]]. |
+| The key is empty, longer than 255 characters, or not printable ASCII. | 400 [[kb/integrations/api-problems\|`idempotency.key_invalid`]]. |
 | The first request failed with a 5xx. | The server forgets the key. A retry runs again. |
 
 A 4xx answer is stored too, so a retry of a refused request gets the same
@@ -152,7 +166,7 @@ refusal.
 - The server keeps a key for 24 hours.
 - A request with no `Idempotency-Key` header runs as it always did.
 - If the server cannot read or write its key store, a request that carries a key
-  answers 503 [[1.6/kb/integrations/api-problems|`server.unavailable`]].
+  answers 503 [[kb/integrations/api-problems|`server.unavailable`]].
   It does not run the request without protection.
 
 ## Rate limits
@@ -162,9 +176,9 @@ and `Retry-After`, the number of seconds to wait.
 
 | Limit | Counts | Default | Code |
 |---|---|---|---|
-| Per caller | Each request of a signed-in API token, or of a user who signs in with basic auth or the fog-api-token and fog-user-token headers. | 1200 each minute | [[1.6/kb/integrations/api-problems\|`rate_limit.exceeded`]] |
-| Per IP, no sign-in | Each request to a route that needs no sign-in, such as `system/status`. | 300 each minute | [[1.6/kb/integrations/api-problems\|`rate_limit.exceeded`]] |
-| Failed sign-ins per IP and credential | Each request that presents a credential and gets a 401: a bad token, a bad password. The count is for one IP address and one presented credential or user name, and a password counts for the user name. A request with no credential at all also gets a 401, but it is not counted. An `Authorization: Bearer` header with no token after it counts as no credential. | 20 each 300 seconds | [[1.6/kb/integrations/api-problems\|`rate_limit.auth_failures`]] |
+| Per caller | Each request of a signed-in API token, or of a user who signs in with basic auth or the fog-api-token and fog-user-token headers. | 1200 each minute | [[kb/integrations/api-problems\|`rate_limit.exceeded`]] |
+| Per IP, no sign-in | Each request to a route that needs no sign-in, such as `system/status`. | 300 each minute | [[kb/integrations/api-problems\|`rate_limit.exceeded`]] |
+| Failed sign-ins per IP and credential | Each request that presents a credential and gets a 401: a bad token, a bad password. The count is for one IP address and one presented credential or user name, and a password counts for the user name. A request with no credential at all also gets a 401, but it is not counted. An `Authorization: Bearer` header with no token after it counts as no credential. | 20 each 300 seconds | [[kb/integrations/api-problems\|`rate_limit.auth_failures`]] |
 
 The IP address is the address that connects to the server. The server never
 reads `X-Forwarded-For`, because a client can write it.

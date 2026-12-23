@@ -1,10 +1,10 @@
 ---
-title: API
+title: API Version 1
 aliases:
-    - API
-    - Fog API
-description: Information about the FOG api general usage
-context_id: api
+    - API Version 1
+    - 1.6/kb/integrations/api
+description: FOG REST API version 1 and the unversioned routes - authentication, tokens, HTTPS, settings, headers and examples
+context_id: api-v1
 tags:
     - 1_7-changes
     - in-progress
@@ -13,10 +13,32 @@ tags:
 ---
 
 
-# API
+# API version 1
 
-In here you'll find some practical API examples. But first, let's explain how
-to authenticate.
+This page covers version 1 of the FOG REST API. It has two spellings:
+
+| Spelling | Example |
+|---|---|
+| Version 1 | `https://fog.example.com/fog/api/v1/host` |
+| Unversioned | `https://fog.example.com/fog/host` |
+
+Use `/api/v1` for a new integration. Its errors and data types differ from the
+unversioned routes. See [[kb/integrations/api-versioning|API Versioning]]. Many
+examples on this page use the unversioned spelling.
+
+## What your FOG version has
+
+| FOG version | What the API adds |
+|---|---|
+| 1.6.0 to 1.7.0 | Unversioned routes. Bearer API tokens, the token pair and HTTP Basic. Paging, `?expand` and the OpenAPI document |
+| 1.7.1 | `/api/v1`, problem documents, request ids, ETags, `Idempotency-Key` and rate limits |
+| 1.7.2 | Token scopes and expiry, OAuth 2.0, `PATCH`, webhooks, sorting and cursor paging, and HTTPS for Bearer tokens on `/api/v1` |
+| 1.8 | HTTPS for every credential and session on `/api/v1` |
+| 1.9 (Beta) | Tokens stored as hashes, a `Deprecation` header on unversioned routes, HTTP Basic and the token pair, trace ids, metrics and the version 2 preview |
+
+FOG 1.5 has its own page: [[1.5/kb/integrations/api|API (1.5)]].
+
+The rest of this page starts with authentication.
 
 > [!tip] Looking for the full endpoint list?
 > On FOG 1.6 and newer the server describes its own API. **API Documentation** in
@@ -30,9 +52,9 @@ to authenticate.
 > for *how* to call the API; the generated document is where to look up *what* is
 > callable.
 >
-> Two pages explain the contract itself: [[1.6/kb/integrations/api-versioning|API Versioning]]
+> Two pages explain the contract itself: [[kb/integrations/api-versioning|API Versioning]]
 > (the `/api/v1` prefix and how FOG announces a deprecation) and
-> [[1.6/kb/integrations/api-problems|API Errors]] (the error body and its codes).
+> [[kb/integrations/api-problems|API Errors]] (the error body and its codes).
 
 ## Basics
 
@@ -43,7 +65,7 @@ web UI (FOG Configuration → FOG Settings
 ## Authentication
 
 There are three ways to authenticate. Pick one &mdash; you do not combine them.
-A fourth way, [[1.6/kb/integrations/api#OAuth 2.0 client credentials|OAuth 2.0 client credentials]], trades a client ID and a secret for a Bearer token.
+A fourth way, [[kb/integrations/api-v1#OAuth 2.0 client credentials|OAuth 2.0 client credentials]], trades a client ID and a secret for a Bearer token.
 
 | Method | What you send | Also needs `fog-api-token`? |
 | --- | --- | --- |
@@ -69,7 +91,7 @@ From FOG 1.7.2, `/fog/api/v1/` refuses a credential sent over plain HTTP:
 | --- | --- |
 | `POST /fog/api/v1/oauth/token` | `400` with `"error": "invalid_request"`, always |
 | Any other `/fog/api/v1/` route with `Authorization: Bearer` | `403` with the problem code `auth.tls_required` |
-| From FOG 1.8: any other `/fog/api/v1/` route with HTTP Basic, or with the `fog-api-token` or `fog-user-token` header | `403` with the problem code `auth.tls_required` |
+| From FOG 1.8: any other `/fog/api/v1/` route with HTTP Basic, with the `fog-api-token` or `fog-user-token` header, or with a session cookie | `403` with the problem code `auth.tls_required` |
 
 FOG refuses the request before it reads the credential. The refusal writes no
 audit row and does not count as a failed sign-in. FOG counts a header as sent,
@@ -95,9 +117,8 @@ From FOG 1.8, this also applies to:
 Match the refusal on the code `auth.tls_required`, not on its text. FOG 1.8
 changed the title to "An API credential needs HTTPS".
 
-Not covered: a browser session on its own still works over plain HTTP on
-`/fog/api/v1/`. Before FOG 1.8, HTTP Basic and the `fog-api-token` headers also
-still worked over plain HTTP.
+In FOG 1.7.2, only a Bearer token needs HTTPS. A browser session, HTTP Basic
+and the `fog-api-token` headers still work over plain HTTP on `/fog/api/v1/`.
 
 **Behind a reverse proxy.** When a proxy ends TLS and talks plain HTTP to
 FOG, every request looks like plain HTTP. List the proxy's address in
@@ -123,7 +144,7 @@ standard `Authorization` header. Nothing else is required:
 
 ```bash
 curl -H 'Authorization: Bearer fog_1a2b3c...' \
-     -X GET http://fogserver/fog/host
+     -X GET https://fog.example.com/fog/host
 ```
 
 API tokens are a separate credential from the **User API Token** described under
@@ -248,8 +269,9 @@ you, do not hold."
 >[!info] Availability
 >API tokens are available from FOG 1.6.0. On older servers, and on 1.5.x, use
 >the token pair below — see the [[1.5/kb/integrations/api|1.5 version]] of
->this page. Both older methods keep working on 1.6 and are not deprecated —
->nothing you have already built needs to change.
+>this page. Both older methods still work. FOG 1.9 (Beta) deprecates them: it
+>answers them with a `Deprecation` header, and an administrator can refuse
+>them. Use an API token for anything new.
 >
 >**If you tried Bearer authentication on an early 1.6.0 beta:** briefly, the
 >**User API Token** was accepted as a Bearer value. It no longer is — a
@@ -310,7 +332,7 @@ with `403 Forbidden` before the username and password are ever looked at:
 ```bash
 curl -H 'fog-api-token: yourapitoken' \
      -u 'youruser:yourpassword' \
-     -X GET http://fogserver/fog/host
+     -X GET https://fog.example.com/fog/host
 ```
 
 The account signs in exactly as it would in the web UI, so its roles apply the
@@ -347,7 +369,7 @@ FOG shows the secret once.
 #### Request a token
 
 Send a `POST` to `{webroot}/api/v1/oauth/token`. For a default install, this is
-`http://fogserver/fog/api/v1/oauth/token`.
+`https://fog.example.com/fog/api/v1/oauth/token`.
 
 | Part | Value |
 |---|---|
@@ -369,7 +391,7 @@ token gets only those permissions. They must be inside the client's scopes.
 FOG also drops a scope that the bound user no longer holds.
 
 ```bash
-curl -X POST http://fogserver/fog/api/v1/oauth/token \
+curl -X POST https://fog.example.com/fog/api/v1/oauth/token \
      -u 'EXAMPLE_CLIENT_ID:EXAMPLE_CLIENT_SECRET' \
      -d 'grant_type=client_credentials' \
      -d 'scope=host.view'
@@ -378,7 +400,7 @@ curl -X POST http://fogserver/fog/api/v1/oauth/token \
 The same request with the credentials in the body:
 
 ```bash
-curl -X POST http://fogserver/fog/api/v1/oauth/token \
+curl -X POST https://fog.example.com/fog/api/v1/oauth/token \
      -d 'grant_type=client_credentials' \
      -d 'client_id=EXAMPLE_CLIENT_ID' \
      -d 'client_secret=EXAMPLE_CLIENT_SECRET'
@@ -438,7 +460,8 @@ The other errors use the normal problem document:
 
 | Status | When |
 |---|---|
-| `404 Not Found` | The API is off (`FOG_API_ENABLED`), or you used the unversioned URL `/fog/oauth/token`. The route exists on `/api/v1` only. |
+| `308 Permanent Redirect` | The API is off (`FOG_API_ENABLED`). The answer points to the web interface. |
+| `404 Not Found` | You used the unversioned URL `/fog/oauth/token`. The route exists on `/api/v1` only. |
 | `405 Method Not Allowed` | The method is not `POST`. |
 | `429 Too Many Requests` | Too many failed sign-ins from one address or for one client ID. Even the correct secret is refused until the window ends. |
 | `429 Too Many Requests` with `Retry-After` | The client holds 100 live tokens. Retry after the time in the header. |
@@ -486,8 +509,8 @@ While many different tools can be used to make API calls, `curl` is one of the
 most basic ones if you are on Linux and want to give it a try:
 
 ```bash
-curl -H 'Authorization: Bearer yourusertoken' \
-     -X GET http://fogserver/fog/system/info
+curl -H "Authorization: Bearer $FOG_TOKEN" \
+     -X GET https://fog.example.com/fog/host
 ```
 
 The same call using the token pair:
@@ -495,7 +518,7 @@ The same call using the token pair:
 ```bash
 curl -H 'fog-api-token: yourapitoken' \
      -H 'fog-user-token: yourusertoken' \
-     -X GET http://fogserver/fog/system/info
+     -X GET https://fog.example.com/fog/host
 ```
 
 ## Routes and Methods
@@ -531,9 +554,9 @@ pass the following parameters:
 | `path` | The path to the image. |
 | `imageTypeID` | How the image is stored (see the table below). |
 | `osID` | The operating system ID for the image. |
+| `imagePartitionTypeID` | Which partitions the image holds. `1` is Everything. |
 
-Any other Image field (for example `description`, `imagePartitionTypeID`,
-`format`, or `compress`) may also be included in the body.
+Any other Image field (for example `description`, `format`, or `compress`) may also be included in the body.
 
 **Image types** &mdash; the value to pass as `imageTypeID`:
 
@@ -625,6 +648,27 @@ A successful task call returns an empty string (`""`).
 >To follow a task, read `GET /fog/api/v1/task/<id>`. Read `state.name` and
 >`percent`. `pct` is a zero-padded string, for example `"0000000042"`.
 >The unversioned call keeps the empty string.
+
+#### Deploy an archived generation
+
+>[!info] Applies to FOG 1.9 and later
+
+To deploy an archived generation of the host's image, send `generation` with a
+Deploy task:
+
+```json
+{"taskTypeID": 1, "generation": 3}
+```
+
+- `generation` is a JSON integer, 0 or more. A string such as `"3"` answers
+  `400`.
+- It works only for a unicast deploy to one host (`/fog/host/<id>/task`). A
+  group, a multicast or a capture answers `400`.
+- Leave it out to deploy the current image.
+
+In version 2, send it to `POST /hosts/{id}/tasks`. There, a string or a group
+answers `422`. See
+[[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]].
 
 >[!info] Multi-Cast for a group in more than one storage group
 >Applies to FOG 1.7 and later. A Multi-Cast task for a group (`/fog/group/<id>/task`)
@@ -822,6 +866,72 @@ An error answers with a JSON body of the form `{"error": "<message>"}`.
 
 An unrouted path answered `501 Not Implemented` in earlier 1.6 builds. It now
 answers `404`, or `405` for a wrong verb.
+
+## API settings
+
+Set these in **FOG Configuration → FOG Settings → API System**.
+`FOG_WEBHOOK_RETENTION_DAYS` is in **Logging Settings**.
+
+| Setting | Default | From FOG | Effect |
+|---|---|---|---|
+| `FOG_API_ENABLED` | `1` | 1.5 | `0` turns the API off. Version 1 and the unversioned routes answer 308 to the web interface. Version 2 answers 503 |
+| `FOG_API_TOKEN` | generated at install | 1.5 | The global token of the token pair. From FOG 1.9, FOG stores only its hash |
+| `FOG_API_ETAG_KEY` | generated at first use | 1.7.1 | The key of the [[kb/integrations/api-write-safety\|ETags]]. Do not edit it |
+| `FOG_API_RATE_LIMIT_ENABLED` | `1` | 1.7.1 | The switch for all [[kb/integrations/api-write-safety#Rate limits\|rate limits]] |
+| `FOG_API_RATE_LIMIT_PER_MINUTE` | `1200` | 1.7.1 | Requests each minute for one token or user. `0` turns the limit off |
+| `FOG_API_RATE_LIMIT_ANON_PER_MINUTE` | `300` | 1.7.1 | Requests each minute for one IP address on a route with no sign-in. `0` turns the limit off |
+| `FOG_API_AUTH_FAIL_LIMIT` | `20` | 1.7.1 | Failed sign-ins in one window before FOG answers 429. `0` turns the limit off |
+| `FOG_API_AUTH_FAIL_WINDOW` | `300` | 1.7.1 | The seconds in that window |
+| `FOG_API_ALLOW_HTTP` | `0` | 1.7.2 | `1` accepts credentials over plain HTTP. It never applies to `oauth/token`. See [HTTPS](#https) |
+| `FOG_API_TRUSTED_PROXIES` | empty | 1.7.2 | Reverse proxies whose `X-Forwarded-Proto` header FOG believes |
+| `FOG_API_TOKEN_MAX_DAYS` | `0` | 1.7.2 | The longest life of a new API token, in days. `0` means no limit |
+| `FOG_OAUTH_TOKEN_TTL` | `3600` | 1.7.2 | The life of an OAuth access token, in seconds. From 60 to 86400 |
+| `FOG_API_REFUSE_LEGACY_AUTH` | `0` | 1.9 (Beta) | `1` refuses HTTP Basic and the token pair with 401 `auth.legacy_refused`, on every prefix |
+| `FOG_WEBHOOK_RETENTION_DAYS` | `90` | 1.7.2 | Days to keep webhook events and delivery attempts. `0` keeps everything |
+| `FOG_WEBHOOK_ALLOW_SELF` | `0` | 1.7.2 | `1` allows a [[kb/integrations/webhooks#Which URLs are refused\|webhook URL]] that points at this server |
+| `FOG_WEBHOOK_ALLOW_PRIVATE` | `1` | 1.7.2 | `0` refuses webhook URLs on private network addresses |
+
+## HTTP headers
+
+These are the headers the REST API reads or sends. The fog-agent channel has its
+own headers, and they are not listed here.
+
+### Request headers
+
+| Header | From FOG | Effect |
+|---|---|---|
+| `Authorization` | 1.5 | HTTP Basic. From 1.6.0 also a [Bearer token](#bearer-token-recommended) |
+| `fog-api-token`, `fog-user-token` | 1.5 | The [token pair](#token-pair) |
+| `Accept` | 1.7.1 | `application/problem+json` asks for that media type on an error. The metrics route also reads it |
+| `Content-Encoding: gzip` | 1.6.0 | A compressed body. Only the saved filter routes read it and, from 1.9, the `PATCH` of an image generation |
+| `If-Match` | 1.7.1 | Change an object only if its `ETag` still matches |
+| `If-None-Match` | 1.7.1 | Answer 304 when the object did not change |
+| `Idempotency-Key` | 1.7.1 | Run a `POST` one time, even when you retry it |
+| `traceparent`, `X-Request-Id` | 1.9 (Beta) | Your own trace id |
+| `X-Forwarded-Proto` | 1.7.2 | Believed only from an address in `FOG_API_TRUSTED_PROXIES` |
+| `X-CSRF-Token` | 1.6.0 | Required on a write that uses a browser session |
+
+### Response headers
+
+| Header | From FOG | Meaning |
+|---|---|---|
+| `FOG-Request-Id` | 1.7.1 | The id of this request. Search the server log for it |
+| `FOG-Trace-Id` | 1.9 (Beta) | Your trace id, sent back |
+| `X-Request-Id` | 1.9 (Beta) | Sent back when your trace id came in `X-Request-Id` |
+| `FOG-API-Stability` | 1.9 (Beta) | `preview` on every [[kb/integrations/api-v2\|version 2]] answer |
+| `ETag` | 1.7.1 | The version of the object |
+| `Idempotent-Replayed` | 1.7.1 | `true` when the answer is a stored one |
+| `Retry-After` | 1.7.1 | The seconds to wait before you send the request again |
+| `RateLimit`, `RateLimit-Policy` | 1.7.1 | What is left of your rate limit |
+| `Deprecation` | 1.7.1 | When FOG deprecated what you used |
+| `Sunset` | 1.7.1 | The removal date of a deprecated item. FOG sends none today |
+| `Link` | 1.6.0 | Pagination links. From 1.7.1 also `rel="deprecation"`, and from 1.9 `rel="successor-version"` |
+| `Location` | 1.7.2 | The new object, after a create on `/api/v1` or version 2 |
+| `Allow` | 1.6.0 | The methods that work, on a 405 |
+| `WWW-Authenticate` | 1.7.2 | What credential to send. From 1.8 it can name a missing scope |
+| `Cache-Control: no-store`, `Pragma: no-cache` | 1.7.2 | On OAuth, metrics and other answers that must not be stored |
+| `Vary: Accept` | 1.9 (Beta) | On metrics |
+| `X-FOG-Truncated` | 1.7.0 | `1` when an export stopped at its row limit |
 
 ## Null in list responses
 

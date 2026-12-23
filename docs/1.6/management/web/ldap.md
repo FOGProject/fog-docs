@@ -50,11 +50,83 @@ is not its own. FOG refuses the directory sign-in in these cases:
   character such as an emoji.
 
 FOG also checks the password against the entry it finds by the **name
-attribute**. If two people share that value, and the search lists the other
-person first, the sign-in is refused. Choose an attribute that is unique, such
-as `sAMAccountName` or `uid`.
+attribute**. From `v1.6.43`, FOG refuses the sign-in when a server has more than
+one entry for the name. The error log and the audit entry `ldap.signin.refused`
+say *the directory has more than one entry for the name*, with the server and the
+name. Remove the duplicate value in the directory. A duplicate at one server does
+not stop a person whose account already has an ID from another server that accepts
+them. Choose an attribute that is unique and that people cannot change themselves,
+such as `sAMAccountName`.
+
+### Sign in with a full name
+
+To let people sign in with a name such as `kim@company.com`, set the **name
+attribute** to `userPrincipalName` or `mail`. From `v1.6.43`, this works with
+group matching on and off. For `mail`, enter a bind account too. With
+`sAMAccountName`, people type the short name.
 
 For the last two cases in the list, FOG writes the reason to the web server's error log.
+
+### One account belongs to one person
+
+>[!info] Applies to the LDAP plugin from `v1.6.43`
+
+A username can move to another person. So FOG also keeps the ID that the directory
+gives to each entry, and signs a person in by that ID. FOG stores the ID at the
+next sign-in. You do not have to do anything.
+
+- When somebody's username changes in the directory, the person keeps the FOG
+  account.
+- When a username goes to a new person, FOG refuses the new person. Delete the old
+  FOG account, and the new person gets a new one.
+
+| Server | The ID that FOG reads |
+| --- | --- |
+| Active Directory | `objectGUID` |
+| 389 Directory Server, FreeIPA | `nsUniqueId` |
+| eDirectory | `GUID` |
+| Every other server | `entryUUID` |
+
+A user cannot change these attributes. If no server gives an ID, FOG uses the
+username, as before. A server that is down then does not stop a person who has a
+FOG account already. So FOG cannot see that the other server has a different person
+with that username. To avoid this, use a directory that gives an ID.
+
+>[!warning] Check your LDAP servers before you update
+>At the first sign-in after the update, FOG asks every other LDAP server for the
+>username. If a server is down, or its bind password is wrong, FOG refuses the
+>sign-in, because that server can know another person with that username. So one
+>old server entry that no longer works stops every directory user. Repair it or
+>delete it before you update. Keep a FOG administrator with a local password.
+>
+>A second domain controller of the same domain that is down does not stop the
+>sign-in, if FOG can tell that the two belong together. For this, use the same
+>search base for both, and enter the host name in FOG, not the IP address.
+
+FOG refuses the first sign-in when another LDAP server has a different person with
+the same username. It does not guess. Rename one of the two in its directory, or
+narrow the search base of one server so that it does not find that person. When
+both servers accept the same password, FOG signs the person in and uses both.
+
+A server without a bind account can refuse the search. Then FOG cannot check it,
+accepts the sign-in, and writes a line to the error log.
+
+#### See and remove directory links
+
+Open the user, then **Plugins → Directory Links**. The list shows each directory
+entry that can sign in to the account. A user with full access (`*`) can remove a
+link. Then the next person who signs in with that username gets the account.
+Remove a link only when the username still belongs to the owner of the account.
+
+Remove the link in these cases:
+
+- the person's directory account was deleted and made again, so it has a new ID;
+- the LDAP server entry in FOG now points to another directory. For many people,
+  delete the server entry in FOG and add it again. This also removes its group
+  mappings.
+
+The error log and the audit entry `ldap.signin.refused` say why FOG refused a
+sign-in, and name the servers and the FOG account.
 
 ## What FOG stores for a directory user
 
@@ -221,6 +293,38 @@ access.
 >targets — which is all those two settings are still for. Nobody's
 >access changes as a result of the conversion.
 
+### The group name must match exactly
+
+*LDAP plugin v1.6.44 and later.*
+
+A mapping gives its rights only to the members of the group that has that
+exact name. FOG accepts three forms. Capital letters do not matter.
+
+| You type | It matches |
+|---|---|
+| `fog-admins` | The group with that name |
+| `cn=fog-admins` | The group whose DN starts with that part |
+| `cn=fog-admins,ou=groups,dc=corp,dc=example` | Only the group with this full DN |
+
+A mapping for `fog-admins` does not match `not-fog-admins`, `fog-admins-old`,
+or a group in a container named `fog-admins`.
+
+Use the full DN when two groups in different containers have the same name. If
+you move the group in the directory, change the mapping too.
+
+The **Grants** tab warns you about a mapping that is only a part of a DN, such
+as `dc=corp` or `ou=groups`. Such a mapping matches no group. Replace it with
+the name of the group.
+
+### Server templates
+
+*LDAP plugin v1.6.44 and later.*
+
+A template on the server form fills in the three attribute fields for your type
+of directory. **OpenLDAP**, **Generic LDAP** and **FreeIPA** use `cn` for the
+group name, and **Microsoft AD** uses `name`. A template changes only the form.
+A server that you saved before keeps its values.
+
 ### Who can map a role
 
 You can map a directory group only to a role whose permissions you all hold. For
@@ -239,6 +343,25 @@ you can change only the name and the description of one.
 The roles and user groups above are recomputed from the directory each
 time the user signs in. Remove someone from a mapped group in your
 directory and their next FOG login drops whatever that group granted.
+
+FOG refuses the sign-in of a person who is in no mapped group. From LDAP plugin
+v1.6.44 on, FOG then also ends what the directory gave before:
+
+- It removes the roles and user groups that came from the directory.
+- It turns off API access for the account, and disables its API tokens and
+  OAuth clients.
+- It deletes the remembered sign-ins of the account.
+
+When the person is back in a mapped group, the next sign-in gives the roles
+back. The API tokens and OAuth clients stay disabled until an administrator
+enables them.
+
+FOG ends rights only when the directory gives a clear answer. It removes nothing
+when a server does not answer, when the password is wrong, or when none of the
+mapped names is a group on the server. So if you delete the last mapping, or
+type a wrong name, people cannot sign in, but they keep their stored rights and
+tokens. To end those, change the account itself. FOG never removes the rights of
+the last administrator.
 
 Anything an administrator attached to that user **by hand** is left
 alone. That carve-out is deliberate: without it the sync would silently
@@ -366,7 +489,8 @@ cost nothing here, and revoking a token is immediate.
 ## Multiple LDAP servers
 
 If more than one LDAP server is configured, FOG tries them **all** and
-combines the result. Every role and user group earned on every server is
+combines the result. There is no order. See
+[[#One account belongs to one person]] for a username that two servers know. Every role and user group earned on every server is
 granted, the same way multiple group mappings on one server combine.
 
 A server where the account does not exist contributes nothing and never
@@ -419,7 +543,7 @@ login history shows the session with the source `kerberos`.
 
 | Setting | What it does |
 |---|---|
-| **Kerberos sign-in** | This server answers Kerberos sign-ins. It needs a bind DN and bind password, because FOG does not have the user's password to search the directory with. |
+| **Kerberos sign-in** | This server answers Kerberos sign-ins. It needs at least one realm, a bind DN and a bind password, also when you save the server through the API or an import. The bind account is needed because FOG does not have the user's password to search the directory with. |
 | **Kerberos realms** | The realms this server answers for, comma-separated, for example `CORP.EXAMPLE.COM`. FOG stores them in capital letters and compares them without regard to case. |
 
 The global setting `FOG_PLUGIN_LDAP_KERBEROS_REDIRECT` (FOG Configuration,
@@ -505,6 +629,16 @@ complete", so the page does not tell a visitor about your setup.
 
 ## Upgrade notes
 
+- **After the FOG update, open the Plugins page.** If the LDAP plugin shows
+  **Update available**, select it and click **Update selected**. This adds the
+  table for the directory ID of each person. Until then, FOG finds directory
+  people by username only.
+- **Check your group mappings before you update to LDAP plugin v1.6.44.**
+  Earlier versions also accepted a mapped name that was only a part of the
+  group's DN. Someone who had access only that way cannot sign in after the
+  update until you map the real name of their group. Also check the roles of
+  your directory accounts: a person who never signs in again keeps the role
+  that is stored.
 - **Existing directory accounts are not given a role by the upgrade.**
   The plugin assigns their role at login, so there is nothing useful for
   a one-time migration to say about them, and copying their old account

@@ -70,7 +70,10 @@ copy of the image, when that group is not the primary group. The image's info
 card shows the same group as **Newest copy**. This happens after a host at a site captures the image
 to its site's master node. That group sends the image to the primary group's
 master. When the primary group holds the same copy, the badge goes away, and
-the primary group sends the image to the other groups as before. See
+the primary group sends the image to the other groups as before. FOG makes this
+change only after the **FOGImageVerify** service has verified the copy on the
+master of both groups. While that service is off on one of them, the badge
+stays. See
 [[management/web/network#Where a capture goes|Where a capture goes]].
 
 While the badge shows, the primary group stays the default for deploys. The
@@ -288,6 +291,18 @@ has two choices.
 When you choose **WIM (WinPE)**, the add form hides these fields, because they
 do not apply: **Image Type**, **Image Partition**, **Image Manager**,
 **Compression** and **Allow remote pull**.
+
+It shows **WIM Compression** instead. This field sets how much WinPE compresses
+the image at the next capture:
+
+| Choice | Effect |
+|---|---|
+| **None** | No compression. The file is the largest. |
+| **Fast (XPRESS)** | Less compression, and a faster capture than **Maximum**. |
+| **Maximum (LZX)** | The default. The smallest file and the slowest capture. |
+
+You can change it later on the edit page. The image that you have keeps its
+compression until you capture it again.
 
 A WIM image has these limits:
 
@@ -530,7 +545,7 @@ Those PINs still work at the boot menu.
 Go to **Imaging → Boot → Boot PINs**. Select the PINs. Click **Revoke
 selected**, then confirm. See
 [[1.6/management/web/config#Boot PINs|Boot PINs]]. You can also revoke with the
-API. See [[1.6/kb/integrations/api#Boot PINs|Boot PINs in the API page]].
+API. See [[kb/integrations/api-v1#Boot PINs|Boot PINs in the API page]].
 
 ## Integrity verification
 
@@ -631,6 +646,7 @@ An image captured before this feature has no manifest. Its nodes stay at
 administrator clicks **Verify Image**.
 
 Click **Verify Image** only when you trust the copy on the master node of the
+storage group that holds the newest copy. Without a newer capture, that is the
 primary storage group. The click records that copy as the baseline. The
 baseline is not proof that the original capture was good. It only lets FOG
 find a later change. If you do not trust the copy, capture the image again.
@@ -841,7 +857,8 @@ When a capture replaces an image, the old generation moves to a pending
 folder on the storage node. FOGImageVerify turns each pending generation into
 an archive. The archive holds the chunks of the generation once, in a chunk
 store that all generations and images of the node share. This step only builds
-the archive. It does not restore an old generation.
+the archive. To use an old generation, restore it on the
+[[#Generations tab]] or [[#Deploy an archived generation|deploy it]].
 
 #### What must be on
 
@@ -989,6 +1006,50 @@ IMAGEARCHIVEGENERATIONS under FOG Configuration." The note is a link to the
 `IMAGEARCHIVEGENERATIONS` setting. Generations that FOG already kept still
 show in the list. If the list does not load, the tab shows "Unable to load
 the generations of this image."
+
+#### Deploy an archived generation
+
+>[!info] Applies to FOG 1.9 and later
+
+You can deploy an old generation to a host and keep the current image as it is.
+The deploy uses the image settings that FOG recorded with that generation.
+A generation marked "(settings not recorded)" was archived before FOG recorded
+them. For that one, the deploy uses the present settings of the image.
+
+- **One host:** open the host, start a **Deploy** task, and pick the generation
+  in **Image generation**.
+- **Two or more hosts:** select them on the Hosts list and use **Queue Task**.
+  **Image generation** shows only when all the selected hosts have the same
+  image. If FOG refuses one host, it names that host and starts no task.
+- **The API:** send `generation` when you start the task. See
+  [[kb/integrations/api-v1#Deploy an archived generation|the API page]].
+
+**Current** is the default, and it deploys the image as before. The list shows
+only the generations in the state Archived.
+
+An archived generation works only for a deploy that starts now, to one host per
+task. You cannot pick one for a multicast, a capture or a scheduled task. FOG
+refuses a generation whose imaging engine is not Partclone.
+
+**The first boot can wait.** The storage node rebuilds the files of the
+generation before the host can read them. Until they are ready, the boot menu
+shows "Preparing archived generation {generation}" and tries again. FOG removes
+the rebuilt files after the task ends.
+
+**One storage node holds each archived generation**, and the host images from
+that node. If the node is disabled or has no client slots, FOG refuses the
+deploy. A host at another site reads the image across the link between the
+sites.
+
+| Message | Cause and fix |
+|---|---|
+| `No eligible storage node has the archived generation` | No storage node of the image holds the generation. Pick another generation. |
+| `The storage node with the archived generation is disabled or has no client slots` | Turn on the storage node, or set its **Max Clients** above 0. |
+| `Archived deployment source is unavailable` | The files of the generation could not be prepared or read. Read `fogimageverify.log` on the storage node. |
+| `The archived generation does not support native unicast deployment` | The generation is not a Partclone image. |
+| `Image is not compatible with this host: image is {architecture}, host is {architecture}` | FOG checks the architecture that it recorded with the generation, not the one of the present image. Pick a generation that was captured from the architecture of the host. |
+| `Choosing the target disk at the client does not support a multiple-disk image` | The generation was captured as a multiple-disk image. Clear the target disk option, or pick another generation. |
+| `The host no longer uses the selected image` | The image of the host changed after you opened the page. Open the host again and pick the generation. |
 
 ### Audit events
 

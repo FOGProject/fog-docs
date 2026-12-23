@@ -213,10 +213,10 @@ group. See [[#Getting the group values right]].
 >only readable through the Admin SDK, which is a separate API call FOG
 >does not make. Nothing in the plugin can map a Google group to a role.
 >
->Use Google for **authentication only**: leave **Create Users On First
->Login** off, create each FOG account yourself, and assign its role by
->hand. If you turn provisioning on, every account it creates will have
->no role and see nothing until somebody assigns one.
+>Use Google for **authentication only**. Turn on **Create Users On First
+>Login**, let each person sign in once, and then assign the role by hand.
+>Until you do, the new account has no role and sees nothing. To keep people
+>outside your organization out, set the Google consent screen to **Internal**.
 
 >[!note] `preferred_username` is empty on Google
 >Set the Username Claim to `email`, or every sign-in fails to resolve an
@@ -254,13 +254,14 @@ the CSV export.
 
 ## Who is allowed in
 
-**By default, an account has to exist in FOG already.** Somebody your
-provider is perfectly happy to authenticate, who has no FOG account, is
-refused. Holding an account at your identity provider is not the same
-thing as being allowed into FOG.
+**By default, only people who signed in through this provider before can sign
+in.** Holding an account at your identity provider is not the same thing as being
+allowed into FOG. A FOG account that an administrator makes by hand does not let
+somebody in through the provider. See
+[[#When a FOG account with that name exists already]].
 
-If you want FOG to create the account instead, tick **Create Users On
-First Login** on the provider. It ships off.
+To let new people in, tick **Create Users On First Login** on the provider. FOG
+then makes an account for each person at the first sign-in. It ships off.
 
 >[!warning] Provisioning applies to everyone the provider will authenticate
 >With it on, anybody who can sign in at your provider gets a FOG account
@@ -272,48 +273,55 @@ First Login** on the provider. It ships off.
 
 ## When a FOG account with that name exists already
 
->[!info] Applies to the OIDC plugin from `v1.6.42`
+>[!info] Applies to the OIDC plugin from `v1.6.43`
+>Version `v1.6.42` asked for the FOG password, or for an administrator's
+>approval, and then joined the two accounts. From `v1.6.43` FOG does not join
+>accounts. Everybody who signs in through a provider today keeps their account.
 
-The provider says who somebody is at the provider. It does not prove that the
-FOG account with the same name is theirs. So the first time, FOG asks for proof
-before it links the two. An account that is linked already signs in as before,
-with no question.
+Each FOG account has one owner: FOG itself, an LDAP directory, or one identity at
+a provider. The provider says who somebody is at the provider. It does not prove
+that the FOG account with the same name is theirs. So FOG refuses a new identity
+whose username is taken, and changes nothing. The person sees *This username
+cannot sign in here yet. Ask your FOG administrator.* The web server's error log
+and the audit entry `oidc.signin.refused` give the reason.
 
-**With the FOG password.** After the provider's sign-in, FOG shows **Confirm
-your FOG account**. Enter the FOG password of that account and click **Link and
-sign in**. FOG asks only once. The page waits ten minutes; then start again.
-The account keeps its FOG password.
+### Move a person from a local or LDAP account to the provider
 
-**Without the FOG password.** The sign-in leaves a request, and a FOG user with
-full access (`*`) decides on it:
-
-1. Open the user, then **Plugins → Identity Provider Links**.
-2. Check the provider and the **Provider Subject** under **Sign-in Link
-   Requests**. Approve only when you know that the person owns the account.
-3. Click **Approve**, read the dialog, and confirm. Or click **Dismiss**.
-4. Ask the person to sign in with the provider again.
-
-An approval changes the account, because nobody proved that they know its
-password:
-
-- a local account signs in only with the provider from then on. Its FOG
-  password is replaced;
-- an account that LDAP owns keeps its LDAP sign-in;
-- its remembered sign-ins, API tokens and OAuth clients are removed;
-- its roles, groups and sites stay the same.
-
-To give the account a FOG password again, tick **Return To Local Login** on its
-**General** tab. Then set a new password.
-
->[!note] When FOG refuses the approval
->If somebody signed in to the account with its FOG password before, the account
->has an owner who knows it. Set a new password on the account and give it to the
->person. They sign in with the provider again and enter that password.
+1. Write down the roles, user groups and sites of the old account.
+2. Rename the old account, or delete it.
+3. Make sure that **Create Users On First Login** is on.
+4. Ask the person to sign in with the provider. FOG makes a new account.
+5. Give the new account its roles, user groups and sites. A group mapping does
+   this for you.
 
 ### See and unlink identities
 
-**Linked Identities**, on the same tab, lists every identity that can sign in to
-the account. Click **Unlink** to remove one. A session that is open stays open.
+Open the user, then **Plugins → Identity Provider Links**. **Linked Identities**
+lists every identity that can sign in to the account. Click **Unlink** to remove
+one. A session that is open stays open.
+
+An unlinked identity does not come back by itself. FOG refuses its next sign-in
+while a FOG account has its username. To give the account a FOG password again,
+tick **Return To Local Login** on its **General** tab, and then set a new
+password.
+
+### When you delete a provider
+
+>[!warning] The identities go with the provider
+>When you delete a provider, or uninstall the plugin, FOG also removes the
+>identities of its people. The accounts stay, but nobody can sign in to them
+>through a new provider entry. To stop sign-ins for a while, disable the provider
+>instead.
+
+If it happened already, do one of these:
+
+- In FOG 1.9 and later, restore the provider from
+  [[1.6/management/web/config#Recently Deleted|Recently Deleted]].
+- Tick **Return To Local Login** on the account and set a new password.
+- Delete the account. The next sign-in makes a new one, if **Create Users On First
+  Login** is on.
+- Link the identity to the account again through the REST API class
+  `oidcidentity`. This needs full access (`*`).
 
 ## What a provider user gets
 
@@ -534,12 +542,10 @@ no administrator could sign in to FOG afterward. The message says to make sure
 that another administrator can sign in first.
 
 >[!note] Only some accounts are locked to the provider
->An account an administrator made keeps its local password when its owner
->links it with that password — it is the way back in. An account that was
->linked by an approval signs in only through the provider. See
->[[#When a FOG account with that name exists already]]. An account FOG *provisioned* has no local password to keep
->(it is created with a random token nobody has ever seen), so it can
->only be reached through the provider.
+>An account that an administrator made keeps its local password — it is the way
+>back in. An account that FOG made at a first sign-in has no usable local
+>password (it gets a random token that nobody has ever seen), so its owner
+>can only sign in through the provider.
 
 An API token is a second, weaker way in — token authentication never
 touches a password or a provider — but it reaches the API and not the
@@ -573,12 +579,11 @@ administrator made keeps whatever API setting it already had.
 
 | What you see | Usually means |
 |---|---|
-| *No FOG account exists for `name`* | The account has not been created, and **Create Users On First Login** is off. Either create it, or turn provisioning on. |
+| *This username cannot sign in here yet. Ask your FOG administrator.* | Either the username belongs to a FOG account already, or **Create Users On First Login** is off. The error log and the audit entry `oidc.signin.refused` say which. See [[#When a FOG account with that name exists already]]. |
 | *The provider returned a configuration for a different issuer* | The **Issuer** field does not match what the discovery document says. Copy it from the provider exactly, with a trailing slash only if the provider shows one. On plugins before `v1.6.32`, a provider whose issuer ends in a slash (Authentik) always fails. See [[oidc-issuer-trailing-slash\|OIDC Sign-in Fails — Configuration for a Different Issuer]]. |
 | *The ID token was issued to someone else* | Wrong **Client ID**, or the redirect URI registered at the provider belongs to a different application. |
 | *This identity is linked to a different FOG account* | The recorded subject and the username claim disagree. Somebody's username was probably reassigned; unlink the stale identity on the user's **Identity Provider Links** tab. |
-| *The sign-in took too long; please start again* | More than ten minutes between clicking the button and coming back, or before you entered the FOG password. |
-| *Confirm your FOG account* appears | A FOG account with that name exists and is not linked yet. See [[#When a FOG account with that name exists already]]. |
+| *The sign-in took too long; please start again* | More than ten minutes between clicking the button and coming back. |
 | *The FOG account changed during the sign-in; please start again* | The account was renamed, deleted or created while the sign-in was in progress. |
 | *The identity provider sent a username that FOG cannot store* | The name is too long, or holds a character such as an emoji. Choose another username claim. |
 | *Unknown identity provider*, on a provider that is configured and enabled | The provider row failed validation, or the sign-in URL arrived without its `?provider=` parameter. Both were fixed during 1.6 development; update the server and the bundled plugins. |

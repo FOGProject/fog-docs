@@ -120,9 +120,9 @@ The installer, in order:
    installed.
 2. Puts `fog-agent.exe` in `%ProgramFiles%\FOG`.
 3. Runs `fog-agent setup` as SYSTEM. This writes the server URL and CA
-   bundle into the state directory `%ProgramData%\FOG\agent`, restricts that
-   directory to SYSTEM and Administrators before the host's private key is
-   generated, and makes the first enrollment request.
+   bundle into the state directory `%ProgramFiles%\FOG\agent`, which only
+   SYSTEM and Administrators can open, and makes the first enrollment
+   request.
 4. Registers the service for automatic start and starts it.
 
 A server that does not answer at install time is not an install failure.
@@ -134,11 +134,29 @@ unwritable state directory does fail the install, and the reason is in the
 Running a newer MSI over an older one replaces the binary in place and
 leaves the state directory alone. The host keeps its key and certificate
 and does not re-enroll, and the properties are optional on an upgrade.
+If the upgrade fails, Windows Installer puts the old version back. Before
+v0.1.52 a failed upgrade could leave the machine with no agent.
 
 Uninstalling through Apps & Features, or with `msiexec /x`, removes the
 service and the binary. It deliberately leaves the state directory, so a
 reinstall picks up the same identity without another approval. Delete
-`%ProgramData%\FOG\agent` by hand if you want the machine to enroll fresh.
+`%ProgramFiles%\FOG\agent` by hand if you want the machine to enroll fresh.
+
+#### The state directory moved in v0.1.52
+
+Up to v0.1.51 the state directory was `%ProgramData%\FOG\agent`, and the
+log was beside it. The first start of v0.1.52 or later copies the state to
+`%ProgramFiles%\FOG\agent`. The host keeps its identity, and you do nothing.
+The old directory is deleted at the first check-in that is 15 minutes or
+more after the copy. The old log stays where it is.
+
+- The agent does not use an old directory that an account other than SYSTEM
+  or Administrators owns or can change. See [[fog-agent-troubleshooting#the-agent-does-not-start-after-the-update-to-v0152|The agent does not start after the update to v0.1.52]].
+- The server cannot set a Windows host back to a version before v0.1.52.
+- Snapins run from `C:\Windows\FOGAgentCache`. `[FOG_SNAPIN_PATH]` points
+  there, and the path has no space in it.
+- A script or a monitoring tool that reads the old log path needs the new
+  one.
 
 ### Hand install
 
@@ -161,8 +179,8 @@ event log source, and start. It does not remove the legacy client.
 | What | Where |
 |---|---|
 | Binary | `%ProgramFiles%\FOG\fog-agent.exe` |
-| State: key, certificate, server URL, CA bundle | `%ProgramData%\FOG\agent`, readable by SYSTEM and Administrators only |
-| Log | `C:\ProgramData\FOG\fog-agent.log`, rolled to `fog-agent.log.1` past 1 MB. Readable by any user, and it never contains a key, certificate or token, so it is safe to post on the forums |
+| State: key, certificate, server URL, CA bundle | `%ProgramFiles%\FOG\agent`, readable by SYSTEM and Administrators only. Up to v0.1.51: `%ProgramData%\FOG\agent` |
+| Log | `C:\Program Files\FOG\fog-agent.log` (up to v0.1.51: `C:\ProgramData\FOG\fog-agent.log`), rolled to `fog-agent.log.1` past 1 MB. Readable by any user, and it never contains a key, certificate or token, so it is safe to post on the forums |
 | Event log | Application log, source `fog-agent`: start, stop and fatal errors |
 | Installer log | Wherever you pointed `/l*v` |
 
@@ -422,7 +440,9 @@ approval](#enrollment-and-approval) describes.
 One exception: firmware with no UUID or serial of its own (all blank, or
 one placeholder on every unit). The agent cannot tell those machines
 apart. On such hardware, stop the service and delete `key.pem` and
-`cert.pem` from `%ProgramData%\FOG\agent` immediately before capture.
+`cert.pem` from `%ProgramFiles%\FOG\agent` immediately before capture. If
+`%ProgramData%\FOG\agent` is still there from an older version, delete it
+too.
 
 ### Sysprep
 

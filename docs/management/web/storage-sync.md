@@ -218,6 +218,22 @@ target. This includes hidden files. This is new in FOG 1.7.0.
 FOG never deletes a symlink, a `.key` file, or a `.srvprivate` file on the
 target.
 
+FOG also deletes nothing on the target when it cannot trust the source folder
+(1.8.1.566 and later):
+
+- The source folder holds no file, for example because a disk is not mounted.
+  The log says `the folder on this node holds no file; the files on <node> stay
+  as they are`.
+- A part of the source folder cannot be read. The log says `a part of the
+  folder on this node could not be read; no file that exists only on <node> is
+  deleted in this pass`. The files that FOG can read are still copied.
+
+To empty the folder on every node, delete the files on each node.
+
+FOG cannot see that a disk is missing when only a subfolder is its mount point
+and the source folder has other files. The subfolder then looks empty, and an
+item that removes files deletes them on the target.
+
 ### Snapins
 
 > [!important]
@@ -300,7 +316,9 @@ group.
 An image copy works as it did before:
 
 - Group to group goes only to the groups associated with the image.
-- A file that exists only on the target is deleted.
+- A file that exists only on the target is deleted. FOG deletes none when the
+  source folder holds no file, or when a part of it cannot be read
+  (1.8.1.566 and later).
 - The replicator checks each image path before the copy. See
   [[replication-refused|Replication Refused]].
 
@@ -350,6 +368,11 @@ the whole file.
   overwrite every good replica. The log says `the copy on this node failed
   verification; it is not replicated until it verifies`. Fix or capture the
   master copy again, then click **Verify Image**.
+- The service does not replace a copy that Image Verify has verified with one
+  that it has not (1.8.1.566 and later). The log says `the copy on <target>
+  is verified and the copy on <source> is not; nothing is sent to <target>
+  until Image Verify has checked the copy on <source>`. Make sure that the
+  **FOGImageVerify** service runs on the source node.
 - If the target node has no current checksum yet, the file is **not yet
   confirmed**. The service does not copy the file again, and it does not call
   the file equal. The item is not `All files synced for this item`. The log

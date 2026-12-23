@@ -158,7 +158,7 @@ a CSV or JSON type from the browser. Any other file stops with
 >[!info] Applies to FOG 1.7 and later.
 
 A script can export and import through the REST API, with the same rules as
-the pages. [[1.6/kb/integrations/api#authentication|API authentication]]
+the pages. [[kb/integrations/api-v1#authentication|API authentication]]
 explains how to send a token.
 
 | Route | Needs | Does |
@@ -338,8 +338,8 @@ only **unescaped** delimiters split the cell. Labels (`groups`, `printers`,
 | Class | Labels | Resolves against |
 |-------|--------|------------------|
 | Host | `groups`, `snapins`, `printers`, `modules`, `location`¹, `site`² | Group, Snapin, Printer, Module, Location, Site — by name |
-| Image | `storagegroups` | Storage Group — by name |
-| Snapin | `storagegroups` | Storage Group — by name |
+| Image | `storagegroups` | Storage Group — by name. The first one is the primary (FOG 1.8.1 and later) |
+| Snapin | `storagegroups` | Storage Group — by name. The first one is the primary (FOG 1.8.1 and later) |
 | Group | `hosts`, `site`³ | Host — by name (the group's members); Site — by name |
 | Printer | `hosts` | Host — by name (hosts the printer is assigned to) |
 | User, Module, Storage Group, Storage Node | *(none)* | — |

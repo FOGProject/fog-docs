@@ -416,7 +416,7 @@ FOG writes these audit entries. None of them holds the PIN.
 ### API
 
 Request and revoke a PIN with the API. See
-[[1.6/kb/integrations/api#Boot PINs|Boot PINs in the API page]].
+[[kb/integrations/api-v1#Boot PINs|Boot PINs in the API page]].
 
 ## Watching a session
 

@@ -50,6 +50,7 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 | Open the page, read the lists, run Test | `remoteserver.view` |
 | Add a server | `remoteserver.create` |
 | Edit a server, confirm a pin, save a token, pull, unlink | `remoteserver.edit` |
+| Pull the firmware cache (FOG 1.9 and later) | `remoteserver.edit` |
 | Delete a server | `remoteserver.delete` |
 | Pick an image | `remoteserver.edit` and `image.create` |
 | Pull a host group | `remoteserver.edit`, `group.create` and `host.create` |
@@ -375,6 +376,42 @@ The same narrowed export is on the API:
 `GET /api/v1/host/export?group=<name>` and `GET /api/v1/group/export?group=<name>`.
 An unknown group name answers 404.
 
+## Pull the firmware cache
+
+>[!info] Applies to FOG 1.9 and later
+>Both servers need FOG 1.9 or later.
+
+**Pull firmware cache** copies the firmware files of the other server to this
+one: the LVFS metadata, its signature, and every CAB file in its cache. Use it
+to prepare a server that has no internet access. See
+[[management/web/tasks#Firmware on a server with no internet|Firmware on a server with no internet]]
+for all the steps.
+
+The button is on the card of each server that is on, has a confirmed pin and
+has a saved token. You need the `remoteserver.edit` permission. The token needs
+`imagetransfer.pull`, so the token that pulls images also works here.
+
+The pull runs while you wait. When it ends, FOG shows
+**Firmware cache pulled (12 CAB files from the source).**
+
+- FOG checks the size and the SHA-256 of each file before it uses any of them.
+  If one file fails, the cache of this server does not change.
+- CAB files that only this server has stay in its cache.
+- If this server has newer metadata than the source, it keeps its own.
+- FOG leaves out a local CAB file that the web server cannot read, and writes a
+  line to its log.
+- Approvals and hardware model policies are not copied. Each server decides
+  what its hosts can install.
+- Each pull downloads every file again, and the previous copy stays for a
+  while. Keep about twice the size of the cache free on the disk.
+
+| Message | What to do |
+|---|---|
+| **The source has no exportable firmware cache.** | The source has no LVFS metadata yet, or it is older than FOG 1.9. Run a Firmware Update task on the source. |
+| **The remote firmware source changed its TLS key.** | Confirm the pin again. See [[management/web/remote-fog-servers#Confirm the pin|Confirm the pin]]. |
+| **There is not enough space to stage the firmware cache.** | Free some disk space on this server. |
+| **The firmware cache is busy or unavailable.** | Another pull is running. Wait for it to end, then try again. |
+
 ## Approve FOG Agent enrollment from another server
 
 >[!info] Applies to FOG 1.9 and later
@@ -605,6 +642,11 @@ server as local images.
   error. FOG changes no image. It tries again at the next pass.
 - A changed pin, a 401 or a 403 shows on the server card and on each linked
   image. These need an action from you.
+- A 401 means that the source does not accept the token. A 403 means that the
+  source refuses its user. The user lacks a permission, or a role of the user has
+  **Allowed Networks** and the address of this server is not on the list. Check
+  the list when this server gets a new address. See
+  [[roles#Limiting where a role can sign in from|Allowed Networks]].
 
 ## An image that is pulled
 

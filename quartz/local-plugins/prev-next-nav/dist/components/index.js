@@ -38,7 +38,7 @@ const EXPLICIT_ORDER = {
     "secure-boot-mok-enrollment",
     "secure-boot-setup-mode-enrollment",
   ],
-  "kb/integrations": ["api", "api-expansion-and-pagination", "api-openapi-reference", "external-ca-lets-encrypt"],
+  "kb/integrations": ["api", "api-v1", "api-v2", "api-v1-to-v2", "api-versioning", "api-problems", "api-write-safety", "api-expansion-and-pagination", "webhooks", "prometheus-metrics", "api-openapi-reference", "external-ca-lets-encrypt"],
   "kb/reference": [
     "pki-zones",
     "netboot-transport-and-pki",

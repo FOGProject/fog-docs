@@ -1,11 +1,11 @@
 ---
 title: Webhooks
 aliases:
-    - Webhooks
     - API Webhooks
     - Task webhooks
+    - 1.6/kb/integrations/webhooks
 description: Signed HTTP messages that FOG sends when a task completes, fails or is canceled (and, from FOG 1.9, when a host, image or snapin changes), with the signature check, the retry schedule and the settings
-context_id: webhooks
+context_id: webhook-events
 tags:
     - 1_6-changes
     - kb
@@ -18,10 +18,17 @@ tags:
 > [!note]
 > This page applies to FOG 1.7.2 and later.
 
+## What your FOG version has
+
+| FOG version | Webhook events |
+|---|---|
+| 1.7.2 | `task.completed`, `task.failed`, `task.canceled` and `webhook.test` |
+| 1.9 (Beta) | Also nine [host, image and snapin events](#host-image-and-snapin-events), and a [data format](#data-format) for each webhook |
+
 A webhook is an HTTP POST that FOG sends to a URL you choose when a task
 ends. Your integration no longer has to poll the task list for the outcome.
 
-FOG sends three events:
+FOG 1.7.2 and later send three task events:
 
 | Event | When |
 |---|---|
@@ -45,8 +52,9 @@ FOG sends three events:
 2. Click **Create Webhook**.
 3. Enter the **URL** and an optional **Name**.
 4. Tick the **Events** to send. If none is ticked, every event is sent.
-5. Click **Create**.
-6. Copy the secret, then click **Done**.
+5. In FOG 1.9 and later, choose the **Data format**. See [Data format](#data-format).
+6. Click **Create**.
+7. Copy the secret, then click **Done**.
 
 > [!warning]
 > The secret is shown once. FOG stores it encrypted and cannot show it
@@ -86,6 +94,64 @@ The body is JSON:
 
 `data` holds ids only. Read the task, the host or the image from the API
 with those ids. A hostless task has `hostID` `null`.
+
+### Data format
+
+> [!note] FOG 1.9 and later
+
+Each webhook has a data format. It selects the field names in the body.
+
+| | API v1 (the default) | API v2 (preview) |
+|---|---|---|
+| Task events | `taskID`, `hostID`, `taskTypeID`, `stateID` | `taskId`, `hostId`, `typeId`, `stateId` |
+| Host, image and snapin events | `hostID`, `imageID`, `snapinID` | `hostId`, `imageId`, `snapinId` |
+| `fields` of a `*.updated` event | The property names of [[kb/integrations/api-v1\|version 1]] | The property names of [[kb/integrations/api-v2\|version 2]] |
+| `webhook.test` | `endpoint` | `webhookId` |
+| Beside `type` | | `"apiVersion": "v2"` |
+
+The same event as in the example above, in the API v2 format:
+
+```json
+{
+  "id": "99d79915-24d7-4d62-b3b6-899954af9020",
+  "type": "task.canceled",
+  "apiVersion": "v2",
+  "occurredAt": "2026-12-12T20:46:17Z",
+  "data": {"taskId": 539, "hostId": 105, "typeId": 4, "stateId": 5}
+}
+```
+
+An update does not change a webhook that you already have: it stays on API v1. The event id, the
+headers, the signature and the retries are the same in both formats.
+
+To change the format, edit the webhook, or send `apiVersion` (`v1` or `v2`) with
+`PATCH /api/v2/webhooks/{id}`. The change applies from the next pass of the `FOGWebhookSender`
+service. A delivery that waits for a retry then uses the new format, so make sure that the receiver
+can read both before you change it.
+
+API v2 is a preview, and its names can change until it is final. The rest of this page uses the API
+v1 names.
+
+### Every event and its data
+
+| Event | First FOG version | Fields in `data` |
+|---|---|---|
+| `task.completed` | 1.7.2 | `taskID`, `hostID`, `taskTypeID`, `stateID` |
+| `task.failed` | 1.7.2 | `taskID`, `hostID`, `taskTypeID`, `stateID` |
+| `task.canceled` | 1.7.2 | `taskID`, `hostID`, `taskTypeID`, `stateID` |
+| `webhook.test` | 1.7.2 | `endpoint`, the id of the webhook |
+| `host.created` | 1.9 (Beta) | `hostID`, and `restored` |
+| `host.updated` | 1.9 (Beta) | `hostID`, `fields` |
+| `host.deleted` | 1.9 (Beta) | `hostID` |
+| `image.created` | 1.9 (Beta) | `imageID`, and `restored` |
+| `image.updated` | 1.9 (Beta) | `imageID`, `fields` |
+| `image.deleted` | 1.9 (Beta) | `imageID` |
+| `snapin.created` | 1.9 (Beta) | `snapinID`, and `restored` |
+| `snapin.updated` | 1.9 (Beta) | `snapinID`, `fields` |
+| `snapin.deleted` | 1.9 (Beta) | `snapinID` |
+
+`restored` is `true` when the object came back from Recently Deleted with its
+old id. A new object has no `restored` field.
 
 Every request carries these headers:
 
@@ -161,7 +227,8 @@ example with `express.raw({type: 'application/json'})`.
   seconds.
 - Any other status, a timeout or a connection error is a failed attempt.
   FOG tries again after 30 seconds, 2 minutes, 10 minutes, 1 hour and 6
-  hours. After that the delivery is dead.
+  hours. Each delay varies by up to 10% either way. After that the delivery
+  is dead.
 - FOG pauses a webhook after 50 dead deliveries in a row. To resume it,
   click **Edit**, tick **Resume this paused endpoint**, and click
   **Update**.
@@ -236,7 +303,9 @@ Go to **FOG Configuration** > **FOG Settings**.
 |---|---|---|
 | `WEBHOOKSENDERGLOBALENABLED` | `1` | Runs the sender. |
 | `WEBHOOKSENDERSLEEPTIME` | `10` | Seconds between sender passes. Keep it below 30, the first retry. |
-| `FOG_WEBHOOK_RETENTION_DAYS` | `90` | Days to keep events, deliveries and attempts. |
+| `WEBHOOKSENDERLOGFILENAME` | `fogwebhooksender.log` | The log file of the sender, in the `webhooksender/` folder of the service log path. |
+| `WEBHOOKSENDERDEVICEOUTPUT` | `/dev/tty3` | The terminal the sender writes to. |
+| `FOG_WEBHOOK_RETENTION_DAYS` | `90` | Days to keep events, deliveries and attempts. `0` keeps everything. |
 | `FOG_WEBHOOK_ALLOW_SELF` | `0` | `1` allows a URL that points at this server. |
 | `FOG_WEBHOOK_ALLOW_PRIVATE` | `1` | `0` refuses private ranges. |
 

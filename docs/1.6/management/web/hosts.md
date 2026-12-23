@@ -344,7 +344,8 @@ Each button stays off until the selection fits it:
 
 **Multi-Cast** opens the **Queue Task** form, because one session needs one
 image. A button shows only for a user who may task hosts and may start that
-task type. Use **Queue Task** for a task that needs options.
+task type. Use **Queue Task** for a task that needs options, for example to
+[[1.6/management/web/images#Deploy an archived generation|deploy an archived generation]].
 
 ### Recover a deleted host
 
