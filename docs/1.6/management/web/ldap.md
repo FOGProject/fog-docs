@@ -293,6 +293,38 @@ access.
 >targets — which is all those two settings are still for. Nobody's
 >access changes as a result of the conversion.
 
+### The group name must match exactly
+
+*LDAP plugin v1.6.44 and later.*
+
+A mapping gives its rights only to the members of the group that has that
+exact name. FOG accepts three forms. Capital letters do not matter.
+
+| You type | It matches |
+|---|---|
+| `fog-admins` | The group with that name |
+| `cn=fog-admins` | The group whose DN starts with that part |
+| `cn=fog-admins,ou=groups,dc=corp,dc=example` | Only the group with this full DN |
+
+A mapping for `fog-admins` does not match `not-fog-admins`, `fog-admins-old`,
+or a group in a container named `fog-admins`.
+
+Use the full DN when two groups in different containers have the same name. If
+you move the group in the directory, change the mapping too.
+
+The **Grants** tab warns you about a mapping that is only a part of a DN, such
+as `dc=corp` or `ou=groups`. Such a mapping matches no group. Replace it with
+the name of the group.
+
+### Server templates
+
+*LDAP plugin v1.6.44 and later.*
+
+A template on the server form fills in the three attribute fields for your type
+of directory. **OpenLDAP**, **Generic LDAP** and **FreeIPA** use `cn` for the
+group name, and **Microsoft AD** uses `name`. A template changes only the form.
+A server that you saved before keeps its values.
+
 ### Who can map a role
 
 You can map a directory group only to a role whose permissions you all hold. For
@@ -311,6 +343,25 @@ you can change only the name and the description of one.
 The roles and user groups above are recomputed from the directory each
 time the user signs in. Remove someone from a mapped group in your
 directory and their next FOG login drops whatever that group granted.
+
+FOG refuses the sign-in of a person who is in no mapped group. From LDAP plugin
+v1.6.44 on, FOG then also ends what the directory gave before:
+
+- It removes the roles and user groups that came from the directory.
+- It turns off API access for the account, and disables its API tokens and
+  OAuth clients.
+- It deletes the remembered sign-ins of the account.
+
+When the person is back in a mapped group, the next sign-in gives the roles
+back. The API tokens and OAuth clients stay disabled until an administrator
+enables them.
+
+FOG ends rights only when the directory gives a clear answer. It removes nothing
+when a server does not answer, when the password is wrong, or when none of the
+mapped names is a group on the server. So if you delete the last mapping, or
+type a wrong name, people cannot sign in, but they keep their stored rights and
+tokens. To end those, change the account itself. FOG never removes the rights of
+the last administrator.
 
 Anything an administrator attached to that user **by hand** is left
 alone. That carve-out is deliberate: without it the sync would silently
@@ -492,7 +543,7 @@ login history shows the session with the source `kerberos`.
 
 | Setting | What it does |
 |---|---|
-| **Kerberos sign-in** | This server answers Kerberos sign-ins. It needs a bind DN and bind password, because FOG does not have the user's password to search the directory with. |
+| **Kerberos sign-in** | This server answers Kerberos sign-ins. It needs at least one realm, a bind DN and a bind password, also when you save the server through the API or an import. The bind account is needed because FOG does not have the user's password to search the directory with. |
 | **Kerberos realms** | The realms this server answers for, comma-separated, for example `CORP.EXAMPLE.COM`. FOG stores them in capital letters and compares them without regard to case. |
 
 The global setting `FOG_PLUGIN_LDAP_KERBEROS_REDIRECT` (FOG Configuration,
@@ -578,6 +629,12 @@ complete", so the page does not tell a visitor about your setup.
 
 ## Upgrade notes
 
+- **Check your group mappings before you update to LDAP plugin v1.6.44.**
+  Earlier versions also accepted a mapped name that was only a part of the
+  group's DN. Someone who had access only that way cannot sign in after the
+  update until you map the real name of their group. Also check the roles of
+  your directory accounts: a person who never signs in again keeps the role
+  that is stored.
 - **Existing directory accounts are not given a role by the upgrade.**
   The plugin assigns their role at login, so there is nothing useful for
   a one-time migration to say about them, and copying their old account
