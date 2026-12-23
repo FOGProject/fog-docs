@@ -553,25 +553,24 @@ To start the tasks at a set time, schedule them with **Schedule Later** or **Cro
 | Value | What a deploy does |
 |---|---|
 | `off` (default) | Updates firmware only when the person who starts the deploy selects **Update firmware first**. |
-| `before` | Every Deploy and Multicast task of a registered host installs the approved firmware updates first, then deploys the image. |
+| `before` | Every Deploy, **Deploy - No Snapins** and Multicast task of a registered host installs the approved firmware updates first, then deploys the image. |
 | `after` | Every Deploy task of a registered host is followed by a Firmware Update task of its own. |
 
 #### Before the deploy
 
-`before` applies wherever the task starts: the web UI, a group, a schedule, the API, the boot menu, a boot PIN, and a registration that deploys. Only tasks that are created after the change follow it. A failed or unavailable update does not stop the deploy.
+`before` applies wherever the task starts: the web UI, a group, a schedule, the API, the boot menu, a boot PIN, and a registration that deploys. It also applies to a deploy of an archived image generation. Only tasks that are created after the change follow it. A failed or unavailable update does not stop the deploy.
 
 `before` does not apply to these:
 
-- **Deploy - No Snapins**
 - **Deploy - Debug**
-- A WIM image, which deploys as before
+- A WIM image, which WinPE deploys
 - A computer that is not registered
 - A deploy that the Capone plugin starts, because it creates no Deploy task for a registered host
 
 >[!info] A deploy that nobody asked to wait does not wait
 >With `before` on, a deploy that checks in outside `FOG_FIRMWARE_WINDOW`, or while `FOG_FIRMWARE_MAX_CONCURRENT` is reached, goes on at once without the firmware step. This is decided once: if the computer then waits for a free slot on the storage node, it still deploys without firmware updates, also when the window opens in the meantime. The limit counts each running deploy that updates firmware first, also while it writes the image. With a limit of 2, a group of 30 computers can deploy 28 of them without firmware updates.
 >
->To make a deploy wait for the window and the limit, tick **Wait for the firmware update window** on the task page. This needs permission to start Firmware Update tasks.
+>To make a deploy wait for the window and the limit, tick **Wait for the firmware update window** on the task page of a Deploy task. This needs permission to start Firmware Update tasks.
 
 A computer in a multicast session updates its firmware **before** it joins the session. This needs a FOS release that supports it. With an older FOS, the computer joins at once, without firmware updates, and the task log says so.
 
