@@ -526,7 +526,7 @@ An older FOS sends no credential, so the server refuses its firmware inventory p
 
 >[!info] Applies to FOG 1.7 and later
 
-Two settings in the **Firmware** category hold a Firmware Update task, a Secure Boot dbx Update task, or a Deploy task with **Update firmware first**, before it starts. A Deploy task without that option is never held. Both are off by default. A Firmware Inventory task is never held.
+Two settings in the **Firmware** category hold a Firmware Update task, a Secure Boot dbx Update task, or a Deploy task with **Update firmware first**, before it starts. A Deploy task that does not update firmware first is never held. Both are off by default. A Firmware Inventory task is never held.
 
 | Setting | Value | Effect |
 |---|---|---|
@@ -543,6 +543,31 @@ A held host stays in FOS and checks in again every 30 seconds. It shows the reas
 An older FOS does not know the hold reply. It stops a held task after 10 check-ins with "Could not checkin". Update FOS; the installer pulls the latest FOS release.
 
 To start the tasks at a set time, schedule them with **Schedule Later** or **Cron** when you create the task. The window then keeps late starters inside the hours you chose.
+
+### Firmware updates before every deploy
+
+>[!info] Applies to FOG 1.9 and later
+
+`FOG_FIRMWARE_WITH_DEPLOY`, in the **Firmware** category, decides whether a deploy also updates firmware.
+
+| Value | What a deploy does |
+|---|---|
+| `off` (default) | Updates firmware only when the person who starts the deploy selects **Update firmware first**. |
+| `before` | Every Deploy task of a registered host installs the approved firmware updates first, then deploys the image. |
+
+`before` applies wherever the Deploy task starts: the web UI, a group, a schedule, the API, the boot menu, a boot PIN, and a registration that deploys. Only tasks that are created after the change follow it. A failed or unavailable update does not stop the deploy.
+
+`before` does not apply to these:
+
+- Multicast
+- **Deploy - No Snapins**
+- A WIM image, which deploys as before
+- A computer that is not registered
+
+>[!warning] The firmware window and limit then hold every deploy
+>With `before` on and `FOG_FIRMWARE_WINDOW` set to `22:00-05:00`, a deploy that starts at noon waits until 22:00. `FOG_FIRMWARE_MAX_CONCURRENT` also limits how many of these deploys run at once.
+
+The person who starts the deploy needs no permission for Firmware Update tasks, because the administrator made the choice in the setting. See [[management/web/tasks#Update firmware first on a deploy|Update firmware first on a deploy]].
 
 ## Table display mode (infinite scroll vs. paging)
 
