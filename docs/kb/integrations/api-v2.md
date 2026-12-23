@@ -106,6 +106,8 @@ only these:
 - `/history-entries`: the rows about a host, group, user, user group, task or
   site that the user can see.
 
+- `/agent-enrollments`: the requests for a host in those sites, and the requests
+  with no host.
 - `/webhooks`, and their deliveries, attempts and events: the webhooks the user
   owns. A user with every permission sees all of them.
 
@@ -148,7 +150,13 @@ there. You cannot create or delete a link there.
 - Send `If-Match` with the `ETag` of your read. FOG answers 412 when someone
   changed the object after you read it.
 - Send `Idempotency-Key` with a `POST`. A retry with the same key gets the first
-  answer, and FOG does not do the work twice.
+  answer, and FOG does not do the work twice. The routes that
+  [[kb/integrations/api-v2#A secret is shown once|answer a secret]] refuse the key.
+- A route that takes no body refuses one. An empty object is accepted.
+- A `PATCH` or `PUT` answers with the object, also for a token that may edit it
+  but not view it.
+- The `icon` of a plugin is read-only. It holds icon classes, an image address
+  or `null`, not HTML.
 
 ## Errors
 
@@ -156,12 +164,74 @@ An error is a problem document (RFC 9457) with a `code`. A 422 names each field
 in `errors`. The `error` key of version 1 does not exist. See
 [[kb/integrations/api-problems|API Errors]].
 
-## Not in version 2 yet
+## Webhooks, boot PINs and agents
 
-Use version 1 for these: the creation of a webhook and the change of its secret,
-the search across all classes, saved filters, user preferences, logs, bandwidth,
-the kernel and initrd lists, the settings cache, CSV import and export, PINs,
-FOG Agent tokens and enrollment, and metrics.
+These routes give or end a credential. Each one needs the permission of its
+version 1 route, and the same site limits apply.
+
+| Version 2 | Permission | Version 1 route | Answer |
+|---|---|---|---|
+| `POST /webhooks` | `webhook.create` | `POST /webhook` | 201, with `secret` |
+| `POST /webhooks/{id}/actions/rotate-secret` | `webhook.edit` | `POST /webhook/{id}/rotate` | 200, with `secret` |
+| `POST /boot-pins` | `task.task` | `POST /image/{id}/pin`, `POST /multicastsession/{id}/pin` | 201, with `pin` |
+| `DELETE /boot-pins/{id}` | `task.task` | `DELETE /bootpin/{id}` | 204 |
+| `GET /agent-tokens` | `host.view` | `GET /agent/tokens` | The list |
+| `POST /agent-tokens` | `host.create` | `POST /agent/token` | 201, with `token` |
+| `DELETE /agent-tokens/{id}` | `host.delete` | `DELETE /agent/token/{id}` | 204 |
+| `GET /agent-enrollments` | `host.view` | `GET /agent/enrollments` | The pending requests |
+| `POST /agent-enrollments/{id}/actions/approve` and `/deny` | `host.edit` | `POST /agent/enrollment/{id}/{action}` | 200 |
+| `POST /hosts/{id}/actions/remove-agent-seat` | `host.edit` | `POST /host/{id}/seat/remove` | 204 |
+
+A token with a list of scopes also needs the agent scope by name:
+`agent.enroll` for a new agent token, `agent.approve` for approve and deny, and
+`agent.revoke` for a token delete and a seat removal. `agent.*` covers all
+three.
+
+### The bodies
+
+| Route | Fields |
+|---|---|
+| `POST /webhooks` | `url` (required), `name`, `events`, `enabled`, `apiVersion` |
+| `POST /boot-pins` | `imageId` or `multicastSessionId`, `minutes`, `unattended` (an image PIN only) |
+| `POST /agent-tokens` | `name` (required), `expiresTime` (required), `uses` |
+| `POST /hosts/{id}/actions/remove-agent-seat` | `os` (required). An empty string names a seat with no operating system |
+
+- A webhook that version 2 makes uses the version 2
+  [[kb/integrations/webhooks#Data format|data format]], unless you send
+  `apiVersion`.
+- Without `minutes`, a PIN lasts `FOG_BOOT_PIN_MINUTES` (60). The maximum is
+  `FOG_BOOT_PIN_MAX_MINUTES` (1440).
+- `uses` is 1 when you leave it out. `null` means no limit. Version 2 refuses
+  the `-1` of version 1.
+- The expiry is `expiresTime`, with a time zone in both directions. Version 1
+  calls it `expires`.
+- A wrong field answers 422 and names the field.
+
+There is no list of boot PINs, and no read of one. The list of enrollments
+leaves out a request whose host is outside your sites. A request with no host
+is listed.
+
+### A secret is shown once
+
+`secret`, `pin` and `token` are in one answer, and no later answer has them.
+The answer has `Cache-Control: no-store`. These four `POST` routes refuse an
+`Idempotency-Key` with 422 `idempotency.key_refused`, so FOG never stores a
+secret for a replay.
+
+If the answer is lost:
+
+| Operation | What to do |
+|---|---|
+| `POST /webhooks` | Find the webhook by its `url`, delete it, make it again |
+| `POST /agent-tokens` | Find the token by its `name`, delete it, make it again |
+| `POST /boot-pins` | Revoke the PIN on the web page, or let it end. No list has it |
+| `rotate-secret` | Do not send it again without a check. A second rotation drops the secret that the receiver holds, and ends the 24 hours in which the old one works |
+
+## Not in version 2
+
+Use version 1 for these: the search across all classes, saved filters, user
+preferences, logs, bandwidth, the kernel and initrd lists, the settings cache,
+CSV import and export, the page that shows a stored PIN again, and metrics.
 
 [[kb/integrations/api-v1-to-v2#What stays on version 1|What stays on version 1]]
 gives each route and the reason.
