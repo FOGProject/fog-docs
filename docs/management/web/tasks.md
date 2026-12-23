@@ -610,7 +610,8 @@ A role grants this task as `tasktype.30`. See [[management/web/roles|Roles]].
 A Deploy task can install the firmware updates before it writes the disk. Select **Update firmware first** in the deploy dialog of a host, of several hosts, or of a group.
 
 - The box shows only for a Deploy task, and only to a user whose role grants both the Deploy task and `tasktype.30`. The server refuses the option from any other user, in the web UI and in the API.
-- The box is not offered for a multicast deploy, and not for a scheduled deploy.
+- The box is not offered for a multicast deploy, and not for a scheduled deploy. In FOG 1.9 and later, a multicast deploy can update firmware first with the setting in the next point.
+- In FOG 1.9 and later, an administrator can turn this on for every deploy, also for multicast. The box then reads **Wait for the firmware update window**: a deploy without it does not wait. See [[1.6/management/web/config#Firmware updates before or after every deploy|Firmware updates before every deploy]].
 - The host installs the same updates as a Firmware Update task, with the same approval rule (`FOG_FIRMWARE_APPROVAL`, or the stricter firmware policy of its hardware model in FOG 1.8 and later).
 
 What the host does:
