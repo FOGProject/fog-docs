@@ -642,6 +642,11 @@ server as local images.
   error. FOG changes no image. It tries again at the next pass.
 - A changed pin, a 401 or a 403 shows on the server card and on each linked
   image. These need an action from you.
+- A 401 means that the source does not accept the token. A 403 means that the
+  source refuses its user. The user lacks a permission, or a role of the user has
+  **Allowed Networks** and the address of this server is not on the list. Check
+  the list when this server gets a new address. See
+  [[roles#Limiting where a role can sign in from|Allowed Networks]].
 
 ## An image that is pulled
 
