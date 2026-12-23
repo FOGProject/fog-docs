@@ -564,11 +564,14 @@ To start the tasks at a set time, schedule them with **Schedule Later** or **Cro
 - **Deploy - Debug**
 - A WIM image, which deploys as before
 - A computer that is not registered
+- A deploy that the Capone plugin starts, because it creates no Deploy task for a registered host
 
 >[!info] A deploy that nobody asked to wait does not wait
->With `before` on, a deploy that checks in outside `FOG_FIRMWARE_WINDOW`, or while `FOG_FIRMWARE_MAX_CONCURRENT` is reached, goes on at once without the firmware step. FOS shows `No firmware updates` with an HTTP error, then deploys the image. The limit counts each running deploy that updates firmware first, also while it writes the image. With a limit of 2, a group of 30 computers can deploy 28 of them without firmware updates.
+>With `before` on, a deploy that checks in outside `FOG_FIRMWARE_WINDOW`, or while `FOG_FIRMWARE_MAX_CONCURRENT` is reached, goes on at once without the firmware step. This is decided once: if the computer then waits for a free slot on the storage node, it still deploys without firmware updates, also when the window opens in the meantime. The limit counts each running deploy that updates firmware first, also while it writes the image. With a limit of 2, a group of 30 computers can deploy 28 of them without firmware updates.
 >
 >To make a deploy wait for the window and the limit, tick **Wait for the firmware update window** on the task page. This needs permission to start Firmware Update tasks.
+
+When a deploy goes on without firmware updates, or an update fails, the deploy's task log gets a warning with the reason. See it under **Task Management → Task Logs**, and in the **Message** column of **History Items → Task History** on the host page and on the group page. A failed update is reported only by a FOS release that supports it.
 
 The person who starts the deploy needs no permission for Firmware Update tasks, because the administrator made the choice in the setting. See [[management/web/tasks#Update firmware first on a deploy|Update firmware first on a deploy]].
 
