@@ -65,7 +65,8 @@ an assigned model or inventory stays in the list with empty cells.
 On **Export Hosts**, **CSV (All)** downloads every row matching the filters on
 that export page. The `hardwareModelID` field contains the model name.
 The `otherTag1` and `otherTag2` fields contain the inventory tag values
-as plain text. The tag fields are informational in the host CSV.
+as plain text. You can import the file again. **Import Hosts** accepts the two
+tag columns, but it does not write the tag values to the hosts.
 
 ## Adding a new host
 
