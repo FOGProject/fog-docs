@@ -429,6 +429,65 @@ You need `host.edit` or `group.edit`, and the records must be in your sites. If
 the selection has a record of another server, FOG refuses it and changes
 nothing.
 
+### Make a new server from a copy of the database
+
+A copy of a FOG database has the server ID, the API tokens and the Remote FOG
+pairings of the original. When the copy becomes a second, independent server,
+give it its own ID first.
+
+>[!warning] Do not run this on a restored server
+>When you restore a backup of the same server, keep its ID. This command removes
+>its API tokens and its pairings.
+
+1. Keep the new server off the network. Stop its web server and its FOG
+   services.
+2. Back up the copied database.
+3. Update the new server to the FOG version that you want to run, so that the
+   database has the export tables. Stop the web server and the services again.
+4. Read the server ID of the copy:
+
+   ```sql
+   SELECT peiServerID FROM peerExportIdentity WHERE peiSlot = 1;
+   ```
+
+5. From the FOG source folder, run the command as root. Use the socket and the
+   database name of the new server, and the ID from step 4:
+
+   ```bash
+   php bin/fog-initialize-clone.php --offline --socket /run/mysqld/mysqld.sock \
+     --database fog --expect-server-id 1234567890abcdef1234567890abcdef
+   ```
+
+| Option | Use |
+|---|---|
+| `--offline` | Required. You confirm that the web server and the FOG services are stopped. The command does not check it. |
+| `--socket` | Required. The local socket of MariaDB or MySQL. |
+| `--database` | Required. The name of the copied database. |
+| `--expect-server-id` | Required. If the database has another ID, the command changes nothing. |
+| `--user` | The database user. The default is `root`. |
+| `--password-stdin` | Read the password of the database user from standard input. |
+
+The command changes everything or nothing. It does this:
+
+- It makes a new server ID.
+- It sets the export origin of all hosts and groups to **Unknown**, also in
+  Recently Deleted.
+- It deletes all API tokens and OAuth clients, and the API token of each user.
+- It replaces the server API token with one that nobody knows.
+- It turns off each Remote FOG server and clears its pin and its token. It stops
+  the automatic image pulls.
+
+After the command:
+
+- Make a new API token in **FOG Settings**, and new tokens for the users that
+  need one.
+- Confirm the pin and save a token for each Remote FOG server that you keep.
+- Select the hosts and groups that the new server owns, and click
+  **These belong to this server**.
+- Turn off the webhooks and the agent enrollment tokens that the new server
+  must not use. The command does not change them.
+- Give the new server its own storage and its own DHCP and boot settings.
+
 ## Pull the firmware cache
 
 >[!info] Applies to FOG 1.9 and later
