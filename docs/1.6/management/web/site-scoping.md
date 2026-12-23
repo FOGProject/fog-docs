@@ -156,13 +156,16 @@ site limit is not refused. See
 >site-limited user delete the image, which cleared the image from the
 >hosts of every site.
 
-### Pending approvals, logs and reports follow your sites (1.8.1)
+### Pending approvals and logs follow your sites (1.8.1)
 
 The **Pending Hosts**, **Pending MACs** and **Pending Agents** pages, the
 pending totals on the dashboard, the task log list, the user login activity
-and the reports show only the rows of hosts in your sites. A row that has no
-host, such as an agent that asks to enroll for the first time, shows to every
-user who can open the page.
+and the Pending MACs report show only the rows of hosts in your sites. A row
+that has no host, such as an agent that asks to enroll for the first time,
+shows to every user who can open the page.
+
+The Fleet, Imaging, Hardware and Run History reports still show all sites.
+Give the report permissions only to users who may see every host.
 
 Approve, deny and delete act only on rows that you can see. **Approve all**
 approves the rows in your list. If one row in a request is outside your sites,
@@ -174,7 +177,7 @@ To delete a pending host you need the delete permission for hosts
 (`host.delete`). Approve needs `host.edit`.
 
 >[!info] Fixed on dev-branch
->This is on `dev-branch` now
+>This is on `dev-branch` from build 1.8.1.625
 >([fogproject#3414](https://github.com/FOGProject/fogproject/issues/3414)).
 >It is in `stable` with the next release. In earlier builds these pages also
 >held rows of other sites.
