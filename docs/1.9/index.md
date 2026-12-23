@@ -32,6 +32,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/management/web/config#Recently Deleted|Recently Deleted]] restores saved
   Location links when you restore a storage node and reports conflicting unique
   values when you restore plugin records.
+- [[1.6/management/web/multicast#Which session a name joins|Multicast join by name]]:
+  a join by name matches the image of the host, and `%` is no longer a wildcard.
+  A [[1.6/management/fos/using-fog-boot-menu#When FOG refuses a multicast join|refused join]]
+  shows its reason on the boot menu.
 
 ## Management
 
@@ -45,6 +49,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   start a deploy, a capture or a multicast on the selected hosts
 - [[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]]:
   deploy an older capture of an image and keep the current image
+- [[1.6/management/web/multicast#Multicast an archived generation|Multicast an archived generation]]:
+  send an older capture of an image to many machines at once
 - [[1.6/management/fos/using-fog-boot-menu#Replace Existing Host|Replace Existing Host]]:
   keep a host when its computer gets new hardware
 - [[1.6/management/web/config#FOG Version Information|FOG Version Information]]:

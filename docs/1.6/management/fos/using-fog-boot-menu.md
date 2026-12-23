@@ -7,6 +7,7 @@ description: Client Side Tasks triggered from the fog pxe boot menu usage, was c
 context_id: using-fog-boot-menu
 tags:
     - 1_7-changes
+    - 1_9-changes
     - in-progress
     - convert-Wiki2MD
     - management
@@ -287,6 +288,42 @@ The menu can show these messages to the technician:
 | `This host is not in a site this account manages.` | The host is registered, but not in a site the account manages. **Deploy Image**, **Join Multicast Session** and the Firmware entries refuse it. |
 | `That image is not in a site this account manages.` | **Deploy Image** refuses an image outside the sites of the account. The image list on the console shows only the images the account may deploy. |
 | `That session's image is not in a site this account manages.` | **Join Multicast Session** and Create Session refuse when a session with that name uses an image outside the sites of the account. |
+
+### When FOG refuses a multicast join
+
+>[!info] Applies to FOG 1.9 and later
+
+The boot menu shows the reason, then returns to the menu. A refused join shows
+for 15 seconds. The message for no permission to join sessions shows for 3
+seconds. See
+[[1.6/management/web/multicast#Which session a name joins|Which session a name joins]]
+for how FOG picks the session.
+
+| Message | Meaning |
+|---|---|
+| `That multicast session does not send the image of this host` | The archived session sends another image. |
+| `Image is not valid` | The host has no image. A host with no image cannot join an archived session. It can still join a current session of that name, which gives it the image. |
+| `The archived multicast session is unavailable for this host` | The session ended or does not serve this host. |
+| `That session can no longer be joined` | The session started, finished, or was canceled. |
+| `More than one multicast session has that name and they do not send the same image or generation` | See the machine with no host record. |
+| `An archived multicast session has taken that name. Join it by its name or use another name.` | You chose to create a session, and an archived session took the name first. |
+| `Failed to join the multicast session` | FOG could not save the task of a machine with no host record. |
+| `The server could not create the task. The reason is in the server log.` | A server fault. The screen shows no database error. |
+
+A wake that fails after a join at the boot menu does not stop the join. FOG
+writes the failure to the server log, and the host starts.
+
+#### A machine with no host record
+
+A machine with no host record, or a pending host, has no image to compare.
+
+- FOG refuses the join when an archived session and another open session have
+  the name, and they send a different image or generation. Two current sessions
+  with one name do not cause this.
+- Before the machine boots, the screen shows the session name and the image for
+  3 seconds. For an archived session, it also shows the generation.
+- When FOG cannot save the task of the machine, the machine does not start the
+  multicast. A deploy that is not multicast still starts without a task.
 
 ### Replace Existing Host
 

@@ -409,3 +409,4 @@ To keep a number for one image, write `archiveKeep` on the image. A `PUT` or
 
 - [[1.6/management/web/images|Image Management]]
 - [[1.6/management/web/storage-node|Storage Node Management]]
+- [[1.6/management/web/multicast#Multicast an archived generation|Multicast an archived generation]]
