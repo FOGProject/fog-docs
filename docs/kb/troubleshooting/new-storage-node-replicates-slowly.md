@@ -39,5 +39,5 @@ value was meant to be "no limit", which is `0`.
 
 ## Fixed in
 
-FOG <build> and later releases. A node that the installer registers after that
+FOG 1.8.1.603 and later releases. A node that the installer registers after that
 has no limit.

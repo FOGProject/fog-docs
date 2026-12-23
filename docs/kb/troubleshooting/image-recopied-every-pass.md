@@ -61,7 +61,7 @@ new copy looked wrong and was sent again.
 
 ## Fixed in
 
-FOG <build> and later releases.
+FOG 1.8.1.603 and later releases.
 
 Update the main FOG server first, and then each storage node. The storage
 nodes run the replicator, so each one needs the update.
