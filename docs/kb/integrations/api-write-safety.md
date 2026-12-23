@@ -83,6 +83,11 @@ ETag: "3f1c0a9b6d2e47f8a1b5c0d9e8f7a6b5"
 Send the tag in `If-Match` on a `PUT /{class}/{id}` or a `DELETE /{class}/{id}`.
 The change happens only if the tag still matches.
 
+In [[kb/integrations/api-v2|version 2]] (FOG 1.9), `DELETE /boot-pins/{id}` and
+`DELETE /agent-tokens/{id}` take no `If-Match`. No route gives the `ETag` of a
+boot PIN or an agent token. The server answers 422
+`request.if_match_refused` and deletes nothing.
+
 ```
 $ curl -si -X PUT -H "Authorization: Bearer $TOKEN" \
     -H 'If-Match: "3f1c0a9b6d2e47f8a1b5c0d9e8f7a6b5"' \
@@ -134,7 +139,9 @@ From FOG 1.9, these `POST` routes read it too: join, import, create with file,
 snapin file upload, plugin install, image restore and verify, lease import,
 webhook test and redeliver, enrollment decision, seat removal, saved filters,
 user preferences and the settings cache routes. A route that answers a secret
-never reads it. A plugin route does not read it.
+never reads it. A plugin route does not read it. In
+[[kb/integrations/api-v2#A secret is shown once|version 2]], such a route refuses the key
+with 422.
 
 ```
 $ curl -si -X POST -H "Authorization: Bearer $TOKEN" \

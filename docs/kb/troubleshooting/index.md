@@ -36,7 +36,10 @@ or github issues to report the problem and get help.
 - [[storage-node-certificate-managed-outside-fog|Storage Node Re-Install Says Its Web Certificate Is Managed Outside FOG]] — fixed on dev-branch
 - [[ipxe-password-with-plus|iPXE Menu Refuses a Password That Contains "+"]]
 - [[replication-refused|Replication Refused — Not Syncing Snapin or Image]]
+- [[storage-node-master-does-not-replicate|Storage Node Master Does Not Replicate]] — FOG 1.8.0, fixed in later releases
 - [[replication-files-not-confirmed|Replication Log Says Files Are Not Yet Confirmed]] — FOG 1.6 and later
+- [[image-recopied-every-pass|Image Is Copied Again on Every Replication Pass]] — fixed on dev-branch
+- [[new-storage-node-replicates-slowly|Replication to or From a New Storage Node Is Very Slow]] — fixed on dev-branch
 - [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.7.0
 - [[deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]] — FOG 1.7.0 and later
 - [[edit-page-another-user-changed|Save Refused — Another User Changed It Since You Opened This Page]] — FOG 1.7.1 and later
@@ -59,6 +62,7 @@ or github issues to report the problem and get help.
 - [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]] — FOG 1.6 and later
 - [[database-schema-update|Database Schema Updates]] — differs between FOG 1.5 and 1.6
 - [[schema-update-shows-completed-after-an-error|Schema Update Page Shows Completed After an Error]] — fixed in FOG 1.8.0
+- [[updatefog-channel-switch-pathspec|updatefog.sh Cannot Check Out the Branch of Another Channel]] — fixed on dev-branch
 - [[primary-mac-address-issues|Primary Mac Address Issues]] — differs between FOG 1.5 and 1.6
 - [[concurrent-edits-lost|Concurrent Edits Silently Lost]]
 - [[import-storage-group-not-found|Imported Snapin Is Not Replicated — Storage Group Not Found]]
@@ -100,6 +104,10 @@ or github issues to report the problem and get help.
 - [[plugin-lists-and-exports-show-no-rows|Task State, Task Type or Directory Export Page Shows No Rows]] — fixed in plugin release `v1.6.43`
 - [[save-succeeds-but-change-does-not-stick|A Save Reports Success, but the Change Does Not Stick]] — fault log line in FOG 1.7.0 and later
 - [[task-history-shows-in-progress-after-failure|Task History Shows In-Progress for a Task That Failed]] — fixed in FOG 1.7.0
+- [[windows-11-bios-san-device-hang|Windows 11 Hangs at Booting from SAN Device 0x80 on a BIOS Host]] — fixed on dev-branch
+- [[grub-ignores-enter-usb-keyboard|GRUB Ignores the Enter Key of a USB Keyboard on a BIOS Host]] — fixed on dev-branch
+- [[task-completed-webhook-not-sent|No task.completed Webhook for a Task That Completed]] — fixed on dev-branch
+- [[completed-task-changes-to-canceled|A Completed Task Changes to Canceled, or a Canceled Task Runs]] — fixed on dev-branch
 - [[nginx-install-fails|Install With nginx Fails or Shows PHP Source]] — fixed in FOG 1.7.0
 - [[nginx-install-fails-web-check-debian-hosts|nginx Install Fails "Checking web server serves FOG…Failed!" on Debian]] — fixed in FOG 1.7.0
 - [[shallow-clone-install-downloads-release-fos|Install From a Shallow Clone Downloads the Release-Tag FOS, Not Latest]] — fixed in FOG 1.7.0

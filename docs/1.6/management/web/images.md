@@ -70,7 +70,10 @@ copy of the image, when that group is not the primary group. The image's info
 card shows the same group as **Newest copy**. This happens after a host at a site captures the image
 to its site's master node. That group sends the image to the primary group's
 master. When the primary group holds the same copy, the badge goes away, and
-the primary group sends the image to the other groups as before. See
+the primary group sends the image to the other groups as before. FOG makes this
+change only after the **FOGImageVerify** service has verified the copy on the
+master of both groups. While that service is off on one of them, the badge
+stays. See
 [[management/web/network#Where a capture goes|Where a capture goes]].
 
 While the badge shows, the primary group stays the default for deploys. The

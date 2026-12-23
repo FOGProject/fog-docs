@@ -133,8 +133,8 @@ replaces the object. See [Write changes](#write-changes).
 
 ### Webhook events
 
-A webhook that you made for version 1 keeps the version 1 field names. To get the version 2 names,
-set its data format. See [[kb/integrations/webhooks#Data format|Data format]].
+A webhook that `POST /api/v2/webhooks` makes gets the version 2 field names. A webhook from the web
+page or version 1 keeps the version 1 names until you set its data format. See [[kb/integrations/webhooks#Data format|Data format]].
 
 ### Webhooks and image generations
 
@@ -151,6 +151,25 @@ Version 1 serves these by fixed routes. Version 2 makes them resources.
 | `GET /image/{id}/integrity` | `GET /image-verifications?filter[imageId]={id}`. A node with no row was never verified |
 | `GET /whoami`, `/system/status`, `/system/info` | `GET /server-information`. It needs a token |
 | `GET /system/openapi`, `/swagger.json` | `GET /openapi` |
+
+### Routes that give or end a credential
+
+| Version 1 | Version 2 |
+|---|---|
+| `POST /webhook` | `POST /webhooks` |
+| `POST /webhook/{id}/rotate` | `POST /webhooks/{id}/actions/rotate-secret` |
+| `POST /image/{id}/pin` | `POST /boot-pins` with `imageId` |
+| `POST /multicastsession/{id}/pin` | `POST /boot-pins` with `multicastSessionId` |
+| `DELETE /bootpin/{id}` | `DELETE /boot-pins/{id}` |
+| `GET /agent/tokens`, `POST /agent/token`, `DELETE /agent/token/{id}` | `GET`, `POST /agent-tokens`, `DELETE /agent-tokens/{id}` |
+| `GET /agent/enrollments` | `GET /agent-enrollments`, limited to your sites |
+| `POST /agent/enrollment/{id}/{action}` | `POST /agent-enrollments/{id}/actions/approve` or `/deny` |
+| `POST /host/{id}/seat/remove` | `POST /hosts/{id}/actions/remove-agent-seat` |
+
+The permissions are the same as in version 1. The bodies differ in three
+points. `expires` is `expiresTime`, with a time zone. `uses` is `null` for no
+limit, not `-1`. A wrong field answers 422 with its name. See
+[[kb/integrations/api-v2#Webhooks, boot PINs and agents|API Version 2]].
 
 ### Plugin classes
 
@@ -242,16 +261,14 @@ object.
 | `/agent/v1/*`, `/fos/v1/*` | They have their own version and sign-in |
 | `/imagetransfer`, `/imagetransfer/{id}`, `/imagetransfer/versions`, `/imagetransfer/settings`, `/agent-peer-approval` | Two servers pair on version 1 |
 | `GET /system/metrics` | A scrape format with its own token rule |
-| `POST /webhook`, `POST /webhook/{id}/rotate` | They answer a signing secret |
 | `/oauth/token` | Version 2 takes the tokens it issues |
-| `/multicastsession/{id}/pin`, `/image/{id}/pin`, `/bootpin/{id}` | They issue or revoke a credential |
-| `/agent/tokens`, `/agent/token`, `/agent/enrollments`, `/agent/enrollment/{id}/{action}`, `/host/{id}/seat/remove` | They admit a machine or remove its identity |
 | `/system/userprefs`, `/system/userpref/{key}`, `/system/savedfilters`, `/system/savedfilter/{id}`, `/system/savedfiltertargets` | State of the web interface |
 | `/unisearch` | One search over many classes, shaped for the web page |
 | `/settings/cache` and its flush and refresh routes | A cache inside this server |
 | `/bandwidth/{dev}`, `/logfiles/{id}`, `/availablekernels`, `/availableinitrds` | Parts of the web interface |
 | `POST /network/leases/import` | A push from a DHCP server script |
 | `/{class}/export`, `/{class}/import` | The CSV format of the web interface |
+| The page that shows a stored PIN again | A second path to a secret |
 | `/system/openapi/ui` | The document in the form its page draws |
 | Routes that a plugin registers | The plugin owns their format |
 
@@ -283,6 +300,7 @@ in version 1:
 | Host `useAd`. Plugin `state`, `installed`. Snapin `reboot`. Storage node `isMaster`, `isEnabled`. Task `isForced`, `shutdown`. Scheduled task `isGroupTask`, `isActive`, `shutdown` | Text: `""` or `"0"` is off, `"1"` is on | `false` or `true` |
 | Image `format` | A number from 0 to 6, or `null` | `partclone-gzip` (0 or `null`), `partimage` (1), `partclone-gzip-split` (2), `partclone-uncompressed` (3), `partclone-uncompressed-split` (4), `partclone-zstd` (5), `partclone-zstd-split` (6) |
 | Hardware model `firmwarePolicy` | `""` uses the global setting | `inherit` |
+| Plugin `icon` | HTML | Icon classes, an image address or `null`. Read-only |
 | Plugin `pAnon5`, task `NFSFailures` | Present, not used | Not present |
 
 A field with a fixed list of values refuses any other value with a 422 that names
@@ -320,10 +338,10 @@ multicast sessions and history. See
 | A read-only field | Depends on the field | Accepted when it has the current value. Else 422 |
 | `null` | Ignored | Clears a field that can be empty. Else 422 |
 | A list such as `snapinIds` | Depends on the class | The whole new list |
-| Create | 201 on `/api/v1`, 200 on unversioned | 201 with `Location` and the object |
+| Create | 201 on `/api/v1`, 200 on unversioned | 201 with the object and `Location`. A boot PIN and an agent token have no `Location` |
 | Delete | 200 | 204. An image generation answers 202 |
 | `ETag`, `If-Match` | On a single `GET`, `PUT`, `PATCH` and `DELETE` | The same. The tag also covers the lists of ids |
-| `Idempotency-Key` | On `POST` routes. See [[kb/integrations/api-write-safety\|API Write Safety]] | On every `POST` that changes state |
+| `Idempotency-Key` | On `POST` routes. See [[kb/integrations/api-write-safety\|API Write Safety]] | On every `POST` that changes state, except the four that [[kb/integrations/api-v2#A secret is shown once\|answer a secret]] |
 
 To replace an object, read it, change it, and send it back.
 
