@@ -580,7 +580,7 @@ A computer in a multicast session updates its firmware **before** it joins the s
 - The session does not wait longer for a computer that updates its firmware than for any other slow computer. `FOG_UDPCAST_MAXWAIT` is the time that the session waits, in minutes, after the first computer is ready. Before you use `before` with multicast, set it higher than your slowest firmware update, with its reboot.
 - When the session starts without the computer, its task fails, and its disk is not changed. The task log says `The multicast session started before this computer joined it`. Use **Retry incomplete hosts** on the session page, or start a new deploy. In rare cases a computer checks in just as the transfer starts, before FOG has recorded the start. It then joins too late, as any computer can.
 - A computer that does not boot from the network again, for example after a BIOS update, keeps its task open after the session ends. Cancel the task, then deploy again.
-- The session page shows such a computer as **Updating firmware**, and counts it as waiting. **Start Now** cancels its task, as it does for a computer that has not arrived.
+- The session page shows a computer that updates its firmware as **Updating firmware**, and counts it as waiting. **Start Now** cancels its task, as it does for a computer that has not arrived.
 
 When a deploy goes on without firmware updates, or an update fails, the deploy's task log gets a warning with the reason. See it under **Task Management → Task Logs**, and in the **Message** column of **History Items → Task History** on the host page and on the group page. A failed update is reported only by a FOS release that supports it.
 
