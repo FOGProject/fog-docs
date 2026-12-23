@@ -43,6 +43,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   a user account off without deleting it
 - [[1.6/management/web/hosts#Quick tasks on the host list|Quick tasks on the host list]]:
   start a deploy, a capture or a multicast on the selected hosts
+- [[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]]:
+  deploy an older capture of an image and keep the current image
 - [[1.6/management/fos/using-fog-boot-menu#Replace Existing Host|Replace Existing Host]]:
   keep a host when its computer gets new hardware
 - [[1.6/management/web/config#FOG Version Information|FOG Version Information]]:

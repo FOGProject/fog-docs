@@ -853,7 +853,8 @@ When a capture replaces an image, the old generation moves to a pending
 folder on the storage node. FOGImageVerify turns each pending generation into
 an archive. The archive holds the chunks of the generation once, in a chunk
 store that all generations and images of the node share. This step only builds
-the archive. It does not restore an old generation.
+the archive. To use an old generation, restore it on the
+[[#Generations tab]] or [[#Deploy an archived generation|deploy it]].
 
 #### What must be on
 
@@ -1001,6 +1002,47 @@ IMAGEARCHIVEGENERATIONS under FOG Configuration." The note is a link to the
 `IMAGEARCHIVEGENERATIONS` setting. Generations that FOG already kept still
 show in the list. If the list does not load, the tab shows "Unable to load
 the generations of this image."
+
+#### Deploy an archived generation
+
+>[!info] Applies to FOG 1.9 and later
+
+You can deploy an old generation to a host and keep the current image as it is.
+The deploy uses the image settings that FOG recorded with that generation.
+A generation marked "(settings not recorded)" was archived before FOG recorded
+them. For that one, the deploy uses the present settings of the image.
+
+- **One host:** open the host, start a **Deploy** task, and pick the generation
+  in **Image generation**.
+- **Two or more hosts:** select them on the Hosts list and use **Queue Task**.
+  **Image generation** shows only when all the selected hosts have the same
+  image. If FOG refuses one host, it names that host and starts no task.
+- **The API:** send `generation` when you start the task. See
+  [[kb/integrations/api-v1#Deploy an archived generation|the API page]].
+
+**Current** is the default, and it deploys the image as before. The list shows
+only the generations in the state Archived.
+
+An archived generation works only for a deploy that starts now, to one host per
+task. You cannot pick one for a multicast, a capture or a scheduled task. FOG
+refuses a generation whose imaging engine is not Partclone.
+
+**The first boot can wait.** The storage node rebuilds the files of the
+generation before the host can read them. Until they are ready, the boot menu
+shows "Preparing archived generation {generation}" and tries again. FOG removes
+the rebuilt files after the task ends.
+
+**One storage node holds each archived generation**, and the host images from
+that node. If the node is disabled or has no client slots, FOG refuses the
+deploy. A host at another site reads the image across the link between the
+sites.
+
+| Message | Cause and fix |
+|---|---|
+| `No eligible storage node has the archived generation` | No storage node of the image holds the generation. Pick another generation. |
+| `The storage node with the archived generation is disabled or has no client slots` | Turn on the storage node, or set its **Max Clients** above 0. |
+| `Archived deployment source is unavailable` | The files of the generation could not be prepared or read. Read `fogimageverify.log` on the storage node. |
+| `The archived generation does not support native unicast deployment` | The generation is not a Partclone image. |
 
 ### Audit events
 
