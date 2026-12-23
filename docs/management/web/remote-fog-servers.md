@@ -635,6 +635,8 @@ storage node. The limit covers whole files, chunk ranges, and the chunk index
 data they use. Images pulled from the same peer share its limit. Leave the field
 empty or enter **0** for unlimited transfers. Saved changes take effect on the
 next pull pass for that peer. Existing pairs are unlimited after an upgrade.
+FOG pulls one image at a time. While a large file arrives at a low limit, the
+other image pulls on this server wait.
 
 - FOG refuses a change of address or storage group while images are linked to
   the server. Unlink the images first.
