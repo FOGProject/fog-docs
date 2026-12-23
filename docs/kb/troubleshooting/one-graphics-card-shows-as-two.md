@@ -29,7 +29,7 @@ The name of the vendor has a comma in it, for example
 
 ## Fixed in
 
-FOG BUILD and later releases. The tab shows the correct names at once, also for
+1.8.1.753 and later releases. The tab shows the correct names at once, also for
 a host whose inventory is old. You do not have to run the inventory again.
 
 The hardware report shows the stored text. For a host that FOS inventoried, that
