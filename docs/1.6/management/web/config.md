@@ -526,7 +526,7 @@ An older FOS sends no credential, so the server refuses its firmware inventory p
 
 >[!info] Applies to FOG 1.7 and later
 
-Two settings in the **Firmware** category hold a Firmware Update task, a Secure Boot dbx Update task, or a Deploy task with **Update firmware first**, before it starts. A Deploy task that does not update firmware first is never held. With [[1.6/management/web/config#Firmware updates before every deploy|FOG_FIRMWARE_WITH_DEPLOY]] on `before`, only a deploy with **Wait for the firmware update window** is held. Both are off by default. A Firmware Inventory task is never held.
+Two settings in the **Firmware** category hold a Firmware Update task, a Secure Boot dbx Update task, or a Deploy task with **Update firmware first**, before it starts. A Deploy task that does not update firmware first is never held. With [[1.6/management/web/config#Firmware updates before or after every deploy|FOG_FIRMWARE_WITH_DEPLOY]] on `before`, only a deploy with **Wait for the firmware update window** is held. Both are off by default. A Firmware Inventory task is never held.
 
 | Setting | Value | Effect |
 |---|---|---|
@@ -544,7 +544,7 @@ An older FOS does not know the hold reply. It stops a held task after 10 check-i
 
 To start the tasks at a set time, schedule them with **Schedule Later** or **Cron** when you create the task. The window then keeps late starters inside the hours you chose.
 
-### Firmware updates before every deploy
+### Firmware updates before or after every deploy
 
 >[!info] Applies to FOG 1.9 and later
 
@@ -554,6 +554,9 @@ To start the tasks at a set time, schedule them with **Schedule Later** or **Cro
 |---|---|
 | `off` (default) | Updates firmware only when the person who starts the deploy selects **Update firmware first**. |
 | `before` | Every Deploy task of a registered host installs the approved firmware updates first, then deploys the image. |
+| `after` | Every Deploy task of a registered host is followed by a Firmware Update task of its own. |
+
+#### Before the deploy
 
 `before` applies wherever the Deploy task starts: the web UI, a group, a schedule, the API, the boot menu, a boot PIN, and a registration that deploys. Only tasks that are created after the change follow it. A failed or unavailable update does not stop the deploy.
 
@@ -573,7 +576,28 @@ To start the tasks at a set time, schedule them with **Schedule Later** or **Cro
 
 When a deploy goes on without firmware updates, or an update fails, the deploy's task log gets a warning with the reason. See it under **Task Management → Task Logs**, and in the **Message** column of **History Items → Task History** on the host page and on the group page. A failed update is reported only by a FOS release that supports it.
 
-The person who starts the deploy needs no permission for Firmware Update tasks, because the administrator made the choice in the setting. See [[management/web/tasks#Update firmware first on a deploy|Update firmware first on a deploy]].
+The person who starts the deploy needs no permission for Firmware Update tasks, because the administrator made the choice in the setting. This is also true for `after`. See [[management/web/tasks#Update firmware first on a deploy|Update firmware first on a deploy]].
+
+#### After the deploy
+
+With `after`, the deploy finishes first and the firmware cannot delay or break it. When the deploy ends, also when it fails, FOG creates a Firmware Update task for the host. The deploy keeps its own result, and the firmware task has its own entry in the task list and in the task logs.
+
+- FOS runs the Firmware Update task in the same boot, before the final reboot or shutdown. This needs a FOS release that supports it. An older FOS reboots, and the task runs at the next network boot.
+- The shutdown choice of the deploy moves to the Firmware Update task. The host shuts down when the firmware is done.
+- When the deploy ends outside `FOG_FIRMWARE_WINDOW`, FOG creates no task now. The host boots into its new system, and FOG schedules the Firmware Update task for the next time the window opens. The task wakes the host.
+- When `FOG_FIRMWARE_MAX_CONCURRENT` is reached, FOG schedules the task for 30 minutes later, or for the next opening if the window is closed by then.
+- The task log of the deploy gets a warning with the scheduled time. The schedule is under **Task Management → Scheduled Tasks**, where you can cancel it. A host has only one such schedule, also after a second deploy.
+
+>[!warning] BIOS updates and a scheduled task need a network boot
+>A BIOS update is applied during a reboot, and FOS checks the result at the next network boot. A host that starts from its disk first does not come back to FOS. Its Firmware Update task then stays open until the host network-boots, and the final shutdown does not happen. The task log says so. A scheduled Firmware Update task also starts only when the host network-boots.
+
+`after` also applies to Multicast and to **Deploy - No Snapins**. It does not apply to these:
+
+- **Deploy - Debug**
+- A WIM image
+- A computer that is not registered, or that waits for approval
+- A deploy that already updated firmware first
+- A host whose hardware model does not allow firmware updates
 
 ## Table display mode (infinite scroll vs. paging)
 
