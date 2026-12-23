@@ -79,6 +79,13 @@ The same actions are on the REST API, on the unversioned routes and on
 `POST /webhook` does not honor `Idempotency-Key`. A replay would have to
 store the response, and the response holds the secret.
 
+The [[kb/integrations/api-v2|version 2]] preview (FOG 1.9) has these actions
+under `/api/v2/webhooks`, with the same permissions. Create is
+`POST /webhooks`, and a new secret is
+`POST /webhooks/{id}/actions/rotate-secret`. Both show the secret once, and
+both refuse an `Idempotency-Key`. See
+[[kb/integrations/api-v2#A secret is shown once|what to do when the answer is lost]].
+
 ## What FOG sends
 
 The body is JSON:
@@ -99,9 +106,11 @@ with those ids. A hostless task has `hostID` `null`.
 
 > [!note] FOG 1.9 and later
 
-Each webhook has a data format. It selects the field names in the body.
+Each webhook has a data format. It selects the field names in the body. A new
+webhook from the web page or version 1 uses API v1. A new webhook from
+`POST /api/v2/webhooks` uses API v2, unless you send `apiVersion`.
 
-| | API v1 (the default) | API v2 (preview) |
+| | API v1 | API v2 (preview) |
 |---|---|---|
 | Task events | `taskID`, `hostID`, `taskTypeID`, `stateID` | `taskId`, `hostId`, `typeId`, `stateId` |
 | Host, image and snapin events | `hostID`, `imageID`, `snapinID` | `hostId`, `imageId`, `snapinId` |

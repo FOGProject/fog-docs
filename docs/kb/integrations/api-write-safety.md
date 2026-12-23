@@ -134,7 +134,9 @@ From FOG 1.9, these `POST` routes read it too: join, import, create with file,
 snapin file upload, plugin install, image restore and verify, lease import,
 webhook test and redeliver, enrollment decision, seat removal, saved filters,
 user preferences and the settings cache routes. A route that answers a secret
-never reads it. A plugin route does not read it.
+never reads it. A plugin route does not read it. In
+[[kb/integrations/api-v2#A secret is shown once|version 2]], such a route refuses the key
+with 422.
 
 ```
 $ curl -si -X POST -H "Authorization: Bearer $TOKEN" \
