@@ -558,6 +558,34 @@ If the node cannot reach the LVFS, every file fails once on the node, then comes
 
 This feature needs FOG 1.8.0 or later on the server, and a FOS release that includes it (FOGProject/fos#277). An older FOS ignores the node fields and downloads from the FOG server, with no error.
 
+#### Firmware on a server with no internet
+
+>[!info] Applies to FOG 1.9 and later
+
+A FOG server with no internet access can run firmware tasks from its own cache. Fill the cache while the server can still reach another FOG server. Both servers need FOG 1.9 or later.
+
+On the FOG server that has internet access:
+
+1. Run a Firmware Update task on a host. The task puts the LVFS metadata in the cache. To install nothing, set `FOG_FIRMWARE_APPROVAL` to `required` first.
+2. On the **Firmware** page, approve the releases that you need.
+3. Click **Fetch approved firmware**. FOG downloads the CAB file of each approved release that the cache does not hold. The button needs the permission `firmware.approve`.
+
+On the server that will be offline:
+
+1. Pull the cache from the other server. See [[management/web/remote-fog-servers#Pull the firmware cache|Pull the firmware cache]].
+2. Go to **FOG Configuration → FOG Settings**. Open the category **Firmware**. Turn on `FOG_FIRMWARECACHE_OFFLINE`.
+3. If `FOG_FIRMWARE_APPROVAL` is `required` on this server, run a Firmware Update task on its hosts, then approve the releases on the **Firmware** page. A pull does not copy approvals or hardware model policies.
+4. Read the status at the top of the **Firmware** page. It shows the date of the metadata, the number of CAB files, and if offline mode is on. Under it is a list of the approved releases whose CAB file is missing or invalid.
+
+While `FOG_FIRMWARECACHE_OFFLINE` is on:
+
+- FOG sends no request to the LVFS. It serves only the files in its cache.
+- Hosts get no firmware files from storage nodes, even when `FOG_FIRMWARECACHE_NODES` is on.
+- **Fetch approved firmware** does nothing. It shows "Firmware offline mode is enabled."
+- A file that the cache does not hold gets a 404, and the host does not install that release.
+
+The setting is off by default. FOS checks the LVFS signature, the CAB files and the approvals in the same way in both modes.
+
 #### How FOG checks trust
 
 FOS checks the files, not the FOG server.
