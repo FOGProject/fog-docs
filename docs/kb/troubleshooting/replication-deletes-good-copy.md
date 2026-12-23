@@ -44,7 +44,7 @@ An empty answer means that the account can read all files.
 
 ## Fixed in
 
-FOG BUILD and later releases. FOG deletes a copy only when it can read both files
+FOG 1.8.1.688 and later releases. FOG deletes a copy only when it can read both files
 and can send the new one. A file that the source cannot read stays on the
 target, and the replication log names it:
 

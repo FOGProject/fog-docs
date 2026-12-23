@@ -50,7 +50,7 @@ folder, put the folder back or capture the image again first.
 
 ## Fixed in
 
-FOG BUILD and later releases. A session with no image folder now waits for its
+FOG 1.8.1.672 and later releases. A session with no image folder now waits for its
 max wait, and FOG then cancels it. The multicast log names the image and the
 path:
 

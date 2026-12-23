@@ -36,7 +36,7 @@ computer, or an API edit, could put the task back to an active state.
 
 ## Fixed in
 
-FOG BUILD and later releases.
+FOG 1.8.1.717 and later releases.
 
 - A task, a snapin task or a snapin job that has ended stays ended. The end
   states are **Complete**, **Canceled**, **Failed** and **No Report**.
