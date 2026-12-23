@@ -63,6 +63,12 @@ the key was generated for, and a small amount of bookkeeping (which desired
 state revision was applied, hashes of the facts last sent, the minute a
 schedule last fired).
 
+From agent v0.1.53, a WIM task on Windows adds the folder `winpe` to the state
+directory. It holds the staged WinPE, about 500 MB. SYSTEM can write to it, and
+Administrators can read it. The agent deletes it when the task ends. A WIM
+capture leaves it out of the image. See
+[[wim-imaging#Start WinPE without a network boot|Start WinPE without a network boot]].
+
 Self-update adds three things beside the binary: a record of what an update
 replaced and by when the replacement must prove itself, the highest release
 manifest sequence this agent has accepted, and the previous binary itself
@@ -178,6 +184,7 @@ document, see [[api-openapi-reference|the API reference]].
 | `POST /agent/v1/enroll` | Server-authenticated TLS only; the agent has no certificate yet. Idempotent: the agent repeats the identical request until it gets `issued` or `denied` |
 | `POST /agent/v1/poll` | The heartbeat. Carries the agent version, the machine's name (`hostname`), the desired-state revision it applied, and any facts or sessions that changed. The answer carries the poll interval, and the full desired state only when the revision the agent applied is not current |
 | `GET /agent/v1/payload/{capability}/{id}` | Fetches a payload over the authenticated session: a snapin, checked against the SHA-512 the desired state declared, or the server's copy of an agent release (`update`), checked against the SHA-256 in the signed manifest. From FOG 1.8.0 and agent v0.1.49, a snapin can come from a storage node first; this route is the fallback (see [[management/web/fog-agent#Download a snapin from a storage node\|Download a snapin from a storage node]]) |
+| `GET /service/ipxe/winpe/...`, `GET /service/winpe/...` | The WinPE media and the FOG script for a WIM task, from the FOG web root. Checked against the SHA-256 and the size in the poll answer |
 | `POST /agent/v1/result` | What the agent did with one capability at one revision. The server answers with the outcome, which is what the agent acts on |
 | `POST /agent/v1/renew` | A new certificate for the same key |
 
@@ -224,6 +231,7 @@ is not sent again once the host reports it is joined.
 | Update probation | 15 minutes from the swap. One successful authenticated poll clears it; the deadline passing without one puts the previous binary back |
 | Credential profile check (profiles on) | The name is looked up every 10 seconds. A TLS check runs when the addresses change or a poll fails, at most once every 10 seconds, and every 15 minutes with jitter |
 | Credential profile selection retry (profiles on) | While the server is not reachable or has no approved profile: from 10 seconds, doubling to 5 minutes, with jitter |
+| WinPE staging for a WIM task | Starts in the poll that brings the task, and stops after 45 minutes. The restart comes at the next poll, which follows at once |
 | Release sync, on the server | `AGENTRELEASESYNCSLEEPTIME`, default 3600 seconds. A new release reaches a host at the first poll after the sync that sees it and the host's ring delay |
 
 ## Snapin outcomes

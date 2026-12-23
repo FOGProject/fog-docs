@@ -158,6 +158,10 @@ there. You cannot create or delete a link there.
 - The `icon` of a plugin is read-only. It holds icon classes, an image address
   or `null`, not HTML.
 
+- `DELETE /boot-pins/{id}` and `DELETE /agent-tokens/{id}` take no `If-Match`,
+  because no route gives their `ETag`. FOG answers 422
+  `request.if_match_refused` and deletes nothing.
+
 ## Errors
 
 An error is a problem document (RFC 9457) with a `code`. A 422 names each field
@@ -217,6 +221,10 @@ is listed.
 The answer has `Cache-Control: no-store`. These four `POST` routes refuse an
 `Idempotency-Key` with 422 `idempotency.key_refused`, so FOG never stores a
 secret for a replay.
+
+In the OpenAPI document, a secret property has `format: password`. This applies
+to these three, and to a secret that a request takes, such as the password of a
+user. A client can use the format to hide the value.
 
 If the answer is lost:
 

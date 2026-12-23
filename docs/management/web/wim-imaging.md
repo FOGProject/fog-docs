@@ -48,7 +48,7 @@ Do these steps once.
 1. Boot the source computer into Windows and shut it down with `shutdown /s /t 0`. A restart or a Fast Startup shutdown leaves the volume hibernated.
 2. Disable BitLocker on the source computer before the shutdown.
 3. Assign the WIM image to the host and start a **Capture** task.
-4. Boot the host from the network. WinPE starts, the script runs, and the progress shows in FOG.
+4. Boot the host from the network. WinPE starts, the script runs, and the progress shows in FOG. A host with the FOG Agent can do this step itself, see [[#Start WinPE without a network boot|Start WinPE without a network boot]].
 
 The capture writes `image.wim` and `image.json` to the image folder on the
 storage node. The Windows volume needs free space for the capture. The free
@@ -58,7 +58,7 @@ space must be 70 % of the used bytes of the volume.
 
 1. Assign the WIM image to the host.
 2. Start a **Deploy** or a **Deploy - No Snapins** task.
-3. Boot the host from the network.
+3. Boot the host from the network, or let the FOG Agent start WinPE.
 
 The deploy erases the target disk. The script checks that the disk is large
 enough before it changes the disk.
@@ -79,6 +79,42 @@ the partition and gives its space to Windows. The final disk has no staging
 partition.
 
 The deploy creates no recovery partition.
+
+## Start WinPE without a network boot
+
+A Windows host that runs the FOG Agent v0.1.53 or later can start WinPE from
+its own disk. The host needs no PXE and no DHCP options for the task. There is
+no setting for this. The **Task Reboot** module must be on for the host.
+
+1. The agent downloads the WinPE media and the FOG script while Windows runs.
+2. The agent checks the size and the SHA-256 of each file against the values in
+   its own task reply. It then adds the FOG files to its copy of `boot.wim`.
+3. The agent checks its copy again and restarts the computer into WinPE once.
+
+The storage node is chosen when WinPE asks for its task, by the same rules as
+in the boot menu. This includes the Location plugin.
+
+**The host uses the network boot instead** when one of these is true:
+
+- BitLocker protects or encrypts the Windows volume.
+- The volume does not have free space for twice the size of `boot.wim` plus
+  2 GiB.
+- The computer is not an x64 computer with x64 Windows.
+- The computer is in BIOS mode and starts from the network first. The files
+  are ready, but the computer never reads them.
+- A user can replace or rename a folder above the staged files, or one of these
+  folders is a link.
+- A file does not match its SHA-256.
+- WinPE started from the disk but stopped before the task began. The computer
+  returns to Windows, and the agent tries the network boot once.
+
+The server offers the local start only when the WinPE media is ready. If the
+server is still checking a new capture, the agent uses the network boot first.
+If the task still waits when the media is ready, the agent then tries the local
+start once. A task gets no more than three restarts: network, local, network.
+
+The agent writes the reason to its log. See
+[[management/web/fog-agent#Reboots into an imaging task|Reboots into an imaging task]].
 
 ## Limits
 

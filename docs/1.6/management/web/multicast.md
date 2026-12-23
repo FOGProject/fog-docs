@@ -291,6 +291,34 @@ If FOG cannot prepare the files, it cancels the session. The log of the
 **FOGMulticastManager** service says that the archived generation could not be
 prepared. Read `fogimageverify.log` on the storage node for the cause.
 
+## The site of a session
+
+>[!info] Applies to FOG 1.8.1.762 and later.
+
+When sites are in use, a session belongs to one site or to all sites
+(FOGProject/fogproject#3535).
+
+| How the session starts | Its site |
+|---|---|
+| **Image Management → Multicast Image** | The site you choose in **Site**. If you are limited to one site, it is that site. If you are limited to several, choose one of them |
+| A host, a group, or hosts you select | The one site that all the hosts share. If they share none or several, the session is for all sites. For a user who is limited to sites, FOG counts only that user's sites |
+| **Retry incomplete hosts** | The site of the first session, if every host in the retry can join it. If not, or if the first session is for all sites, the one site that the hosts share |
+
+A session of one site takes only hosts of that site, and hosts with no site. A
+host of another site cannot join it by name, by PIN, or through the API. The boot
+menu shows `That session belongs to another site.` A session for all sites takes
+every host.
+
+A user of the site sees the session and can cancel it, also before a host joins.
+The cancel includes the hosts with no site.
+
+A user who is limited to sites but has no site cannot create a session. FOG shows
+`Your account has no site, so it cannot make a multicast session.` Give the user a
+site first. See [[1.6/management/web/site-scoping|Site scoping]].
+
+You cannot change the site of a session. When you delete a site, its sessions
+become sessions for all sites.
+
 ## A session with hosts of several sites
 
 A user who is limited to sites can act on a session only when every host in it
@@ -310,7 +338,8 @@ administrators and scheduled tasks included.
   or on the hosts you select in the host list. You can also join the session by
   name or by PIN.
 - A session you create in Image Management has no host at first. When sites are
-  in use, hosts join it only by name or by PIN.
+  in use, hosts join it only by name or by PIN. For hosts of several sites, set
+  **Site** to **All sites**.
 - Each session counts against `FOG_MULTICAST_MAX_SESSIONS`.
 
 ## Joining a session

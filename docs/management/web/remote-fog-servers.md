@@ -113,8 +113,9 @@ Click **Test** on a server card. FOG checks what a pull from that server needs.
 Use it when you add a server, and when a pull does not start. You do not have to
 remember the steps.
 
-Test only reads. It changes nothing here or on the source. In FOG 1.9 and
-later, a failed check on this server can show a **Fix** button. See
+Test only reads on the source. Here it changes only the contact status on the
+card: when the source accepts the token, FOG updates **Last contact** and clears
+the last error. In FOG 1.9 and later, a failed check on this server can show a **Fix** button. See
 [[#Fix a check from the Test line|Fix a check from the Test line]]. Each check shows a
 green tick, a yellow warning or a red cross. The checks are in two groups.
 
@@ -626,7 +627,16 @@ timed out.** FOG changes no local value.
 ## Edit or delete a server
 
 Click **Edit** on the server card to change the name, the address, the storage
-group, or **Enabled**.
+group, **Enabled**, or **Receive Bandwidth (Kbps)**.
+
+**Receive Bandwidth (Kbps)** limits image downloads from this peer on the
+receiving server. It uses the same unit as **Replication Bandwidth** on a
+storage node. The limit covers whole files, chunk ranges, and the chunk index
+data they use. Images pulled from the same peer share its limit. Leave the field
+empty or enter **0** for unlimited transfers. Saved changes take effect on the
+next pull pass for that peer. Existing pairs are unlimited after an upgrade.
+FOG pulls one image at a time. While a large file arrives at a low limit, the
+other image pulls on this server wait.
 
 - FOG refuses a change of address or storage group while images are linked to
   the server. Unlink the images first.
@@ -647,6 +657,10 @@ server as local images.
   **Allowed Networks** and the address of this server is not on the list. Check
   the list when this server gets a new address. See
   [[roles#Limiting where a role can sign in from|Allowed Networks]].
+- After you fix the cause, click **Test** to clear the old error on the card. If
+  you do not, the next pass of FOGSyncReplicator that succeeds clears it. The
+  time between passes is `SYNCREPSLEEPTIME`, 600 seconds by default. In FOG
+  1.8.1.30 and earlier, only the pass clears the error.
 
 ## An image that is pulled
 
