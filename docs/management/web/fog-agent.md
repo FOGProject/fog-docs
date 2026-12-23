@@ -253,7 +253,7 @@ it always has.
 
 #### WIM tasks start from the local disk
 
->[!info] Applies to FOG 1.9 and later, with agent v0.1.52 or later
+>[!info] Applies to FOG 1.9 and later, with agent v0.1.53 or later
 
 For a WIM task on Windows, the agent first tries to start WinPE from the local
 disk, without PXE. It downloads the WinPE media, checks each file, and restarts
@@ -269,6 +269,7 @@ The log has one line for each step:
 | `winpe: task <id>: staging WinPE on the local disk` | The download and the checks started |
 | `winpe: task <id>: WinPE is staged` | The files are ready. The computer restarts by the rules in [[#How and when it reboots\|How and when it reboots]] |
 | `winpe: armed the local WinPE for one boot` | The next start is WinPE |
+| `winpe: task <id> no longer waits for a local WinPE; removing the staged files` | The task ended, was canceled or was replaced |
 | `winpe: task <id> uses PXE: <reason>` | The task uses the network boot. The reason names what to check |
 
 When the task is canceled, the agent deletes the files and the boot entries.

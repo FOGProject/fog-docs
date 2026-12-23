@@ -82,7 +82,7 @@ The deploy creates no recovery partition.
 
 ## Start WinPE without a network boot
 
-A Windows host that runs the FOG Agent v0.1.52 or later can start WinPE from
+A Windows host that runs the FOG Agent v0.1.53 or later can start WinPE from
 its own disk. The host needs no PXE and no DHCP options for the task. There is
 no setting for this. The **Task Reboot** module must be on for the host.
 
@@ -107,6 +107,11 @@ in the boot menu. This includes the Location plugin.
 - A file does not match its SHA-256.
 - WinPE started from the disk but stopped before the task began. The computer
   returns to Windows, and the agent tries the network boot once.
+
+The server offers the local start only when the WinPE media is ready. If the
+server is still checking a new capture, the agent uses the network boot first.
+If the task still waits when the media is ready, the agent then tries the local
+start once. A task gets no more than three restarts: network, local, network.
 
 The agent writes the reason to its log. See
 [[management/web/fog-agent#Reboots into an imaging task|Reboots into an imaging task]].

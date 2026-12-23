@@ -63,7 +63,7 @@ the key was generated for, and a small amount of bookkeeping (which desired
 state revision was applied, hashes of the facts last sent, the minute a
 schedule last fired).
 
-From agent v0.1.52, a WIM task on Windows adds the folder `winpe` to the state
+From agent v0.1.53, a WIM task on Windows adds the folder `winpe` to the state
 directory. It holds the staged WinPE, about 500 MB. SYSTEM can write to it, and
 Administrators can read it. The agent deletes it when the task ends. A WIM
 capture leaves it out of the image. See
