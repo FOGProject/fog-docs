@@ -59,10 +59,9 @@ the live image. The new image is disabled until FOG checks every file.
 | What | Default | Without it |
 |---|---|---|
 | History on, in the global setting or on the image | Off | FOG archives nothing and deletes the replaced files |
-| The **FOGImageVerify** service runs on the master node that took the capture | On | FOG archives nothing: each capture deletes the replaced files and shows **PARTIAL**. Generations stay **Waiting to be chunked (full size)** only when the service stops after it claims the folder. |
+| The **FOGImageVerify** service runs on the master node that took the capture | On | Generations stay **Waiting to be chunked (full size)**. See [[management/web/image-archive#When the archive folder is not ready\|When the archive folder is not ready]]. |
 | The master node archives the image | Master node only | A restore of the generation is refused |
-| A storage file system that supports hard links | Depends on the mount | See [[management/web/image-archive#Storage that does not support hard links\|Hard links]] |
-| 64-bit PHP on the node | Every supported distribution | The service ends its pass before it claims the folder. FOG archives nothing: each capture deletes the replaced files and shows **PARTIAL**. |
+| 64-bit PHP on the node | Every supported distribution | The service does not claim the folder or chunk files. Generations stay **Waiting to be chunked (full size)**. |
 
 Only the master node that took the capture keeps the archive. That is the
 master node of the image's primary storage group, or, in FOG 1.8 and later,
@@ -305,62 +304,56 @@ machine leaves the folder alone and logs this line:
 
 Two FOG servers that were cloned from one database have the same
 **FOG_UUID**. They share one folder. The second server cannot archive. A
-capture on the second server deletes the replaced files, and the run shows
-**PARTIAL**.
+capture on the second server keeps the replaced files beside the image, and
+the run shows **PARTIAL**. See [[management/web/image-archive#When a copy cannot be archived|When a copy cannot be archived]].
 
-## Storage that does not support hard links
+## When the archive folder is not ready
 
->[!warning] History does not work without hard links
->The archive needs a storage path on a file system that supports hard links.
->Some CIFS or SMB mounts and some FUSE file systems do not. On this storage,
->the archive does not keep any history.
+The **FOGImageVerify** service claims the `.chunks/fog-<FOG_UUID>` folder with
+the `owner` file. The first capture after you turn history on can come before
+that claim. The replaced files then wait in the `pending` folder. The
+generation shows as **Waiting to be chunked (full size)**, and the service
+archives it on a later pass.
 
-When the archive is on, the **FOGImageVerify** service claims the
-`.chunks/fog-<FOG_UUID>` folder before any capture uses it. It writes the
-`owner` file to a temporary file, and links the temporary file to `owner`.
-When the link fails, the folder has no owner. A capture then archives nothing
-into it.
-
-The signs are:
-
-- The log `fogimageverify.log` on the node has this line, once an hour:
-  `Archive folder cannot be claimed on <path>; the archive stays off there (does the storage support hard links?)`
-  The line appears on any failed claim-child exit. The line before it in the
-  log names the cause. A failed link names the `owner` file.
-- Each capture on this storage succeeds, and the run shows **PARTIAL**. The
-  note reads:
-  `Image captured; the previous copy was not archived and is deleted: the storage node has not claimed its archive folder yet`
-
-FOG deletes the replaced files, as it does with no archive. No full-size copy
-stays behind. When the delete itself fails, the note reads:
-`Image captured; the previous copy was not archived and needs manual removal: <path> (<reason>)`
-
-To use the archive, move the images to a storage path on a file
-system that supports hard links.
-
->[!note] Pending folders from an earlier dev-branch build
->A `dev-branch` build from before this check could leave full-size copies in
->`.chunks/fog-<FOG_UUID>/pending/` on this storage. FOG does not remove them,
->because no machine can claim the folder. Delete them by hand. Their rows stay
->**Waiting to be chunked (full size)**, because the service skips an unclaimed
->folder. A delete of a waiting generation answers `409`. Deleting the image
->removes the rows.
+The service may never claim the folder, for example when it does not run. FOG
+then keeps at most the number of waiting copies in **Generations to keep**, for
+each image. A new capture deletes the oldest waiting copy above that number. It
+never deletes a protected one.
 
 The service claims a folder only when the storage path holds the `.mntcheck`
-file that the installer creates. A storage path without it gets no claim, and
-the log has this line once an hour:
+file that the installer creates. Without it, the log `fogimageverify.log` has
+this line once an hour:
 
     Archive step skipped on <path>: no .mntcheck file (is the storage mounted?)
 
-The first capture after you turn the archive on can come before the service's
-first pass. That capture is not archived, and the run shows the same
-**PARTIAL** note.
+>[!info] Storage without hard links
+>The archive also works on a file system without hard links, for example some
+>CIFS or SMB mounts. Up to FOG 1.8.1, the archive kept no history there.
 
-When any other part of the hand-off to the `pending` folder fails, FOG also
-deletes the replaced files. The capture succeeds, and the run shows
-**PARTIAL**. The note reads:
+## When a copy cannot be archived
 
-    Image captured; the previous copy was not archived and is deleted: <reason>
+With history on, a capture never deletes the replaced files because the archive
+failed. The capture succeeds, the replaced files stay on the storage node, and
+the run shows **PARTIAL**:
+
+    Image captured; the previous copy was not archived and is kept at <path>: <reason>
+
+`<path>` is normally the image path with `.movetmp` at the end. FOG keeps one
+such copy for each image. The next capture of the image that succeeds replaces
+it. When you delete the image with its files, FOG deletes this copy too.
+
+To use the copy, rename the folder back to the image path. To free the space,
+delete the folder.
+
+A copy can also stay in the `pending` folder with no entry on the
+**Generations** tab. The service does not delete it while its image exists, or
+when it can belong to another FOG server. It writes the path to
+`fogimageverify.log` with a line that starts with `Replaced copy kept`.
+
+>[!note] FOG 1.8.1 and earlier
+>These versions delete the replaced files when the archive cannot take them,
+>and the note ends with `is deleted: <reason>`. This includes the first
+>capture after you turn history on.
 
 ## REST API
 
