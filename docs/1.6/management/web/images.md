@@ -1034,6 +1034,8 @@ them. For that one, the deploy uses the present settings of the image.
   [[1.6/management/web/multicast#Multicast an archived generation|Multicast an archived generation]].
 - **The API:** send `generation` when you start the task. See
   [[kb/integrations/api-v1#Deploy an archived generation|the API page]].
+- **The boot menu:** when `FOG_PXE_ARCHIVE_DEPLOY` is on. See
+  [[1.6/management/fos/using-fog-boot-menu#Deploy an archived generation from the boot menu|Deploy an archived generation from the boot menu]].
 
 **Current** is the default, and it deploys the image as before. The list shows
 only the generations in the state Archived.
