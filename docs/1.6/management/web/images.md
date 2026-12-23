@@ -643,6 +643,7 @@ An image captured before this feature has no manifest. Its nodes stay at
 administrator clicks **Verify Image**.
 
 Click **Verify Image** only when you trust the copy on the master node of the
+storage group that holds the newest copy. Without a newer capture, that is the
 primary storage group. The click records that copy as the baseline. The
 baseline is not proof that the original capture was good. It only lets FOG
 find a later change. If you do not trust the copy, capture the image again.
