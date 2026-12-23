@@ -63,5 +63,5 @@ Give each session its own name, and do not use `%` in it.
 
 ## See also
 
-- [[1.6/management/web/multicast|Multicast]]
-- [[1.6/management/fos/using-fog-boot-menu|Using the FOG Boot Menu]]
+- [[management/web/multicast|Multicast]]
+- [[management/fos/using-fog-boot-menu|Using the FOG Boot Menu]]
