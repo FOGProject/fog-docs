@@ -105,6 +105,7 @@ or github issues to report the problem and get help.
 - [[windows-11-bios-san-device-hang|Windows 11 Hangs at Booting from SAN Device 0x80 on a BIOS Host]] — fixed on dev-branch
 - [[grub-ignores-enter-usb-keyboard|GRUB Ignores the Enter Key of a USB Keyboard on a BIOS Host]] — fixed on dev-branch
 - [[task-completed-webhook-not-sent|No task.completed Webhook for a Task That Completed]] — fixed on dev-branch
+- [[completed-task-changes-to-canceled|A Completed Task Changes to Canceled, or a Canceled Task Runs]] — fixed on dev-branch
 - [[nginx-install-fails|Install With nginx Fails or Shows PHP Source]] — fixed in FOG 1.7.0
 - [[nginx-install-fails-web-check-debian-hosts|nginx Install Fails "Checking web server serves FOG…Failed!" on Debian]] — fixed in FOG 1.7.0
 - [[shallow-clone-install-downloads-release-fos|Install From a Shallow Clone Downloads the Release-Tag FOS, Not Latest]] — fixed in FOG 1.7.0
