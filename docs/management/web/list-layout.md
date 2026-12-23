@@ -53,7 +53,10 @@ one-click **Deploy** and **Multi-Cast** confirmation also uses the new count.
 This applies to group Members, site Hosts, Users and Groups, and user group
 Members and Roles, in FOG 1.6 and later.
 
-**Rows per page.** The selector above the list.
+**Rows per page.** The selector above the list. Your choice stays until an
+administrator changes **FOG_VIEW_DEFAULT_SCREEN** or
+**FOG_TABLE_SCROLL_MODE**. Then the list uses the default again. See
+[[kb/troubleshooting/list-keeps-old-row-count|A List Keeps the Old Row Count]].
 
 ## What FOG remembers
 

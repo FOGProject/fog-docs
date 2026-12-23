@@ -235,6 +235,39 @@ All hosts in the group must have the same image.
 >     [[management/web/tasks#Deploys to unregistered machines|Deploys to unregistered machines]].
 >     Earlier versions leave no record of the run.
 
+#### Deploy an archived generation from the boot menu
+
+>[!info] Applies to FOG 1.9 and later
+
+You can choose an older capture of an image at the computer. This is off by
+default. To turn it on, set **FOG_PXE_ARCHIVE_DEPLOY** to on. Find it in
+**FOG Configuration → FOG Settings**, in **FOG Boot Settings**.
+
+1. Select **Deploy Image**, or deploy with a boot PIN for an image.
+2. Sign in or enter the PIN, and pick the image.
+3. In **Select image generation**, pick **Current** or a generation.
+
+**Current** is the default. **Back** returns to the main menu. Each generation
+shows its number, date, size and label. A generation marked
+`settings not recorded` uses the present settings of the image.
+
+The list shows only archived generations that have a list of their files. If
+there is none, the deploy starts as before, with the current image. See
+[[management/web/image-archive|Image Archive]].
+
+- An unattended PIN deploys the current image only.
+- The deploy is a unicast deploy. The generation must be a Partclone image.
+- The computer can wait while the storage node rebuilds the files.
+- A computer with no host record can also use this.
+
+| Message | Meaning |
+|---|---|
+| `Archived deployment from PXE is disabled` | The setting is off. |
+| `The selected archive generation is unavailable` | The generation is gone, or it has no list of its files. Pick another one. |
+| `An unattended PIN deploys the current image` | Use a PIN that is not unattended, or sign in. |
+| `The archived boot task is no longer available for this client` | Select the image again. |
+| `The server could not start the archived deployment.` | A server fault. Read the server log. |
+
 #### Requiring registration before imaging
 
 > -   **FOG 1.6.1 and later:** the **Menu Show with** setting of an

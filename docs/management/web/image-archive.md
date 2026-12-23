@@ -190,6 +190,11 @@ FOG checks each rebuilt file against a SHA-256 checksum.
 The second case is weaker. The checksum proves that FOG rebuilt what it
 archived. It does not prove that the archived files matched the capture.
 
+>[!info] Applies to FOG 1.9 and later
+>The two values show as **recorded manifest** and **no recorded manifest**.
+>The main server also builds a missing manifest from the archive. See
+>[[kb/troubleshooting/archived-image-nothing-to-check-against|Nothing to check against]].
+
 ### Free space for a restore
 
 Before the rebuild writes any file, FOG adds up the size of the files. It

@@ -163,3 +163,8 @@ or github issues to report the problem and get help.
 - [[wim-media-no-storage-cmdlets|WIM Task Stops, the WinPE Media Has No PowerShell Storage Cmdlets]] — FOG 1.9 and later
 - [[wim-capture-cloud-only-files|WIM Capture Finds Files That Are Only in the Cloud]] — FOG 1.9 and later
 - [[wim-capture-not-enough-free-space|WIM Capture Needs More Free Space on the Windows Volume]] — FOG 1.9 and later
+- [[list-keeps-old-row-count|A List Keeps the Old Row Count]] — fixed on dev-branch
+- [[menu-item-sends-no-platform|A Custom Menu Item Sends No Computer Fields or Platform]] — fixed on dev-branch
+- [[replication-image-inside-image-folder|Replication of an Image Changes the Files of an Image Inside Its Folder]] — fixed on dev-branch
+- [[capture-refused-image-folder-holds-another-image|Capture or Image Path Refused — One Image Folder Is Inside Another]] — fixed on dev-branch
+- [[archived-image-nothing-to-check-against|Archived Image Deploy Ends With "Nothing to check against"]] — FOG 1.9 and later
