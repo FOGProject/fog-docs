@@ -19,8 +19,9 @@ tags:
 >For the legacy FOG client see [[install-fog-client|Install the FOG client]].
 
 Two things answer most questions. On the machine, the agent's log:
-`C:\ProgramData\FOG\fog-agent.log` on Windows, `journalctl -u fog-agent` on
-Linux. It writes one line per change of state rather than one per poll, so
+`C:\Program Files\FOG\fog-agent.log` on Windows
+(`C:\ProgramData\FOG\fog-agent.log` up to v0.1.51), `journalctl -u fog-agent`
+on Linux. It writes one line per change of state rather than one per poll, so
 a quiet log is a healthy one, and it never contains a key, certificate or
 token, so it is safe to attach to a forum post. On the server, the host's
 **History Items → Agent Activity** tab, which carries every result and the
@@ -71,6 +72,37 @@ To wait for it and read the exit code, use `Start-Process`. `0` is success.
 
 ```
 (Start-Process msiexec.exe -Wait -PassThru -ArgumentList '/i', "$PWD\fog-agent-<version>-x64.msi", '/qn', 'SERVER=https://fog.example.org/fog', 'CAFINGERPRINT=<fingerprint>', '/l*v', 'C:\fog-agent-install.log').ExitCode
+```
+
+## The agent does not start after the update to v0.1.52
+
+The symptom, on Windows only: the server shows the update as applied, and
+then the host stops checking in. The service does not stay running, or the
+MSI exits `1603`. The agent's log and the Application event log have a line
+like this one:
+
+```
+C:\ProgramData\FOG belongs to PC01\student, not to SYSTEM or Administrators. A user could have changed the server this agent obeys, so it does not start. Install the agent again with the SERVER option
+```
+
+The line can also say that a path `can be changed by an account that is not
+an administrator`, or that it `is a link or not what the agent made`.
+
+The cause: v0.1.52 moves its state from `%ProgramData%\FOG\agent` to
+`%ProgramFiles%\FOG\agent`. It does not use an old directory that another
+account owns or can change, and an update that the agent installed itself
+does not go back to the old version.
+
+The fix: install the MSI again with `SERVER`, and with `CAFINGERPRINT` or
+`CA` if you use them. The agent starts with a new key, and the host enrolls
+again. Then delete `%ProgramData%\FOG` by hand.
+
+If the line names an administrator's own account and you are sure of the
+content, give the files to Administrators and restart the service. The host
+then keeps its identity:
+
+```
+icacls "%ProgramData%\FOG" /setowner *S-1-5-32-544 /T
 ```
 
 ## It never enrolls
@@ -622,8 +654,11 @@ Features on Windows, or stop and remove the legacy service on Linux.
 
 ## Starting over on one machine
 
-Stop the service, delete the state directory
-(`%ProgramData%\FOG\agent` or `/var/lib/fog-agent`), start it again. The
-agent generates a new key and arrives on Pending Agents as a new request for
+On Windows, stop the service and delete the state directory
+`%ProgramFiles%\FOG\agent`. Delete `%ProgramData%\FOG\agent` too if it is
+there. The server address was in that directory, so run the MSI again with
+`SERVER`. On Linux, stop the service, delete `/var/lib/fog-agent`, run
+`fog-agent enroll` again with `--server`, and start the service. The agent
+generates a new key and arrives on Pending Agents as a new request for
 the same host, with reason `rebind`, because the host still has the old key
 bound. Approving it replaces the binding.
