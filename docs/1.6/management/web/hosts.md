@@ -48,6 +48,25 @@ The **Online**, **Offline** and **Agents Enrolled** tiles are buttons. Click one
 
 A count of 0 is not a button. A count is a button only when you hold the view permission for hosts (`host.view`). When site scoping is on, the list shows only the hosts in your sites. The **Hosts**, **Disk issues**, **Pending Approval** and **Active Tasks** tiles keep their links to the full pages.
 
+## Hardware model and asset tag columns
+
+*FOG 1.9 and later.* Open **Hosts** → **List All Hosts** and use
+**Column Visibility** to show **Hardware Model**, **Other Tag #1**, or
+**Other Tag #2**. All three are hidden by default. FOG saves your column
+choices for the next time you open the list. The tag headings follow the
+labels set in **FOG Configuration** → **FOG Settings**.
+
+Use the main search box with the columns visible to find a complete or partial
+asset number or model name. Click a heading to sort, use **Column search** to
+search one field, or use **Filter** to combine conditions across fields.
+These controls search all hosts you can view across all pages. A host without
+an assigned model or inventory stays in the list with empty cells.
+
+On **Export Hosts**, **CSV (All)** downloads every row matching the filters on
+that export page. The `hardwareModelID` field contains the model name.
+The `otherTag1` and `otherTag2` fields contain the inventory tag values
+as plain text. The tag fields are informational in the host CSV.
+
 ## Adding a new host
 
 [[1.6/management/web/storage-node#Adding a Storage Node|Adding a Storage Node]]
