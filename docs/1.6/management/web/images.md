@@ -1043,6 +1043,9 @@ sites.
 | `The storage node with the archived generation is disabled or has no client slots` | Turn on the storage node, or set its **Max Clients** above 0. |
 | `Archived deployment source is unavailable` | The files of the generation could not be prepared or read. Read `fogimageverify.log` on the storage node. |
 | `The archived generation does not support native unicast deployment` | The generation is not a Partclone image. |
+| `Image is not compatible with this host: image is {architecture}, host is {architecture}` | FOG checks the architecture that it recorded with the generation, not the one of the present image. Pick a generation that was captured from the architecture of the host. |
+| `Choosing the target disk at the client does not support a multiple-disk image` | The generation was captured as a multiple-disk image. Clear the target disk option, or pick another generation. |
+| `The host no longer uses the selected image` | The image of the host changed after you opened the page. Open the host again and pick the generation. |
 
 ### Audit events
 
