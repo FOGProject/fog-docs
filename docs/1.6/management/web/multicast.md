@@ -382,8 +382,12 @@ No multicast sender answered on port <port> within <seconds> seconds. The sessio
    This deploy wrote nothing to the disk.
 ```
 
-A computer that joins at a later file stops with `Multicast stream mismatch`
-and the same last line. Start a new session for that computer.
+A computer that joins after the first file stops with this message:
+
+```
+This computer joined the multicast session too late: the server is already sending <file>, and this deploy starts with <file>. Start a new deploy for this computer
+   This deploy wrote nothing to the disk.
+```
 
 These are the limits:
 

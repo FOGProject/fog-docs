@@ -27,6 +27,12 @@ Each client stops at the start of the restore with:
 Multicast stream mismatch: expected myimage but the server is sending myimage.000. The receiver is out of step with the sender, which would restore this image onto the wrong partition
 ```
 
+FOS releases that include FOGProject/fos#308 show this text for the same fault. The computer is not late:
+
+```
+This computer joined the multicast session too late: the server is already sending myimage.000, and this deploy starts with myimage.
+```
+
 `myimage` is the image path. The image type is **Raw Image (Sector By Sector, DD, Slow)**. The IP family of the session does not matter.
 
 ## Cause
