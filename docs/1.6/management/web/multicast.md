@@ -362,6 +362,41 @@ If you typo the session name, FOG offers to create a session with that name
 rather than dropping you out of the menu. Answer `0` to the expected-clients
 prompt to go back and re-enter the name instead.
 
+### Waiting for the multicast session to start
+
+>[!info] Applies to FOS releases that include FOGProject/fos#308
+
+A multicast deploy now joins the session before it writes the disk. The screen
+shows this line before the partition layout:
+
+```
+Waiting for the multicast session to start
+```
+
+FOS writes to the disk only after the first data of the right file arrives. A
+computer that misses the session keeps its disk. The task stops with a message
+such as this:
+
+```
+No multicast sender answered on port <port> within <seconds> seconds. The session may have started without this host or been canceled
+   This deploy wrote nothing to the disk.
+```
+
+A computer that joins at a later file stops with `Multicast stream mismatch`
+and the same last line. Start a new session for that computer.
+
+These are the limits:
+
+- The sender drops a computer that takes no data for about three minutes. The
+  other computers wait while one computer writes its partition table.
+- With several NVMe disks that need a new sector size, one 60-second warning
+  names all of them. The format of each disk adds more time.
+- A debug multicast task writes the partition table before it joins. A late
+  one can still lose its disk.
+- A FOG server without the `mcstreamid` capability does not name its files.
+  Then FOS cannot see which file arrives first.
+- Unicast deploys and MBR-only deploys do not change.
+
 ### Which session a name joins
 
 >[!info] Applies to FOG 1.9 and later
