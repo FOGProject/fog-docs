@@ -230,7 +230,7 @@ When sites are in use, a session belongs to one site or to all sites
 |---|---|
 | **Image Management → Multicast Image** | The site you choose in **Site**. If you are limited to one site, it is that site. If you are limited to several, choose one of them |
 | A host, a group, or hosts you select | The one site that all the hosts share. If they share none or several, the session is for all sites. For a user who is limited to sites, FOG counts only that user's sites |
-| **Retry incomplete hosts** | The site of the first session, if every host in the retry can join it |
+| **Retry incomplete hosts** | The site of the first session, if every host in the retry can join it. If not, or if the first session is for all sites, the one site that the hosts share |
 
 A session of one site takes only hosts of that site, and hosts with no site. A
 host of another site cannot join it by name, by PIN, or through the API. The boot
@@ -242,7 +242,7 @@ The cancel includes the hosts with no site.
 
 A user who is limited to sites but has no site cannot create a session. FOG shows
 `Your account has no site, so it cannot make a multicast session.` Give the user a
-site first. See [[site-scoping|Site scoping]].
+site first. See [[1.6/management/web/site-scoping|Site scoping]].
 
 You cannot change the site of a session. When you delete a site, its sessions
 become sessions for all sites.
