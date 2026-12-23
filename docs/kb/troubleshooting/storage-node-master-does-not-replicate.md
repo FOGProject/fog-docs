@@ -33,7 +33,7 @@ the main server. The service on the node then acts as if replication is off.
 
 ## Fixed in
 
-FOG 1.8.1 `dev-branch` VERSION_HERE and later releases.
+FOG 1.8.1 `dev-branch` 1.8.1.566 and later releases.
 
 ## Fix
 

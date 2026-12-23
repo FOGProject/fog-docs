@@ -219,7 +219,7 @@ FOG never deletes a symlink, a `.key` file, or a `.srvprivate` file on the
 target.
 
 FOG also deletes nothing on the target when it cannot trust the source folder
-(VERSION_HERE and later):
+(1.8.1.566 and later):
 
 - The source folder holds no file, for example because a disk is not mounted.
   The log says `the folder on this node holds no file; the files on <node> stay
@@ -318,7 +318,7 @@ An image copy works as it did before:
 - Group to group goes only to the groups associated with the image.
 - A file that exists only on the target is deleted. FOG deletes none when the
   source folder holds no file, or when a part of it cannot be read
-  (VERSION_HERE and later).
+  (1.8.1.566 and later).
 - The replicator checks each image path before the copy. See
   [[replication-refused|Replication Refused]].
 
@@ -369,7 +369,7 @@ the whole file.
   verification; it is not replicated until it verifies`. Fix or capture the
   master copy again, then click **Verify Image**.
 - The service does not replace a copy that Image Verify has verified with one
-  that it has not (VERSION_HERE and later). The log says `the copy on <target>
+  that it has not (1.8.1.566 and later). The log says `the copy on <target>
   is verified and the copy on <source> is not; nothing is sent to <target>
   until Image Verify has checked the copy on <source>`. Make sure that the
   **FOGImageVerify** service runs on the source node.

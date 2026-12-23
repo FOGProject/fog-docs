@@ -422,7 +422,7 @@ run is captured in `error_logs/foginstall.log`, and more detailed errors are
 written to `error_logs/fog_error_<version>.log`. Both live in the directory you
 ran the installer from (the `bin/` directory of the cloned repo).
 
-The logs do not hold the passwords that the installer shows (VERSION_HERE and
+The logs do not hold the passwords that the installer shows (1.8.1.568 and
 later). The installer shows them on the terminal only, and removes them from the
 logs of earlier runs. If you shared an install log of an older version, look in
 it for `Management Password`, `Database root password` and `DB_password`, and
