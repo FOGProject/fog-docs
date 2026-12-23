@@ -705,6 +705,33 @@ This task will update and load ClamAV and scan the partition for viruses. It wil
 
 The hardware inventory task will execute the same task as the fog.reginput client side task. Since the host is already registered, all it will do is update the computers inventory and restart. It is visioned that this task could be run on a regular interval on a group of all computers in your network, or some sub group of computers in your network. Then on the next reboot of those computers an inventory would be performed.
 
+## Which image a deploy used
+
+>[!info] Applies to FOG 1.9 and later
+
+FOG records which copy of the image each deploy used, with its generation
+number.
+
+1. Open **Task Management → Task Logs**.
+2. Set **Entry Type** to **State changes** or **All**.
+3. Find the row of the deploy with the state **Complete**, and read its
+   **Message**. Click the row to see the full text.
+
+| Message | Meaning |
+|---|---|
+| `Current generation 3` | The deploy used the current image. Its generation was 3 when the computer checked in. |
+| `Archived generation 0` | The deploy used an archived generation. 0 is a valid number. |
+| No message | FOG did not record it. The deploy finished before the update to this version, or it was running during the update. |
+
+FOG records the copy when the computer checks in. The record stays when you
+delete the task, or when the archive removes that generation. For a multicast,
+each computer gets its own record.
+
+The audit log gets the same fact as a `task.deploy.source` event. See
+[[1.6/management/web/images#Audit events|Audit events]]. To deploy an older
+copy, see
+[[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]].
+
 ## Scheduling
 
 As of version 0.27 of FOG, select tasks can be scheduled using a static date/time combination or using a cron style repetitive task scheduling. Task scheduling can be performed on either single hosts, or on groups of computers. One thing to note about task scheduling that isn't intuitive is that it **requires an image to be associated with the host, even for non-image based tasks!** The reason for this is because tasks are only run on the master storage node associated with that host, and the only way to tie a storage node to a host is via an image. We did this to prevent multiple storage nodes to try running the same task for a specific host.

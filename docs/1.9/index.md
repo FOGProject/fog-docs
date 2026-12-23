@@ -51,6 +51,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   deploy an older capture of an image and keep the current image
 - [[1.6/management/fos/using-fog-boot-menu#Deploy an archived generation from the boot menu|Choose an archived image at the boot menu]]:
   off until you turn on `FOG_PXE_ARCHIVE_DEPLOY`
+- [[management/web/tasks#Which image a deploy used|Which image a deploy used]]:
+  the task log and the audit log name the generation of each deploy
 - [[1.6/management/web/multicast#Multicast an archived generation|Multicast an archived generation]]:
   send an older capture of an image to many machines at once
 - [[1.6/management/fos/using-fog-boot-menu#Replace Existing Host|Replace Existing Host]]:

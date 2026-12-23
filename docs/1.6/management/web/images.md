@@ -1056,6 +1056,9 @@ that node. If the node is disabled or has no client slots, FOG refuses the
 deploy. A host at another site reads the image across the link between the
 sites.
 
+After the deploy, the task log shows which generation it used. See
+[[management/web/tasks#Which image a deploy used|Which image a deploy used]].
+
 | Message | Cause and fix |
 |---|---|
 | `No eligible storage node has the archived generation` | No storage node of the image holds the generation. Pick another generation. |
@@ -1079,6 +1082,7 @@ and the replicator write their rows as `(system)`.
 | `image.repair.started` | The replicator starts to repair a copy (`IMAGEVERIFYREPAIR` on). |
 | `image.repair.succeeded` | A repaired copy verifies. |
 | `image.repair.failed` | A copy is still **Failed** after 3 repair attempts. |
+| `task.deploy.source` | A deploy finishes (FOG 1.9 and later). The text names the image by its ID, and the current or archived generation, for example `Image 12: Archived generation 0`. The event belongs to the task. |
 | `image.repair.nosource` | The replicator does not copy an image because the master copy is **Failed**, or because it has stayed unverified for one full verification interval (`IMAGEVERIFYSLEEPTIME`). |
 
 Each event is written once for each condition, not on every cycle. A new
