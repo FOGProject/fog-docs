@@ -622,15 +622,27 @@ completion time, an error, or live progress for an index. The **Last Attempt**,
 
 **Image Archive** shows one row per recorded archive generation. The
 **Source** column shows its storage node and group when available.
-**Awaiting archive** is the pending state. **Archived** means FOG recorded
-successful archive creation. **Broken** means FOG marked the archive
-unavailable. **Deletion recorded** shows a deletion FOG has recorded.
-These records do not include diagnostic text for a broken archive.
+
+| Status | Meaning |
+|---|---|
+| Awaiting archive | The generation is recorded, and its archive is not complete yet. |
+| Archived | FOG recorded that the archive is complete. |
+| Broken | FOG marked the archive as unusable. The record holds no reason. |
+| Deletion recorded | FOG recorded the deletion of the archive. The deletion is not complete yet. |
+| Archive state unknown | The record holds a state that this page does not know. |
 
 **Image Restore** shows one row per regular restore request. The **Image**
-column shows the source image followed by the new image. A request can be
-**Queued**, show that reconstruction or placement was recorded, or end as
-**Restored** or **Failed**. **Details** shows any diagnostic FOG recorded.
+column shows the source image followed by the new image.
+
+| Status | Meaning |
+|---|---|
+| Queued | Someone asked for the restore. It has not started. |
+| Reconstruction recorded, activity unconfirmed | The record says FOG rebuilds the image files. The service gives no proof that a worker is still active. |
+| Placement recorded, activity unconfirmed | The record says FOG moves the rebuilt files into place. The service gives no proof that a worker is still active. |
+| Restored | The new image is ready. |
+| Failed | The restore failed. The **Details** column gives the reason that FOG recorded. |
+| Restore state unknown | The record holds a state that this page does not know. |
+
 When the archive record has expired, its storage information can be blank.
 Preparations for deploying an archived generation are tracked separately.
 
