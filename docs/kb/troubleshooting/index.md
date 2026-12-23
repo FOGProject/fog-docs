@@ -109,6 +109,7 @@ or github issues to report the problem and get help.
 - [[windows-11-bios-san-device-hang|Windows 11 Hangs at Booting from SAN Device 0x80 on a BIOS Host]] — fixed on dev-branch
 - [[grub-ignores-enter-usb-keyboard|GRUB Ignores the Enter Key of a USB Keyboard on a BIOS Host]] — fixed on dev-branch
 - [[task-completed-webhook-not-sent|No task.completed Webhook for a Task That Completed]] — fixed on dev-branch
+- [[one-graphics-card-shows-as-two|One Graphics Card Shows as Two in the Host Inventory]] — fixed on dev-branch
 - [[ended-task-becomes-active-again|A Canceled Task or Snapin Becomes Active Again]] — fixed on dev-branch
 - [[completed-task-changes-to-canceled|A Completed Task Changes to Canceled, or a Canceled Task Runs]] — fixed on dev-branch
 - [[nginx-install-fails|Install With nginx Fails or Shows PHP Source]] — fixed in FOG 1.7.0
