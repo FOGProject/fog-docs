@@ -629,6 +629,10 @@ complete", so the page does not tell a visitor about your setup.
 
 ## Upgrade notes
 
+- **After the FOG update, open the Plugins page.** If the LDAP plugin shows
+  **Update available**, select it and click **Update selected**. This adds the
+  table for the directory ID of each person. Until then, FOG finds directory
+  people by username only.
 - **Check your group mappings before you update to LDAP plugin v1.6.44.**
   Earlier versions also accepted a mapped name that was only a part of the
   group's DN. Someone who had access only that way cannot sign in after the
