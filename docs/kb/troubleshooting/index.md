@@ -38,6 +38,7 @@ or github issues to report the problem and get help.
 - [[replication-refused|Replication Refused — Not Syncing Snapin or Image]]
 - [[storage-node-master-does-not-replicate|Storage Node Master Does Not Replicate]] — FOG 1.8.0, fixed in later releases
 - [[replication-files-not-confirmed|Replication Log Says Files Are Not Yet Confirmed]] — FOG 1.6 and later
+- [[replication-deletes-good-copy|Replication Deletes a Good Copy on Another Storage Node]] — fixed on dev-branch
 - [[image-recopied-every-pass|Image Is Copied Again on Every Replication Pass]] — fixed on dev-branch
 - [[new-storage-node-replicates-slowly|Replication to or From a New Storage Node Is Very Slow]] — fixed on dev-branch
 - [[deploys-wait-behind-firmware-window|Deploys Wait Behind a Deploy That Waits for the Firmware Window]] — fixed on dev-branch
@@ -136,6 +137,7 @@ or github issues to report the problem and get help.
 - [[winpe-media-delete-refused|WinPE Media Delete Is Refused — "This WinPE media is used by the iPXE menu entry"]] — FOG 1.8 and later
 - [[winpe-entry-not-in-boot-menu|The WinPE Entry Does Not Show in the Boot Menu]] — FOG 1.8 and later
 - [[image-delete-refused-hosts-outside-sites|Deleting an Image Is Refused When Hosts Outside Your Sites Use It]] — fixed on dev-branch
+- [[multicast-session-does-not-end|A Multicast Session Does Not End, or Ends With the Wrong State]] — fixed on dev-branch
 - [[multicast-join-gets-another-image|A Host That Joins a Multicast Session by Name Gets Another Image]] — fixed on dev-branch
 - [[wim-no-multicast|WIM Images Do Not Support Multicast]] — FOG 1.9 and later
 - [[wim-only-deploy-and-capture|WIM Images Support Only Deploy and Capture Tasks]] — FOG 1.9 and later
