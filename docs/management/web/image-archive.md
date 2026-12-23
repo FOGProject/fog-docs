@@ -338,12 +338,29 @@ the run shows **PARTIAL**:
 
     Image captured; the previous copy was not archived and is kept at <path>: <reason>
 
-`<path>` is normally the image path with `.movetmp` at the end. FOG keeps one
-such copy for each image. The next capture of the image that succeeds replaces
-it. When you delete the image with its files, FOG deletes this copy too.
+`<path>` is normally `<image path>.movetmp.img<ID>.gen<number>`: the image ID
+and the generation of the copy. Each later capture of the image tries to archive
+these copies again, the oldest first.
 
-To use the copy, rename the folder back to the image path. To free the space,
-delete the folder.
+- **Disk space:** each kept copy is a full copy. Waiting and kept copies
+  together stay within **Generations to keep**. Above that number, FOG deletes
+  the oldest one, and never a protected one.
+- **History turned off later:** the kept copies stay, and the run gives their
+  number. Delete the folders to free the space.
+- **Image deleted with its files:** FOG deletes the kept copies too.
+- **Image path changed:** the kept copies stay at the old path. Delete them by
+  hand.
+
+To use a copy, move the current image folder away, then rename the copy to the
+image path.
+
+When the folder name of an image is very long, there is no room for a second
+copy beside it. The next capture then stops before it replaces anything:
+
+    Shorten the image path, or set Generations to keep to 0.
+
+A shorter path is for new captures only. FOG does not move the existing folder.
+A new image path can have at most 210 bytes in its last folder name.
 
 A copy can also stay in the `pending` folder with no entry on the
 **Generations** tab. The service does not delete it while its image exists, or
