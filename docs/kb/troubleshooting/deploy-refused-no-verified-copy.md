@@ -39,6 +39,11 @@ The usual reasons:
 
 - The image was captured before image verification existed, and nobody
   clicked **Verify Image**. Its nodes are **Not Verified**.
+- The newest copy of the image is in a storage group that is not its primary
+  group, on a FOG version from before 2026-12-23. The image then stays at
+  **Not Verified**, with the message "There is no manifest yet." Update the
+  main server to `dev-branch` or a later release. The node records the
+  manifest on its next check.
 - The image was captured again, and the nodes have not checked the new
   capture yet. Their old result is **Stale**.
 - A node's copy is **Failed** or **Unavailable**.
