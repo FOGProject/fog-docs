@@ -715,6 +715,10 @@ FOG approves only the key that the page showed, and it records the approval in
 the audit log. You need the `storagenode.edit` permission. Approve the key on
 each node record that has the node's address.
 
+If you add a second node record for a machine that already is a storage node,
+run the installer on that machine again. The new record has no key until then,
+and the FOG server refuses the check results for it.
+
 While the FOG server refuses the results, nothing is lost. The node keeps
 them and sends them again on its next pass.
 
