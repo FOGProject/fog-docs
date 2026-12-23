@@ -589,13 +589,14 @@ The person who starts the deploy needs no permission for Firmware Update tasks, 
 With `after`, the deploy finishes first and the firmware cannot delay or break it. When the deploy ends, also when it fails, FOG creates a Firmware Update task for the host. The deploy keeps its own result, and the firmware task has its own entry in the task list and in the task logs.
 
 - FOS runs the Firmware Update task in the same boot, before the final reboot or shutdown. This needs a FOS release that supports it. An older FOS reboots, and the task runs at the next network boot.
-- The shutdown choice of the deploy moves to the Firmware Update task. The host shuts down when the firmware is done.
+- The shutdown choice of the deploy moves to the Firmware Update task. The host shuts down when the firmware is done, or when the update fails. After a failed deploy with shutdown on, the host powers off, and FOG wakes it for the Firmware Update task.
 - When the deploy ends outside `FOG_FIRMWARE_WINDOW`, FOG creates no task now. The host boots into its new system, and FOG schedules the Firmware Update task for the next time the window opens. The task wakes the host.
-- When `FOG_FIRMWARE_MAX_CONCURRENT` is reached, FOG schedules the task for 30 minutes later, or for the next opening if the window is closed by then.
-- The task log of the deploy gets a warning with the scheduled time. The schedule is under **Task Management → Scheduled Tasks**, where you can cancel it. A host has only one such schedule, also after a second deploy.
+- When `FOG_FIRMWARE_MAX_CONCURRENT` is reached, FOG schedules the task for 30 minutes later, or for the next opening if the window is closed by then. Firmware tasks that still wait to start count here too, so the hosts of one multicast do not wait for each other.
+- The task log of the deploy gets a warning with the scheduled time. The schedule is under **Task Management → Scheduled Tasks**, where you can cancel it. A host has only one such schedule. A later deploy moves it, or removes it when the update can start at once.
+- A one-time Firmware Update that you scheduled for the host yourself stays. When it runs no later than FOG's own would, FOG makes none, and the task log says so.
 
 >[!warning] BIOS updates and a scheduled task need a network boot
->A BIOS update is applied during a reboot, and FOS checks the result at the next network boot. A host that starts from its disk first does not come back to FOS. Its Firmware Update task then stays open until the host network-boots, and the final shutdown does not happen. The task log says so. A scheduled Firmware Update task also starts only when the host network-boots.
+>A BIOS update is applied during a reboot, and FOS checks the result at the next network boot. A host that starts from its disk first does not come back to FOS. Its Firmware Update task then stays open until the host network-boots, and the final shutdown does not happen. The task log says so. On such a host, the legacy FOG Client can reboot the computer again and again while the task is open. The FOG Agent reboots it once for each task. Cancel the task to stop this. A scheduled Firmware Update task also starts only when the host network-boots.
 
 `after` also applies to Multicast and to **Deploy - No Snapins**. It does not apply to these:
 
