@@ -102,6 +102,7 @@ or github issues to report the problem and get help.
 - [[save-succeeds-but-change-does-not-stick|A Save Reports Success, but the Change Does Not Stick]] — fault log line in FOG 1.7.0 and later
 - [[task-history-shows-in-progress-after-failure|Task History Shows In-Progress for a Task That Failed]] — fixed in FOG 1.7.0
 - [[windows-11-bios-san-device-hang|Windows 11 Hangs at Booting from SAN Device 0x80 on a BIOS Host]] — fixed on dev-branch
+- [[grub-ignores-enter-usb-keyboard|GRUB Ignores the Enter Key of a USB Keyboard on a BIOS Host]] — fixed on dev-branch
 - [[task-completed-webhook-not-sent|No task.completed Webhook for a Task That Completed]] — fixed on dev-branch
 - [[nginx-install-fails|Install With nginx Fails or Shows PHP Source]] — fixed in FOG 1.7.0
 - [[nginx-install-fails-web-check-debian-hosts|nginx Install Fails "Checking web server serves FOG…Failed!" on Debian]] — fixed in FOG 1.7.0
