@@ -142,6 +142,11 @@ only the hosts in your sites.
     It must be unique. By convention it matches the image name, contains no
     spaces, and is lower-case.
 
+-   **Give each image its own folder.** On `dev-branch` now, and in stable
+    with the next release, FOG refuses a path inside or around the folder of
+    another image. See
+    [[kb/troubleshooting/capture-refused-image-folder-holds-another-image|Capture or Image Path Refused]].
+
 ### Operating System
 
 -   The **Operating System** tells FOG which OS the image contains. Select

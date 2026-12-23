@@ -166,3 +166,4 @@ or github issues to report the problem and get help.
 - [[list-keeps-old-row-count|A List Keeps the Old Row Count]] — fixed on dev-branch
 - [[menu-item-sends-no-platform|A Custom Menu Item Sends No Computer Fields or Platform]] — fixed on dev-branch
 - [[replication-image-inside-image-folder|Replication of an Image Changes the Files of an Image Inside Its Folder]] — fixed on dev-branch
+- [[capture-refused-image-folder-holds-another-image|Capture or Image Path Refused — One Image Folder Is Inside Another]] — fixed on dev-branch
