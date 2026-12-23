@@ -113,6 +113,7 @@ or github issues to report the problem and get help.
 - [[secure-boot-enroll-already-trusted-setup-mode|Secure Boot Enrollment Says "Already Trusted" and the Machine Stays in Setup Mode]] — fixed in FOS Latest (fos#278)
 - [[ad-tab-save-clears-or-changes-ou|Saving a Host's Active Directory Tab Clears or Changes Its OU]] — fixed in FOG 1.7.2
 - [[ad-tab-update-freezes-with-directory-groups|Host Active Directory Tab Freezes on Update With the Directory Groups Plugin]] — fixed in FOG 1.8.0
+- [[ldap-user-refused-group-name|LDAP User Refused After an Update — Group Name]] — LDAP plugin v1.6.44 matches the exact group name
 - [[printer-second-save-reverts-field|A Printer's Second Save Reverts the Port, IP or Driver File]] — fixed in FOG 1.7.2
 - [[site-catch-all-box-does-not-stay-ticked|The Catch-All Site Box Does Not Stay Ticked]] — fixed in FOG 1.7.2
 - [[wrong-final-block-length-error|A Page or Client Request Shows "wrong final block length"]] — fixed in FOG 1.7.2
