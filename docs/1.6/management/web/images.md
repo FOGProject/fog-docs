@@ -977,7 +977,7 @@ was captured again. Each row shows these columns:
 | Generation | The generation number. |
 | State | The state of the generation. See the table below. |
 | Size | The size of the generation. A generation that waits to be chunked has no size. |
-| Checked against | `capture manifest` or `no capture manifest`. |
+| Checked against | `capture manifest` or `no capture manifest`. In FOG 1.9 and later, `recorded manifest` or `no recorded manifest`. |
 | Created | When the row was created. |
 
 | State on the tab | Meaning |
