@@ -324,6 +324,24 @@ other update is running, the lock was held by a connection that has since
 closed. The database releases it when that connection ends, so the next try
 works.
 
+### "The database connection was lost during the update"
+
+>[!info] Applies to later FOG 1.8.1 `dev-branch` builds, and later releases
+
+The full message is: "The database connection was lost during the update. The
+update stopped there. Run it again to finish it."
+
+The database server closed the connection while the update was running. Common
+causes are a restart of the database, too little memory, or a time limit such
+as `wait_timeout`.
+
+FOG saves the steps that finished. Make sure that the database service is
+running, then start the update again on the schema page, or run the installer
+again. The update continues after the last finished step.
+
+If the message comes back at the same step, read the log of the database
+service for the time of the update.
+
 ### "This database ran schema steps this version does not know"
 
 >[!info] Applies to FOG 1.8.0 and later
