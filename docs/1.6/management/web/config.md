@@ -526,7 +526,7 @@ An older FOS sends no credential, so the server refuses its firmware inventory p
 
 >[!info] Applies to FOG 1.7 and later
 
-Two settings in the **Firmware** category hold a Firmware Update task, a Secure Boot dbx Update task, or a Deploy task with **Update firmware first**, before it starts. A Deploy task that does not update firmware first is never held. Both are off by default. A Firmware Inventory task is never held.
+Two settings in the **Firmware** category hold a Firmware Update task, a Secure Boot dbx Update task, or a Deploy task with **Update firmware first**, before it starts. A Deploy task that does not update firmware first is never held. With [[1.6/management/web/config#Firmware updates before every deploy|FOG_FIRMWARE_WITH_DEPLOY]] on `before`, only a deploy with **Wait for the firmware update window** is held. Both are off by default. A Firmware Inventory task is never held.
 
 | Setting | Value | Effect |
 |---|---|---|
@@ -561,11 +561,14 @@ To start the tasks at a set time, schedule them with **Schedule Later** or **Cro
 
 - Multicast
 - **Deploy - No Snapins**
+- **Deploy - Debug**
 - A WIM image, which deploys as before
 - A computer that is not registered
 
->[!warning] The firmware window and limit then hold every deploy
->With `before` on and `FOG_FIRMWARE_WINDOW` set to `22:00-05:00`, a deploy that starts at noon waits until 22:00. `FOG_FIRMWARE_MAX_CONCURRENT` also limits how many of these deploys run at once.
+>[!info] A deploy that nobody asked to wait does not wait
+>With `before` on, a deploy that checks in outside `FOG_FIRMWARE_WINDOW`, or while `FOG_FIRMWARE_MAX_CONCURRENT` is reached, goes on at once without the firmware step. FOS shows `No firmware updates` with an HTTP error, then deploys the image. The limit counts each running deploy that updates firmware first, also while it writes the image. With a limit of 2, a group of 30 computers can deploy 28 of them without firmware updates.
+>
+>To make a deploy wait for the window and the limit, tick **Wait for the firmware update window** on the task page. This needs permission to start Firmware Update tasks.
 
 The person who starts the deploy needs no permission for Firmware Update tasks, because the administrator made the choice in the setting. See [[management/web/tasks#Update firmware first on a deploy|Update firmware first on a deploy]].
 
