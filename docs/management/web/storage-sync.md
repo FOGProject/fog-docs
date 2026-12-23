@@ -509,13 +509,15 @@ contact a source server, and it starts no operation. The FOG services own the
 work. For how to link and pull an image, see
 [[remote-fog-servers|Remote FOG Servers]].
 
-The tab shows three operations:
+The tab shows five operations:
 
 | Operation | What the rows show |
 |---|---|
 | Remote Image Synchronization | The images that this server pulls from a remote FOG server. |
 | Image Integrity Verification | The verification state of each image on each storage node. |
 | Chunk Index Generation | The state of the chunk index of each image on each storage node. |
+| Image Archive | The last recorded state of each archive generation. |
+| Image Restore | The recorded state of requests to restore a generation as a new image. |
 
 #### Who sees the tab
 
@@ -531,19 +533,23 @@ permissions:
 | Remote Image Synchronization | `remoteserver.view`, `image.view`, `storagegroup.view` |
 | Image Integrity Verification | `image.view`, `storagegroup.view`, `storagenode.view` |
 | Chunk Index Generation | `image.view`, `storagegroup.view`, `storagenode.view` |
+| Image Archive | `image.view`, `storagegroup.view`, `storagenode.view` |
+| Image Restore | `image.view`, `storagegroup.view`, `storagenode.view` |
 
+Image Restore also requires visibility of both the source image and the new image.
 A user who holds none of these sees the page as before, with no tab.
 
 #### The table
 
-All operations share one table:
+All operations share one table. Timestamps use your FOG display time zone and
+date and time format. The site defaults apply until you set a display preference.
 
 | Column | Meaning |
 |---|---|
 | Operation | The name of the operation. |
-| Source | The name of the remote server. **Disabled** follows the name when the server is disabled. **Unreachable since** *time* follows it when the source did not answer. Only Remote Image Synchronization fills this column. |
+| Source | The name of the remote server. **Disabled** follows the name when the server is disabled. **Unreachable since** *time* follows it when the source did not answer. For Image Archive and Image Restore it shows the archive node and group, when available. |
 | Destination | Where the work goes: the storage node, and its storage group when the group name differs. For a remote pull, the destination is the storage group. |
-| Image | The name of the local image. **Image deleted** means that the local image is gone, but the link is still there. |
+| Image | The name of the local image. Image Restore shows the source and restored image names. **Image deleted** means that the local image is gone, but the link is still there. |
 | Recorded Generation | The generation that the record names. For a remote pull, this is the generation at the source, as FOG last recorded it. |
 | Current Local Generation | The generation of the local image. |
 | Status | The state of the operation. See the tables below. |
@@ -551,7 +557,7 @@ All operations share one table:
 | Automatic | **Yes** when the link pulls a new generation by itself. |
 | Last Attempt | When the service last tried the work. |
 | Last Success | When the work last finished. |
-| Details | The message that the service recorded, and the last error from the source. |
+| Details | The recorded message, last error, or creation time, as available for the operation. |
 
 An empty cell shows a dash.
 
@@ -611,6 +617,27 @@ Only the local node is checked. A remote storage node, or a file that FOG
 cannot read, shows **Index state unknown**. The service does not store a
 completion time, an error, or live progress for an index. The **Last Attempt**,
 **Last Success**, and **Details** columns stay empty for these rows.
+
+#### Image Archive and Image Restore rows
+
+**Image Archive** shows one row per recorded archive generation. The
+**Source** column shows its storage node and group when available.
+**Awaiting archive** is the pending state. **Archived** means FOG recorded
+successful archive creation. **Broken** means FOG marked the archive
+unavailable. **Deletion recorded** shows a deletion FOG has recorded.
+These records do not include diagnostic text for a broken archive.
+
+**Image Restore** shows one row per regular restore request. The **Image**
+column shows the source image followed by the new image. A request can be
+**Queued**, show that reconstruction or placement was recorded, or end as
+**Restored** or **Failed**. **Details** shows any diagnostic FOG recorded.
+When the archive record has expired, its storage information can be blank.
+Preparations for deploying an archived generation are tracked separately.
+
+The timestamp in **Details** is when FOG created the archive record or received
+the restore request, shown in your display time zone. These records have no
+finish timestamp, historical storage pool ID or live progress. The status
+shows the last recorded phase.
 
 #### Filters, limit and refresh
 
