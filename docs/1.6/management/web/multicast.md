@@ -221,7 +221,7 @@ shows the box, and a scheduled deploy still starts one session.
 
 ## The site of a session
 
->[!info] Applies to FOG FOG BUILD and later.
+>[!info] Applies to FOG 1.8.1.762 and later.
 
 When sites are in use, a session belongs to one site or to all sites
 (FOGProject/fogproject#3535).
