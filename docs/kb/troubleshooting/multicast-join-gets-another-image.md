@@ -47,12 +47,14 @@ A `%` in the name was also a wildcard. The name `lab 5%` matched a session named
 
 Update to a FOG version that has the fix. Then:
 
-- A join takes only a session with the whole name and with the image of the host.
-  No character in the name is a wildcard. Case, accents and trailing spaces do not
+- Through the REST API, a join takes only a session with the whole name and with
+  the image of the host.
+- At the boot menu, a session with the image of the host comes first. When only a
+  session of another image has the name, the host joins that one and takes its
+  image.
+- No character in the name is a wildcard. Case, accents and trailing spaces do not
   matter, as before.
-- If two sessions match, FOG takes the first open one, at the boot menu and
-  through the REST API.
-- At the boot menu, the host takes the image of the session you choose.
+- If two sessions of the same image match, FOG takes the first open one.
 - If the REST API finds no session with the name and the image of the host in the
   host's storage group, it starts a new session with that name and with the image
   assigned to the host. To join a session of another image, assign that image to
