@@ -50,7 +50,7 @@ this is a gear wheel leading to a three-page workflow instead — see the
 | **Plugin Name** | The plugin's machine name, and any status badge |
 | **Description** | From the plugin's own manifest |
 | **Version** | The plugin's version, or an em dash if it never declared one |
-| **Location** | The directory the code was found in — this is how you tell a bundled plugin from one you installed yourself |
+| **Path** | The directory the code was found in — this is how you tell a bundled plugin from one you installed yourself |
 | **Activated** | Whether its hooks, pages and menu entry are live |
 | **Installed** | Whether its database tables have been set up |
 
