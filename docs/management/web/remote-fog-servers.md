@@ -627,7 +627,14 @@ timed out.** FOG changes no local value.
 ## Edit or delete a server
 
 Click **Edit** on the server card to change the name, the address, the storage
-group, or **Enabled**.
+group, **Enabled**, or **Receive Bandwidth (Kbps)**.
+
+**Receive Bandwidth (Kbps)** limits image downloads from this peer on the
+receiving server. It uses the same unit as **Replication Bandwidth** on a
+storage node. The limit covers whole files, chunk ranges, and the chunk index
+data they use. Images pulled from the same peer share its limit. Leave the field
+empty or enter **0** for unlimited transfers. Saved changes take effect on the
+next pull pass for that peer. Existing pairs are unlimited after an upgrade.
 
 - FOG refuses a change of address or storage group while images are linked to
   the server. Unlink the images first.
