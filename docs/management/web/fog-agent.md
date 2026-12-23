@@ -269,7 +269,7 @@ The log has one line for each step:
 | `winpe: task <id>: staging WinPE on the local disk` | The download and the checks started |
 | `winpe: task <id>: WinPE is staged` | The files are ready. The computer restarts by the rules in [[#How and when it reboots\|How and when it reboots]] |
 | `winpe: armed the local WinPE for one boot` | The next start is WinPE |
-| `winpe: task <id> no longer waits for a local WinPE; removing the staged files` | The task ended, was canceled or was replaced |
+| `winpe: removing the staged WinPE of task <id>; it is not needed any more` | The task ended, was canceled or was replaced |
 | `winpe: task <id> uses PXE: <reason>` | The task uses the network boot. The reason names what to check |
 
 When the task is canceled, the agent deletes the files and the boot entries.
