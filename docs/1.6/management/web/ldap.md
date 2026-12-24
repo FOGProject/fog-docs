@@ -616,8 +616,8 @@ log names the server. If that server is gone for good, delete its entry.
 >[[#Domains on FOG 1.8]].
 
 A domain says which directory a person belongs to, for example `example1.com` or
-`example2.com`. So two directories can each have a `kim`, and FOG sends a password
-to one of them only.
+`example2.com`. So two directories can each have a `kim`. The LDAP server of the
+chosen domain must accept the password, or FOG refuses the sign-in.
 
 FOG reads the domain from the **Search Base DN** when you save a new LDAP server,
 and stores it: `dc=example1,dc=com` gives `example1.com`. When another server has
@@ -627,9 +627,10 @@ when you change the search base to another domain.
 
 ### Sign in with a domain on FOG 1.9
 
-The update of the plugin sets the domain of every LDAP server. The sign-in page then
-has a **Directory sign-in** button. It opens a page with the username, the password and the **Domain**. With
-one LDAP server the domain is chosen already.
+With an LDAP server, the sign-in page has a **Directory sign-in** button. It opens a
+page with the username, the password and the **Domain**. With one LDAP server the
+domain is chosen already. LDAP servers from before the update get their domain when
+somebody opens the sign-in page.
 
 | Page | Who signs in there |
 |---|---|
@@ -644,12 +645,19 @@ server's error log gives the reason.
 >With domains, a directory username and password no longer work on the sign-in page
 >for local accounts. Keep a FOG administrator with a local password.
 
-The first time a person with an older FOG account signs in there, FOG checks the
-other LDAP servers for the same username, as it did before domains. Then it links
-the account to its directory.
+The first time a person signs in there, FOG also asks the other LDAP servers, as it
+did before domains, to find an account that the person has already. FOG makes a new
+account only when it is certain that there is none. So it refuses that first sign-in
+in these cases, and the error log says which one it is:
+
+| Reason | What to do |
+|---|---|
+| Another LDAP server does not answer | Try again when that server is back |
+| A disabled FOG account can be this person's | Enable that account when it is the same person. When it is another person's, rename it and remove its links and past links |
 
 The boot menu, host registration and the API have no list of domains. There, the
-name alone works as before, and `kim@example1.com` names the directory.
+name alone works as before. When that is refused, `kim@example1.com` names the
+directory.
 
 ### Domains on FOG 1.8
 
