@@ -169,6 +169,7 @@ or github issues to report the problem and get help.
 - [[menu-item-sends-no-platform|A Custom Menu Item Sends No Computer Fields or Platform]] — fixed on dev-branch
 - [[replication-image-inside-image-folder|Replication of an Image Changes the Files of an Image Inside Its Folder]] — fixed on dev-branch
 - [[capture-refused-image-folder-holds-another-image|Capture or Image Path Refused — One Image Folder Is Inside Another]] — fixed on dev-branch
+- [[image-path-already-in-use|The Path Requested Is Already in Use by Another Image]] — fixed on dev-branch
 - [[archived-image-nothing-to-check-against|Archived Image Deploy Ends With "Nothing to check against"]] — FOG 1.9 and later
 - [[group-wake-up-refused-hosts-have-tasks|Group Wake-Up Refused — No Hosts Available to Task]] — fixed on dev-branch
 - [[upload-refused-php-limit|Upload Refused — "Choose all three files" or No File Was Uploaded]] — fixed on dev-branch
