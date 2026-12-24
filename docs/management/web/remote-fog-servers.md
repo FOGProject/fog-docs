@@ -55,6 +55,7 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 | Pick an image | `remoteserver.edit` and `image.create` |
 | Pull a host group | `remoteserver.edit`, `group.create` and `host.create` |
 | Apply the source export (FOG 1.9 and later) | `remoteserver.edit`, and create and edit on hosts and groups |
+| Bind or release a host (FOG 1.9 and later) | `remoteserver.edit` and `host.edit`, for a host in your sites |
 
 ## Add a server
 
@@ -414,7 +415,7 @@ A server exports only its own records. Open a host or a group to see its
 | Export origin | Exported | Meaning |
 |---|---|---|
 | **This server** | Yes | Made on this server, or confirmed by a user. |
-| **Another server** | No | **Pull group** made it from another server. You cannot change this. |
+| **Another server** | No | **Pull group** or **Apply source export** made it, or you [[#Bind an existing host\|bound it]]. [[#Release a host\|Release]] changes it for a host that Apply controls. |
 | **Unknown** | No | A CSV or JSON import made it, or FOG cannot tell where it came from. |
 
 After the update to this version, FOG reads the audit log to find what
@@ -497,7 +498,8 @@ After the command:
 
 **Apply source export** makes the hosts and groups of the source on this server,
 and updates them each time you click it. **Pull group** copies one group once.
-Apply knows which records it made, so it can update them later.
+Apply knows which records it made, so it can update them later. It can also
+update a host that you [[#Bind an existing host|bind]].
 
 It applies the name, all MAC addresses, the hardware inventory and the group
 members. It does not apply images, snapins or other settings.
@@ -524,14 +526,109 @@ FOG applies nothing when you do not have the permission for one of the records.
 
 | Conflict | Cause |
 |---|---|
-| `name` | A local host or group has this name, or the name changed on both servers. |
+| `name` | A local host or group has this name, or the name differs on the two servers. |
 | `mac` | A local host has this MAC address, or `FOG_QUICKREG_PENDING_MAC_FILTER` of this server refuses it. |
 | `primary` | The host does not have exactly one primary MAC address. |
-| `binding` | The record here is one that Apply did not make, or it is bound to another record of the source. |
+| `binding` | The record here is one that Apply does not control, it is bound to another record of the source, or you deleted it. |
 | Another field | The value changed on both servers, or this server cannot store it. |
 
-FOG never overwrites a host or a group that you made on this server. When a value
-changed on both servers, your value stays.
+FOG never overwrites a host or a group that you made on this server, unless you
+bind the host. When a value changed on both servers, your value stays.
+
+### Bind an existing host
+
+Use this when **Apply source export** reports a conflict because the host is on
+both servers. For example, you made the host here by hand, or **Pull group**
+copied it. Apply does not control such a host. When you bind it, you tell FOG
+that the two records are the same computer.
+
+You need `remoteserver.edit` and `host.edit`, and the local host must be in your
+sites. Apply must have run for this source, and the source must be on. A pending
+host must be approved first. **Source host ID** and **Compare hosts** show only
+when the server has a confirmed pin and a saved token. At least one MAC address must be on both hosts and
+be approved on both.
+
+1. On the report of **Apply source export**, click
+   **Compare hosts · Source host ID** for the host. FOG opens
+   **Existing host binding** on the server card and fills **Source host ID**.
+   You can also open the section and type the ID of the host on the source.
+2. Type the **Local host ID**. It is the number after `id=` in the address of the
+   host's page on this server.
+3. Click **Compare hosts**. FOG reads the export of the source again, so this can
+   take a while.
+4. Check the **Source host** and the **Local host** side by side: **Name**,
+   **MAC addresses**, **System UUID** and **System serial number**.
+5. If the UUID or the serial number differs, FOG shows a warning. A value that is
+   empty on one side also differs. Select
+   **The system UUID or serial number differs. I confirm these records are for the same host.**
+   only when the two records are the same computer.
+6. Click **Bind existing host**. FOG shows **Host bound.**
+
+Bind one host at a time. The comparison is valid for 10 minutes. If you change
+an ID or a host changes, compare again.
+
+Binding changes nothing on the host at once. It keeps its ID, history, tasks,
+agent enrollments, site and group memberships. These things change:
+
+- The **Export origin** of the host is now **Another server**. This server no
+  longer exports the host, its MAC addresses or its inventory as its own.
+- The next Apply from this source can change the host. It adds the MAC addresses
+  and group memberships that only the source has. MAC addresses that only this
+  server has stay.
+- The hardware inventory of the source can replace the local one.
+- Different names stay different, and Apply reports a `name` conflict. Give both
+  hosts the same name to stop it.
+- If the host would get two primary MAC addresses, Apply reports a `primary`
+  conflict and changes none of its MAC addresses.
+
+### Release a host
+
+**Release host binding** gives a host back to this server. It works on each host
+that Apply controls, also one that Apply made. You need the same permissions as
+for binding. FOG does not contact the source, so you can also release a host
+after a certificate change or without a saved token.
+
+1. Open **Existing host binding** on the server card of the source.
+2. Type the **Local host ID**.
+3. Click **Release host binding**.
+4. Click **OK** to confirm. FOG shows **Host released.**
+
+If you deleted the server from the page, use
+**Release a host whose pairing was deleted** at the bottom of the page. Type the
+**Local host ID** and click **Release host binding**.
+
+The host and its relationships stay. Its **Export origin** is **This server**
+again. The source cannot change it until you bind it again.
+
+### A bound host was deleted and registered again
+
+1. Approve the new host if it is pending.
+2. Bind the new host. Use the same **Source host ID** and the ID of the new host.
+3. Click **Apply source export**. It adds the other MAC addresses and group
+   memberships to the new host.
+
+### When FOG refuses to bind or release
+
+| Message | What to do |
+|---|---|
+| **Choose a source host.** | Type the **Source host ID**. |
+| **Apply a verified export from this pairing before binding a host.** | Turn the server on, confirm its pin and save its token. Then run **Apply source export**. |
+| **The selected host is outside the visible export or destination scope.** | Check both IDs. The source must own the host, the source token must see it, and it must not be pending there. The local host must exist. |
+| **Choose a local host.** | Type the **Local host ID**. |
+| **You do not have permission to change this host binding.** | Ask for `remoteserver.edit` and `host.edit`, and for access to the site of the host. |
+| **Approve the pending host before you bind it.** | Approve the local host. |
+| **The two hosts must share at least one approved MAC address.** | Check that you chose the correct two hosts. Approve the shared MAC address on both servers. |
+| **A source MAC address belongs to another host.** | A different local host has a MAC address of the source host. Find it and correct the MAC addresses. The message names the host when you can see it. |
+| **A MAC address appears more than once for the selected host.** | Remove the duplicate on the source or on this server. |
+| **The selected source host has an invalid MAC record.** | Correct the MAC addresses of the host on the source. |
+| **One of the selected hosts already has another binding.** | Release the local host first, or choose the correct source host ID. |
+| **A matching MAC address already has another binding.** | Release the host that has that binding. |
+| **Compare the hosts again before binding.** | Click **Compare hosts** again. |
+| **Review the two hosts again and acknowledge any identity warning.** | A record changed, or the warning is not selected. Compare again. |
+| **The remote pairing changed during the pull.** | Someone edited the server while FOG worked. Try again. |
+| **This host has no binding to the selected source.** | The host is not bound to this source. Check the ID and the server card. |
+| **This host has no binding without a pairing.** | The host is not bound, or its source is still on the page. Release it on that server card. |
+| **The host binding is unavailable.** | Bind and release on the main FOG server, not on a storage node. |
 
 ### The certificate of the source changed
 
