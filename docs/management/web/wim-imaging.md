@@ -105,6 +105,8 @@ A refusal changes nothing. FOG shows the reason in these cases:
 - The file changed while FOG read it.
 - Another image uses the folder. Put one image in each folder.
 - The image has an active task, or a capture of the image is still landing.
+- A capture, a WIM import or a remote pull is changing the files of the image. Try again when it is done.
+- The image, its path or its storage node changed during the import. Nothing was imported. Try again.
 - The folder or the file is not the one that **Read file** showed. Click **Read file** again.
 - FOG cannot open the file or the folder. The message names the path. Give the FOG user of the node read access to it.
 
@@ -290,7 +292,8 @@ The agent writes the reason to its log. See
 - The task is unicast. A WIM image cannot use multicast.
 - The task types are **Deploy**, **Deploy - No Snapins** and **Capture**.
 - The host is registered. A pending host and a Boot PIN do not work.
-- A WIM image cannot allow remote pull.
+- A WIM image can allow remote pull. Another FOG server can then pull it. See
+  [[remote-fog-servers#WIM images|WIM images on Remote FOG Servers]].
 - **Update firmware first** is not offered.
 - The Host Primary Disk is a serial or a WWN. A Linux name such as `/dev/sda` is refused.
 - Files that exist only in the cloud, such as OneDrive Files On-Demand, stop the capture.

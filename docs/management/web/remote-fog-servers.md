@@ -8,6 +8,7 @@ description: Connect this FOG server to another, independent FOG server, confirm
 context_id: remote-fog-servers
 tags:
     - 1_7-changes
+    - 1_9-changes
     - management
     - web-management
     - web-ui
@@ -270,6 +271,70 @@ FOG refuses a pick when:
 
 A pick needs `image.create` as well as `remoteserver.edit`.
 
+## WIM images
+
+>[!info] Applies to FOG 1.9 and later
+
+Both servers need FOG 1.9 or later for a [[wim-imaging|WIM image]]. If one
+server is older, the list of source images shows no WIM image.
+
+To offer a WIM image, open the image on the source, tick **Allow remote pull**
+and click **Update**. Pull it as any other image.
+
+A deploy of a WIM image needs HTTPS. Turn on **Serve images over HTTPS** on the
+storage node of this server that deploys the image. See
+[[wim-imaging#What you need|What you need for WIM imaging]].
+
+### What FOG copies
+
+| Setting | When FOG copies it |
+|---|---|
+| **Imaging Engine** | At the pick. It never changes after that. |
+| **WIM Compression** | At the pick, and with each new generation. |
+| Index and applied size | At the pick, and with each new generation. |
+| Recovery partition option | At the pick only. You can change it on this server. |
+
+A pull takes the whole `image.wim`, with every index in it. The box **Allow
+remote pull** belongs to the image, but the file belongs to the folder. If two
+images on the source share one WIM file, you pick each one. This server then
+holds two copies of the file.
+
+### When FOG refuses a WIM image
+
+FOG checks the settings from the source before it moves a file. A refused pick
+creates nothing. A refused later pull leaves the local copy as it is.
+
+| Message | What to do |
+|---|---|
+| `The source sent WIM settings that this server cannot use.` | Check **WIM Compression** and the WIM file of the image on the source. Import the file there again, or capture the image again. |
+| `The source sent an imaging engine that this server does not know.` | Update this server. |
+| `The source image uses another imaging engine than the local image. Pick the image again.` | Click **Unlink**. Then pick the image again with a new image name and path, or delete the old local image first. |
+
+FOG also reads the pulled `image.wim` before it moves a file into place.
+
+| Message | What to do |
+|---|---|
+| `The pulled image.wim has no index <index>. Nothing was changed.` | The file on the source does not hold the index that the source names. Import the file on the source again and select an index, or capture the image again. |
+| `The pulled image.wim cannot be used: <reason>` | Read the reason. For example, the file cannot be read, or it is not a WIM file. Correct the file on the source. |
+| `The pulled image.wim cannot be used: Index <index> has no Windows installation that FOG can deploy.` | For an imported file only. The source names an edition such as Windows PE. Import the file on the source again and select a Windows edition. |
+| `Index <index> of the pulled image.wim has an applied size of <file size> bytes, but the source says <source size>. Nothing was changed.` | For an imported file only. The file changed after the import on the source. Import the file on the source again. |
+
+The link shows **Failed**. After you correct the source, click **Pull now**. A
+pull that was already **Moving files** stays in that state. The image stays
+disabled, and FOG tries again at the next pass.
+
+### When a pulled WIM image is Not Verified
+
+FOG records a pulled WIM file as **Not Verified** when it has no record of a
+capture or an import of that file. The **Integrity** tab shows:
+
+`FOG did not capture this WIM image, and has no record of an import. This image cannot be deployed until you click Read file and then Import on its WIM File tab.`
+
+Import the file on this server, see
+[[wim-imaging#Import an existing WIM file|Import an existing WIM file]]. An
+import is a local change. The next pull then shows **Local copy changed**. To
+avoid this, import the file on the source and pull the new generation.
+
 ## How a pull runs
 
 The pull runs in the FOGSyncReplicator service, once for each pass.
@@ -294,6 +359,12 @@ refused until then.
 If a task or a multicast session uses the image, FOG waits. The message says
 `Waiting: a task uses this image`. FOG tries again at the next pass.
 
+In FOG 1.9 and later, FOG also waits while a capture, a WIM import or another
+remote pull writes the files of the image. The message says
+`Waiting: a capture, a WIM import or a remote pull is writing the files of this image`.
+A WIM import that you start during a pull is refused with
+`A capture, a WIM import or a remote pull is changing the files of the image <name>. Try again.`
+
 The pull needs free space on the storage root for the changed files plus
 256 MiB. With less space, the image fails and the message names the space needed
 and the space free. FOG changes nothing in that case.
@@ -308,7 +379,7 @@ and the space free. FOG changes nothing in that case.
 | Up to date | The local copy is the generation that the source lists. |
 | Local copy changed | Someone changed the local image after the last pull. FOG stops. |
 | Gone from the source | The source does not list the image now. The local copy stays as it is. |
-| Failed | A file did not match, the manifest was not safe, or there was not enough space. |
+| Failed | A file did not match, the manifest was not safe, or there was not enough space. In FOG 1.9 and later, also when FOG [[#When FOG refuses a WIM image\|refuses a WIM image]]. |
 
 An automatic pull that failed does not run again until the source lists another
 generation. **Pull now** runs it at once. A paused pull is not a failure. It runs
@@ -331,6 +402,22 @@ to get the fix.
 
 - Click **Unlink** to keep the image as a local image.
 - Click **Accept source copy** to replace the local copy with the source copy.
+
+Files that somebody copied into the image folder by hand, before the first pull,
+also give this state. FOG changes nothing and shows
+`The image folder holds files that no pull put there. Accept the source copy to replace them.`
+An empty folder is not a conflict. Older versions replace such files at the first
+pull. Update the server to get the fix.
+
+In FOG 1.9 and later, an imported WIM file is local work too. You get this state
+when you capture or import into the local image, before or after its first pull.
+
+- **Unlink** keeps your capture or your imported file. The image gets no more
+  pulls from the source.
+- **Accept source copy** replaces your file at the next pass. Your capture or
+  import is lost. If FOG shows
+  `The local copy has no verified file list. Verify the image first.`, verify
+  the image and click the button again.
 
 ### Unlink
 
@@ -678,7 +765,7 @@ The pull runs while you wait. When it ends, FOG shows
 | Message | What to do |
 |---|---|
 | **The source has no exportable firmware cache.** | The source has no LVFS metadata yet, or it is older than FOG 1.9. Run a Firmware Update task on the source. |
-| **The remote firmware source changed its TLS key.** | Confirm the pin again. See [[management/web/remote-fog-servers#Confirm the pin|Confirm the pin]]. |
+| **The remote firmware source changed its TLS key.** | Confirm the pin again. See [[management/web/remote-fog-servers#Confirm the pin\|Confirm the pin]]. |
 | **There is not enough space to stage the firmware cache.** | Free some disk space on this server. |
 | **The firmware cache is busy or unavailable.** | Another pull is running. Wait for it to end, then try again. |
 
