@@ -49,6 +49,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   deleted item of almost every type, or delete its copy permanently. A restored
   user comes back turned off, with its
   [[1.6/management/web/config#Sign-in IDs|sign-in IDs]]
+- [[1.6/management/web/images#Remove dead UEFI boot entries|Remove dead UEFI boot entries]]:
+  an image option that removes dead UEFI boot entries after a deploy
 - [[management/web/users#Disabling an account|Disabling an account]]: turn
   a user account off without deleting it
 - [[1.6/management/web/hosts#Quick tasks on the host list|Quick tasks on the host list]]:
