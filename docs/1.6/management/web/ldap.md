@@ -569,6 +569,9 @@ copies give the same groups, so a person keeps the same roles.
   counts as one failed try in the directory.
 - When a server stops answering after FOG sent the password, FOG refuses the
   sign-in. The person tries again.
+- With no **Bind DN**, FOG first reads the root entry of the server without a
+  password, to see that the server works. If your directory or LDAP proxy closes
+  the connection on that read, enter a bind account.
 - FOG does not remember which address answered. While the first one is down, each
   sign-in waits for it first.
 
