@@ -751,7 +751,7 @@ The pull runs while you wait. When it ends, FOG shows
 | Message | What to do |
 |---|---|
 | **The source has no exportable firmware cache.** | The source has no LVFS metadata yet, or it is older than FOG 1.9. Run a Firmware Update task on the source. |
-| **The remote firmware source changed its TLS key.** | Confirm the pin again. See [[management/web/remote-fog-servers#Confirm the pin|Confirm the pin]]. |
+| **The remote firmware source changed its TLS key.** | Confirm the pin again. See [[management/web/remote-fog-servers#Confirm the pin\|Confirm the pin]]. |
 | **There is not enough space to stage the firmware cache.** | Free some disk space on this server. |
 | **The firmware cache is busy or unavailable.** | Another pull is running. Wait for it to end, then try again. |
 
