@@ -145,7 +145,7 @@ or github issues to report the problem and get help.
 - [[wim-no-multicast|WIM Images Do Not Support Multicast]] — FOG 1.9 and later
 - [[wim-only-deploy-and-capture|WIM Images Support Only Deploy and Capture Tasks]] — FOG 1.9 and later
 - [[wim-needs-registered-host|A WIM Task Needs a Registered Host]] — FOG 1.9 and later
-- [[wim-no-disk-choice-at-client|WIM Tasks Do Not Support Choosing the Target Disk at the Client]] — FOG 1.9 and later
+- [[wim-no-disk-choice-at-client|WIM Tasks Do Not Support Choosing the Target Disk at the Client]] — FOG 1.9
 - [[wim-no-firmware-first|WIM Tasks Do Not Support Firmware-First Deploys]] — FOG 1.9 and later
 - [[wim-no-media-flagged|No WinPE Media Is Set to Use for WIM Imaging]] — FOG 1.9 and later
 - [[wim-needs-https-web-address|WIM Imaging Needs an https Web Address With a TLS Pin]] — FOG 1.9 and later

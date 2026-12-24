@@ -70,23 +70,23 @@ enough before it changes the disk.
 
 A WIM deploy can ask for the target disk at the computer. Tick
 **Choose the target disk at the client** when you create the task. See
-[[tasks#Choose the target disk at the client|Choose the target disk at the client]].
+[[management/web/tasks#Choose the target disk at the client|Choose the target disk at the client]].
 
 >[!warning] Use this option only when a person is at the computer
 >Each stop of the menu leaves the computer at a command prompt. This also applies when the FOG Agent started the task.
 
-The WinPE script decides whether to show the menu:
+The WinPE script shows the menu by these rules:
 
-| The task sends | The script asks |
+| The task sends | The script shows the menu |
 |---|---|
 | `diskselect=1` | Always, also with one disk. It overrides the **Host Primary Disk**. |
 | `diskselect=multi` | Only with two or more disks and no **Host Primary Disk**. |
 | no `diskselect` | Never. The script picks the disk. |
 
-The checkbox sends `diskselect=1`. The `FOG_DISKSELECT_CONSOLE` setting is the
-source of `diskselect=multi`. See
-[[tasks#Ask for the disk at the boot menu|Ask for the disk at the boot menu]].
-A capture never asks.
+The checkbox sends `diskselect=1`. The boot menu **Deploy Image** sends
+`diskselect=multi` when `FOG_DISKSELECT_CONSOLE` is on. See
+[[management/web/tasks#Ask for the disk at the boot menu|Ask for the disk at the boot menu]].
+A capture never shows the menu.
 
 The menu lists the disks that have a size, are not read-only and are not the
 WinPE boot disk. External and removable disks are at the end of the list. The
@@ -100,7 +100,7 @@ Type the number of the disk, or c to cancel (5 minute timeout):
 ```
 
 - Type the number of the disk, or type `c` to cancel.
-- You have 5 minutes to answer and three tries to give a valid number.
+- You have 5 minutes to answer. Three wrong answers stop the task.
 - An external or removable disk needs a second answer. Type `yes` in lowercase.
 
 The script stops before it changes any disk in these cases:

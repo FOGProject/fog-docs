@@ -2,7 +2,7 @@
 title: WIM Tasks Do Not Support Choosing the Target Disk at the Client
 aliases:
     - WIM tasks do not support choosing the target disk at the client
-description: An update of the FOG server removes the refusal of a WIM task that has Choose the target disk at the client turned on
+description: Update the FOG server when it refuses a WIM task that has Choose the target disk at the client turned on
 context_id: wim-no-disk-choice-at-client
 tags:
     - troubleshooting
@@ -24,7 +24,7 @@ WIM tasks do not support choosing the target disk at the client; set the Host Pr
 The message shows when you create the task. The API answers with HTTP 400 and
 the same text.
 
-This message is in FOG 1.9 and later.
+A FOG 1.9 server can show this message.
 
 ## Cause
 
@@ -38,7 +38,7 @@ target disk at the computer.
 
 Update the FOG server. Then create the task again. Choose the option only when
 a person is at the computer. See
-[[wim-imaging#Choose the target disk at the computer|Choose the target disk at the computer]].
+[[management/web/wim-imaging#Choose the target disk at the computer|Choose the target disk at the computer]].
 
 To deploy without the update:
 
