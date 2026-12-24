@@ -268,9 +268,11 @@ The Capone DMI field sets the source of the rule:
 | `system-serial-number` | Serial number |
 | `chassis-asset-tag` | Asset tag |
 
-With another DMI field, the upgrade converts no rule. It also skips a rule with
-no key, a rule with no usable image, and a key that a rule for any manufacturer
-matches already.
+With another DMI field, the upgrade converts no rule. It also skips these:
+
+- A rule with no key, or with no usable image
+- A key that an **Equals** rule for any manufacturer has already
+- A key that differs from another key only in an accent, such as `Café` and `Cafe`
 
 The upgrade never offers an image with fewer limits than Capone had:
 
