@@ -299,6 +299,17 @@ this page for how it differs on the older line.
 >Sites replace them). See the [[1.5/management/web/plugins|1.5 version]] of
 >this page.
 
+### Subnet lists of a subnet group
+
+*fog-plugins v1.6.47 and later.*
+
+FOG checks the **Subnets** list on the add page, on the edit page, in the REST API
+and on import. It refuses a list with a wrong entry.
+
+- Each entry has the form `a.b.c.d/0-32`, for example `192.168.1.0/24`.
+- Put a comma between entries.
+- Do not use leading zeros, as in `010.0.0.0/8`.
+
 ## Writing your own
 
 The full guide is

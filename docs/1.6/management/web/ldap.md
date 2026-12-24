@@ -274,6 +274,31 @@ Two things have to be true, and only the first one is obvious:
 >with a **406** naming the value it rejected — the same rule the form
 >applies.
 
+## Time limits
+
+*LDAP plugin v1.6.47 and later.*
+
+| FOG waits for | Limit |
+|---|---|
+| The connection, at sign-in | 10 seconds |
+| Each answer of the directory, at sign-in | 60 seconds |
+| The answer to the check for **Chain** support, when you save a server | 10 seconds |
+
+The limit for an answer is 60 seconds because some sites put an LDAP proxy in
+front of the directory. The proxy answers only after the person approves the
+sign-in on a phone.
+
+When a server does not answer the password check, FOG stops at once for that
+server. It does not try the other forms of the user name. A wrong password still
+tries them.
+
+When a server stops answering during the group search, FOG refuses the sign-in at
+that server. This applies to password and Kerberos sign-in. That server alone
+changes no rights. FOG still asks the next server.
+
+If another server accepts the person, that answer alone sets the directory roles
+and user groups. This is the same as when the first server is down.
+
 ## What a directory user gets
 
 Directory users are subject to [roles](roles.md) exactly like anyone
