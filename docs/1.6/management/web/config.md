@@ -44,6 +44,22 @@ The sidebar shows **API Tokens** to users with `apitoken.view`, **Webhooks** to
 users with `webhook.view`, **Boot PINs** to users with `task.task`, and
 **Deleted Menu Items** to users with `ipxe.view`.
 
+## Settings that show and hide
+
+>[!info] Applies to FOG 1.9 and later
+
+**FOG Configuration → FOG Settings** hides a setting that has no effect because
+another setting is off or empty. For example, the ping settings show only while
+`PINGHOSTGLOBALENABLED` is on.
+
+- A hidden setting keeps its value. It shows again when you turn the other
+  setting back on.
+- When every setting of a category is hidden, the category names the setting
+  to turn on.
+- The number next to a category counts only the settings that show.
+- A search also finds the hidden settings. Each one has a note that names the
+  setting it depends on.
+
 ## FOG Version Information
 
 >[!info] Applies to FOG 1.9 and later
