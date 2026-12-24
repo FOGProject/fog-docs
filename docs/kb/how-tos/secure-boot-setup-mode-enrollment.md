@@ -154,10 +154,18 @@ retry receives the same acknowledgement. Firmware writes are attempted
 only once. FOS shows whether registration reporting was confirmed
 separately from local enrollment.
 
-A firmware write attempt defers same-boot deployment to the existing reboot
-flow. After restart, check `SetupMode=0` and `SecureBoot=1` and verify that the
-client boots the expected trusted chain. Enable Secure Boot in firmware if the
-platform requires it.
+A firmware write attempt defers same-boot deployment to the reboot flow.
+After a successful enrollment, FOS reboots automatically by default.
+To wait for a technician, enable **Require technician confirmation before
+rebooting after Secure Boot registration enrollment**
+(`FOG_REGISTRATION_SB_CONFIRM_REBOOT`) under **FOG Boot Settings**.
+With a compatible FOS build, press **Enter** at the confirmation prompt
+to reboot. Leave the prompt unanswered to keep waiting. Older FOS builds
+continue to reboot automatically.
+
+After restart, enable Secure Boot in firmware if the platform requires it
+and PXE boot again. Check `SetupMode=0` and `SecureBoot=1` and verify that
+the client boots the expected trusted chain.
 
 The file hashes check that the downloads match the registration response.
 Use a trusted boot and provisioning network. When carried over HTTP, the
