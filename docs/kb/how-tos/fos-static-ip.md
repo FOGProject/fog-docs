@@ -38,6 +38,30 @@ With `staticip=`, FOS sends no DHCP request. It does not go back to DHCP when th
 
 One case still uses DHCPv6. When the storage node address is IPv6, FOS turns on IPv6 for the image mount. It then asks DHCPv6 for DNS servers, and for an address if the router gives it none.
 
+## Type the address at the screen
+
+Use `staticip=ask` when one USB stick serves many computers, or when you want to pick the network card. FOS shows the cards and asks for the values:
+
+```
+Static network settings (staticip=ask)
+  1) eno1  00:11:22:33:44:00  link
+  2) eno2  00:11:22:33:44:01  no link
+Network card (1-2) [1]:
+IP address with prefix length, such as 192.168.1.50/24:
+Gateway [none]:
+DNS servers, with commas between them [none]:
+```
+
+- Press Enter to take the value in brackets.
+- `staticgw=` and `staticdns=` on the same line set the values in brackets. So you type only the address on each computer.
+- For a keyboard that is not US, set `keymap=`, for example `keymap=it`.
+- FOS asks again after a bad value, and when the address does not reach the FOG server.
+
+>[!info] FOS builds after 2026-12-24
+>FOS builds from 2026-12-22 to 2026-12-24 refuse `staticip=ask` with a message.
+
+FOS waits for the answers without a time limit. Do not use `staticip=ask` for a task that runs with nobody at the computer.
+
 ## On the FOS USB stick
 
 - Open `boot/grub/grub.cfg` on the stick in a text editor.
