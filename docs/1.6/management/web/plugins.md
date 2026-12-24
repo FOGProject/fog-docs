@@ -225,7 +225,7 @@ this page for how it differs on the older line.
 
 | Plugin | What it does |
 |---|---|
-| **capone** | Match a machine's DMI value against a key you define and deploy the associated image, without registering the host first |
+| **capone** | Match a machine's DMI value against a key you define and deploy the associated image, without registering the host first. FOG 1.8 and earlier. See [[#Capone is retired in FOG 1.9\|Capone is retired in FOG 1.9]] |
 | **directorygroups** | Keep a list of Active Directory domains, browse their OUs, and group hosts by OU. Replaces **ou**. See [[directory-groups\|Directory Groups]] |
 | **helloworld** | A skeleton example plugin — the reference for people writing their own |
 | **ldap** | Authenticate FOG users against an LDAP or Active Directory server. Needs your distribution's `php-ldap` package. See [[1.6/management/web/ldap\|LDAP Authentication]] |
@@ -240,6 +240,55 @@ this page for how it differs on the older line.
 | **tasktypeedit** | Create and edit FOG's task types |
 | **windowskey** | Associate Windows product keys with images, applied to hosts on deploy. Keys stay with the host if the plugin is removed |
 | **wolbroadcast** | Wake-on-LAN across separate broadcast addresses, for when you cannot configure your switches to forward it |
+
+### Capone is retired in FOG 1.9
+
+>[!info] Applies to FOG 1.9 and later
+
+[[management/web/hardware-models#Images|Deploy by Hardware Model]] replaces the
+Capone plugin. FOG 1.9 does not install or activate Capone. The upgrade removes
+its settings, its permissions and its boot menu item.
+
+Before you upgrade:
+
+- If Capone or the plugin system is turned off, and you want to keep the Capone
+  rules, turn it on. The upgrade converts the rules only when Capone is active.
+- Remove each boot menu entry of your own that uses `mode=capone`. It stops
+  working.
+
+The upgrade converts the rules one time. Each different key becomes one hardware
+model, with the images of that key and one **Equals** rule for any manufacturer.
+The Capone DMI field sets the source of the rule:
+
+| Capone DMI field | Source of the rule |
+|---|---|
+| `system-product-name` | System product |
+| `system-version` | System version |
+| `baseboard-product-name` | Board product name |
+| `system-serial-number` | Serial number |
+| `chassis-asset-tag` | Asset tag |
+
+With another DMI field, the upgrade converts no rule. It also skips a rule with
+no key, a rule with no usable image, and a key that a rule for any manufacturer
+matches already.
+
+The upgrade never offers an image with fewer limits than Capone had:
+
+- It copies the menu password, the network limits and **Not Registered Hosts**
+  from the Capone menu item to **Deploy by Hardware Model**.
+- It converts no rule if it cannot copy the limits. Examples: a submenu above the
+  Capone item has a limit, the item is shown to another group of hosts, or
+  **Deploy by Hardware Model** has a limit of its own.
+
+After the upgrade, open the **Audit Log** and find the row **Capone rules**. It
+gives the counts and each rule that was not converted, with the reason. To add
+such a rule by hand, create a hardware model with a rule and an image. Your old
+rules stay in the `capone` database table.
+
+Two things differ from Capone:
+
+- Deploy by Hardware Model is for unregistered and pending machines only.
+- It does not shut the machine down after the deploy.
 
 >[!note] Access Control is gone
 >The Access Control plugin was replaced by native roles and permissions in

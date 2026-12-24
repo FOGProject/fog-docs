@@ -38,7 +38,7 @@ A copy of the database alone, such as a backup or a dump, no longer gives away t
 |---|---|
 | `FOG_STORAGENODE_MYSQLPASS` | The installer reads it with SQL on a storage node, and it is plain in each node's own config. |
 | API tokens and the host info key | They are stored as hashes. A hash holds no password. |
-| The Capone key | It is not a credential. FOG matches the hardware value in SQL. |
+| The Capone key (FOG 1.8 and earlier) | It is not a credential. FOG matches the hardware value in SQL. |
 
 ## What happens when the key is missing
 

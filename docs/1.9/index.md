@@ -48,6 +48,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[management/web/wim-imaging#Change the path of a WIM image|A new path on a WIM image]]:
   the image deploys again only after FOG verifies it in the new folder. FOG
   refuses the new path while the image has an active task.
+- [[1.6/management/web/plugins#Capone is retired in FOG 1.9|The Capone plugin is retired]]:
+  Deploy by Hardware Model replaces it. The upgrade converts the Capone rules only
+  when the plugin is active, so turn it on before you upgrade.
 - A new user needs the password in both password fields. FOG refuses a user
   with an empty confirmation, with the message "Confirm the password."
 
