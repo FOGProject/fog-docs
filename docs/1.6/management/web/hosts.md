@@ -62,6 +62,28 @@ search one field, or use **Filter** to combine conditions across fields.
 These controls search all hosts you can view across all pages. A host without
 an assigned model or inventory stays in the list with empty cells.
 
+A hidden column does not count in the main search box. A **Filter** rule, a
+column search or a sort on a hidden column still works, so a saved filter gives
+the same hosts when the column is off.
+
+### The same columns on other lists
+
+These lists have the same three columns under **Column Visibility**, and they
+are hidden by default:
+
+- **Pending Hosts**
+- **Active Tasks**, **Scheduled Tasks** and **Recent Tasks**. A scheduled task
+  of a group has empty cells, because it is not for one host.
+- the **Hosts** tab of a group, an image, a snapin, a software item, a printer,
+  a module and a site
+
+The **Host devices** table on the **Firmware** page always shows the hardware
+model, and it has the two tag columns.
+
+You need the view permission for hosts (`host.view`) to see, search or sort
+these columns on a list outside the host pages. Without it, the list opens
+without the columns.
+
 On **Export Hosts**, **CSV (All)** downloads every row matching the filters on
 that export page. The `hardwareModelID` field contains the model name.
 The `otherTag1` and `otherTag2` fields contain the inventory tag values

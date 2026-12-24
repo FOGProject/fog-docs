@@ -82,6 +82,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   [[1.6/management/web/config#Other Tag labels|Other Tag labels]] and
   [[1.6/management/web/config#Organization logo|Organization logo]]: new
   settings
+- [[1.6/management/web/hosts#Hardware model and asset tag columns|Hardware model and asset tag columns]]:
+  find a computer by its asset number on the host and task lists
 - [[1.6/management/web/storage-node#External storage (no FOG software)|External storage]]:
   a storage node that runs no FOG software, for example a NAS
 - [[management/web/storage-sync#Background Operations|Background Operations]]:
