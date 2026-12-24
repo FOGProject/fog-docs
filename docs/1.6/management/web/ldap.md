@@ -105,7 +105,7 @@ with that username. To avoid this, use a directory that gives an ID.
 >search base for both, and enter the host name in FOG, not the IP address.
 
 FOG refuses the first sign-in when another LDAP server has a different person with
-the same username. It does not guess. Give each server a
+the same username. It does not guess. Let every server have a
 [[#A domain for each LDAP server|domain]], rename one of the two in its directory, or
 narrow the search base of one server so that it does not find that person. When
 both servers accept the same password, FOG signs the person in and uses both.
@@ -612,37 +612,42 @@ log names the server. If that server is gone for good, delete its entry.
 ## A domain for each LDAP server
 
 >[!info] Applies to the LDAP plugin from `v1.6.49`
->After the FOG update, open the **Plugins** page and update the LDAP plugin. The
->**Domain** field shows after that.
+>After the FOG update, open the **Plugins** page and update the LDAP plugin.
+>From `v1.6.50`, FOG sets the domains and nobody types them. On `v1.6.49`, the
+>form has a text box for the domain.
 
-Use a domain when two directories can have a person with the same username. Each
-person then says which directory they belong to, for example `kim@example1.com`
-or `kim@example2.com`. FOG sends the password to that directory only.
+A domain says which directory a person belongs to, for example `example1.com` or
+`example2.com`. So two directories can each have a `kim`, and FOG sends a password
+to one of them only.
 
-Enter the **Domain** on the form of each LDAP server. A domain has letters,
-digits, and single dots or hyphens between them, and at most 29 characters. Each
-server needs a different one. Only a user with full access (`*`) can change it.
+FOG reads the domain from the **Search Base DN** when you save a new LDAP server,
+and stores it: `dc=example1,dc=com` gives `example1.com`. When another server has
+that domain already, FOG puts the first part of the search base in front, for
+example `students.example1.com`. The form shows the domain as text. It changes only
+when you change the search base to another domain.
 
-Every server starts with a blank domain, because FOG cannot know it. From version
-1.6.50 of the plugin, the form suggests one from the **Search Base DN**:
-`dc=example1,dc=com` gives `example1.com`. Click the suggestion, then save. For a
-directory with no such name, use a short word, for example `students`.
+### Sign in with a domain on FOG 1.9
 
-| Servers with a domain | What happens |
-| --- | --- |
-| None | Sign-in works as before. |
-| One | People can also type the domain. The other servers still work. |
-| Two or more | FOG asks one server only. **Nobody can sign in through a server that has no domain.** |
+The sign-in page has a **Directory sign-in** button when the LDAP servers have a
+domain. It opens a page with the username, the password and the **Domain**. With
+one LDAP server the domain is chosen already.
 
->[!warning] Give every server a domain before you tell people
->When a second server gets a domain, FOG stops using each server that has none.
->The form says which servers and how many accounts this affects before you save.
->The server list shows the same warning until every server has a domain. Keep a
->FOG administrator with a local password.
+| Page | Who signs in there |
+|---|---|
+| The sign-in page | People with a local FOG account. No directory gets the password. |
+| **Directory sign-in** | People of an LDAP server. A local FOG password does not work. |
 
-### What people type
+Every visitor sees the same domains, before typing a name. So the page tells nobody
+which directory knows a person. Every refusal says "Invalid Login", and the web
+server's error log gives the reason.
 
-With two or more domains:
+>[!warning] Tell your directory users about the button
+>With domains, a directory username and password no longer work on the sign-in page
+>for local accounts. Keep a FOG administrator with a local password.
+
+### Sign in with a domain on FOG 1.8
+
+FOG 1.8 has no such page. When two or more servers have a domain, people type it:
 
 | The person | Types |
 | --- | --- |
@@ -650,32 +655,27 @@ With two or more domains:
 | Has a FOG account with a link to one directory | The name alone, or the name with the domain |
 | Has a local FOG account | The local name |
 
-FOG refuses a name without a domain when it cannot tell which directory the
-person belongs to. The sign-in page does not say why, so that nobody can use it
-to find usernames. The web server's error log gives the reason.
+The same table is true on every version for the boot menu, host registration and
+the API, which have no list of domains.
 
-For a server whose **name attribute** is `userPrincipalName` or `mail`, FOG gives
-the full name to the directory. For every other attribute, it gives the name
-without the domain.
+### Set the domains of older servers
 
-### The "Sign in to" list
+The update of the plugin on FOG 1.9 sets the domains when that cannot stop anybody
+from signing in. In every other case nothing changes, and people sign in as before.
+**Plugins → LDAP** then shows the reason and the button **Set the domains**. On FOG
+1.8 only the button sets them.
 
-On FOG 1.9 with version 1.6.50 or later of the plugin, the sign-in page shows a
-**Sign in to** list when two or more servers have a domain. Every visitor sees the
-same list, before typing a name, so it tells nobody which directory knows a person.
-
-| Choice | What FOG does |
+| What the page says | What to do first |
 |---|---|
-| Nothing (**Sign in to (optional)**) | Signs in as the table above says |
-| A domain | Asks that directory only. A local FOG password does not work. |
-| **This FOG server** | Compares the local FOG password. No directory gets the password. |
+| Two servers look like copies of one directory | Add the address of one to the other, as in [[#Several addresses for one directory]], and delete the entry that is left over |
+| Accounts have no link to a directory | Let these people sign in once, so that FOG links them. Delete the accounts that nobody uses |
+| Two servers share a Kerberos realm | Use one entry for the realm |
 
-A typed domain that differs from the chosen one is refused. Every refusal says
-"Invalid Login".
+Then click **Set the domains**. FOG sets all of them, or none when no administrator
+could sign in after it. FOG cannot take the domains back.
 
-The list shows your domain names to everybody who can open the sign-in page. To hide
-it, go to **FOG Configuration > FOG Settings > Plugin: LDAP** and switch off
-`FOG_PLUGIN_LDAP_LOGIN_LIST`. People then type the domain.
+When two or more servers have a domain, **nobody can sign in through a server that
+has none**. The list of servers warns you about such a server.
 
 ### Two people with the same username
 
@@ -691,7 +691,7 @@ servers with a domain accept one realm, FOG refuses it.
 When you delete an LDAP server or remove a link, FOG keeps a **past link** for
 the account. So nobody else with that username can take the account and its roles.
 The person gets the account back when you restore the server from Recently Deleted
-(FOG 1.9), or add it again **with the same domain**.
+(FOG 1.9), or add it again with the same search base.
 
 To give the account to somebody else, open the user, then
 **Plugins → Directory Links**, and remove the past link. This releases the
@@ -705,11 +705,11 @@ These accounts are not reserved:
 - an account that never had a link;
 - an account whose server had no domain, while fewer than two servers have one.
 
-### When FOG refuses to save a domain
+### When FOG refuses to set the domains
 
-FOG refuses a change of domains when no administrator could sign in after it, or
-when you could not sign in yourself. Give your own server a domain first, or sign
-out and in again, so that FOG links your account to its directory.
+FOG refuses it when no administrator could sign in after it, or when you could not
+sign in yourself. Sign out and in again, so that FOG links your account to its
+directory, or use a local administrator account.
 
 ## API access
 
@@ -758,8 +758,9 @@ category **Plugin: LDAP**) sends the login page straight to Kerberos
 sign-in. It is off by default. A browser without a ticket returns to the
 sign-in form, and **Log out** goes to the sign-in form, so local password
 login always stays available. Turn on automatic redirect for one provider
-only. When an OpenID Connect provider also has it on, the login page goes
-to one of them, and which one is not fixed.
+only. When an OpenID Connect provider also has it on, FOG 1.9 redirects nobody.
+The sign-in page says so and asks the person to choose. FOG 1.8 goes to the
+OpenID Connect provider.
 
 ### Set up the domain side
 
