@@ -208,4 +208,4 @@ have no `schema()` method, so they never report "update available" and
 | `src/Pages/DashboardPage.php` | "needs update" dashboard banner |
 | `management/js/fog/plugin/fog.plugin.list.js` | "Update available" badge + bulk Update button |
 | `commons/schema.php` | core migration that adds the `plugins.pSchema` column |
-| `lib/plugins/location/src/Managers/LocationManager.php` | reference implementation |
+| `lib/plugins/subnetgroup/src/Managers/SubnetGroupManager.php` | reference implementation |
