@@ -36,6 +36,12 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   a join by name matches the image of the host, and `%` is no longer a wildcard.
   A [[1.6/management/fos/using-fog-boot-menu#When FOG refuses a multicast join|refused join]]
   shows its reason on the boot menu.
+- Forms hide a field while it does not apply. If a field that you expect is not
+  on the page, set the field that it depends on first. Example: on a storage
+  node, the option to accept uploads shows after you turn on HTTPS and set the
+  certificate pin. A field that becomes necessary is marked as required.
+- A new user needs the password in both password fields. FOG refuses a user
+  with an empty confirmation, with the message "Confirm the password."
 
 ## Management
 
