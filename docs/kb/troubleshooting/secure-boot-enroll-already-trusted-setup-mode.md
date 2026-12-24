@@ -33,6 +33,6 @@ FOS checked whether the machine already trusts FOG's certificate before it check
 
 ## Fix
 
-Update FOS to the Latest release, then run the enrollment task again. In Setup Mode, FOS now always writes PK, KEK and `db`. That write replaces them: an entry that only the machine's maker added is gone afterward. See [[secure-boot-setup-mode-enrollment|Secure Boot: Setup Mode enrollment]].
+Update FOS to the Latest release, then run the enrollment task again. In Setup Mode, FOS now always writes PK, KEK and `db`. That write replaces PK. It keeps the maker's entries that are still in `db` and KEK. See [[secure-boot-setup-mode-enrollment|Secure Boot: Setup Mode enrollment]].
 
 **Workaround for an older FOS:** in the firmware setup, clear the Secure Boot keys, or remove FOG's certificate from `db`. Then run the task again.

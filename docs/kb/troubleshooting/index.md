@@ -123,6 +123,7 @@ or github issues to report the problem and get help.
 - [[group-task-no-image|Group Task Fails With "No hosts are assigned an image"]] — fixed in FOG 1.7.2
 - [[ad-tab-save-blanks-product-key|Saving a Host's Active Directory Tab Blanks Its Windows Product Key]] — fixed in FOG 1.7.2
 - [[secure-boot-enroll-already-trusted-setup-mode|Secure Boot Enrollment Says "Already Trusted" and the Machine Stays in Setup Mode]] — fixed in FOS Latest (fos#278)
+- [[secure-boot-enroll-maker-keys-not-kept|Secure Boot Enrollment Warns That the Maker's Keys Were Not Kept]] — a warning in FOS Latest (fos#141); the enrollment itself is complete
 - [[ad-tab-save-clears-or-changes-ou|Saving a Host's Active Directory Tab Clears or Changes Its OU]] — fixed in FOG 1.7.2
 - [[ad-tab-update-freezes-with-directory-groups|Host Active Directory Tab Freezes on Update With the Directory Groups Plugin]] — fixed in FOG 1.8.0
 - [[ldap-user-refused-group-name|LDAP User Refused After an Update — Group Name]] — LDAP plugin v1.6.44 matches the exact group name
