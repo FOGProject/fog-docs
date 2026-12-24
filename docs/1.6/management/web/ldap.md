@@ -623,6 +623,11 @@ Enter the **Domain** on the form of each LDAP server. A domain has letters,
 digits, and single dots or hyphens between them, and at most 29 characters. Each
 server needs a different one. Only a user with full access (`*`) can change it.
 
+Every server starts with a blank domain, because FOG cannot know it. From version
+1.6.50 of the plugin, the form suggests one from the **Search Base DN**:
+`dc=example1,dc=com` gives `example1.com`. Click the suggestion, then save. For a
+directory with no such name, use a short word, for example `students`.
+
 | Servers with a domain | What happens |
 | --- | --- |
 | None | Sign-in works as before. |
