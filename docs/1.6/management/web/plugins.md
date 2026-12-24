@@ -287,10 +287,12 @@ gives the counts and each rule that was not converted, with the reason. To add
 such a rule by hand, create a hardware model with a rule and an image. Your old
 rules stay in the `capone` database table.
 
-Two things differ from Capone:
+If the Capone shutdown setting was on, the upgrade checks **Shut down after
+deploy** on each hardware model that it makes. See
+[[management/web/hardware-models#Shut down after the deploy|Shut down after the deploy]].
 
-- Deploy by Hardware Model is for unregistered and pending machines only.
-- It does not shut the machine down after the deploy.
+One thing differs from Capone: Deploy by Hardware Model is for unregistered and
+pending machines only.
 
 >[!note] Access Control is gone
 >The Access Control plugin was replaced by native roles and permissions in

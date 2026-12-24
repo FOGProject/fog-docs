@@ -406,6 +406,15 @@ which is below the rows on the left. FOG asks you to confirm.
 The model needs at least one rule. FOG uses the same rules as for a host. See
 [[#Rules|Rules]].
 
+### Shut down after the deploy
+
+The machine restarts after the deploy. To turn it off instead, open the
+**General** tab of the model, check **Shut down after deploy**, and click
+**Update**. The box is also on the form that creates a model.
+
+It applies to **Deploy by Hardware Model** only. A task of a registered host has
+its own shutdown option.
+
 ### What the machine does
 
 | The model of the machine has | What happens |
