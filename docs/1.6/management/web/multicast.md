@@ -850,8 +850,10 @@ Give each site **its own storage group**:
 2. Make that site's node the **master** of its own group.
 3. Associate the image with **every** group. Each site's node must physically
    hold the image file, or its sender has nothing to transmit.
-4. Install the **Location** plugin, create a location per site pointing at that
-   site's group, and assign each host to its location.
+4. FOG 1.8 and earlier: install the **Location** plugin, create a location per
+   site pointing at that site's group, and assign each host to its location.
+   FOG 1.9 has no Location plugin. Use
+   [[#Site storage nodes in one storage group]].
 5. Confirm `FOGMulticastManager` is running on every node.
 
 Each site's hosts then get their own session — its own port, its own local
@@ -864,8 +866,8 @@ sender — and each site images at local network speed.
 >start one session for each storage group.
 
 FOG asks the same question for each host that it asks for a single host. With
-the Location plugin, a host's location names its storage group. Without the
-plugin, every host uses the storage group of the image. When all the hosts
+the Location plugin (FOG 1.8 and earlier), a host's location names its storage
+group. Without the plugin, every host uses the storage group of the image. When all the hosts
 use one storage group, FOG starts one session, as before.
 
 When the hosts use two or more storage groups, one session cannot reach all of
@@ -929,7 +931,8 @@ host of the task to boot and connect, or until the session's wait time ends.
 
 A host stays in the master's session in these cases:
 
--   The Location plugin gives the host a storage node. Location still decides.
+-   FOG 1.8 and earlier: the Location plugin gives the host a storage node.
+    Location still decides.
 -   You joined the session from the boot menu, by name or with a PIN.
 -   The site node has no address in the session's IP family.
 -   The server is at `FOG_MULTICAST_MAX_SESSIONS`.

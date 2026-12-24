@@ -346,7 +346,7 @@ only **unescaped** delimiters split the cell. Labels (`groups`, `printers`,
 
 ¹ `location` is provided by the **Location** plugin and only appears when that
 plugin is installed. A host has a single location, so only the first value is
-used.
+used. FOG 1.9 has no `location` label. Use the `siteScopeID` column.
 
 ² `site` is provided by the **Site** plugin and only appears when that plugin
 is installed. A host has a single site, so only the first value is used.
@@ -587,7 +587,7 @@ import and export, without patching core:
   primed simply falls back to the per-row `get` path, so listening is purely an
   optimization.
 
-The Location plugin (`AddLocationImport`, in its `src/Hooks/`) is the reference
+The Location plugin of FOG 1.8 (`AddLocationImport`, in its `src/Hooks/`) is the reference
 implementation, registering a single-valued `location` type for hosts and
 listening for `EXPORT_ASSOCIATIONS_PRIME` to batch that label. The retired
 Site plugin used to follow the same pattern for a host's `site`; sites moved

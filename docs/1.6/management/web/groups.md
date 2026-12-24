@@ -224,7 +224,8 @@ them. *Set on all* with *No* turns the setting off.
 >| Screen resolution | FOG Client | **Host Screen Resolution** |
 >| Auto log out time | FOG Client | **Auto Log Out Time (in minutes)** |
 >| Active Directory (join, domain, OU, username, password) | Active Directory | the **Active Directory** fields |
->| Location, OU *(plugins)* | Plugins | **Host Location** / **Host OU** |
+>| Location, OU *(plugins, FOG 1.8 and earlier)* | Plugins | **Host Location** / **Host OU** |
+>| Site (FOG 1.9 and later) | General | **Site scope** |
 >| Building | — | **Removed.** Nothing read it and nothing wrote it — it was a leftover column, not a setting. |
 >
 >Printer management level, screen resolution and auto log out are on **FOG

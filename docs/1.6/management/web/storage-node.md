@@ -1003,13 +1003,14 @@ multicast, and nothing will ever assign it work.
   one step. There is no separate "remove from group" operation, because a
   node with no group is not a state FOG has.
 - **Deleting a storage group is refused while nodes still belong to it**, and
-  likewise while a location names it or file deletions are queued against it.
+  likewise while a location (FOG 1.8 and earlier) names it or file deletions are
+  queued against it.
   Move the nodes out first. Before 1.6 this delete was allowed and silently
   left those nodes belonging to nothing.
 - **Deleting a storage node is not refused.** Anything referring to it loses
   the reference and carries on — a running multicast session drops its sender
-  node, and a location that named that specific node falls back to choosing
-  the best node in its group.
+  node, and a location (FOG 1.8 and earlier) that named that specific node falls
+  back to choosing the best node in its group.
 
 For the full set of rules and what a refused delete looks like, see [[1.6/kb/reference/referential-integrity|Referential Integrity]].
 

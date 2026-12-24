@@ -29,9 +29,14 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   later than in FOG 1.8.
 - [[kb/integrations/api-versioning#The unversioned routes are frozen|API versioning]]:
   every answer on the unversioned API prefix carries a `Deprecation` header
-- [[1.6/management/web/config#Recently Deleted|Recently Deleted]] restores saved
-  Location links when you restore a storage node and reports conflicting unique
-  values when you restore plugin records.
+- [[1.6/management/web/config#Recently Deleted|Recently Deleted]] reports
+  conflicting unique values when you restore plugin records.
+- [[management/web/location#Move from the Location plugin|The Location plugin is retired]]:
+  a site with no network replaces a location. Turn on the plugin and the plugin
+  system before you upgrade.
+- [[1.6/management/web/plugins#Move from the OU plugin|The OU plugin is retired]]:
+  the **Organizational Unit** of the host replaces it. Check
+  `FOG_DIRECTORY_PLACEMENT_ENABLED` before you upgrade.
 - [[1.6/management/web/multicast#Which session a name joins|Multicast join by name]]:
   a join by name matches the image of the host, and `%` is no longer a wildcard.
   A [[1.6/management/fos/using-fog-boot-menu#When FOG refuses a multicast join|refused join]]
@@ -42,9 +47,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   certificate pin. A field that becomes necessary is marked as required. With
   fog-plugins v1.6.46 or later, the plugin forms do this too:
   [[1.6/management/web/ldap#The server form|LDAP]],
-  [[management/web/oidc#Signing out|OpenID Connect]],
-  [[1.6/management/web/directory-groups#Directory Domains|Directory Domains]] and
-  [[management/web/location|Location]].
+  [[management/web/oidc#Signing out|OpenID Connect]] and
+  [[1.6/management/web/directory-groups#Directory Domains|Directory Domains]].
 - [[management/web/wim-imaging#Change the path of a WIM image|A new path on a WIM image]]:
   the image deploys again only after FOG verifies it in the new folder. FOG
   refuses the new path while the image has an active task.
@@ -56,6 +60,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Management
 
+- [[management/web/network#Sites with no network|Sites with no network]]: a site
+  that no address chooses. Pin a host to it, or choose it at registration.
+- [[management/web/network#Pin a host to a site scope|Site scope on new hosts and in Mass edit]]
 - [[1.6/management/web/config#Recently Deleted|Recently Deleted]]: restore a
   deleted item of almost every type, or delete its copy permanently. A restored
   user comes back turned off, with its

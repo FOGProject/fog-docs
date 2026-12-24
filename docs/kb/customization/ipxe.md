@@ -223,7 +223,9 @@ Each try is in the audit log: `ipxemenu.unlocked` for a right password and
 A menu item or a submenu can show on some networks only. For example, a
 "Full Diagnostics" item can show to clients on the IT network and nowhere
 else. A network is a DHCP scope from **Network → DHCP Scopes**. See
-[[management/web/network#DHCP Scopes|DHCP Scopes]].
+[[management/web/network#DHCP Scopes|DHCP Scopes]]. In FOG 1.9 and later, a
+[[management/web/network#Sites with no network|site with no network]] cannot
+limit an item.
 
 To limit an item:
 

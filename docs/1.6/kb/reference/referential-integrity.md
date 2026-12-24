@@ -55,6 +55,10 @@ naming the id that used to exist.
 
 ## What each delete now does
 
+>[!info] Applies to FOG 1.9 and later
+>FOG 1.9 has no Location plugin and no OU plugin. The location and OU rules on
+>this page apply to FOG 1.8 and earlier.
+
 ### Deleting a host
 
 Everything belonging to that host goes with it, in one step: its MAC

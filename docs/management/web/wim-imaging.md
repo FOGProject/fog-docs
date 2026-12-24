@@ -263,7 +263,7 @@ no setting for this. The **Task Reboot** module must be on for the host.
 3. The agent checks its copy again and restarts the computer into WinPE once.
 
 The storage node is chosen when WinPE asks for its task, by the same rules as
-in the boot menu. This includes the Location plugin.
+in the boot menu. This includes the site of the host.
 
 **The host uses the network boot instead** when one of these is true:
 
