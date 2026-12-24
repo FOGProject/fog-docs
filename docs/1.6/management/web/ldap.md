@@ -611,10 +611,9 @@ log names the server. If that server is gone for good, delete its entry.
 
 ## A domain for each LDAP server
 
->[!info] Applies to the LDAP plugin from `v1.6.49`
->After the FOG update, open the **Plugins** page and update the LDAP plugin.
->From `v1.6.50`, FOG sets the domains and nobody types them. On `v1.6.49`, the
->form has a text box for the domain.
+>[!info] Applies to FOG 1.9
+>FOG sets the domains, and nobody types them. For FOG 1.8, see
+>[[#Domains on FOG 1.8]].
 
 A domain says which directory a person belongs to, for example `example1.com` or
 `example2.com`. So two directories can each have a `kim`, and FOG sends a password
@@ -654,10 +653,10 @@ name alone works as before, and `kim@example1.com` names the directory.
 
 ### Domains on FOG 1.8
 
-FOG 1.8 has no Directory sign-in page, and the update of the plugin sets no domains.
-The list of LDAP servers has the button **Set the domains**. With domains, people can
-type `kim@example1.com` to say which directory they belong to. FOG refuses the button
-when no administrator could sign in after it. FOG cannot take the domains back.
+FOG 1.8 has version `v1.6.49` of the plugin. There, an administrator types the domain
+on the form of each LDAP server, and people type `kim@example1.com` to say which
+directory they belong to. When two or more servers have a domain, nobody can sign in
+through a server that has none.
 
 ### Two people with the same username
 
