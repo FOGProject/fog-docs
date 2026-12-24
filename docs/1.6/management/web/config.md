@@ -531,7 +531,9 @@ In **FOG Configuration → FOG Settings → FOG Boot Settings**, the
 **Require technician confirmation before an intermediate reboot** option
 defaults to off. It uses the existing
 `FOG_REGISTRATION_SB_CONFIRM_REBOOT` setting and keeps its saved value
-on upgrade.
+on upgrade. If registration confirmation was already enabled, firmware
+updates and firmware preparation before a deployment also wait after
+upgrading to compatible Core and FOS versions.
 
 With compatible Core and FOS versions, an affected client waits for a
 technician to press **Enter** before a required FOS reboot during
@@ -545,7 +547,9 @@ still completes it in MokManager on the next boot.
 The wait has no timeout and applies separately to each affected computer,
 including individual, scheduled, and group tasks. A multicast client
 that waits before deployment has yet to join its session. Leave the
-setting off for unattended work. Normal capture and deployment
+setting off for unattended work. Other multicast participants still use
+the session's configured wait time. A client that returns after the
+session has started may have missed that deployment. Normal capture and deployment
 completion, including the task's shutdown choice, follows the existing
 flow.
 
