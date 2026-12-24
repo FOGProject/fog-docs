@@ -333,7 +333,13 @@ Host Product Keys needs `host.edit`, not a view permission. The screen
 masks each key, but the data behind the grid carries the full key. A user
 with `host.edit` can already set a host's key. A view-only role, such as
 Legacy Restricted, cannot open the report. Export Windows Keys shows
-every key unmasked, so it needs `windowskey.edit` for the same reason.
+every key unmasked on FOG 1.8, so it needs `windowskey.edit` for the same
+reason.
+
+>[!info] Applies to FOG 1.9 and later
+>With fog-plugins v1.6.47 or later, Export Windows Keys shows the masked key with
+>its last five characters, as the edit page does. It still needs
+>`windowskey.edit`.
 
 ## Reports that come from plugins
 

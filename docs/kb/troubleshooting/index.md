@@ -175,3 +175,8 @@ or github issues to report the problem and get help.
 - [[slack-notifications-do-not-arrive|Slack Notifications Do Not Arrive]] — fixed in fog-plugins v1.6.46
 - [[location-storage-group-does-not-follow-node|Location Storage Group Does Not Follow the Storage Node]] — fixed in fog-plugins v1.6.46
 - [[api-answer-or-ldap-report-has-no-password|An API Answer or the LDAP Report Has No Password]] — fog-plugins v1.6.46 and later
+- [[subnet-group-add-refuses-every-subnet|Subnet Group Add Page Refuses Every Subnet]] — fixed in fog-plugins v1.6.47
+- [[subnet-group-stops-check-in-arithmeticerror|Client Check-in or Network Boot Fails With an ArithmeticError]] — fixed in fog-plugins v1.6.47
+- [[pushbullet-add-account-shows-error|Adding a Pushbullet Account Shows an Error]] — fixed in fog-plugins v1.6.47
+- [[login-page-hangs-ldap|Login Page Hangs When an LDAP Directory Does Not Answer]] — fixed in fog-plugins v1.6.47
+- [[windows-key-report-shows-fogsec1|Windows Key Report Shows Text That Starts With fogsec1]] — fixed in fog-plugins v1.6.47
