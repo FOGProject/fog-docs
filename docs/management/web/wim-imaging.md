@@ -21,8 +21,9 @@ tags:
 
 A WIM image holds a Windows volume as one `image.wim` file. WinPE captures and
 deploys it with DISM, so FOS does not run the task. This page shows the steps
-from the media build to the first deploy. It also lists the disk layouts and the
-limits.
+from the media build to the first deploy. It also shows how to
+[[#Import an existing WIM file|import an existing WIM file]], and it lists the
+disk layouts and the limits.
 
 An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
 
@@ -53,6 +54,57 @@ Do these steps once.
 The capture writes `image.wim` and `image.json` to the image folder on the
 storage node. The Windows volume needs free space for the capture. The free
 space must be 70 % of the used bytes of the volume.
+
+## Import an existing WIM file
+
+You can import an existing `install.wim` into a WIM image and choose the
+edition to deploy. You do not need a capture. You need the permission
+`image.edit`.
+
+1. Create a WIM image, as in [[#Set up WIM imaging|Set up WIM imaging]]. Give the image its own folder.
+2. Open the image and click the **WIM File** tab. The tab shows the **Storage Node** and the **Folder** of the image.
+3. Copy the file to that folder on that node. Name it `image.wim`.
+4. Click **Read file**. The tab lists each edition, with its **Index**, **Name**, **Edition**, **Architecture** and **Size**.
+5. Select one edition and click **Import**.
+
+An edition that FOG cannot import has no selection button. The list shows the
+reason below its name.
+
+The import stores the index, the applied size and the architecture of the
+edition. The tab then shows `This image uses index <index> of the imported file.`
+A deploy applies that index, and it uses the applied size for its disk check.
+
+You can deploy the image after the **FOGImageVerify** service verifies it on
+the storage node. Check the **Integrity** tab. If `image.wim` changes before
+that, the image stays not verified. Import the file again.
+
+If the web server cannot read the file, the import gives read access to the
+file on the node. If the import then fails, FOG puts the old file mode back. If
+that also fails, the log names the node, the path and the mode.
+
+### When FOG refuses the file
+
+A refusal changes nothing. FOG shows the reason in these cases:
+
+- The file is an ESD file, a split file or an incomplete file. See [[kb/troubleshooting/wim-import-refuses-esd-split-incomplete|WIM import refuses an ESD, split or incomplete file]].
+- The file is a link.
+- The file changed while FOG read it.
+- Another image uses the folder. Put one image in each folder.
+- The image has an active task, or a capture of the image is still landing.
+
+## Change the path of a WIM image
+
+A verified copy belongs to the files in one folder. So a new **Image Path**
+changes what a WIM image can deploy:
+
+- A captured image can deploy again after the **FOGImageVerify** service verifies it in the new folder.
+- An imported image also loses its import. Import the file again.
+
+FOG refuses a new path while the image has an active task:
+
+```
+This image has an active task. Wait for it or cancel it, then change the path again.
+```
 
 ## Deploy
 
