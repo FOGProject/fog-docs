@@ -95,6 +95,64 @@ after it expires checks GitHub again. The FOG channel versions and each FOS
 catalog selection are cached separately. Failed lookups are eligible for
 another attempt on the next request.
 
+### Automatic updates
+
+>[!info] Applies to FOG 1.9 and later
+
+Open **FOG Configuration → Home**. The **Automatic updates** box shows what
+automatic updates are set to and what the last unattended run did. The page only
+shows this. It cannot start or change an update. To see the page, you need
+`settings.view`.
+
+| Line | What it shows |
+| --- | --- |
+| **Automatic updates** | **On** or **Off**. |
+| **FOG channel** | **Stable**, **Patches** or **Beta**. |
+| **FOS channel** | **FOS Release** or **Latest**. |
+| **Schedule** | **Daily, between 03:00 and 04:00 server time**. |
+| **Next window** | The start and end of the next window, or **None** when automatic updates are off. |
+| **Last run** | When the last unattended run ended. |
+| **Result** | **Success**, **Failed** or **Skipped**. A reason can follow, for example `1 imaging task(s) active`. |
+| **Version before the last run** | The FOG version when the run started. |
+| **Version after the last run** | The FOG version when the run ended. |
+| **Last successful update** | When the last successful run ended. |
+| **Version of the last successful update** | The FOG version after that run. |
+
+FOG shows times in your time zone and date format.
+
+**No information** means that FOG has no value that it can trust. The file that
+holds the value is missing or damaged, or does not hold a known value. A server
+that never had automatic updates turned on shows **No information**, not
+**Off**.
+
+To turn automatic updates on, run `installfog.sh --auto-update=<channel>` as
+root on the FOG server. The channel is `stable`, `patches` or `beta`. To turn
+them off, run `installfog.sh --no-auto-update`.
+
+#### Update log
+
+Open **Update log** at the bottom of the box. It shows the log of the last
+unattended run. **Copy** copies the text. **Download** saves it as
+`fog-update-log.txt`. Both need only `settings.view`.
+
+The log holds step lines and results only. FOG leaves all other output out on
+purpose, because that output can hold passwords and other secrets.
+
+Only unattended runs write this log and the lines about the last run. A run of
+`updatefog.sh` or `installfog.sh` by hand does not change them.
+
+>[!note] After the first update to this version
+>The log shows **No information** until the next unattended run. The older
+>updater runs that first update, and it writes no log.
+
+The full output of the last `updatefog.sh` run is on the server, in
+`bin/error_logs/fog_update_error.log` in your FOG checkout. Only root can read
+it, so use `sudo`:
+
+    sudo less /root/fogproject/bin/error_logs/fog_update_error.log
+
+In earlier versions, every user on the server could read this file.
+
 ## Choose a FOS channel
 
 Open **Imaging → Boot → Kernels & Inits**, then **Kernel Update** or **Initrd
