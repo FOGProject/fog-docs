@@ -130,7 +130,7 @@ You need the permissions `image.create` and `image.edit`.
 
 1. [[#Import an existing WIM file|Import an existing WIM file]] into an image. This image now holds the file.
 2. Wait until the **FOGImageVerify** service verifies that image. Check the **Integrity** tab.
-3. Open that image again, or reload the page. Click the **WIM File** tab.
+3. Click the **WIM File** tab of that image.
 4. Click **Read file**.
 5. Select one edition.
 6. Type a name in **Name of the new image**.
@@ -138,8 +138,7 @@ You need the permissions `image.create` and `image.edit`.
 
 FOG answers `Image added!`. The tab lists the new image with its **Index**.
 
-The name field and the button show only when the page loads after an import.
-Reload the page if you do not see them.
+The name field and the button show only when the image has an imported file.
 
 The edition must have the same processor architecture as the image that holds
 the file. The new image starts with the same operating system and WIM settings
@@ -241,8 +240,8 @@ With the [[1.6/management/web/plugins|Windows Key plugin]], a deploy of an
 edition image gives the host the key of that edition image. FOG does not use
 the key of the image that holds the file. Associate one key with each edition
 image: open the key, click **Associations**, then **Images**. When an image has no
-key, or more than one key, the host keeps its key. This needs the fog-plugins
-release that follows v1.6.50.
+key, or more than one key, the host keeps its key. This needs fog-plugins
+v1.6.51 or later.
 
 ## Change the path of a WIM image
 
