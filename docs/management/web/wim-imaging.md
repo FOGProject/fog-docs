@@ -290,7 +290,8 @@ The agent writes the reason to its log. See
 - The task is unicast. A WIM image cannot use multicast.
 - The task types are **Deploy**, **Deploy - No Snapins** and **Capture**.
 - The host is registered. A pending host and a Boot PIN do not work.
-- A WIM image cannot allow remote pull.
+- A WIM image can allow remote pull. Another FOG server can then pull it. See
+  [[remote-fog-servers#WIM images|WIM images on Remote FOG Servers]].
 - **Update firmware first** is not offered.
 - The Host Primary Disk is a serial or a WWN. A Linux name such as `/dev/sda` is refused.
 - Files that exist only in the cloud, such as OneDrive Files On-Demand, stop the capture.

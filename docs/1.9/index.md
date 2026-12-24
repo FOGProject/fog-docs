@@ -94,6 +94,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[management/web/remote-fog-servers#Version information|Remote FOG Servers]]:
   the version overview, the **Fix** button, HTTPS by default for new nodes, and
   FOG Agent enrollment approval from another server
+- [[management/web/remote-fog-servers#WIM images|Pull a WIM image]]: copy a WIM
+  image from another FOG server
 - [[management/web/remote-fog-servers#Bind an existing host|Bind an existing host]]:
   let **Apply source export** update a host that is already on this server
 - [[management/web/tasks#Firmware on a server with no internet|Firmware on a server with no internet]]:

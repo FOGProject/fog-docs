@@ -296,7 +296,7 @@ has two choices.
 
 When you choose **WIM (WinPE)**, the add form hides these fields, because they
 do not apply: **Image Type**, **Image Partition**, **Image Manager**,
-**Compression**, **Allow remote pull** and
+**Compression** and
 [[1.6/management/web/images#Remove dead UEFI boot entries|Remove dead UEFI boot entries]].
 
 It shows **WIM Compression** instead. This field sets how much WinPE compresses
@@ -314,7 +314,6 @@ compression until you capture it again.
 A WIM image has these limits:
 
 - A WIM image cannot use multicast.
-- A WIM image cannot allow remote pull.
 - The engine is fixed after you create the image. The edit page shows the
   engine as text.
 
@@ -1167,6 +1166,10 @@ image. An image without the box is not listed, and a grant for it answers 404.
 The remote server still needs an API token with the `imagetransfer.pull`
 permission. The image must also be verified at its current generation on a node
 that serves images over HTTPS.
+
+In FOG 1.9 and later, a [[wim-imaging|WIM image]] has the box too. Both servers
+need FOG 1.9 or later. See
+[[remote-fog-servers#WIM images|WIM images on Remote FOG Servers]].
 
 ### Pulled from
 
