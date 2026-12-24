@@ -111,6 +111,31 @@ that answer under twenty names. Open the group to see which ones.
 >to sort — and if what you want is "groups that grant nothing", reading down
 >the column is quicker than sorting anyway.
 
+### Start a task from the group list
+
+>[!info] Applies to FOG 1.9 and later
+
+Tick one or more groups on **Groups** → **List All Groups**, then click a button
+under the list.
+
+| Button | Result |
+|---|---|
+| **Deploy** | Opens the group task form for a deploy. |
+| **Multi-Cast** | Opens the group task form for a multicast. All ticked groups go into one multicast task. |
+| **Queue Task** | Shows every task type a group can run. Click one to open its form. |
+
+- With one group ticked, the form is the same one as on the group's **Tasks** tab.
+- With two or more groups ticked, one task covers every member of those groups. A
+  host in more than one of them is tasked once. The form has no schedule choice,
+  because a schedule belongs to one group.
+- **Image to deploy** starts on an image only when every member has that same
+  image assigned. It starts empty when you tick more than 200 groups.
+- A button shows only for a user with the `group.task` permission who may start
+  that task type.
+
+If some hosts already have a task, FOG asks what to do. See
+[[#Members that already have a task]].
+
 ## Snapins are a snapshot; printers are live
 
 These two behave differently, and the difference matters the moment you edit a
