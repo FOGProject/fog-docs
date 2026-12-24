@@ -54,6 +54,7 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 | Delete a server | `remoteserver.delete` |
 | Pick an image | `remoteserver.edit` and `image.create` |
 | Pull a host group | `remoteserver.edit`, `group.create` and `host.create` |
+| Apply the source export (FOG 1.9 and later) | `remoteserver.edit`, and create and edit on hosts and groups |
 
 ## Add a server
 
@@ -382,8 +383,8 @@ An unknown group name answers 404.
 >[!info] Applies to FOG 1.9 and later
 
 The API of a FOG server can list the hosts and groups that belong to it, for
-another server to read. This is the first step of a later feature. FOG has no
-page yet that reads the list and applies it.
+another server to read. See
+[[#Apply the hosts and groups of another server]] for the page that reads it.
 
 The export only reads. It uses API version 2:
 
@@ -391,6 +392,7 @@ The export only reads. It uses API version 2:
 |---|---|
 | `GET /fog/api/v2/remote-export/hosts` | ID and name of each host |
 | `GET /fog/api/v2/remote-export/groups` | ID and name of each group |
+| `GET /fog/api/v2/remote-export/group-memberships` | Which of those hosts is in which group |
 | `GET /fog/api/v2/remote-export/mac-address-associations` | The MAC addresses of those hosts |
 | `GET /fog/api/v2/remote-export/inventories` | The hardware inventory of those hosts |
 
@@ -487,6 +489,60 @@ After the command:
 - Turn off the webhooks and the agent enrollment tokens that the new server
   must not use. The command does not change them.
 - Give the new server its own storage and its own DHCP and boot settings.
+
+## Apply the hosts and groups of another server
+
+>[!info] Applies to FOG 1.9 and later
+>Both servers need FOG 1.9 or later.
+
+**Apply source export** makes the hosts and groups of the source on this server,
+and updates them each time you click it. **Pull group** copies one group once.
+Apply knows which records it made, so it can update them later.
+
+It applies the name, all MAC addresses, the hardware inventory and the group
+members. It does not apply images, snapins or other settings.
+
+The source token needs `host.view` and `group.view`. The source sends only the
+records that belong to it, see [[#Export origin]].
+
+1. Confirm the pin and save a token for the source.
+2. If this server has sites, choose the **Destination site for new records**.
+   With no choice, a user with one site gets that site. A user with more than one
+   site must choose.
+3. On the server card, click **Apply source export**.
+4. Click **OK** to confirm.
+5. Read the report below the button.
+
+FOG applies nothing when you do not have the permission for one of the records.
+
+| Line in the report | Meaning | What to do |
+|---|---|---|
+| **Created** and **Updated** | The number of new and changed records. | Nothing. |
+| **Conflict** | FOG did not apply this value. The last part names the field. | See the next table. |
+| **Pending membership** | The host or the group is not on this server yet, or one of them does not belong to the source. | Apply again after the missing record is here. A membership with a record of a third server stays pending. |
+| **No longer in the export of this server** | The source deleted the record, or its token can no longer see it. FOG keeps your copy. | Delete it here if you do not need it. |
+
+| Conflict | Cause |
+|---|---|
+| `name` | A local host or group has this name, or the name changed on both servers. |
+| `mac` | A local host has this MAC address, or `FOG_QUICKREG_PENDING_MAC_FILTER` of this server refuses it. |
+| `primary` | The host does not have exactly one primary MAC address. |
+| `binding` | The record here is one that Apply did not make, or it is bound to another record of the source. |
+| Another field | The value changed on both servers, or this server cannot store it. |
+
+FOG never overwrites a host or a group that you made on this server. When a value
+changed on both servers, your value stays.
+
+### The certificate of the source changed
+
+FOG keeps the server ID of the source together with its certificate pin, also
+after you delete the server from the page. When a server has a known ID and
+another certificate, FOG applies nothing and asks you to confirm.
+
+Click **OK** only when it is the same server with a new certificate. It then
+controls the records that it applied here before. If you are not sure, click
+**Cancel** and ask the administrator of the source. The confirmation is in the
+audit log.
 
 ## Pull the firmware cache
 
