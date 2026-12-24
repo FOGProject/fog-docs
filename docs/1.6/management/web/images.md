@@ -142,6 +142,18 @@ only the hosts in your sites.
     It must be unique. By convention it matches the image name, contains no
     spaces, and is lower-case.
 
+-   **The path follows the name.** On **New Image**, FOG fills the path from
+    the name while you type. It stops when you change the path yourself. When
+    the path is empty, it follows the name again.
+
+-   **Two images cannot have the same folder.** `win`, `win/`, `/win` and `Win`
+    are one folder. The web page, the REST API (error 400) and the CSV import
+    (the row fails) all refuse a folder that another image has. A script that
+    copies an image over REST must send its own `path`. Images that already
+    share a folder still save until you change the path. On `dev-branch` now,
+    and in stable with the next release. See
+    [[kb/troubleshooting/image-path-already-in-use|The Path Requested Is Already in Use]].
+
 -   **Give each image its own folder.** On `dev-branch` now, and in stable
     with the next release, FOG refuses a path inside or around the folder of
     another image. See
