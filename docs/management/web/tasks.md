@@ -741,6 +741,24 @@ The audit log gets the same fact as a `task.deploy.source` event. See
 copy, see
 [[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]].
 
+## Fields that show and hide
+
+>[!info] Applies to FOG 1.9 and later
+
+The task form shows only the fields that apply to your choices.
+
+| Field | When it shows |
+|---|---|
+| **Start Time** | With **Schedule Later**. You must fill it in. |
+| **Cron Entry** | With **Schedule Crontab Style**. You must fill in all five fields. |
+| **Schedule Later**, **Schedule Crontab Style**, **Shutdown when complete** | While **Debug Task** is off |
+| **Update firmware first** | With **Schedule Immediately** |
+| **Choose the target disk at the client**, **Image generation**, **Multicast IP family** | With **Schedule Immediately** |
+
+The three fields in the last row also stay on the form when you already made a
+choice in them. FOG refuses that choice on a scheduled task, so you see what to
+change.
+
 ## Scheduling
 
 As of version 0.27 of FOG, select tasks can be scheduled using a static date/time combination or using a cron style repetitive task scheduling. Task scheduling can be performed on either single hosts, or on groups of computers. One thing to note about task scheduling that isn't intuitive is that it **requires an image to be associated with the host, even for non-image based tasks!** The reason for this is because tasks are only run on the master storage node associated with that host, and the only way to tie a storage node to a host is via an image. We did this to prevent multiple storage nodes to try running the same task for a specific host.

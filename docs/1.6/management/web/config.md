@@ -542,7 +542,7 @@ A held host stays in FOS and checks in again every 30 seconds. It shows the reas
 
 An older FOS does not know the hold reply. It stops a held task after 10 check-ins with "Could not checkin". Update FOS; the installer pulls the latest FOS release.
 
-To start the tasks at a set time, schedule them with **Schedule Later** or **Cron** when you create the task. The window then keeps late starters inside the hours you chose.
+To start the tasks at a set time, schedule them with **Schedule Later** or **Schedule Crontab Style** when you create the task. The window then keeps late starters inside the hours you chose.
 
 ### Firmware updates before or after every deploy
 

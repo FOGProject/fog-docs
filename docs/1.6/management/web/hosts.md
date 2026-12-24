@@ -796,6 +796,9 @@ all* with *No* turns the setting off.
 >rewrote the value on every member; they use this form now, so *No change*
 >works for them exactly as it does for everything else.
 
+In FOG 1.9 and later, you can change a value only after you select **Set on
+all** for that field. This includes the file pickers of the kernel and the init.
+
 Two things follow from the action being separate from the value:
 
 - **A form you open and submit without touching anything changes nothing.**
