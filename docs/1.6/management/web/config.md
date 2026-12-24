@@ -523,6 +523,41 @@ For more help, see [[kb/troubleshooting/troubleshoot-email|Troubleshooting email
 
 ## Other Settings
 
+### Technician confirmation for intermediate reboots
+
+>[!info] Applies to FOG 1.9 and later with a compatible FOS build
+
+In **FOG Configuration → FOG Settings → FOG Boot Settings**, the
+**Require technician confirmation before an intermediate reboot** option
+defaults to off. It uses the existing
+`FOG_REGISTRATION_SB_CONFIRM_REBOOT` setting and keeps its saved value
+on upgrade.
+
+With compatible Core and FOS versions, an affected client waits for a
+technician to press **Enter** before a required FOS reboot during
+Secure Boot enrollment, a Firmware Update task, or firmware preparation
+before deployment. This includes Full Registration, Quick Registration,
+Quick Registration Profiles, and a Firmware Update task that starts after
+a deployment. The prompt explains when to enter UEFI Setup or select PXE
+again. FOS prepares a pending MOK request before reboot. The technician
+still completes it in MokManager on the next boot.
+
+The wait has no timeout and applies separately to each affected computer,
+including individual, scheduled, and group tasks. A multicast client
+that waits before deployment has yet to join its session. Leave the
+setting off for unattended work. Normal capture and deployment
+completion, including the task's shutdown choice, follows the existing
+flow.
+
+Pressing Enter only requests a restart. If a task was canceled while FOS
+was waiting, the next PXE boot follows the server's current task state.
+A capsule already staged on the computer can still be applied by the
+firmware at restart. Canceling the task does not remove that capsule.
+
+A FOS build that only supports registration confirmation still prompts
+only after successful Setup Mode registration enrollment. Older builds
+without confirmation support keep their existing reboot behavior.
+
 ### Firmware approval
 
 >[!info] Applies to FOG 1.7 and later
