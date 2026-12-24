@@ -53,10 +53,19 @@ started at `master`. Each release moves `master` forward, so the count dropped,
 and a Beta server could take a newer build for an older one. The number went up
 once, from about 1923 to about 4634, when the start changed.
 
-`version.php` also carries `FOG_COMMIT` and `FOG_COMMIT_TIME`: the commit an
-install was built from, and its Unix time. **FOG Configuration** shows the date
-and a link to that commit on GitHub. Give that commit in a bug report, because
-it names the exact code. An install from a source zip has no commit to show.
+**The web UI does not show the build number.** It shows `1.8.1-Stable`,
+`1.8.1-Patches` or `1.9.0-Beta`, then the date and a link to the commit on
+GitHub. A plain release shows `1.8.1`. Give the commit in a bug report, because
+it names the exact code. `FOG_VERSION` keeps the number: update checks, the API,
+release names and advisories use it to order builds.
+
+The number is on one page: **FOG Configuration** shows it as "Full build number".
+Compare it with the patched version in a security advisory. Each advisory also
+names the date and the commit of its fix.
+
+`packages/web/commons/commit.php` holds `FOG_COMMIT` and `FOG_COMMIT_TIME`. The
+installer writes it from git, also for a shallow clone. A downloaded source
+archive gets its commit from `archive-commit.php`, which `git archive` fills in.
 
 `{tag base}` is the newest **release** tag with its last field removed:
 `1.5.10.2253` gives `1.5.10`. Only a tag that starts with a digit counts.
