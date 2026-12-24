@@ -18,7 +18,13 @@ tags:
 
 You click **Read file** or **Import** on the **WIM File** tab of an image. FOG
 refuses the file, with the title `Read WIM File Failed` or
-`Import WIM File Failed`. The message gives the reason.
+`Import WIM File Failed`. The message is one of these:
+
+```text
+This is an ESD file (solid compression), also when its name ends in .wim. Convert the edition you need on a Windows computer: dism /Export-Image ...
+This is one part of a split WIM file (.swm). Export it to one file on a Windows computer: dism /Export-Image ...
+image.wim is not complete. Wait until the copy is done, or copy it again.
+```
 
 This feature is in FOG 1.9 and later.
 
@@ -34,8 +40,37 @@ FOG cannot import these files. The refusal changes nothing.
 
 ## Fix
 
-- **ESD file or split file:** the message gives a `dism` command that converts the file. Run that command.
-- **Incomplete file:** get a complete copy of the file.
+### ESD file
 
-Then copy the result to the image folder as `image.wim`, and click **Read file**
-again. See [[management/web/wim-imaging#Import an existing WIM file|Import an existing WIM file]].
+1. On a Windows computer, open a command prompt as administrator in the folder of the file.
+2. List the editions and note the number of the one you need:
+
+    ```text
+    dism /Get-WimInfo /WimFile:install.esd
+    ```
+
+3. Export that edition. Replace `N` with its number, and `install.esd` with the name of your file:
+
+    ```text
+    dism /Export-Image /SourceImageFile:install.esd /SourceIndex:N /DestinationImageFile:image.wim /Compress:max /CheckIntegrity
+    ```
+
+### Split file
+
+Do the same steps in the folder that holds every `.swm` part. Use this command
+for the export:
+
+```text
+dism /Export-Image /SourceImageFile:install.swm /SWMFile:install*.swm /SourceIndex:N /DestinationImageFile:image.wim /Compress:max /CheckIntegrity
+```
+
+### Incomplete file
+
+Wait until the copy is done. If it is done, copy the file again, or get a
+complete copy of it.
+
+### Import the result
+
+Copy the new `image.wim` to the image folder and click **Read file** again. The
+new file holds one edition, so its index is 1. See
+[[management/web/wim-imaging#Import an existing WIM file|Import an existing WIM file]].

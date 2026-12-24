@@ -83,6 +83,19 @@ If the web server cannot read the file, the import gives read access to the
 file on the node. If the import then fails, FOG puts the old file mode back. If
 that also fails, the log names the node, the path and the mode.
 
+### When a WIM image is Not Verified
+
+FOG must know which edition `image.wim` holds. So a WIM image can deploy only
+after a FOG capture or an import. The **Integrity** tab gives the reason:
+
+| Message | What to do |
+|---|---|
+| `FOG did not capture this WIM image, and has no record of an import. This image cannot be deployed until you click Read file and then Import on its WIM File tab.` | Import the file. You see this after you copy an `image.wim` into the folder without an import. |
+| `image.wim changed after it was imported, or its storage group has another master node now. This image cannot be deployed until you import the file again.` | Import the file again. |
+
+A restore of an archived generation can show the same messages. The restore
+gives the files back, but you must import the file before you can deploy it.
+
 ### When FOG refuses the file
 
 A refusal changes nothing. FOG shows the reason in these cases:
@@ -92,6 +105,10 @@ A refusal changes nothing. FOG shows the reason in these cases:
 - The file changed while FOG read it.
 - Another image uses the folder. Put one image in each folder.
 - The image has an active task, or a capture of the image is still landing.
+- The folder or the file is not the one that **Read file** showed. Click **Read file** again.
+- FOG cannot open the file or the folder. The message names the path. Give the FOG user of the node read access to it.
+
+The reason stays on the tab until the next **Read file** or **Import**.
 
 ## Change the path of a WIM image
 
@@ -100,6 +117,8 @@ A verified copy belongs to the files in one folder. So after you change the
 
 - A captured image can deploy again after the **FOGImageVerify** service verifies it in the new folder. The service does this at its next full pass.
 - An imported image also loses its import. Import the file again.
+
+A change of only the slashes at the start or the end of the path keeps the import.
 
 FOG refuses a new path while the image has an active task:
 
