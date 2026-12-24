@@ -454,7 +454,7 @@ FOS cannot apply a capsule itself. FOS stages the capsule on the disk of the hos
 2. FOS stages the capsule on the ESP, but only for a device that takes capsule updates from disk. fwupd shows this as "(Updated via capsule-on-disk)" in the summary of the device.
 3. FOS writes the marker file `\EFI\fog\fwupdate-staged` on the ESP. The file lists each staged device and its target version.
 4. FOS sends the scan to the server, and unmounts the ESP.
-5. FOS shows "Press [Enter] key to continue". After you press a key, or after 5 minutes, FOS reboots the host. FOS does not complete the task, so the task stays open.
+5. FOS shows "Press [Enter] key to continue". After you press a key, or after 5 minutes, FOS reboots the host. In FOG 1.9 and later, the Firmware Update that FOG starts [[1.6/management/web/config#After the deploy|after a deploy]] does not wait. FOS does not complete the task, so the task stays open.
 6. The firmware applies the capsule at start-up. The host must then network boot (PXE) again.
 7. The host returns to the same task. FOS finds the marker and scans the host. FOS then judges each marked device: the target version is "Done", and any other version is "failed: the firmware did not apply the capsule".
 8. FOS removes the marker and completes the task.
