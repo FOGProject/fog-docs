@@ -328,21 +328,25 @@ An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
 >[!info] Applies to FOG 1.9 and later
 
 A deploy can leave UEFI boot entries that point to a partition or a boot file
-that is gone. The **Remove dead UEFI boot entries** checkbox tells FOS to remove
+that is gone. The **Remove dead UEFI boot entries** option tells FOS to remove
 these entries after a deploy of the image. It is off by default. You can set it
 when you create the image or on the edit page.
 
-FOS removes an entry only when the entry is dead:
+FOS removes an entry only when the entry is dead. One of these must be true:
 
 - This deploy removed its partition.
-- Or its boot file is missing from the disk.
+- Its boot file is missing from the disk.
 
 FOS keeps every other entry. For example, an entry that an earlier deploy left
 for a partition that is gone stays. FOS has no proof that such an entry is dead,
 because the partition was not on the disk before this deploy.
 
+Some entries always stay. Examples are a USB or network entry, a firmware entry
+and the entry that started the host this time. FOS also removes nothing if no
+entry that can start would remain in the boot order.
+
 FOS checks the entries only after a deploy of the whole image. It does nothing
-on a computer that starts in BIOS mode. A WIM image does not have this option,
+on a host that starts in BIOS mode. A WIM image does not have this option,
 because FOS never deploys a WIM image.
 
 The task log shows each entry that FOS checked, and why FOS kept or removed it.
