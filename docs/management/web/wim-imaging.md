@@ -214,7 +214,7 @@ once in Windows. To see the state, run `reagentc /info`.
 
 A failed recovery step does not fail the deploy, because Windows is already
 installed. The task log shows one of these warnings.
-Windows works, only without the recovery partition:
+Windows works in each case:
 
 | Warning | What to do |
 |---|---|
