@@ -653,6 +653,25 @@ For a server whose **name attribute** is `userPrincipalName` or `mail`, FOG give
 the full name to the directory. For every other attribute, it gives the name
 without the domain.
 
+### The "Sign in to" list
+
+On FOG 1.9 with version 1.6.50 or later of the plugin, the sign-in page shows a
+**Sign in to** list when two or more servers have a domain. Every visitor sees the
+same list, before typing a name, so it tells nobody which directory knows a person.
+
+| Choice | What FOG does |
+|---|---|
+| Nothing (**Sign in to (optional)**) | Signs in as the table above says |
+| A domain | Asks that directory only. A local FOG password does not work. |
+| **This FOG server** | Compares the local FOG password. No directory gets the password. |
+
+A typed domain that differs from the chosen one is refused. Every refusal says
+"Invalid Login".
+
+The list shows your domain names to everybody who can open the sign-in page. To hide
+it, go to **FOG Configuration > FOG Settings > Plugin: LDAP** and switch off
+`FOG_PLUGIN_LDAP_LOGIN_LIST`. People then type the domain.
+
 ### Two people with the same username
 
 The first `kim` gets the FOG account `kim`. The `kim` of the other directory gets
