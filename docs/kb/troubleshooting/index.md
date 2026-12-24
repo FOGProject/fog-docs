@@ -172,3 +172,6 @@ or github issues to report the problem and get help.
 - [[group-wake-up-refused-hosts-have-tasks|Group Wake-Up Refused — No Hosts Available to Task]] — fixed on dev-branch
 - [[deploy-image-returns-to-menu-eight-ports|Deploy Image Returns to the Menu — Eight or More Network Ports]] — fixed on dev-branch
 - [[deploy-image-waits-in-line-filtered-mac|Deploy Image Waits "In line" Forever — Filtered Network Address]] — fixed on dev-branch
+- [[slack-notifications-do-not-arrive|Slack Notifications Do Not Arrive]] — fixed in fog-plugins v1.6.46
+- [[location-storage-group-does-not-follow-node|Location Storage Group Does Not Follow the Storage Node]] — fixed in fog-plugins v1.6.46
+- [[api-answer-or-ldap-report-has-no-password|An API Answer or the LDAP Report Has No Password]] — fog-plugins v1.6.46 and later

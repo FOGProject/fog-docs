@@ -39,7 +39,12 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - Forms hide a field while it does not apply. If a field that you expect is not
   on the page, set the field that it depends on first. Example: on a storage
   node, the option to accept uploads shows after you turn on HTTPS and set the
-  certificate pin. A field that becomes necessary is marked as required.
+  certificate pin. A field that becomes necessary is marked as required. With
+  fog-plugins v1.6.46 or later, the plugin forms do this too:
+  [[1.6/management/web/ldap#The server form|LDAP]],
+  [[management/web/oidc#Signing out|OpenID Connect]],
+  [[1.6/management/web/directory-groups#Directory Domains|Directory Domains]] and
+  [[management/web/location|Location]].
 - A new user needs the password in both password fields. FOG refuses a user
   with an empty confirmation, with the message "Confirm the password."
 

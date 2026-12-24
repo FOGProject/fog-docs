@@ -7,6 +7,7 @@ aliases:
 description: The Location plugin is retired in FOG 1.8. Network scopes send each client to its own site by address. This page tells you what moved, what Location still does, and how to move from Location to scopes.
 context_id: location-plugin
 tags:
+    - 1_9-changes
     - management
     - web-management
     - web-ui
@@ -25,6 +26,11 @@ tags:
 The Location plugin sends a host to the storage node of its site. You put each host in a location by hand, and the location names a storage group or a storage node.
 
 In FOG 1.8, a [[management/web/network#DHCP Scopes|network scope]] does the same job by address. A client whose address is in a scope uses the site storage nodes of that scope. You do not set anything on the host.
+
+>[!info] Applies to FOG 1.9 and later
+>With fog-plugins v1.6.46 or later, the location form shows and requires
+>**Storage Group** only while no **Storage Node** is set. A storage node brings
+>its own storage group, and FOG saves that group.
 
 ## What moved to network scopes
 

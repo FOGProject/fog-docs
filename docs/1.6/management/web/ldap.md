@@ -9,6 +9,7 @@ description: How the LDAP plugin authenticates users against a directory and whi
 context_id: ldap
 tags:
     - 1_6-changes
+    - 1_9-changes
     - management
     - users
     - roles
@@ -142,6 +143,40 @@ sign-in, and name the servers and the FOG account.
 >Older versions of this plugin stored a hash of the user's real
 >directory password in FOG. Those rows are cleaned up automatically
 >on each user's first login after upgrading.
+
+## The server form
+
+>[!info] Applies to FOG 1.9 and later
+>With fog-plugins v1.6.46 or later, the server form shows a field only when the
+>field applies. On FOG 1.8, the form shows every field, except **Display Name
+>Attribute**. That field shows only while **Use Display Name from Directory** is
+>ticked.
+
+| Field | When the form shows it | When the form requires it |
+|---|---|---|
+| **Certificate Verification** | **Use LDAP SSL** is ticked | |
+| **CA Certificate Path** | **Use LDAP SSL** is ticked, or the field holds a value | |
+| **Group Search DN** | **Group Matching** is ticked | |
+| **Group Name Attribute**, **Group Member Attribute** | **Group Matching** is ticked | **Group Matching** is ticked |
+| **Nested Groups** | **Group Matching** is ticked, or the value is **Chain** | |
+| **Nested Depth** | **Group Matching** is ticked and **Nested Groups** is **Expand**, or the field holds a value | |
+| **Kerberos realms** | **Kerberos sign-in** is ticked, or the field holds a value | **Kerberos sign-in** is ticked |
+| **Bind DN** | Always | **Kerberos sign-in** is ticked |
+| **Bind Password** | **Bind DN** holds a value | |
+| **Display Name Attribute** | **Use Display Name from Directory** is ticked | **Use Display Name from Directory** is ticked |
+
+A field that holds a value can stay on the screen after you turn its option off.
+This happens when the server can refuse that value. Correct or clear the value.
+
+A saved server can have **Kerberos sign-in** on with no realm or no **Bind DN**.
+The edit form then does not require the field that is empty, so you can save
+other changes.
+
+The form does not require a **Bind Password**. A sign-in through a server that
+has a **Bind DN** needs the password.
+
+If **Display Name Attribute** is empty, or the directory entry has no value for
+it, FOG uses the user name.
 
 ## Connecting over LDAPS
 
@@ -543,7 +578,7 @@ login history shows the session with the source `kerberos`.
 
 | Setting | What it does |
 |---|---|
-| **Kerberos sign-in** | This server answers Kerberos sign-ins. It needs at least one realm, a bind DN and a bind password, also when you save the server through the API or an import. The bind account is needed because FOG does not have the user's password to search the directory with. |
+| **Kerberos sign-in** | This server answers Kerberos sign-ins. It needs at least one realm and a bind DN, also when you save the server through the API or an import. A sign-in also needs the bind password. The bind account is needed because FOG does not have the user's password to search the directory with. |
 | **Kerberos realms** | The realms this server answers for, comma-separated, for example `CORP.EXAMPLE.COM`. FOG stores them in capital letters and compares them without regard to case. |
 
 The global setting `FOG_PLUGIN_LDAP_KERBEROS_REDIRECT` (FOG Configuration,

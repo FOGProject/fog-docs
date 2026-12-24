@@ -13,6 +13,7 @@ aliases:
 description: How the OpenID Connect plugin lets people sign in to FOG with an identity provider, and which role each one receives
 context_id: oidc
 tags:
+    - 1_9-changes
     - 1_6-changes
     - management
     - users
@@ -389,6 +390,12 @@ a record of what it granted each person precisely so that removing a
 mapping does what it looks like it does.
 
 ## Signing out
+
+>[!info] Applies to FOG 1.9 and later
+>With fog-plugins v1.6.46 or later, the **General** tab of a provider shows
+>**Single Logout** and **Redirect Login To This Provider** only while
+>**Enabled** is ticked. It shows **Post-Logout Redirect URI** only while
+>**Enabled** and **Single Logout** are ticked.
 
 By default, **Log out** ends FOG's session and nothing else. Your provider's
 own session is untouched, so clicking the provider button again signs the
