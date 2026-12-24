@@ -21,7 +21,7 @@ deploy.
 
 FOS does this only when the FOG server sends `cleanbootentries=1`. Any other
 value is off. FOS does not create, repair, rename or reorder entries. It only
-takes the dead ones out. A failed cleanup never fails a deploy.
+removes dead entries. A failed cleanup never fails a deploy.
 
 ## When an entry is removed
 
@@ -32,7 +32,7 @@ FOS needs proof from the disk. One of these must be true:
 - The partition of the entry is on a target disk now, and its boot file is not
   on that partition.
 
-Everything else stays. FOS knows a partition by its GPT partition ID, and reads
+Everything else stays. FOS knows a partition by its GPT partition ID. It reads
 the IDs of the target disks before the first write.
 
 FOS also obeys these rules:
