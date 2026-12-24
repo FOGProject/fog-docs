@@ -36,6 +36,8 @@ fog-plugins v1.6.47 or later. In these versions:
 - A welcome message that fails goes to the error log. The add succeeds.
 - A token that Pushbullet refuses saves nothing. The page says
   `Pushbullet did not accept the token`.
+- When the FOG server cannot reach Pushbullet, the page says
+  `Pushbullet did not answer`, and saves nothing.
 - A notification that fails for one account does not stop the other accounts.
 
 ## Workaround

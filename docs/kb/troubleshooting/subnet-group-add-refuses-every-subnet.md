@@ -33,7 +33,9 @@ fog-plugins v1.6.47 or later.
 ## Workaround
 
 Create the subnet group with **Subnet Groups → Import Subnet Groups** or with the
-[[kb/integrations/api|REST API]]. Earlier versions do not check the list there.
+[[kb/integrations/api|REST API]]. In an earlier version the API answers a create
+with a 500 error although it saves the group. Look in the list before you try
+again. Earlier versions also do not check the subnets there.
 Check the format yourself: `a.b.c.d/0-32`, with commas between subnets. A wrong
 entry can stop client check-in. See
 [[subnet-group-stops-check-in-arithmeticerror|Client Check-in or Network Boot Fails With an ArithmeticError]].
