@@ -331,6 +331,14 @@ that knows a host's MAC address can still get the password while that host
 has a task. Use a join account that can only join computers to the domain,
 and keep the imaging networks separate from user networks where you can.
 
+## UEFI boot entries that a script adds
+
+When the FOG server sends `cleanbootentries=1`, FOS removes
+[[uefi-boot-entry-cleanup|dead UEFI boot entries]] after a deploy. Your script
+runs before this cleanup. An entry that your script adds stays when its boot
+file is on the disk. So put the boot file on the partition before your script
+ends.
+
 ## Worked examples
 
 -   **Recreate UEFI boot entries** after a multi-disk or dual-boot deploy —

@@ -39,6 +39,7 @@ These all differ between FOG 1.5 and 1.6; each page links to both versions.
 - [[raid-imaging|RAID and Imaging]]
 - [[sector-size-imaging|Sector Sizes and Imaging]]
 - [[hybrid-mbr|Hybrid MBR disks (Boot Camp, isohybrid)]]
+- [[uefi-boot-entry-cleanup|Dead UEFI boot entry cleanup]]
 
 **1.6-only features**
 
