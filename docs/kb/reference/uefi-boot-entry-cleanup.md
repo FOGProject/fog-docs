@@ -20,7 +20,10 @@ partitions or files that are gone. FOS can remove these dead entries after a
 deploy.
 
 FOS does this only when the FOG server sends `cleanbootentries=1`. Any other
-value is off. FOS does not create, repair, rename or reorder entries. It only
+value is off. To turn it on for an image, select
+[[1.6/management/web/images#Remove dead UEFI boot entries|Remove dead UEFI boot entries]].
+
+FOS does not create, repair, rename or reorder entries. It only
 removes dead entries. A failed cleanup never fails a deploy.
 
 ## When an entry is removed
