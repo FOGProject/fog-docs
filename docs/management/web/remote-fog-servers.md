@@ -128,7 +128,7 @@ green tick, a yellow warning or a red cross. The checks are in two groups.
 | On this server | The master node of the storage group is on this machine. It shows the free space. | Pick a storage group whose master node is this server. |
 | On this server | Image replication is on. | Turn on `SYNCREPLICATORGLOBALENABLED` and `SYNCREPLICATORIMAGESENABLED` in **FOG Settings**. In FOG 1.9 and later, click **Fix**. |
 | On this server | The master node serves images over HTTPS. A yellow warning means it does not, so pulled images deploy to hosts here over NFS. In FOG 1.9 and later. | Turn on **Serve images over HTTPS** on the master node. In FOG 1.9 and later, click **Fix**. |
-| On this server | Chunk index is on. A yellow warning shows when an image of this server pulls each new generation and Chunk index is off, so each file of a new generation downloads whole. In FOG 1.9 and later. | Turn on `IMAGECHUNKINDEX`. The source needs it on too. It needs 64-bit PHP. In FOG 1.9 and later, click **Fix**. |
+| On this server | Chunk index is on. A yellow warning shows when an image of this server pulls each new generation and `IMAGECHUNKINDEX` or `IMAGEVERIFYGLOBALENABLED` is off, so each file of a new generation downloads whole. In FOG 1.9 and later. | Turn on `IMAGECHUNKINDEX` and `IMAGEVERIFYGLOBALENABLED`. The Image Verify service builds the index. The source needs both on too. The index needs 64-bit PHP. In FOG 1.9 and later, click **Fix**. |
 
 A failed check has a link to the page where you fix it. A link to the source
 opens the source's own page in a new tab. Sign in there as the source
@@ -166,7 +166,7 @@ never writes to the source. Those checks keep their link.
 |---|---|---|
 | Image replication is on | Turns on `SYNCREPLICATORGLOBALENABLED` and `SYNCREPLICATORIMAGESENABLED`. | `remoteserver.edit` and `settings.edit` |
 | The master node serves images over HTTPS | Turns on **Serve images over HTTPS** on the master node of the storage group. | `remoteserver.edit` and `storagenode.edit` |
-| Chunk index is on | Turns on `IMAGECHUNKINDEX`. | `remoteserver.edit` and `settings.edit` |
+| Chunk index is on | Turns on `IMAGECHUNKINDEX` and `IMAGEVERIFYGLOBALENABLED`, each one only when it is off. | `remoteserver.edit` and `settings.edit` |
 
 The button shows only to a user who holds both permissions. Without them, the
 user sees the text and the link, as before.
