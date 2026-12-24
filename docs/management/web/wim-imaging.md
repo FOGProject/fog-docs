@@ -181,7 +181,54 @@ this partition. DISM applies the image from it to `W:`. The script then deletes
 the partition and gives its space to Windows. The final disk has no staging
 partition.
 
-The deploy creates no recovery partition.
+The deploy makes no recovery partition, unless you
+[[#Create a recovery partition|turn that option on]].
+
+### Create a recovery partition
+
+A WIM image can add a recovery partition with the Windows Recovery Environment
+(WinRE). The option is off by default. To turn it on, open the image, check
+**Create a recovery partition** and save. The option is also on the page that
+creates a WIM image.
+
+The deploy then adds one partition directly after the Windows partition:
+
+| Firmware | Recovery partition |
+|---|---|
+| UEFI | NTFS, GPT recovery type, hidden, no drive letter |
+| BIOS | NTFS, partition type 27, hidden, no drive letter |
+
+- **Size:** the size of `winre.wim` plus 270 MiB, and 990 MiB or more.
+- **Disk check:** the deploy reserves 2048 MiB or more at the end of the disk
+  while it runs. So a very small image can need a slightly larger disk.
+- **Source:** the deploy copies `\Windows\System32\Recovery\winre.wim` from the
+  image. A capture with the option on puts a warning in the task log when the
+  Windows volume does not have this file.
+
+>[!tip] If WinRE is in another place on the source computer
+>Run `reagentc /disable` in Windows before the capture. Windows then moves
+>`winre.wim` back to `\Windows\System32\Recovery`.
+
+An image that you did not generalize with Sysprep can need `reagentc /enable`
+once in Windows. To see the state, run `reagentc /info`.
+
+A failed recovery step does not fail the deploy, because Windows is already
+installed. The task log shows one of these warnings.
+Windows works in each case:
+
+| Warning | What to do |
+|---|---|
+| `No recovery partition was made: the image has no winre.wim in \Windows\System32\Recovery. Windows is installed.` | Run `reagentc /disable` on the source computer and capture again. |
+| `No recovery partition was made: drive letter R: is in use in WinPE. Windows is installed.` | Remove the device that uses the letter `R:` and deploy again. |
+| `No recovery partition was made: winre.wim is too large for the reserved space. Windows is installed.` | Use an image with a smaller `winre.wim`. |
+| `No recovery partition was made: diskpart failed (exit <code>). Windows is installed.` | Deploy again. The cause shows on the screen of the computer during the deploy. |
+| `No recovery partition was made: winre.wim could not be copied. Windows is installed.` | Deploy again. The cause shows on the screen of the computer during the deploy. |
+| `No recovery partition was made: reagentc failed (exit <code>). Windows is installed.` | Deploy again. The cause shows on the screen of the computer during the deploy. |
+| `The recovery partition was made, but FOG could not confirm that Windows uses it. Run reagentc /info in Windows.` | Run `reagentc /info` in Windows. If WinRE is disabled, run `reagentc /enable`. |
+| `The recovery partition was made, but it could not be hidden (diskpart exit <code>).` | Windows can show the partition with a drive letter. Remove the letter in Disk Management. |
+
+A warning can end with `Some disk space was not given back to Windows.` Extend
+the Windows partition in Disk Management to use that space.
 
 ## Start WinPE without a network boot
 
