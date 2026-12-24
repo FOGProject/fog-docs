@@ -22,8 +22,9 @@ tags:
 A WIM image holds a Windows volume as one `image.wim` file. WinPE captures and
 deploys it with DISM, so FOS does not run the task. This page shows the steps
 from the media build to the first deploy. It also shows how to
-[[#Import an existing WIM file|import an existing WIM file]], and it lists the
-disk layouts and the limits.
+[[#Import an existing WIM file|import an existing WIM file]] and how to make
+[[#Several images from one WIM file|several images from one WIM file]]. It also
+lists the disk layouts and the limits.
 
 An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
 
@@ -111,6 +112,136 @@ A refusal changes nothing. FOG shows the reason in these cases:
 - FOG cannot open the file or the folder. The message names the path. Give the FOG user of the node read access to it.
 
 The reason stays on the tab until the next **Read file** or **Import**.
+
+## Several images from one WIM file
+
+One `install.wim` can hold several editions, for example Home and Pro. You can
+make one image for each edition. All these images use the one `image.wim` file
+on disk. You copy the file one time.
+
+This page uses two names:
+
+- The **image that holds the file** has the folder with `image.wim`.
+- An **edition image** has its own name and its own index of that file. It has no folder, no storage group and no files.
+
+### Make an edition image
+
+You need the permissions `image.create` and `image.edit`.
+
+1. [[#Import an existing WIM file|Import an existing WIM file]] into an image. This image now holds the file.
+2. Wait until the **FOGImageVerify** service verifies that image. Check the **Integrity** tab.
+3. Click the **WIM File** tab of that image.
+4. Click **Read file**.
+5. Select one edition.
+6. Type a name in **Name of the new image**.
+7. Click **New image from this edition**.
+
+FOG answers `Image added!`. The tab lists the new image with its **Index**.
+
+The name field and the button show only when the image has an imported file.
+
+The edition must have the same processor architecture as the image that holds
+the file. The new image starts with the same operating system and WIM settings
+as that image.
+
+The edit page of an edition image has fewer tabs: **General**, **WIM File**,
+**Associations** (only **Hosts**) and **Information**. You can change its
+**Image Name**, **Image Description**, **Image Protected** and
+**Image Enabled**. The **General** tab shows `Uses the WIM file of image %s.`
+
+Assign an edition image to a host and deploy it, as in [[#Deploy|Deploy]].
+
+### Unicast deploy only
+
+An edition image deploys by unicast only. You cannot capture to it. You cannot
+use it for multicast. A Boot PIN does not work for it. You cannot pull an
+edition image from another FOG server.
+
+| Action | Message |
+|---|---|
+| A capture to an edition image | `Image %s uses the WIM file of another image, so only a unicast deploy can use it.` |
+| A multicast of an edition image | `WIM images do not support multicast.` |
+| A change of the type of an edition deploy task to a type that is not a unicast deploy | `This task deploys one edition of a WIM file. Its type cannot change to %s.` |
+
+### Access to an edition image
+
+A deploy of an edition image sends the file of another image. So when a limit
+controls which images a user sees, the user needs both images:
+
+- the edition image, and
+- the image that holds the file.
+
+Without both, FOG refuses the deploy. The user also cannot give the edition
+image to a host. [[1.6/management/web/site-scoping|Site scoping]] alone does
+not limit images.
+
+A user who cannot see the image that holds the file sees
+`Uses the WIM file of another image.` on the edition image.
+
+### After a new import or capture
+
+A new file can have another Windows edition at the same index. So after a new
+import or capture of the file, choose the edition of each edition image again.
+The **WIM File** tab of the image that holds the file marks each one with
+`Choose the edition again`.
+
+A capture or a new **Image Path** removes the import. Import the file again
+first. Then wait for the **FOGImageVerify** service.
+
+Do these steps for each edition image:
+
+1. Open the edition image and click the **WIM File** tab.
+2. Click **Read file**.
+3. Select the edition.
+4. Click **Use this edition**. FOG answers `Image updated!`.
+
+A deploy before you choose again is refused:
+
+`The WIM file changed after %s chose its edition. Choose the edition again on the WIM File tab of this image.`
+
+A task that waited while the file changed is refused at boot:
+
+`The WIM file changed after this task was created. Create the task again.`
+
+Cancel that task, and create it again after you choose the edition.
+
+### Other refused deploys
+
+| Message | Cause |
+|---|---|
+| `Image is not enabled` | The edition image is not enabled. This also applies when its task was already queued. The boot menu also shows it when the image that holds the file is disabled after the task was queued. |
+| `The image that holds the WIM file of %s is missing or not enabled.` | Enable the image that holds the file. |
+| `The image that holds the WIM file of %s has no imported file.` | Import the file into the image that holds it. |
+
+### An import while a task waits
+
+A queued or running task of an edition image blocks an import on the image that
+holds the file. It also blocks a new **Image Path** on that image. FOG shows:
+
+`This image has an active task. Wait for it or cancel it, then import again.`
+
+Wait for the task, or cancel it.
+
+### Delete
+
+When you delete an edition image, FOG cancels its queued and running tasks. The
+file stays, because it belongs to the other image.
+
+You cannot delete the image that holds the file while edition images use it.
+This also applies when you select all of them for one delete. Delete the
+edition images first. FOG shows one of these messages:
+
+- `%1$d image uses the WIM file of image %2$s. Delete it first.`
+- `%1$d images use the WIM file of image %2$s. Delete them first.`
+
+### Windows product keys
+
+With the [[1.6/management/web/plugins|Windows Key plugin]], a deploy of an
+edition image gives the host the key of that edition image. FOG does not use
+the key of the image that holds the file. Associate one key with each edition
+image: open the key, click **Associations**, then **Images**. When an image has no
+key, or more than one key, the host keeps its key. This needs fog-plugins
+v1.6.51 or later.
 
 ## Change the path of a WIM image
 
