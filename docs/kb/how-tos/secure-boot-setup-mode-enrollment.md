@@ -37,21 +37,28 @@ keys, because MOK enrollment is
 the platform is in Setup Mode, the running OS can write the real Secure Boot
 databases directly, and FOS does it unattended.
 
->[!warning] Route C replaces the keys. It does not append to them.
->The task writes `PK`, `KEK` and `db` whole, and anything that was in them is
->gone:
+>[!warning] Route C replaces `PK`. It keeps the maker's `db` and `KEK` entries.
 >
->- `PK` becomes this FOG server's PK.
->- `KEK` becomes Microsoft's KEK CAs plus this server's KEK.
->- `db` becomes Microsoft's db CAs (2011 and 2023) plus FOG's certificate.
+>- `PK` becomes this FOG server's PK. A machine holds exactly one.
+>- `KEK` becomes Microsoft's KEK CAs plus this server's KEK, plus each entry the
+>  machine already had. The maker's own signed key updates still work.
+>- `db` becomes Microsoft's db CAs (2011 and 2023) plus FOG's certificate, plus
+>  each entry the machine already had. An example is the certificate for a
+>  maker's recovery tool.
 >- `dbx` is not touched.
 >
->Microsoft's entries survive because FOG writes them back. An entry that only
->the machine's maker added, such as a vendor certificate in `db` or a vendor
->`KEK`, does not. Before you use this route on a model, dump its `db` and `KEK`
->(`efi-readvar`, or `mokutil --db` and `mokutil --kek`). If it holds entries you
->must keep, add FOG's certificate to `db` from the firmware menu instead, which
->keeps the maker's `PK` and `KEK`.
+>FOS can keep only what is in `db` and `KEK` when the task runs. A firmware option
+>such as "Clear Secure Boot keys" empties them first. Use an option that removes
+>only the `PK`, such as "Reset to Setup Mode", when the firmware has one.
+>
+>FOS does not keep a certificate that a FOG server enrolled before.
+>
+>If FOS cannot read the old entries, or the firmware does not accept the longer
+>lists, FOS enrolls without them and
+>[[secure-boot-enroll-maker-keys-not-kept|shows a warning]].
+>
+>To keep the maker's `PK` too, add FOG's certificate to `db` from the firmware
+>menu instead.
 
 For the concepts behind any of this (why signing is needed, the CA/leaf
 split), start at [[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]].
@@ -69,8 +76,8 @@ What it writes, in this order and no other:
 
 | Variable | Contents |
 | --- | --- |
-| `db` | Microsoft's five published CAs **plus** your `CN=FOG Project Secure Boot Signing` certificate |
-| `KEK` | Microsoft's two KEK CAs plus this server's Key Exchange Key |
+| `db` | Microsoft's five published CAs **plus** your `CN=FOG Project Secure Boot Signing` certificate, plus the entries the machine already had |
+| `KEK` | Microsoft's two KEK CAs plus this server's Key Exchange Key, plus the entries the machine already had |
 | `PK` | this server's Platform Key, alone |
 
 The order is load-bearing. Writing `PK` is what takes the platform *out* of
@@ -123,9 +130,9 @@ signing and publish the server's enrollment files before enabling it.
 On the client, save the BitLocker recovery key where you can reach it without
 the client. Follow the manufacturer's instructions to enter UEFI Setup Mode
 manually. This action and enrollment can trigger BitLocker recovery. Route C
-replaces `db`, `KEK` and `PK`, so OEM entries and trust for vendor utilities or
-other operating systems may be lost. Check those requirements before
-proceeding.
+replaces `PK`. It keeps the maker's `db` and `KEK` entries only if they are still
+there when FOS runs. If they are not, vendor utilities or other operating
+systems may lose their trust. Check those requirements before proceeding.
 
 Boot the client into Full Registration, Quick Registration, or a Quick
 Registration Profile. After registration is accepted and FOS sends inventory,
