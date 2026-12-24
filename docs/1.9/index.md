@@ -53,6 +53,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   a user account off without deleting it
 - [[1.6/management/web/hosts#Quick tasks on the host list|Quick tasks on the host list]]:
   start a deploy, a capture or a multicast on the selected hosts
+- [[1.6/management/web/multicast#Creating a session|Multicast from the image pages]]:
+  start a named session from the image list, the image edit page or **Active
+  Multicast Tasks**
 - [[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]]:
   deploy an older capture of an image and keep the current image
 - [[1.6/management/fos/using-fog-boot-menu#Deploy an archived generation from the boot menu|Choose an archived image at the boot menu]]:

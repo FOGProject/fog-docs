@@ -40,6 +40,19 @@ join by name. You give it a name, the number of clients to expect, and how long
 to wait for them. This is the usual choice when you are imaging a room and want
 machines to join as they boot.
 
+>[!info] In FOG 1.9 and later, start a named session from one of these places
+>- **The image list:** select one image, then click **Multi-Cast**.
+>- **The edit page of an image:** click **Multi-Cast**.
+>- **Task Management → Active Multicast Tasks:** click **Create session**, then
+>  choose the image.
+>
+>The **Multicast Image** entry is no longer in the Images menu. Its old address
+>opens **Active Multicast Tasks**. If your role cannot view and cancel tasks,
+>you keep the old page.
+>
+>You need the `image.task` permission and the Multi-Cast task type. FOG refuses
+>a disabled image with `Image is not enabled`.
+
 **From a host or a group** — creates a session for exactly those machines. Group
 tasking is the common case: every host in the group is added up front, so there
 is nobody left to wait for.
@@ -235,7 +248,8 @@ Each of these forms has an **Image generation** field:
 - **One host:** open the host and start a **Multi-Cast** task.
 - **A group:** open the group and start a **Multi-Cast** task. The list shows
   the generations of the image that you select in the form.
-- **A named session:** create a session in **Image Management → Multicast**. The
+- **A named session:** create a session (see
+  [[1.6/management/web/multicast#Creating a session|Creating a session]]). The
   list shows the generations of the session image that you select.
 
 The task or the session must start now. You cannot schedule an archived
@@ -300,7 +314,7 @@ When sites are in use, a session belongs to one site or to all sites
 
 | How the session starts | Its site |
 |---|---|
-| **Image Management → Multicast Image** | The site you choose in **Site**. If you are limited to one site, it is that site. If you are limited to several, choose one of them |
+| A named session | The site you choose in **Site**. If you are limited to one site, it is that site. If you are limited to several, choose one of them |
 | A host, a group, or hosts you select | The one site that all the hosts share. If they share none or several, the session is for all sites. For a user who is limited to sites, FOG counts only that user's sites |
 | **Retry incomplete hosts** | The site of the first session, if every host in the retry can join it. If not, or if the first session is for all sites, the one site that the hosts share |
 
@@ -337,7 +351,7 @@ administrators and scheduled tasks included.
 - To send one stream to hosts of several sites, start the multicast on a group
   or on the hosts you select in the host list. You can also join the session by
   name or by PIN.
-- A session you create in Image Management has no host at first. When sites are
+- A named session has no host at first. When sites are
   in use, hosts join it only by name or by PIN. For hosts of several sites, set
   **Site** to **All sites**.
 - Each session counts against `FOG_MULTICAST_MAX_SESSIONS`.
@@ -612,8 +626,9 @@ Request and revoke a PIN with the API. See
 ## Watching a session
 
 Active sessions appear under **Task Management → Active
-Multicast Tasks**, and under **Image Management →
-Multicast** for named sessions.
+Multicast Tasks**. In FOG 1.9 and later the list also shows the image, the
+progress and, when sites are in use, the site of each session. In FOG 1.8 and
+earlier, **Image Management → Multicast** also lists the named sessions.
 
 The client column reads **joined / expected** — for example `7 / 30` means seven
 machines have checked in of the thirty the session is waiting for. A session
