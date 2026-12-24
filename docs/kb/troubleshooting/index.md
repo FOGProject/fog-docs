@@ -171,3 +171,4 @@ or github issues to report the problem and get help.
 - [[archived-image-nothing-to-check-against|Archived Image Deploy Ends With "Nothing to check against"]] — FOG 1.9 and later
 - [[group-wake-up-refused-hosts-have-tasks|Group Wake-Up Refused — No Hosts Available to Task]] — fixed on dev-branch
 - [[deploy-image-returns-to-menu-eight-ports|Deploy Image Returns to the Menu — Eight or More Network Ports]] — fixed on dev-branch
+- [[deploy-image-waits-in-line-filtered-mac|Deploy Image Waits "In line" Forever — Filtered Network Address]] — fixed on dev-branch
