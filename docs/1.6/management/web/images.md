@@ -319,7 +319,9 @@ A WIM image has these limits:
   engine as text.
 
 The image folder of a WIM image holds two files: `image.wim` and `image.json`.
-The `image.json` file records the sizes that the deploy needs.
+The `image.json` file records the sizes that the deploy needs. An image with an
+[[management/web/wim-imaging#Import an existing WIM file|imported WIM file]] does
+not need `image.json`.
 
 An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
 

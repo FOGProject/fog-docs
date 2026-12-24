@@ -45,6 +45,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   [[management/web/oidc#Signing out|OpenID Connect]],
   [[1.6/management/web/directory-groups#Directory Domains|Directory Domains]] and
   [[management/web/location|Location]].
+- [[management/web/wim-imaging#Change the path of a WIM image|A new path on a WIM image]]:
+  the image deploys again only after FOG verifies it in the new folder. FOG
+  refuses the new path while the image has an active task.
 - A new user needs the password in both password fields. FOG refuses a user
   with an empty confirmation, with the message "Confirm the password."
 
@@ -98,6 +101,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   a Windows computer as a WIM file. See also
   [[management/web/winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]]
   and [[1.6/management/web/images#Imaging Engine|Imaging Engine]]
+- [[management/web/wim-imaging#Import an existing WIM file|Import an existing WIM file]]:
+  choose an edition of an `install.wim` and deploy it without a capture
 
 ## Security
 
