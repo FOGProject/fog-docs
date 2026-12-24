@@ -63,7 +63,7 @@ edition to deploy. You do not need a capture. You need the permission
 
 1. Create a WIM image, as in [[#Set up WIM imaging|Set up WIM imaging]]. Give the image its own folder.
 2. Open the image and click the **WIM File** tab. The tab shows the **Storage Node** and the **Folder** of the image.
-3. Copy the file to that folder on that node. Name it `image.wim`.
+3. Copy the file to that folder on that node, which is a master storage node. Name the file `image.wim`.
 4. Click **Read file**. The tab lists each edition, with its **Index**, **Name**, **Edition**, **Architecture** and **Size**.
 5. Select one edition and click **Import**.
 
@@ -75,7 +75,8 @@ edition. The tab then shows `This image uses index <index> of the imported file.
 A deploy applies that index, and it uses the applied size for its disk check.
 
 You can deploy the image after the **FOGImageVerify** service verifies it on
-the storage node. Check the **Integrity** tab. If `image.wim` changes before
+the storage node at its next
+[[1.6/management/web/images#The FOGImageVerify service|full pass]]. Check the **Integrity** tab. If `image.wim` changes before
 that, the image stays not verified. Import the file again.
 
 If the web server cannot read the file, the import gives read access to the
@@ -97,7 +98,7 @@ A refusal changes nothing. FOG shows the reason in these cases:
 A verified copy belongs to the files in one folder. So a new **Image Path**
 changes what a WIM image can deploy:
 
-- A captured image can deploy again after the **FOGImageVerify** service verifies it in the new folder.
+- A captured image can deploy again after the next full pass of the **FOGImageVerify** service verifies it in the new folder.
 - An imported image also loses its import. Import the file again.
 
 FOG refuses a new path while the image has an active task:
