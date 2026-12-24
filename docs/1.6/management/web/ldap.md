@@ -628,8 +628,8 @@ when you change the search base to another domain.
 
 ### Sign in with a domain on FOG 1.9
 
-The sign-in page has a **Directory sign-in** button when the LDAP servers have a
-domain. It opens a page with the username, the password and the **Domain**. With
+The update of the plugin sets the domain of every LDAP server. The sign-in page then
+has a **Directory sign-in** button. It opens a page with the username, the password and the **Domain**. With
 one LDAP server the domain is chosen already.
 
 | Page | Who signs in there |
@@ -645,37 +645,19 @@ server's error log gives the reason.
 >With domains, a directory username and password no longer work on the sign-in page
 >for local accounts. Keep a FOG administrator with a local password.
 
-### Sign in with a domain on FOG 1.8
+The first time a person with an older FOG account signs in there, FOG checks the
+other LDAP servers for the same username, as it did before domains. Then it links
+the account to its directory.
 
-FOG 1.8 has no such page. When two or more servers have a domain, people type it:
+The boot menu, host registration and the API have no list of domains. There, the
+name alone works as before, and `kim@example1.com` names the directory.
 
-| The person | Types |
-| --- | --- |
-| Signs in for the first time | The name with the domain: `kim@example1.com` |
-| Has a FOG account with a link to one directory | The name alone, or the name with the domain |
-| Has a local FOG account | The local name |
+### Domains on FOG 1.8
 
-The same table is true on every version for the boot menu, host registration and
-the API, which have no list of domains.
-
-### Set the domains of older servers
-
-The update of the plugin on FOG 1.9 sets the domains when that cannot stop anybody
-from signing in. In every other case nothing changes, and people sign in as before.
-**Plugins → LDAP** then shows the reason and the button **Set the domains**. On FOG
-1.8 only the button sets them.
-
-| What the page says | What to do first |
-|---|---|
-| Two servers look like copies of one directory | Add the address of one to the other, as in [[#Several addresses for one directory]], and delete the entry that is left over |
-| Accounts have no link to a directory | Let these people sign in once, so that FOG links them. Delete the accounts that nobody uses |
-| Two servers share a Kerberos realm | Use one entry for the realm |
-
-Then click **Set the domains**. FOG sets all of them, or none when no administrator
-could sign in after it. FOG cannot take the domains back.
-
-When two or more servers have a domain, **nobody can sign in through a server that
-has none**. The list of servers warns you about such a server.
+FOG 1.8 has no Directory sign-in page, and the update of the plugin sets no domains.
+The list of LDAP servers has the button **Set the domains**. With domains, people can
+type `kim@example1.com` to say which directory they belong to. FOG refuses the button
+when no administrator could sign in after it. FOG cannot take the domains back.
 
 ### Two people with the same username
 
@@ -683,8 +665,8 @@ The first `kim` gets the FOG account `kim`. The `kim` of the other directory get
 an account with the domain in its name, such as `kim@example2.com`. The two
 accounts have their own roles. A full name of more than 50 characters is refused.
 
-With Kerberos sign-in, the realm says which server a person belongs to. When two
-servers with a domain accept one realm, FOG refuses it.
+With Kerberos sign-in, the realm says which server a person belongs to. When several
+servers accept one realm, FOG asks all of them.
 
 ### An account stays reserved
 
@@ -702,14 +684,7 @@ account it is and refuses both. Delete the account in that case.
 These accounts are not reserved:
 
 - an account whose link was removed before `v1.6.49`;
-- an account that never had a link;
-- an account whose server had no domain, while fewer than two servers have one.
-
-### When FOG refuses to set the domains
-
-FOG refuses it when no administrator could sign in after it, or when you could not
-sign in yourself. Sign out and in again, so that FOG links your account to its
-directory, or use a local administrator account.
+- an account that never had a link.
 
 ## API access
 
