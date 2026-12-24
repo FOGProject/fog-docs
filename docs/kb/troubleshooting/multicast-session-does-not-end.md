@@ -25,7 +25,7 @@ You see one of these:
   This host has already joined this multicast session, which is now under way. A host cannot rejoin a session in progress. Cancel the task and re-create it once the current session has finished.
   ```
 
-- A multicast task stays queued, and no session on the **Multicast Image** page
+- A multicast task stays queued, and no session on the **Active Multicast Tasks** tab
   belongs to it.
 - A session is **Complete**, but no computer received the image.
 - A session waits for ever, and the image folder is not on the storage node.
