@@ -8,6 +8,7 @@ description: Connect FOG to one or more Active Directory domains, browse their O
 context_id: directory-groups
 tags:
     - 1_6-changes
+    - 1_9-changes
     - management
     - web-management
     - plugins
@@ -57,6 +58,11 @@ domain. Go to **Directory Domains → Create New Domain** to add one.
 | **OU Browse Base** | The DN where the OU tree starts. If you leave it blank, the tree starts at the domain root |
 | **Join Username** | The account that joins hosts to this domain, for example `svc-join`. See [The join account](#the-join-account) |
 | **Join Password** | The password of the join account |
+
+>[!info] Applies to FOG 1.9 and later
+>With fog-plugins v1.6.46 or later, the form shows **Bind Password** only while
+>**Bind DN** holds a value. If you type a **Join Password**, the form requires a
+>**Join Username**. The form does not require either password.
 
 FOG never shows the **Bind Password** or the **Join Password** again after
 you save it. When you edit a domain, leave the field blank to keep the stored
