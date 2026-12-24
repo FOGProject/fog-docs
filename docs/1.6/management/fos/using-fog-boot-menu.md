@@ -60,6 +60,7 @@ The stock menu groups related entries into submenus. This is the layout:
     - **Deploy Image by PIN**
     - **Join Multicast Session**
     - **Join Multicast Session by PIN**
+    - **Deploy by Hardware Model** (FOG 1.9)
 - **Secure Boot Enrollment**
     - **Enroll Secure Boot Key (MOK)**
     - **Enroll Secure Boot Key (Unattended)**
@@ -321,6 +322,19 @@ The menu can show these messages to the technician:
 | `This host is not in a site this account manages.` | The host is registered, but not in a site the account manages. **Deploy Image**, **Join Multicast Session** and the Firmware entries refuse it. |
 | `That image is not in a site this account manages.` | **Deploy Image** refuses an image outside the sites of the account. The image list on the console shows only the images the account may deploy. |
 | `That session's image is not in a site this account manages.` | **Join Multicast Session** and Create Session refuse when a session with that name uses an image outside the sites of the account. |
+
+### Deploy by Hardware Model
+
+>[!info] Applies to FOG 1.9 and later
+
+This entry deploys an image by kind of machine, with no login. It shows only on
+a machine that is not registered or is pending, and only when a hardware model
+holds an enabled image. FOG reads the hardware strings of the machine, finds the
+model, and deploys the image of that model. When the model has more than one
+image, the menu shows a list.
+
+See [[management/web/hardware-models#Images|Hardware Models]] to set it up and
+to limit who can use it.
 
 ### When FOG refuses a multicast join
 

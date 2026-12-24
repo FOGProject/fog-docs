@@ -13,6 +13,8 @@ tags:
     - inventory
     - 1_9-changes
     - bundles
+    - images
+    - boot-menu
 ---
 
 # Hardware Models
@@ -348,6 +350,67 @@ the card **Bundles from the hardware model**. The card is read only. See
 When you delete a model, FOG removes its grants. When you delete a bundle, FOG
 removes every grant of the bundle.
 
+## Images
+
+>[!info] Applies to FOG 1.9 and later
+
+A model can hold images. The FOG boot menu then shows **Deploy by Hardware
+Model** in the **Imaging** submenu, and deploys those images by kind of
+machine. The machine does not need to be registered.
+
+>[!warning] This deploy asks for no login
+>Any machine that can PXE boot from FOG and reports the strings of the model can
+>get the image. A machine can fake those strings. Do not add an image that must
+>stay private. To narrow who can use the entry, set a menu password or a
+>network limit on it. See
+>[[kb/customization/ipxe#Menu passwords|Menu passwords]] and
+>[[kb/customization/ipxe#Menu items for one network|Menu items for one network]].
+
+To add an image to a model:
+
+1. Open the model.
+2. Open the **Images** tab.
+3. Click **Add image**, which is below the rows on the right.
+4. In the form, select an **Image**.
+5. Click **Add image** in the form.
+
+To take images away, select one or more rows and click **Remove selected**,
+which is below the rows on the left. FOG asks you to confirm.
+
+The model needs at least one rule. FOG uses the same rules as for a host. See
+[[#Rules|Rules]].
+
+### What the machine does
+
+| The model of the machine has | What happens |
+| --- | --- |
+| One enabled image | The deploy starts at once. |
+| Two or more enabled images | The menu shows a list. Choose one. |
+| No enabled image | The menu says so and deploys nothing. |
+
+The menu also says so when no rule matches the machine, or when rules of more
+than one model match.
+
+The deploy creates no host. After it, the machine is still not registered.
+
+### Which machines see the entry
+
+- A machine that is not registered, or whose host is pending, sees the entry.
+- A registered machine does not see it. FOG checks every network address that
+  the machine sends. It also checks the hardware IDs when
+  `FOG_HOST_IDENTIFY_SMBIOS` is not `off`.
+- No machine sees it until some model holds an enabled image.
+- A storage node menu shows it too. The main FOG server starts the deploy.
+
+**A shared USB network adapter can hide the entry.** When the address of the
+adapter belongs to a registered host, FOG treats each machine that uses the
+adapter as that host. Select **Ignore Imaging** for that address on that host. FOG
+then compares the serial numbers, and shows the entry on a machine with another
+serial number. This needs `FOG_HOST_IDENTIFY_SMBIOS` set to a value other than
+`off`.
+
+The Audit Log records each deploy that starts, and why FOG refused one.
+
 ## The Hardware model column
 
 The **Host devices** table on the **Firmware** page has a **Hardware model**
@@ -387,6 +450,15 @@ More rules apply:
   reaches hosts in every site, so a site-limited admin cannot add or remove
   one. A site-limited admin also cannot change or delete a bundle that a model
   grants, or delete a model that grants a bundle. FOG answers `403`.
+- The **Images** tab of a model needs `image.view`. To add or remove an image,
+  the user needs `image.edit` and `hardwaremodel.edit`. A site-limited admin
+  cannot add or remove one.
+- From FOG 1.9, some changes also change which machines get an image or a
+  bundle. They are a new or changed rule, a new or changed alias, and a new name
+  for a manufacturer. When the model holds images, the user needs `image.edit`
+  and `hardwaremodel.edit`. When it holds bundles, the user needs `bundle.edit`
+  and `hardwaremodel.edit`. A site-limited admin cannot make these changes. FOG
+  answers `403`. A model with no images and no bundles has no extra rule.
 - The **Hardware model** choice on the host **Inventory** tab saves through
   `host.edit`, like the other inventory fields.
 - A user with `host.view` sees the model name on the **Host devices** table and
@@ -394,8 +466,9 @@ More rules apply:
   Neither needs `hardwaremodel.view`.
 
 The REST API uses the same permission. The route classes are `hardwaremodel`,
-`hardwaremodelrule`, `hardwaremanufacturer`, `hardwaremanufactureralias` and
-`hardwaremodelbundleassociation` (the bundle grants).
+`hardwaremodelrule`, `hardwaremanufacturer`, `hardwaremanufactureralias`,
+`hardwaremodelbundleassociation` (the bundle grants) and
+`hardwaremodelimageassociation` (the images).
 
 ## Before you start
 
