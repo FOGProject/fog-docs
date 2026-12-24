@@ -41,7 +41,7 @@ Do these steps once.
 2. Upload the files as a WinPE media. Edit the media, check **Use for WIM imaging** and save it. The media must show **Ready**.
 3. Open the storage node. Check **Serve images over HTTPS** and **Accept captures over HTTPS**. Make the FTP path equal the image path. Give the node an IP address and a TLS pin.
 4. Open **Images**, then **New Image**. Set **Imaging Engine** to **WIM (WinPE)**. Enter a name and a path, choose the **Operating System** and save. See [[1.6/management/web/images#Imaging Engine|Imaging Engine]].
-5. Register the host. If the host has more than one disk, set its **Host Primary Disk** to the serial or the WWN of the target disk.
+5. Register the host. If the host has more than one disk, set its **Host Primary Disk** to the serial or the WWN of the target disk. As an alternative, [[#Choose the target disk at the computer|choose the target disk at the computer]].
 
 ## Capture
 
@@ -60,8 +60,58 @@ space must be 70 % of the used bytes of the volume.
 2. Start a **Deploy** or a **Deploy - No Snapins** task.
 3. Boot the host from the network, or let the FOG Agent start WinPE.
 
+Quick Registration with a WIM image restarts the computer once and then
+deploys.
+
 The deploy erases the target disk. The script checks that the disk is large
 enough before it changes the disk.
+
+### Choose the target disk at the computer
+
+A WIM deploy can ask for the target disk at the computer. Tick
+**Choose the target disk at the client** when you create the task. See
+[[tasks#Choose the target disk at the client|Choose the target disk at the client]].
+
+>[!warning] Use this option only when a person is at the computer
+>Each stop of the menu leaves the computer at a command prompt. This also applies when the FOG Agent started the task.
+
+The WinPE script decides whether to show the menu:
+
+| The task sends | The script asks |
+|---|---|
+| `diskselect=1` | Always, also with one disk. It overrides the **Host Primary Disk**. |
+| `diskselect=multi` | Only with two or more disks and no **Host Primary Disk**. |
+| no `diskselect` | Never. The script picks the disk. |
+
+The checkbox sends `diskselect=1`. The `FOG_DISKSELECT_CONSOLE` setting is the
+source of `diskselect=multi`. See
+[[tasks#Ask for the disk at the boot menu|Ask for the disk at the boot menu]].
+A capture never asks.
+
+The menu lists the disks that have a size, are not read-only and are not the
+WinPE boot disk. External and removable disks are at the end of the list. The
+menu numbers start at 1. They are not the Windows disk numbers.
+
+```text
+Choose the disk for image <image name>:
+  1) Disk <number>  <size> GiB  <model>  S/N <serial>  [<connection>]
+WARNING: Everything on the selected disk will be erased.
+Type the number of the disk, or c to cancel (5 minute timeout):
+```
+
+- Type the number of the disk, or type `c` to cancel.
+- You have 5 minutes to answer and three tries to give a valid number.
+- An external or removable disk needs a second answer. Type `yes` in lowercase.
+
+The script stops before it changes any disk in these cases:
+
+| Cause of the stop | Message |
+|---|---|
+| You type `c`. | `The target disk selection was canceled. No disk was changed.` |
+| You give no disk number in 5 minutes. | `No target disk was selected in 5 minutes. No disk was changed.` |
+| You give three wrong answers. | `Three wrong answers at the target disk menu. No disk was changed.` |
+| You do not type `yes` for an external or removable disk. | `The deploy to the external disk was not confirmed. No disk was changed.` |
+| The script cannot read the keyboard. | `The target disk menu has no keyboard input. No disk was changed.` |
 
 ### The disk layouts
 
@@ -122,7 +172,7 @@ The agent writes the reason to its log. See
 - The task types are **Deploy**, **Deploy - No Snapins** and **Capture**.
 - The host is registered. A pending host and a Boot PIN do not work.
 - A WIM image cannot allow remote pull.
-- **Choose the target disk at the client** and **Update firmware first** are not offered.
+- **Update firmware first** is not offered.
 - The Host Primary Disk is a serial or a WWN. A Linux name such as `/dev/sda` is refused.
 - Files that exist only in the cloud, such as OneDrive Files On-Demand, stop the capture.
 
@@ -139,7 +189,6 @@ FOG shows a message when it refuses a WIM task. Each message has an entry.
 | `WIM images do not support multicast.` | [[kb/troubleshooting/wim-no-multicast\|WIM images do not support multicast]] |
 | `WIM images support only deploy and capture tasks.` | [[kb/troubleshooting/wim-only-deploy-and-capture\|WIM images support only deploy and capture tasks]] |
 | `A WIM task needs a registered host.` | [[kb/troubleshooting/wim-needs-registered-host\|A WIM task needs a registered host]] |
-| `WIM tasks do not support choosing the target disk at the client; set the Host Primary Disk to a serial or WWN.` | [[kb/troubleshooting/wim-no-disk-choice-at-client\|WIM tasks do not support choosing the target disk]] |
 | `WIM tasks do not support firmware-first deploys.` | [[kb/troubleshooting/wim-no-firmware-first\|WIM tasks do not support firmware-first deploys]] |
 
 **The boot menu refuses the task**

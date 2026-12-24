@@ -2,7 +2,7 @@
 title: WIM Tasks Do Not Support Choosing the Target Disk at the Client
 aliases:
     - WIM tasks do not support choosing the target disk at the client
-description: Why FOG refuses a WIM task that has Choose the target disk at the client turned on
+description: An update of the FOG server removes the refusal of a WIM task that has Choose the target disk at the client turned on
 context_id: wim-no-disk-choice-at-client
 tags:
     - troubleshooting
@@ -28,10 +28,19 @@ This message is in FOG 1.9 and later.
 
 ## Cause
 
-The task has **Choose the target disk at the client** turned on. That option
-shows a disk menu in FOS. WinPE has no such menu.
+The task has **Choose the target disk at the client** turned on. The server
+that shows this message has no disk menu for WinPE, so it refuses the task.
+
+A newer FOG server does not have this refusal. The WinPE script asks for the
+target disk at the computer.
 
 ## Fix
+
+Update the FOG server. Then create the task again. Choose the option only when
+a person is at the computer. See
+[[wim-imaging#Choose the target disk at the computer|Choose the target disk at the computer]].
+
+To deploy without the update:
 
 - Clear **Choose the target disk at the client** on the task.
 - Open the host. Set **Host Primary Disk** to the serial number or the WWN of

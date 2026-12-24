@@ -136,6 +136,11 @@ For a multicast session, use the switch on the session page. See [[1.6/managemen
 
 Use this option when a computer has more than one disk and you want to pick the target disk at the computer. It does not change the host's **Primary Disk**.
 
+For a WIM image, WinPE shows the menu, not FOS. See
+[[wim-imaging#Choose the target disk at the computer|Choose the target disk at the computer]].
+Use it for a WIM image only when a person is at the computer. A stop leaves the
+computer at a command prompt, also when the FOG Agent started the task.
+
 1. On the host, open the **Tasks** tab and click **Deploy**.
 2. Tick **Choose the target disk at the client**.
 3. Click **Create**, and boot the computer.
@@ -204,7 +209,8 @@ An image with the engine **WIM (WinPE)** has its own task limits. See
 - The task is **Deploy**, **Deploy - No Snapins** or **Capture**. No other task type works.
 - The task is unicast.
 - The host is registered. A pending host, a host-less task, a Boot PIN and a Quick Image deploy do not work.
-- **Choose the target disk at the client** is not offered. Set the **Host Primary Disk** of the host to a disk serial or a WWN. A Linux name such as `/dev/sda` is refused.
+- The **Host Primary Disk** of the host is a disk serial or a WWN. A Linux name such as `/dev/sda` is refused.
+- [[#Choose the target disk at the client|Choose the target disk at the client]] works. WinPE shows the menu. See [[wim-imaging#Choose the target disk at the computer|Choose the target disk at the computer]].
 - **Update firmware first** is not offered.
 - A Boot PIN cannot be issued for a WIM image.
 
@@ -216,7 +222,6 @@ answers with HTTP 400 and the same message. The messages are:
 | `WIM images do not support multicast.` | [[kb/troubleshooting/wim-no-multicast\|WIM images do not support multicast]] |
 | `WIM images support only deploy and capture tasks.` | [[kb/troubleshooting/wim-only-deploy-and-capture\|WIM images support only deploy and capture tasks]] |
 | `A WIM task needs a registered host.` | [[kb/troubleshooting/wim-needs-registered-host\|A WIM task needs a registered host]] |
-| `WIM tasks do not support choosing the target disk at the client; set the Host Primary Disk to a serial or WWN.` | [[kb/troubleshooting/wim-no-disk-choice-at-client\|WIM tasks do not support choosing the target disk]] |
 | `WIM tasks do not support firmware-first deploys.` | [[kb/troubleshooting/wim-no-firmware-first\|WIM tasks do not support firmware-first deploys]] |
 
 ### Force a queued task to start
