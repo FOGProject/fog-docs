@@ -159,8 +159,8 @@ After a successful enrollment, FOS reboots automatically by default.
 To wait for a technician, enable **Require technician confirmation before
 rebooting after Secure Boot registration enrollment**
 (`FOG_REGISTRATION_SB_CONFIRM_REBOOT`) under **FOG Boot Settings**.
-With a compatible FOS build, select **Reboot** in the confirmation dialog.
-**Wait** leaves the client at the confirmation prompt. Older FOS builds
+With a compatible FOS build, press **Enter** at the confirmation prompt
+to reboot. Leave the prompt unanswered to keep waiting. Older FOS builds
 continue to reboot automatically.
 
 After restart, enable Secure Boot in firmware if the platform requires it
