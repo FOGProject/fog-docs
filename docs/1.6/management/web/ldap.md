@@ -564,6 +564,17 @@ The display name and the **allow API** setting are taken from the first
 server that accepted the credential, rather than combined — otherwise a
 server that grants nothing else could still hand out API access.
 
+From plugin version `v1.6.48`, API access never turns on while a server is
+silent. When a server before that first one gives no definite answer, for example
+because it is down:
+
+- an account without API access stays without it;
+- a new account starts without it;
+- an account that has it keeps it, if the server that accepted the person allows it.
+
+The next sign-in where every server answers sets it again. The web server's error
+log names the server. If that server is gone for good, delete its entry.
+
 ## API access
 
 Each LDAP server has its own **allow API** setting, which controls
