@@ -43,9 +43,20 @@ channel, and whether that differs from the value it's comparing against
 |---|---|---|---|
 | `dev` (`dev-branch`) | *(none)* | Patches | `{tag base}.{commits since master}` |
 | `stable` | *(none)* | Stable | Same as `dev`, but counted from `dev-branch` instead of `HEAD` |
-| `working` (`working-1.6`) | Beta | Beta | `{branch suffix}.0-beta.{commits since master}` |
+| `working` (`working-1.9`) | Beta | Beta | `{branch suffix}.0-beta.{commits since the 1.6.0 release}` |
 | `feature` (`feature-*`) | Feature | Feature | `{branch suffix}.0-feature.{commits since master}` |
 | `rc` (`rc-*`) | Release Candidate | Release Candidate | `{branch suffix}.0-RC-{n}`, incrementing off whatever's currently committed |
+
+The Beta count starts at the 1.6.0 release commit, which never moves. Before
+[fogproject#3648](https://github.com/FOGProject/fogproject/issues/3648) it
+started at `master`. Each release moves `master` forward, so the count dropped,
+and a Beta server could take a newer build for an older one. The number went up
+once, from about 1923 to about 4634, when the start changed.
+
+`version.php` also carries `FOG_COMMIT` and `FOG_COMMIT_TIME`: the commit an
+install was built from, and its Unix time. **FOG Configuration** shows the date
+and a link to that commit on GitHub. Give that commit in a bug report, because
+it names the exact code. An install from a source zip has no commit to show.
 
 `{tag base}` is the newest **release** tag with its last field removed:
 `1.5.10.2253` gives `1.5.10`. Only a tag that starts with a digit counts.
