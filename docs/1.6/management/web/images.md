@@ -814,7 +814,8 @@ nothing about the image size or the verify manifest.
 The `IMAGECHUNKINDEX` setting turns the index on. The default is 0 (off). The
 setting is in **FOG Configuration → FOG Settings**, in the **Image
 Verification** category. It is a checkbox. FOG adds the setting in schema step
-532.
+532. The Image Verify service builds the index, so `IMAGEVERIFYGLOBALENABLED`
+must be on too.
 
 With the setting on:
 
