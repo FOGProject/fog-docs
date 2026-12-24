@@ -210,7 +210,7 @@ Options:
               --fos-channel Which FOS kernel/init to download: release
                             (the build matching this FOG release) or latest
                             (the newest FOS build). Recorded for future runs.
-                            See [[1.6/installation/server/command-line-options#FOS kernel channel|FOS kernel channel]]
+                            See "FOS kernel channel" on the command line options page.
               --branch     Check out an arbitrary branch instead of a channel,
                             e.g. to test a PR. One-off: does not change the
                             tracked channel for future runs
