@@ -403,6 +403,12 @@ to get the fix.
 - Click **Unlink** to keep the image as a local image.
 - Click **Accept source copy** to replace the local copy with the source copy.
 
+Files that somebody copied into the image folder by hand, before the first pull,
+also give this state. FOG changes nothing and shows
+`The image folder holds files that no pull put there. Accept the source copy to replace them.`
+An empty folder is not a conflict. Older versions replace such files at the first
+pull. Update the server to get the fix.
+
 In FOG 1.9 and later, an imported WIM file is local work too. You get this state
 when you capture or import into the local image, before or after its first pull.
 
