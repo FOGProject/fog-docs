@@ -59,6 +59,10 @@ GitHub. A plain release shows `1.8.1`. Give the commit in a bug report, because
 it names the exact code. `FOG_VERSION` keeps the number: update checks, the API,
 release names and advisories use it to order builds.
 
+The number is on one page: **FOG Configuration** shows it as "Full build number".
+Compare it with the patched version in a security advisory. Each advisory also
+names the date and the commit of its fix.
+
 `packages/web/commons/commit.php` holds `FOG_COMMIT` and `FOG_COMMIT_TIME`. The
 installer writes it from git, also for a shallow clone. A downloaded source
 archive gets its commit from `archive-commit.php`, which `git archive` fills in.
