@@ -32,6 +32,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/management/web/config#Recently Deleted|Recently Deleted]] restores saved
   Location links when you restore a storage node and reports conflicting unique
   values when you restore plugin records.
+- [[1.6/management/web/multicast#Which session a name joins|Multicast join by name]]:
+  a join by name matches the image of the host, and `%` is no longer a wildcard.
+  A [[1.6/management/fos/using-fog-boot-menu#When FOG refuses a multicast join|refused join]]
+  shows its reason on the boot menu.
 
 ## Management
 
@@ -45,6 +49,12 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   start a deploy, a capture or a multicast on the selected hosts
 - [[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]]:
   deploy an older capture of an image and keep the current image
+- [[1.6/management/fos/using-fog-boot-menu#Deploy an archived generation from the boot menu|Choose an archived image at the boot menu]]:
+  off until you turn on `FOG_PXE_ARCHIVE_DEPLOY`
+- [[management/web/tasks#Which image a deploy used|Which image a deploy used]]:
+  the task log and the audit log name the generation of each deploy
+- [[1.6/management/web/multicast#Multicast an archived generation|Multicast an archived generation]]:
+  send an older capture of an image to many machines at once
 - [[1.6/management/fos/using-fog-boot-menu#Replace Existing Host|Replace Existing Host]]:
   keep a host when its computer gets new hardware
 - [[1.6/management/web/config#FOG Version Information|FOG Version Information]]:
@@ -82,6 +92,7 @@ Start at [[kb/integrations/api|the API page]]. FOG 1.9 (Beta) adds:
 
 - [[kb/integrations/api-v2|API version 2 (preview)]]: a second version of the REST API, beside version 1
 - [[kb/integrations/api-v1-to-v2|Move from API version 1 to version 2]]
+- [[management/web/remote-fog-servers#Export hosts and groups to another server|Remote FOG export]]: read the hosts and groups that a server owns
 - [[kb/integrations/prometheus-metrics|Prometheus metrics]]
 - [[kb/integrations/api-versioning#The unversioned routes are frozen|Deprecation header on unversioned routes]]
 - [[kb/integrations/webhooks#Host, image and snapin events|Webhook events]]: nine host, image and snapin events

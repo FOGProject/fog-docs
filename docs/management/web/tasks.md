@@ -454,7 +454,7 @@ FOS cannot apply a capsule itself. FOS stages the capsule on the disk of the hos
 2. FOS stages the capsule on the ESP, but only for a device that takes capsule updates from disk. fwupd shows this as "(Updated via capsule-on-disk)" in the summary of the device.
 3. FOS writes the marker file `\EFI\fog\fwupdate-staged` on the ESP. The file lists each staged device and its target version.
 4. FOS sends the scan to the server, and unmounts the ESP.
-5. FOS shows "Press [Enter] key to continue". After you press a key, or after 5 minutes, FOS reboots the host. FOS does not complete the task, so the task stays open.
+5. FOS shows "Press [Enter] key to continue". After you press a key, or after 5 minutes, FOS reboots the host. In FOG 1.9 and later, the Firmware Update that FOG starts [[1.6/management/web/config#After the deploy|after a deploy]] does not wait. FOS does not complete the task, so the task stays open.
 6. The firmware applies the capsule at start-up. The host must then network boot (PXE) again.
 7. The host returns to the same task. FOS finds the marker and scans the host. FOS then judges each marked device: the target version is "Done", and any other version is "failed: the firmware did not apply the capsule".
 8. FOS removes the marker and completes the task.
@@ -610,7 +610,8 @@ A role grants this task as `tasktype.30`. See [[management/web/roles|Roles]].
 A Deploy task can install the firmware updates before it writes the disk. Select **Update firmware first** in the deploy dialog of a host, of several hosts, or of a group.
 
 - The box shows only for a Deploy task, and only to a user whose role grants both the Deploy task and `tasktype.30`. The server refuses the option from any other user, in the web UI and in the API.
-- The box is not offered for a multicast deploy, and not for a scheduled deploy.
+- The box is not offered for a multicast deploy, and not for a scheduled deploy. In FOG 1.9 and later, a multicast deploy can update firmware first with the setting in the next point.
+- In FOG 1.9 and later, an administrator can turn this on for every deploy, also for multicast. The box then reads **Wait for the firmware update window**: a deploy without it does not wait. See [[1.6/management/web/config#Firmware updates before or after every deploy|Firmware updates before every deploy]].
 - The host installs the same updates as a Firmware Update task, with the same approval rule (`FOG_FIRMWARE_APPROVAL`, or the stricter firmware policy of its hardware model in FOG 1.8 and later).
 
 What the host does:
@@ -703,6 +704,33 @@ This task will update and load ClamAV and scan the partition for viruses. It wil
 [Video Tutorial](http://freeghost.sourceforge.net/videotutorials/InventoryUpdate.swf.html)
 
 The hardware inventory task will execute the same task as the fog.reginput client side task. Since the host is already registered, all it will do is update the computers inventory and restart. It is visioned that this task could be run on a regular interval on a group of all computers in your network, or some sub group of computers in your network. Then on the next reboot of those computers an inventory would be performed.
+
+## Which image a deploy used
+
+>[!info] Applies to FOG 1.9 and later
+
+FOG records which copy of the image each deploy used, with its generation
+number.
+
+1. Open **Task Management → Task Logs**.
+2. Set **Entry Type** to **State changes** or **All**.
+3. Find the row of the deploy with the state **Complete**, and read its
+   **Message**. Click the row to see the full text.
+
+| Message | Meaning |
+|---|---|
+| `Current generation 3` | The deploy used the current image. Its generation was 3 when the computer checked in. |
+| `Archived generation 0` | The deploy used an archived generation. 0 is a valid number. |
+| No message | FOG did not record it. The deploy finished before the update to this version, or it was running during the update. |
+
+FOG records the copy when the computer checks in. The record stays when you
+delete the task, or when the archive removes that generation. For a multicast,
+each computer gets its own record.
+
+The audit log gets the same fact as a `task.deploy.source` event. See
+[[1.6/management/web/images#Audit events|Audit events]]. To deploy an older
+copy, see
+[[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]].
 
 ## Scheduling
 

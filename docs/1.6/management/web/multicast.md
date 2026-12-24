@@ -10,6 +10,7 @@ tags:
     - 1_6-changes
     - 1_7-changes
     - 1_8-changes
+    - 1_9-changes
     - management
     - web-management
     - web-ui
@@ -219,6 +220,105 @@ shows the box, and a scheduled deploy still starts one session.
 >A multicast task that you create through the API ignores this setting. It
 >starts one session, as before, whether the setting is on or off.
 
+## Multicast an archived generation
+
+>[!info] Applies to FOG 1.9 and later
+
+You can multicast an archived generation of an image to many machines. The
+current image stays as it is. **Current** is the default. See
+[[management/web/image-archive|Image Archive]] for how FOG keeps generations.
+
+### Pick the generation
+
+Each of these forms has an **Image generation** field:
+
+- **One host:** open the host and start a **Multi-Cast** task.
+- **A group:** open the group and start a **Multi-Cast** task. The list shows
+  the generations of the image that you select in the form.
+- **A named session:** create a session in **Image Management → Multicast**. The
+  list shows the generations of the session image that you select.
+
+The task or the session must start now. You cannot schedule an archived
+multicast. **Queue Task** on the Hosts list offers no generation for a
+multicast. For the API, see
+[[kb/integrations/api-v1#Deploy an archived generation|the API page]].
+
+### What the generation needs
+
+- The generation is in the state **Archived**.
+- The generation has a capture manifest. Without one, the option is disabled
+  and shows `Unavailable: multicast needs a capture manifest`.
+- The imaging engine of the generation is Partclone.
+- An enabled storage node, in one of the storage groups of the image, holds it.
+
+### Which node sends it
+
+The storage node that holds the generation sends it.
+
+| Form | FOG selects the sender in this order |
+|---|---|
+| Host or group | A site storage node that serves the host and holds the generation. Then the master node of the host's storage group, if it holds it. Then another enabled node that holds it, in one of the image's storage groups. |
+| Named session | The master node of the image's storage group, if it holds it. Then an enabled node that holds it, in one of the image's storage groups. |
+
+If no node qualifies, FOG refuses the task or the session.
+
+>[!warning] The stream can cross the WAN
+>A site node sends an archived generation only if it holds the generation. If
+>it does not, another node sends the stream. The stream must then reach the
+>hosts across the link between the sites. See
+>[[1.6/management/web/multicast#Multicast across multiple sites|Multicast across multiple sites]].
+
+### How the session behaves
+
+- An archived multicast always starts a new session. It does not add the host to
+  a waiting session.
+- FOG uses the engine and the image settings that it recorded with the
+  generation. It does not use the settings of the current image. This also
+  applies to a host that joins by name.
+- The architecture is fixed when the session starts. FOG refuses a host that
+  cannot run that architecture.
+- **Retry incomplete hosts** does not work for an archived session. FOG shows
+  `Create a new archived multicast session to retry this deployment`. Start a
+  new task with the generation.
+
+### The preparation state
+
+The sender rebuilds the files of the generation before the transfer. Until they
+are ready, the boot menu shows `Preparing archived generation {generation}` and
+tries again. The sender does not start before the files are ready.
+
+If FOG cannot prepare the files, it cancels the session. The log of the
+**FOGMulticastManager** service says that the archived generation could not be
+prepared. Read `fogimageverify.log` on the storage node for the cause.
+
+## The site of a session
+
+>[!info] Applies to FOG 1.8.1.762 and later.
+
+When sites are in use, a session belongs to one site or to all sites
+(FOGProject/fogproject#3535).
+
+| How the session starts | Its site |
+|---|---|
+| **Image Management → Multicast Image** | The site you choose in **Site**. If you are limited to one site, it is that site. If you are limited to several, choose one of them |
+| A host, a group, or hosts you select | The one site that all the hosts share. If they share none or several, the session is for all sites. For a user who is limited to sites, FOG counts only that user's sites |
+| **Retry incomplete hosts** | The site of the first session, if every host in the retry can join it. If not, or if the first session is for all sites, the one site that the hosts share |
+
+A session of one site takes only hosts of that site, and hosts with no site. A
+host of another site cannot join it by name, by PIN, or through the API. The boot
+menu shows `That session belongs to another site.` A session for all sites takes
+every host.
+
+A user of the site sees the session and can cancel it, also before a host joins.
+The cancel includes the hosts with no site.
+
+A user who is limited to sites but has no site cannot create a session. FOG shows
+`Your account has no site, so it cannot make a multicast session.` Give the user a
+site first. See [[1.6/management/web/site-scoping|Site scoping]].
+
+You cannot change the site of a session. When you delete a site, its sessions
+become sessions for all sites.
+
 ## A session with hosts of several sites
 
 A user who is limited to sites can act on a session only when every host in it
@@ -238,7 +338,8 @@ administrators and scheduled tasks included.
   or on the hosts you select in the host list. You can also join the session by
   name or by PIN.
 - A session you create in Image Management has no host at first. When sites are
-  in use, hosts join it only by name or by PIN.
+  in use, hosts join it only by name or by PIN. For hosts of several sites, set
+  **Site** to **All sites**.
 - Each session counts against `FOG_MULTICAST_MAX_SESSIONS`.
 
 ## Joining a session
@@ -260,6 +361,78 @@ deployment.
 If you typo the session name, FOG offers to create a session with that name
 rather than dropping you out of the menu. Answer `0` to the expected-clients
 prompt to go back and re-enter the name instead.
+
+### Waiting for the multicast session to start
+
+>[!info] Applies to FOS releases that include FOGProject/fos#308
+
+A multicast deploy now joins the session before it writes the disk. The screen
+shows this line before the partition layout:
+
+```
+Waiting for the multicast session to start
+```
+
+FOS writes to the disk only after the first data of the right file arrives. A
+computer that misses the session keeps its disk. The task stops with a message
+such as this:
+
+```
+No multicast sender answered on port <port> within <seconds> seconds. The session may have started without this host or been canceled
+   This deploy wrote nothing to the disk.
+```
+
+A computer that joins after the first file stops with this message:
+
+```
+This computer joined the multicast session too late: the server is already sending <file>, and this deploy starts with <file>. Start a new deploy for this computer
+   This deploy wrote nothing to the disk.
+```
+
+These are the limits:
+
+- The sender drops a computer that takes no data for about three minutes. The
+  other computers wait while one computer writes its partition table.
+- With several NVMe disks that need a new sector size, one 60-second warning
+  names all of them. The format of each disk adds more time.
+- A debug multicast task writes the partition table before it joins. A late
+  one can still lose its disk.
+- A FOG server without the `mcstreamid` capability does not name its files.
+  Then FOS cannot see which file arrives first.
+- Unicast deploys and MBR-only deploys do not change.
+
+### Which session a name joins
+
+>[!info] Applies to FOG 1.9 and later
+
+A join by name picks a session by the image of the host. For a registered host,
+FOG takes the first match in this order:
+
+| Order | Session with that name |
+|---|---|
+| 1 | An archived session of the host's image, in the host's storage group |
+| 2 | A current session of the host's image, in the host's storage group |
+| 3 | An archived session of the host's image, in another storage group |
+
+- A join by name counts a current session only when it sends the host's image.
+- If no session matches, and an archived session of another image has the name,
+  FOG refuses the join.
+- If FOG refuses the join, it shows the reason and starts no new session.
+- At the boot menu, when no archived session has the name, a typed name can
+  still join a current session of another image. The host then gets that image.
+  The API never joins a session of another image by name.
+- A `%` in a session name is a normal character. It is not a wildcard.
+
+>[!tip] Start with the generation, not the name
+>To be sure of the generation, start the task with the generation. An ended
+>session has no name. A join by name just after the end of an archived session
+>starts a new current session.
+
+A group task cannot join an archived session by name. FOG refuses a group task
+that names an archived session of an image that the task deploys.
+
+For a machine with no host record, see
+[[1.6/management/fos/using-fog-boot-menu#When FOG refuses a multicast join|When FOG refuses a multicast join]].
 
 ## Join by PIN
 
@@ -308,9 +481,14 @@ A PIN opens that one session only. With both fields empty, it expires after
 1. At the iPXE boot menu, choose **Join Multicast Session by PIN**.
 2. Type the PIN at the prompt.
 3. Read the confirm screen. It shows the multicast session, the image, and the
-   action after the deploy (Reboot or Shutdown).
+   action after the deploy (Reboot or Shutdown). For an archived session, the
+   screen also shows the generation (FOG 1.9 and later).
 4. Choose **Join** to join the session. Choose **Back** to return to the boot
    menu.
+
+>[!info] Applies to FOG 1.9 and later
+>A PIN for an archived session refuses a registered host that has a different
+>image. A PIN for a current session gives the host the image of the session.
 
 The task is owned by the administrator who requested the PIN. The task and the
 session show that account, not the technician.
@@ -412,6 +590,19 @@ FOG writes these audit entries. None of them holds the PIN.
 | `bootpin.revoked` | An administrator revokes a PIN |
 | `bootpin.used` | A technician joins a session with a PIN. The entry names the host MAC address. |
 | `bootpin.rejected` | A wrong PIN, a locked-out client, or a right PIN that FOG refuses |
+
+>[!info] Applies to FOG 1.9 and later
+
+Each confirmed session PIN writes one `bootpin.used` entry. The entry says how
+the join ended. The change log rows of the join attach to it.
+
+| Outcome | Text of the entry | Meaning |
+|---|---|---|
+| `allowed` | `matched, join requested by host` | The join runs. |
+| `allowed` | `joined by host` | The host is in the session. |
+| `allowed` | `is being prepared` | FOG prepares the archived generation. The host has not joined yet. |
+| `denied` | The reason | FOG refused the join. |
+| `failed` | `matched but the join failed` | A server fault stopped the join. For example, FOG could not save the task, or the session lock was busy. The reason is in the server log. |
 
 ### API
 

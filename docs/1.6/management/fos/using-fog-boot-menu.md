@@ -7,6 +7,7 @@ description: Client Side Tasks triggered from the fog pxe boot menu usage, was c
 context_id: using-fog-boot-menu
 tags:
     - 1_7-changes
+    - 1_9-changes
     - in-progress
     - convert-Wiki2MD
     - management
@@ -234,6 +235,39 @@ All hosts in the group must have the same image.
 >     [[management/web/tasks#Deploys to unregistered machines|Deploys to unregistered machines]].
 >     Earlier versions leave no record of the run.
 
+#### Deploy an archived generation from the boot menu
+
+>[!info] Applies to FOG 1.9 and later
+
+You can choose an older capture of an image at the computer. This is off by
+default. To turn it on, set **FOG_PXE_ARCHIVE_DEPLOY** to on. Find it in
+**FOG Configuration → FOG Settings**, in **FOG Boot Settings**.
+
+1. Select **Deploy Image**, or deploy with a boot PIN for an image.
+2. Sign in or enter the PIN, and pick the image.
+3. In **Select image generation**, pick **Current** or a generation.
+
+**Current** is the default. **Back** returns to the main menu. Each generation
+shows its number, date, size and label. A generation marked
+`settings not recorded` uses the present settings of the image.
+
+The list shows only archived generations that have a list of their files. If
+there is none, the deploy starts as before, with the current image. See
+[[management/web/image-archive|Image Archive]].
+
+- An unattended PIN deploys the current image only.
+- The deploy is a unicast deploy. The generation must be a Partclone image.
+- The computer can wait while the storage node rebuilds the files.
+- A computer with no host record can also use this.
+
+| Message | Meaning |
+|---|---|
+| `Archived deployment from PXE is disabled` | The setting is off. |
+| `The selected archive generation is unavailable` | The generation is gone, or it has no list of its files. Pick another one. |
+| `An unattended PIN deploys the current image` | Use a PIN that is not unattended, or sign in. |
+| `The archived boot task is no longer available for this client` | Select the image again. |
+| `The server could not start the archived deployment.` | A server fault. Read the server log. |
+
 #### Requiring registration before imaging
 
 > -   **FOG 1.6.1 and later:** the **Menu Show with** setting of an
@@ -287,6 +321,42 @@ The menu can show these messages to the technician:
 | `This host is not in a site this account manages.` | The host is registered, but not in a site the account manages. **Deploy Image**, **Join Multicast Session** and the Firmware entries refuse it. |
 | `That image is not in a site this account manages.` | **Deploy Image** refuses an image outside the sites of the account. The image list on the console shows only the images the account may deploy. |
 | `That session's image is not in a site this account manages.` | **Join Multicast Session** and Create Session refuse when a session with that name uses an image outside the sites of the account. |
+
+### When FOG refuses a multicast join
+
+>[!info] Applies to FOG 1.9 and later
+
+The boot menu shows the reason, then returns to the menu. A refused join shows
+for 15 seconds. The message for no permission to join sessions shows for 3
+seconds. See
+[[1.6/management/web/multicast#Which session a name joins|Which session a name joins]]
+for how FOG picks the session.
+
+| Message | Meaning |
+|---|---|
+| `That multicast session does not send the image of this host` | The archived session sends another image. |
+| `Image is not valid` | The host has no image. A host with no image cannot join an archived session. It can still join a current session of that name, which gives it the image. |
+| `The archived multicast session is unavailable for this host` | The session ended or does not serve this host. |
+| `That session can no longer be joined` | The session started, finished, or was canceled. |
+| `More than one multicast session has that name and they do not send the same image or generation` | See the machine with no host record. |
+| `An archived multicast session has taken that name. Join it by its name or use another name.` | You chose to create a session, and an archived session took the name first. |
+| `Failed to join the multicast session` | FOG could not save the task of a machine with no host record. |
+| `The server could not create the task. The reason is in the server log.` | A server fault. The screen shows no database error. |
+
+A wake that fails after a join at the boot menu does not stop the join. FOG
+writes the failure to the server log, and the host starts.
+
+#### A machine with no host record
+
+A machine with no host record, or a pending host, has no image to compare.
+
+- FOG refuses the join when an archived session and another open session have
+  the name, and they send a different image or generation. Two current sessions
+  with one name do not cause this.
+- Before the machine boots, the screen shows the session name and the image for
+  3 seconds. For an archived session, it also shows the generation.
+- When FOG cannot save the task of the machine, the machine does not start the
+  multicast. A deploy that is not multicast still starts without a task.
 
 ### Replace Existing Host
 

@@ -526,7 +526,7 @@ An older FOS sends no credential, so the server refuses its firmware inventory p
 
 >[!info] Applies to FOG 1.7 and later
 
-Two settings in the **Firmware** category hold a Firmware Update task, a Secure Boot dbx Update task, or a Deploy task with **Update firmware first**, before it starts. A Deploy task without that option is never held. Both are off by default. A Firmware Inventory task is never held.
+Two settings in the **Firmware** category hold a Firmware Update task, a Secure Boot dbx Update task, or a Deploy task with **Update firmware first**, before it starts. A Deploy task that does not update firmware first is never held. With [[1.6/management/web/config#Firmware updates before or after every deploy|FOG_FIRMWARE_WITH_DEPLOY]] on `before`, only a deploy with **Wait for the firmware update window** is held. Both are off by default. A Firmware Inventory task is never held.
 
 | Setting | Value | Effect |
 |---|---|---|
@@ -543,6 +543,70 @@ A held host stays in FOS and checks in again every 30 seconds. It shows the reas
 An older FOS does not know the hold reply. It stops a held task after 10 check-ins with "Could not checkin". Update FOS; the installer pulls the latest FOS release.
 
 To start the tasks at a set time, schedule them with **Schedule Later** or **Cron** when you create the task. The window then keeps late starters inside the hours you chose.
+
+### Firmware updates before or after every deploy
+
+>[!info] Applies to FOG 1.9 and later
+
+`FOG_FIRMWARE_WITH_DEPLOY`, in the **Firmware** category, decides whether a deploy also updates firmware.
+
+| Value | What a deploy does |
+|---|---|
+| `off` (default) | Updates firmware only when the person who starts the deploy selects **Update firmware first**. |
+| `before` | Every Deploy, **Deploy - No Snapins** and Multicast task of a registered host installs the approved firmware updates first, then deploys the image. |
+| `after` | Every Deploy task of a registered host is followed by a Firmware Update task of its own. |
+
+#### Before the deploy
+
+`before` applies wherever the task starts: the web UI, a group, a schedule, the API, the boot menu, a boot PIN, and a registration that deploys. It also applies to a deploy of an archived image generation. Only tasks that are created after the change follow it. A failed or unavailable update does not stop the deploy.
+
+`before` does not apply to these:
+
+- **Deploy - Debug**, or another deploy with the debug option on
+- A WIM image, which WinPE deploys
+- A computer that is not registered
+- A deploy that the Capone plugin starts, because it creates no Deploy task for a registered host
+
+>[!info] A deploy that nobody asked to wait does not wait
+>With `before` on, a deploy that checks in outside `FOG_FIRMWARE_WINDOW`, or while `FOG_FIRMWARE_MAX_CONCURRENT` is reached, goes on at once without the firmware step. This is decided once: if the computer then waits for a free slot on the storage node, it still deploys without firmware updates, also when the window opens in the meantime. The limit counts each running deploy that updates firmware first, also while it writes the image. With a limit of 2, a group of 30 computers can deploy 28 of them without firmware updates.
+>
+>To make a deploy wait for the window and the limit, tick **Wait for the firmware update window** on the task page of a Deploy task. This needs permission to start Firmware Update tasks.
+
+A computer in a multicast session updates its firmware **before** it joins the session. This needs a FOS release that supports it. With an older FOS, the computer joins at once, without firmware updates, and the task log says so.
+
+- A BIOS update that needs a reboot is safe: the computer has not joined yet. It joins after the reboot.
+- The firmware limit counts the computer only until it joins, not while it receives the image.
+- A failed update changes nothing for the session.
+- The session does not wait longer for a computer that updates its firmware than for any other slow computer. `FOG_UDPCAST_MAXWAIT` is the time that the session waits, in minutes, after the first computer is ready. Before you use `before` with multicast, set it higher than your slowest firmware update, with its reboot.
+- When the session starts without the computer, its task fails, and its disk is not changed. The task log says `The multicast session started before this computer joined it`. Use **Retry incomplete hosts** on the session page, or start a new deploy. In rare cases a computer checks in just as the transfer starts, before FOG has recorded the start. It then joins too late, as any computer can.
+- A computer that does not boot from the network again, for example after a BIOS update, keeps its task open after the session ends. Cancel the task, then deploy again.
+- The session page shows a computer that updates its firmware as **Updating firmware**, and counts it as waiting. **Start Now** cancels its task, as it does for a computer that has not arrived.
+
+When a deploy goes on without firmware updates, or an update fails, the deploy's task log gets a warning with the reason. See it under **Task Management → Task Logs**, and in the **Message** column of **History Items → Task History** on the host page and on the group page. A failed update is reported only by a FOS release that supports it.
+
+The person who starts the deploy needs no permission for Firmware Update tasks, because the administrator made the choice in the setting. This is also true for `after`. See [[management/web/tasks#Update firmware first on a deploy|Update firmware first on a deploy]].
+
+#### After the deploy
+
+With `after`, the deploy finishes first and the firmware cannot delay or break it. When the deploy ends, also when it fails, FOG creates a Firmware Update task for the host. The deploy keeps its own result, and the firmware task has its own entry in the task list and in the task logs.
+
+- FOS runs the Firmware Update task in the same boot, before the final reboot or shutdown. This needs a FOS release that supports it. An older FOS reboots, and the task runs at the next network boot.
+- The shutdown choice of the deploy moves to the Firmware Update task. The host shuts down when the firmware is done, or when the update fails. After a failed deploy with shutdown on, the host powers off, and FOG wakes it for the Firmware Update task.
+- When the deploy ends outside `FOG_FIRMWARE_WINDOW`, FOG creates no task now. The host boots into its new system, and FOG schedules the Firmware Update task for the next time the window opens. The task wakes the host.
+- When `FOG_FIRMWARE_MAX_CONCURRENT` is reached, FOG schedules the task for 30 minutes later, or for the next opening if the window is closed by then. Firmware tasks that still wait to start count here too, so the hosts of one multicast do not wait for each other.
+- The task log of the deploy gets a warning with the scheduled time. The schedule is under **Task Management → Scheduled Tasks**, where you can cancel it. A host has only one such schedule. A later deploy moves it, or removes it when the update can start at once.
+- A one-time Firmware Update that you scheduled for the host yourself stays. When it runs no later than FOG's own would, FOG makes none, and the task log says so.
+
+>[!warning] BIOS updates and a scheduled task need a network boot
+>A BIOS update is applied during a reboot, and FOS checks the result at the next network boot. A host that starts from its disk first does not come back to FOS. Its Firmware Update task then stays open until the host network-boots, and the final shutdown does not happen. The task log says so. On such a host, the legacy FOG Client can reboot the computer again and again while the task is open. The FOG Agent reboots it once for each task. Cancel the task to stop this. A scheduled Firmware Update task also starts only when the host network-boots.
+
+`after` also applies to Multicast and to **Deploy - No Snapins**. It does not apply to these:
+
+- **Deploy - Debug**, or another deploy with the debug option on
+- A WIM image
+- A computer that is not registered, or that waits for approval
+- A deploy that already updated firmware first
+- A host whose hardware model does not allow firmware updates
 
 ## Table display mode (infinite scroll vs. paging)
 

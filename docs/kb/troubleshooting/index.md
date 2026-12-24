@@ -38,6 +38,10 @@ or github issues to report the problem and get help.
 - [[replication-refused|Replication Refused — Not Syncing Snapin or Image]]
 - [[storage-node-master-does-not-replicate|Storage Node Master Does Not Replicate]] — FOG 1.8.0, fixed in later releases
 - [[replication-files-not-confirmed|Replication Log Says Files Are Not Yet Confirmed]] — FOG 1.6 and later
+- [[replication-deletes-good-copy|Replication Deletes a Good Copy on Another Storage Node]] — fixed on dev-branch
+- [[image-recopied-every-pass|Image Is Copied Again on Every Replication Pass]] — fixed on dev-branch
+- [[new-storage-node-replicates-slowly|Replication to or From a New Storage Node Is Very Slow]] — fixed on dev-branch
+- [[deploys-wait-behind-firmware-window|Deploys Wait Behind a Deploy That Waits for the Firmware Window]] — fixed on dev-branch
 - [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.7.0
 - [[deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]] — FOG 1.7.0 and later
 - [[edit-page-another-user-changed|Save Refused — Another User Changed It Since You Opened This Page]] — FOG 1.7.1 and later
@@ -105,6 +109,8 @@ or github issues to report the problem and get help.
 - [[windows-11-bios-san-device-hang|Windows 11 Hangs at Booting from SAN Device 0x80 on a BIOS Host]] — fixed on dev-branch
 - [[grub-ignores-enter-usb-keyboard|GRUB Ignores the Enter Key of a USB Keyboard on a BIOS Host]] — fixed on dev-branch
 - [[task-completed-webhook-not-sent|No task.completed Webhook for a Task That Completed]] — fixed on dev-branch
+- [[one-graphics-card-shows-as-two|One Graphics Card Shows as Two in the Host Inventory]] — fixed on dev-branch
+- [[ended-task-becomes-active-again|A Canceled Task or Snapin Becomes Active Again]] — fixed on dev-branch
 - [[completed-task-changes-to-canceled|A Completed Task Changes to Canceled, or a Canceled Task Runs]] — fixed on dev-branch
 - [[nginx-install-fails|Install With nginx Fails or Shows PHP Source]] — fixed in FOG 1.7.0
 - [[nginx-install-fails-web-check-debian-hosts|nginx Install Fails "Checking web server serves FOG…Failed!" on Debian]] — fixed in FOG 1.7.0
@@ -133,6 +139,8 @@ or github issues to report the problem and get help.
 - [[winpe-media-delete-refused|WinPE Media Delete Is Refused — "This WinPE media is used by the iPXE menu entry"]] — FOG 1.8 and later
 - [[winpe-entry-not-in-boot-menu|The WinPE Entry Does Not Show in the Boot Menu]] — FOG 1.8 and later
 - [[image-delete-refused-hosts-outside-sites|Deleting an Image Is Refused When Hosts Outside Your Sites Use It]] — fixed on dev-branch
+- [[multicast-session-does-not-end|A Multicast Session Does Not End, or Ends With the Wrong State]] — fixed on dev-branch
+- [[multicast-join-gets-another-image|A Host That Joins a Multicast Session by Name Gets Another Image]] — fixed on dev-branch
 - [[wim-no-multicast|WIM Images Do Not Support Multicast]] — FOG 1.9 and later
 - [[wim-only-deploy-and-capture|WIM Images Support Only Deploy and Capture Tasks]] — FOG 1.9 and later
 - [[wim-needs-registered-host|A WIM Task Needs a Registered Host]] — FOG 1.9 and later
@@ -155,3 +163,8 @@ or github issues to report the problem and get help.
 - [[wim-media-no-storage-cmdlets|WIM Task Stops, the WinPE Media Has No PowerShell Storage Cmdlets]] — FOG 1.9 and later
 - [[wim-capture-cloud-only-files|WIM Capture Finds Files That Are Only in the Cloud]] — FOG 1.9 and later
 - [[wim-capture-not-enough-free-space|WIM Capture Needs More Free Space on the Windows Volume]] — FOG 1.9 and later
+- [[list-keeps-old-row-count|A List Keeps the Old Row Count]] — fixed on dev-branch
+- [[menu-item-sends-no-platform|A Custom Menu Item Sends No Computer Fields or Platform]] — fixed on dev-branch
+- [[replication-image-inside-image-folder|Replication of an Image Changes the Files of an Image Inside Its Folder]] — fixed on dev-branch
+- [[capture-refused-image-folder-holds-another-image|Capture or Image Path Refused — One Image Folder Is Inside Another]] — fixed on dev-branch
+- [[archived-image-nothing-to-check-against|Archived Image Deploy Ends With "Nothing to check against"]] — FOG 1.9 and later

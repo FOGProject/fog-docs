@@ -6,6 +6,7 @@ description: index page for images
 context_id: images
 tags:
     - 1_7-changes
+    - 1_9-changes
     - in-progress
     - management
     - web-management
@@ -140,6 +141,11 @@ only the hosts in your sites.
     directory (`/images` by default), where the image's files are stored.
     It must be unique. By convention it matches the image name, contains no
     spaces, and is lower-case.
+
+-   **Give each image its own folder.** On `dev-branch` now, and in stable
+    with the next release, FOG refuses a path inside or around the folder of
+    another image. See
+    [[kb/troubleshooting/capture-refused-image-folder-holds-another-image|Capture or Image Path Refused]].
 
 ### Operating System
 
@@ -688,6 +694,9 @@ Under **Require Verified**:
   verified copy is in place. It does not hold a place in the node's queue
   while it waits.
 - A capture is never checked.
+- An archived multicast is not checked against the current copy (FOG 1.9 and
+  later). FOG checks each rebuilt file against the capture manifest of the
+  generation before the transfer. If a file does not match, nothing is sent.
 - The Capone plugin offers an image only from a node with a verified copy. An
   image with no verified copy in its storage group is left out of the Capone
   image list. This needs the Capone plugin from the fog-plugins release that
@@ -968,7 +977,7 @@ was captured again. Each row shows these columns:
 | Generation | The generation number. |
 | State | The state of the generation. See the table below. |
 | Size | The size of the generation. A generation that waits to be chunked has no size. |
-| Checked against | `capture manifest` or `no capture manifest`. |
+| Checked against | `capture manifest` or `no capture manifest`. In FOG 1.9 and later, `recorded manifest` or `no recorded manifest`. |
 | Created | When the row was created. |
 
 | State on the tab | Meaning |
@@ -1021,15 +1030,21 @@ them. For that one, the deploy uses the present settings of the image.
 - **Two or more hosts:** select them on the Hosts list and use **Queue Task**.
   **Image generation** shows only when all the selected hosts have the same
   image. If FOG refuses one host, it names that host and starts no task.
+- **Multicast:** pick the generation on a host, a group or a named session. See
+  [[1.6/management/web/multicast#Multicast an archived generation|Multicast an archived generation]].
 - **The API:** send `generation` when you start the task. See
   [[kb/integrations/api-v1#Deploy an archived generation|the API page]].
+- **The boot menu:** when `FOG_PXE_ARCHIVE_DEPLOY` is on. See
+  [[1.6/management/fos/using-fog-boot-menu#Deploy an archived generation from the boot menu|Deploy an archived generation from the boot menu]].
 
 **Current** is the default, and it deploys the image as before. The list shows
 only the generations in the state Archived.
 
-An archived generation works only for a deploy that starts now, to one host per
-task. You cannot pick one for a multicast, a capture or a scheduled task. FOG
-refuses a generation whose imaging engine is not Partclone.
+An archived generation works only for a task that starts now. A unicast task
+takes one host. You cannot pick a generation for a capture or a scheduled task.
+FOG refuses a generation whose imaging engine is not Partclone.
+
+The rest of this section describes a unicast deploy.
 
 **The first boot can wait.** The storage node rebuilds the files of the
 generation before the host can read them. Until they are ready, the boot menu
@@ -1040,6 +1055,9 @@ the rebuilt files after the task ends.
 that node. If the node is disabled or has no client slots, FOG refuses the
 deploy. A host at another site reads the image across the link between the
 sites.
+
+After the deploy, the task log shows which generation it used. See
+[[management/web/tasks#Which image a deploy used|Which image a deploy used]].
 
 | Message | Cause and fix |
 |---|---|
@@ -1064,6 +1082,7 @@ and the replicator write their rows as `(system)`.
 | `image.repair.started` | The replicator starts to repair a copy (`IMAGEVERIFYREPAIR` on). |
 | `image.repair.succeeded` | A repaired copy verifies. |
 | `image.repair.failed` | A copy is still **Failed** after 3 repair attempts. |
+| `task.deploy.source` | A deploy finishes (FOG 1.9 and later). The text names the image by its ID, and the current or archived generation, for example `Image 12: Archived generation 0`. The event belongs to the task. |
 | `image.repair.nosource` | The replicator does not copy an image because the master copy is **Failed**, or because it has stayed unverified for one full verification interval (`IMAGEVERIFYSLEEPTIME`). |
 
 Each event is written once for each condition, not on every cycle. A new

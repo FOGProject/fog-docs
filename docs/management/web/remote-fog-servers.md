@@ -113,8 +113,9 @@ Click **Test** on a server card. FOG checks what a pull from that server needs.
 Use it when you add a server, and when a pull does not start. You do not have to
 remember the steps.
 
-Test only reads. It changes nothing here or on the source. In FOG 1.9 and
-later, a failed check on this server can show a **Fix** button. See
+Test only reads on the source. Here it changes only the contact status on the
+card: when the source accepts the token, FOG updates **Last contact** and clears
+the last error. In FOG 1.9 and later, a failed check on this server can show a **Fix** button. See
 [[#Fix a check from the Test line|Fix a check from the Test line]]. Each check shows a
 green tick, a yellow warning or a red cross. The checks are in two groups.
 
@@ -376,6 +377,117 @@ The same narrowed export is on the API:
 `GET /api/v1/host/export?group=<name>` and `GET /api/v1/group/export?group=<name>`.
 An unknown group name answers 404.
 
+## Export hosts and groups to another server
+
+>[!info] Applies to FOG 1.9 and later
+
+The API of a FOG server can list the hosts and groups that belong to it, for
+another server to read. This is the first step of a later feature. FOG has no
+page yet that reads the list and applies it.
+
+The export only reads. It uses API version 2:
+
+| Path | What it lists |
+|---|---|
+| `GET /fog/api/v2/remote-export/hosts` | ID and name of each host |
+| `GET /fog/api/v2/remote-export/groups` | ID and name of each group |
+| `GET /fog/api/v2/remote-export/mac-address-associations` | The MAC addresses of those hosts |
+| `GET /fog/api/v2/remote-export/inventories` | The hardware inventory of those hosts |
+
+- Send the API token of the source as a bearer token. The token gets nothing
+  more than its user can read on the normal lists, site limits included.
+- Each answer has `serverId`, a random ID of the source server. It names the
+  server. It is not a password.
+- Follow `links.next` until it is empty to read every page.
+- `collectedAt` of an inventory is the time of the last hardware report. It is
+  empty when FOG does not know it.
+- Passwords, tokens and host settings are not in the export. Pending hosts are
+  not in it.
+
+### Export origin
+
+A server exports only its own records. Open a host or a group to see its
+**Export origin**:
+
+| Export origin | Exported | Meaning |
+|---|---|---|
+| **This server** | Yes | Made on this server, or confirmed by a user. |
+| **Another server** | No | **Pull group** made it from another server. You cannot change this. |
+| **Unknown** | No | A CSV or JSON import made it, or FOG cannot tell where it came from. |
+
+After the update to this version, FOG reads the audit log to find what
+**Pull group** made. If the audit log is not complete, the other hosts and groups
+show **Unknown**.
+
+To export the unknown records:
+
+1. Open the **Hosts** or the **Groups** list.
+2. Select the records that this server owns.
+3. Click **These belong to this server**.
+
+You need `host.edit` or `group.edit`, and the records must be in your sites. If
+the selection has a record of another server, FOG refuses it and changes
+nothing.
+
+### Make a new server from a copy of the database
+
+A copy of a FOG database has the server ID, the API tokens and the Remote FOG
+pairings of the original. When the copy becomes a second, independent server,
+give it its own ID first.
+
+>[!warning] Do not run this on a restored server
+>When you restore a backup of the same server, keep its ID. This command removes
+>its API tokens and its pairings.
+
+1. Keep the new server off the network. Stop its web server and its FOG
+   services.
+2. Back up the copied database.
+3. Update the new server to the FOG version that you want to run, so that the
+   database has the export tables. Stop the web server and the services again.
+4. Read the server ID of the copy:
+
+   ```sql
+   SELECT peiServerID FROM peerExportIdentity WHERE peiSlot = 1;
+   ```
+
+5. From the FOG source folder, run the command as root. Use the socket and the
+   database name of the new server, and the ID from step 4:
+
+   ```bash
+   php bin/fog-initialize-clone.php --offline --socket /run/mysqld/mysqld.sock \
+     --database fog --expect-server-id 1234567890abcdef1234567890abcdef
+   ```
+
+| Option | Use |
+|---|---|
+| `--offline` | Required. You confirm that the web server and the FOG services are stopped. The command does not check it. |
+| `--socket` | Required. The local socket of MariaDB or MySQL. |
+| `--database` | Required. The name of the copied database. |
+| `--expect-server-id` | Required. If the database has another ID, the command changes nothing. |
+| `--user` | The database user. The default is `root`. |
+| `--password-stdin` | Read the password of the database user from standard input. |
+
+The command changes everything or nothing. It does this:
+
+- It makes a new server ID.
+- It sets the export origin of all hosts and groups to **Unknown**, also in
+  Recently Deleted.
+- It deletes all API tokens and OAuth clients, and the API token of each user.
+- It replaces the server API token with one that nobody knows.
+- It turns off each Remote FOG server and clears its pin and its token. It stops
+  the automatic image pulls.
+
+After the command:
+
+- Make a new API token in **FOG Settings**, and new tokens for the users that
+  need one.
+- Confirm the pin and save a token for each Remote FOG server that you keep.
+- Select the hosts and groups that the new server owns, and click
+  **These belong to this server**.
+- Turn off the webhooks and the agent enrollment tokens that the new server
+  must not use. The command does not change them.
+- Give the new server its own storage and its own DHCP and boot settings.
+
 ## Pull the firmware cache
 
 >[!info] Applies to FOG 1.9 and later
@@ -626,7 +738,16 @@ timed out.** FOG changes no local value.
 ## Edit or delete a server
 
 Click **Edit** on the server card to change the name, the address, the storage
-group, or **Enabled**.
+group, **Enabled**, or **Receive Bandwidth (Kbps)**.
+
+**Receive Bandwidth (Kbps)** limits image downloads from this peer on the
+receiving server. It uses the same unit as **Replication Bandwidth** on a
+storage node. The limit covers whole files, chunk ranges, and the chunk index
+data they use. Images pulled from the same peer share its limit. Leave the field
+empty or enter **0** for unlimited transfers. Saved changes take effect on the
+next pull pass for that peer. Existing pairs are unlimited after an upgrade.
+FOG pulls one image at a time. While a large file arrives at a low limit, the
+other image pulls on this server wait.
 
 - FOG refuses a change of address or storage group while images are linked to
   the server. Unlink the images first.
@@ -647,6 +768,10 @@ server as local images.
   **Allowed Networks** and the address of this server is not on the list. Check
   the list when this server gets a new address. See
   [[roles#Limiting where a role can sign in from|Allowed Networks]].
+- After you fix the cause, click **Test** to clear the old error on the card. If
+  you do not, the next pass of FOGSyncReplicator that succeeds clears it. The
+  time between passes is `SYNCREPSLEEPTIME`, 600 seconds by default. In FOG
+  1.8.1.30 and earlier, only the pass clears the error.
 
 ## An image that is pulled
 

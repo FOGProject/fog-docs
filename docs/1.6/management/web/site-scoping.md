@@ -156,6 +156,80 @@ site limit is not refused. See
 >site-limited user delete the image, which cleared the image from the
 >hosts of every site.
 
+### Pending approvals and logs follow your sites (1.8.1)
+
+The **Pending Hosts**, **Pending MACs** and **Pending Agents** pages, the
+pending totals on the dashboard, the task log list, the user login activity
+and the Pending MACs report show only the rows of hosts in your sites. A row
+that has no host, such as an agent that asks to enroll for the first time,
+shows to every user who can open the page.
+
+Approve, deny and delete act only on rows that you can see. **Approve all**
+approves the rows in your list. If one row in a request is outside your sites,
+or someone else already handled it, FOG changes nothing and answers
+`An item in this request was not found. Nothing was changed.` Reload the page,
+then select the rows again.
+
+To delete a pending host you need the delete permission for hosts
+(`host.delete`). Approve needs `host.edit`.
+
+>[!info] Fixed on dev-branch
+>This is on `dev-branch` from build 1.8.1.625
+>([fogproject#3414](https://github.com/FOGProject/fogproject/issues/3414)).
+>It is in `stable` with the next release. In earlier builds these pages also
+>held rows of other sites.
+
+### Lists, reports and association tabs follow your sites (1.8.1)
+
+The rest of the web UI follows the same rule. A user limited to sites sees
+and changes only the rows of their own sites in:
+
+- the task lists, the task history, the snapin tasks and the multicast
+  sessions, with their Cancel buttons;
+- the Fleet, Imaging, Hardware, Run History, software, printer, user session
+  and directory reports, their tiles, their charts and their exports;
+- the association tabs of an image, a snapin, a printer, a role and a user
+  group, and the totals on those tabs;
+- the DHCP reservations, the audit log, and the people and groups that a
+  saved filter is shared with.
+
+Three effects are easy to notice:
+
+- **Smaller numbers.** A report of a site-limited user counts their own hosts
+  only, so its totals can be lower than before. A user with full access, and a
+  user in the catch-all site, see the same totals as before.
+- **Hidden rows stay.** When you save an association tab, FOG keeps the rows
+  that you cannot see. It does not remove them.
+- **Work outside your sites has no name.** A storage node shows its true
+  number of used slots. A slot of another site shows
+  `A multicast session outside your sites`.
+
+>[!info] Fixed on dev-branch
+>This is on `dev-branch` from build 1.8.1.793
+>([fogproject#3414](https://github.com/FOGProject/fogproject/issues/3414)).
+>It is in `stable` with the next release.
+
+### The site of a new object
+
+When a user who is limited to sites creates a host, a user, a group or a user
+group, FOG puts it in a site, so that its creator can see it:
+
+| The creator is in | Web UI | REST API |
+|---|---|---|
+| one site | The object joins that site. | The object joins that site. |
+| more than one site | The form asks for the site. | Send `siteID`. Without it, FOG creates the object in no site, as before. |
+| no site | FOG creates the object in no site and says that the creator cannot see it. | FOG creates the object in no site, as before. |
+
+An import of hosts or groups has its own rule. See
+[[kb/troubleshooting/import-hidden-from-site-limited-user|Imported Host or Group Is Not Visible to a Site-Limited User]].
+
+A script that sends no `siteID` keeps working. FOG refuses a `siteID` that is
+not one of the creator's sites. For a user with no site limit, nothing changes.
+
+A multicast session is different, because hosts of every site can join a
+session with no site. A user in more than one site must name the site of the
+session.
+
 ### Deleting the last site needs full access (1.8.1)
 
 >[!info] Applies to FOG 1.8.1 and later
