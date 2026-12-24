@@ -112,8 +112,8 @@ Open a model and select the **Rules** tab. Each rule has four fields:
 
 | Field | What it does |
 | --- | --- |
-| Manufacturer | The manufacturer that the host must have. |
-| Source | The inventory string to compare. It is **System product**, **System version** or **Board product name**. |
+| Manufacturer | The manufacturer that the host must have, or **Any manufacturer**. See [[#Rules for any manufacturer\|Rules for any manufacturer]]. |
+| Source | The inventory string to compare. It is **System product**, **System version** or **Board product name**. FOG 1.9 adds **Serial number** and **Asset tag**. |
 | Mode | How to compare. It is **Equals**, **Starts with**, **Ends with** or **Contains**. |
 | Pattern | The text to look for. |
 
@@ -145,8 +145,34 @@ it. **Equals** has no minimum.
 
 An empty inventory string never matches a rule.
 
+### Rules for any manufacturer
+
+>[!info] Applies to FOG 1.9 and later
+
+Set the manufacturer of a rule to **Any manufacturer** to match a machine by one
+string only. FOG tries such a rule in two cases:
+
+- No rule of the machine's own manufacturer matches.
+- The manufacturer of the machine is not in the catalog.
+
+So a rule that names a manufacturer always wins over one that does not. If the
+rules of the machine's own manufacturer are ambiguous, the match stays
+ambiguous.
+
+A computer that reports no manufacturer and no model strings keeps the model that
+it has.
+
+>[!warning] A placeholder matches many machines
+>Many vendors ship boards with a placeholder such as `To Be Filled By O.E.M.` as
+>the serial number or the asset tag. A rule for that text matches every machine
+>that reports it. The form shows a warning, and you can still save the rule.
+>Check the images of the model first: [[#Images|Deploy by Hardware Model]] offers
+>them with no login.
+
 ### Which rule wins
 
+- A rule that names the manufacturer of the host beats a rule for **Any
+  manufacturer** (FOG 1.9). The points below apply inside each of the two groups.
 - An **Equals** rule beats every other rule. If an **Equals** rule matches the
   host, FOG ignores the other modes.
 - If no **Equals** rule matches, FOG uses the matching **Starts with**, **Ends
