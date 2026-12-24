@@ -75,7 +75,7 @@ edition. The tab then shows `This image uses index <index> of the imported file.
 A deploy applies that index, and it uses the applied size for its disk check.
 
 You can deploy the image after the **FOGImageVerify** service verifies it on
-the storage node at its next
+the storage node. The service does this at its next
 [[1.6/management/web/images#The FOGImageVerify service|full pass]]. Check the **Integrity** tab. If `image.wim` changes before
 that, the image stays not verified. Import the file again.
 
@@ -95,10 +95,10 @@ A refusal changes nothing. FOG shows the reason in these cases:
 
 ## Change the path of a WIM image
 
-A verified copy belongs to the files in one folder. So a new **Image Path**
-changes what a WIM image can deploy:
+A verified copy belongs to the files in one folder. So after you change the
+**Image Path**, the old copy does not count:
 
-- A captured image can deploy again after the next full pass of the **FOGImageVerify** service verifies it in the new folder.
+- A captured image can deploy again after the **FOGImageVerify** service verifies it in the new folder. The service does this at its next full pass.
 - An imported image also loses its import. Import the file again.
 
 FOG refuses a new path while the image has an active task:
