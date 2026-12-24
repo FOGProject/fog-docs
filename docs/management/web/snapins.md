@@ -58,45 +58,11 @@ In this example we will use Epsilon Squared's InstallRite which can be downloade
 
 ## Preparing the FOG Server
 
-If your snapin is larger than 2MB you will need to make two changes to the FOG server to allow uploads of larger than 2MB.
+The FOG installer sets PHP and the web server to accept uploads up to 3000 MiB. The
+New Snapin page shows the limit of your server below the file field.
 
-See also: [Troubleshoot Web Interface](https://wiki.fogproject.org/wiki/index.php?title=Troubleshoot_Web_Interface "Troubleshoot Web Interface")
-
-### Fedora
-
-1.  On the FOG Server click on Applications -> Accessories -> Text Editor.
-2.  Select Open and navigate to "/etc/php.ini"
-3.  Change UPLOAD_MAX_FILESIZE to 1900MB (On a 32Bit OS don't set this value above 2GB)
-4.  Change POST_MAX_SIZE to the same value.
-5.  Save and close the text editor.
-6.  Click on Applications ->System Tools -> Terminal and type "service httpd restart"
-
-### Ubuntu
-
-1.  sudo gedit /etc/php5/apache2/php.ini
-2.  Change
-    1.  memory_limit = 1900M
-    2.  post_max_size=1900M
-    3.  upload_max_filesize=1900M
-3.  Save Changes
-4.  sudo /etc/init.d/apache2 restart
-
-  
-
-### VMWare
-
-1.  sudo vim /etc/php5/apache2/php.ini
-2.  Edit the following lines in the document (read below for assistance with working in VIM)
-    1.  memory_limit = 1900M
-    2.  post_max_size=1900M
-    3.  upload_max_filesize=1900M
-
-  
-
--   To edit content in vim you will need to press the **"I"** key on your keyboard to enter input mode.
--   Hitting the **Escape** key will bring you out of input mode.
--   Once out of input mode type **:w** and then **enter** to save the file
--   Restart FOG once the file has been saved
+If that limit is lower than your file, or an upload is refused, see
+[[upload-refused-php-limit|Upload Refused by the PHP Limit]].
 
 ## Uploading the Snapin
 
