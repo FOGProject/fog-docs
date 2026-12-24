@@ -581,7 +581,7 @@ To start the tasks at a set time, schedule them with **Schedule Later** or **Sch
 - **Deploy - Debug**, or another deploy with the debug option on
 - A WIM image, which WinPE deploys
 - A computer that is not registered
-- A deploy that the Capone plugin starts, because it creates no Deploy task for a registered host
+- A deploy that the Capone plugin starts (FOG 1.8 and earlier), because it creates no Deploy task for a registered host
 
 >[!info] A deploy that nobody asked to wait does not wait
 >With `before` on, a deploy that checks in outside `FOG_FIRMWARE_WINDOW`, or while `FOG_FIRMWARE_MAX_CONCURRENT` is reached, goes on at once without the firmware step. This is decided once: if the computer then waits for a free slot on the storage node, it still deploys without firmware updates, also when the window opens in the meantime. The limit counts each running deploy that updates firmware first, also while it writes the image. With a limit of 2, a group of 30 computers can deploy 28 of them without firmware updates.

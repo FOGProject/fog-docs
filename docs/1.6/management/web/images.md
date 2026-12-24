@@ -732,7 +732,7 @@ Under **Require Verified**:
 - An archived multicast is not checked against the current copy (FOG 1.9 and
   later). FOG checks each rebuilt file against the capture manifest of the
   generation before the transfer. If a file does not match, nothing is sent.
-- The Capone plugin offers an image only from a node with a verified copy. An
+- FOG 1.8 and earlier: the Capone plugin offers an image only from a node with a verified copy. An
   image with no verified copy in its storage group is left out of the Capone
   image list. This needs the Capone plugin from the fog-plugins release that
   carries this change. An older Capone plugin hands FOS a node without the
