@@ -282,6 +282,7 @@ Two things have to be true, and only the first one is obvious:
 |---|---|
 | The connection, at sign-in | 10 seconds |
 | Each answer of the directory, at sign-in | 60 seconds |
+| Each answer before FOG sends the password, when the entry has several addresses (v1.6.48 and later) | 10 seconds |
 | The answer to the check for **Chain** support, when you save a server | 10 seconds |
 
 The limit for an answer is 60 seconds because some sites put an LDAP proxy in
@@ -545,6 +546,33 @@ If the extra queries matter for automation, note that a
 [REST API token](../../kb/integrations/api.md) does not touch the
 directory at all — only interactive sign-in does. Scripts using a token
 cost nothing here, and revoking a token is immediate.
+
+## Several addresses for one directory
+
+*LDAP plugin v1.6.48 and later.*
+
+When a directory has copies, such as two domain controllers of one Active
+Directory, use **one** LDAP server entry. Put all the addresses in **LDAP Server
+Address**, with commas:
+
+```
+dc1.example.com, dc2.example.com
+```
+
+FOG asks the first address. When it does not answer, FOG asks the next one. The
+copies give the same groups, so a person keeps the same roles.
+
+- All addresses of the entry use the same port, LDAPS setting, CA certificate and
+  bind account.
+- With LDAPS, the certificate of each server must hold the address that you enter.
+- A refused password is never tried at another address. So one wrong password
+  counts as one failed try in the directory.
+- When a server stops answering after FOG sent the password, FOG refuses the
+  sign-in. The person tries again.
+- FOG does not remember which address answered. While the first one is down, each
+  sign-in waits for it first.
+
+Use a separate entry for each **different** directory.
 
 ## Multiple LDAP servers
 
