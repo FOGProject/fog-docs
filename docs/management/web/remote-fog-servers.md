@@ -316,6 +316,8 @@ FOG also reads the pulled `image.wim` before it moves a file into place.
 |---|---|
 | `The pulled image.wim has no index <index>. Nothing was changed.` | The file on the source does not hold the index that the source names. Import the file on the source again and select an index, or capture the image again. |
 | `The pulled image.wim cannot be used: <reason>` | Read the reason. For example, the file cannot be read, or it is not a WIM file. Correct the file on the source. |
+| `The pulled image.wim cannot be used: Index <index> has no Windows installation that FOG can deploy.` | For an imported file only. The source names an edition such as Windows PE. Import the file on the source again and select a Windows edition. |
+| `Index <index> of the pulled image.wim has an applied size of <file size> bytes, but the source says <source size>. Nothing was changed.` | For an imported file only. The file changed after the import on the source. Import the file on the source again. |
 
 The link shows **Failed**. After you correct the source, click **Pull now**. A
 pull that was already **Moving files** stays in that state. The image stays
@@ -356,6 +358,12 @@ refused until then.
 
 If a task or a multicast session uses the image, FOG waits. The message says
 `Waiting: a task uses this image`. FOG tries again at the next pass.
+
+In FOG 1.9 and later, FOG also waits while a capture, a WIM import or another
+remote pull writes the files of the image. The message says
+`Waiting: a capture, a WIM import or a remote pull is writing the files of this image`.
+A WIM import that you start during a pull is refused with
+`A capture, a WIM import or a remote pull is changing the files of the image <name>. Try again.`
 
 The pull needs free space on the storage root for the changed files plus
 256 MiB. With less space, the image fails and the message names the space needed

@@ -105,6 +105,7 @@ A refusal changes nothing. FOG shows the reason in these cases:
 - The file changed while FOG read it.
 - Another image uses the folder. Put one image in each folder.
 - The image has an active task, or a capture of the image is still landing.
+- A capture, a WIM import or a remote pull is changing the files of the image. Try again when it is done.
 - The folder or the file is not the one that **Read file** showed. Click **Read file** again.
 - FOG cannot open the file or the folder. The message names the path. Give the FOG user of the node read access to it.
 
