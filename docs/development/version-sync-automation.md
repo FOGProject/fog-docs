@@ -56,7 +56,8 @@ once, from about 1923 to about 4634, when the start changed.
 `version.php` also carries `FOG_COMMIT` and `FOG_COMMIT_TIME`: the commit an
 install was built from, and its Unix time. **FOG Configuration** shows the date
 and a link to that commit on GitHub. Give that commit in a bug report, because
-it names the exact code. An install from a source zip has no commit to show.
+it names the exact code. An install from a source
+archive or a shallow clone has no commit to show.
 
 `{tag base}` is the newest **release** tag with its last field removed:
 `1.5.10.2253` gives `1.5.10`. Only a tag that starts with a digit counts.
