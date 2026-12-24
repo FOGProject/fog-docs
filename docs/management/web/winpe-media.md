@@ -122,6 +122,9 @@ MiB. The form sends the files you choose in one request, so their total must
 fit. A `boot.wim` is often several hundred MiB. If a custom web server in front
 of FOG has a lower limit, raise it.
 
+If FOG says `Choose all three files` although you chose them, PHP has a lower
+limit. See [[upload-refused-php-limit|Upload Refused by the PHP Limit]].
+
 ## Where FOG stores the files
 
 FOG sends the files to the storage host over SFTP, with the same login as the
