@@ -93,7 +93,7 @@ FOS also sends the lines to the task log as a warning, under the heading
 | Reason | Meaning |
 | --- | --- |
 | `its boot file is on the disk` | The entry is not dead. |
-| `its partition was not on this disk before the deploy` | There is no proof that the entry is dead. The entry can be from an older deploy, or for a disk that is not connected. |
+| `its partition was not on this disk before the deploy` | There is no proof that the entry is dead. The entry can be from an older deploy, or for a disk that is not connected. If the power fails during the cleanup, the next deploy keeps the dead entries with this reason. They are out of the boot order then. |
 | `FOS could not read the disk before the deploy` | FOS does not know which partitions were there. |
 | `FOS cannot read its partition` | The partition is there, but FOS cannot check it for the boot file. |
 | `FOS cannot read it` | FOS cannot parse the entry. |
@@ -108,7 +108,7 @@ FOS also sends the lines to the task log as a warning, under the heading
 | `the next start uses it` | `BootNext` names the entry. |
 | `this start used it` | `BootCurrent` names the entry. |
 | `FOS cannot read the partitions of another disk` | FOS cannot rule out that the entry is for that disk. |
-| `a partition on another disk has the same ID` | The entry can be for the other disk. |
+| `its partition is on another disk` | The entry can be for that disk. The first FOS version with this option says `a partition on another disk has the same ID`. |
 | `it changed during the check` | The entry is not what FOS judged. |
 | `no other entry would remain in the boot order` | FOS removes nothing in this case. |
 
