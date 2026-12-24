@@ -110,6 +110,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   and [[1.6/management/web/images#Imaging Engine|Imaging Engine]]
 - [[management/web/wim-imaging#Import an existing WIM file|Import an existing WIM file]]:
   choose an edition of an `install.wim` and deploy it without a capture
+- [[management/web/wim-imaging#Several images from one WIM file|Several images from one WIM file]]:
+  one image for each edition of one `install.wim`
 
 ## Security
 
