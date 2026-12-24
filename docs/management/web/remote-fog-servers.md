@@ -544,7 +544,8 @@ that the two records are the same computer.
 
 You need `remoteserver.edit` and `host.edit`, and the local host must be in your
 sites. Apply must have run for this source, and the source must be on. A pending
-host must be approved first. At least one MAC address must be on both hosts and
+host must be approved first. **Source host ID** and **Compare hosts** show only
+when the server has a confirmed pin and a saved token. At least one MAC address must be on both hosts and
 be approved on both.
 
 1. On the report of **Apply source export**, click
@@ -584,8 +585,8 @@ agent enrollments, site and group memberships. These things change:
 
 **Release host binding** gives a host back to this server. It works on each host
 that Apply controls, also one that Apply made. You need the same permissions as
-for binding. FOG does not contact the source. **Existing host binding** shows on
-a server card only when the server has a confirmed pin and a saved token.
+for binding. FOG does not contact the source, so you can also release a host
+after a certificate change or without a saved token.
 
 1. Open **Existing host binding** on the server card of the source.
 2. Type the **Local host ID**.
@@ -610,7 +611,8 @@ again. The source cannot change it until you bind it again.
 
 | Message | What to do |
 |---|---|
-| **Apply a verified export from this pairing before binding a host.** | Fill **Source host ID**. Turn the server on, confirm its pin and save its token. Then run **Apply source export**. |
+| **Choose a source host.** | Type the **Source host ID**. |
+| **Apply a verified export from this pairing before binding a host.** | Turn the server on, confirm its pin and save its token. Then run **Apply source export**. |
 | **The selected host is outside the visible export or destination scope.** | Check both IDs. The source must own the host, the source token must see it, and it must not be pending there. The local host must exist. |
 | **Choose a local host.** | Type the **Local host ID**. |
 | **You do not have permission to change this host binding.** | Ask for `remoteserver.edit` and `host.edit`, and for access to the site of the host. |
