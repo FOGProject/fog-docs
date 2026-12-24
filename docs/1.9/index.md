@@ -84,7 +84,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/management/web/config#FOG Version Information|FOG Version Information]]:
   the version overview and the FOS channel selector
 - [[1.6/management/web/config#Automatic updates|Automatic updates]]: the version
-  information page shows the status and the log of unattended updates
+  information page shows the status and the log of unattended updates. See
+  [[1.6/installation/server/command-line-options#Unattended updates|how to turn them on]]
 - [[1.6/management/web/config#Capture auto-repair|Capture auto-repair]],
   [[1.6/management/web/config#Other Tag labels|Other Tag labels]] and
   [[1.6/management/web/config#Organization logo|Organization logo]]: new

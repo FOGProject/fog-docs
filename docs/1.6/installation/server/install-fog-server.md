@@ -203,7 +203,7 @@ tracks, then runs `installfog.sh` **interactively**. Pass `-y` for unattended.
 Options:
 
     ./updatefog.sh --help
-    Usage: ./updatefog.sh [-h?y] [--channel stable|patches|beta|rc] [--fos-channel release|latest] [--branch <name>] [--git-path </path>]
+    Usage: ./updatefog.sh [-h?y] [--unattended] [--auto-update[=channel]|--no-auto-update] [--channel stable|patches|beta|rc] [--fos-channel release|latest] [--branch <name>] [--git-path </path>]
         -h -? --help       Display this info
               --channel    Update channel to track: stable, patches, beta or rc
                             defaults to whatever this server already tracks
@@ -215,8 +215,21 @@ Options:
                             e.g. to test a PR. One-off: does not change the
                             tracked channel for future runs
               --git-path   Override the git checkout path this server records
+              --auto-update[=channel] Opt in to unattended updates (stable,
+                            patches or beta; default the tracked channel).
+                            Forwarded to installfog.sh, which installs the
+                            systemd timer
+              --no-auto-update Turn unattended updates off. Forwarded likewise
+              --unattended What fog-update.service runs. Takes its channel and
+                            FOS channel only from /etc/fog/update.conf, accepts
+                            no other option, skips the run while an imaging task
+                            is active, and records the outcome for the web UI
         -y    --yes        Skip the confirmation prompt AND run the installer
                             unattended (-Y). Pass it from cron and the GUI
+
+>[!info] Applies to FOG 1.9 and later
+>`--auto-update`, `--no-auto-update` and `--unattended` are new. See
+>[[1.6/installation/server/command-line-options#Unattended updates|Unattended updates]].
 
 The channels map to branches like this:
 
