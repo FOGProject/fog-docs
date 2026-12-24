@@ -319,9 +319,14 @@ one table. See
 
 ### Local copy changed
 
-FOG never overwrites local work. Before it pulls a new generation, FOG compares
+FOG never overwrites local work. Before it moves the first file, FOG compares
 the local image with the copy that it pulled last. A new local generation or a
-changed file list stops the pull.
+changed file list stops the pull. A capture that ends while a pull waits or
+downloads stops the pull too.
+
+In FOG 1.8.1 and earlier, a pull that waited or was cut did not make this
+check when it resumed. It could replace a new local capture. Update the server
+to get the fix.
 
 - Click **Unlink** to keep the image as a local image.
 - Click **Accept source copy** to replace the local copy with the source copy.
