@@ -61,6 +61,16 @@ If you cannot add option 42, for example with ProxyDHCP, give the installer a fa
 
 `<ntp_server>` is an IPv4 address or a host name. iPXE then uses option 42 first, and the fallback server when DHCP sends no option 42 or that server does not answer. The installer keeps the value for later updates. `--ipxe-ntp no` clears it.
 
+The installer also asks for this server, when you run it without `-y` and no answer is saved:
+
+```
+Configure a fallback NTP server for iPXE? [y/N]
+```
+
+It asks whether or not FOG runs your DHCP server. When FOG runs it and you enter an IPv4 address, a second question offers to send that address as option 42. Every DHCP client on the network gets option 42, not only the machines that PXE boot, so the default is No.
+
+If an earlier installer already saved an empty value, the installer does not ask. Use `--ipxe-ntp <ntp_server>` one time.
+
 ## Check the clock
 
 1. At the error, press `s` to open the iPXE shell.
