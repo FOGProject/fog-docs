@@ -254,12 +254,14 @@ FOG answers `Image added!`. The tab lists the new image with its **Index**.
 
 The name field and the button show only when the image has an imported file.
 
-If you select an edition after an import and before the verification, FOG
-refuses and answers:
+If you click **New image from this edition** after an import and before the
+verification, FOG refuses and answers:
 
 `FOG has not verified the imported file yet. Try again in a few minutes.`
 
-Check the **Integrity** tab, and try again after the verification. If
+The verification is part of a
+[[1.6/management/web/images#The FOGImageVerify service|full pass]]. Check the
+**Integrity** tab, and try again after the verification. If
 `image.wim` is not the imported file, the answer is different:
 
 `image.wim is not the file that was imported and verified. Import it and wait for the verification.`
@@ -354,7 +356,8 @@ Wait for the task, or cancel it.
 When you delete an edition image, FOG cancels its queued and running tasks. The
 file stays, because it belongs to the other image.
 
-You cannot delete the image that holds the file while an edition image uses it.
+You cannot delete only the image that holds the file while an edition image
+uses it.
 You have two options:
 
 - Delete the edition images first. Then delete the image that holds the file.
@@ -369,9 +372,10 @@ name of the image that holds the file:
 - `%1$d image uses the WIM file of image %2$s. Delete it first.`
 - `%1$d images use the WIM file of image %2$s. Delete them first.`
 
-If you deleted these images together, restore the image that holds the file
-first from [[1.6/management/web/config#Recently Deleted|Recently Deleted]].
-Then restore the edition images.
+If you deleted the image that holds the file and its edition images in one
+delete, restore that image first. Use
+[[1.6/management/web/config#Recently Deleted|Recently Deleted]]. Then restore
+the edition images.
 
 ### Windows product keys
 
@@ -599,9 +603,10 @@ The agent writes the reason to its log. See
 ## Limits
 
 - The task is unicast. A WIM image cannot use multicast.
-- The forms that make a multicast session do not offer a WIM image. A WIM image
-  has no **Multi-Cast** button on its page, and the button on the image list is
-  disabled for it.
+- The forms that make a multicast session do not offer a WIM image. The
+  **Deploy** form of a group still offers every image.
+- The page of a WIM image has no **Multi-Cast** button. On the image list, FOG
+  disables the button for a WIM image.
 - The task types are **Deploy**, **Deploy - No Snapins** and **Capture**.
 - The host is registered. A pending host and a Boot PIN do not work.
 - A WIM image can allow remote pull. Another FOG server can then pull it. See
