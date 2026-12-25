@@ -430,8 +430,8 @@ When the data or the archived generations are the only reasons that stop the
 change, it also shows `You also need the permission to delete images.`
 
 **Progress.** The **General** tab then shows a card with the title
-**Imaging engine change:** and the two engines. It shows who started the change, the time of the last
-change, and one of these steps:
+**Imaging engine change:** and the two engines. It shows who started the
+change, the time of the last change, and one of these steps:
 
 - **Waiting to start**
 - **Deleting files**
