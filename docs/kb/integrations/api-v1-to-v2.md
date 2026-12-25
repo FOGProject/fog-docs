@@ -173,11 +173,11 @@ limit, not `-1`. A wrong field answers 422 with its name. See
 
 ### Plugin classes
 
-A plugin class is under `/ext/`, with a plural name. `GET /location` is
-`GET /ext/locations`, and `/locationassociation` is
-`/ext/location-associations`. Version 2 has no `pluginItems` object. Read the
+A plugin class is under `/ext/`, with a plural name. `GET /windowskey` is
+`GET /ext/windows-keys`, and `/windowskeyassociation` is
+`/ext/windows-key-associations`. Version 2 has no `pluginItems` object. Read the
 plugin's own resource and filter it, for example
-`/ext/location-associations?filter[hostId]=1`.
+`/ext/windows-key-associations?filter[imageId]=1`.
 
 ## Actions
 

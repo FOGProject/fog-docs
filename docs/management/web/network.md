@@ -407,7 +407,7 @@ has an IPv4 address, except the FOG interface.
 |---|---|
 | Name | Required, up to 64 characters, unique. |
 | VLAN | Optional, 1 to 4094. A label only: FOG does not tag traffic. |
-| Network and prefix | The network address and its prefix length, 8 to 30. For example `10.0.20.0` and `24`. |
+| Network and prefix | The network address and its prefix length, 8 to 30. For example `10.0.20.0` and `24`. In FOG 1.9 and later, a [[#Sites with no network\|site with no network]] leaves both empty. |
 | Range start and end | Inside the subnet. Not the network or broadcast address. |
 | Router | Optional. Inside the subnet and outside the range. |
 | DNS | Optional, 1 to 4 IPv4 addresses, comma separated. Empty sends the Primary network's DNS servers. |
@@ -515,8 +515,8 @@ Some things do not change:
 - A capture goes to the host's site master, as [[#Where a capture goes]]
   says. A multicast task uses the master node of the group.
 - A debug, wipe or inventory task picks its node as before.
-- A plugin that sets the node, for example the Location plugin, wins over the
-  scope.
+- A plugin that sets the node wins over the scope. The Location plugin (FOG 1.8
+  and earlier) is an example.
 - A client on the Primary network is not in a scope, so it keeps the
   least-loaded node.
 
@@ -609,7 +609,7 @@ Some TLS proxies send none of the `HTTPS`, `X-Forwarded-Proto` and `Forwarded` h
 #### Fallback and precedence
 
 - If the node does not answer, iPXE loads the file from the main server. The timeout is 10 seconds.
-- A plugin that sets its own kernel, init or web server wins. The Location plugin is an example.
+- A plugin that sets its own kernel, init or web server wins. The Location plugin (FOG 1.8 and earlier) is an example.
 - FOG does not rewrite a host that has a custom kernel path.
 - With Secure Boot, the node serves the countersigned files of the main server byte for byte.
 - U-Boot gets a second menu label that loads from the main server.
@@ -666,7 +666,7 @@ A client whose address the main server sees through NAT or a proxy matches no sc
 
 The main server never sends the file through itself from a site node, because the file would then cross the WAN twice. A site node sends the file only when the client asks that node directly.
 
-A plugin that sets the snapin's storage group or node wins. The Location plugin is an example. Its **Enable Sending via Location** setting on the snapin client service (`FOG_SNAPIN_LOCATION_SEND_ENABLED`) still controls the Location plugin only.
+A plugin that sets the snapin's storage group or node wins. The Location plugin (FOG 1.8 and earlier) is an example. Its **Enable Sending via Location** setting on the snapin client service (`FOG_SNAPIN_LOCATION_SEND_ENABLED`) controls the Location plugin only. FOG 1.9 removes this setting.
 
 ### Site-only scopes
 
@@ -711,6 +711,47 @@ When FOG manages DHCP, the page refuses to enable a scope that has no range:
 "Add an address range before you enable this scope." Edit the scope and add a
 range first.
 
+### Sites with no network
+
+>[!info] Applies to FOG 1.9 and later
+
+A site can have no network. No address can choose this site. A host uses it
+only in these two cases:
+
+- You pin the host to it with **Site scope**. See
+  [[#Pin a host to a site scope]].
+- The operator chooses it during Full Host Registration.
+
+For example, a repair bench is on the same subnet as the main office. The bench
+has its own storage node. Add the site `Bench` with no network, and choose that
+node in **Site storage nodes**. Then set **Site scope** to `Bench` on each bench
+host.
+
+To add a site with no network:
+
+1. Go to **Network → DHCP Scopes**, then click **Add scope**.
+2. Enter a **Name**.
+3. Leave **Network** and **Prefix length** empty. If FOG manages DHCP, also
+   leave the range, router, DNS servers and lease time empty.
+4. Choose **Site storage nodes** or **Site nodes from storage group**. FOG
+   refuses a site with no network that has neither.
+5. Click **Save**.
+
+The list shows **No network** in the **Subnet** column and **Site only** in the
+**State** column.
+
+A site with no network has these limits:
+
+- It cannot have a registration profile. To clear the network of a scope that
+  has a profile, first save it with no profile.
+- It cannot limit a boot menu entry. To clear the network of a scope that limits
+  an entry, first remove it from that entry.
+- You cannot clear the network of a scope that has an address range. Delete the
+  scope, then add it again.
+
+If you delete the last storage node or the storage group of the site, the list
+shows **No storage nodes**. Its hosts then use the usual storage group choice.
+
 ### Pin a host to a site scope
 
 >[!info] Applies to FOG 1.8.0 and later
@@ -723,6 +764,11 @@ own site, pin it to the site's scope.
 On the host, open the **General** tab. Set **Site scope** to the scope of the
 host's site, then click **Update**. The blank choice, **None: use the host
 address**, removes the pin.
+
+>[!info] Applies to FOG 1.9 and later
+>You can also set **Site scope** when you create a host, and with **Mass edit**
+>on many hosts. Full Host Registration sets it when the operator chooses a
+>[[#Sites with no network|site with no network]].
 
 A pinned host uses the pinned scope for everything a scope decides:
 
@@ -739,7 +785,8 @@ PXE boot. The pin chooses only which nodes serve the host.
 
 What wins, in this order:
 
-1. The Location plugin, when it is installed and the host is in a location.
+1. FOG 1.8 and earlier: the Location plugin, when it is installed and the host is
+   in a location.
 2. The pin.
 3. The scope of the host's address.
 

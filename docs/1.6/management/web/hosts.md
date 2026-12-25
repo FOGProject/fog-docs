@@ -105,6 +105,10 @@ tag columns, but it does not write the tag values to the hosts.
     -   During this phase you will be prompted for information about
         the host like hostname, operation system, image, groups,
         Product Key, and other information.
+    -   **FOG 1.9 and later:** registration asks for a location when a
+        [[management/web/network#Sites with no network|site with no network]]
+        exists. The choice sets **Site scope** on the host. Registration does
+        not ask for an OU.
     -   If you enter a valid operating system and image id, you will
         be asked to Image Now.
     -   If desired, you can set the task and it will deploy the
@@ -285,6 +289,12 @@ Hosts can also include, but are not required:
 >
 > To pick the disk at the computer for one deploy, without changing this
 > field, see [[management/web/tasks#Choose the target disk at the client|Choose the target disk at the client]].
+
+##### Site scope
+
+*FOG 1.9 and later.* This pins the new host to a site. **None: use the host
+address** lets the address choose the site. See
+[[management/web/network#Pin a host to a site scope|Pin a host to a site scope]].
 
 ------------------------------------------------------------------------
 
@@ -813,10 +823,15 @@ offer *No change* and *Set on all*, with a yes/no value beside them. *Set on
 all* with *No* turns the setting off.
 
 >[!note] Plugins can add fields here
->If you run the **Location** or **OU** plugins, their settings appear in this
->form alongside the built-in ones. Both used to have their own group tab that
->rewrote the value on every member; they use this form now, so *No change*
->works for them exactly as it does for everything else.
+>In FOG 1.8 and earlier, the settings of the **Location** and **OU** plugins
+>appear in this form alongside the built-in ones. Both used to have their own
+>group tab that rewrote the value on every member; they use this form now, so
+>*No change* works for them exactly as it does for everything else.
+
+In FOG 1.9 and later, the **General** tab of the form has **Site scope**. **Set
+on all** pins the selected hosts to one site. **Clear on all** removes the pin,
+so the address of each host chooses its site. See
+[[management/web/network#Pin a host to a site scope|Pin a host to a site scope]].
 
 In FOG 1.9 and later, you can change a value only after you select **Set on
 all** for that field. This includes the file pickers of the kernel and the init.

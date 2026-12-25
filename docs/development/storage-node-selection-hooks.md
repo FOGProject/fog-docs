@@ -45,9 +45,11 @@ Each event receives the same three arguments, all **by reference**:
 
 A hook overrides the result by **reassigning `$arguments['StorageNode']`**.
 Because FOG's `processEvent` passes the argument array with reference elements,
-that reassignment propagates back into the method. This is the same mechanism
-the bundled **Location** plugin already uses to steer node selection from the
-`HOST_NEW_SETTINGS` / `BOOT_TASK_NEW_SETTINGS` events.
+that reassignment propagates back into the method. The `HOST_NEW_SETTINGS` and
+`BOOT_TASK_NEW_SETTINGS` events work the same way.
+
+To give the hosts of a place their own storage nodes, you need no plugin. Use a
+site on the DHCP Scopes page (FOG 1.9 and later).
 
 After the event, the method validates the (possibly replaced) node:
 
@@ -122,7 +124,6 @@ instead.
 
 Because the hooks live inside `StorageGroup` itself, *every* caller of these
 two methods is covered, including paths that don't fire the surrounding
-`*_NEW_SETTINGS` events — e.g. host tasking, the boot menu, the task queue, and
-the Capone/Location plugins.
+`*_NEW_SETTINGS` events — e.g. host tasking, the boot menu and the task queue.
 
 See [`packages/web/src/Items/StorageGroup.php`](https://github.com/FOGProject/fogproject/blob/working-1.6/packages/web/src/Items/StorageGroup.php).

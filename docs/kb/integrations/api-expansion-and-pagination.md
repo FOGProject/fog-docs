@@ -366,7 +366,7 @@ installed). For a **host** the built-in relations are:
 | `groups`   | many        | The groups the host belongs to.          |
 | `modules`  | many        | The host's client modules.               |
 
-The **Location** plugin adds two more tokens, delivered through the
+The **Location** plugin (FOG 1.8 and earlier) adds two more tokens, delivered through the
 [`pluginItems`](#the-pluginitems-envelope) envelope: `location` (on a host) and
 `hosts` (on a location).
 
@@ -486,7 +486,7 @@ related object. That is what keeps plugin data free of back-references.
 
 ### Example: the Location plugin
 
-The Location plugin is bidirectional and demonstrates the pattern.
+The Location plugin (FOG 1.8 and earlier) is bidirectional and demonstrates the pattern.
 
 **On a host** — `pluginItems.location` is a lightweight link by default:
 

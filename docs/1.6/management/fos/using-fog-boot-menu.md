@@ -203,8 +203,8 @@ You can name these questions, separated with commas:
 | Name | Question |
 |---|---|
 | `image` | The image to assign |
-| `location` | The location, when the server has locations |
-| `ou` | The OU, when the server has OUs |
+| `location` | The location, when the server has locations. In FOG 1.9 and later, a site with no network, when one exists |
+| `ou` | The OU, when the server has OUs. FOG 1.8 and earlier |
 | `group` | The groups to join |
 | `snapin` | The snapins to assign |
 | `productkey` | The product key |
@@ -218,6 +218,11 @@ With `regfields=` set, you pick a group, an image, a location, an OU, or a
 snapin from a list. Use the arrow keys to move and **Enter** to accept. In the
 group and snapin lists, **Space** marks an entry, so you can pick more than
 one. **Esc** leaves the field empty.
+
+>[!info] Applies to FOG 1.9 and later
+>The location list holds the
+>[[management/web/network#Sites with no network|sites with no network]]. The
+>choice sets **Site scope** on the host. Full registration does not ask for an OU.
 
 Registration with `regfields=group,image` does not deploy an image. To image
 the whole classroom with one multicast stream, register every computer into the

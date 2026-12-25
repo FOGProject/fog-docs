@@ -229,10 +229,10 @@ this page for how it differs on the older line.
 | **directorygroups** | Keep a list of Active Directory domains, browse their OUs, and group hosts by OU. Replaces **ou**. See [[directory-groups\|Directory Groups]] |
 | **helloworld** | A skeleton example plugin — the reference for people writing their own |
 | **ldap** | Authenticate FOG users against an LDAP or Active Directory server. Needs your distribution's `php-ldap` package. See [[1.6/management/web/ldap\|LDAP Authentication]] |
-| **location** | Point hosts at the storage node local to their site, for sites with more than one place to fetch an image from |
+| **location** | Point hosts at the storage node local to their site, for sites with more than one place to fetch an image from. FOG 1.8 and earlier. See [[#Location and OU are retired in FOG 1.9\|Location and OU are retired in FOG 1.9]] |
 | **ntfy** | Notifications via ntfy.sh or your own ntfy server |
 | **oidc** | Sign in to FOG with an OpenID Connect identity provider (Entra ID, Keycloak, Okta, ...). See [[oidc\|OpenID Connect Sign-in]] |
-| **ou** | Predefine Active Directory OUs and associate them with hosts. Directory Groups replaces it. See [[directory-groups\|Directory Groups]] |
+| **ou** | Predefine Active Directory OUs and associate them with hosts. Directory Groups replaces it. See [[directory-groups\|Directory Groups]]. FOG 1.8 and earlier. See [[#Location and OU are retired in FOG 1.9\|Location and OU are retired in FOG 1.9]] |
 | **pushbullet** | Pushbullet notifications |
 | **slack** | Slack notifications |
 | **subnetgroup** | Assign hosts to groups automatically based on their IP subnet |
@@ -293,6 +293,46 @@ deploy** on each hardware model that it makes. See
 
 One thing differs from Capone: Deploy by Hardware Model is for unregistered and
 pending machines only.
+
+### Location and OU are retired in FOG 1.9
+
+>[!info] Applies to FOG 1.9 and later
+
+FOG 1.9 does not have the Location plugin or the OU plugin. The upgrade converts
+their data, then removes them and their role permissions.
+
+If one of these plugins is turned off and you want to keep its data, turn it on
+before you upgrade. The plugin system (`FOG_PLUGINSYS_ENABLED`) must also be on.
+The upgrade converts the data one time.
+
+For locations, see
+[[management/web/location#Move from the Location plugin|Move from the Location plugin]].
+
+#### Move from the OU plugin
+
+The **Organizational Unit** field of the host replaces the OU plugin.
+
+>[!warning] Check `FOG_DIRECTORY_PLACEMENT_ENABLED` before you upgrade
+>The FOG Agent reads the **Organizational Unit** of the host. It never saw the OU
+>of the plugin. With this setting on, FOG can move a joined computer to the OU
+>that the plugin gave it.
+
+The upgrade writes the OU of each linked host into **Organizational Unit**. It
+replaces the value of the host, because the plugin won over it.
+
+- The upgrade does not convert an OU that has no name or no DN.
+- A host in a group that Directory Groups manages keeps its value. If the value
+  is empty, the host gets the OU of the plugin.
+- The upgrade does not change the domain, the credentials or **Join Domain after
+  image task**.
+
+After the upgrade, open the **Audit Log** and find the row **OU plugin**. It says
+which hosts kept their value and which values were replaced. Your rows stay in
+the `ou` and `ouAssoc` database tables.
+
+Full Host Registration does not ask for an OU. Set the OU on the host, or use
+[[directory-groups|Directory Groups]]. If you install Directory Groups later, see
+[[directory-groups#Moving from the ou plugin|Moving from the ou plugin]].
 
 >[!note] Access Control is gone
 >The Access Control plugin was replaced by native roles and permissions in

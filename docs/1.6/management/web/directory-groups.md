@@ -226,6 +226,13 @@ The **ou** plugin stays installed. Uninstall it when you are ready.
 >Uninstalling **ou** drops its database tables. Install Directory Groups
 >first so the migration can copy the data.
 
+>[!info] Applies to FOG 1.9 and later
+>FOG 1.9 removes the **ou** plugin and keeps its `ou` and `ouAssoc` tables. See
+>[[1.6/management/web/plugins#Move from the OU plugin|Move from the OU plugin]].
+>When you install Directory Groups, FOG imports the old OUs. It links a host only
+>if the **Organizational Unit** of the host is still that OU. A host with another
+>value, or an empty value, keeps it and stays unlinked.
+
 ## Permissions
 
 Directory Groups adds two permission areas. See [[roles|Roles & Permissions]].

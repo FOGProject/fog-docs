@@ -390,7 +390,7 @@ A restore of a storage node needs `*`.
   enroll again.
 - If the storage group of a master node has another master node now, the node
   comes back as a normal node. The restore notes say so.
-- If deleting the node cleared a Location's storage-node setting, FOG puts the
+- FOG 1.8 and earlier: if deleting the node cleared a Location's storage-node setting, FOG puts the
   link back when the copy includes the link, the Location is still in your
   scope, and the setting is still empty. The permission to restore the storage
   node covers this step. Older copies that lack the link can still restore the

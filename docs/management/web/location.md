@@ -4,7 +4,7 @@ aliases:
     - Location
     - Location Plugin
     - Move from Location to scopes
-description: The Location plugin is retired in FOG 1.8. Network scopes send each client to its own site by address. This page tells you what moved, what Location still does, and how to move from Location to scopes.
+description: The Location plugin is retired in FOG 1.8 and removed in FOG 1.9. Network scopes send each client to its own site. This page tells you what moved and how to move from Location.
 context_id: location-plugin
 tags:
     - 1_9-changes
@@ -19,7 +19,57 @@ tags:
 # Location Plugin
 
 >[!warning] Retired in FOG 1.8
->Network scopes now do the job of the Location plugin, by the client's address. The plugin still works in 1.8. A later release decides when to remove it.
+>Network scopes now do the job of the Location plugin, by the client's address. The plugin still works in 1.8. FOG 1.9 removes it. See [[#Move from the Location plugin]].
+
+This page describes FOG 1.8, except for the section below for FOG 1.9.
+
+## Move from the Location plugin
+
+>[!info] Applies to FOG 1.9 and later
+
+FOG 1.9 removes the Location plugin. A site on **Network → DHCP Scopes** replaces
+a location. The upgrade converts your locations one time.
+
+Before you upgrade, turn on the plugin and the plugin system
+(`FOG_PLUGINSYS_ENABLED`). The upgrade converts the data only when both are on.
+
+What the upgrade does:
+
+- It makes one [[management/web/network#Sites with no network|site with no network]] from each location.
+- It pins the hosts of the location to the site. It replaces a pin that a host
+  already has.
+- It gives the site the storage node of the location. With no storage node, it
+  gives the site the storage group.
+- It copies the boot files setting.
+- It removes the plugin, its role permissions and the setting
+  `FOG_SNAPIN_LOCATION_SEND_ENABLED`. Your rows stay in the `location` and
+  `locationAssoc` database tables.
+
+The upgrade does not convert a location whose node and group are both gone. Its
+hosts keep the site that they have.
+FOG manages at most 256 scopes. Past that number, the upgrade converts no more
+locations that have no hosts. The **DHCP Scopes** page then saves no scope until
+you delete some.
+
+A host in more than one location gets one site. It is the last linked location
+that gave a storage node.
+
+After the upgrade, open the **Audit Log** and find the row **Locations**. It
+says what was not converted and which pins were replaced.
+
+A site differs from a location:
+
+| Subject | A site in FOG 1.9 |
+|---|---|
+| Snapins | A host gets the snapin from the site node only if the node is in a storage group of the snapin. For the FOG Agent, the node must also serve HTTPS with a valid pin. If not, the master node of the group sends it. |
+| Deploy | FOG uses the site node only if it is enabled, online and in a storage group of the image. If not, FOG chooses a node as for a host with no site. |
+| Capture | The site node takes a capture only if it is the master of a storage group of the image. |
+| Boot files | The site node sends them only if its address is an IP address and the main server checked its files. If not, the main server sends them. |
+| HTTP or HTTPS | A site cannot choose the protocol. |
+| Storage node with no valid storage group | The location had no effect on a task. Its site has one. |
+| Storage group with no enabled node | The site has no node. Its hosts use no other site, even when their address is in one. |
+| Full Host Registration | It still asks for a location. It offers the sites with no network. FOG chooses a site with a network by address. |
+| Host CSV file | It has no `location` label. |
 
 ## Overview
 
@@ -27,7 +77,7 @@ The Location plugin sends a host to the storage node of its site. You put each h
 
 In FOG 1.8, a [[management/web/network#DHCP Scopes|network scope]] does the same job by address. A client whose address is in a scope uses the site storage nodes of that scope. You do not set anything on the host.
 
->[!info] Applies to FOG 1.9 and later
+>[!info] Location form
 >With fog-plugins v1.6.46 or later, the location form shows and requires
 >**Storage Group** only while no **Storage Node** is set. A storage node brings
 >its own storage group, and FOG saves that group.

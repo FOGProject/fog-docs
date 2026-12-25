@@ -13,6 +13,10 @@ tags:
 
 # Location Storage Group Does Not Follow the Storage Node
 
+>[!info] FOG 1.8 and earlier
+>FOG 1.9 removes the Location plugin. See
+>[[management/web/location#Move from the Location plugin|Move from the Location plugin]].
+
 ## Symptom
 
 In the Location form, you choose a **Storage Node**. The **Storage Group** does
