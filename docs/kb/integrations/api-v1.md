@@ -650,6 +650,34 @@ A successful task call returns an empty string (`""`).
 >`percent`. `pct` is a zero-padded string, for example `"0000000042"`.
 >The unversioned call keeps the empty string.
 
+#### Snapins in a task
+
+The `deploySnapins` key says which snapins the task runs. Send `true` or `-1`
+for every snapin of the host, or the ID of one snapin.
+
+| `taskTypeID` | Without `deploySnapins` | A value that is not usable |
+| --- | --- | --- |
+| 12 (All Snapins) | Every snapin, the same as `true` | `400`, `Invalid value for deploySnapins` |
+| 13 (Single Snapin) | `400`, `Invalid value for deploySnapins: it must name one snapin` | The same `400` |
+| Any other type | No snapins | `false` and `0` mean no snapins |
+
+For types 12 and 13, `false`, `0` and an ID that does not exist are not usable.
+The string `"true"` is not usable either. A `null` is the same as no value.
+
+For a Single Snapin task, name the one snapin by its ID:
+
+```json
+{"taskTypeID": 13, "deploySnapins": 7}
+```
+
+FOG does not refuse `true` or `-1` for type 13. They queue every snapin, not one.
+
+These rules apply to `/fog/host/<id>/task` and `/fog/group/<id>/task`.
+
+On `/fog/host/<id>/task`, if a snapin task asks for every snapin and the host
+has none, FOG refuses the call with `No snapins associated`. The snapins already
+queued for the host stay queued.
+
 #### Deploy an archived generation
 
 >[!info] Applies to FOG 1.9 and later
