@@ -811,8 +811,8 @@ Then click **Retry**.
   when it is created.
 - One host gets a normal (unicast) deploy task of the same image. The host's
   own assigned image does not change.
-- FOG leaves out a host that already has an active imaging task, and lists it
-  in the message. A custom task type with `type=up` or `type=down` counts as an
+- FOG leaves out a host that already has an active task, and lists it in the
+  message. A custom task type with `type=up` or `type=down` counts as an
   imaging task.
 - A host that completed its deploy is never in the list. This includes a host
   that failed or was canceled here and completed a deploy later. Every type of
