@@ -186,6 +186,10 @@ or smaller. An IPv6 network must be `/7` or smaller.
 `list` shows each share with its kind, name, folder, and who can use it. If a
 line ends with `(not active: run remove, then add)`, do that.
 
+`list` also shows folders that this server shares over NFS now, but that no file
+has a line for. An earlier removal can have been stopped, or somebody shared
+them by hand. To end them all, run `exportfs -ra`.
+
 `remove` ends the share and closes its open connections. The folder and its
 files stay. If a connection can still be open, the command says so. Then restart
 Samba.
