@@ -354,12 +354,31 @@ The deploy then adds one partition directly after the Windows partition:
 - **Disk check:** the deploy reserves 2048 MiB or more at the end of the disk
   while it runs. So a very small image can need a slightly larger disk.
 - **Source:** the deploy copies `\Windows\System32\Recovery\winre.wim` from the
-  image. A capture with the option on puts a warning in the task log when the
-  Windows volume does not have this file.
+  image. With the option on, a capture puts this file into the image. See
+  [[#winre.wim at capture|winre.wim at capture]].
 
->[!tip] If WinRE is in another place on the source computer
->Run `reagentc /disable` in Windows before the capture. Windows then moves
->`winre.wim` back to `\Windows\System32\Recovery`.
+#### winre.wim at capture
+
+Windows can keep `winre.wim` on the recovery partition and not on the Windows
+volume. With **Create a recovery partition** on, a capture then takes the file
+from a recovery partition of the same disk. You do not have to move the file
+first.
+
+- The script copies the file to `\Windows\System32\Recovery` on the source
+  computer. It removes the copy when the capture ends, also after a failure.
+- The file on the recovery partition does not change.
+- When the script makes the copy, `\Windows\System32\Recovery\ReAgent.xml` is
+  not in the image. The `ReAgent.xml` file on the source computer stays.
+
+In the cases below, the capture puts a warning in the task log and continues
+without the file. A deploy of that image then makes no recovery partition.
+
+| Warning | Cause |
+|---|---|
+| `This Windows volume has no winre.wim, so a deploy of this image makes no recovery partition.` | No recovery partition of the disk has a `winre.wim` that the script can read. A file on a locked BitLocker volume is an example. `X:\fogwinpe.log` gives the reason for each partition that the script could not read. The BitLocker check comes later and can stop the capture. See [[kb/troubleshooting/wim-capture-bitlocker\|WIM capture finds a BitLocker signature]]. |
+| The same warning, followed by `<N> recovery partitions of the disk have one, and FOG cannot tell which one is right.` | More than one recovery partition has the file. |
+| `The Windows volume has no room for a copy of winre.wim (<N> bytes) from the recovery partition, so a deploy of this image makes no recovery partition.` | The volume does not have room for the copy in addition to the [[#Capture\|free space that the capture needs]]. |
+| `winre.wim could not be copied from the recovery partition (<reason>), so a deploy of this image makes no recovery partition.` | The copy failed. The warning gives the reason. |
 
 After the deploy:
 
@@ -374,7 +393,7 @@ Windows works in each case:
 
 | Warning | What to do |
 |---|---|
-| `No recovery partition was made: the image has no winre.wim in \Windows\System32\Recovery. Windows is installed.` | Run `reagentc /disable` on the source computer and capture again. |
+| `No recovery partition was made: the image has no winre.wim in \Windows\System32\Recovery. Windows is installed.` | Capture the image again with **Create a recovery partition** on. If the capture puts a [[#winre.wim at capture\|warning]] in its task log, remove the cause and capture again. |
 | `No recovery partition was made: drive letter R: is in use in WinPE. Windows is installed.` | Remove the device that uses the letter `R:` and deploy again. |
 | `No recovery partition was made: winre.wim is too large for the reserved space. Windows is installed.` | Use an image with a smaller `winre.wim`. |
 | `No recovery partition was made: diskpart failed (exit <code>). Windows is installed.` | Deploy again. The cause shows on the screen of the computer during the deploy. |
