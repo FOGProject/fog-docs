@@ -410,26 +410,27 @@ again.
 FOG cannot convert the files of one engine into the files of the other engine.
 So it deletes the files of the image first, and then it changes the engine. You
 must capture the image again. You need the permissions `image.edit` and
-`image.delete`, and access to every host that uses the image.
+`image.delete`, and access to the image and to every host that uses it. The
+image must not be protected.
 
 >[!warning] You cannot undo this
 >The files do not go to Recently Deleted, so you cannot restore them. To keep them, copy the image folder to another place first.
 
 1. Open the image. On the **General** tab, click **Change engine**.
 2. Read the dialog. It lists each folder and each archived generation that FOG
-   deletes. A folder can be on a storage node that is not in a storage group of
-   the image, and the dialog says so beside that folder.
-3. Type the name of the image in **Type the name of the image**. The button
-   stays off until the name matches.
-4. Click **Delete files and change engine**.
+   deletes. FOG also deletes the data on an enabled storage node that is not in
+   a storage group of the image, when you may see that node. The dialog says so
+   beside that folder.
+3. Type the name of the image in **Type the name of the image**.
+4. Click **Delete files and change engine**. This button stays off until the
+   typed name matches.
 
 Without the permission `image.delete`, the dialog does not list the folders.
 When the data or the archived generations are the only reasons that stop the
 change, it also shows `You also need the permission to delete images.`
 
 **Progress.** The **General** tab then shows a card with the title
-**Imaging engine change:** and the two engines. The card replaces the warning
-for an image without data. It shows who started the change, the time of the last
+**Imaging engine change:** and the two engines. It shows who started the change, the time of the last
 change, and one of these steps:
 
 - **Waiting to start**
@@ -455,14 +456,14 @@ is stopped.
 **Cancel change** stops the change, and the image keeps its engine. You need the
 permission `image.edit`. FOG asks you to confirm in a browser dialog, where the
 **Cancel** button keeps the change running. When FOG deleted files already, you
-must capture the image again. While FOG deletes files, it can refuse the cancel.
-Try again later.
+must capture the image again. FOG refuses a cancel while it deletes files. Try
+again later.
 
 **Retry** appears when the change stopped, for example because a storage node did
 not answer. The card shows the reason. Correct it, click **Retry**, and confirm.
 FOG deletes the files that are still in the folders that you confirmed at the
-start, also files that came back. Retry needs the same permissions and host
-access as the start. It refuses when the data is now on a storage node that you
+start, also files that came back. Retry needs the same permissions and access
+as the start. It refuses when the data is now on a storage node that you
 cannot see.
 
 **What FOG does not delete:**
