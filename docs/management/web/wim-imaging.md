@@ -41,7 +41,7 @@ Do these steps once.
 
 1. Build the WinPE media with the steps in [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]].
 2. Upload the files as a WinPE media. Edit the media, check **Use for WIM imaging** and save it. The media must show **Ready**.
-3. Open the storage node. You can also use [[#Turn on for WIM imaging|Turn on for WIM imaging]] for the two HTTPS switches. Check **Serve images over HTTPS** and **Accept captures over HTTPS**. Make the FTP path equal the image path. Give the node an IP address and a TLS pin.
+3. Open the storage node. Give the node an IP address and a TLS pin. Make the FTP path equal the image path. Check **Serve images over HTTPS** and **Accept captures over HTTPS**. You can also turn on these two settings later with [[#Turn on for WIM imaging|Turn on for WIM imaging]], on the edit page of a WinPE media or a WIM image.
 4. Open **Images**, then **New Image**. Set **Imaging Engine** to **WIM (WinPE)**. Enter a name and a path, choose the **Operating System** and save. See [[1.6/management/web/images#Imaging Engine|Imaging Engine]].
 5. Register the host. If the host has more than one disk, set its **Host Primary Disk** to the serial or the WWN of the target disk. As an alternative, [[#Choose the target disk at the computer|choose the target disk at the computer]].
 
@@ -67,7 +67,7 @@ the reason.
 | Label | Meaning |
 |---|---|
 | **Ready** | The setting is correct. |
-| **Missing** | Something is not set. |
+| **Missing** | A setting is not set or is not correct. |
 | **Unknown** | FOG cannot tell. `Could not check` means that the check failed. |
 | **Information** | A note. |
 
@@ -75,8 +75,8 @@ A **Missing** or **Unknown** line can have an **Open the page** link to the page
 that fixes it. You see the link only if you can open that page.
 
 The first lines are about the FOG server. They include the https web address
-and the TLS pin of the server. The box also reflects the
-**Use for WIM imaging** setting of the WinPE media.
+and the TLS pin of the server. The **Use for WIM imaging** setting of a WinPE
+media can also change what the box shows.
 
 The other lines are about each storage node. A node with the
 **Takes captures** mark also has the checks for a capture:
@@ -108,7 +108,7 @@ boot. When the box loads, FOG does not contact a storage node.
 
 ### Turn on for WIM imaging
 
-The **Turn on for WIM imaging** button turns on the missing switches on the
+The **Turn on for WIM imaging** button turns on the missing settings on the
 storage nodes. It shows only when there is something to turn on.
 
 1. Click **Turn on for WIM imaging**. The dialog lists each storage node and each setting that will change.
@@ -122,7 +122,7 @@ The button changes only these settings:
 It turns nothing off. It does not change a path, a pin or a certificate. It
 does not check **Use for WIM imaging** on a WinPE media.
 
->[!warning] The switches apply to the whole storage node
+>[!warning] The settings apply to the whole storage node
 >They apply to every image, snapin and boot file on the node, not only to WIM images.
 
 If the settings change after the dialog made its list, FOG changes nothing. It
