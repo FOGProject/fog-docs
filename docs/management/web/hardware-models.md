@@ -250,7 +250,7 @@ The lab computers are ThinkPad T580 machines, and their asset tags start with
 | Position | Model | Source | Mode | Pattern |
 | --- | --- | --- | --- | --- |
 | 1 | T580 lab | Asset tag | Starts with | `LAB-` |
-| 2 | ThinkPad T580 | System product | Equals | `ThinkPad T580` |
+| 2 | ThinkPad T580 | System version | Equals | `ThinkPad T580` |
 
 Both rules name the manufacturer `LENOVO`. A lab computer matches both rules.
 It gets the model `T580 lab`, because that rule is first. Every other T580
@@ -265,9 +265,10 @@ get the general model.
 The upgrade numbers your rules once, in the order FOG used before, so that order
 is kept.
 
-One case changes. A machine that matched the rules of two models at the same
-level got no model. It now gets the model of the first of those rules, at its
-next inventory or at **Apply rules now**. Every other machine keeps its model.
+One case changes. Some machines got no model because rules of two models
+matched them equally well. Such a machine now gets the model of the first of
+those rules, at its next inventory or at **Apply rules now**. Every other machine
+keeps its model.
 
 >[!warning] Check the machines that matched two models
 >If the model that such a machine now gets holds [[#Images|images]], the machine
@@ -598,8 +599,9 @@ More rules apply:
   and `hardwaremodel.edit`. When it holds bundles, the user needs `bundle.edit`
   and `hardwaremodel.edit`. A site-limited admin cannot make these changes. FOG
   answers `403`. A model with no images and no bundles has no extra rule.
-- A new [[#Rule order|rule order]] is such a change too (FOG 1.9). It applies to
-  each model with a rule that moves above a rule of another model.
+- A new [[#Rule order|rule order]] is such a change too (FOG 1.9). FOG checks
+  these rights for each model with a rule that moves above a rule of another
+  model.
 - The **Hardware model** choice on the host **Inventory** tab saves through
   `host.edit`, like the other inventory fields.
 - A user with `host.view` sees the model name on the **Host devices** table and
