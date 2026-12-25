@@ -50,7 +50,7 @@ Select a model in the list to edit it. The edit page has three tabs:
 | Tab | What it does |
 | --- | --- |
 | General | Change the name and the description. Delete the model. |
-| Rules | Add and remove the rules of the model. |
+| Rules | Add, edit and remove the rules of the model. Apply the rules. |
 | Hosts | List the hosts that hold the model, and who set it. |
 
 The **Model set by** column on the **Hosts** tab shows **Rules** when a rule
@@ -121,6 +121,23 @@ To add a rule, select **Add rule**, which is below the rows on the right. FOG
 opens a form with the four fields. To remove rules, select one or more rows and
 select **Remove selected**, which is below the rows on the left. FOG asks you to
 confirm.
+
+To edit a rule:
+
+1. On the **Rules** tab, select one row.
+2. Select **Edit selected**, which is to the left of **Add rule**. The button is
+   on only when exactly one row is selected. FOG opens the **Edit rule** form,
+   filled from the row.
+3. Change the fields.
+4. Select **Update rule**.
+
+You need the `hardwaremodel.edit` permission to edit a rule. When the model
+holds images or bundles, you also need the right to change those. See
+[[#Permissions|Permissions]].
+
+A saved edit does not change the model of any host by itself. Hosts keep their
+model until the rules run again. To run them from this tab, see
+[[#Apply rules now|Apply rules now]].
 
 FOG refuses a rule that is not valid. The message names the problem.
 
@@ -221,8 +238,9 @@ see them. A model that you choose there is a manual choice, the same as on the
 when the host sends its inventory. If you leave the tags empty, FOG saves no
 inventory row for the host.
 
-A change to a rule changes no host. The host gets the new rule the next time it
-sends its inventory, or when you select **Apply rules now**.
+A change to a rule changes no host by itself. The host gets the new rule the
+next time it sends its inventory, or when you
+[[#Apply rules now|apply the rules]].
 
 ## Set the model of many hosts
 
@@ -267,13 +285,24 @@ give the model to the hosts that match.
 ## Apply rules now
 
 **Apply rules now** runs the rules over the hosts that are set to
-**Automatic**. It is on the model list and on **Hosts With No Model**. FOG asks
+**Automatic**. It is on the model list, on **Hosts With No Model** and on the
+**Rules** tab of a model. FOG asks you to confirm.
+
+The form that adds or edits a rule on the **Rules** tab also has the box
+**Apply the rules to existing hosts now**. The box is off each time the form
+opens. Check it, and FOG runs the rules after it saves the rule. FOG does not ask
 you to confirm.
 
-FOG skips every host that is set to **None** or to a model. It writes one audit
-entry for each host whose model changes.
+The button and the box both run all rules, not only the rules of this model or
+the one rule that you saved. You need both the `hardwaremodel.edit` and the
+`host.edit` permission to see them. If the rule is saved but the rules cannot
+run, the rule stays saved, and FOG says: "The rule is saved, but applying the
+rules failed. Hosts can keep an old model until the rules run again."
 
-When it finishes, FOG shows the counts in one message:
+FOG skips every host that is set to **None** or to a model, so a model that a
+person chose stays. It writes one audit entry for each host whose model changes.
+
+When the run finishes, FOG shows the counts in one message:
 
 | Count | Meaning |
 | --- | --- |
@@ -461,14 +490,15 @@ The page uses the `hardwaremodel` permission. Set it on a role. See
 | --- | --- |
 | `hardwaremodel.view` | See the models, the rules and the manufacturers |
 | `hardwaremodel.create` | Create models, rules, manufacturers and aliases |
-| `hardwaremodel.edit` | Change a model or a manufacturer, and use **Apply rules now** |
+| `hardwaremodel.edit` | Change a model, a rule or a manufacturer, and use **Apply rules now** |
 | `hardwaremodel.delete` | Delete models, rules, manufacturers and aliases |
 
 More rules apply:
 
 - No role has `hardwaremodel` after an upgrade. Only a role with full access
   has it until an administrator grants it.
-- **Apply rules now** needs `hardwaremodel.edit` and `host.edit`.
+- **Apply rules now**, and the box **Apply the rules to existing hosts now**,
+  need `hardwaremodel.edit` and `host.edit`.
 - A change to the **Firmware policy** of a model needs `firmware.approve` as
   well as `hardwaremodel.edit` (or `hardwaremodel.create` for a new model).
   Without it, the choice is read-only. Only a user who can approve firmware can
