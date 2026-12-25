@@ -180,8 +180,9 @@ about a Deploy task also applies to a custom deploy, with these points:
   next custom deploy counts.
 - **A running task holds the rejoin.** While a custom deploy or a custom
   capture runs, FOG holds the rejoin and the OU placement.
-- **A canceled custom deploy counts as the latest one.** If you cancel a custom deploy that is newer than
-  a finished Deploy task, the finished task no longer starts a rejoin.
+- **A canceled custom deploy counts as the latest one.** If you cancel a
+  custom deploy that is newer than a finished Deploy task, the finished task no
+  longer starts a rejoin.
 - **FOG must be able to read the task types.** If it cannot, it starts nothing
   and answers the agent with `directory_task_unknown`. It drops a **Ready**
   plan that it can no longer confirm, and plans it again at the next poll that
