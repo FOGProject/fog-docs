@@ -3,7 +3,7 @@ title: Share a Folder with SMB or NFS
 aliases:
     - Share a Folder with SMB or NFS
     - fog-share.sh
-description: Share one folder of a FOG server or storage node read-only with Windows and Linux computers, with the fog-share command
+description: Share one folder of a FOG server or storage node with Windows and Linux computers, read-only or writable for named SMB users, with the fog-share command
 context_id: fog-share
 tags:
     - 1_9-changes
@@ -18,9 +18,10 @@ tags:
 
 >[!info] Applies to FOG 1.9 and later
 
-`fog-share` shares one folder of a FOG server or storage node. The share
-is always read-only. Computers on the network can read the files, but they
-cannot change them.
+`fog-share` shares one folder of a FOG server or storage node. A share
+is read-only: computers on the network can read the files, but they cannot
+change them. Only an SMB share for named users can be writable, see
+[[#Add a writable SMB share]].
 
 There are two kinds of share:
 
@@ -119,6 +120,23 @@ FOG does not install Samba. Do these steps before you add an SMB share.
    A user of a Windows domain does not need this. A guest share needs no
    password.
 
+### Use a dedicated service account
+
+You can make one account that is used only for shares, instead of an account
+for a person. This works for read-only and writable shares. For example, for an
+account with the name `shareuser`:
+
+```sh
+useradd -M -s /usr/sbin/nologin shareuser
+smbpasswd -a shareuser
+```
+
+The account has no shell, no SSH access and no Linux password. It has only the
+Samba password that `smbpasswd` sets. It has no connection to the users of the
+FOG web interface.
+
+Then name the account in `--users`.
+
 ## Add an SMB share with users
 
 ```sh
@@ -133,6 +151,65 @@ FOG does not install Samba. Do these steps before you add an SMB share.
   share. Repeat it for more networks.
 
 A Windows computer opens the share as `\\<server>\drivers`.
+
+## Add a writable SMB share
+
+With `--writable`, the users and groups of `--users` can also write, change and
+delete files:
+
+```sh
+/opt/fog/bin/fog-share add smb wimfiles <folder> --users "shareuser" --writable
+```
+
+If you can, use a folder that is not on the file system of an image store, see
+[[#Notes after the add]].
+
+`root` sets this when it adds the share. No command changes the access of a
+share that exists. To change it, remove the share, then add it again.
+
+`--writable` works only with an SMB share that has `--users`. It is refused
+with `--guest`, with `nfs`, and without `--users`.
+
+>[!warning]
+>Never make a writable share of a snapin folder. A snapin folder that is set
+>only in the web interface, for one storage node, is not known to the command, so
+>it does not refuse that folder. A user could then change a snapin that FOG runs
+>on clients.
+
+### Who can write
+
+Each user writes with the rights that their own account has in the folder. The
+command does not change the owner or the mode of a folder. Do that yourself.
+
+### Notes after the add
+
+After a writable `add`, the command can show these notes:
+
+- **A named user cannot write in the folder.** The note starts with
+  `These users cannot write in <folder> now:`. Change the rights of the folder
+  yourself. A `@group` gets no such note, and neither does a name with no
+  account on this server.
+- **The folder is on the same file system as an image store.** When people fill
+  that disk, captures stop.
+- **The folder is inside an image store.** Storage Sync can copy what people
+  write there to other nodes.
+- **SELinux can block Samba.** See [[#Firewall and SELinux]].
+
+### Example: your own WIM file
+
+An administrator can capture a WIM file with DISM from their own WinPE, store it
+in a writable share, and then import it into FOG:
+
+1. Add a writable share, as shown above.
+2. Capture the file with DISM, and save it in the share under a name such as
+   `win11.wim`. Do not name it `image.wim` there.
+3. Copy the file to the folder of a WIM image, on the master storage node of the
+   image, and name the copy `image.wim`.
+4. Import the file. See
+   [[management/web/wim-imaging#Import an existing WIM file|Import an existing WIM file]].
+
+FOG's own WIM images have the name `image.wim`, so `on` refuses a shared folder
+with a file of that name. See [[#Turn a share off and on]].
 
 ## Add an SMB share for guests
 
@@ -184,7 +261,8 @@ or smaller. An IPv6 network must be `/7` or smaller.
 /opt/fog/bin/fog-share remove drivers
 ```
 
-`list` shows each share with its kind, name, folder, and who can use it. A share
+`list` shows each share with its kind, name, folder, access (`read-only` or
+`writable`), and who can use it. A share
 that is off is in the list too. A marked share shows `(web)`, see
 [[#Mark a share for the web page]].
 
@@ -223,6 +301,7 @@ the command says so. Then restart Samba.
 | `kind` | `smb` or `nfs` |
 | `path` | The folder |
 | `who` | Who can use the share: `users`, `guest` and `networks` |
+| `access` | `read-only` or `writable` |
 | `marked` | `true` for a share that is marked for the web page |
 | `state` | `on`, `not active`, `off` or `still shared` |
 | `rev` | The `rev` of a marked share. `null` for other shares |
@@ -237,10 +316,15 @@ the command says so. Then restart Samba.
 `off` ends the share and keeps its definition, so you do not have to type it
 again. The definition is a file in `/etc/fog/shares-off`.
 
-`on` shares the folder again with the stored values. It runs every check of
-`add` again. For example, it refuses a folder that is gone, that now holds a
-captured image, or that is now a link. If the state is `still shared` or
-`not active`, `on` ends the old share first. If that fails, `on` fails.
+`on` shares the folder again with the stored values, including the access, so a
+writable share is writable again. It runs every check of `add` again. For
+example, it refuses a folder that is gone, that now holds a captured image, or
+that is now a link. If the state is `still shared` or `not active`, `on` ends
+the old share first. If that fails, `on` fails.
+
+`on` also refuses a folder with a file that has the name of one of FOG's own
+image files, such as `image.wim` or `d1p1.img`. The message names the file. If a
+user put it there, rename it.
 
 After `on`, each NFS client must mount the share again.
 
@@ -283,8 +367,13 @@ The command does not change the firewall or SELinux.
 
 - For SMB, open TCP port `445`.
 - For NFS, open port `2049`. NFS version 3 also needs ports `111` and `20048`.
-- If SELinux blocks Samba, the command shows you this setting:
-  `setsebool -P samba_export_all_ro on`. It lets Samba read all files.
+- If SELinux can block Samba, `add` shows a note. For a read-only share, it
+  names this setting: `setsebool -P samba_export_all_ro on`. It lets Samba read
+  all files.
+- For a writable share, the note names `setsebool -P samba_export_all_rw on`. It
+  lets Samba write in all folders. For this folder only, you can give it the type
+  `samba_share_t` instead. Do not do that in the image store: FOG needs the type
+  that is there.
 
 ## Limits
 
@@ -294,7 +383,8 @@ The command does not change the firewall or SELinux.
 - A computer mounts an NFS share outside the image store with `vers=3`.
 - The storage account of FOG can replace a folder inside the image store with a
   link. The share then follows the link. The files there that `nobody`, or the
-  Samba user, can read are then shared.
+  Samba user, can read are then shared. In a writable share, the Samba user can
+  also change the files there that its account can change.
 - Do not share a folder with snapins. The command does not know a snapin folder
   that is set only in the web interface, for one storage node.
 - FOG does not install Samba, and it has no web page for shares.
