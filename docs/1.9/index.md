@@ -71,7 +71,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 ## Management
 
 - [[management/server/fog-share|Share a Folder with SMB or NFS]]: share a
-  folder of a server or storage node read-only, with the `fog-share` command
+  folder of a server or storage node, read-only or writable for named SMB
+  users, with the `fog-share` command
 - [[management/web/network#Sites with no network|Sites with no network]]: a site
   that no address chooses. Pin a host to it, or choose it at registration.
 - [[management/web/network#Pin a host to a site scope|Site scope on new hosts and in Mass edit]]
