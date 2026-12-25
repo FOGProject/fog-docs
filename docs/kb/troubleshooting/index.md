@@ -158,6 +158,7 @@ or github issues to report the problem and get help.
 - [[wim-node-ftp-path-not-image-path|WIM Capture Needs the FTP Path to Be the Image Path]] — FOG 1.9 and later
 - [[wim-node-needs-tls-pin|WIM Imaging Needs a TLS Pin for the Storage Node]] — FOG 1.9 and later
 - [[wim-deploy-no-verified-copy|WIM Deploy Needs a Verified Copy of the Image on the Storage Node]] — FOG 1.9 and later
+- [[remote-hardware-old-on-one-server|Hardware of a Host Is Old on One Server]] — FOG 1.9 and later
 - [[wim-node-needs-ip-address|WIM Imaging Needs an IP Address for the Storage Node]] — FOG 1.9 and later
 - [[wim-no-usable-storage-node|WIM Imaging Found No Usable Storage Node]] — FOG 1.9 and later
 - [[wim-capture-bitlocker|WIM Capture Finds a BitLocker Signature]] — FOG 1.9 and later
