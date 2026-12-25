@@ -335,7 +335,8 @@ you copied from that server. Do not approve a value that you did not compare.
 Use the **Web certificate SPKI (SHA-256)** from each server's Certificates
 page. Verify each value through a trusted channel before adding it. All
 servers must use the same HTTPS hostname, and each server must have a
-distinct Web certificate key. Each pin is 64 hexadecimal characters.
+distinct Web certificate key. Each pin is 64 lowercase hexadecimal
+characters.
 
 For an unattended Windows install, pass the comma-separated list through
 the MSI's optional **PROFILESPKIS** property. Run from an administrator
@@ -383,8 +384,6 @@ If the agent already has a single-server enrollment, first bind its current
 credential using the verified migration procedure below. Then add the other
 approvals. If the installed version lacks the **profiles** command, upgrade
 without **PROFILESPKIS** before migrating.
-
-The installer contract is tracked in [fog-agent PR #105](https://github.com/FOGProject/fog-agent/pull/105).
 
 ### First setup, with no enrollment yet
 
