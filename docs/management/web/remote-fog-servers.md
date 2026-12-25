@@ -144,7 +144,7 @@ administrator. After the fix, click **Test** again.
 
 >[!info] Applies to FOG 1.9 and later
 
-Open **FOG Configuration → Home** and look under **Paired FOG Servers**. The
+Open **FOG Configuration → Versions & Updates** and look under **Paired FOG Servers**. The
 overview uses the existing confirmed TLS pin and saved API token with
 `imagetransfer.pull`. It reads the peer's installed version and boot file
 information. When versions are comparable, it checks for updates using the
