@@ -20,8 +20,8 @@ tags:
 much more content is needed here
 
 >[!info] Applies to FOG 1.8.1 and later, and to `dev-branch` now
->**FOG Configuration** holds **Home** (the FOG servers and their versions),
->**Certificates**, **MAC Address List**, **FOG Settings** and **Database Backup
+>**FOG Configuration** holds **Versions & Updates** (the FOG servers and their
+>versions), **Certificates**, **MAC Address List**, **FOG Settings** and **Database Backup
 >& Restore**. In FOG 1.8.0 and earlier, it also held the pages in the table
 >below. The old links redirect to the new pages. Who can open each page did not
 >change.
@@ -65,9 +65,10 @@ another setting is off or empty. For example, the ping settings show only while
 >[!info] Applies to FOG 1.9 and later
 >The expanded version overview and the FOS channel selector are new in FOG 1.9.
 
-Open **FOG Configuration → Home** to see the installed FOG version and the
-installed FOS kernels and initrds. FOG shows each boot file's version and release
-tag when it can identify them. A file can be present even when its metadata is
+Open **FOG Configuration → Versions & Updates** to see the installed FOG version
+and the installed FOS kernels and initrds. This page was named **Home**. Its
+address did not change. FOG shows each boot file's version and release tag when
+it can identify them. A file can be present even when its metadata is
 unavailable.
 
 The table lists the available FOG server version in each channel.
@@ -95,11 +96,66 @@ after it expires checks GitHub again. The FOG channel versions and each FOS
 catalog selection are cached separately. Failed lookups are eligible for
 another attempt on the next request.
 
+### Update command
+
+Each row of **Available versions** has an **Update command** with a **Copy**
+button.
+
+| Channel | Update command |
+| --- | --- |
+| **Stable** | `./updatefog.sh --channel stable --fos-channel release -y` |
+| **Patches** | `./updatefog.sh --channel patches --fos-channel latest -y` |
+| **Beta** | `./updatefog.sh --channel beta --fos-channel latest -y` |
+
+Run the command as root, in the `bin` folder of the FOG source on this server.
+**Copy** only copies the text. The page does not run the command or start an
+update. After a copy, the page shows **Copied.** If the copy fails, it shows
+**Could not copy. Select and copy the value manually.**
+
+### Installed FOS boot files
+
+The table has one row for each FOS boot file, with its **File** and **Role**.
+Three more columns compare the file with the published FOS builds.
+
+| Column | What it shows |
+| --- | --- |
+| **Installed** | The version and the **Release tag** of the file on this server. |
+| **FOS Release** | The version and the release tag of the FOS Release build for the file. |
+| **Latest** | The version and the release tag of the Latest build for the file. |
+
+The **FOS Release** and **Latest** cells can show these messages instead:
+
+- **Not published**: the channel has no build for this file.
+- **Unavailable**: FOG could not get the information.
+- **Not a FOS release file**: the file has a custom name. The FOS file names are
+  `bzImage`, `bzImage32`, `arm_Image`, `init.xz`, `init_32.xz` and
+  `arm_init.cpio.gz`.
+
+**Update available** shows in the **FOS Release** or **Latest** cell when that
+build is newer than the installed file:
+
+- FOG compares two release tags of the same form directly. For example, it
+  compares two tags such as `1.8.1`, or two tags such as `20261219-124953`.
+- For two different forms, FOG compares the kernel or Buildroot version. If the
+  versions are the same, FOG compares the build dates.
+- If FOG does not know a version, a tag or a needed date, it shows no update.
+
+### Backup boot files
+
+An update can leave the old boot files beside the new ones, for example
+`bzImage.20260806-111046` or `init.xz.prev`. These backup copies are in a closed
+section named **Backup boot files**. Open it to see the **File**, **Role**,
+**Version** and **Release tag** of each copy.
+
+A copy that a boot setting or a host uses is not a backup. It stays in the main
+table. The version tab of a Storage Node also has the **Backup boot files**
+section.
+
 ### Automatic updates
 
 >[!info] Applies to FOG 1.9 and later
 
-Open **FOG Configuration → Home**. The **Automatic updates** box shows what
+Open **FOG Configuration → Versions & Updates**. The **Automatic updates** box shows what
 automatic updates are set to and what the last unattended run did. The page only
 shows this. It cannot start or change an update. To see the page, you need
 `settings.view`.
