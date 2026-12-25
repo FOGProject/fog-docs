@@ -122,6 +122,8 @@ opens a form with the four fields. To remove rules, select one or more rows and
 select **Remove selected**, which is below the rows on the left. FOG asks you to
 confirm.
 
+FOG refuses a rule that is not valid. The message names the problem.
+
 To edit a rule:
 
 1. On the **Rules** tab, select one row.
@@ -138,8 +140,6 @@ holds images or bundles, you also need the right to change those. See
 A saved edit does not change the model of any host by itself. Hosts keep their
 model until the rules run again. To run them from this tab, see
 [[#Apply rules now|Apply rules now]].
-
-FOG refuses a rule that is not valid. The message names the problem.
 
 ### How FOG compares
 
