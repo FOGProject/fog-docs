@@ -15,3 +15,4 @@ Articles related to managing FOG linux server services and its dependent service
 
 - [[install-fogsettings|The .fogsettings file]] — differs between FOG 1.5 and 1.6
 - [[supported-customizations|Supported customizations]] — what survives an install or update, and where to put things so they do (FOG 1.6 and later)
+- [[fog-share|Share a Folder with SMB or NFS]] — share a folder read-only with Windows and Linux computers (FOG 1.9 and later)
