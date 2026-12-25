@@ -326,8 +326,9 @@ compression until you capture it again.
 A WIM image has these limits:
 
 - A WIM image cannot use multicast.
-- The engine is fixed after you create the image. The edit page shows the
-  engine as text.
+- A save of the image cannot change the engine. The **General** tab shows the
+  engine as text. To change it, see
+  [[#Change the imaging engine|Change the imaging engine]].
 
 The image folder of a WIM image holds two files: `image.wim` and `image.json`.
 The `image.json` file records the sizes that the deploy needs. An image with an
@@ -335,6 +336,63 @@ The `image.json` file records the sizes that the deploy needs. An image with an
 not need `image.json`.
 
 An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
+
+#### Change the imaging engine
+
+You can switch an image between Partclone and WIM while it has no data. This
+means that no storage node that FOG uses holds data of the image. For example,
+you chose the wrong engine and did not capture yet. You need the permission
+`image.edit`.
+
+1. Open the image. On the **General** tab, click **Change engine** next to
+   **Imaging Engine**.
+2. Read the **Change imaging engine** dialog. FOG first checks the image and the
+   storage nodes, and changes nothing yet. If FOG cannot change the engine, the
+   dialog lists the reasons.
+3. Click **Change engine** in the dialog. The page loads again, and unsaved
+   changes on the page are lost.
+
+**The storage node check.** FOG asks each enabled storage node over SSH. Every
+one of them must answer. A node that FOG cannot check refuses the change. These
+are examples:
+
+- The node does not respond.
+- The sign-in to the node fails.
+- The `.mntcheck` file is missing. See
+  [[kb/troubleshooting/image-delete-waits-no-mntcheck|No .mntcheck on the Node]]
+  for what this file does.
+- FOG cannot read the folder.
+
+FOG does not find files at an older **Image Path** of the image.
+
+>[!warning] A disabled node is not checked
+>FOG does not contact a disabled node, and the dialog names it. Old files of the image can still be there. Delete them before you enable the node again. A disabled node that FOG still deploys from is checked.
+
+**What FOG resets.** The change does these things:
+
+- It resets the image manager, the compression, the WIM options, the sizes and
+  the architecture to their defaults.
+- It revokes the [[#Deploy Image by PIN|boot PINs]] of the image.
+- It ends the open transfers of the image to other FOG servers.
+
+The dialog also lists the schedules that cannot run with the new engine. The
+schedules stay, and FOG refuses them.
+
+**Until the image has data again.** The **General** tab shows a warning, and:
+
+- FOG refuses every deploy of the image. A capture is allowed.
+- Replication, pulls by storage nodes and pushes to other storage groups leave
+  the image out.
+- FOG refuses [[#Verify Image|Verify Image]]. The REST API answers 409.
+
+To give the image data, capture it. A WIM image can also get its data from an
+[[management/web/wim-imaging#Import an existing WIM file|imported WIM file]]. A
+[[remote-fog-servers|pull from another FOG server]] also counts.
+
+The audit log records the change as `image.engine.changed`. The REST API cannot
+change the engine: a `PUT` that names another engine gets a 400. The read-only
+image field `dataState` is `1` after a change and `0` when the image has data
+again.
 
 ### Remove dead UEFI boot entries
 
