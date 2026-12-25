@@ -70,6 +70,9 @@ driver store at `/images/drivers`.
 A new item has no storage group. In each group, the master node still copies
 the folder to the other nodes of that group.
 
+In FOG 1.9 and later, you can share a copied folder with Windows and Linux
+computers. See [[management/server/fog-share|Share a Folder with SMB or NFS]].
+
 FOG refuses a path when:
 
 - a folder name is `.` or `..`, starts with `.` or `-`, or has a character

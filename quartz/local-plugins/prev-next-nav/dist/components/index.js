@@ -52,7 +52,7 @@ const EXPLICIT_ORDER = {
   ],
   "kb/troubleshooting": ["database-schema-update", "primary-mac-address-issues"],
   "management/fos": ["using-fog-boot-menu"],
-  "management/server": ["install-fogsettings", "supported-customizations"],
+  "management/server": ["install-fogsettings", "supported-customizations", "fog-share"],
   "management/web": [
     "users",
     "roles",

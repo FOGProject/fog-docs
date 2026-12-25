@@ -77,6 +77,7 @@ page itself: [[oidc|OpenID Connect Sign-in]], [[local-login|The Local Login Page
 [[api-openapi-reference|OpenAPI Reference]],
 [[certificates|The Certificates Page]],
 [[supported-customizations|Supported customizations]],
+[[fog-share|Share a Folder with SMB or NFS]],
 [[group-shared-state|Group Shared State]],
 [[remote-fog-servers|Remote FOG Servers]],
 [[image-transfer-between-fog-servers|Image Transfer Between FOG Servers]],
