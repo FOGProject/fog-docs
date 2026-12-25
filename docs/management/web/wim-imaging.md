@@ -388,9 +388,12 @@ v1.6.51 or later.
 
 ## Change the imaging engine of an image
 
-An image that has no data can change from **Partclone** to **WIM (WinPE)**, or
-back. Use the **Change engine** button on the **General** tab of the image. FOG
-resets the settings of the old engine, the WIM options included.
+An image can change from **Partclone** to **WIM (WinPE)**, or back. Use the
+**Change engine** button on the **General** tab of the image. FOG resets the
+settings of the old engine, the WIM options included. For an image that has
+data, FOG first
+[[1.6/management/web/images#Change the engine of an image that has data|deletes its files]].
+You cannot undo this.
 
 FOG first checks every enabled storage node. It does not check a disabled node
 that it does not deploy from. Delete the old files on such a node before you
