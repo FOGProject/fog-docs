@@ -805,6 +805,9 @@ The FOG server needs an https web address with a TLS pin.
 If one setting is missing, the boot menu shows the matching message and the
 host does not start. See [[wim-imaging#Fix a refused task|Fix a refused task]].
 
+To see what is missing before a task, and to turn on the two HTTPS settings,
+see [[management/web/wim-imaging#Check that WIM imaging is ready|Check that WIM imaging is ready]].
+
 ## Pull images over HTTPS (1.6)
 
 >[!note] FOG 1.7.0 and later

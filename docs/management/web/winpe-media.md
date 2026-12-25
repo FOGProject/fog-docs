@@ -225,7 +225,9 @@ hand in FOG 1.8 keeps its entry, and FOG does not add a second one.
 >[[wim-imaging|WIM Imaging Through WinPE]].
 
 The create and edit forms have a **Use for WIM imaging** checkbox. A WIM
-deploy or capture task boots a media that has this box checked.
+deploy or capture task boots a media that has this box checked. The edit page
+of a media also shows whether the server and the storage nodes are ready. See
+[[management/web/wim-imaging#Check that WIM imaging is ready|Check that WIM imaging is ready]].
 
 - Check the box only on a media that holds the WinPE PowerShell components.
   FOG's WIM script runs in PowerShell inside WinPE.

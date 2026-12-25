@@ -41,9 +41,121 @@ Do these steps once.
 
 1. Build the WinPE media with the steps in [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]].
 2. Upload the files as a WinPE media. Edit the media, check **Use for WIM imaging** and save it. The media must show **Ready**.
-3. Open the storage node. Check **Serve images over HTTPS** and **Accept captures over HTTPS**. Make the FTP path equal the image path. Give the node an IP address and a TLS pin.
+3. Open the storage node. Give the node an IP address and a TLS pin. Make the FTP path equal the image path. Check **Serve images over HTTPS** and **Accept captures over HTTPS**. You can also turn on these two settings later with [[#Turn on for WIM imaging|Turn on for WIM imaging]], on the edit page of a WinPE media or a WIM image.
 4. Open **Images**, then **New Image**. Set **Imaging Engine** to **WIM (WinPE)**. Enter a name and a path, choose the **Operating System** and save. See [[1.6/management/web/images#Imaging Engine|Imaging Engine]].
 5. Register the host. If the host has more than one disk, set its **Host Primary Disk** to the serial or the WWN of the target disk. As an alternative, [[#Choose the target disk at the computer|choose the target disk at the computer]].
+
+## Check that WIM imaging is ready
+
+The **WIM imaging readiness** box shows what is missing before a task needs it.
+The box is on two pages:
+
+| Page | Where the box is | Storage nodes in the box |
+|---|---|---|
+| **WinPE Boot Media**, edit page of a media | Below the media form | Every enabled storage node |
+| **Images**, edit page of a WIM image | The **WIM imaging readiness** tab | The enabled nodes of the storage groups of the image |
+
+For an edition image, the tab shows the nodes of the
+[[#Several images from one WIM file|image that holds the file]], for a deploy
+only. You see this tab only if you can see that image.
+
+### What each line means
+
+Each line has one of these labels. A line that is not **Ready** can also give
+the reason.
+
+| Label | Meaning |
+|---|---|
+| **Ready** | The setting is correct. |
+| **Missing** | A setting is not set or is not correct. |
+| **Unknown** | FOG cannot tell. `Could not check` means that the check failed. |
+| **Information** | A note. |
+
+A **Missing** or **Unknown** line can have an **Open the page** link to the page
+that fixes it. You see the link only if you can open that page.
+
+The first lines are about the FOG server. They include the https web address
+and the TLS pin of the server. The **Use for WIM imaging** setting of a WinPE
+media can also change what the box shows.
+
+The other lines are about each storage node. A node with the
+**Takes captures** mark also has the checks for a capture:
+
+| Check | Nodes |
+|---|---|
+| **Serve images over HTTPS** is on. | All |
+| The node has a TLS pin. | All |
+| The node has an IP address. | All |
+| **Accept captures over HTTPS** is on. | **Takes captures** |
+| The FTP path of the node is its image path. | **Takes captures** |
+
+If a node has no IP address or no TLS pin, the box says what to set first.
+The button does not change such a node. If the node is the FOG server, set up
+HTTPS for the server first.
+
+The box can also show these lines for **Storage nodes**:
+
+- `There is no enabled storage node.`
+- `There is no enabled storage node for this image.`
+- `No enabled storage node takes captures.` An edition image does not show this line.
+
+`Other storage nodes are not shown` means that your account cannot see every
+node.
+
+The box cannot see everything. A deploy can still be refused because the node
+has no verified copy of the image. A plugin can also choose another node at
+boot. When the box loads, FOG does not contact a storage node.
+
+### Turn on for WIM imaging
+
+The **Turn on for WIM imaging** button turns on the missing settings on the
+storage nodes. It shows only when there is something to turn on.
+
+1. Click **Turn on for WIM imaging**. The dialog lists each storage node and each setting that will change.
+2. Click **Turn on** to make the changes, or **Cancel**.
+
+The button changes only these settings:
+
+- It turns on **Serve images over HTTPS** on a node with a TLS pin.
+- It turns on **Accept captures over HTTPS** only on a node that takes captures.
+
+It turns nothing off. It does not change a path, a pin or a certificate. It
+does not check **Use for WIM imaging** on a WinPE media.
+
+>[!warning] The settings apply to the whole storage node
+>They apply to every image, snapin and boot file on the node, not only to WIM images.
+
+If the settings change after the dialog made its list, FOG changes nothing. It
+shows `The settings changed after the list was made. Nothing was changed. Check
+the new list.`
+
+FOG saves one node at a time and writes one audit entry for each node
+(`storagenode.wim.turnedon`). A node that fails does not stop the others. The
+message names the nodes that changed and the nodes that did not.
+
+### Permissions for the box and the button
+
+| To do this | You need |
+|---|---|
+| See the box on a WinPE media | `winpe.view` |
+| See the box on an image | `image.view` |
+| See the lines of storage nodes | `storagenode.view`. The box shows only the nodes that your storage node list shows. |
+| Use the button on a WinPE media | `winpe.edit` and `storagenode.edit` |
+| Use the button on an image | `image.edit` and `storagenode.edit` |
+
+The button changes only the nodes that you can edit.
+
+### The warning on a new WIM task
+
+FOG still creates a WIM task when the server or its nodes are not ready. The
+message that confirms the new task then adds a warning. This applies to a task
+for one host, for several hosts, and for a group.
+
+If you have `image.view` and can see the image, the warning has a link to the
+box. That message stays until you close it. The warning names no storage node.
+
+The host boots later. So the warning checks the site nodes of every network,
+and it can warn about a site that the host does not use.
 
 ## Capture
 
@@ -145,7 +257,7 @@ the file. The new image starts with the same operating system and WIM settings
 as that image.
 
 The edit page of an edition image has fewer tabs: **General**, **WIM File**,
-**Associations** (only **Hosts**) and **Information**. You can change its
+**WIM imaging readiness**, **Associations** (only **Hosts**) and **Information**. You can change its
 **Image Name**, **Image Description**, **Image Protected** and
 **Image Enabled**. The **General** tab shows `Uses the WIM file of image %s.`
 
