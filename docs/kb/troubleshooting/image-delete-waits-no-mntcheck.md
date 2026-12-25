@@ -48,7 +48,7 @@ it finds, with or without `.mntcheck`.
 
   A node where FOG already deleted the files can also wait for its
   `.mntcheck` file.
-- As an alternative, cancel the entry in the file delete queue.
+- As an alternative, cancel the entry under **Tasks**, **Queued Path Deletions**.
 
 >[!warning]
 >Do not create `.mntcheck` while the image disk is not mounted. FOG then reads
