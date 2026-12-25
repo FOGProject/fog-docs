@@ -58,6 +58,25 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 | Apply the source export (FOG 1.9 and later) | `remoteserver.edit`, and create and edit on hosts and groups |
 | Save a scheduled Apply (FOG 1.9 and later) | The same as Apply the source export |
 | Bind or release a host (FOG 1.9 and later) | `remoteserver.edit` and `host.edit`, for a host in your sites |
+| See [[#The bound state on the host\|Bound to Remote FOG host]] on a host (FOG 1.9 and later) | `remoteserver.view` |
+
+### Permissions on the source token
+
+The user of the token needs these permissions on the source:
+
+| Action | Permission on the source |
+|---|---|
+| **Show source groups** | `group.view` |
+| **Pull group** | `group.view` and `host.view` |
+| **Apply source export**, **Scheduled Apply** and **Compare hosts** (FOG 1.9 and later) | `group.view` and `host.view` |
+
+When the source refuses the token for one of these reads, the message names the
+permission. For example, **Apply source export** and **Compare hosts** show:
+
+`The source server refused the token (HTTP 403). On the source server, the token's user needs group.view, host.view.`
+
+**Show source groups** names `group.view`. **Pull group** names the permission
+of the read that failed, `group.view` or `host.view`. The number is 401 or 403.
 
 ## Add a server
 
@@ -127,7 +146,7 @@ green tick, a yellow warning or a red cross. The checks are in two groups.
 |---|---|---|
 | On the source server | The source answers with the confirmed pin. | Check that the source is on. If its certificate changed, confirm the new pin. |
 | On the source server | The source accepts the token and offers images ready to pull. | Give the token's user `imagetransfer.pull`. Tick **Allow remote pull** on each image to share. |
-| On the source server | The token can read `group.view` and `host.view`. | Give the token's user both. Only **Pull group** needs them. A source on an older FOG release cannot be checked for this: update the source. |
+| On the source server | The token can read `group.view` and `host.view`. | Give the token's user both. **Show source groups** needs `group.view`. **Pull group**, **Apply source export**, **Scheduled Apply** and **Compare hosts** need both. A source on an older FOG release cannot be checked for this: update the source. |
 | On the source server | The token sees one or more groups on the source. A yellow warning means it sees none, so **Pull group** has nothing to offer. | If the source uses sites, put the token's user in a site that holds the groups to pull. A user in no site sees no groups. The link opens the source's user list. In releases after FOG 1.8.1.30. |
 | On this server | The master node of the storage group is on this machine. It shows the free space. | Pick a storage group whose master node is this server. |
 | On this server | Image replication is on. | Turn on `SYNCREPLICATORGLOBALENABLED` and `SYNCREPLICATORIMAGESENABLED` in **FOG Settings**. In FOG 1.9 and later, click **Fix**. |
@@ -613,7 +632,7 @@ FOG applies nothing when you do not have the permission for one of the records.
 | Line in the report | Meaning | What to do |
 |---|---|---|
 | **Created** and **Updated** | The number of new and changed records. | Nothing. |
-| **Conflict** | FOG did not apply this value. The last part names the field. | See the next table. |
+| **Conflict** | FOG did not apply this value. The part in parentheses names the field. | See the next table. |
 | **Pending membership** | The host or the group is not on this server yet, or one of them does not belong to the source. | Apply again after the missing record is here. A membership with a record of a third server stays pending. |
 | **No longer in the export of this server** | The source deleted the record, or its token can no longer see it. FOG keeps your copy. | Delete it here if you do not need it. |
 
@@ -627,6 +646,15 @@ FOG applies nothing when you do not have the permission for one of the records.
 
 FOG never overwrites a host or a group that you made on this server, unless you
 bind the host. When a value changed on both servers, your value stays.
+
+A conflict of a host can also name the local host that has a MAC address of the
+source host:
+
+`Conflict: host 3 existing (mac). Local host 11 existing has the same MAC address.`
+
+This can happen for a `name`, `mac`, `primary` or `binding` conflict. FOG names
+the local host only when you have `host.view` and the host is in your sites. If
+not, or if FOG finds no such host, the line has no local host part.
 
 ### Apply on a schedule
 
@@ -690,9 +718,11 @@ be approved on both.
 1. On the report of **Apply source export**, click
    **Compare hosts · Source host ID** for the host. FOG opens
    **Existing host binding** on the server card and fills **Source host ID**.
-   You can also open the section and type the ID of the host on the source.
-2. Type the **Local host ID**. It is the number after `id=` in the address of the
-   host's page on this server.
+   When the conflict line names a local host, the button also shows
+   **Local host ID**, and FOG fills that field too. You can also open the section
+   and type the ID of the host on the source.
+2. Check the **Local host ID**. When the field is empty, type the ID. It is the
+   number after `id=` in the address of the host's page on this server.
 3. Click **Compare hosts**. FOG reads the export of the source again, so this can
    take a while.
 4. Check the **Source host** and the **Local host** side by side: **Name**,
@@ -702,6 +732,11 @@ be approved on both.
    **The system UUID or serial number differs. I confirm these records are for the same host.**
    only when the two records are the same computer.
 6. Click **Bind existing host**. FOG shows **Host bound.**
+
+When the two hosts are bound to each other already, FOG shows no
+**Bind existing host** button. The message is
+**These hosts are bound to each other already.** The comparison shows
+**These hosts are bound to each other already. To undo it, click Release host binding.**
 
 Bind one host at a time. The comparison is valid for 10 minutes. If you change
 an ID or a host changes, compare again.
@@ -739,6 +774,23 @@ If you deleted the server from the page, use
 The host and its relationships stay. Its **Export origin** is **This server**
 again. The source cannot change it until you bind it again.
 
+### The bound state on the host
+
+The **General** tab of a bound host has the read-only line
+**Bound to Remote FOG host**. This also applies to a host that Apply made. The
+line shows the ID of the host on the source and the name of the server:
+**Source host ID 3 on Main server**. If you deleted the server from the page, it
+shows **Source host ID 3 on a server whose pairing was deleted**.
+
+You need `remoteserver.view` to see the line. The line has no control. Release
+the host on the **Remote FOG Servers** page.
+
+### Audit of bind and release
+
+A bind writes the audit type `remote.host.bind`. A release writes
+`remote.host.release`. The subject of each entry is the local host. The entry
+also records the source server and the source host.
+
 ### A bound host was deleted and registered again
 
 1. Approve the new host if it is pending.
@@ -760,6 +812,7 @@ again. The source cannot change it until you bind it again.
 | **A source MAC address belongs to another host.** | A different local host has a MAC address of the source host. Find it and correct the MAC addresses. The message names the host when you can see it. |
 | **A MAC address appears more than once for the selected host.** | Remove the duplicate on the source or on this server. |
 | **The selected source host has an invalid MAC record.** | Correct the MAC addresses of the host on the source. |
+| **These hosts are bound to each other already.** with a second message after it | The pair is bound, but **Compare hosts** now refuses the two records, for example because their MAC addresses changed. Read the second message in this table. To undo the binding, [[#Release a host\|release the host]]. |
 | **One of the selected hosts already has another binding.** | Release the local host first, or choose the correct source host ID. |
 | **A matching MAC address already has another binding.** | Release the host that has that binding. |
 | **Compare the hosts again before binding.** | Click **Compare hosts** again. |
