@@ -112,6 +112,7 @@ msiexec /i fog-agent-1.2.3-x64.msi /qn SERVER=https://fog.example.org/fog CA=C:\
 | `SERVER` | Base URL of the FOG server, the web UI's address plus `/fog` |
 | `CA` | Path to the PEM bundle to trust: the FOG CA (`management/other/ca.cert.pem` on the server) or the public CA the web UI uses |
 | `TOKEN` | An enrollment token. Optional. Without one the host waits on **Pending Agents** until someone approves it |
+| `PROFILESPKIS` | Optional comma-separated list of verified Web certificate SPKIs for [credential profiles](#provision-credential-profiles-during-installation) |
 | `WEBADDRESS`, `WEBROOT` | The legacy client's property names, honored when `SERVER` is absent. `SERVER` becomes `https://WEBADDRESS` + `WEBROOT`, so deployment scripts written for the old client keep working |
 
 The installer, in order:
@@ -328,6 +329,62 @@ fog-agent profiles probe
 
 It prints the SPKI of the server that answers now. Compare it with the value
 you copied from that server. Do not approve a value that you did not compare.
+
+### Provision credential profiles during installation
+
+Use the **Web certificate SPKI (SHA-256)** from each server's Certificates
+page. Verify each value through a trusted channel before adding it. All
+servers must use the same HTTPS hostname, and each server must have a
+distinct Web certificate key. Each pin is 64 hexadecimal characters.
+
+For an unattended Windows install, pass the comma-separated list through
+the MSI's optional **PROFILESPKIS** property. Run from an administrator
+prompt or use your managed deployment tool. The example uses synthetic pins.
+
+~~~powershell
+$pins = (('a' * 64), ('b' * 64)) -join ','
+msiexec /i C:\Packages\fog-agent-1.2.3-x64.msi /qn SERVER=https://fog.example.org/fog "PROFILESPKIS=$pins" /l*v C:\fog-agent-install.log
+~~~
+
+Supply **CA** or **CAFINGERPRINT** when the HTTPS certificates need a
+configured trust anchor. The agent still checks the certificate chain and
+hostname. Setup checks the entire list before saving approvals and reports
+the resulting set. Duplicate values are accepted once. Leave **TOKEN**
+empty. Each server applies its own enrollment policy. If the machine was
+already waiting for approval, it submits a new request with a profile key
+and clears the token from the earlier request.
+
+On Linux or macOS, stop the agent's service unit before running setup.
+Set the shell variable **pins** to the verified comma-separated list. Use
+**--ca** or **--ca-fingerprint** if the HTTPS trust setup requires it. See
+[macOS](#macos) for platform support.
+
+~~~bash
+sudo fog-agent setup --server https://fog.example.org/fog --profile-spkis "$pins"
+~~~
+
+### Add approvals after installation
+
+A newer MSI can add approvals during an upgrade with **PROFILESPKIS**.
+Omitting the property preserves existing approvals and credentials.
+Repairs and repeat installations of the same MSI cannot add approvals.
+[Windows Installer discards command-line properties in its repair mode](https://learn.microsoft.com/en-us/windows/win32/msi/command-line-options).
+On an installed Windows agent, use an elevated PowerShell prompt with
+the verified additional pins in **$pins**.
+
+~~~powershell
+Stop-Service fog-agent
+& "$env:ProgramFiles\FOG\fog-agent.exe" setup --profile-spkis $pins
+if ($LASTEXITCODE -ne 0) { throw 'FOG Agent setup failed.' }
+Start-Service fog-agent
+~~~
+
+If the agent already has a single-server enrollment, first bind its current
+credential using the verified migration procedure below. Then add the other
+approvals. If the installed version lacks the **profiles** command, upgrade
+without **PROFILESPKIS** before migrating.
+
+The installer contract is tracked in [fog-agent PR #105](https://github.com/FOGProject/fog-agent/pull/105).
 
 ### First setup, with no enrollment yet
 
