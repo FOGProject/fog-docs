@@ -287,6 +287,8 @@ group, so replication carries it to the other nodes of the group.
 FOG refuses a pick when:
 
 - an image of that name exists already;
+- an image in Recently Deleted has its files in the local path. See
+  [[kb/troubleshooting/capture-refused-deleted-image-folder|Capture Refused — An Image in Recently Deleted]];
 - the local path is not one new folder name, or is a reserved name such as `dev`,
   `postdownloadscripts`, `postinitscripts`, `.fog-pull` or `.chunks`;
 - this server has no operating system, image type or partition type of the name
@@ -388,6 +390,10 @@ remote pull writes the files of the image. The message says
 `Waiting: a capture, a WIM import or a remote pull is writing the files of this image`.
 A WIM import that you start during a pull is refused with
 `A capture, a WIM import or a remote pull is changing the files of the image <name>. Try again.`
+
+A pull also waits when the folder of the image has the files of another image,
+one in Recently Deleted or one that is not deleted. See
+[[kb/troubleshooting/capture-refused-deleted-image-folder|Capture Refused — An Image in Recently Deleted]].
 
 The pull needs free space on the storage root for the changed files plus
 256 MiB. With less space, the image fails and the message names the space needed

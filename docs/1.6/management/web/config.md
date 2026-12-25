@@ -440,13 +440,16 @@ when FOG removes the files. See the next section.
   **FOGFileDeleter** removes the files on its next cycle.
 - If a live image names the same folder, **FOGFileDeleter** does not remove
   it. This happens when you make a new image with the same path while the old
-  one is in Recently Deleted. The service log names that image.
+  one is in Recently Deleted. The service log names that image. FOG refuses a
+  capture of the new image. See
+  [[kb/troubleshooting/capture-refused-deleted-image-folder|Capture Refused — An Image in Recently Deleted]].
 - If two deleted images use the same folder, the folder stays until you delete
   both permanently. The same is true for two snapins with the same file. The
   service log names the item that still needs it.
-- If FOG cannot read a saved copy, it removes no files of that type, because the
-  damaged copy can name them. The service log names the copy. Delete it
-  permanently to continue.
+- A damaged copy of an image or a snapin normally blocks only its own folder or
+  file. If FOG does not know where its files are, it removes no files of that
+  type, because the damaged copy can name them. The service log names the copy.
+  Delete it permanently to continue.
 - The image archive keeps the archived generations of an image that is in
   Recently Deleted. A restore brings them back.
 - The delete cancels the tasks and boot PINs of an image, and the tasks and
