@@ -39,6 +39,9 @@ passwords without end. During the wait, the right password is refused too.
 
 The message is the same for a username that does not exist.
 
+For the sign-in page and the API, `kim`, `KIM` and `kim@example.com` are one username.
+They share one count.
+
 ## Fix
 
 Do one of these:
