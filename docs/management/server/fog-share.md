@@ -3,7 +3,7 @@ title: Share a Folder with SMB or NFS
 aliases:
     - Share a Folder with SMB or NFS
     - fog-share.sh
-description: Share one folder of a FOG server or storage node read-only with Windows and Linux computers, with bin/fog-share.sh
+description: Share one folder of a FOG server or storage node read-only with Windows and Linux computers, with the fog-share command
 context_id: fog-share
 tags:
     - 1_9-changes
@@ -18,7 +18,7 @@ tags:
 
 >[!info] Applies to FOG 1.9 and later
 
-`bin/fog-share.sh` shares one folder of a FOG server or storage node. The share
+`fog-share` shares one folder of a FOG server or storage node. The share
 is always read-only. Computers on the network can read the files, but they
 cannot change them.
 
@@ -28,8 +28,10 @@ There are two kinds of share:
   software provides SMB on Linux.
 - **NFS** is the usual file sharing between Linux computers.
 
-Run the command as `root`, from the `bin` folder of your FOG source folder. It
-works only on a computer where FOG is installed. It has no web page.
+Run the command as `root`. The installed command is `/opt/fog/bin/fog-share`.
+The installer copies it there on a master server and on a storage node, from
+`bin/fog-share.sh` in the FOG source. It works only on a computer where FOG is
+installed. It has no web page.
 
 ## What FOG refuses to share
 
@@ -69,11 +71,10 @@ drivers. You want each site to read them from its own server.
 4. On each server, run:
 
    ```sh
-   cd /root/fogproject/bin
-   ./fog-share.sh add smb tools /images/tools --guest --network 10.0.5.0/24
+   /opt/fog/bin/fog-share add smb tools /images/tools --guest --network 10.0.5.0/24
    ```
 
-   Use the path of your FOG source folder, and the network of that site.
+   Use the network of that site.
 
 The command runs on each server by itself. It changes only the server where you
 run it. Storage Sync copies the files, not the shares.
@@ -121,7 +122,7 @@ FOG does not install Samba. Do these steps before you add an SMB share.
 ## Add an SMB share with users
 
 ```sh
-./fog-share.sh add smb drivers /images/drivers --users "alice,@helpdesk"
+/opt/fog/bin/fog-share add smb drivers /images/drivers --users "alice,@helpdesk"
 ```
 
 - `drivers` is the name of the share. `/images/drivers` is the folder.
@@ -136,7 +137,7 @@ A Windows computer opens the share as `\\<server>\drivers`.
 ## Add an SMB share for guests
 
 ```sh
-./fog-share.sh add smb tools /images/tools --guest
+/opt/fog/bin/fog-share add smb tools /images/tools --guest
 ```
 
 Everybody can open the share, without a password. Guests read as the account
@@ -149,7 +150,7 @@ If Samba refuses unknown users, the command tells you to set
 ## Add an NFS share
 
 ```sh
-./fog-share.sh add nfs drivers-nfs /images/drivers --network 10.0.5.0/24
+/opt/fog/bin/fog-share add nfs drivers-nfs /images/drivers --network 10.0.5.0/24
 ```
 
 NFS has no sign-in, so `--network` is required. All NFS computers read as the
@@ -179,20 +180,101 @@ or smaller. An IPv6 network must be `/7` or smaller.
 ## List and remove shares
 
 ```sh
-./fog-share.sh list
-./fog-share.sh remove drivers
+/opt/fog/bin/fog-share list
+/opt/fog/bin/fog-share remove drivers
 ```
 
-`list` shows each share with its kind, name, folder, and who can use it. If a
-line ends with `(not active: run remove, then add)`, do that.
+`list` shows each share with its kind, name, folder, and who can use it. A share
+that is off is in the list too. A marked share shows `(web)`, see
+[[#Mark a share for the web page]].
+
+Each share is in one of these states:
+
+| State | A line of `list` ends with | Meaning and what to do |
+|---|---|---|
+| `on` | no state text | The share is active. |
+| `not active` | `(not active: run off, then on)` | The share is in its file, but it is not shared. Run `off`, then `on`. |
+| `off` | `(off)` | `off` ended the share and kept its definition. |
+| `still shared` | `(still shared: run off again)` | The end of the share is not confirmed, so computers can still read the folder. Run `off` again. |
+
+`list` cannot use a definition that is damaged, or that an account other than
+`root` can change. It then shows a warning, still shows the other shares, and
+exits with status 1.
 
 `list` also shows folders that this server shares over NFS now, but that no file
 has a line for. An earlier removal can have been stopped, or somebody shared
 them by hand. To end them all, run `exportfs -ra`.
 
-`remove` ends the share and closes its open connections. The folder and its
-files stay. If a connection can still be open, the command says so. Then restart
-Samba.
+`remove` ends the share and closes its open connections. It also removes a share
+that is off. The folder and its files stay. If a connection can still be open,
+the command says so. Then restart Samba.
+
+### List as JSON
+
+```sh
+/opt/fog/bin/fog-share list --json
+```
+
+`list --json` shows each share with these keys:
+
+| Key | Content |
+|---|---|
+| `name` | The name of the share |
+| `kind` | `smb` or `nfs` |
+| `path` | The folder |
+| `who` | Who can use the share: `users`, `guest` and `networks` |
+| `marked` | `true` for a share that is marked for the web page |
+| `state` | `on`, `not active`, `off` or `still shared` |
+| `rev` | The `rev` of a marked share. `null` for other shares |
+
+## Turn a share off and on
+
+```sh
+/opt/fog/bin/fog-share off drivers
+/opt/fog/bin/fog-share on drivers
+```
+
+`off` ends the share and keeps its definition, so you do not have to type it
+again. The definition is a file in `/etc/fog/shares-off`.
+
+`on` shares the folder again with the stored values. It runs every check of
+`add` again. For example, it refuses a folder that is gone, that now holds a
+captured image, or that is now a link. If the state is `still shared` or
+`not active`, `on` ends the old share first. If that fails, `on` fails.
+
+After `on`, each NFS client must mount the share again.
+
+If `off` cannot confirm that the share ended, it exits with an error and the
+state is `still shared`. Run `off` again. If the message tells you to restart
+Samba or the NFS server, do that. `off` is stricter than `remove`: an open
+connection that cannot be closed, or an error in `smb.conf`, also gives
+`still shared`. Correct an error in `smb.conf` before you run `off` again.
+
+While a share is off, its name stays in use. `add` refuses that name. Turn the
+share on, or remove it first.
+
+## Mark a share for the web page
+
+Add `--web` to `add`:
+
+```sh
+/opt/fog/bin/fog-share add smb drivers /images/drivers --users "alice" --web
+```
+
+The mark says that the web page of FOG may turn the share off and on. FOG has no
+web page for shares, and the web server cannot run the command. To mark a share
+that exists, remove it, then add it with `--web`.
+
+A marked share has a `rev`, a random value. `list --json` shows it. With
+`--if-rev`, `off` and `on` run only when the share still has that `rev`:
+
+```sh
+/opt/fog/bin/fog-share off drivers --if-rev <rev>
+/opt/fog/bin/fog-share on drivers --if-rev <rev>
+```
+
+With `--if-rev`, the `rev` stays the same. Each `off` and `on` without it gives
+the share a new `rev`. `--if-rev` is refused for a share that is not marked.
 
 ## Firewall and SELinux
 
@@ -223,16 +305,20 @@ The command does not change the firewall or SELinux.
 | `/etc/samba/fog-shares.conf` | The SMB shares |
 | `/etc/exports.d/fog-shares.exports` | The NFS shares |
 | `/etc/samba/smb.conf` | One marked `include` line at the end |
+| `/etc/fog/shares-off/<name>.share` | One definition for each share that is off |
 
-Do not edit these files or that line. Before it adds the line, the command
+Do not edit these files or that line. A definition is used only when `root` owns
+it, no other account can write to it, and it is not a link. Before it adds the line, the command
 copies `smb.conf` to `smb.conf.fog-share.<date>` in the same folder. Delete the
 copy when you do not need it.
 
-The installer does not touch these files, so an update keeps your shares.
+The installer does not touch these files, so an update keeps your shares. It
+does update the installed command.
 
 ## Uninstall
 
 The [[installation/server/uninstall-fog-server|FOG uninstaller]] removes the
-shares. It deletes the two share files and takes the `include` line out of
-`smb.conf`. It leaves the dated copies of `smb.conf`, and names them in its
+shares, including the ones that are off. It deletes the two share files and the
+definitions, takes the `include` line out of `smb.conf`, and removes
+`/opt/fog/bin/fog-share`. It leaves the dated copies of `smb.conf`, and names them in its
 plan.
