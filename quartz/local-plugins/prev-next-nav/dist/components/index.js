@@ -61,6 +61,7 @@ const EXPLICIT_ORDER = {
     "ad-integration",
     "ldap",
     "site-scoping",
+    "audit-log",
     "groups",
     "hosts",
     "images",
