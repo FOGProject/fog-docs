@@ -19,6 +19,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[1.6/installation/server/install-fog-server#Install backups|Install backups]]:
+  a successful install keeps only the 3 most recent web copies and the 3 most
+  recent database dumps, and removes the older ones. Copy a backup to another
+  folder to keep it longer.
 - [[installation/server/native-storage-pools|Native Image Storage Pools]] covers
   installer provisioning, filesystem UUID validation, and disk replacement.
 - [[1.6/management/web/config#Images and snapins with their files|Held file deletes]]:
