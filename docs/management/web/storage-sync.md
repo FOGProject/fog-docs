@@ -512,7 +512,7 @@ contact a source server, and it starts no operation. The FOG services own the
 work. For how to link and pull an image, see
 [[remote-fog-servers|Remote FOG Servers]].
 
-The tab shows five operations:
+The tab shows six operations:
 
 | Operation | What the rows show |
 |---|---|
@@ -521,6 +521,7 @@ The tab shows five operations:
 | Chunk Index Generation | The state of the chunk index of each image on each storage node. |
 | Image Archive | The last recorded state of each archive generation. |
 | Image Restore | The recorded state of requests to restore a generation as a new image. |
+| Storage Node Image Replication | A row for each visible replication target, showing its configured source and storage pool alongside the recorded copy state. |
 
 #### Who sees the tab
 
@@ -538,8 +539,11 @@ permissions:
 | Chunk Index Generation | `image.view`, `storagegroup.view`, `storagenode.view` |
 | Image Archive | `image.view`, `storagegroup.view`, `storagenode.view` |
 | Image Restore | `image.view`, `storagegroup.view`, `storagenode.view` |
+| Storage Node Image Replication | `image.view`, `storagegroup.view`, `storagenode.view` |
 
 Image Restore also requires visibility of both the source image and the new image.
+Storage Node Image Replication applies the image scope and the scopes of the
+source and destination storage groups and nodes before the row limit.
 A user who holds none of these sees the page as before, with no tab.
 
 #### The table
@@ -653,6 +657,24 @@ The timestamp in **Details** is when FOG created the archive record or received
 the restore request, shown in your display time zone. These records have no
 finish timestamp, historical storage pool ID or live progress. The status
 shows the last recorded phase.
+
+#### Storage Node Image Replication rows
+
+The monitor lists one row per target for enabled images set to replicate.
+The **Source** column shows the configured sender when FOG can identify it.
+The **Destination** column shows the target node, its storage group and its
+configured pool when a pool record exists. **Details** shows the current image
+generation. The recorded observation has no historical sender or pool ID.
+
+| Status | Meaning |
+|---|---|
+| Replication unconfirmed | FOG has no applicable replication observation for this generation and target. |
+| Waiting to copy | Native replication recorded a refusal. **Details** gives the same reason as the image's **Integrity** tab. For example, an image in **Recently Deleted** can still need the destination files. |
+| Pull recorded, activity unconfirmed | The native record shows that a pull entered placement. Current worker activity is unknown. |
+| Copy verification recorded | FOG has a valid verification result for the copy at this generation. |
+
+A disabled pool is shown as a configuration fact. A recorded wait for that
+pool depends on the native status available from [storage resolver Phase 5](https://github.com/FOGProject/fogproject/issues/3128).
 
 #### Filters, limit and refresh
 
