@@ -83,6 +83,26 @@ FOG accounts can be modified from within the users section.
 >An API token with a scope list can change the sign-in fields of its own
 >account only when the list covers everything the account holds.
 
+### Who can delete another user, or take a role away (1.8.1)
+
+>[!info] Applies to FOG 1.8.1 and later
+>You can take away only the access that you have.
+>
+>- To delete a user, you need `user.delete`, and every permission and every
+>  site of that user.
+>- To take a role or a user group off a user, you need everything that the role
+>  or the user group gives. See [[management/web/roles|Roles]].
+>
+>A user with full access (`*`) meets this for any user. You can still delete a
+>user with no role.
+>
+>If you do not meet the rule, FOG deletes nothing and refuses with
+>`You cannot delete an account that has access that you do not have.`
+>The API answers HTTP 403. The refusal writes a denied row to the audit log.
+>
+>For example, a help desk user can delete a user with fewer permissions, but
+>must ask an administrator to delete an administrator.
+
 ### Who can set or issue a token for another user (1.7.2)
 
 >[!info] Applies to FOG 1.7.2 and later
@@ -174,8 +194,8 @@ inline flag such as `(?i)`. See
 
 To turn an account off, open the user, clear **Enabled** on the **General** tab,
 and click **Update**. To turn it on again, select **Enabled** and click
-**Update**. You need the `user.edit` permission. To turn an account on, you also
-need all the access that the account has.
+**Update**. You need the `user.edit` permission, and all the access that the
+account has.
 
 A disabled account keeps its roles, groups, sites, API tokens and OAuth
 clients. FOG refuses it everywhere it can be used:
@@ -207,9 +227,9 @@ FOG refuses these changes:
   box is locked.
 - You cannot disable the last enabled administrator. FOG refuses with
   `This would leave no account able to administer FOG.`
-- You cannot enable an account that has access that you do not have. FOG refuses
-  with `You cannot change how an account signs in when it has access that you do
-  not have.`
+- You cannot disable or enable an account that has access that you do not have.
+  FOG refuses with `You cannot change how an account signs in when it has access
+  that you do not have.`
 
 A disabled administrator does not count as an administrator. So FOG also
 refuses to delete the last enabled administrator, or to take its role away,

@@ -194,13 +194,22 @@ has a role. FOG refuses the change with this message, and the REST API answers
 Ask a user with that role, or with full access, to make the change. A role
 that grants every action of an area (`host.*`) needs the whole area, not only
 some of its actions. An API token can assign only what its own scopes cover.
-Removing a role, and roles from an LDAP or OpenID Connect sign-in, are not
-affected.
+Roles from an LDAP or OpenID Connect sign-in are not affected.
 
 From FOG 1.8.1 the rule covers sites too. If the role or the user group has a
 site, you must belong to that site. FOG refuses with this message:
 
 > You cannot assign a role that grants a site you do not belong to.
+
+From FOG 1.8.1 the same rule covers taking a role away: from a user, from a user
+group, or by taking a user out of a group. You can always drop your own role.
+FOG refuses with one of these messages:
+
+> You cannot take away a role that grants a permission you do not hold.
+
+> You cannot take away a role that grants a site you do not belong to.
+
+> You cannot take a user out of a user group that grants a site you do not belong to.
 
 ## Users without a role
 
