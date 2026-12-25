@@ -173,6 +173,8 @@ A restore is refused when:
 
 - An image with the new name already exists.
 - An image already uses the new path.
+- The new path is in a folder that FOG uses. See
+  [[kb/troubleshooting/image-path-reserved-folder|Reserved Image Path]].
 - The archive is not on the master node of one of the image's storage groups.
 - The generation is not **Archived**.
 
