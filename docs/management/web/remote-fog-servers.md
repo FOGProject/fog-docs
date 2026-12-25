@@ -70,13 +70,14 @@ The user of the token needs these permissions on the source:
 | **Pull group** | `group.view` and `host.view` |
 | **Apply source export**, **Scheduled Apply** and **Compare hosts** (FOG 1.9 and later) | `group.view` and `host.view` |
 
-When the source refuses the token for one of these reads, the message names the
-permission. For example, **Apply source export** and **Compare hosts** show:
+When the source refuses the token for **Show source groups**, **Pull group**,
+**Apply source export** or **Compare hosts**, the message names the permission.
+For example, **Apply source export** and **Compare hosts** show:
 
 `The source server refused the token (HTTP 403). On the source server, the token's user needs group.view, host.view.`
 
 **Show source groups** names `group.view`. **Pull group** names the permission
-of the read that failed, `group.view` or `host.view`. The number is 401 or 403.
+of the read that failed, `group.view` or `host.view`. The HTTP status in the message is 401 or 403.
 
 ## Add a server
 
@@ -734,8 +735,7 @@ be approved on both.
 6. Click **Bind existing host**. FOG shows **Host bound.**
 
 When the two hosts are bound to each other already, FOG shows no
-**Bind existing host** button. The message is
-**These hosts are bound to each other already.** The comparison shows
+**Bind existing host** button. Below the comparison, FOG shows
 **These hosts are bound to each other already. To undo it, click Release host binding.**
 
 Bind one host at a time. The comparison is valid for 10 minutes. If you change
@@ -782,7 +782,7 @@ line shows the ID of the host on the source and the name of the server:
 **Source host ID 3 on Main server**. If you deleted the server from the page, it
 shows **Source host ID 3 on a server whose pairing was deleted**.
 
-You need `remoteserver.view` to see the line. The line has no control. Release
+You need `remoteserver.view` to see the line. You cannot change the line. Release
 the host on the **Remote FOG Servers** page.
 
 ### Audit of bind and release
@@ -812,7 +812,7 @@ also records the source server and the source host.
 | **A source MAC address belongs to another host.** | A different local host has a MAC address of the source host. Find it and correct the MAC addresses. The message names the host when you can see it. |
 | **A MAC address appears more than once for the selected host.** | Remove the duplicate on the source or on this server. |
 | **The selected source host has an invalid MAC record.** | Correct the MAC addresses of the host on the source. |
-| **These hosts are bound to each other already.** with a second message after it | The pair is bound, but **Compare hosts** now refuses the two records, for example because their MAC addresses changed. Read the second message in this table. To undo the binding, [[#Release a host\|release the host]]. |
+| **These hosts are bound to each other already.** with a second message after it | The two hosts are bound, but **Compare hosts** now refuses the two records, for example because their MAC addresses changed. Find the second message in this table. To undo the binding, [[#Release a host\|release the host]]. |
 | **One of the selected hosts already has another binding.** | Release the local host first, or choose the correct source host ID. |
 | **A matching MAC address already has another binding.** | Release the host that has that binding. |
 | **Compare the hosts again before binding.** | Click **Compare hosts** again. |
