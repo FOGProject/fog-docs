@@ -564,6 +564,31 @@ Windows works in each case:
 A warning can end with `Some disk space was not given back to Windows.` Extend
 the Windows partition in Disk Management to use that space.
 
+### Turn off Fast Startup
+
+A WIM deploy can turn off Fast Startup in the deployed Windows. A shutdown there
+is then a full shutdown. Only a WIM image has this option, and it is off by
+default. To turn it on, open the image, check **Turn off Fast Startup** and
+save. The option is also on the page that creates a WIM image. An
+[[#Several images from one WIM file|edition image]] uses the option of the image
+that holds the file.
+
+With the option on:
+
+- **Deploy:** as its last step, the deploy sets `HiberbootEnabled` to 0 in the
+  deployed Windows. This works for a captured image and for an imported WIM
+  file.
+- **Source and file:** the source computer and `image.wim` do not change.
+- **Capture:** the script does not check whether Fast Startup is on, so it gives
+  no warning about it. The [[#Capture|capture steps]] stay the same.
+
+A failure to turn off Fast Startup does not fail the deploy, because Windows is
+already installed. The task log shows this warning:
+
+`Fast Startup was not turned off in the deployed Windows: <reason>`
+
+Turn off Fast Startup in Windows, or deploy again.
+
 ## Start WinPE without a network boot
 
 A Windows host that runs the FOG Agent v0.1.53 or later can start WinPE from
