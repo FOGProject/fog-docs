@@ -165,7 +165,7 @@ shows this. It cannot start or change an update. To see the page, you need
 | **Automatic updates** | **On** or **Off**. |
 | **FOG channel** | **Stable**, **Patches** or **Beta**. |
 | **FOS channel** | **FOS Release** or **Latest**. |
-| **Schedule** | **Daily, between 03:00 and 04:00 server time**. |
+| **Schedule** | When automatic updates are on: **Daily, between 03:00 and 04:00 server time. A missed run starts after the next boot.** When they are off: **None**. |
 | **Next window** | The start and end of the next window, or **None** when automatic updates are off. |
 | **Last run** | When the last unattended run ended. |
 | **Result** | **Success**, **Failed** or **Skipped**. A reason can follow, for example `1 imaging task(s) active`. |
@@ -177,9 +177,15 @@ shows this. It cannot start or change an update. To see the page, you need
 FOG shows times in your time zone and date format.
 
 **No information** means that FOG has no value that it can trust. The file that
-holds the value is missing or damaged, or does not hold a known value. A server
-that never had automatic updates turned on shows **No information**, not
-**Off**.
+holds the value is missing or damaged, or does not hold a known value.
+
+A server with no `/etc/fog/update.conf` is different, because nothing runs
+without that file. It shows **Off** for **Automatic updates**, and **None** for
+**Schedule** and **Next window**. **FOG channel** and **FOS channel** show
+**No information**.
+
+When automatic updates are on and the server is off at the time of a run, that
+run starts after the next boot.
 
 To turn automatic updates on, run `installfog.sh --auto-update=<channel>` as
 root on the FOG server. The channel is `stable`, `patches` or `beta`. To turn
