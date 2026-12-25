@@ -357,6 +357,21 @@ image: open the key, click **Associations**, then **Images**. When an image has 
 key, or more than one key, the host keeps its key. This needs fog-plugins
 v1.6.51 or later.
 
+## Change the imaging engine of an image
+
+An image that has no data can change from **Partclone** to **WIM (WinPE)**, or
+back. Use the **Change engine** button on the **General** tab of the image. FOG
+resets the settings of the old engine, the WIM options included.
+
+FOG first checks every enabled storage node. It does not check a disabled node
+that it does not deploy from. Delete the old files on such a node before you
+enable it again. See
+[[1.6/management/web/images#Change the imaging engine|Change the imaging engine]]
+for the steps, the `.mntcheck` file and the other limits.
+
+After a change to **WIM (WinPE)**, capture the image or
+[[#Import an existing WIM file|import a WIM file]] before you deploy it.
+
 ## Change the path of a WIM image
 
 A verified copy belongs to the files in one folder. So after you change the

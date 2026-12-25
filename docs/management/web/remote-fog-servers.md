@@ -310,7 +310,7 @@ storage node of this server that deploys the image. See
 
 | Setting | When FOG copies it |
 |---|---|
-| **Imaging Engine** | At the pick. It never changes after that. |
+| **Imaging Engine** | At the pick. A pull never changes it after that. |
 | **WIM Compression** | At the pick, and with each new generation. |
 | Index and applied size | At the pick, and with each new generation. |
 | Recovery partition option | At the pick only. You can change it on this server. |

@@ -37,8 +37,10 @@ multicast flow.
 
 - Start a **Deploy** task for each host, not a multicast task.
 - To use multicast, capture the computer again with an image whose
-  **Imaging Engine** is **Partclone**. You cannot change the engine of an
-  existing image.
+  **Imaging Engine** is **Partclone**. You can change the engine of an existing
+  image only while it has no data. See
+  [[1.6/management/web/images#Change the imaging engine|Change the imaging engine]].
+  In other cases, create a new image.
 
 See [[tasks#Tasks for a WIM image|Tasks for a WIM image]] and
 [[wim-imaging|WIM Imaging Through WinPE]].
