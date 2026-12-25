@@ -339,22 +339,23 @@ An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
 
 #### Change the imaging engine
 
-You can switch an image between Partclone and WIM while it has no data. This
-means that no storage node that FOG uses holds data of the image. For example,
-you chose the wrong engine and did not capture yet. You need the permission
-`image.edit`.
+You can change the engine of an image between Partclone and WIM while the image
+has no data. This means that no storage node that FOG uses holds data of the
+image. For example, you chose the wrong engine and did not capture yet. You
+need the permission `image.edit`.
 
 1. Open the image. On the **General** tab, click **Change engine** next to
    **Imaging Engine**.
 2. Read the **Change imaging engine** dialog. FOG first checks the image and the
    storage nodes, and changes nothing yet. If FOG cannot change the engine, the
    dialog lists the reasons.
-3. Click **Change engine** in the dialog. The page loads again, and unsaved
-   changes on the page are lost.
+3. Click **Change engine** in the dialog. The page loads again, and you lose
+   unsaved changes.
 
 **The storage node check.** FOG asks each enabled storage node over SSH. Every
-one of them must answer. A node that FOG cannot check refuses the change. These
-are examples:
+one of them must answer, because a node that does not answer can still hold
+data of the image. A node that FOG cannot check refuses the change. These are
+examples:
 
 - The node does not respond.
 - The sign-in to the node fails.
@@ -366,7 +367,7 @@ are examples:
 FOG does not find files at an older **Image Path** of the image.
 
 >[!warning] A disabled node is not checked
->FOG does not contact a disabled node, and the dialog names it. Old files of the image can still be there. Delete them before you enable the node again. A disabled node that FOG still deploys from is checked.
+>FOG does not contact a disabled node, and the dialog names it. Old files of the image can still be there. Delete them before you enable the node again. FOG checks a disabled node that it still deploys from.
 
 **What FOG resets.** The change does these things:
 
@@ -380,14 +381,14 @@ schedules stay, and FOG refuses them.
 
 **Until the image has data again.** The **General** tab shows a warning, and:
 
-- FOG refuses every deploy of the image. A capture is allowed.
+- FOG refuses every deploy of the image. FOG allows a capture.
 - Replication, pulls by storage nodes and pushes to other storage groups leave
   the image out.
 - FOG refuses [[#Verify Image|Verify Image]]. The REST API answers 409.
 
-To give the image data, capture it. A WIM image can also get its data from an
+Capture the image to give it data. A WIM image can also get its data from an
 [[management/web/wim-imaging#Import an existing WIM file|imported WIM file]]. A
-[[remote-fog-servers|pull from another FOG server]] also counts.
+[[remote-fog-servers|pull from another FOG server]] also gives the image data.
 
 The audit log records the change as `image.engine.changed`. The REST API cannot
 change the engine: a `PUT` that names another engine gets a 400. The read-only
