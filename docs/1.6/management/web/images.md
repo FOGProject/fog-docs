@@ -339,10 +339,12 @@ An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
 
 #### Change the imaging engine
 
-You can change the engine of an image between Partclone and WIM while the image
-has no data. This means that no storage node that FOG uses holds data of the
-image. For example, you chose the wrong engine and did not capture yet. You
-need the permission `image.edit`.
+You can change the engine of an image between Partclone and WIM. For example,
+you chose the wrong engine. You need the permission `image.edit`.
+
+An image without data changes at once. For an image that has data, FOG first
+deletes that data. See
+[[#Change the engine of an image that has data|Change the engine of an image that has data]].
 
 1. Open the image. On the **General** tab, click **Change engine** next to
    **Imaging Engine**.
@@ -402,6 +404,51 @@ Capture the image to give it data. A WIM image can also get its data from an
 The audit log records the change as `image.engine.changed`. The read-only
 image field `dataState` is `1` after a change and `0` when the image has data
 again.
+
+##### Change the engine of an image that has data
+
+FOG cannot convert the files of one engine into the files of the other engine.
+So it deletes the files of the image first, and then it changes the engine. You
+must capture the image again. You need the permissions `image.edit` and
+`image.delete`, and access to every host that uses the image.
+
+>[!warning] You cannot undo this
+>The files do not go to Recently Deleted, so you cannot restore them. To keep them, copy the image folder to another place first.
+
+1. Open the image. On the **General** tab, click **Change engine**.
+2. Read the dialog. It lists each folder and each archived generation that FOG
+   deletes. A folder can be on a storage node that is not in a storage group of
+   the image.
+3. Type the name of the image.
+4. Click **Delete files and change engine**.
+
+The **General** tab then shows the progress. The change continues when you close
+the page. It ends after a last check that no files came back.
+
+**While the change runs:**
+
+- Nobody can deploy or capture the image.
+- Its boot PINs are revoked, also when you cancel later.
+- Do not copy files into the folder of the image. FOG can delete them.
+
+**Cancel** stops the change, and the image keeps its engine. When FOG deleted
+files already, you must capture the image again.
+
+**Retry** appears when the change stopped, for example because a storage node did
+not answer. The page shows the reason. Correct it, then click **Retry**. FOG
+deletes the files that are still in the folders that you confirmed, also files
+that came back. Retry needs both permissions too. It refuses when the data is on
+a storage node that you cannot see.
+
+**What FOG does not delete:**
+
+- Files at an older **Image Path** of the image.
+- Copies on [[remote-fog-servers|Remote FOG servers]].
+- Files on a disabled storage node. The dialog names the node. Delete the files
+  before you enable the node again. FOG deletes the archived generations on that
+  node when you enable it.
+
+The REST API cannot start this change. It refuses an image that has data.
 
 ##### Change the engine through the REST API
 
