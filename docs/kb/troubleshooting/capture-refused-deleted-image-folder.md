@@ -4,6 +4,7 @@ aliases:
     - An image in Recently Deleted still has its files in the folder
     - still has its files in the folder
     - now has its files in the folder
+    - still needs the file
     - FOG could not check whether an image in Recently Deleted has its files in the folder
 description: Why FOG refuses a capture or another write into a folder that an image in Recently Deleted needs for a restore, and what to do
 context_id: capture-refused-deleted-image-folder
@@ -52,6 +53,7 @@ new image at `lab/win11`, because its own files do not move.
 | A capture ends | Nothing moves, and the task stays open. The client repeats the capture. |
 | You restore an [[image-archive\|archived generation]] as a new image | The restore is refused with error 409. |
 | You pick an image on a [[remote-fog-servers\|remote FOG server]] | The pick is refused with error 409. |
+| FOG copies the image to another storage node (FOG 1.9) | That node gets nothing and shows the reason. See [[#A storage node does not get the image (FOG 1.9)\|below]]. |
 | A linked image is pulled again | The pull waits, and the link shows the reason. The reason names no image. |
 
 ## What to do
@@ -98,6 +100,38 @@ FOG could not check whether an image in Recently Deleted has its files in the fo
 
 FOG refuses when it cannot read Recently Deleted. Read the cause in the FOG
 error log, fix it, and try again.
+
+## A storage node does not get the image (FOG 1.9)
+
+FOG also checks Recently Deleted before it copies an image to another storage
+node. When a deleted image needs the files on that node, FOG copies nothing to
+that node. The other nodes get the image. The image page shows **Failed** for
+the node, with this reason. It names no image:
+
+```text
+An image in Recently Deleted still has its files in the folder <folder>. Delete it there for good, or change the path of this image. If you do not see it there, ask an administrator. Nothing was moved or deleted.
+```
+
+Do one of the two steps in [[#What to do|What to do]]. You do not have to start
+the copy again: the next replication pass copies the image. When you restore the
+deleted image in place of deleting it, change the path of your image.
+
+A node can also show this message:
+
+```text
+This storage node cannot check whether an image in Recently Deleted has its files in the folder <folder>: its view of the database is from an older version of FOG. Update the main FOG server first. If it is up to date, run its installer again. Nothing was moved or deleted.
+```
+
+Update the main FOG server before the storage nodes. Its installer gives the
+nodes the new view.
+
+**Snapins** work the same way. FOG does not replace a file on a node that a
+deleted snapin needs, and the replication log has the line below. FOG still
+sends a file that is missing on the node.
+
+```text
+A snapin in Recently Deleted still needs the file <file> on this node. Delete it there for good, or give this snapin a file with another name. If you do not see it there, ask an administrator. The file is not replaced.
+```
 
 ## A saved copy that FOG cannot read
 
