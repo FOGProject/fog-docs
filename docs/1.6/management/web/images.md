@@ -397,7 +397,7 @@ again.
 ##### Change the engine through the REST API
 
 A `PUT` or `PATCH` that names another engine gets a 400. To change the engine,
-first preview the change, then send the change. The REST API does the same check
+preview the change first. Then send the change. The REST API does the same check
 as the button. Both requests need the permission `image.edit`, because each one
 opens an SSH session to the storage nodes.
 
@@ -425,8 +425,8 @@ the image. Send an
 [[kb/integrations/api-write-safety#Idempotency-Key|Idempotency-Key]] with the
 change to make a retry safe.
 
-This example changes image 7 to `wim` with version 1. Copy the `token` from the
-answer of the first request into the second request.
+This example changes image 7 to `wim` with version 1. After the first request,
+set `ENGINE_TOKEN` to the `token` from its answer. Then send the second request.
 
 ```bash
 curl -sS --fail-with-body -H "Authorization: Bearer $FOG_TOKEN" \
@@ -454,11 +454,11 @@ These answers report a problem:
 
 | Answer | When |
 |---|---|
-| 400 | Version 1 and unversioned: `engine` or `token` is missing or is not text, or FOG does not know the engine that you name |
+| 400 | Version 1 and unversioned: `engine` or `token` is missing or is not text. Or FOG does not know the engine that you name |
 | 422 | Version 2: a field of the change is missing or wrong |
 | 404 | The image does not exist. Version 1 and version 2 also answer 404 for an image outside your sites |
 | 403 | Unversioned: the image is outside your sites |
-| 409 | The change: the image has data or is in use, it already has this engine, or it changed after the preview. A change of a storage node after the preview also gets this answer. Version 1 puts every reason in `error` |
+| 409 | The change: the image has data or is in use. Or it already has this engine. Or the image or a storage node changed after the preview. Version 1 puts every reason in `error` |
 | 409 | The preview: this version of FOG does not know the engine of the image |
 
 ### Remove dead UEFI boot entries
