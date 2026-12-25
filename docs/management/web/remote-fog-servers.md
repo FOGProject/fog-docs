@@ -316,6 +316,7 @@ storage node of this server that deploys the image. See
 | **WIM Compression** | At the pick, and with each new generation. |
 | Index and applied size | At the pick, and with each new generation. |
 | Recovery partition option | At the pick only. You can change it on this server. |
+| **Turn off Fast Startup** | At the pick only. You can change it on this server. |
 
 A pull takes the whole `image.wim`, with every index in it. The box **Allow
 remote pull** belongs to the image, but the file belongs to the folder. If two
