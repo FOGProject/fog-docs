@@ -249,6 +249,12 @@ Windows ADK has no PowerShell. Build the media with the steps below. Run them
 in the **Deployment and Imaging Tools Environment** as an administrator. The
 Windows ADK and its WinPE add-on must be installed.
 
+>[!note] No network in WinPE with ADK 10.1.28000
+> One user had no network in a WinPE from ADK and add-on 10.1.28000.3481. The
+> network adapter, a VMware E1000E (Intel 82574L), showed code 18 in Windows.
+> A WinPE from the 26100 version of the ADK worked on the same virtual machine.
+> If your WinPE gets no IP address, build the media with the 26100 version.
+
 Create the working folder.
 
 ```
