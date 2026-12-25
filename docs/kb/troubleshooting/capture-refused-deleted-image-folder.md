@@ -78,8 +78,8 @@ Change the path of your image.
 ## A remote pull waits for a shared folder
 
 A pull of a linked image also waits when another image that is not deleted has
-the same folder. Two images can share a folder after a restore. Older pairs can
-share one too. See
+the same folder. This can happen after a restore. Some existing pairs share a
+folder too. See
 [[image-path-already-in-use|The Path Requested Is Already in Use by Another Image]].
 The link shows the `Another image now has its files in the folder` message.
 Change the path of one of the two images.
@@ -102,8 +102,8 @@ error log, fix it, and try again.
 ## A saved copy that FOG cannot read
 
 A damaged copy of a deleted image normally blocks only the folder of that image.
-For some copies that were damaged before an upgrade, FOG does not know the
-folder. This can happen when the image was deleted without its files. Such an
+For some damaged copies, FOG does not know the folder. This can happen when
+the image was deleted without its files. Such an
 entry blocks no capture, so **a capture can replace its files**. The FOG error
 log names it:
 
@@ -111,8 +111,7 @@ log names it:
 The copy of the image <name> (id <number>) in Recently Deleted cannot be read, so FOG does not know its folder. A capture can replace its files. To end this message, delete it there for good.
 ```
 
-To keep those files, copy the folder to another place before you capture into
-it. To end the message, delete the entry from Recently Deleted for good.
+To end the message, delete the entry from Recently Deleted for good.
 
 ## A replaced copy stays after a capture
 

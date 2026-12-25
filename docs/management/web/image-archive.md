@@ -417,7 +417,7 @@ These answers are the same for the page and the API:
 | `202` | A delete of a generation that is already deleting. |
 | `400` | The body is invalid. A restore with a refused name or path. |
 | `404` | The image or the generation does not exist. A restore of a waiting or deleting generation. |
-| `409` | A delete of a waiting generation. A delete of a protected generation. A delete while a restore is open. A restore when the new name or path is in use, or the archive is not on the master node. The generation changed during the request. |
+| `409` | A delete of a waiting generation. A delete of a protected generation. A delete while a restore is open. A restore when the new name or path is in use, an image in Recently Deleted has its files in the new path, or the archive is not on the master node. The generation changed during the request. |
 | `500` | FOG could not save the new image or the restore request. |
 
 To keep a number for one image, write `archiveKeep` on the image. A `PUT` or
