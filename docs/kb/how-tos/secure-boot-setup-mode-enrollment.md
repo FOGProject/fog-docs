@@ -163,12 +163,13 @@ separately from local enrollment.
 
 A firmware write attempt defers same-boot deployment to the reboot flow.
 After a successful enrollment, FOS reboots automatically by default.
-To wait for a technician, enable **Require technician confirmation before
-rebooting after Secure Boot registration enrollment**
-(`FOG_REGISTRATION_SB_CONFIRM_REBOOT`) under **FOG Boot Settings**.
+To wait for a technician, enable `FOG_REGISTRATION_SB_CONFIRM_REBOOT`
+under **FOG Boot Settings**.
 With a compatible FOS build, press **Enter** at the confirmation prompt
-to reboot. Leave the prompt unanswered to keep waiting. Older FOS builds
-continue to reboot automatically.
+to reboot. Leave the prompt unanswered to keep waiting. The setting also
+applies to standalone FOS enrollment and to reboots required by firmware
+tasks. See [[1.6/management/web/config#Technician confirmation for intermediate reboots|Technician confirmation for intermediate reboots]]
+for the scope, older FOS behavior, and the effect on unattended tasks.
 
 After restart, enable Secure Boot in firmware if the platform requires it
 and PXE boot again. Check `SetupMode=0` and `SecureBoot=1` and verify that
