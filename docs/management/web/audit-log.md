@@ -12,6 +12,8 @@ tags:
 
 # Audit Log
 
+>[!info] Applies to FOG 1.6 and later
+
 ## Sign-in source
 
 The sign-in source of an audit log row says how the request signed in. It does
@@ -29,4 +31,5 @@ with a credential, the audit log records one of these values:
 A request that uses the browser session keeps the source of that session, for
 example `oidc`.
 
-API rows that FOG wrote before it recorded these values stay empty.
+An API row that FOG wrote before it recorded these values keeps an empty
+sign-in source.
