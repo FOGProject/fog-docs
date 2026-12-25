@@ -184,7 +184,8 @@ without that file. It shows **Off** for **Automatic updates**, and **None** for
 **Schedule** and **Next window**. **FOG channel** and **FOS channel** show
 **No information**.
 
-If the server was off at the time of a run, that run starts after the next boot.
+When automatic updates are on and the server is off at the time of a run, that
+run starts after the next boot.
 
 To turn automatic updates on, run `installfog.sh --auto-update=<channel>` as
 root on the FOG server. The channel is `stable`, `patches` or `beta`. To turn
