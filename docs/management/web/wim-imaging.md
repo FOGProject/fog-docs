@@ -569,7 +569,9 @@ the Windows partition in Disk Management to use that space.
 A WIM deploy can turn off Fast Startup in the deployed Windows. A shutdown there
 is then a full shutdown. Only a WIM image has this option, and it is off by
 default. To turn it on, open the image, check **Turn off Fast Startup** and
-save. The option is also on the page that creates a WIM image.
+save. The option is also on the page that creates a WIM image. An
+[[#Several images from one WIM file|edition image]] uses the option of the image
+that holds the file.
 
 With the option on:
 
