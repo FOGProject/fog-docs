@@ -105,6 +105,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   the background work that FOG services do on images
 - [[management/web/remote-fog-servers#Apply on a schedule|Scheduled Apply]]: keep
   the hosts and groups of another FOG server up to date by itself
+- [[management/web/remote-fog-servers#Hardware reports between servers|Hardware reports between servers]]:
+  a host can report its hardware to a second FOG server, and other servers get
+  it from there
 - [[management/web/remote-fog-servers#Version information|Remote FOG Servers]]:
   the version overview, the **Fix** button, HTTPS by default for new nodes, and
   FOG Agent enrollment approval from another server

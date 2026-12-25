@@ -519,6 +519,8 @@ The export only reads. It uses API version 2:
   empty when FOG does not know it.
 - Passwords, tokens and host settings are not in the export. Pending hosts are
   not in it.
+- Hardware that this server collected for a host of another server can travel
+  too. See [[#Hardware reports between servers|Hardware reports between servers]].
 
 ### Export origin
 
@@ -656,6 +658,53 @@ source host:
 This can happen for a `name`, `mac`, `primary` or `binding` conflict. FOG names
 the local host only when you have `host.view` and the host is in your sites. If
 not, or if FOG finds no such host, the line has no local host part.
+
+### Hardware reports between servers
+
+A host can belong to one server and report its hardware to another server. For
+example, server A owns a host, and the host reports its hardware on server B.
+
+- A applies from B and gets the report.
+- C applies from B and gets the report too.
+- A stays the owner of the host.
+
+A server sends only the hardware that it collected itself for such a report. A
+FOG Agent report and a FOS inventory both count.
+
+For B to send the report, all these must be true:
+
+- B has the host of A, because B applied it from A or
+  [[#Bind an existing host|bound it]]. **Pull group** alone is not enough.
+- The host is not pending on B.
+- The token user on B has `host.view`, and the host is in their sites.
+
+The server that applies must pair with B. That **Apply** also applies the hosts
+and groups that B owns.
+
+The server that applies writes the report only when all these are true:
+
+- On A, the host is A's own host and is not pending.
+- On C, the host is bound to the same host of A, and is not pending. C gets
+  this binding when it applies from A.
+- The user of the Apply has `host.edit`, and the host is in their sites. For
+  **Scheduled Apply**, this is the **Run as** user.
+
+FOG never creates a host from a hardware report. It skips a report that fails
+these checks. The report on the page does not name it.
+
+| Rule | What it means |
+|---|---|
+| Newer wins | FOG writes a report only when it is strictly newer than the inventory here. |
+| Clock ahead | FOG refuses a report that is more than five minutes ahead of this server. Keep NTP correct on all servers. |
+| Hand edits | A hardware value that a person changed here stays, when FOG knows the last reported value. |
+| Conflict | One conflicting field leaves the whole inventory of that host as it is. |
+| Tags | The inventory tags of this server stay as they are. |
+
+With an older FOG 1.9 Beta build on one side, hardware that a third server
+collected does not travel, so update all paired servers to the same build.
+
+If a host shows old hardware, see
+[[remote-hardware-old-on-one-server|Hardware of a Host Is Old on One Server]].
 
 ### Apply on a schedule
 
@@ -1131,6 +1180,7 @@ token on the source if you lose a puller.
 ## See also
 
 - [[image-transfer-between-fog-servers|Image transfer between FOG servers]]
+- [[remote-hardware-old-on-one-server|Hardware of a Host Is Old on One Server]]
 - [[images|Image Management]]
 - [[storage-node|Storage Node Management]]
 - [[certificates|The Certificates Page]]
