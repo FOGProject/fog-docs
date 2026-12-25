@@ -120,7 +120,7 @@ Do one of the two steps in [[#What to do|What to do]]. You do not have to start
 the copy again: the next replication pass copies the image. When you restore the
 deleted image in place of deleting it, change the path of your image.
 
-The replication log has the reason too, in this line:
+The replication log has the reason too, in a line like this:
 
 ```text
 <name>: not copying to <node>: <reason>
@@ -128,7 +128,7 @@ The replication log has the reason too, in this line:
 
 A node whose copy is already confirmed for the current image keeps its state. So
 does a node where a check found problems in the copy. When nothing stops the copy
-any more, FOG removes the reason and checks the copy again.
+any more, FOG removes the reason. A check of the copy is then due.
 
 A node can also show one of these messages:
 
