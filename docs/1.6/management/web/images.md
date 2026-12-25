@@ -390,8 +390,9 @@ Capture the image to give it data. A WIM image can also get its data from an
 [[management/web/wim-imaging#Import an existing WIM file|imported WIM file]]. A
 [[remote-fog-servers|pull from another FOG server]] also gives the image data.
 
-The audit log records the change as `image.engine.changed`. The REST API cannot
-change the engine: a `PUT` that names another engine gets a 400. The read-only
+The audit log records the change as `image.engine.changed`. In the REST API, a
+`PUT` that names another engine gets a 400. Use `POST /image/{id}/engine`, which
+does the same check as the button. The read-only
 image field `dataState` is `1` after a change and `0` when the image has data
 again.
 
