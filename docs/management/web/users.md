@@ -174,7 +174,8 @@ inline flag such as `(?i)`. See
 
 To turn an account off, open the user, clear **Enabled** on the **General** tab,
 and click **Update**. To turn it on again, select **Enabled** and click
-**Update**. You need the `user.edit` permission.
+**Update**. You need the `user.edit` permission. To turn an account on, you also
+need all the access that the account has.
 
 A disabled account keeps its roles, groups, sites, API tokens and OAuth
 clients. FOG refuses it everywhere it can be used:
@@ -200,12 +201,15 @@ tokens and the sessions do not come back: the user signs in again.
 The **Users** list shows the state in the **Enabled?** column. The API field is
 `disabled`: `1` is disabled, `0` is enabled.
 
-FOG refuses two changes:
+FOG refuses these changes:
 
 - You cannot disable your own account. On your own account the **Enabled**
   box is locked.
 - You cannot disable the last enabled administrator. FOG refuses with
   `This would leave no account able to administer FOG.`
+- You cannot enable an account that has access that you do not have. FOG refuses
+  with `You cannot change how an account signs in when it has access that you do
+  not have.`
 
 A disabled administrator does not count as an administrator. So FOG also
 refuses to delete the last enabled administrator, or to take its role away,
