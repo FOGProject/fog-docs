@@ -499,7 +499,8 @@ that sends no image is refused with *Select an image to deploy*.
 A host can have only one imaging task at a time. When you start a group task,
 FOG checks whether any member already has one, for example the *AutoRegTask*
 Deploy that registration creates when you answer **y** to *Would you like to
-deploy image to this computer now?*.
+deploy image to this computer now?*. A custom task type with `type=up` or
+`type=down` counts as an imaging task.
 
 If a member has a task, FOG creates nothing yet. It shows **Some hosts already
 have a task**, with a list of each host, its task, and the task's state. You
