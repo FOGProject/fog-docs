@@ -44,6 +44,21 @@ A plain value that is also valid base64, for example `QUJD`, still reads as base
 
 Updating a FOG server to `dev-branch` is a supported update path. After the update, the legacy client and FOS receive the value as typed.
 
+## A password with a `|` in it
+
+>[!info] Fixed on `dev-branch` (FOGProject/fogproject#3726)
+>The fix is on `dev-branch` now, and in stable with the next release.
+
+**Symptom:** the domain join fails for each host whose Active Directory password has a `|` in it, for example `ab|cd`. This happens with the FOG Client, with fog-agent and during imaging. The error log of PHP on the FOG server can show `pack(): Type H: illegal hex digit` lines.
+
+**Cause:** FOG took each stored value with a `|` for an encrypted one. It could not decrypt the value, so it sent an empty password. Each `illegal hex digit` line names one character, so parts of the password are in that log.
+
+**What happens now:** only a value with the shape of an encrypted one is decrypted. A password with a `|` arrives as you typed it.
+
+**What to do:** update the FOG server. Then delete the `illegal hex digit` lines from the PHP error log, or change that password.
+
+**Workaround for older versions:** use a password without a `|` for the join account.
+
 ## The LDAP plugin
 
 The LDAP plugin read its stored bind password with the same loose test. So a plain bind password such as `admin` was sent to the directory server as other bytes, and every LDAP sign-in failed with "Cannot bind to the LDAP server" in the web server's error log.
