@@ -121,9 +121,8 @@ five **conditions**. Each condition has a source, a mode and a pattern:
 | Mode | How to compare. It is **Equals**, **Starts with**, **Ends with** or **Contains**. |
 | Pattern | The text to look for. |
 
-The tab shows one row for each rule, with its conditions joined by **AND**, for
-example `System product: Equals "OptiPlex 7090" AND Asset tag: Starts with
-"SALE"`.
+The tab shows one row for each rule, with its conditions joined by **AND**. Each
+condition reads like `Asset tag: Starts with "SALE"`.
 
 To add a rule, select **Add rule**, which is below the rows on the right. FOG
 opens a form with these fields and one condition. To remove rules, select one or
@@ -234,7 +233,8 @@ it has.
 >Many vendors ship boards with a placeholder such as `To Be Filled By O.E.M.` as
 >the serial number or the asset tag. A rule for that text matches every machine
 >that reports it, unless another condition of the rule excludes it. The form
->shows a warning under each such condition, and you can still save the rule.
+>shows a warning under a serial number or asset tag condition with such a text,
+>and you can still save the rule.
 >Check the images of the model first: [[#Images|Deploy by Hardware Model]]
 >offers them with no login.
 
