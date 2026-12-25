@@ -173,6 +173,8 @@ A restore is refused when:
 
 - An image with the new name already exists.
 - An image already uses the new path.
+- An image in Recently Deleted has its files in the new path. See
+  [[kb/troubleshooting/capture-refused-deleted-image-folder|Capture Refused — An Image in Recently Deleted]].
 - The new path is in a folder that FOG uses. See
   [[kb/troubleshooting/image-path-reserved-folder|Reserved Image Path]].
 - The archive is not on the master node of one of the image's storage groups.
