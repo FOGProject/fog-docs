@@ -106,9 +106,12 @@ FOG does not install Samba. Do these steps before you add an SMB share.
    Samba.
 3. Start Samba, and enable it at boot. The service name is `smbd`, `smb` or
    `samba`.
-4. Give each user a Samba password. Samba keeps its own passwords:
+4. Give each user a Samba password. Samba keeps its own passwords. The user must
+   have a Linux account on this server first. The first command makes one that
+   cannot sign in to the server:
 
    ```sh
+   useradd -M -s /usr/sbin/nologin alice
    smbpasswd -a alice
    ```
 
@@ -183,8 +186,9 @@ or smaller. An IPv6 network must be `/7` or smaller.
 `list` shows each share with its kind, name, folder, and who can use it. If a
 line ends with `(not active: run remove, then add)`, do that.
 
-`remove` ends the share. The folder and its files stay. A computer that is
-connected to an SMB share can keep its connection. To end it, restart Samba.
+`remove` ends the share and closes its open connections. The folder and its
+files stay. If a connection can still be open, the command says so. Then restart
+Samba.
 
 ## Firewall and SELinux
 
