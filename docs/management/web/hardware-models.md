@@ -29,9 +29,9 @@ The inventory of a host holds free text from the machine. A vendor spells its
 own name in several ways. A model gives all those spellings one name. You can
 then see which hosts are the same kind of machine.
 
-FOG gives a host its model with **rules**. A rule compares one inventory
-string of the host with a pattern. You can also choose the model of a host by
-hand.
+FOG gives a host its model with **rules**. A rule has one to five conditions.
+Each condition compares one inventory string of the host with a pattern. You can
+also choose the model of a host by hand.
 
 ## Where to find it
 
@@ -111,7 +111,8 @@ case.
 
 ## Rules
 
-Open a model and select the **Rules** tab. Each rule has four fields:
+Open a model and select the **Rules** tab. A rule has a manufacturer and one to
+five **conditions**. Each condition has a source, a mode and a pattern:
 
 | Field | What it does |
 | --- | --- |
@@ -120,9 +121,12 @@ Open a model and select the **Rules** tab. Each rule has four fields:
 | Mode | How to compare. It is **Equals**, **Starts with**, **Ends with** or **Contains**. |
 | Pattern | The text to look for. |
 
+The tab shows one row for each rule, with its conditions joined by **AND**. Each
+condition reads like `Asset tag: Starts with "SALE"`.
+
 To add a rule, select **Add rule**, which is below the rows on the right. FOG
-opens a form with the four fields. To remove rules, select one or more rows and
-select **Remove selected**, which is below the rows on the left. FOG asks you to
+opens a form with these fields and one condition. To remove rules, select one or
+more rows and select **Remove selected**, which is below the rows on the left. FOG asks you to
 confirm.
 
 In FOG 1.9 and later, the tab also shows the **Position** of each rule in the
@@ -137,7 +141,7 @@ To edit a rule:
 2. Select **Edit selected**, which is to the left of **Add rule**. The button is
    on only when exactly one row is selected. FOG opens the **Edit rule** form,
    filled from the row.
-3. Change the fields.
+3. Change the fields. You can add and remove conditions.
 4. Select **Update rule**.
 
 You need the `hardwaremodel.edit` permission to edit a rule. When the model
@@ -147,6 +151,48 @@ holds images or bundles, you also need the right to change those. See
 A saved edit does not change the model of any host by itself. Hosts keep their
 model until the rules run again. To run them from this tab, see
 [[#Apply rules now|Apply rules now]].
+
+### Rules with several conditions
+
+A rule matches only when **all** of its conditions match (AND). The rules of a
+model are alternatives (OR): any one of them is enough to match the model.
+
+- To add a condition, select **Add condition (AND)** in the rule form. A rule
+  has five conditions at most.
+- To remove a condition, select **Remove condition** on its line. The last
+  condition cannot be removed.
+- FOG puts the conditions in its own order when it saves the rule, so the order
+  can differ from the one you entered.
+- FOG refuses the same condition twice in one rule.
+- The same conditions in another order are the same rule. FOG refuses a second
+  such rule for the same manufacturer.
+
+The first rule that matches in the [[#Rule order|Rule order]] list wins,
+whatever the number of its conditions. Put a rule with more conditions above the
+general rule.
+
+If FOG cannot read the stored conditions of a rule, the rule matches no
+computer. The list shows **conditions that FOG cannot read, so this rule matches
+no computer**. Edit the rule. The form shows an empty condition in place of the
+unreadable ones. Fill it in or remove it, and save.
+
+#### Example: three rules for one model
+
+The model `Sales desktop` has three rules. All three name the same manufacturer.
+
+| Rule | Conditions |
+| --- | --- |
+| 1 | System product equals `OptiPlex 7090` **AND** Asset tag starts with `SALE` |
+| 2 | System version contains `GEN 3` **AND** Board product name equals `0ABC12` |
+| 3 | System product equals `OptiPlex 7090 Ultra` |
+
+A host gets the model if it matches both conditions of rule 1, **or** both
+conditions of rule 2, **or** the condition of rule 3. An `OptiPlex 7090` whose
+asset tag does not start with `SALE` does not match rule 1.
+
+If another model has the general rule System product equals `OptiPlex 7090`, put
+rule 1 above that rule in the [[#Rule order|Rule order]] list. Otherwise the
+general rule matches first.
 
 ### How FOG compares
 
@@ -160,23 +206,25 @@ before it compares them:
 
 So `ThinkPad  T580` and `THINKPAD T580` are the same text.
 
-The pattern is plain text. The characters `%`, `_` and `*` are ordinary
-characters. They are not wildcards. The pattern has 250 characters at most.
+FOG compares each condition of a rule in this way. The pattern is plain text.
+The characters `%`, `_` and `*` are ordinary characters. They are not wildcards.
+The pattern has 250 characters at most.
 
 The modes **Starts with**, **Ends with** and **Contains** need a pattern of at
 least 4 characters. A shorter pattern matches too many machines. FOG refuses
 it. **Equals** has no minimum.
 
-An empty inventory string never matches a rule.
+An empty inventory string never matches a condition.
 
 ### Rules for any manufacturer
 
 >[!info] Applies to FOG 1.9 and later
 
-Set the manufacturer of a rule to **Any manufacturer** to match a machine by one
-string only. Such a rule applies to every machine, also one whose manufacturer
-is not in the catalog. Its position in the [[#Rule order|Rule order]] list
-decides when FOG tries it, the same as for every other rule.
+Set the manufacturer of a rule to **Any manufacturer** to match a machine by its
+inventory strings only. Such a rule applies to every machine, also one whose
+manufacturer is not in the catalog. Its position in the
+[[#Rule order|Rule order]] list decides when FOG tries it, the same as for every
+other rule.
 
 A computer that reports no manufacturer and no model strings keeps the model that
 it has.
@@ -184,9 +232,11 @@ it has.
 >[!warning] A placeholder matches many machines
 >Many vendors ship boards with a placeholder such as `To Be Filled By O.E.M.` as
 >the serial number or the asset tag. A rule for that text matches every machine
->that reports it. The form shows a warning, and you can still save the rule.
->Check the images of the model first: [[#Images|Deploy by Hardware Model]] offers
->them with no login.
+>that reports it, unless another condition of the rule excludes it. The form
+>shows a warning under a serial number or asset tag condition with such a text,
+>and you can still save the rule.
+>Check the images of the model first: [[#Images|Deploy by Hardware Model]]
+>offers them with no login.
 
 ### Which rule wins
 
@@ -216,8 +266,8 @@ the answer:
 >[!info] Applies to FOG 1.9 and later
 
 Select **Rule order** on the Hardware Models page. The list shows every rule of
-every model, with the columns Position, Model, Manufacturer, Source, Mode and
-Pattern. FOG tries the rules from the top and stops at the first match.
+every model, with its position, model, manufacturer and conditions. FOG tries
+the rules from the top and stops at the first match.
 
 To change the order:
 
@@ -352,11 +402,12 @@ never change it. You need the `host.edit` permission to see the button.
 
 Select one host in the table. Then select **Create rule from selected**, which
 is below the rows on the right. The button stays disabled until one host is
-selected. FOG opens a rule form with the strings of that host filled in. Choose
-the model and the mode, and save the rule. Then select **Apply rules now** to
-give the model to the hosts that match. In FOG 1.9 and later, the new rule is at
-the end of the list, so a rule above it can match first. See
-[[#Rule order|Rule order]].
+selected. FOG opens a rule form with one condition on the system product of that
+host. A condition that you add, or whose source you change, gets the string that
+the host has for that source. Choose the model and the mode, and save the rule.
+Then select **Apply rules now** to give the model to the hosts that match. In
+FOG 1.9 and later, the new rule is at the end of the list, so a rule above it
+can match first. See [[#Rule order|Rule order]].
 
 ## Apply rules now
 
@@ -618,6 +669,21 @@ all rules. You can read and write it. A write puts the rule at that place, and
 the rules from there on move down. A number past the end is the end. A create
 without `order` adds the rule at the end. A create with an `order` before the
 end needs `hardwaremodel.edit` too.
+
+In the REST API, the fields `source`, `mode` and `pattern` of a rule are its
+**first condition only**. The field `conditions` has the other conditions, and it
+is `null` when there are none. A client that reads only the first three fields
+takes the rule to be wider than it is.
+
+- `conditions` is a list. Each entry has `source`, `mode` and `pattern`, and
+  nothing else.
+- FOG sorts all the conditions, so the first one can differ from the one that you
+  sent first.
+- An edit without `conditions` keeps them. `[]` removes them. `null` removes
+  them on v2, and keeps them on v1 and the unversioned routes.
+- On v2, a `PUT` must name `conditions`. Without it, FOG answers `422`.
+- A rule whose stored conditions cannot be read also answers `null`. FOG refuses
+  an edit of it with `400` until the edit sends a new list or `[]`.
 
 ## Before you start
 
