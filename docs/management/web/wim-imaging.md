@@ -167,6 +167,8 @@ and it can warn about a site that the host does not use.
 The capture writes `image.wim` and `image.json` to the image folder on the
 storage node. The Windows volume needs free space for the capture. The free
 space must be 70 % of the used bytes of the volume.
+With less, the capture stops before it writes anything. For a computer that is
+almost full, use an image with the Partclone engine: it needs no local copy.
 
 ## Import an existing WIM file
 
@@ -619,7 +621,7 @@ FOG shows a message when it refuses a WIM task. Each message has an entry.
 | `Host Primary Disk names a Linux device (<spec>); set a serial or WWN for a WIM deploy.` | [[kb/troubleshooting/wim-deploy-linux-primary-disk\|WIM deploy refuses a Linux Host Primary Disk]] |
 | `This WinPE media has no PowerShell storage cmdlets; add WinPE-StorageWMI.` | [[kb/troubleshooting/wim-media-no-storage-cmdlets\|WIM task stops, no PowerShell storage cmdlets]] |
 | `<N> files on the Windows volume are only in the cloud ...` | [[kb/troubleshooting/wim-capture-cloud-only-files\|WIM capture finds files that are only in the cloud]] |
-| `The Windows volume has <F> bytes free; the capture needs <N> (70 % of the <U> used bytes).` | [[kb/troubleshooting/wim-capture-not-enough-free-space\|WIM capture needs more free space]] |
+| `The Windows volume has <F> GiB free, and the capture needs <N> GiB (70 % of the <U> GiB used) for a temporary copy.` | [[kb/troubleshooting/wim-capture-not-enough-free-space\|WIM capture needs more free space]] |
 
 When the script fails, it opens a command prompt. The full log is
 `X:\fogwinpe.log`. The script also reports the failure to the server, and the
