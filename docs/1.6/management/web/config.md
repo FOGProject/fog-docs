@@ -20,8 +20,8 @@ tags:
 much more content is needed here
 
 >[!info] Applies to FOG 1.8.1 and later, and to `dev-branch` now
->**FOG Configuration** holds **Versions & Updates** (the FOG servers and their
->versions), **Certificates**, **MAC Address List**, **FOG Settings** and **Database Backup
+>**FOG Configuration** holds **Versions & Updates**, formerly **Home** (the FOG
+>servers and their versions), **Certificates**, **MAC Address List**, **FOG Settings** and **Database Backup
 >& Restore**. In FOG 1.8.0 and earlier, it also held the pages in the table
 >below. The old links redirect to the new pages. Who can open each page did not
 >change.
@@ -66,8 +66,8 @@ another setting is off or empty. For example, the ping settings show only while
 >The expanded version overview and the FOS channel selector are new in FOG 1.9.
 
 Open **FOG Configuration → Versions & Updates** to see the installed FOG version
-and the installed FOS kernels and initrds. This page was named **Home**. Its
-address did not change. FOG shows each boot file's version and release tag when
+and the installed FOS kernels and initrds. Before, the page
+name was **Home**. The page address is the same. FOG shows each boot file's version and release tag when
 it can identify them. A file can be present even when its metadata is
 unavailable.
 
@@ -143,12 +143,12 @@ build is newer than the installed file:
 ### Backup boot files
 
 An update can leave the old boot files beside the new ones, for example
-`bzImage.20260806-111046` or `init.xz.prev`. These backup copies are in a closed
-section named **Backup boot files**. Open it to see the **File**, **Role**,
-**Version** and **Release tag** of each copy.
+`bzImage.20260806-111046` or `bzImage.prev`. The page puts these backup files in
+a closed section named **Backup boot files**. Open it to see the **File**,
+**Role**, **Version** and **Release tag** of each backup file.
 
-A copy that a boot setting or a host uses is not a backup. It stays in the main
-table. The version tab of a Storage Node also has the **Backup boot files**
+A file that a boot setting or a host uses is not a backup file. It stays in the
+main table. The version tab of a Storage Node also has the **Backup boot files**
 section.
 
 ### Automatic updates
