@@ -57,6 +57,7 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 | Pull a host group | `remoteserver.edit`, `group.create` and `host.create` |
 | Apply the source export (FOG 1.9 and later) | `remoteserver.edit`, and create and edit on hosts and groups |
 | Save a scheduled Apply (FOG 1.9 and later) | The same as Apply the source export |
+| [[#Host image assignments\|Apply host image assignments]] (FOG 1.9 and later) | The same as Apply the source export, and `host.edit` and `image.view` |
 | Bind or release a host (FOG 1.9 and later) | `remoteserver.edit` and `host.edit`, for a host in your sites |
 | See [[#The bound state on the host\|Bound to Remote FOG host]] on a host (FOG 1.9 and later) | `remoteserver.view` |
 
@@ -69,6 +70,7 @@ The user of the token needs these permissions on the source:
 | **Show source groups** | `group.view` |
 | **Pull group** | `group.view` and `host.view` |
 | **Apply source export**, **Scheduled Apply** and **Compare hosts** (FOG 1.9 and later) | `group.view` and `host.view` |
+| [[#Host image assignments\|Apply host image assignments]] (FOG 1.9 and later) | `group.view`, `host.view` and `imagetransfer.pull` |
 
 When the source refuses the token for **Show source groups**, **Pull group**,
 **Apply source export** or **Compare hosts**, the message names the permission.
@@ -617,7 +619,9 @@ Apply knows which records it made, so it can update them later. It can also
 update a host that you [[#Bind an existing host|bind]].
 
 It applies the name, all MAC addresses, the hardware inventory and the group
-members. It does not apply images, snapins or other settings.
+members. It can also apply the image of a host, see
+[[#Host image assignments]]. It does not copy image files, and it does not apply
+snapins or other settings.
 
 The source token needs `host.view` and `group.view`. The source sends only the
 records that belong to it, see [[#Export origin]].
@@ -626,9 +630,11 @@ records that belong to it, see [[#Export origin]].
 2. If this server has sites, choose the **Destination site for new records**.
    With no choice, a user with one site gets that site. A user with more than one
    site must choose.
-3. On the server card, click **Apply source export**.
-4. Click **OK** to confirm.
-5. Read the report below the button.
+3. To also apply the images of the hosts, select **Apply host image
+   assignments**. See [[#Host image assignments]].
+4. On the server card, click **Apply source export**.
+5. Click **OK** to confirm.
+6. Read the report below the button.
 
 FOG applies nothing when you do not have the permission for one of the records.
 
@@ -658,6 +664,58 @@ source host:
 This can happen for a `name`, `mac`, `primary` or `binding` conflict. FOG names
 the local host only when you have `host.view` and the host is in your sites. If
 not, or if FOG finds no such host, the line has no local host part.
+
+### Host image assignments
+
+>[!info] Applies to FOG 1.9 and later
+
+**Apply host image assignments** sets which image each host uses, as on the
+source. It is off by default. You select it for each manual Apply, and in each
+schedule. It copies no image files.
+
+#### What you need first
+
+- Both servers run a FOG 1.9 version that has this option. If the source does
+  not have it, FOG changes no image and shows no message.
+- You picked the image from this source and pulled it, see [[#Pull an image]].
+- The linked image is **Up to date** with the source. The local image is enabled,
+  and the master node of the storage group holds a verified copy.
+- On the source, the image is enabled and has **Allow remote pull** ticked. FOG
+  does not share the assignment of a WIM edition image.
+- The source token has `host.view`, `group.view` and `imagetransfer.pull`. The
+  token can see the host and the image.
+- Your user has the permissions for Apply, and also `host.edit` and
+  `image.view`. The host is in your sites, and you can see the local image. For
+  a schedule, this is the **Run as** user.
+
+#### When FOG keeps the current image
+
+FOG sets an image only on a host that has no image, or that still has the image
+that Apply set. In each case below, the host keeps what it has. The report line
+is `Conflict: host <ID> <name> (<message>)`.
+
+| Message in the report | Cause | What to do |
+|---|---|---|
+| `The host has a local image assignment. Review it before changing it.` | The host had an image before Apply, or someone changed it here. | Keep it. If Apply never set an image on this host, you can remove the image. The next Apply then sets the image of the source. |
+| `The image was removed from this host on this server. Apply leaves it empty.` | Apply set an image, and then someone removed it from the host here. | Set an image on the host by hand, if it needs one. |
+| `The source cleared its image assignment. Review the local image.` | The host has no image on the source, but has one here. | Keep the local image, or remove it. |
+| `No available mapped image. Review this assignment.` | The image is not picked from this source, or the user cannot see the local image. | Pick and pull the image, or give the user access to it. |
+| `The mapped image is waiting for a verified current copy.` | The pull is not finished, or the local image is old, disabled or not verified. | Check [[#The state of a linked image\|the state of the linked image]]. Then apply again. |
+| `The source image link changed. Review this assignment.` | Apply set the image, and then someone unlinked the image and picked it again. | Set the correct image on the host by hand. |
+| `The host has an active task. Review the image assignment after it finishes.` | The host has a queued or running task. | Apply again after the task ends. |
+
+When the source does not share the image of a host, FOG changes nothing for that
+host. The report gives only the number of these hosts, for example:
+
+`The source did not share the image assignment of 2 hosts. Check there that the image is enabled and allows remote pull, and check the token permissions.`
+
+A scheduled Apply shows this number after **Image assignments not shared**. The
+number does not count as an item to review. A scheduled Apply counts the cases
+in the table under **Conflicts**, without the messages. To read the messages,
+run **Apply source export** with **Apply host image assignments** selected.
+
+Each image that FOG sets adds one to **Updated**. A pending host gets no image,
+and the report does not say so.
 
 ### Hardware reports between servers
 
@@ -721,7 +779,9 @@ schedules on the main server.
 2. Select **Enable scheduled Apply**.
 3. Type the **Interval in minutes**, from 5 to 1440. The default is 15.
 4. Select what to apply: **Hosts, MAC addresses, and inventory**, **Groups**, or
-   both. FOG applies group members only when you select both.
+   both. FOG applies group members only when you select both. To also apply the
+   images of the hosts, select the hosts and **Apply host image assignments**.
+   See [[#Host image assignments]].
 5. To limit the schedule to some groups, type their IDs on the source in
    **Source group IDs**, with commas between them. The ID is the number after
    `id=` in the address of the group's page on the source. With hosts selected,
@@ -742,7 +802,7 @@ click on **Apply source export** never run at the same time for one source.
 
 | What happened | What FOG does | What to do |
 |---|---|---|
-| The user was disabled or deleted, or lost a permission or the site | It pauses the schedule. | A user with the permissions saves the schedule again. |
+| The user was disabled or deleted, or lost a permission or the site. With **Apply host image assignments**, this includes `host.edit` and `image.view`. | It pauses the schedule. | A user with the permissions saves the schedule again. |
 | The pin or the server ID of the source changed, or the source refused the token | It pauses the schedule. | Correct the cause. Run **Apply source export** once, then save the schedule again. |
 | A selected group is no longer in the export of the source | It pauses the schedule. | Remove the group ID, or give the token access to the group. Then save the schedule. |
 | The source or the database did not answer | It tries again, with at most one hour between two tries. | Nothing. |
