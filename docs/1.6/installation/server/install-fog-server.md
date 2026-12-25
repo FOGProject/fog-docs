@@ -14,6 +14,7 @@ tags:
     - configuration
     - database
     - cli-switches
+    - 1_9-changes
 ---
 # Install FOG server
 
@@ -256,7 +257,9 @@ The channels map to branches like this:
 > To recover, go back to the line you came from, or restore a database dump
 > from before the step ran with `bin/revertupdate.sh`. See [[1.6/kb/troubleshooting/database-schema-update#this-database-ran-schema-steps-this-version-does-not-know|Database Schema Updates]].
 > Before you switch, check that `fogDBbackups` still holds a dump from before
-> this server joined the line you are leaving.
+> this server joined the line you are leaving. FOG 1.9 and later keeps only
+> the 3 most recent dumps, so copy that dump to another folder to keep it
+> longer. See [[1.6/installation/server/install-fog-server#Install backups|Install backups]].
 
 `staging` and `dev` still work as names, and always will, because servers
 installed before the names changed have one of them recorded. Be careful with
@@ -455,3 +458,17 @@ ignore the message.
 The installer in FOG 1.6.1 and later no longer runs that step, and it no longer
 installs the `lsb-release` package (fogproject#2124, 2026-11-23). The change
 is in FOG 1.6.1 and later.
+
+## Install backups
+
+>[!info] Applies to FOG 1.9 and later
+
+The installer makes two kinds of backup in the backup folder, which is
+`/home/` by default:
+
+- Web copy: `fog_web_<version>.BACKUP`
+- Database dump: `fogDBbackups/fog_sql_<version>_<date>_<time>.sql`
+
+A successful install keeps the 3 most recent of each and removes the older
+ones. An install that fails or is stopped removes nothing. To keep a backup
+longer, copy it to another folder.
