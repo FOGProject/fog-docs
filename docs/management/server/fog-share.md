@@ -172,14 +172,14 @@ with `--guest`, with `nfs`, and without `--users`.
 
 >[!warning]
 >Never make a writable share of a snapin folder. A snapin folder that is set
->only in the web interface, for one storage node, is not known to the script, so
+>only in the web interface, for one storage node, is not known to the command, so
 >it does not refuse that folder. A user could then change a snapin that FOG runs
 >on clients.
 
 ### Who can write
 
 Each user writes with the rights that their own account has in the folder. The
-script does not change the owner or the mode of a folder. Do that yourself.
+command does not change the owner or the mode of a folder. Do that yourself.
 
 ### Notes after the add
 
@@ -384,7 +384,7 @@ The command does not change the firewall or SELinux.
 - The storage account of FOG can replace a folder inside the image store with a
   link. The share then follows the link. The files there that `nobody`, or the
   Samba user, can read are then shared. In a writable share, the Samba user can
-  also change those that the account can.
+  also change the files there that its account can change.
 - Do not share a folder with snapins. The command does not know a snapin folder
   that is set only in the web interface, for one storage node.
 - FOG does not install Samba, and it has no web page for shares.
