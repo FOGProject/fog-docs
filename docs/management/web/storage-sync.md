@@ -663,8 +663,10 @@ shows the last recorded phase.
 The monitor lists one row per target for enabled images set to replicate.
 The **Source** column shows the configured sender when FOG can identify it.
 The **Destination** column shows the target node, its storage group and its
-configured pool when a pool record exists. **Details** shows the current image
-generation. The recorded observation has no historical sender or pool ID.
+configured pool when a pool record exists. **Current Local Generation** shows
+the current image generation. **Recorded Generation** identifies the generation
+of the native observation when one applies. The recorded observation has no
+historical sender or pool ID.
 
 | Status | Meaning |
 |---|---|
