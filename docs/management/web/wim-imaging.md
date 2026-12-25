@@ -375,7 +375,7 @@ without the file. A deploy of that image then makes no recovery partition.
 
 | Warning | Cause |
 |---|---|
-| `This Windows volume has no winre.wim, so a deploy of this image makes no recovery partition.` | No recovery partition of the disk has a `winre.wim` that the script can read. A file on a locked BitLocker volume is an example. The script log gives the reason for each partition that it could not read. |
+| `This Windows volume has no winre.wim, so a deploy of this image makes no recovery partition.` | No recovery partition of the disk has a `winre.wim` that the script can read. A file on a locked BitLocker volume is an example. `X:\fogwinpe.log` gives the reason for each partition that the script could not read. The BitLocker check comes later and can stop the capture. See [[kb/troubleshooting/wim-capture-bitlocker\|WIM capture finds a BitLocker signature]]. |
 | The same warning, followed by `<N> recovery partitions of the disk have one, and FOG cannot tell which one is right.` | More than one recovery partition has the file. |
 | `The Windows volume has no room for a copy of winre.wim (<N> bytes) from the recovery partition, so a deploy of this image makes no recovery partition.` | The volume does not have room for the copy in addition to the [[#Capture\|free space that the capture needs]]. |
 | `winre.wim could not be copied from the recovery partition (<reason>), so a deploy of this image makes no recovery partition.` | The copy failed. The warning gives the reason. |
@@ -393,7 +393,7 @@ Windows works in each case:
 
 | Warning | What to do |
 |---|---|
-| `No recovery partition was made: the image has no winre.wim in \Windows\System32\Recovery. Windows is installed.` | Find the [[#winre.wim at capture\|warning of the capture]] in its task log. Remove the cause and capture again. |
+| `No recovery partition was made: the image has no winre.wim in \Windows\System32\Recovery. Windows is installed.` | Capture the image again with **Create a recovery partition** on. If the capture puts a [[#winre.wim at capture\|warning]] in its task log, remove the cause and capture again. |
 | `No recovery partition was made: drive letter R: is in use in WinPE. Windows is installed.` | Remove the device that uses the letter `R:` and deploy again. |
 | `No recovery partition was made: winre.wim is too large for the reserved space. Windows is installed.` | Use an image with a smaller `winre.wim`. |
 | `No recovery partition was made: diskpart failed (exit <code>). Windows is installed.` | Deploy again. The cause shows on the screen of the computer during the deploy. |
