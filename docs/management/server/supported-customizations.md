@@ -96,6 +96,27 @@ rule each is what keeps "FOG's copy" and "yours" distinguishable.
 
 ---
 
+## Storage nodes
+
+**Automatic.** An update of a storage node keeps these files of the node, as an
+update of a full server does:
+
+- the [[#iPXE boot menu background|iPXE boot menu background]]
+- `refind.conf`, `refind.efi`, `refind_x64.efi`, `refind_ia32.efi` and
+  `refind_aa64.efi`
+- custom [kernels and inits](#kernels-and-inits-bzimage-initxz-)
+
+The copies are in `/opt/fog/customizations` on the node.
+
+The node reads the name of its background from `FOG_IPXE_BG_FILE`. If it gets
+no name, it keeps `bg.png`. If it cannot read the database at all, it also keeps
+the web backup of that update, `fog_web_<version>.BACKUP`.
+
+Older installers did not save these files on a node. See
+[[kb/troubleshooting/storage-node-update-loses-ipxe-files|A Storage Node Loses Its Custom iPXE Files After an Update]].
+
+---
+
 ## iPXE boot menu background
 
 **Automatic**, including when you have renamed the file.
