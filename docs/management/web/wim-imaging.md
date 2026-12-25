@@ -361,8 +361,12 @@ The deploy then adds one partition directly after the Windows partition:
 >Run `reagentc /disable` in Windows before the capture. Windows then moves
 >`winre.wim` back to `\Windows\System32\Recovery`.
 
-An image that you did not generalize with Sysprep can need `reagentc /enable`
-once in Windows. To see the state, run `reagentc /info`.
+After the deploy:
+
+- **State:** the deploy enables WinRE, with or without Sysprep. To see the
+  state, run `reagentc /info` in Windows.
+- **Permissions:** only administrators and the system can open or change the
+  files of WinRE.
 
 A failed recovery step does not fail the deploy, because Windows is already
 installed. The task log shows one of these warnings.
@@ -377,6 +381,7 @@ Windows works in each case:
 | `No recovery partition was made: winre.wim could not be copied. Windows is installed.` | Deploy again. The cause shows on the screen of the computer during the deploy. |
 | `No recovery partition was made: reagentc failed (exit <code>). Windows is installed.` | Deploy again. The cause shows on the screen of the computer during the deploy. |
 | `The recovery partition was made, but FOG could not confirm that Windows uses it. Run reagentc /info in Windows.` | Run `reagentc /info` in Windows. If WinRE is disabled, run `reagentc /enable`. |
+| `The recovery partition was made, but Windows RE was not enabled (exit <code>). Run reagentc /enable as administrator in Windows.` | Run `reagentc /enable` in a command prompt as administrator. |
 | `The recovery partition was made, but it could not be hidden (diskpart exit <code>).` | Windows can show the partition with a drive letter. Remove the letter in Disk Management. |
 
 A warning can end with `Some disk space was not given back to Windows.` Extend
