@@ -104,10 +104,15 @@ FOG enforces a floor, and you will meet it as a refusal:
 - You **cannot delete** the last administrator who can sign in with a local
   password, even when other administrators exist through a directory.
 - You **cannot convert** that account to an external identity either.
+- You **cannot make it API-only** (FOG 1.8.1 and later) or **disable it**
+  (FOG 1.9 and later).
 
-Both are refused with *"This would leave no account able to administer FOG
-without its identity provider."* To get past either, give another
+FOG refuses each with *"This would leave no account able to administer FOG
+without its identity provider."* To get past it, give another
 administrator account a local password first.
+
+From FOG 1.8.1, an API-only administrator does not count as that other
+administrator, because it cannot sign in to the web interface.
 
 The floor preserves; it does not require. An install that has deliberately
 moved every administrator to a directory has nothing left for this to

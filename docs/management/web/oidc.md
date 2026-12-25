@@ -539,7 +539,10 @@ Two rules back it up, and you will meet them as refusals:
   directory.
 - **You cannot convert that account to an external identity** either.
 
-FOG refuses both with *"This would leave no account able to administer
+The same floor covers making the account API-only or disabling it. See
+[[local-login|The Local Login Page]].
+
+FOG refuses each with *"This would leave no account able to administer
 FOG without its identity provider."* To get past it, give another
 administrator account a local password first.
 
