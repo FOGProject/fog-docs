@@ -43,7 +43,8 @@ workaround for those.
 This also works for a node that still has an older installer.
 
 1. In the backup folder on the node, open `fog_web_<version>.BACKUP`.
-   `<version>` is the version that the update installed.
+   `<version>` is the version that the update installed. For where the backup folder is, see
+   [[management/server/supported-customizations#What is NOT automatically preserved|Supported customizations]].
 2. Copy the files you lost from its `service/ipxe/` folder back to
    `<webroot>/service/ipxe/`.
 
