@@ -136,7 +136,8 @@ an `Idempotency-Key` header. Use a new random value for each operation, for
 example a UUID.
 
 From FOG 1.9, these `POST` routes read it too: join, import, create with file,
-snapin file upload, plugin install, image restore and verify, lease import,
+snapin file upload, plugin install, image restore and verify, image engine
+change, lease import,
 webhook test and redeliver, enrollment decision, seat removal, saved filters,
 user preferences and the settings cache routes. A route that answers a secret
 never reads it. A plugin route does not read it. In
