@@ -103,6 +103,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   a storage node that runs no FOG software, for example a NAS
 - [[management/web/storage-sync#Background Operations|Background Operations]]:
   the background work that FOG services do on images
+- [[management/web/remote-fog-servers#Apply on a schedule|Scheduled Apply]]: keep
+  the hosts and groups of another FOG server up to date by itself
 - [[management/web/remote-fog-servers#Version information|Remote FOG Servers]]:
   the version overview, the **Fix** button, HTTPS by default for new nodes, and
   FOG Agent enrollment approval from another server
