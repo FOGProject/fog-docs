@@ -31,5 +31,5 @@ with a credential, the audit log records one of these values:
 A request that uses the browser session keeps the source of that session, for
 example `oidc`.
 
-An API row that FOG wrote before it recorded these values keeps an empty
-sign-in source.
+A row for an API request that signed in with a credential, written before FOG
+recorded these values, keeps an empty sign-in source.
