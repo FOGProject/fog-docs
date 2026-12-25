@@ -52,6 +52,15 @@ data.
 | System entries | `/etc/fog`, the `/var/log/fog` symlink, `/etc/cron.d/fog_reporting`, `/etc/nfs.conf.d/fog-nfs.conf` |
 | Web server | FOG's own virtual host (`fog.conf` or `001-fog.conf`) |
 | TFTP | The contents of the TFTP root — PXE binaries and boot menus |
+| NFS exports | `/etc/exports.d/fog.exports`. Also `/etc/exports.d/fog-pools.exports` and `/etc/exports.d/fog-pools.exports.inactive`, the exports of [[native-storage-pools\|additional image storage pools]], but only when the installer wrote them. A file of that name that you manage by hand stays |
+
+After FOG's export files are removed, the uninstaller runs `exportfs -ra`, so a
+running NFS server stops those exports right away, including the main image
+share. This happens with or without additional pools. If the `exportfs` command
+is missing, the uninstaller skips this step. If the command fails, the
+uninstall continues, and the error log gets this line:
+
+    exportfs -ra failed. Restart the NFS server to end FOG's exports.
 
 If your FOG lives somewhere other than `/opt/fog`, the uninstaller finds it
 the same way the installer does, via `/etc/fog/fog.conf`. You can also point

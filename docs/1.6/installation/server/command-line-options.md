@@ -465,7 +465,10 @@ The `-E` (`--no-exportbuild`) option keeps its meaning. The installer does not
 build exports, so it does not write `/etc/exports.d/fog.exports` and does not
 change `/etc/exports`. The warning about `no_root_squash` looks in both files.
 
-Uninstall removes `/etc/exports.d/fog.exports`.
+Uninstall removes `/etc/exports.d/fog.exports`. It also removes
+`/etc/exports.d/fog-pools.exports` and
+`/etc/exports.d/fog-pools.exports.inactive`, but only when the installer wrote
+them.
 See [[uninstall-fog-server|Uninstalling the Fog server]].
 
 ## Certificate options
