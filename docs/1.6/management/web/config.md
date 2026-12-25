@@ -528,10 +528,8 @@ For more help, see [[kb/troubleshooting/troubleshoot-email|Troubleshooting email
 >[!info] Applies to FOG 1.9 and later with a compatible FOS build
 
 In **FOG Configuration → FOG Settings → FOG Boot Settings**, the
-**Require technician confirmation before an intermediate reboot** option
-defaults to off. It uses the existing
-`FOG_REGISTRATION_SB_CONFIRM_REBOOT` setting and keeps its saved value
-on upgrade. If registration confirmation was already enabled, firmware
+`FOG_REGISTRATION_SB_CONFIRM_REBOOT` setting defaults to off. An upgrade
+keeps its saved value. If registration confirmation was already enabled, firmware
 updates and firmware preparation before a deployment also wait after
 upgrading to compatible Core and FOS versions.
 
