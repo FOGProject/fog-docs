@@ -176,10 +176,11 @@ about a Deploy task also applies to a custom deploy, with these points:
 - **An earlier custom deploy starts nothing.** This applies to a custom deploy
   that was created before the FOG update that added this behavior, and that
   finished before that update or less than 26 hours after it. FOG cannot tell
-  which of those computers joined since. The host's next custom deploy counts.
+  which of those computers joined the domain after that deploy. The host's
+  next custom deploy counts.
 - **A running task holds the rejoin.** While a custom deploy or a custom
   capture runs, FOG holds the rejoin and the OU placement.
-- **A canceled task counts.** If you cancel a custom deploy that is newer than
+- **A canceled custom deploy counts as the latest one.** If you cancel a custom deploy that is newer than
   a finished Deploy task, the finished task no longer starts a rejoin.
 - **FOG must be able to read the task types.** If it cannot, it starts nothing
   and answers the agent with `directory_task_unknown`. It drops a **Ready**
@@ -187,11 +188,11 @@ about a Deploy task also applies to a custom deploy, with these points:
   can read the types.
 
 >[!warning] Make a new task type
->Do not add `type=down` to an existing tool task type. The tasks of that type
->that were created after the FOG update then count as deploys, including tasks
->that ran before you changed the type. A host whose last such task ended in the
->7 days before its current start can get a rejoin. Make a new task type
->instead.
+>Do not add `type=down` to an existing task type that runs a tool. The tasks
+>of that type that were created after the FOG update then count as deploys,
+>including tasks that ran before you changed the type. A host whose last such
+>task ended in the 7 days before its last boot can get a rejoin. Make a new
+>task type instead.
 
 ### Phases you see
 
@@ -305,8 +306,8 @@ What a clear does:
   you cleared.
 - It uses up every Deploy task that exists for the host. An old task cannot
   start a new operation. To try again, deploy again or use Confirm Retry.
-  Custom deploys are used up too. If the stored state is unreadable and FOG
-  also cannot read the task types, the clear fails and changes nothing.
+- If the stored state is unreadable, the clear uses up custom deploys too. If
+  FOG also cannot read the task types, that clear fails and changes nothing.
 - It clears the server's record only. The agent can still hold its own
   record of the operation.
 
