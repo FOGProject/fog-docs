@@ -196,6 +196,8 @@ resource fits.
 | `POST /webhook/{id}/test` | `POST /webhooks/{id}/actions/test` | 202, the delivery |
 | `POST /webhook/delivery/{id}/redeliver` | `POST /webhook-deliveries/{id}/actions/redeliver` | 202, the delivery |
 | `POST /image/{id}/verify` | `POST /images/{id}/actions/verify` | 202 |
+| `GET /image/{id}/engine` | `POST /images/{id}/actions/preview-engine` | 200, the check |
+| `POST /image/{id}/engine` | `POST /images/{id}/actions/change-engine` | 200, the new engine |
 | `POST /plugin/{id}/install` | `POST /plugins/{id}/actions/install` | 200, the plugin |
 
 Two more routes have their own paths:

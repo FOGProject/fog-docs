@@ -390,11 +390,76 @@ Capture the image to give it data. A WIM image can also get its data from an
 [[management/web/wim-imaging#Import an existing WIM file|imported WIM file]]. A
 [[remote-fog-servers|pull from another FOG server]] also gives the image data.
 
-The audit log records the change as `image.engine.changed`. In the REST API, a
-`PUT` that names another engine gets a 400. Use `POST /image/{id}/engine`, which
-does the same check as the button. The read-only
+The audit log records the change as `image.engine.changed`. The read-only
 image field `dataState` is `1` after a change and `0` when the image has data
 again.
+
+##### Change the engine through the REST API
+
+A `PUT` or `PATCH` that names another engine gets a 400. To change the engine,
+first preview the change, then send the change. The REST API does the same check
+as the button. Both requests need the permission `image.edit`, because each one
+opens an SSH session to the storage nodes.
+
+| API | Preview | Change |
+|---|---|---|
+| [[kb/integrations/api-v1\|Version 1]] and unversioned | `GET /image/{id}/engine` | `POST /image/{id}/engine` |
+| [[kb/integrations/api-v2\|Version 2]] | `POST /images/{id}/actions/preview-engine` | `POST /images/{id}/actions/change-engine` |
+
+The preview changes nothing. It answers 200 even when FOG cannot change the
+engine. Its answer has these fields:
+
+| Field | Meaning |
+|---|---|
+| `from`, `to` | The engine now, and the engine after the change: `partclone` or `wim` |
+| `allowed` | `true` when the engine can change now |
+| `token` | The state that the preview saw. Send it with the change. It is empty when `allowed` is `false` |
+| `refusals` | Every reason that stops the change, each with a `code` and a `text`. A client must accept a `code` that it does not know |
+| `warnings` | What to check before the next capture. A warning stops nothing |
+| `schedules` | The names of the active schedules that cannot run with the new engine |
+| `notChecked` | The disabled storage nodes that FOG did not check. A node that you may not see has no name |
+
+The change needs two fields: `engine`, the new engine, and `token`, from the
+preview. The answer has `engine`, `from` and `generation`, the new generation of
+the image. Send an
+[[kb/integrations/api-write-safety#Idempotency-Key|Idempotency-Key]] with the
+change to make a retry safe.
+
+This example changes image 7 to `wim` with version 1. Copy the `token` from the
+answer of the first request into the second request.
+
+```bash
+curl -sS --fail-with-body -H "Authorization: Bearer $FOG_TOKEN" \
+  "https://fog.example.com/fog/api/v1/image/7/engine"
+
+curl -sS --fail-with-body -H "Authorization: Bearer $FOG_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"engine":"wim","token":"'"$ENGINE_TOKEN"'"}' \
+  "https://fog.example.com/fog/api/v1/image/7/engine"
+```
+
+This example does the same with version 2:
+
+```bash
+curl -sS --fail-with-body -X POST -H "Authorization: Bearer $FOG_TOKEN" \
+  "https://fog.example.com/fog/api/v2/images/7/actions/preview-engine"
+
+curl -sS --fail-with-body -H "Authorization: Bearer $FOG_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"engine":"wim","token":"'"$ENGINE_TOKEN"'"}' \
+  "https://fog.example.com/fog/api/v2/images/7/actions/change-engine"
+```
+
+These answers report a problem:
+
+| Answer | When |
+|---|---|
+| 400 | Version 1 and unversioned: `engine` or `token` is missing or is not text, or FOG does not know the engine that you name |
+| 422 | Version 2: a field of the change is missing or wrong |
+| 404 | The image does not exist. Version 1 and version 2 also answer 404 for an image outside your sites |
+| 403 | Unversioned: the image is outside your sites |
+| 409 | The change: the image has data or is in use, it already has this engine, or it changed after the preview. A change of a storage node after the preview also gets this answer. Version 1 puts every reason in `error` |
+| 409 | The preview: this version of FOG does not know the engine of the image |
 
 ### Remove dead UEFI boot entries
 
