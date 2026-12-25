@@ -312,6 +312,16 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
                                         that matches this FOG release) or latest
                                         (the newest FOS build). Recorded in
                                         .fogsettings, so updates keep it
+              --auto-update[=channel]   Opt in to unattended updates (FOG 1.9 and
+                                        later): a root-side systemd timer
+                                        (fog-update.timer, 03:00 plus up to 1h) runs
+                                        updatefog.sh --unattended from
+                                        /etc/fog/update.conf. channel is stable,
+                                        patches or beta; omit it to follow the
+                                        tracked channel. Off by default, recorded in
+                                        .fogsettings. Needs systemd
+              --no-auto-update          Turn unattended updates off and disable the
+                                        timer (FOG 1.9 and later)
               --restore-kernel-backup   Also restore the previous kernel/init set
                                         this run. Used by updatefog.sh when reverting;
                                         not normally passed by hand
@@ -747,6 +757,40 @@ both channels.
 >[!note] Applies to FOG 1.7.0 and later. Before that,
 >`updatefog.sh --channel stable --fos-channel latest` updates without
 >the option and says so. Use the **Kernel Update** tab on **Imaging → Boot → Kernels & Inits** in the web UI instead.
+
+## Unattended updates
+
+>[!info] Applies to FOG 1.9 and later
+
+Unattended updates are off by default. Turn them on with the installer:
+
+    ./installfog.sh --auto-update=stable
+
+| Option | What it does |
+| --- | --- |
+| `--auto-update=<channel>` | Turn unattended updates on for `stable`, `patches` or `beta`. Write the `=` |
+| `--auto-update` | Turn them on for the channel this server already tracks. A server on the `rc` channel must name a channel |
+| `--no-auto-update` | Turn them off and disable the timer |
+
+The installer creates the systemd timer `fog-update.timer`. The timer starts one
+run a day between 03:00 and 04:00 server time. If the server is off at that
+time, systemd starts the missed run after the next boot. The run uses
+`updatefog.sh --unattended`, which does the following:
+
+- It reads the channel and the FOS channel from `/etc/fog/update.conf`. The
+  installer writes that file. Do not edit it.
+- It updates to that channel, which then becomes the channel this server tracks.
+- It skips the run while an imaging task is queued or active.
+
+The setting stays on when you run the installer again without these options. To
+change the channel, pass `--auto-update=<channel>` again. Both options need
+systemd. Without it, the installer says so and changes nothing.
+
+The run works as root with no terminal and no SSH agent. A checkout with an SSH
+`origin` can fail for that reason. The installer warns you when it finds this.
+
+[[1.6/management/web/config#Automatic updates|Automatic updates]] describes
+where the web UI shows the status and the log of the last run.
 
 ## See also
 

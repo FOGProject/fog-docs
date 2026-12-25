@@ -57,6 +57,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   when the plugin is active, so turn it on before you upgrade.
 - A new user needs the password in both password fields. FOG refuses a user
   with an empty confirmation, with the message "Confirm the password."
+- Only root can read `fog_update_error.log`, the full output of `updatefog.sh`.
+  See [[1.6/management/web/config#Automatic updates|the update log]].
 
 ## Management
 
@@ -88,6 +90,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   keep a host when its computer gets new hardware
 - [[1.6/management/web/config#FOG Version Information|FOG Version Information]]:
   the version overview and the FOS channel selector
+- [[1.6/management/web/config#Automatic updates|Automatic updates]]: the version
+  information page shows the status and the log of unattended updates. See
+  [[1.6/installation/server/command-line-options#Unattended updates|how to turn them on]]
 - [[1.6/management/web/config#Capture auto-repair|Capture auto-repair]],
   [[1.6/management/web/config#Other Tag labels|Other Tag labels]] and
   [[1.6/management/web/config#Organization logo|Organization logo]]: new
