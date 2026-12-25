@@ -42,6 +42,7 @@ The page has these items:
 | --- | --- |
 | List All Hardware Models | The models, with the columns Name, Description, Rules and Hosts. Select one or more rows and use **Delete selected**, which is below the rows on the left. |
 | Create New Hardware Model | A form with a name and a description |
+| Rule order | All rules of all models, in the order FOG tries them (FOG 1.9). See [[#Rule order\|Rule order]]. |
 | Manufacturers and Aliases | The vendor names that rules use. It is a page of its own in FOG 1.9. See [[#Manufacturers and aliases\|Manufacturers and aliases]] |
 | Hosts With No Model | The hosts that have an inventory and no model. See [[#Hosts With No Model\|Hosts With No Model]] |
 
@@ -63,7 +64,9 @@ When you delete a model, FOG deletes its rules. The hosts that held it return to
 
 A rule belongs to a **manufacturer**. FOG reads the **System Manufacturer**
 string of the host. It looks for a manufacturer with that name, or with an alias
-of that name. Only the rules of that manufacturer apply to the host.
+of that name. Only the rules of that manufacturer apply to the host. In FOG 1.9
+and later, the rules for [[#Rules for any manufacturer|Any manufacturer]] apply
+to it too.
 
 The same product string from two vendors is two different machines. The
 manufacturer keeps them apart.
@@ -122,6 +125,10 @@ opens a form with the four fields. To remove rules, select one or more rows and
 select **Remove selected**, which is below the rows on the left. FOG asks you to
 confirm.
 
+In FOG 1.9 and later, the tab also shows the **Position** of each rule in the
+[[#Rule order|Rule order]] list, and links to that list. The position counts the
+rules of all models. A new rule goes to the end of the list.
+
 FOG refuses a rule that is not valid. The message names the problem.
 
 To edit a rule:
@@ -167,14 +174,9 @@ An empty inventory string never matches a rule.
 >[!info] Applies to FOG 1.9 and later
 
 Set the manufacturer of a rule to **Any manufacturer** to match a machine by one
-string only. FOG tries such a rule in two cases:
-
-- No rule of the machine's own manufacturer matches.
-- The manufacturer of the machine is not in the catalog.
-
-So a rule that names a manufacturer always wins over one that does not. If the
-rules of the machine's own manufacturer are ambiguous, the match stays
-ambiguous.
+string only. Such a rule applies to every machine, also one whose manufacturer
+is not in the catalog. Its position in the [[#Rule order|Rule order]] list
+decides when FOG tries it, the same as for every other rule.
 
 A computer that reports no manufacturer and no model strings keeps the model that
 it has.
@@ -188,8 +190,17 @@ it has.
 
 ### Which rule wins
 
-- A rule that names the manufacturer of the host beats a rule for **Any
-  manufacturer** (FOG 1.9). The points below apply inside each of the two groups.
+>[!info] Applies to FOG 1.9 and later
+>All rules of all models are one list. FOG tries the rules from the top and
+>stops at the first match. You set the order. See [[#Rule order|Rule order]].
+
+The first rule that matches gives the host its model. The mode of a rule does
+not change this, and neither does a rule for **Any manufacturer**. An **Equals**
+rule lower in the list does not beat a **Contains** rule above it.
+
+In FOG 1.8, FOG ranks the rules itself, and the order of the rules never changes
+the answer:
+
 - An **Equals** rule beats every other rule. If an **Equals** rule matches the
   host, FOG ignores the other modes.
 - If no **Equals** rule matches, FOG uses the matching **Starts with**, **Ends
@@ -197,10 +208,72 @@ it has.
 - In the winning group, the matching rules must name one model. Two rules for
   the same model are not a conflict.
 - If the matching rules name two or more models, the match is **ambiguous**.
-  The host gets no model.
+  The host gets no model. To fix it, add an **Equals** rule for the right model,
+  or remove a rule.
 
-The order of the rules never changes the answer. To fix an ambiguous match,
-add an **Equals** rule for the right model, or remove a rule.
+## Rule order
+
+>[!info] Applies to FOG 1.9 and later
+
+Select **Rule order** on the Hardware Models page. The list shows every rule of
+every model, with the columns Position, Model, Manufacturer, Source, Mode and
+Pattern. FOG tries the rules from the top and stops at the first match.
+
+To change the order:
+
+1. Drag a row, or use its buttons in the **Move** column: **To the top**,
+   **Up**, **Down** and **To the bottom**. The buttons also work with the
+   keyboard.
+2. Select **Save order**. Nothing changes before you save.
+
+A new order changes no host by itself. Hosts keep their model until the
+inventory is read again, or until you select
+[[#Apply rules now|Apply rules now]].
+
+If somebody added or removed a rule since you opened the list, FOG saves
+nothing and says: "Somebody added or removed a rule since you opened this list.
+Nothing was saved. Reload the page and set the order again." If two users save
+an order for the same set of rules, the last save wins.
+
+A new rule goes to the end of the list, and so does a restored rule. When you
+delete a rule, the rules below it move up.
+
+To see the list you need `hardwaremodel.view`. To change the order you need
+`hardwaremodel.edit`. Without it, you see the list and no control. A new order
+can also need more rights. See [[#Permissions|Permissions]].
+
+### Example: lab machines before the general rule
+
+The lab computers are ThinkPad T580 machines, and their asset tags start with
+`LAB-`. You want them in their own model. You have two rules:
+
+| Position | Model | Source | Mode | Pattern |
+| --- | --- | --- | --- | --- |
+| 1 | T580 lab | Asset tag | Starts with | `LAB-` |
+| 2 | ThinkPad T580 | System product | Equals | `ThinkPad T580` |
+
+Both rules name the manufacturer `LENOVO`. A lab computer matches both rules.
+It gets the model `T580 lab`, because that rule is first. Every other T580
+does not match rule 1, so it gets the model `ThinkPad T580` from rule 2.
+
+If you add the lab rule after the general rule, it goes to the end. Move it
+above the general rule, and select **Save order**. Otherwise the lab computers
+get the general model.
+
+### After an upgrade
+
+The upgrade numbers your rules once, in the order FOG used before, so that order
+is kept.
+
+One case changes. A machine that matched the rules of two models at the same
+level got no model. It now gets the model of the first of those rules, at its
+next inventory or at **Apply rules now**. Every other machine keeps its model.
+
+>[!warning] Check the machines that matched two models
+>If the model that such a machine now gets holds [[#Images|images]], the machine
+>can deploy them from **Deploy by Hardware Model** with no login. The firmware
+>update of the boot menu refused such a machine when it was not registered. It
+>now uses the [[#Firmware policy|firmware policy]] of that model.
 
 ## How a host gets a model
 
@@ -225,7 +298,7 @@ The reasons that Automatic shows are:
 - A rule matches.
 - The manufacturer is not in the catalog.
 - No rule matches.
-- Rules of more than one model match.
+- Rules of more than one model match (FOG 1.8 only).
 - The inventory is blank.
 
 Rules never change a host that is set to **None** or to a model. Set the host
@@ -280,7 +353,9 @@ Select one host in the table. Then select **Create rule from selected**, which
 is below the rows on the right. The button stays disabled until one host is
 selected. FOG opens a rule form with the strings of that host filled in. Choose
 the model and the mode, and save the rule. Then select **Apply rules now** to
-give the model to the hosts that match.
+give the model to the hosts that match. In FOG 1.9 and later, the new rule is at
+the end of the list, so a rule above it can match first. See
+[[#Rule order|Rule order]].
 
 ## Apply rules now
 
@@ -309,7 +384,7 @@ When the run finishes, FOG shows the counts in one message:
 | changed | The host got a different model, or lost its model. |
 | unchanged | The host already held the model that the rules give. |
 | with no match | No rule matched, or the manufacturer is not in the catalog. |
-| ambiguous | Rules of more than one model matched. |
+| ambiguous | Rules of more than one model matched. FOG 1.9 has no such count. |
 
 ## Firmware policy
 
@@ -452,8 +527,7 @@ its own shutdown option.
 | Two or more enabled images | The menu shows a list. Choose one. |
 | No enabled image | The menu says so and deploys nothing. |
 
-The menu also says so when no rule matches the machine, or when rules of more
-than one model match.
+The menu also says so when no rule matches the machine.
 
 The deploy creates no host. After it, the machine is still not registered.
 
@@ -524,6 +598,8 @@ More rules apply:
   and `hardwaremodel.edit`. When it holds bundles, the user needs `bundle.edit`
   and `hardwaremodel.edit`. A site-limited admin cannot make these changes. FOG
   answers `403`. A model with no images and no bundles has no extra rule.
+- A new [[#Rule order|rule order]] is such a change too (FOG 1.9). It applies to
+  each model with a rule that moves above a rule of another model.
 - The **Hardware model** choice on the host **Inventory** tab saves through
   `host.edit`, like the other inventory fields.
 - A user with `host.view` sees the model name on the **Host devices** table and
@@ -534,6 +610,12 @@ The REST API uses the same permission. The route classes are `hardwaremodel`,
 `hardwaremodelrule`, `hardwaremanufacturer`, `hardwaremanufactureralias`,
 `hardwaremodelbundleassociation` (the bundle grants) and
 `hardwaremodelimageassociation` (the images).
+
+In FOG 1.9 and later, a rule has the field `order`, its place in the one list of
+all rules. You can read and write it. A write puts the rule at that place, and
+the rules from there on move down. A number past the end is the end. A create
+without `order` adds the rule at the end. A create with an `order` before the
+end needs `hardwaremodel.edit` too.
 
 ## Before you start
 

@@ -19,6 +19,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[management/web/hardware-models#Rule order|Hardware model rules are one ordered list]]:
+  FOG tries the rules from the top and stops at the first match. The upgrade
+  keeps the order. A machine that matched two models got no model, and now gets
+  the first one.
 - [[1.6/installation/server/install-fog-server#Install backups|Install backups]]:
   a successful install keeps only the 3 most recent web copies and the 3 most
   recent database dumps, and removes the older ones. Copy a backup to another
