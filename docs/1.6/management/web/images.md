@@ -352,6 +352,15 @@ need the permission `image.edit`.
 3. Click **Change engine** in the dialog. The page loads again, and you lose
    unsaved changes.
 
+**The WinPE boot media warning.** A change to **WIM (WinPE)** also warns when
+FOG finds no complete WinPE boot media that is set to
+[[management/web/winpe-media#Use for WIM imaging (FOG 1.9)|Use for WIM imaging]].
+This warning does not stop the change. The text is:
+
+```
+A WIM image needs WinPE boot media, and FOG found no complete one that is set to "Use for WIM imaging". Turn on that setting for one on the WinPE Boot Media page.
+```
+
 **The storage node check.** FOG asks each enabled storage node over SSH. Every
 one of them must answer, because a node that does not answer can still hold
 data of the image. A node that FOG cannot check refuses the change. These are
@@ -374,7 +383,7 @@ FOG does not find files at an older **Image Path** of the image.
 - It resets the image manager, the compression, the WIM options, the sizes and
   the architecture to their defaults.
 - It revokes the [[#Deploy Image by PIN|boot PINs]] of the image.
-- It ends the open transfers of the image to other FOG servers.
+- It stops the copies of the image that other FOG servers make now.
 
 The dialog also lists the schedules that cannot run with the new engine. The
 schedules stay, and FOG refuses them.
