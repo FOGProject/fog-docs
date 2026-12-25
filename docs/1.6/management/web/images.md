@@ -352,8 +352,8 @@ need the permission `image.edit`.
 3. Click **Change engine** in the dialog. The page loads again, and you lose
    unsaved changes.
 
-**The WinPE boot media warning.** A change to **WIM (WinPE)** also warns when
-FOG finds no complete WinPE boot media that is set to
+**The WinPE boot media warning.** A change to **WIM (WinPE)** can show one more
+warning. FOG shows it when no complete WinPE boot media is set to
 [[management/web/winpe-media#Use for WIM imaging (FOG 1.9)|Use for WIM imaging]].
 This warning does not stop the change. The text is:
 
