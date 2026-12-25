@@ -6,6 +6,8 @@ aliases:
     - now has its files in the folder
     - still needs the file
     - FOG could not check whether an image in Recently Deleted has its files in the folder
+    - The folder of another image is now inside the folder
+    - This storage node cannot check whether an image in Recently Deleted has its files in the folder
 description: Why FOG refuses a capture or another write into a folder that an image in Recently Deleted needs for a restore, and what to do
 context_id: capture-refused-deleted-image-folder
 tags:
@@ -105,8 +107,10 @@ error log, fix it, and try again.
 
 FOG also checks Recently Deleted before it copies an image to another storage
 node. When a deleted image needs the files on that node, FOG copies nothing to
-that node. The other nodes get the image. The image page shows **Failed** for
-the node, with this reason. It names no image:
+that node. The other nodes still get the image, with one exception: a node that
+waits for its own copy sends the image to no other node, so other nodes can wait
+too. The image page shows **Failed** for the node, with this reason. It names no
+image:
 
 ```text
 An image in Recently Deleted still has its files in the folder <folder>. Delete it there for good, or change the path of this image. If you do not see it there, ask an administrator. Nothing was moved or deleted.
@@ -116,7 +120,25 @@ Do one of the two steps in [[#What to do|What to do]]. You do not have to start
 the copy again: the next replication pass copies the image. When you restore the
 deleted image in place of deleting it, change the path of your image.
 
-A node can also show this message:
+The replication log has the reason too, in this line:
+
+```text
+<name>: not copying to <node>: <reason>
+```
+
+A node whose copy is already confirmed for the current image keeps its state. So
+does a node where a check found problems in the copy. When nothing stops the copy
+any more, FOG removes the reason and checks the copy again.
+
+A node can also show one of these messages:
+
+| Message | What to do |
+|---|---|
+| `Another image now has its files in the folder <folder>. Change the path of this image. Nothing was moved or deleted.` | Change the path of your image. |
+| `The folder of another image is now inside the folder <folder>. The next pass leaves it out. Nothing was moved or deleted.` | Wait for the next pass. |
+| `FOG could not check whether an image in Recently Deleted has its files in the folder <folder>. The FOG error log has the cause. Nothing was moved or deleted.` | Read the cause in the FOG error log and fix it. |
+
+A storage node whose view of the database is too old shows this message:
 
 ```text
 This storage node cannot check whether an image in Recently Deleted has its files in the folder <folder>: its view of the database is from an older version of FOG. Update the main FOG server first. If it is up to date, run its installer again. Nothing was moved or deleted.
