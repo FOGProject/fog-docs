@@ -33,14 +33,14 @@ The first folder of the image path is one of these names, in any letter case:
 
 FOG uses these folders in the image store. `dev` holds the captures in progress.
 The other two hold the scripts of the administrator. A capture or a delete of an
-image in one of these folders would replace or remove it.
+image in one of these folders would replace or remove the folder.
 
-So `dev`, `Dev`, `dev/x`, `\dev` and `postinitscripts` are all refused.
+So FOG refuses `dev`, `Dev`, `dev/x`, `\dev` and `postinitscripts`.
 
 ## What to do
 
-Use another folder name. Only the whole name of the first folder counts, so
-`developer`, `dev2` and `lab/dev` are allowed.
+Use another folder name. FOG compares only the whole name of the first folder,
+so it accepts `developer`, `dev2` and `lab/dev`.
 
 ## Images that already have such a path
 
