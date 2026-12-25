@@ -237,6 +237,11 @@ working. A request that presents no credential counts nothing.
 The limit can only refuse a request earlier. It never lets a request skip a
 credential test and never changes who is allowed.
 
+>[!info] Applies to FOG 1.9 and later
+>The sign-in page of the web interface uses the same limit and the same count for
+>each user name. So wrong passwords on the page and in the API count together. See
+>[[kb/troubleshooting/too-many-failed-sign-ins|Too Many Failed Sign-Ins]].
+
 ### Settings
 
 Under FOG Configuration → FOG Settings → API System:
@@ -257,7 +262,7 @@ A value that is not a number reads as its default.
 | Traffic | Why |
 |---|---|
 | `/agent/v1/*` | The fog-agent on each host. It is machine traffic at fleet scale: 10,000 agents that poll every 60 seconds send about 167 requests each second. It has no API token to count. |
-| A browser with a session cookie | A person in the web interface, which the CSRF check already protects. |
+| A browser with a session cookie | A person in the web interface, which the CSRF check already protects. In FOG 1.9, failed sign-ins on the sign-in page do count. |
 | Storage nodes, FOS, the legacy FOG client and the FOG services | They do not use the REST router. They use their own scripts and the database. |
 
 A path that only contains `agent/v1/` is a REST route and is counted.

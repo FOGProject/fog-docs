@@ -21,6 +21,7 @@ or github issues to report the problem and get help.
 - [[troubleshoot-ftp|Troubleshooting FTP]]
 - [[sector-size-mismatch|Deploy Refused — Sector Size Mismatch]]
 - [[stored-key-missing|Stored Secret Key Missing or Wrong]] — FOG 1.9 and later
+- [[too-many-failed-sign-ins|Too Many Failed Sign-Ins — the Right Password Is Refused]] — FOG 1.9 and later
 - [[hybrid-mbr-capture-errors|Capture stops - GPT-HYBRID or a failed partition table check]]
 - [[fogstorage-grants-incomplete|Installer Shows fogstorage Grants Incomplete]]
 - [[db-root-access-denied-after-update|Access Denied for root@localhost After a FOG Update]]
