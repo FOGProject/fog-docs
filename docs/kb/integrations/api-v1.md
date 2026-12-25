@@ -664,19 +664,19 @@ for every snapin of the host, or the ID of one snapin.
 For types 12 and 13, `false`, `0` and an ID that does not exist are not usable.
 The string `"true"` is not usable either. A `null` is the same as no value.
 
-A Single Snapin task must name one snapin:
+For a Single Snapin task, name the one snapin by its ID:
 
 ```json
 {"taskTypeID": 13, "deploySnapins": 7}
 ```
 
-`true` or `-1` is also accepted for type 13, and means every snapin.
-
-If you ask for every snapin in a snapin task for a host that has none, FOG
-refuses the call with `No snapins associated`. The snapins already queued for
-the host stay queued.
+FOG does not refuse `true` or `-1` for type 13. They queue every snapin, not one.
 
 These rules apply to `/fog/host/<id>/task` and `/fog/group/<id>/task`.
+
+On `/fog/host/<id>/task`, if a snapin task asks for every snapin and the host
+has none, FOG refuses the call with `No snapins associated`. The snapins already
+queued for the host stay queued.
 
 #### Deploy an archived generation
 
