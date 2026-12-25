@@ -76,13 +76,20 @@ are hidden by default:
   of a group has empty cells, because it is not for one host.
 - the **Hosts** tab of a group, an image, a snapin, a software item, a printer,
   a module and a site
+- the host lists on the **Overview** pages of hosts, groups, snapins and
+  software
+- the login, imaging and snapin history of a group
+- the **Software Status** list and the task **Logs**
+
+A history entry whose host was deleted stays in the list with empty cells.
 
 The **Host devices** table on the **Firmware** page always shows the hardware
 model, and it has the two tag columns.
 
 You need the view permission for hosts (`host.view`) to see, search or sort
 these columns on a list outside the host pages. Without it, the list opens
-without the columns.
+without the columns. Three Overview lists are then also limited: 200 hosts of a
+software item, 10 runs of a snapin and 5 recent tasks of a group.
 
 On **Export Hosts**, **CSV (All)** downloads every row matching the filters on
 that export page. The `hardwareModelID` field contains the model name.

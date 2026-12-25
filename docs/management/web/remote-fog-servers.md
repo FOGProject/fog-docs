@@ -56,6 +56,7 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 | Pick an image | `remoteserver.edit` and `image.create` |
 | Pull a host group | `remoteserver.edit`, `group.create` and `host.create` |
 | Apply the source export (FOG 1.9 and later) | `remoteserver.edit`, and create and edit on hosts and groups |
+| Save a scheduled Apply (FOG 1.9 and later) | The same as Apply the source export |
 | Bind or release a host (FOG 1.9 and later) | `remoteserver.edit` and `host.edit`, for a host in your sites |
 
 ## Add a server
@@ -626,6 +627,52 @@ FOG applies nothing when you do not have the permission for one of the records.
 
 FOG never overwrites a host or a group that you made on this server, unless you
 bind the host. When a value changed on both servers, your value stays.
+
+### Apply on a schedule
+
+**Scheduled Apply** repeats the Apply of one source by itself. Each source has
+its own schedule, and it is off until you turn it on. The schedule decides
+nothing for you: a conflict, a host to bind, and a record that is no longer in
+the export still wait for a person.
+
+You need one successful **Apply source export** from the source first, so that
+a person has seen the first result. The service `FOGSyncReplicator` runs the
+schedules on the main server.
+
+1. On the server card of the source, open **Scheduled Apply**.
+2. Select **Enable scheduled Apply**.
+3. Type the **Interval in minutes**, from 5 to 1440. The default is 15.
+4. Select what to apply: **Hosts, MAC addresses, and inventory**, **Groups**, or
+   both. FOG applies group members only when you select both.
+5. To limit the schedule to some groups, type their IDs on the source in
+   **Source group IDs**, with commas between them. The ID is the number after
+   `id=` in the address of the group's page on the source. With hosts selected,
+   the hosts of these groups come too. Leave the field empty for all records
+   that the token can see.
+6. Choose the **Destination site for new records** if this server has sites.
+7. Click **Save schedule**.
+
+A run uses the permissions and sites of the user who saved the schedule last,
+as they are at that time. The card shows this user after **Run as**. When you
+save the schedule of a different user, it runs as you from then on. For a
+directory user, FOG uses the roles from the last sign-in.
+
+The card also shows the state, **Last attempt**, **Last success**, **Next due**
+and the result counts. A run waits while the service does other work, such as an
+image pull, so it can start later than **Next due**. A scheduled Apply and a
+click on **Apply source export** never run at the same time for one source.
+
+| What happened | What FOG does | What to do |
+|---|---|---|
+| The user was disabled or deleted, or lost a permission or the site | It pauses the schedule. | A user with the permissions saves the schedule again. |
+| The pin or the server ID of the source changed, or the source refused the token | It pauses the schedule. | Correct the cause. Run **Apply source export** once, then save the schedule again. |
+| A selected group is no longer in the export of the source | It pauses the schedule. | Remove the group ID, or give the token access to the group. Then save the schedule. |
+| The source or the database did not answer | It tries again, with at most one hour between two tries. | Nothing. |
+| Another error | It tries again, and pauses after 7 failures in a row. | Read `fogsyncreplicator.log` in **FOG Configuration** → **Log Viewer**. |
+
+The audit log has an entry for each run that changed something, with the user it
+ran as and the source. A run that changes nothing writes no entry. A pause
+writes one entry with the reason.
 
 ### Bind an existing host
 
