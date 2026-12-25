@@ -41,6 +41,7 @@ or github issues to report the problem and get help.
 - [[replication-files-not-confirmed|Replication Log Says Files Are Not Yet Confirmed]] — FOG 1.6 and later
 - [[replication-deletes-good-copy|Replication Deletes a Good Copy on Another Storage Node]] — fixed on dev-branch
 - [[image-recopied-every-pass|Image Is Copied Again on Every Replication Pass]] — fixed on dev-branch
+- [[storage-group-delete-queued-file-deletion|A Storage Group Cannot Be Deleted Because of a Queued File Deletion]] — fixed on dev-branch
 - [[new-storage-node-replicates-slowly|Replication to or From a New Storage Node Is Very Slow]] — fixed on dev-branch
 - [[deploys-wait-behind-firmware-window|Deploys Wait Behind a Deploy That Waits for the Firmware Window]] — fixed on dev-branch
 - [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.7.0

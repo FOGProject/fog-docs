@@ -35,4 +35,4 @@ Only a file deletion that must still run stops the delete, because its files are
 ## What to do
 
 - Update the FOG server.
-- If FOG still refuses, a file deletion is queued or runs. Wait until it is complete, or cancel it. Then delete the group.
+- If FOG still refuses, a file deletion is queued or runs. Wait until it is complete, or cancel it in **Tasks**, **Queued Path Deletions**. Then delete the group.
