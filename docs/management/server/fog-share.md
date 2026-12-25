@@ -195,7 +195,7 @@ Each share is in one of these states:
 | `on` | no state text | The share is active. |
 | `not active` | `(not active: run off, then on)` | The share is in its file, but it is not shared. Run `off`, then `on`. |
 | `off` | `(off)` | `off` ended the share and kept its definition. |
-| `still shared` | `(still shared: run off again)` | The end of the share is not confirmed, so computers can still read the folder. Run `off` again. |
+| `still shared` | `(still shared: run off again)` | The end of the share is not confirmed, so computers may still be able to read the folder. Run `off` again. |
 
 `list` cannot use a definition that is damaged, or that an account other than
 `root` can change. It then shows a warning, still shows the other shares, and
