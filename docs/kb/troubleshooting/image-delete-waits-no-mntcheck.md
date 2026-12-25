@@ -3,7 +3,7 @@ title: A Deleted Image Waits in the Queue — No .mntcheck on the Node
 aliases:
     - A Deleted Image Waits in the Queue
     - No .mntcheck (is the image disk mounted?)
-description: A deleted image stays in the file delete queue when a storage node does not show the image and its image folder has no .mntcheck file
+description: Why a deleted image stays in the file delete queue when a node has no .mntcheck file
 context_id: image-delete-waits-no-mntcheck
 tags:
     - troubleshooting
@@ -46,8 +46,8 @@ it finds, with or without `.mntcheck`.
   touch <image folder>/.mntcheck
   ```
 
-  A node without `.mntcheck` keeps the entry in the queue even when FOG already
-  deleted the files there. This occurs when another node failed.
+  A node where FOG already deleted the files can also wait for its
+  `.mntcheck` file.
 - As an alternative, cancel the entry in the file delete queue.
 
 >[!warning]
