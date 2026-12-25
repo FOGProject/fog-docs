@@ -166,6 +166,35 @@ run the operation again, deploy again or use Confirm Retry.
 A Deploy task for a computer that is in a workgroup plans a domain join
 instead of a rebind.
 
+### Custom task types
+
+A custom task type with `type=down` in its **Kernel Arguments** is a custom
+deploy. This includes a custom multicast type. When a custom deploy finishes,
+FOG starts the rejoin once, as it does after a Deploy task. What this page says
+about a Deploy task also applies to a custom deploy, with these points:
+
+- **An earlier custom deploy starts nothing.** This applies to a custom deploy
+  that was created before the FOG update that added this behavior, and that
+  finished before that update or less than 26 hours after it. FOG cannot tell
+  which of those computers joined the domain after that deploy. The host's
+  next custom deploy counts.
+- **A running task holds the rejoin.** While a custom deploy or a custom
+  capture runs, FOG holds the rejoin and the OU placement.
+- **A canceled custom deploy counts as the latest one.** If you cancel a
+  custom deploy that is newer than a finished Deploy task, the finished task no
+  longer starts a rejoin.
+- **FOG must be able to read the task types.** If it cannot, it starts nothing
+  and answers the agent with `directory_task_unknown`. It drops a **Ready**
+  plan that it can no longer confirm, and plans it again at the next poll that
+  can read the types.
+
+>[!warning] Make a new task type
+>Do not add `type=down` to an existing task type that runs a tool. The tasks
+>of that type that were created after the FOG update then count as deploys,
+>including tasks that ran before you changed the type. A host whose last such
+>task ended in the 7 days before its last boot can get a rejoin. Make a new
+>task type instead.
+
 ### Phases you see
 
 The **Directory operation history** section of the tab shows the
@@ -278,6 +307,8 @@ What a clear does:
   you cleared.
 - It uses up every Deploy task that exists for the host. An old task cannot
   start a new operation. To try again, deploy again or use Confirm Retry.
+- If the stored state is unreadable, the clear uses up custom deploys too. If
+  FOG also cannot read the task types, that clear fails and changes nothing.
 - It clears the server's record only. The agent can still hold its own
   record of the operation.
 
@@ -341,7 +372,7 @@ host. The most common are these:
 | `rejoin_target_changed` | The account in AD is not the one you confirmed. Inspect and confirm again |
 | `directory_task_in_progress` | An imaging task for the host is still open |
 | `directory_task_expired` | The Deploy task completed more than 24 hours ago |
-| `directory_task_unknown` | FOG cannot tell whether the Deploy task applies, for example because the computer has not booted since it completed |
+| `directory_task_unknown` | FOG cannot tell whether the Deploy task applies, for example because the computer has not booted since it completed. FOG also answers this when it cannot read the task types |
 | `directory_observation_required` | The agent must send a new observation first. If it repeats on every poll, the computer cannot find a domain controller for the host's **Domain Name**; see [[kb/troubleshooting/fog-agent-troubleshooting\|FOG Agent Troubleshooting]] |
 | `directory_membership_unknown` | The computer is not in a domain, but FOG's stored report for it does not say workgroup. After a Deploy, the server asks the agent to send the report again. On FOG 1.6.1 and earlier, a re-imaged PC can keep the old report; see [[kb/troubleshooting/fog-agent-troubleshooting\|FOG Agent Troubleshooting]] |
 | `directory_role_unsupported` | The computer is not a workstation or a member server |
