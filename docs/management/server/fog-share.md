@@ -261,9 +261,10 @@ Add `--web` to `add`:
 /opt/fog/bin/fog-share add smb drivers /images/drivers --users "alice" --web
 ```
 
-The mark says that the web page of FOG may turn the share off and on. FOG has no
-web page for shares, and the web server cannot run the command. To mark a share
-that exists, remove it, then add it with `--web`.
+`--web` marks a share for the web page of FOG, so that the page may turn it off
+and on. The mark alone adds nothing to the web interface: FOG has no web page
+for shares, and the web server cannot run the command. To mark a share that
+exists, remove it, then add it with `--web`.
 
 A marked share has a `rev`, a random value. `list --json` shows it. With
 `--if-rev`, `off` and `on` run only when the share still has that `rev`:
@@ -307,10 +308,10 @@ The command does not change the firewall or SELinux.
 | `/etc/samba/smb.conf` | One marked `include` line at the end |
 | `/etc/fog/shares-off/<name>.share` | One definition for each share that is off |
 
-Do not edit these files or that line. A definition is used only when `root` owns
-it, no other account can write to it, and it is not a link. Before it adds the line, the command
-copies `smb.conf` to `smb.conf.fog-share.<date>` in the same folder. Delete the
-copy when you do not need it.
+Do not edit these files or that line. A definition is used only when `root`
+owns it, no other account can write to it, and it is not a link. Before it adds
+the line, the command copies `smb.conf` to `smb.conf.fog-share.<date>` in the
+same folder. Delete the copy when you do not need it.
 
 The installer does not touch these files, so an update keeps your shares. It
 does update the installed command.
