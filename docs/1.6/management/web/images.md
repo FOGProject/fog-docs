@@ -416,8 +416,10 @@ FOG does not find files at an older **Image Path** of the image.
 
 **What FOG resets.** The change does these things:
 
-- It resets the image manager, the compression, the WIM options, the sizes and
-  the architecture to their defaults.
+- It resets the image manager, the compression, the WIM compression, the
+  recovery partition option, the boot entry cleanup, the sizes and the
+  architecture to their defaults.
+- It keeps the value of [[#Turn off Fast Startup|Turn off Fast Startup]].
 - It revokes the [[#Deploy Image by PIN|boot PINs]] of the image.
 - It stops the copies of the image that other FOG servers make now.
 
@@ -706,6 +708,23 @@ curl -sS --fail-with-body -X POST -H "$auth" "$url/retry-engine-change"
 # Or cancel, only when job.canCancel is true.
 curl -sS --fail-with-body -X POST -H "$auth" "$url/cancel-engine-change"
 ```
+
+### Turn off Fast Startup
+
+A deploy can turn off Fast Startup in the deployed Windows, so a shutdown there
+is a full shutdown. The **Turn off Fast Startup** box is on the create page, the
+create dialog and the edit page, for both imaging engines. It is off by default.
+
+The option affects Windows images only. It changes the deployed computer, not
+the image and not the source computer.
+
+For a Partclone image with the box checked, FOG sends FOS the kernel argument
+`faststartupoff=1` with a deploy task, a multicast deploy and a deploy without a
+task. A capture sends nothing.
+
+A WIM image uses WinPE instead. See
+[[management/web/wim-imaging#Turn off Fast Startup|Turn off Fast Startup]] on
+the WIM imaging page.
 
 ### Remove dead UEFI boot entries
 

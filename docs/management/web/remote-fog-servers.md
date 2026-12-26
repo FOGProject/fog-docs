@@ -282,6 +282,9 @@ generation, the size and **Ready to pull**.
 4. Click **Pull**.
 
 FOG creates a local image. The image is disabled and has **Allow remote pull** off.
+At the pick, a Partclone or WIM image takes
+[[1.6/management/web/images#Turn off Fast Startup|Turn off Fast Startup]] from
+the source. A later pull does not change it. You can change it on this server.
 The next pull pass fetches the files. When the first pull finishes, FOG enables
 the image if it was enabled on the source. FOG also adds the image to the storage
 group, so replication carries it to the other nodes of the group.

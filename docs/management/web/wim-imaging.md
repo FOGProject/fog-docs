@@ -399,8 +399,9 @@ v1.6.51 or later.
 
 An image can change from **Partclone** to **WIM (WinPE)**, or back. Use the
 **Change engine** button on the **General** tab of the image. FOG resets the
-settings of the old engine, the WIM options included. For an image that has
-data, FOG first
+settings of the old engine, such as **WIM Compression** and the recovery
+partition option. **Turn off Fast Startup** keeps its value. For an image that
+has data, FOG first
 [[1.6/management/web/images#Change the engine of an image that has data|deletes its files]].
 You cannot restore the deleted files.
 
@@ -583,11 +584,15 @@ the Windows partition in Disk Management to use that space.
 ### Turn off Fast Startup
 
 A WIM deploy can turn off Fast Startup in the deployed Windows. A shutdown there
-is then a full shutdown. Only a WIM image has this option, and it is off by
-default. To turn it on, open the image, check **Turn off Fast Startup** and
-save. The option is also on the page that creates a WIM image. An
+is then a full shutdown. The option is off by default. To turn it on, open the
+image, check **Turn off Fast Startup** and save. The option is also on the page
+that creates an image. An
 [[#Several images from one WIM file|edition image]] uses the option of the image
 that holds the file.
+
+A Partclone image has the same option. For that image, see
+[[1.6/management/web/images#Turn off Fast Startup|Turn off Fast Startup]] on the
+Images page.
 
 With the option on:
 
