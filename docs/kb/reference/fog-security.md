@@ -38,6 +38,9 @@ You get the following out of the box — no configuration required:
 -   **Encrypted client communication.** The FOG client and server exchange data
     using a per-host RSA key pair plus AES encryption, so client/server traffic
     isn't sent in the clear.
+-   **Root services run their own copy of the code.** The FOG services that run
+    as root load FOG's code from a folder that only root can change, not from
+    the web folder. See [[service-code-folder|Where the FOG services load their code]].
 -   **API tokens.** The REST API is gated by a server-wide API token plus
     per-user tokens — see [[kb/integrations/api-v1|the API page]].
 -   **Report token.** FOS reports firmware, disk health, network discovery,

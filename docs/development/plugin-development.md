@@ -1330,7 +1330,11 @@ an error.
    exact name), the `FOG\Plugins\<Segment>` in every `namespace` line, every
    `$node`, and the `$fog_plugin['name']`.
 2. Deploy to the web root (e.g. `copybacktrunk.sh "" "" "1.6"`) — only needed
-   for a bundled plugin; `/opt/fog/plugins/` is already live.
+   for a bundled plugin; `/opt/fog/plugins/` is already live. The services that
+   run as root do not load what you deploy to the web root. If your change is one
+   they use, run
+   `sudo bin/fog-service-code.sh` too. See
+   [[service-code-folder|Where the FOG services load their code]].
 3. In the UI: **Plugin System → Plugin Management → install/activate** your
    plugin.
 4. Confirm: the sidebar entry appears, **Create New** saves a row (check the

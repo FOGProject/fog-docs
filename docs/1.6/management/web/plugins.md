@@ -134,6 +134,10 @@ placed in `lib/plugins/` is silently removed by your next upgrade.
 `/opt/fog/plugins/` sits outside the web root precisely so that cannot happen.
 **Install third-party plugins there.**
 
+The services that run as root do not load a plugin that you put in
+`<webroot>/lib/plugins/` yourself. See
+[[service-code-folder|Where the FOG services load their code]].
+
 You do not need to do anything to make an external plugin's JavaScript, CSS and
 images load — FOG maintains a symlink for it automatically.
 
