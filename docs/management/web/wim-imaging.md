@@ -31,6 +31,7 @@ An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
 ## What you need
 
 - A WinPE media with the PowerShell packages. See [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]].
+- A WIM task needs a complete WinPE media that is set to **Use for WIM imaging**. FOG refuses a new WIM task without one.
 - A storage node with HTTPS settings. See [[1.6/management/web/storage-node#WIM imaging needs HTTPS|WIM imaging needs HTTPS]].
 - An https web address and a TLS pin for the FOG server.
 - A computer that boots in UEFI or in BIOS mode. It is an x86_64 computer.
@@ -152,9 +153,10 @@ The button changes only the nodes that you can edit.
 
 ### The warning on a new WIM task
 
-FOG still creates a WIM task when the server or its nodes are not ready. The
-message that confirms the new task then adds a warning. This applies to a task
-for one host, for several hosts, and for a group.
+With a complete WinPE media set to **Use for WIM imaging**, FOG still creates a
+WIM task when the server or its nodes are not ready. The message that confirms
+the new task then adds a warning. This applies to a task for one host, for
+several hosts, and for a group.
 
 If you have `image.view` and can see the image, the warning has a link to the
 box. That message stays until you close it. The warning names no storage node.
@@ -671,6 +673,7 @@ FOG shows a message when it refuses a WIM task. Each message has an entry.
 | `WIM images support only deploy and capture tasks.` | [[kb/troubleshooting/wim-only-deploy-and-capture\|WIM images support only deploy and capture tasks]] |
 | `A WIM task needs a registered host.` | [[kb/troubleshooting/wim-needs-registered-host\|A WIM task needs a registered host]] |
 | `WIM tasks do not support firmware-first deploys.` | [[kb/troubleshooting/wim-no-firmware-first\|WIM tasks do not support firmware-first deploys]] |
+| `No complete WinPE media is set to "Use for WIM imaging".` | [[kb/troubleshooting/wim-no-media-flagged\|No WinPE media is set to Use for WIM imaging]] |
 
 **The boot menu refuses the task**
 

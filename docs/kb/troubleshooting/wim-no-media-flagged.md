@@ -2,7 +2,7 @@
 title: No WinPE Media Is Set to Use for WIM Imaging
 aliases:
     - No complete WinPE media is set to "Use for WIM imaging".
-description: Why the boot menu refuses a WIM task when no Ready WinPE media has Use for WIM imaging checked
+description: Why FOG refuses a WIM task when no Ready WinPE media has Use for WIM imaging checked
 context_id: wim-no-media-flagged
 tags:
     - troubleshooting
@@ -15,13 +15,13 @@ tags:
 
 ## Symptom
 
-A host boots for a WIM task and does not start WinPE. The boot menu shows:
+FOG refuses to create a new WIM deploy or capture task, or a boot PIN for a WIM
+image. Or a host boots for a WIM task and does not start WinPE. FOG or the boot
+menu shows:
 
 ```
 No complete WinPE media is set to "Use for WIM imaging".
 ```
-
-The message shows on the screen of the host at boot.
 
 This message is in FOG 1.9 and later.
 
@@ -40,4 +40,5 @@ is **Incomplete** until the replace ends.
   missing files.
 - If you have no such media, build one. See
   [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]].
-- Boot the host again.
+- Create the task or the boot PIN again. If a task already waits, boot the host
+  again.
