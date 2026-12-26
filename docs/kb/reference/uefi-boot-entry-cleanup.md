@@ -20,7 +20,8 @@ partitions or files that are gone. FOS can remove these dead entries after a
 deploy.
 
 FOS does this only when the FOG server sends `cleanbootentries=1`. Any other
-value is off. To turn it on for an image, select
+value is off. The additional `cleanorphanedbootentries=1` flag extends the
+check when conservative cleanup is enabled. To turn it on for an image, select
 [[1.6/management/web/images#Remove dead UEFI boot entries|Remove dead UEFI boot entries]].
 
 FOS does not create, repair, rename or reorder entries. It only
@@ -35,8 +36,19 @@ FOS needs proof from the disk. One of these must be true:
 - The partition of the entry is on a target disk now, and its boot file is not
   on that partition.
 
-Everything else stays. FOS knows a partition by its GPT partition ID. It reads
-the IDs of the target disks before the first write.
+With conservative cleanup, everything else stays. FOS uses GPT partition IDs
+and reads the IDs of the target disks before the first write.
+
+The additional choice can remove a known Windows Boot Manager, shim or GRUB
+entry with a short GPT path when FOS can read the connected disks and the
+referenced partition is absent. A disconnected disk can produce the same result
+as a deleted partition. This choice can remove its firmware entry. FOS keeps
+unrecognized or protected entries and skips additional removal when it cannot
+account for the disks.
+
+FOS cannot account for the disks when a disk controller has no driver in FOS. An
+example is a machine whose firmware sets the disks to Intel RAID mode, so that FOS
+sees no NVMe disk. The additional choice then removes nothing more on that machine.
 
 FOS also obeys these rules:
 
@@ -87,6 +99,7 @@ FOS also sends the lines to the task log as a warning, under the heading
 | --- | --- |
 | `its partition is gone from the disk` | The partition was on a target disk before this deploy, and is on no disk now. |
 | `its boot file <path> is not on the disk` | The partition is there, and the boot file is not on it. |
+| `its known system loader references a partition on no connected disk` | The additional image choice is enabled and no detected disk contains the partition. |
 
 ## Why an entry was kept
 
@@ -109,6 +122,10 @@ FOS also sends the lines to the task log as a warning, under the heading
 | `this start used it` | `BootCurrent` names the entry. |
 | `FOS cannot read the partitions of another disk` | FOS cannot rule out that the entry is for that disk. |
 | `its partition is on another disk` | The entry can be for that disk. The first FOS version with this option says `a partition on another disk has the same ID`. |
+| `FOS cannot account for all connected disks` | The additional cleanup cannot establish that the referenced partition is absent. |
+| `it is not a known system loader with a short GPT device path` | The entry is outside the additional cleanup's supported path and loader list. |
+| `it has a protected boot label` | A known loader path can also serve a recovery or diagnostic entry, so the additional cleanup preserves these entries. |
+| `the connected disks or boot pointers changed during the check` | FOS leaves the extra candidates alone if the inventory or boot selection changes. |
 | `it changed during the check` | The entry is not what FOS judged. |
 | `no other entry would remain in the boot order` | FOS removes nothing in this case. |
 
