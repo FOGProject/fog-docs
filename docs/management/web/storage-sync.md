@@ -59,13 +59,20 @@ built-in item.
 A custom item copies any other folder under the storage folder, for example a
 driver store at `/images/drivers`.
 
-1. Open **Storage Sync → Create New Storage Sync Item**.
+1. Open **Storage Sync → Create New Storage Sync Item**. You can also click
+   **Add** on the **Storage Sync** list, or **Create** on the
+   [[#Overview|Overview]].
 2. Enter a **Name**.
 3. Enter a **Path**, relative to each storage node's FTP path. For example,
    enter `drivers` for `/images/drivers`.
 4. Set **Enabled** and **Replicate**, and click **Create**.
-5. The edit page opens. On the **Storage Groups** tab, add the groups that
-   take part, as described in [[#Choose the groups]].
+5. If you created the item from the menu, its edit page is open. If not, open
+   the edit page. On the **Storage Groups** tab, add the groups that take part,
+   as described in [[#Choose the groups]].
+
+When you create from the list, the dialog closes and the list updates. When you
+create on the Overview, the Overview opens the new item. If the item was not in
+the left list, the search box and the filters are cleared.
 
 A new item has no storage group. In each group, the master node still copies
 the folder to the other nodes of that group.
@@ -95,6 +102,28 @@ Each item has these settings:
 | Enabled | The item takes part in sync. |
 | Replicate | FOG copies the folder. |
 | Storage Groups | The groups that take part. One group is the **primary** group, also called the **central** group. |
+
+### Turn Enabled and Replicate on or off from Storage Sync
+
+You can change **Enabled** and **Replicate** of sync items, snapins and images
+on the **Storage Sync** list, without an edit page.
+
+1. Open **Storage Sync**. Select the rows in the sync items table, the
+   **Snapins** card or the **Images** card.
+2. Click **Enable**, **Disable**, **Replicate on** or **Replicate off** below
+   that table. The buttons of a table are unavailable while none of its rows is
+   selected.
+
+**Disable** and **Replicate off** ask first. After either one, no new copy
+starts. A copy that runs now can continue to its end. The files on the storage
+nodes stay. FOG also refuses a deploy of a disabled image.
+
+You see the buttons of a table only if you have the edit permission for its
+items. See [Permissions](#permissions). The list has no button that deletes the
+selected items. Delete a custom item from its own page.
+
+You can also change the two settings of one item on the
+[Overview](#change-items-from-the-overview).
 
 ## How the copy works
 
@@ -249,9 +278,11 @@ Snapins still keep their own storage groups. Set them on the snapin's
 node that a client downloads the snapin from.
 
 The **Storage Sync** list shows a **Snapins** card below the sync items. It
-lists every snapin that the service copies. The card is read-only. To change a
-snapin, click its name to open the snapin's own page. You see the card only if
-you can view snapins.
+lists every snapin that the service copies. You see the card only if you can
+view snapins. If you may edit snapins, you can
+[change Enabled and Replicate](#turn-enabled-and-replicate-on-or-off-from-storage-sync)
+on the card. To change another setting of a snapin, click its name to open the
+snapin's own page.
 
 | Column | Meaning |
 |---|---|
@@ -300,9 +331,11 @@ Groups** tab, as before. The service copies images last in each pass, after
 the sync items and the snapins.
 
 The **Storage Sync** list shows an **Images** card below the **Snapins** card.
-It lists every image that the service copies. The card is read-only. To
-change an image, click its name to open the image's own page. You see the card
-only if you can view images.
+It lists every image that the service copies. You see the card only if you can
+view images. If you may edit images, you can
+[change Enabled and Replicate](#turn-enabled-and-replicate-on-or-off-from-storage-sync)
+on the card. To change another setting of an image, click its name to open the
+image's own page.
 
 | Column | Meaning |
 |---|---|
@@ -312,7 +345,7 @@ only if you can view images.
 | Other Storage Groups | The other groups associated with the image. |
 
 **None** in **Primary Storage Group** means that no group is flagged as
-primary. The card does not change this. On its next pass, the service flags
+primary. The buttons of the card do not change this. On its next pass, the service flags
 the group with the lowest id as primary. Then it copies the image from that
 group.
 
@@ -444,18 +477,19 @@ group. A file that only the group's own set holds is no longer used.
 > **This is new in FOG 1.7.0.**
 
 **Storage Sync → Overview** shows what the service did with each sync item
-and each snapin on each storage node, at its last pass. Images are not on
-the **Sync Items and Snapins** tab. The **Images** overview and the image's
-**Integrity** tab show the image copies. In FOG 1.9, the **Background
-Operations** tab shows the image work that the services do.
+and each snapin on each storage node, at its last pass. It also lists the
+images. The **Images** overview and the image's **Integrity** tab show the
+image copies too. In FOG 1.9, the **Background Operations** tab shows the image
+work that the services do.
 
-The list on the left holds every sync item, then every snapin. You see the
-snapins only if you can view snapins. A badge on an item counts its nodes
+The list on the left holds every sync item, then every snapin, then every
+image. You see the snapins only if you can view snapins, and the images only if
+you can view images. A badge on an item counts its nodes
 with a problem: red when a node is **Failed** or **Offline**, yellow when a
 node only **Refused** the item. An item that is in sync on every node has no
 badge.
 
-Click an item to see its nodes on the right:
+Click a sync item or a snapin to see its nodes on the right:
 
 - **Last service cycle**: when the master node last finished a pass.
 - **Nodes in Sync**: the nodes in sync, out of the nodes that the item goes
@@ -471,6 +505,10 @@ tile counts, sorted by name. Each name links to the edit page of the node. The
 dialog scrolls. Close it to stay on the page. A count of 0 is not a button. A
 tile is a button only when you hold the view permission for storage nodes.
 **Last Copy** is not a button.
+
+FOG records no copy state for an image. For an image, the table shows the
+integrity state of the image on each node, with the node's storage group and
+role. See [[1.6/management/web/images#Integrity verification|Integrity verification]].
 
 The service writes a state only when it decides something for a node:
 
@@ -488,9 +526,11 @@ The service writes a state only when it decides something for a node:
 An item that is disabled, or not set to replicate, shows one line: Storage
 Sync does not copy it.
 
-Two filters at the top of the list narrow the list, the table and the
-counts: **Storage Group** and **Storage Node**. Pick a node, and the group
-filter changes to the node's group. The page address keeps the item and the
+The filters at the top of the list are **Type**, **Storage Group** and
+**Storage Node**. **Type** shows **Sync items**, **Snapins** or **Images**, and
+offers only the kinds that you can view. **Storage Group** and **Storage Node**
+narrow the list, the table and the counts. Pick a node, and the group filter
+changes to the node's group. The page address keeps the item and the
 filters, so you can share a link to the same view.
 
 The page reads the state again every 10 minutes. The service changes it only
@@ -498,13 +538,35 @@ once each pass, so a faster refresh shows nothing new.
 
 You need `syncpath.view` to open the page.
 
+### Change items from the Overview
+
+You can make these changes on the Overview. You see a button only if you have
+the permission that it needs. See [Permissions](#permissions).
+
+- **Create a sync item.** Click **Create**, fill in the **Create New Storage
+  Sync Item** dialog, and click **Create**. See
+  [Add a custom item](#add-a-custom-item).
+- **Turn Enabled and Replicate on or off.** Open a custom sync item, a snapin
+  or an image, and use the buttons on the right. They ask the same questions as the
+  [buttons on the list](#turn-enabled-and-replicate-on-or-off-from-storage-sync).
+- **Add an image or a snapin to a storage group.** Open the image or the
+  snapin. If it shows **Add to a storage group**, click it. The dialog has the
+  item filled in. Pick the storage group, and submit the dialog. Another button
+  on the Overview opens this dialog with no item filled in. Then pick the type,
+  the item and the storage group. After the add, the Overview opens the item.
+
+The add is the same change as on the **Storage Groups** tab of the image or the
+snapin. If FOG refuses it, the dialog stays open and shows the reason. The
+storage groups of a sync item are set on its own page. See
+[Choose the groups](#choose-the-groups).
+
 ### Background Operations
 
 >[!info] Applies to FOG 1.9 and later
 
 The **Overview** page has a second tab, **Background Operations**. It lists
-the background work that FOG services do on images. The first tab, **Sync Items
-and Snapins**, stays the default view. In FOG 1.9, the old tab **Remote Image
+the background work that FOG services do on images. The first tab, **Sync Items,
+Snapins and Images**, stays the default view. In FOG 1.9, the old tab **Remote Image
 Synchronization** is one operation in this tab.
 
 The tab is read only. It reads the records in the local database. It does not
@@ -773,9 +835,17 @@ old services used.
 | Permission | Lets a user |
 |---|---|
 | `syncpath.view` | open **Storage Sync** and read the items |
-| `syncpath.edit` | change an item and its storage groups |
-| `syncpath.create` | add a custom item |
+| `syncpath.edit` | change a sync item and its storage groups, including **Enable**, **Disable**, **Replicate on** and **Replicate off** for sync items |
+| `syncpath.create` | add a custom item, with **Add** on the list or **Create** on the Overview |
 | `syncpath.delete` | delete a custom item |
+| `snapin.view` | see the **Snapins** card, and the snapins on the Overview |
+| `image.view` | see the **Images** card, and the images on the Overview |
+| `snapin.edit` | use **Enable**, **Disable**, **Replicate on** and **Replicate off** for snapins, and add a snapin to a storage group |
+| `image.edit` | use **Enable**, **Disable**, **Replicate on** and **Replicate off** for images, and add an image to a storage group |
+
+A `syncpath` permission never lets a user change a snapin or an image. To add
+to a storage group from the Overview, a user also needs the view permission for
+that kind.
 
 `syncpath.edit`, `syncpath.create` and `syncpath.delete` are equal to
 administrator access. They decide which folders reach which nodes, and which
