@@ -51,19 +51,53 @@ FOG 1.6 has no setting that brings back the FOG 1.5 layout. The FOG 1.5 dashboar
 
 ![[Dashboard.png]]
 
+## Notices
+
+A notice is a warning about a problem on the FOG server. Notices show above every page, not only on the dashboard.
+
+FOG shows the most serious notice. The others wait behind the **N more** button, where N is how many are waiting. A red notice is more serious than a yellow one.
+
+### The notices and who sees them
+
+| Notice | Color | Shows when | Who sees it |
+|---|---|---|---|
+| "1 plugin needs a database update", or "N plugins need a database update" | yellow | An installed plugin waits for a database update. **Open Plugins** goes to the Plugins page. | A user who may apply a plugin update |
+| "Host login records are kept forever" | yellow | `FOG_USERTRACKING_RETENTION_DAYS` is 0 and FOG holds login records. **Choose a window** opens that setting. | A user with the `audit.manage` permission |
+| "Stored secret key missing or wrong" | red | `stored.key` is missing, or is from another server, and FOG holds encrypted values. See [[stored-key-missing\|Stored secret key missing or wrong]]. | Every signed-in user |
+| "The HTTPS certificate expires in N days", or "The HTTPS certificate has expired" | yellow, or red when expired | See [[#Certificate expiry warning]]. | Every signed-in user |
+
+A plugin can also add notices of its own.
+
+FOG checks the notices when the browser loads a page, and each time you open the dashboard. On other pages, FOG can use a result that is up to 5 minutes old. So a problem that you solved can still show there for that long. Open the dashboard to check again. The certificate is the exception: see [[#Certificate expiry warning]].
+
+### Hide a notice
+
+1.  Click the close button of the notice. A menu opens.
+2.  Click **Hide for a week** or **Hide permanently**.
+
+The notice goes away after FOG saves your choice. If FOG cannot save it, the notice stays and FOG shows an error. Your choice does not change what other users see. See [[users#Hidden notices|Hidden notices]].
+
+### When a hidden notice shows again
+
+-   After a week, if you chose **Hide for a week** and the problem is still there.
+-   When one of FOG's own notices has a problem that was solved and came back. FOG must see that it was solved while you use the web UI, so open the dashboard after you fix a problem.
+-   For the plugin update notice, when the list of plugins that wait for an update, or their versions, changes.
+-   For the certificate notice, when a certificate that was near its end expires, or when the server serves a certificate with another end date that also earns a notice.
+-   For a notice that a plugin added, when the plugin says that the notice changed.
+
 ## Certificate expiry warning
 
 >[!info] Applies to FOG 1.7 and later
 
-The dashboard warns you before the server's HTTPS certificate expires:
+FOG warns you before the server's HTTPS certificate expires. The warning is one of the [[#Notices|notices]] above every page:
 
-| Days left | What the dashboard shows |
+| Days left | What FOG shows |
 |---|---|
 | More than 30 | Nothing |
 | 30 or fewer | A yellow warning: "The HTTPS certificate expires in N days" |
 | 0 or fewer | A red warning: "The HTTPS certificate has expired" |
 
-The dashboard reads the certificate that the server actually serves, and checks it again once an hour. The PXE health check on the **Network** page uses the same value.
+FOG reads the certificate that the server actually serves, and reads it again once an hour, even when you open the dashboard. The PXE health check on the **Network** page uses the same value. FOG shows no notice when it cannot read the certificate, or when the server does not answer on HTTPS.
 
 A daily job renews a certificate that FOG issued, in its last 30 days. If you see this warning, that job did not run or could not renew the certificate. Run the FOG installer, or run:
 

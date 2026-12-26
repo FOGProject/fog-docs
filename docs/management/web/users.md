@@ -358,6 +358,12 @@ The **Enabled** column and the **Last Used** column show the state of each
 client. Change how long a token lives with the setting `FOG_OAUTH_TOKEN_TTL`
 (default 3600 seconds) in **FOG Configuration → FOG Settings → API System**.
 
+## Hidden notices
+
+You can hide a [[management/web/dashboard#Notices|notice]] for a week or permanently. FOG saves the choice for your user account, so it follows you to any browser. Other users still see the notice.
+
+There is no list yet where you can show a hidden notice again. That list is planned in a later step of [fogproject#3968](https://github.com/FOGProject/fogproject/issues/3968). A hidden notice can still come back by itself. See [[management/web/dashboard#When a hidden notice shows again|When a hidden notice shows again]].
+
 ## Restricting what a user can do
 
 Starting with FOG 1.6, each user account has a **Roles** tab where you

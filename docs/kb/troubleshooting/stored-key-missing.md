@@ -18,7 +18,7 @@ tags:
 
 ## Symptom
 
-The Dashboard shows this warning:
+FOG shows this [[management/web/dashboard#Notices|notice]] above every page:
 
 ```
 Stored secret key missing or wrong
@@ -44,7 +44,7 @@ FOG encrypts stored passwords with `/etc/fog/pki/secrets/stored.key`. The databa
 1. Find the saved copy of `/etc/fog/pki/secrets/stored.key` from the old server.
 2. Put it back at `/etc/fog/pki/secrets/stored.key`. If the installer made a new key, replace it.
 3. Set the owner to `root` and the web user's group, and the mode to `0640`.
-4. Reload the Dashboard. The warning goes away.
+4. Open the Dashboard, which checks again. The notice goes away.
 
 ## Workaround if the old key is lost
 
