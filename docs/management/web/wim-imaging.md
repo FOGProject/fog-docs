@@ -678,6 +678,7 @@ FOG shows a message when it refuses a WIM task. Each message has an entry.
 |---|---|
 | `No complete WinPE media is set to "Use for WIM imaging".` | [[kb/troubleshooting/wim-no-media-flagged\|No WinPE media is set to Use for WIM imaging]] |
 | `A WIM task needs a registered host.` | [[kb/troubleshooting/wim-needs-registered-host\|A WIM task needs a registered host]] |
+| `WIM images support only deploy and capture tasks.` | [[kb/troubleshooting/wim-only-deploy-and-capture\|WIM images support only deploy and capture tasks]] |
 | `A WIM deploy to an unregistered computer cannot use the kernel argument %s. Register the computer, or remove the argument.` | [[kb/troubleshooting/wim-needs-registered-host#A kernel argument stops the deploy\|A kernel argument stops the deploy]] |
 | `A WIM deploy to an unregistered computer must start from the main FOG server.` | [[kb/troubleshooting/wim-needs-registered-host#Other refusals for an unregistered computer\|Other refusals for an unregistered computer]] |
 | `WIM imaging needs an https web address with a TLS pin for the FOG server.` | [[kb/troubleshooting/wim-needs-https-web-address\|WIM imaging needs an https web address]] |

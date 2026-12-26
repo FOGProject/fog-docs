@@ -867,9 +867,6 @@ An unattended PIN has no confirm screen. The deploy starts after step 2.
 
 The task is owned by the administrator who requested the PIN.
 
-Only a registered host can use this item. If the host is not registered, FOG
-refuses it before it reads the PIN.
-
 ### Site of the host
 
 >[!info] FOG 1.7.0 and later

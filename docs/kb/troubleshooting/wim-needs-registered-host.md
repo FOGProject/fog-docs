@@ -35,6 +35,7 @@ Such a computer still cannot do these:
 
 - Capture a WIM image.
 - Join a multicast of a WIM image.
+- Run a debug deploy of a WIM image.
 - Deploy a WIM image by hardware model.
 
 ## Fix
@@ -68,8 +69,9 @@ kernel arguments of the **Deploy** task type, from those of a pending host or
 from a boot menu item. A WIM deploy to an unregistered computer cannot follow
 it, so FOG refuses the deploy before it makes a task.
 
-A boot menu item that adds `mode=debug` gets this message:
-`WIM images support only deploy and capture tasks.`
+There is one exception. When a boot menu item adds `mode=debug`, the boot menu
+shows `WIM images support only deploy and capture tasks.` instead. Remove the
+argument from the item.
 
 ### Fix
 
@@ -82,7 +84,6 @@ Do one of these:
 
 - The deploy must start from the main FOG server. If not, the boot menu shows
   `A WIM deploy to an unregistered computer must start from the main FOG server.`
-- A `FOG_NONREG_DEVICE` that holds a Linux path, such as `/dev/sda`, stops a WIM
-  deploy. Empty the setting.
+- A `FOG_NONREG_DEVICE` that holds a Linux path stops a WIM deploy. Empty the setting.
 
 See [[tasks#Tasks for a WIM image|Tasks for a WIM image]].
