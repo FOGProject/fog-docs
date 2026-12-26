@@ -369,6 +369,8 @@ these POST routes as well, on both prefixes. See
 | `POST /image/{id}/generations/{gen}/restore` | Restores an image generation |
 | `POST /image/{id}/verify` | Verifies an image |
 | `POST /image/{id}/engine` | Changes the imaging engine of an image |
+| `POST /image/{id}/engine/retry` | Retries a stopped engine change |
+| `POST /image/{id}/engine/cancel` | Cancels an engine change |
 | `POST /network/leases/import` | Imports DHCP leases |
 | `POST /webhook/{id}/test` | Sends a test event |
 | `POST /webhook/delivery/{id}/redeliver` | Queues a delivery again |

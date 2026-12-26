@@ -137,7 +137,7 @@ example a UUID.
 
 From FOG 1.9, these `POST` routes read it too: join, import, create with file,
 snapin file upload, plugin install, image restore and verify, image engine
-change, lease import,
+change, retry and cancel, lease import,
 webhook test and redeliver, enrollment decision, seat removal, saved filters,
 user preferences and the settings cache routes. A route that answers a secret
 never reads it. A plugin route does not read it. In
@@ -154,7 +154,9 @@ $ curl -si -X POST -H "Authorization: Bearer $TOKEN" \
 
 The server runs the first request with a key and stores the answer. A request
 with the same key and the same method, path and body gets the stored status and
-body. The replay carries `Idempotent-Replayed: true`. Nothing is created twice.
+body. In [[kb/integrations/api-v2|version 2]], the token must also have the same
+list of scopes. The replay carries `Idempotent-Replayed: true`. Nothing is
+created twice.
 
 ### Retry rules
 
@@ -164,6 +166,7 @@ body. The replay carries `Idempotent-Replayed: true`. Nothing is created twice.
 | The same key, the same request, the first one is done. | The stored answer, with `Idempotent-Replayed: true`. |
 | The same key, the first request is still running. | 409 [[kb/integrations/api-problems\|`idempotency.in_progress`]] with `Retry-After: 1`. Send it again. |
 | The same key, another method, path or body. | 422 [[kb/integrations/api-problems\|`idempotency.key_reused`]]. |
+| [[kb/integrations/api-v2\|Version 2]]: the same key, from a token with another list of scopes. | 422. |
 | The key is empty, longer than 255 characters, or not printable ASCII. | 400 [[kb/integrations/api-problems\|`idempotency.key_invalid`]]. |
 | The first request failed with a 5xx. | The server forgets the key. A retry runs again. |
 
