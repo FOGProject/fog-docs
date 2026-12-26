@@ -46,6 +46,10 @@ as a deleted partition. This choice can remove its firmware entry. FOS keeps
 unrecognized or protected entries and skips additional removal when it cannot
 account for the disks.
 
+FOS cannot account for the disks when a disk controller has no driver in FOS. An
+example is a machine whose firmware sets the disks to Intel RAID mode, so that FOS
+sees no NVMe disk. The additional choice then removes nothing more on that machine.
+
 FOS also obeys these rules:
 
 - One entry that can start must remain in the boot order. A network (PXE) entry
