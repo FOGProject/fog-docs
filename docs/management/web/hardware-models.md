@@ -60,6 +60,11 @@ gave the host the model. It shows **A person** when a person chose the model.
 When you delete a model, FOG deletes its rules. The hosts that held it return to
 **Automatic**.
 
+On FOG 1.9 builds with deployment firmware verification, the **Firmware minimums**
+section on the **General** tab lets you set the installed firmware a device must have before deployment.
+See [[firmware-minimums|Firmware Minimums for Hardware Models]] for requirements,
+permissions, and deployment behavior.
+
 ## Manufacturers and aliases
 
 A rule belongs to a **manufacturer**. FOG reads the **System Manufacturer**
