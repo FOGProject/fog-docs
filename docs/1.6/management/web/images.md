@@ -1330,7 +1330,9 @@ If one of these is not true, FOG archives nothing and writes no archive error.
 #### The folders
 
 All folders are below `<ftppath>/.chunks`, where `<ftppath>` is the image
-folder of the storage node.
+folder of the storage node. For an image on an
+[[installation/server/native-storage-pools#Older generations on a pool|additional storage pool]],
+the generations stay in that pool, never in the main image folder.
 
 | Path | Holds |
 |---|---|
