@@ -40,16 +40,28 @@ Look in **Task Management → Task Logs**. Select **State changes** or **All** a
 | Below required minimum | At least one required device reports an installed version below the minimum. |
 | Unknown or outdated inventory | The current attempt lacks usable evidence for a required device. A missing device, incompatible version format, or scan from an earlier attempt cannot satisfy the requirement. |
 | Verification pending | The attempt is waiting for its final scan. After a firmware reboot, FOS prepares and verifies the attempt again. |
-| No minimum configured | No firmware minimum applies to this deployment. |
+
+A deployment with no minimum shows no firmware result.
 
 If FOS asks you to boot from PXE again after staging a firmware capsule, return to the same deployment. FOS prepares that boot and scans the installed firmware before imaging. If a device still falls below the requirement, follow the approved firmware update procedure and try the deployment again after any required reboot.
+
+A refused deployment fails, and it does not start a firmware update by itself, not even with updates scheduled after deployment. Update the firmware of the computer, then start the deployment again.
 
 ## Deployment behavior
 
 | Deployment | What happens |
 | --- | --- |
-| Unicast and debug | FOG verifies required firmware before allowing image access. |
+| Unicast and debug | FOS opens the image only after FOG verifies the firmware. |
 | Multicast | FOG verifies each participant before allowing it to join. Participants that meet the minimum can continue when another participant is refused. |
 | WIM and WinPE | WinPE lacks the verification step. FOG refuses to create a WIM deployment for a model with a minimum. |
 | Unregistered computer | Register the computer first if its reported inventory identifies a model with a minimum. This also applies to a model deployment, Quick Image, or an image PIN. |
 | Older FOS | A model with a configured minimum needs a FOS build that can complete final verification. Models with no minimum keep the existing deployment flow. |
+
+## Computers that FOG does not check
+
+FOG finds the minimum through the hardware model. These computers have no model, so they deploy without a check:
+
+- A registered host with no hardware model. Choose a model on the host, or add a rule that matches it.
+- An unregistered computer whose reported hardware matches no rule.
+
+The scan runs on the computer that deploys, and FOG trusts its answer. The minimum keeps outdated firmware out of normal deployments. It does not stop a person who controls the computer and changes what it reports.
