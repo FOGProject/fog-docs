@@ -31,9 +31,10 @@ way kept the value.
 
 - **New nodes:** FOG 1.8.1.603 and later releases. A node that the installer
   registers after that has no limit.
-- **Nodes that exist:** the first release that repairs them. Its update changes a
-  replication limit of `1` to `0` on every storage node, also a `1` that you set
-  yourself. Every other value stays.
+- **Nodes that exist:** the first release with the change
+  FOGProject/fogproject#3978. The update to it changes a replication limit of `1`
+  to `0` on every storage node, also a `1` that you set yourself. Every other
+  value stays.
 
 ## Fix by hand on an older version
 
