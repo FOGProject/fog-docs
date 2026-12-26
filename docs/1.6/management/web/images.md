@@ -509,20 +509,22 @@ engine. Its answer has these fields:
 | `hasData` | `true` when the image has files or archived generations, also when the files are on a storage node that you cannot see |
 | `willDelete` | The folders that a change with `deleteData` deletes. Each one has `node`, the name of the storage node, `folder`, the full path on it, and `outside`, which is `true` when the node is in no storage group of the image |
 | `generations` | The numbers of the archived generations that a change with `deleteData` deletes |
-| `job` | [[#Read the progress|The change that deletes the data now]], or `null` |
+| `job` | [[#Read the progress\|The change that deletes the data now]], or `null` |
 
 `willDelete` and `generations` are empty without the permission `image.delete`,
 and while `job` is not `null`. Without `image.delete`, an image with data gets a
-refusal.
+refusal. An image with data on a storage node that you cannot see is also
+refused.
 
 For an image without data, the change needs two fields: `engine`, the new
-engine, and `token`, from the preview. The answer is a 200. It has `engine`, `from` and `generation`, the new generation of
-the image. Send an
+engine, and `token`, from the preview. The answer is a 200. It has `engine`,
+`from` and `generation`, the new generation of the image. Send an
 [[kb/integrations/api-write-safety#Idempotency-Key|Idempotency-Key]] with the
 change to make a retry safe.
 
-This example changes image 7, which has no data, to `wim` with version 1. After the first request,
-set `ENGINE_TOKEN` to the `token` from its answer. Then send the second request.
+This example changes image 7, which has no data, to `wim` with version 1. After
+the first request, set `ENGINE_TOKEN` to the `token` from its answer. Then send
+the second request.
 
 ```bash
 curl -sS --fail-with-body -H "Authorization: Bearer $FOG_TOKEN" \
@@ -563,7 +565,7 @@ These answers report a problem:
 ###### Delete the data through the REST API
 
 For an image with data, add `"deleteData": true` to the change. FOG deletes the
-files of the image on every storage node, and its archived generations. Then it
+folders in `willDelete` and the archived generations in `generations`. Then it
 changes the engine.
 
 >[!warning] You cannot undo this
@@ -581,13 +583,14 @@ is `true`. The answer is a 202 with `job`. The change is not done yet.
 | Cancel | `POST /image/{id}/engine/cancel` | `POST /images/{id}/actions/cancel-engine-change` | 200, with `state` and `deleted` | `image.edit` |
 
 An [[kb/integrations/api-write-safety#Idempotency-Key|Idempotency-Key]] also
-works with the retry and the cancel. While the change runs, a delete of the
+works with the retry and the cancel. While `dataState` is `2`, a delete of the
 image answers 409, and nothing is deleted.
 
 ###### Read the progress
 
 Send the preview again. While the change runs, FOG asks no storage node.
-`allowed` is `false`, `token` is empty, and `job` has these fields:
+`allowed` is `false` and `token` is empty. `warnings`, `schedules` and
+`notChecked` are empty too. `job` has these fields:
 
 | Field | Meaning |
 |---|---|

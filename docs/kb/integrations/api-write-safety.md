@@ -154,7 +154,9 @@ $ curl -si -X POST -H "Authorization: Bearer $TOKEN" \
 
 The server runs the first request with a key and stores the answer. A request
 with the same key and the same method, path and body gets the stored status and
-body. The replay carries `Idempotent-Replayed: true`. Nothing is created twice.
+body. In [[kb/integrations/api-v2|version 2]], the token must also have the same
+list of scopes. The replay carries `Idempotent-Replayed: true`. Nothing is
+created twice.
 
 ### Retry rules
 
