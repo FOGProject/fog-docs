@@ -411,8 +411,7 @@ A request ends in these cases:
 
 - The share has the state that you asked for.
 - The node reports that it could not do it. The reason shows under the state.
-- The share got a new `rev`. For example, somebody ran `off` or `on` on the node
-  without `--if-rev`.
+- The share got a new `rev`, see [[#Mark a share for the web page]].
 - The storage node records of the machine changed.
 - A request to turn a share on is 24 hours old. A request to turn a share off
   has no time limit.
