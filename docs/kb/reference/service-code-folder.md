@@ -30,7 +30,7 @@ The paths on this page are for a FOG program folder of `/opt/fog`.
 ## Your own PHP files in the web folder
 
 >[!warning] The root services do not run your files in the web folder
->PHP files that you put in the web folder do not run in the services that run as root.
+>The web pages and the services of the web server user still load from the web folder. The services that run as root do not.
 
 This includes a plugin in `lib/plugins` of the web folder that did not come with FOG, and a symbolic link there to a folder of your own. A root service names such a plugin in its log when it starts.
 
@@ -114,7 +114,7 @@ The command:
 
 The uninstaller removes `/opt/fog/lib/web`, with the database password in it.
 
-`bin/revertfog.sh` removes the copy and leaves the FOG services stopped. The 1.5 installer starts them.
+`bin/revertfog.sh`, which takes a server back to FOG 1.5, removes the copy and leaves the FOG services stopped. Run the 1.5 installer to start them.
 
 ## What this does not protect
 
