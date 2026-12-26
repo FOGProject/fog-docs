@@ -1,0 +1,55 @@
+---
+title: Firmware Minimums for Hardware Models
+aliases:
+    - Model Firmware Minimums
+description: Require installed firmware versions before FOG deploys an image, and read the verification result.
+context_id: firmware-minimums
+tags:
+    - 1_9-changes
+    - firmware
+    - hardware-models
+    - deployment
+---
+
+# Firmware Minimums for Hardware Models
+
+> [!info] FOG 1.9 with deployment firmware verification
+> The FOG server and the FOG Operating System (FOS) boot image must both support deployment firmware verification. Check the release notes for the supported pairing before configuring a minimum. An older FOS boot image can continue to deploy models with no minimum.
+
+A [[hardware-models|hardware model]] can require a minimum installed firmware version for each device GUID. FOG compares versions in the format reported by fwupd. If several devices in the same computer report one required GUID, all of them must meet the minimum.
+
+The check uses the final scan from the current deployment attempt. A firmware inventory gathered earlier is useful when choosing settings. Every new attempt needs its own final scan. FOG enforces minimums whether firmware updates are off, scheduled after deployment, or attempted before deployment.
+
+## Set or remove a minimum
+
+1. In **Inventory → Hardware Models**, select a model. Confirm that the hosts assigned to it are the ones you intend to cover.
+2. Open **Firmware minimums**. Use the device GUID and version format from the fwupd inventory. Enter the minimum version in that format and select **Save firmware minimum**.
+3. To remove an entry, enter its GUID, select **Remove minimum for this GUID**, and save. Remove all minimums before deleting a model.
+
+Changing a minimum requires both `hardwaremodel.edit` and `firmware.approve` in the web interface and REST API. The audit entry records the administrator, model, device GUID, and the previous and new values.
+
+Use `GET /api/v2/hardware-models/{id}/firmware-minimums` to list the minimums. Use `POST` to that resource with `guid`, `version`, and `versionFormat` to set a minimum. Send the GUID and a JSON null `version` to remove it. Use the version format from fwupd even if the installed version resembles a different format.
+
+## Read the result
+
+Look in **Task Management → Task Logs**. Select **State changes** or **All** and find the task. Select the row to read the full message for a refusal.
+
+| Result | Meaning |
+| --- | --- |
+| Compliant | The final scan for this deployment satisfied every configured minimum. |
+| Below required minimum | At least one required device reports an installed version below the minimum. |
+| Unknown or outdated inventory | The current attempt lacks usable evidence for a required device. A missing device, incompatible version format, or scan from an earlier attempt cannot satisfy the requirement. |
+| Verification pending | The attempt is waiting for its final scan. After a firmware reboot, FOS prepares and verifies the attempt again. |
+| No minimum configured | No firmware minimum applies to this deployment. |
+
+If FOS asks you to boot from PXE again after staging a firmware capsule, return to the same deployment. FOS prepares that boot and scans the installed firmware before imaging. If a device still falls below the requirement, follow the approved firmware update procedure and try the deployment again after any required reboot.
+
+## Deployment behavior
+
+| Deployment | What happens |
+| --- | --- |
+| Unicast and debug | FOG verifies required firmware before allowing image access. |
+| Multicast | FOG verifies each participant before allowing it to join. Participants that meet the minimum can continue when another participant is refused. |
+| WIM and WinPE | WinPE lacks the verification step. FOG refuses to create a WIM deployment for a model with a minimum. |
+| Unregistered computer | Register the computer first if its reported inventory identifies a model with a minimum. This also applies to a model deployment, Quick Image, or an image PIN. |
+| Older FOS | A model with a configured minimum needs a FOS build that can complete final verification. Models with no minimum keep the existing deployment flow. |
