@@ -69,22 +69,25 @@ The summary matches such a run by its recorded image name.
 >Applies to FOG 1.9 and later.
 
 You can change **Enabled** and **Replicate** without the edit page. You need
-the edit permission for images (`image.edit`).
+the edit permission for images (`image.edit`). Without it, you do not see the
+buttons.
 
 **For several images:**
 
 1. Open **Images** → **List All Images** and select the images.
 2. Press **Enable**, **Disable**, **Replicate on** or **Replicate off** below
-   the list.
+   the list. The buttons are off while no image is selected.
 
-The **Enabled** and **Replicate** columns show the result. If FOG cannot change
-one of the images, the message names it and gives the reason. The other
-images are still changed.
+The **Enabled** column, and the **Replicate** column after it, show the result.
+The message lists the images that changed and the ones that needed no change.
+If FOG cannot change one of the images, the message names it and gives the
+reason. The other images are still changed.
 
 **For one image:** open **Images** → **Overview**. The **Storage** card
 shows both settings, each with one button that changes it. An
 image that uses the WIM file of another image has no **Replicate** button,
-because it has no files of its own.
+because it has no files of its own. For the same reason, you cannot turn
+**Replicate** on for it from the list.
 
 **Disable** and **Replicate off** ask first. After either one, no new copy to
 the storage nodes starts. A copy that runs now can continue to its end. The
