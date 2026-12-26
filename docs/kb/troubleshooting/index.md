@@ -71,6 +71,7 @@ or github issues to report the problem and get help.
 - [[database-schema-update|Database Schema Updates]] — differs between FOG 1.5 and 1.6
 - [[schema-update-shows-completed-after-an-error|Schema Update Page Shows Completed After an Error]] — fixed in FOG 1.8.0
 - [[updatefog-channel-switch-pathspec|updatefog.sh Cannot Check Out the Branch of Another Channel]] — fixed on dev-branch
+- [[git-pull-insufficient-permission-after-sudo|git pull Fails With "insufficient permission for adding an object to repository database"]]
 - [[primary-mac-address-issues|Primary Mac Address Issues]] — differs between FOG 1.5 and 1.6
 - [[concurrent-edits-lost|Concurrent Edits Silently Lost]]
 - [[import-storage-group-not-found|Imported Snapin Is Not Replicated — Storage Group Not Found]]

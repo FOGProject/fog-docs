@@ -155,6 +155,11 @@ The database is dumped to your backup path before anything happens, whatever
 options you pass, since it is the only part that cannot be rebuilt from the FOG
 sources.
 
+A storage node is different, because its database is on the main server. The
+uninstall on a node skips the database dump and keeps that database. It refuses
+`--purge-db` and `--purge-all` with exit code 1 before it removes anything, also
+with `--dry-run`. Use the other `--purge-*` options instead.
+
 ## Confirmation
 
 The uninstaller shows you the full plan and asks you to type the server's
