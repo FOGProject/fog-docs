@@ -682,8 +682,10 @@ schedule. It copies no image files.
 
 #### What you need first
 
-- Both servers run a FOG 1.9 version that has this option. If the source does
-  not have it, FOG changes no image and shows no message.
+- Both servers run a FOG 1.9 version that has this option. If the source is too
+  old, FOG changes no image. The manual report and the schedule card show
+  `The source server does not support image assignments. Update it to use this option.`
+  This does not set the schedule to review.
 - You picked the image from this source and pulled it, see [[#Pull an image]].
 - The linked image is **Up to date** with the source. The local image is enabled,
   and the master node of the storage group holds a verified copy.
@@ -705,7 +707,7 @@ is `Conflict: host <ID> <name> (<message>)`.
 |---|---|---|
 | `The host has a local image assignment. Review it before changing it.` | The host had an image before Apply, or someone changed it here. | Keep it. If Apply never set an image on this host, you can remove the image. The next Apply then sets the image of the source. |
 | `The image was removed from this host on this server. Apply leaves it empty.` | Apply set an image, and then someone removed it from the host here. | Set an image on the host by hand, if it needs one. |
-| `The source cleared its image assignment. Review the local image.` | The host has no image on the source, but has one here. | Keep the local image, or remove it. |
+| `The source cleared its image assignment. Review the local image.` | The host has no image on the source, and still has the image that Apply set here. A host with a locally chosen image, or with no image, is not reported. | Keep the local image, or remove it. |
 | `No available mapped image. Review this assignment.` | The image is not picked from this source, or the user cannot see the local image. | Pick and pull the image, or give the user access to it. |
 | `The mapped image is waiting for a verified current copy.` | The pull is not finished, or the local image is old, disabled or not verified. | Check [[#The state of a linked image\|the state of the linked image]]. Then apply again. |
 | `The source image link changed. Review this assignment.` | Apply set the image, and then someone unlinked the image and picked it again. | Set the correct image on the host by hand. |
@@ -714,7 +716,7 @@ is `Conflict: host <ID> <name> (<message>)`.
 When the source does not share the image of a host, FOG changes nothing for that
 host. The report gives only the number of these hosts, for example:
 
-`The source did not share the image assignment of 2 hosts. Check there that the image is enabled and allows remote pull, and check the token permissions.`
+`The source did not share the image assignment of 2 hosts. Check there that the image is enabled, allows remote pull, and is not a WIM edition image, and check the token permissions.`
 
 A scheduled Apply shows this number after **Image assignments not shared**. The
 number does not count as an item to review. A scheduled Apply counts the cases
