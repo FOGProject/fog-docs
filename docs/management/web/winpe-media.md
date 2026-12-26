@@ -79,10 +79,17 @@ has a different layout, find the three files by name.
 
 ## Create a set of media
 
-1. Click **WinPE Boot Media** in the sidebar, then **Create New WinPE Boot Media**.
-2. Enter a **Name** and, if you want, a **Description**.
-3. Choose the **BCD store (bcd)**, **boot.sdi** and **boot.wim** files.
-4. Save the form.
+1. Click **WinPE Boot Media** in the sidebar.
+2. On the list, click **Add**. The **Create New WinPE Boot Media** dialog
+   opens.
+3. Enter a **Name** and, if you want, a **Description**.
+4. Choose the **BCD store (bcd)**, **boot.sdi** and **boot.wim** files.
+5. Save the form.
+
+The **Create New WinPE Boot Media** entry in the sidebar still opens the same
+form as a page. The dialog and the page check the name and the files in the same
+way. Both show the progress of a large upload. After a create from the dialog,
+the list is read again.
 
 FOG refuses a set that has fewer than three files:
 `Choose all three files: the BCD store, boot.sdi and boot.wim.`
@@ -154,14 +161,21 @@ input that you leave empty keeps the stored file. A file that you choose
 replaces the stored one. You can replace one, two or all three files. The page
 shows the size and the SHA-256 hash of each stored file.
 
+When you click **Update** with a new file, the edit page stays open. It shows
+the new size and SHA-256 hash under each file input, and it clears the file
+inputs. A large upload shows its progress.
+
 While a replace runs, the set shows **Incomplete**, and an entry that uses it
 is hidden from the boot menu. If the replace fails, FOG puts the old files
 back. If it cannot, the set stays **Incomplete**, and you upload all three
 files again. Only one change to a set can run at a time. A second change shows
 `Another change to this WinPE media is in progress. Try again when it finishes.`
 
-**Delete** removes the folder from the storage host and the row. The page has
-no multiple-delete.
+**Delete** removes the folder from the storage host and the row.
+
+To delete several sets, select them on the list and click **Delete selected**.
+FOG deletes them one after the other, and the list is read again. See
+[[#Delete several sets]].
 
 In FOG 1.9 and later, the delete also removes the set's own entry in the
 **WinPE** submenu. See [[#The WinPE submenu (FOG 1.9)]].
@@ -174,6 +188,32 @@ This WinPE media is used by the iPXE menu entry <name>. Change or delete that en
 ```
 
 See [[kb/troubleshooting/winpe-media-delete-refused|WinPE Media Delete Is Refused]].
+
+### Delete several sets
+
+A set that FOG cannot delete does not stop the others. When FOG deletes every
+selected set, the answer is titled **Delete Success** and names them. When at
+least one set is not deleted, the answer is titled **Remove Fail**, even if FOG
+deleted the other sets. Read the lines of the message:
+
+```
+Deleted: <names>.
+Not deleted: <name>. <reason>
+```
+
+The first line names the sets that are gone. It is left out when FOG deleted
+none. Each **Not deleted** line names one set and gives the reason:
+
+| Reason | What it means |
+| --- | --- |
+| The message above, which names the entry | An iPXE menu entry uses the set. |
+| `Another change to this WinPE media is in progress. Try again when it finishes.` | For example, an upload to the set is running. |
+| `It does not exist any more.` | The set was deleted before FOG reached it. The line names it as `ID <number>`. |
+| `A plugin refused the delete.` | A plugin took the set out of the delete. |
+| `Its files on the storage host, or its record, could not be removed.` | The delete failed on the storage host or in the database. |
+
+The audit log entry of the request also records which sets were deleted and
+which were not, by ID.
 
 ## The WinPE submenu (FOG 1.9)
 

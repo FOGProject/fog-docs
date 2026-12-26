@@ -27,6 +27,10 @@ This WinPE media is used by the iPXE menu entry <name>. Change or delete that en
 When more than one entry uses the set, the message lists the names, separated
 by commas.
 
+With **Delete selected** on the list, the message follows
+`Not deleted: <name>.` for each set that an entry uses. See
+[[management/web/winpe-media#Delete several sets|Delete several sets]].
+
 ## Cause
 
 An iPXE menu entry boots this media. FOG refuses the delete before it touches
