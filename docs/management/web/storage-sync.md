@@ -115,8 +115,9 @@ on the **Storage Sync** list, without an edit page.
    selected.
 
 **Disable** and **Replicate off** ask first. After either one, the schedule
-starts no new copy. You can still copy a custom item that has Replicate off with
-[Sync now](#sync-now). A copy that runs now can continue to its end. The files on the storage
+starts no new copy. You can still copy a custom item with
+[Sync now](#sync-now) if it is enabled with Replicate off. A copy that runs now
+can continue to its end. The files on the storage
 nodes stay. FOG also refuses a deploy of a disabled image.
 
 You see the buttons of a table only if you have the edit permission for its
@@ -810,7 +811,7 @@ Sync now copies it. Built-in items, snapins and images have no Sync now.
 1. Open **Storage Sync → Overview**, and click the item.
 2. Click **Sync now** below the node table. You see the button only if you have
    `syncpath.edit`. When a sync switch is off, the reason shows in place of the
-   button.
+   button. **Replicate** on the item is not one of these switches.
 3. The **Sync now** dialog shows the item, its folder, and one row for each node
    that can get it: **Storage Node**, **Storage Group**, **Copied from** and
    **State**. Select the nodes. The group and node filters of the page do not
