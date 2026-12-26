@@ -49,7 +49,7 @@ You cannot delete a storage node or remove a pool while a capture writes to it. 
 
 An image on an additional pool can keep older generations. See [[management/web/image-archive|Image Archive]]. The generations stay in the pool of the image, never in the main image folder.
 
-When the capture goes to a storage node, FOG asks the node whether it can do this. It asks when you create the task, and again when the upload ends, because **Generations to keep** can change while the capture runs. FOG does not ask the main FOG server, or for an image that keeps no generations.
+When the capture goes to a storage node, FOG asks the node whether it can do this. It asks when you create the task, and again when the upload ends, because the keep number of the image can change while the capture runs. FOG does not ask the main FOG server, or for an image that keeps no generations.
 
 If the node does not confirm it, or gives no answer, FOG refuses the capture with this message, where `<name>` is the storage node:
 
@@ -57,7 +57,7 @@ If the node does not confirm it, or gives no answer, FOG refuses the capture wit
 The storage node <name> cannot keep older generations on an additional pool yet. Update the node and try again.
 ```
 
-To fix it, update the storage node. Run the installer on the node to update it, then try again.
+To fix it, update the storage node, then try again.
 
 - **When you create the task:** FOG makes no task.
 - **When the upload ends:** the upload stays in the pool. The message also names the folder that holds it. The capture lands on the next try after the update.
