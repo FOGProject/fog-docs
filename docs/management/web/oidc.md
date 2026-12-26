@@ -60,6 +60,7 @@ turn off — see [[#Break-glass]].
 | **Scopes** | Defaults to `openid profile email` |
 | **Username Claim** | Which claim names the FOG account. Defaults to `preferred_username` |
 | **Group Claim** | Which claim carries group membership. Defaults to `groups` |
+| **Other addresses of this server** | Only when people open FOG under more than one name. Empty by default — see [[#A server with more than one address]] |
 | **Enabled** | Off until you switch it on |
 | **Single Logout** | Signing out of FOG also ends the session at the provider. Off by default — see [[#Signing out]] |
 | **Redirect Login To This Provider** | Send everyone straight to the provider instead of showing FOG's login form. Off by default — read [[#Sending everyone straight to the provider]] before ticking it |
@@ -89,6 +90,45 @@ https://fog.example.com/fog/ext/oidc/callback
 >publishes. FOG refuses anything else. A sign-in carries a token that
 >proves who somebody is; over plain HTTP anybody on the path can take
 >it.
+
+### A server with more than one address
+
+>[!info] Applies to FOG 1.9 and later
+
+By default, every sign-in goes through the address in `FOG_WEB_HOST`. That
+setting is often a local address, because PXE clients and agents use it. If
+people also open FOG under another name, for example a public name behind a
+tunnel, a sign-in that starts there goes to the local address and fails.
+
+To let a sign-in start and end on another name:
+
+1. Open the provider. In **Other addresses of this server**, enter each other
+   name on its own line, for example `fog.example.com`. Enter it as the
+   browser's address bar shows it. Add a port only if the browser shows one.
+2. Click **Update**, and then reload the page.
+3. **Redirect URI** now shows one value for `FOG_WEB_HOST` and one for each
+   other name. Register each of them at your provider.
+4. If you use **Single Logout**, register each **Post-Logout Redirect URI**
+   too.
+
+Leave `FOG_WEB_HOST` as it is.
+
+A few rules apply:
+
+- Enter a host name or an IP address, with an optional port. FOG refuses
+  `https://`, a path, a space and a wildcard. An IPv6 address needs brackets,
+  for example `[2001:db8::1]`.
+- Enter an international name in its `xn--` form, also when the browser shows
+  the letters. For example, enter `xn--bcher-kva.example` for
+  `bücher.example`.
+- FOG uses a name only when the browser asked for exactly that name, with the
+  same port. For any other name, FOG uses `FOG_WEB_HOST`.
+- Each address must answer on `https://`.
+- A proxy or tunnel in front of FOG must pass on the name that the browser
+  asked for (the `Host` header).
+- A name counts only for the provider that lists it. With two or more
+  providers, enter a name on each provider that people use under that name. A
+  sign-in with any other provider goes to `FOG_WEB_HOST`.
 
 ### Which claim names the account
 
@@ -593,6 +633,9 @@ administrator made keeps whatever API setting it already had.
 | *The provider returned a configuration for a different issuer* | The **Issuer** field does not match what the discovery document says. Copy it from the provider exactly, with a trailing slash only if the provider shows one. On plugins before `v1.6.32`, a provider whose issuer ends in a slash (Authentik) always fails. See [[oidc-issuer-trailing-slash\|OIDC Sign-in Fails — Configuration for a Different Issuer]]. |
 | *The ID token was issued to someone else* | Wrong **Client ID**, or the redirect URI registered at the provider belongs to a different application. |
 | *This identity is linked to a different FOG account* | The recorded subject and the username claim disagree. Somebody's username was probably reassigned; unlink the stale identity on the user's **Identity Provider Links** tab. |
+| A sign-in that starts on a public name goes to the local address of the server | The public name is not in **Other addresses of this server** on the provider that the person signs in with. See [[#A server with more than one address]]. |
+| The provider refuses the redirect URI, but only under one of the names of the server | The redirect URI for that name is not registered at the provider. Copy each value from the provider's page in FOG. |
+| *This is not a host name or an IP address with an optional port* | A line in **Other addresses of this server** has `https://`, a path or another character that does not belong there. An international name needs its `xn--` form. The message ends with the value. |
 | *The sign-in took too long; please start again* | More than ten minutes between clicking the button and coming back. |
 | *The FOG account changed during the sign-in; please start again* | The account was renamed, deleted or created while the sign-in was in progress. |
 | *The identity provider sent a username that FOG cannot store* | The name is too long, or holds a character such as an emoji. Choose another username claim. |
