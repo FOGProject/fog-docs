@@ -110,7 +110,7 @@ the notes say.
 | <a id="request.too_large"></a>`request.too_large` | 413 | The request is too large | The body is larger than the server accepts. |
 | <a id="idempotency.key_invalid"></a>`idempotency.key_invalid` | 400 | The Idempotency-Key is not valid | The key is empty, is longer than 255 characters, or has a character that is not printable ASCII. |
 | <a id="idempotency.key_refused"></a>`idempotency.key_refused` | 422 | This operation takes no Idempotency-Key | New in FOG 1.9, on `/api/v2` only. The answer of the route holds a secret. Send the request without the header. |
-| <a id="idempotency.key_reused"></a>`idempotency.key_reused` | 422 | The Idempotency-Key was used for another request | The key was already used with a different method, path or body. |
+| <a id="idempotency.key_reused"></a>`idempotency.key_reused` | 422 | The Idempotency-Key was used for another request | The key was already used with a different method, path or body. On version 2, a token with another scope list gives this answer too. |
 | <a id="idempotency.in_progress"></a>`idempotency.in_progress` | 409 | The first request with this key is still running | Wait for `Retry-After` seconds and send the same request again. |
 | <a id="rate_limit.exceeded"></a>`rate_limit.exceeded` | 429 | Too many requests | The token, the user or the IP address sent more requests than its limit in the current minute. `Retry-After` gives the seconds to wait. |
 | <a id="rate_limit.auth_failures"></a>`rate_limit.auth_failures` | 429 | Too many failed sign-ins | The IP address sent too many requests with the same credential or user name, and it failed each time. The server does not test the credential of a request it refuses for this reason. `Retry-After` gives the seconds to wait. |
