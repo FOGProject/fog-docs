@@ -371,15 +371,15 @@ reported a marked share, and only to a user who can see the storage node that
 holds the shares.
 
 A node sends the list of its marked shares to the FOG server, and gets back what
-you asked for. FOG knows the machine of a storage node by
-[[1.6/management/web/storage-node#The report key of a node|its report key]].
-FOG takes at most 100 marked shares from one machine. It refuses a longer list
-as a whole.
+you asked for. FOG takes at most 100 marked shares from one machine. It refuses
+a longer list as a whole.
 
-One machine can have more than one storage node record. The shares are then on
-the page of one of them. A record with the same report key has a **Shares** tab
-too, which says so and links to that page. So does another record of the FOG
-server itself.
+One machine can have more than one storage node record. Records with the same
+[[1.6/management/web/storage-node#The report key of a node|report key]] or the
+same address are one machine, also records that are disabled. The shares are on
+the page of one record of the machine. Another record with the same report key
+has a **Shares** tab that says so and links to that page. If the FOG server
+itself has more than one record, its other records have this tab too.
 
 ### What the tab shows
 
@@ -430,8 +430,8 @@ A user needs two permissions:
   or off a share that was marked for the web page on the node)**, and the action
   is **Turn on and off**.
 
-No role gets `nodeshare.switch` on upgrade, also not a role that holds every
-`storagenode` permission. Only a role with full access has it until an
+The upgrade gives `nodeshare.switch` to no role, not even to a role that holds
+every `storagenode` permission. Only a role with full access has it until an
 administrator grants it. Grant it with care: **Turn on** opens a folder to the
 network. See [[roles|Roles & Permissions]].
 
