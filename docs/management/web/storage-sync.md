@@ -113,6 +113,8 @@ on the **Storage Sync** list, without an edit page.
 2. Click **Enable**, **Disable**, **Replicate on** or **Replicate off** below
    that table. The buttons of a table are unavailable while none of its rows is
    selected.
+   **Disable** is in the menu of **Enable**, and **Replicate off** is in the menu
+   of **Replicate on**. Click the arrow of the button to open its menu.
 
 **Disable** and **Replicate off** ask first. After either one, the schedule
 starts no new copy. You can still copy a custom item with
