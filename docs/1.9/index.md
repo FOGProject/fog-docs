@@ -67,6 +67,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   with an empty confirmation, with the message "Confirm the password."
 - Only root can read `fog_update_error.log`, the full output of `updatefog.sh`.
   See [[1.6/management/web/config#Automatic updates|the update log]].
+- [[kb/troubleshooting/capture-refused-deleted-image-folder#A snapin upload is refused (FOG 1.9)|A snapin upload is refused]]
+  when it would replace a file that a snapin in Recently Deleted needs.
 
 ## Management
 

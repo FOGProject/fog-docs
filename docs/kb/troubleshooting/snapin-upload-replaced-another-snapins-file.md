@@ -49,6 +49,10 @@ A snapin can still upload its own file name again to replace its own file.
 When two snapins already share one file, neither can replace it, because the
 other still names it.
 
+From FOG 1.9, FOG also refuses the upload when a snapin in Recently Deleted
+needs the file. See
+[[kb/troubleshooting/capture-refused-deleted-image-folder#A snapin upload is refused (FOG 1.9)|A snapin upload is refused]].
+
 The check covers the storage group the file is uploaded to. A snapin can also
 belong to other storage groups, and Storage Sync copies its file into them.
 From FOG 1.8, Storage Sync does not replace a file there that another snapin
