@@ -362,7 +362,38 @@ client. Change how long a token lives with the setting `FOG_OAUTH_TOKEN_TTL`
 
 You can hide a [[management/web/dashboard#Notices|notice]] for a week or permanently. FOG saves the choice for your user account, so it follows you to any browser. Other users still see the notice.
 
-There is no list yet where you can show a hidden notice again. That list is planned in a later step of [fogproject#3968](https://github.com/FOGProject/fogproject/issues/3968). A hidden notice can still come back by itself. See [[management/web/dashboard#When a hidden notice shows again|When a hidden notice shows again]].
+To show a hidden notice again, use [[management/web/users#Saved for you|Saved for you]]. A hidden notice can also come back by itself. See [[management/web/dashboard#When a hidden notice shows again|When a hidden notice shows again]].
+
+## Saved for you
+
+FOG remembers some of your choices. To see and undo them, open the user menu and select **Preferences**. The **Saved for you** section lists what FOG remembers for your user account.
+
+The list has these groups. A group with nothing in it does not show.
+
+| Group | What it lists | Button |
+|---|---|---|
+| **Hidden notices** | Each notice that you hid, with **permanently** or **until** and a date and time | **Show again** |
+| **Table layouts** | Each list or table with a saved [[list-layout\|layout]] | **Reset** on each row, and **Reset all table layouts** for the group |
+| **Log viewer** | **Lines and order**, the log viewer options | **Reset** |
+| **Other** | Any other saved item, shown by its key | **Reset** |
+
+Your theme, language, time zone and time format are not rows in this list. They have their own controls in the same dialog.
+
+With nothing saved, the dialog says **Nothing is saved.** If FOG cannot read the list, it says **The saved preferences cannot be read.**
+
+### Show a hidden notice again
+
+Click **Show again**. If the notice still applies, it comes back at once.
+
+### Reset
+
+-   **Reset** removes the one item on its row.
+-   **Reset all table layouts** removes every saved table layout.
+-   **Reset all preferences**, at the end of the section, removes every hidden notice, every table layout, the log viewer options and everything else in the list. Your theme, language, time zone and time format also go back to the server default. FOG asks first. Click **Reset all preferences** again to confirm, or **Cancel** to keep everything.
+
+A reset layout is also gone in your other browsers.
+
+After **Reset**, **Reset all table layouts** or **Reset all preferences**, the page loads again when you close the dialog. Until then, FOG does not save changes to a table layout.
 
 ## Restricting what a user can do
 

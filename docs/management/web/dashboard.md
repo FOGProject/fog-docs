@@ -85,6 +85,8 @@ The notice goes away after FOG saves your choice. If FOG cannot save it, the not
 -   For the certificate notice, when a certificate that was near its end expires, or when the server serves a certificate with a different end date that is also expired or near its end.
 -   For a notice that a plugin added, when the plugin says that the notice changed.
 
+You can also show a hidden notice again yourself. See [[management/web/users#Saved for you|Saved for you]].
+
 ## Certificate expiry warning
 
 >[!info] Applies to FOG 1.7 and later

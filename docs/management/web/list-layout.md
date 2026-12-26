@@ -95,9 +95,13 @@ account rather than your browser — see [[display-timezone|Display Timezone]].
 
 ## Starting over
 
-To get a list back to how FOG ships it, show any columns you have hidden, drag
-the headings back, and set the sort and page length you want — the new
-arrangement replaces the old one as soon as you make it.
+To get a list back to how FOG ships it, open **Preferences** from the user menu.
+Under **Saved for you**, click **Reset** next to the list in **Table layouts**,
+or click **Reset all table layouts**. Then close the dialog. The page loads
+again. See [[management/web/users#Saved for you|Saved for you]].
+
+You can also change the arrangement by hand. The new arrangement replaces the
+old one as soon as you make it.
 
 A saved arrangement also expires on its own after a year of not being touched,
 so a list you have not used in a long time comes back in its default shape.
