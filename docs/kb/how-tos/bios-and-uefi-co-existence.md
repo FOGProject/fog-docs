@@ -208,8 +208,10 @@ DNS Server. The range for this configuration is set to 10.0.0.20 through
 
     }
 
-When you have Mac OS clients as well you might want to check out this:
-[FOG on a MAC](https://wiki.fogproject.org/wiki/index.php?title=FOG_on_a_MAC "FOG on a MAC")
+For older Intel Macs, the old wiki has a page:
+[FOG on a MAC](https://wiki.fogproject.org/wiki/index.php?title=FOG_on_a_MAC "FOG on a MAC").
+It is out of date, and newer Macs cannot start over the network. See
+[[introduction#Features|What is FOG]].
 
 Restart the DHCP service and you are good to go!
 

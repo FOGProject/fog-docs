@@ -13,8 +13,8 @@ tags:
 # What is FOG
 
 FOG is a Linux-based, free and open source computer imaging solution for
-various versions of Windows (XP, Vista, 7, 8/8.1, 10), Linux and Mac OS
-X. It ties together a few open source tools with a PHP-based web
+various versions of Windows (XP, Vista, 7, 8/8.1, 10, 11), Linux and older
+Intel Macs. It ties together a few open source tools with a PHP-based web
 interface.
 
 FOG doesn't use any boot disks, or CDs; everything is done via TFTP and
@@ -40,7 +40,8 @@ imaging/cloning and network management solution.
 
 -   PXE boot environment (DHCP, iPXE, TFTP, fast HTTP download of big
     boot files like kernel and initrd)
--   Imaging of Windows (XP, Vista, 7, 8/8.1, 10), Linux and Mac OS X
+-   Imaging of Windows (XP, Vista, 7, 8/8.1, 10, 11), Linux and Mac OS X
+    (older Intel Macs only, see the warning below)
 -   Partitions, full disk, multiple disks, resizable, raw
 -   Snapins to install software and run jobs/scripts on the clients
 -   Printer management
@@ -52,6 +53,15 @@ imaging/cloning and network management solution.
 -   Disk wiping
 -   Restore deleted files
 -   Bad blocks scan
+
+> [!warning] Macs
+> FOG starts a computer over the network. A Mac with the Apple T2 chip or with
+> Apple silicon cannot start over the network, so FOG cannot image it. That is
+> most Macs from 2018 and later, and every new one.
+>
+> An older Intel Mac can work, but the FOG team does not test on Macs. The Mac
+> instructions in the old wiki and in older forum posts are out of date. Try one
+> Mac before you plan on it.
 
 ## How to run FOG
 
