@@ -54,9 +54,9 @@ There are two files with the database password:
 - `commons/config.class.php` in the web folder
 - `/opt/fog/lib/web/commons/config.class.php`, which only root can read
 
-If you change the database password by hand, change it in **both** files. Keep the file in the copy owned by root, with mode `0600`. A running service keeps the code that it started with, so restart the services.
+If you change the database password by hand, change it in **both** files, or run the installer again, which writes both. If you edit the file in the copy, keep it owned by root, with mode `0600`. A running service keeps the code that it started with, so restart the services.
 
-The installer and `bin/fog-service-code.sh` take the passwords for the copy from `/opt/fog/.fogsettings`. Change the matching `DB_*` value there too, or a later build puts the old password back. As an alternative to the manual edit of both files, change `.fogsettings` and run the installer again.
+`bin/fog-service-code.sh` takes the passwords for the copy from `/opt/fog/.fogsettings`. Before you run it, check that the `DB_*` values there are current. If they are not, the command puts the old password back in the copy.
 
 ## When a root service does not start
 
@@ -71,7 +71,7 @@ The service writes one line to its log that names the installer, and ends. It ne
 
 ## What the installer does
 
-The installer builds the new copy beside the old one. It stops the services, then puts the new copy in place. If the build fails, the installer ends with an error, and the old copy stays. These steps show in the installer output:
+The installer builds the new copy beside the old one, and puts it in place while the services are stopped. If the build fails, the installer ends with an error, and the old copy stays. These steps show in the installer output:
 
 ```
 Checking the folders above the FOG folder
