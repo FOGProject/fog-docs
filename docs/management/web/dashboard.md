@@ -68,28 +68,28 @@ FOG shows the most serious notice. The others wait behind the **N more** button,
 
 A plugin can also add notices of its own.
 
-FOG checks the notices when the browser loads a page, and each time you open the dashboard. On other pages, FOG can use a result that is up to 5 minutes old. So a problem that you solved can still show there for that long. Open the dashboard to check again. The certificate is the exception: see [[#Certificate expiry warning]].
+FOG checks the notices when the browser loads a page, and each time you open the dashboard. On other pages, FOG can use a result that is up to 5 minutes old. So a problem that you solved can still show there for that long. A link to another page does not refresh the notices. Open the dashboard to check again. The certificate is the exception: see [[#Certificate expiry warning]].
 
 ### Hide a notice
 
 1.  Click the close button of the notice. A menu opens.
 2.  Click **Hide for a week** or **Hide permanently**.
 
-The notice goes away after FOG saves your choice. If FOG cannot save it, the notice stays and FOG shows an error. Your choice does not change what other users see. See [[users#Hidden notices|Hidden notices]].
+The notice goes away after FOG saves your choice. If FOG cannot save it, the notice stays and FOG shows an error. Your choice does not change what other users see. See [[management/web/users#Hidden notices|Hidden notices]].
 
 ### When a hidden notice shows again
 
 -   After a week, if you chose **Hide for a week** and the problem is still there.
--   When one of FOG's own notices has a problem that was solved and came back. FOG must see that it was solved while you use the web UI, so open the dashboard after you fix a problem.
+-   For FOG's own notices, when you solved the problem and it came back. FOG must see that it was solved while you use the web UI, so open the dashboard after you fix a problem.
 -   For the plugin update notice, when the list of plugins that wait for an update, or their versions, changes.
--   For the certificate notice, when a certificate that was near its end expires, or when the server serves a certificate with another end date that also earns a notice.
+-   For the certificate notice, when a certificate that was near its end expires, or when the server serves a certificate with a different end date that is also expired or near its end.
 -   For a notice that a plugin added, when the plugin says that the notice changed.
 
 ## Certificate expiry warning
 
 >[!info] Applies to FOG 1.7 and later
 
-FOG warns you before the server's HTTPS certificate expires. The warning is one of the [[#Notices|notices]] above every page:
+FOG warns you before the server's HTTPS certificate expires:
 
 | Days left | What FOG shows |
 |---|---|
