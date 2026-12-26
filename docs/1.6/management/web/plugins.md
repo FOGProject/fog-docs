@@ -179,7 +179,8 @@ Two independent switches, both required:
 >That is why the second switch is a root command rather than something the
 >settings page can do for itself: granting this authority is deliberately not
 >something the application can grant to itself. Turn it on when you need it,
->and `disable` it again afterward if you prefer.
+>and `disable` it again afterward if you prefer. `disable` does not approve a
+>plugin. See [[#Approving a plugin for the FOG services|Approving a plugin for the FOG services]].
 
 Uploading also needs the **`plugin.install`** permission, which is not part of
 `plugin.edit`. Activating code that is already on the server and adding new
@@ -217,6 +218,64 @@ place.
 **Putting the files on the server does not activate the plugin.** You still
 install and activate it from the list, so "the code is here" and "the code is
 running" stay separate decisions.
+
+## Approving a plugin for the FOG services
+
+>[!info] Applies to each FOG version after 1.8.1.30
+
+Most FOG services, such as `FOGScheduler` and `FOGMulticastManager`, run as root.
+They load a third-party plugin only after root approves it. The web pages and the
+API do not wait for an approval.
+
+Until you approve a plugin, its hooks and events do not run in these services.
+For example, a plugin that sends a message when a scheduled task starts can stay
+silent. The plugin's own `Tasks/` need no approval.
+
+>[!warning] After the upgrade, approve each third-party plugin one time
+>This includes a plugin that you copied to `/opt/fog/plugins` yourself. FOG
+>cannot tell it from a plugin that somebody else put there while uploads were on.
+>The plugins that ship with FOG need no approval.
+
+These places name each plugin that waits, with the command to run:
+
+- the output of the installer
+- the log of each FOG service, when the service starts
+- the **Plugin Management** list
+
+To approve a plugin, run this as root on each FOG server and storage node that
+has it:
+
+```bash
+sudo /opt/fog/bin/fog-plugin-approve.sh approve <name>
+```
+
+The command shows the name, the version, the number of files and the SHA-256 of
+the files. Answer `yes` only if you trust the code. Then let the command restart
+the FOG services.
+
+| Command | What it does |
+|---|---|
+| `list` | Shows each third-party plugin with its version and state |
+| `approve <name>` | Approves the files as they are now |
+| `approve --yes <name>` | The same without a question. You restart the services yourself |
+| `remove <name>` | Takes the approval back |
+
+| State | What it means |
+|---|---|
+| `approved` | The services load the same files as the web pages |
+| `changed since` | The plugin changed. The services keep the approved version |
+| `not approved` | The services do not load the plugin |
+
+- **Update:** approve the plugin again after each update.
+- **Delete:** if you delete the folder of a plugin by hand, run `remove` too. The
+  services keep the approved copy until then.
+- **Refused:** a plugin with a symbolic link, a plugin of 512 MB or more, or one
+  with more than 50,000 files and folders. Composer makes links in `vendor/bin`.
+  Delete that folder, because FOG does not use it.
+
+The approved copies are in `/opt/fog/plugins-approved`. Do not edit them. The
+services refuse a copy that does not belong to root or that another user can
+change.
 
 ## The bundled plugins
 
