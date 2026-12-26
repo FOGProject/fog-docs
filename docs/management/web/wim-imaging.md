@@ -41,17 +41,19 @@ Do these steps once.
 
 1. Build the WinPE media with the steps in [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]].
 2. Upload the files as a WinPE media. Edit the media, check **Use for WIM imaging** and save it. The media must show **Ready**.
-3. Open the storage node. Give the node an IP address and a TLS pin. Make the FTP path equal the image path. Check **Serve images over HTTPS** and **Accept captures over HTTPS**. You can also turn on these two settings later with [[#Turn on for WIM imaging|Turn on for WIM imaging]], on the edit page of a WinPE media or a WIM image.
+3. Open the storage node. Give the node an IP address and a TLS pin. Make the FTP path equal the image path. Check **Serve images over HTTPS** and **Accept captures over HTTPS**. You can also turn on these two settings later with [[#Turn on for WIM imaging|Turn on for WIM imaging]], on the **WinPE Boot Media** Overview or on the edit page of a WinPE media or a WIM image.
 4. Open **Images**, then **New Image**. Set **Imaging Engine** to **WIM (WinPE)**. Enter a name and a path, choose the **Operating System** and save. See [[1.6/management/web/images#Imaging Engine|Imaging Engine]].
 5. Register the host. If the host has more than one disk, set its **Host Primary Disk** to the serial or the WWN of the target disk. As an alternative, [[#Choose the target disk at the computer|choose the target disk at the computer]].
 
 ## Check that WIM imaging is ready
 
 The **WIM imaging readiness** box shows what is missing before a task needs it.
-The box is on two pages:
+The box is on **Boot** → **WinPE Boot Media** → **Overview**. It is also on the
+edit page of a WinPE media and of a WIM image:
 
 | Page | Where the box is | Storage nodes in the box |
 |---|---|---|
+| **WinPE Boot Media**, [[winpe-media#Overview\|Overview]] | At the top of the page | Every enabled storage node |
 | **WinPE Boot Media**, edit page of a media | Below the media form | Every enabled storage node |
 | **Images**, edit page of a WIM image | The **WIM imaging readiness** tab | The enabled nodes of the storage groups of the image |
 
@@ -137,10 +139,10 @@ message names the nodes that changed and the nodes that did not.
 
 | To do this | You need |
 |---|---|
-| See the box on a WinPE media | `winpe.view` |
+| See the box on the WinPE Boot Media Overview or on a media | `winpe.view` |
 | See the box on an image | `image.view` |
 | See the lines of storage nodes | `storagenode.view`. The box shows only the nodes that your storage node list shows. |
-| Use the button on a WinPE media | `winpe.edit` and `storagenode.edit` |
+| Use the button on the WinPE Boot Media Overview or on a media | `winpe.edit` and `storagenode.edit` |
 | Use the button on an image | `image.edit` and `storagenode.edit` |
 
 The button changes only the nodes that you can edit.
