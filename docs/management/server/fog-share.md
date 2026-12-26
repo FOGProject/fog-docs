@@ -371,14 +371,15 @@ reported a marked share, and only to a user who can see the storage node that
 holds the shares.
 
 A node sends the list of its marked shares to the FOG server, and gets back what
-you asked for. A storage node signs this report with
+you asked for. FOG knows the machine of a storage node by
 [[1.6/management/web/storage-node#The report key of a node|its report key]].
 FOG takes at most 100 marked shares from one machine. It refuses a longer list
 as a whole.
 
-One machine can have more than one storage node record: records with the same
-report key or the same address. The shares are then on the page of one of them.
-The **Shares** tab of another one says so, and links to that page.
+One machine can have more than one storage node record. The shares are then on
+the page of one of them. A record with the same report key has a **Shares** tab
+too, which says so and links to that page. So does another record of the FOG
+server itself.
 
 ### What the tab shows
 
@@ -398,8 +399,9 @@ If the last report is 10 minutes old or more, the tab shows this warning:
 ### Turn on and Turn off
 
 Click **Turn on** or **Turn off**. FOG does not show the button for the state
-that the share has, or that you already asked for. The node does what you ask
-at its next report, in about a minute.
+that the share has. While a request waits, FOG hides only the button for what
+you asked for, so you can ask for the opposite. The node does what you ask at
+its next report, in about a minute.
 
 Until then, the state is **Waiting for the node**, with who asked and when. A
 new request replaces the one that waits. So **Turn off** wins over a **Turn on**
