@@ -399,6 +399,9 @@ their next page load. A member outside the new list goes back to the
 sign-in page. The sign-in then says "Your role does not allow sign-in from
 this network."
 
+When FOG cannot read the list from its database, it refuses too. The text is
+then "The allowed networks could not be read from the database. Try again."
+
 ### Which address FOG checks
 
 FOG checks the address the connection comes from. It never reads
