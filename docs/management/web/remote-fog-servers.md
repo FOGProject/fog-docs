@@ -600,7 +600,8 @@ To export the unknown records:
 
 1. Open the **Hosts** or the **Groups** list.
 2. Select the records that this server owns.
-3. Click **These belong to this server**.
+3. Click **These belong to this server**. On the **Hosts** list it is in the menu of
+   **Edit**.
 
 You need `host.edit` or `group.edit`, and the records must be in your sites. If
 the selection has a record of another server, FOG refuses it and changes

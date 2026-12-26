@@ -373,8 +373,8 @@ next time it sends its inventory, or when you
 
 ## Set the model of many hosts
 
-On the **Hosts** list, select the hosts and select **Set hardware model**, below
-the rows. Choose **Automatic**, **None** or a model. The choice works as the
+On the **Hosts** list, select the hosts and select **Set hardware model**, in the
+menu of **Edit** below the rows. Choose **Automatic**, **None** or a model. The choice works as the
 **Hardware model** choice of the **Inventory** tab, for every selected host:
 
 - A model, or **None**, is a manual choice. The rules never change it.
