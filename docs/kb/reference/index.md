@@ -16,6 +16,7 @@ Reference material i.e. information on settings files, command line options, etc
 
 - [[hardware|Supported Hardware]]
 - [[fog-security|FOG Security]]
+- [[service-code-folder|Where the FOG Services Load Their Code]]
 
 **Certificates, Secure Boot & data formats**
 
