@@ -403,7 +403,8 @@ Capture the image to give it data. A WIM image can also get its data from an
 
 The audit log records the change as `image.engine.changed`. The read-only
 image field `dataState` is `1` after a change and `0` when the image has data
-again.
+again. It is `2` while FOG
+[[#Change the engine of an image that has data|deletes the data before a change]].
 
 ##### Change the engine of an image that has data
 
@@ -477,15 +478,16 @@ cannot see.
 The audit log gets an entry when the change starts, on each retry and on a
 cancel.
 
-The REST API cannot start this change. It refuses an image that has data with
-`This image has data:`, the folder and the storage node.
+The REST API can also start, read, retry and cancel this change. See
+[[#Change the engine through the REST API|Change the engine through the REST API]].
 
 ##### Change the engine through the REST API
 
 A `PUT` or `PATCH` that names another engine gets a 400. To change the engine,
 preview the change first. Then send the change. The REST API does the same check
-as the button. Both requests need the permission `image.edit`, because each one
-opens an SSH session to the storage nodes.
+as the button. Both requests need the permission `image.edit`, because the
+preview and the change open an SSH session to the storage nodes. A change that
+[[#Delete the data through the REST API|deletes the data]] needs more.
 
 | API | Preview | Change |
 |---|---|---|
@@ -498,20 +500,28 @@ engine. Its answer has these fields:
 | Field | Meaning |
 |---|---|
 | `from`, `to` | The engine now, and the engine after the change: `partclone` or `wim` |
-| `allowed` | `true` when the engine can change now |
+| `allowed` | `true` when the change can run. When `hasData` is `true`, the change also needs `deleteData` |
 | `token` | The state that the preview saw. Send it with the change. It is empty when `allowed` is `false` |
 | `refusals` | Every reason that stops the change, each with a `code` and a `text`. A client must accept a `code` that it does not know |
 | `warnings` | What to check before the next capture. A warning stops nothing |
 | `schedules` | The names of the active schedules that cannot run with the new engine |
 | `notChecked` | The disabled storage nodes that FOG did not check. A node that you may not see has no name |
+| `hasData` | `true` when the image has files or archived generations, also when the files are on a storage node that you cannot see |
+| `willDelete` | The folders that a change with `deleteData` deletes. Each one has `node`, the name of the storage node, `folder`, the full path on it, and `outside`, which is `true` when the node is in no storage group of the image |
+| `generations` | The numbers of the archived generations that a change with `deleteData` deletes |
+| `job` | [[#Read the progress|The change that deletes the data now]], or `null` |
 
-The change needs two fields: `engine`, the new engine, and `token`, from the
-preview. The answer has `engine`, `from` and `generation`, the new generation of
+`willDelete` and `generations` are empty without the permission `image.delete`,
+and while `job` is not `null`. Without `image.delete`, an image with data gets a
+refusal.
+
+For an image without data, the change needs two fields: `engine`, the new
+engine, and `token`, from the preview. The answer is a 200. It has `engine`, `from` and `generation`, the new generation of
 the image. Send an
 [[kb/integrations/api-write-safety#Idempotency-Key|Idempotency-Key]] with the
 change to make a retry safe.
 
-This example changes image 7 to `wim` with version 1. After the first request,
+This example changes image 7, which has no data, to `wim` with version 1. After the first request,
 set `ENGINE_TOKEN` to the `token` from its answer. Then send the second request.
 
 ```bash
@@ -540,12 +550,125 @@ These answers report a problem:
 
 | Answer | When |
 |---|---|
-| 400 | Version 1 and unversioned: `engine` or `token` is missing or is not text. Or FOG does not know the engine that you name |
+| 400 | Version 1 and unversioned: `engine` or `token` is missing or is not text, or `deleteData` is not `true` or `false`. Or FOG does not know the engine that you name |
 | 422 | Version 2: a field of the change is missing or wrong |
 | 404 | The image does not exist. Version 1 and version 2 also answer 404 for an image outside your sites |
 | 403 | Unversioned: the image is outside your sites |
-| 409 | The change: the image has data or is in use. Or it already has this engine. Or the image or a storage node changed after the preview. Version 1 puts every reason in `error` |
+| 403 | A change with `deleteData`, or a retry: you do not have `image.edit` and `image.delete` |
+| 409 | The change: the image has data and `deleteData` is not `true`, or it has no data and `deleteData` is `true`. Or it is in use, or it already has this engine. Or the image or a storage node changed after the preview. Or `deleteData` is `true` and a host outside your sites uses the image. Nothing changed. Version 1 puts every reason in `error` |
+| 409 | A retry: the change is not stopped or is not there. Or a host outside your sites uses the image. Or the image has data on a storage node that you cannot see |
+| 409 | A cancel: a delete runs at this moment, or there is no change |
 | 409 | The preview: this version of FOG does not know the engine of the image |
+
+###### Delete the data through the REST API
+
+For an image with data, add `"deleteData": true` to the change. FOG deletes the
+files of the image on every storage node, and its archived generations. Then it
+changes the engine.
+
+>[!warning] You cannot undo this
+>The preview lists what FOG deletes in `willDelete` and `generations`. Read both before you send the change.
+
+The change needs the permissions `image.edit` and `image.delete`, and every host
+that uses the image must be in your sites. Send `deleteData` only when `hasData`
+is `true`. The answer is a 202 with `job`. The change is not done yet.
+
+| Action | Version 1 and unversioned | Version 2 | Answer | Permission |
+|---|---|---|---|---|
+| Read the progress | `GET /image/{id}/engine` | `POST /images/{id}/actions/preview-engine` | 200, with `job` | `image.edit` |
+| Start the delete | `POST /image/{id}/engine` | `POST /images/{id}/actions/change-engine` | 202, with `job` | `image.edit` and `image.delete` |
+| Retry | `POST /image/{id}/engine/retry` | `POST /images/{id}/actions/retry-engine-change` | 202, with `job` | `image.edit` and `image.delete` |
+| Cancel | `POST /image/{id}/engine/cancel` | `POST /images/{id}/actions/cancel-engine-change` | 200, with `state` and `deleted` | `image.edit` |
+
+An [[kb/integrations/api-write-safety#Idempotency-Key|Idempotency-Key]] also
+works with the retry and the cancel. While the change runs, a delete of the
+image answers 409, and nothing is deleted.
+
+###### Read the progress
+
+Send the preview again. While the change runs, FOG asks no storage node.
+`allowed` is `false`, `token` is empty, and `job` has these fields:
+
+| Field | Meaning |
+|---|---|
+| `from`, `to` | The engine now, and the engine after the change |
+| `state` | `queued`, `files`, `archives`, `settling` or `failed`. A client must accept a state that it does not know |
+| `started` | `true` when FOG started to delete, so files can be gone |
+| `message` | What FOG does now, or why it waits or stopped |
+| `needsHelp` | `true` when the change stopped. Retry it or cancel it |
+| `createdBy` | The user who started the change |
+| `created`, `updated` | When the change started, and when FOG last changed it |
+| `canRetry`, `canCancel` | Whether a retry or a cancel can run now |
+
+The two versions send some values in different forms:
+
+| Value | Version 1 and unversioned | Version 2 |
+|---|---|---|
+| `created`, `updated` | `Y-m-d H:i:s`, in the server storage zone | A date and time in UTC, with `Z` |
+| `createdBy`, `created` or `updated` that FOG does not have | Empty text | `null` |
+
+When the change is done or canceled, `job` is `null` again.
+
+###### Retry or cancel through the REST API
+
+A retry and a cancel need no body. A retry works as **Retry** on the page does:
+FOG deletes the files that are still in the folders that were confirmed at the
+start, also files that came back. Then it changes the engine.
+
+A cancel stops the change, and the image keeps its engine. Its answer has
+`state`, the new `dataState` of the image, and `deleted`, which is `true` when
+files can be gone.
+
+###### Examples
+
+Both examples delete the data of image 7 and change it to `wim`. Run one command
+at a time. After the preview, set `ENGINE_TOKEN` to the `token` from its answer.
+
+Version 1:
+
+```bash
+url="https://fog.example.com/fog/api/v1/image/7/engine"
+auth="Authorization: Bearer $FOG_TOKEN"
+
+# Preview. Read willDelete and generations.
+curl -sS --fail-with-body -H "$auth" "$url"
+
+# Delete the data and change the engine. The answer is a 202 with the job.
+curl -sS --fail-with-body -H "$auth" -H 'Content-Type: application/json' \
+  -d '{"engine":"wim","token":"'"$ENGINE_TOKEN"'","deleteData":true}' "$url"
+
+# Read the progress in job.
+curl -sS --fail-with-body -H "$auth" "$url"
+
+# Retry, only when job.canRetry is true.
+curl -sS --fail-with-body -X POST -H "$auth" "$url/retry"
+
+# Or cancel, only when job.canCancel is true.
+curl -sS --fail-with-body -X POST -H "$auth" "$url/cancel"
+```
+
+Version 2:
+
+```bash
+url="https://fog.example.com/fog/api/v2/images/7/actions"
+auth="Authorization: Bearer $FOG_TOKEN"
+
+# Preview. Read willDelete and generations.
+curl -sS --fail-with-body -X POST -H "$auth" "$url/preview-engine"
+
+# Delete the data and change the engine. The answer is a 202 with the job.
+curl -sS --fail-with-body -H "$auth" -H 'Content-Type: application/json' \
+  -d '{"engine":"wim","token":"'"$ENGINE_TOKEN"'","deleteData":true}' "$url/change-engine"
+
+# Read the progress in job.
+curl -sS --fail-with-body -X POST -H "$auth" "$url/preview-engine"
+
+# Retry, only when job.canRetry is true.
+curl -sS --fail-with-body -X POST -H "$auth" "$url/retry-engine-change"
+
+# Or cancel, only when job.canCancel is true.
+curl -sS --fail-with-body -X POST -H "$auth" "$url/cancel-engine-change"
+```
 
 ### Remove dead UEFI boot entries
 

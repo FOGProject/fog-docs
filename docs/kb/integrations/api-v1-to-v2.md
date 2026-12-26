@@ -197,7 +197,9 @@ resource fits.
 | `POST /webhook/delivery/{id}/redeliver` | `POST /webhook-deliveries/{id}/actions/redeliver` | 202, the delivery |
 | `POST /image/{id}/verify` | `POST /images/{id}/actions/verify` | 202 |
 | `GET /image/{id}/engine` | `POST /images/{id}/actions/preview-engine` | 200, the check |
-| `POST /image/{id}/engine` | `POST /images/{id}/actions/change-engine` | 200, the new engine |
+| `POST /image/{id}/engine` | `POST /images/{id}/actions/change-engine` | 200, the new engine. With `deleteData`, 202, the job |
+| `POST /image/{id}/engine/retry` | `POST /images/{id}/actions/retry-engine-change` | 202, the job |
+| `POST /image/{id}/engine/cancel` | `POST /images/{id}/actions/cancel-engine-change` | 200, `state` and `deleted` |
 | `POST /plugin/{id}/install` | `POST /plugins/{id}/actions/install` | 200, the plugin |
 
 Two more routes have their own paths:
