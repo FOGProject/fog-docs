@@ -210,10 +210,10 @@ An image with the engine **WIM (WinPE)** has its own task limits. See
 
 - The task is **Deploy**, **Deploy - No Snapins** or **Capture**. No other task type works.
 - The task is unicast.
-- The host is registered. A pending host, a host-less task, a Boot PIN and a Quick Image deploy do not work.
+- The host is registered. The one exception is a deploy from the boot menu to an unregistered or pending computer, with a login or a boot PIN. Its task has no host. Only the boot menu makes such a task.
+- You cannot change the image of a task with no host. FOG shows `The image of a WIM deploy to an unregistered computer cannot be changed. Cancel the task and start the deploy again.`
 - The **Host Primary Disk** of the host is a disk serial or a WWN. A Linux name such as `/dev/sda` is refused.
 - **Update firmware first** is not offered.
-- A Boot PIN cannot be issued for a WIM image.
 
 A WIM deploy can use
 [[#Choose the target disk at the client|Choose the target disk at the client]].
