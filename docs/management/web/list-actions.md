@@ -27,7 +27,7 @@ button below a list stays off until the selection fits what it does.
 |------|--------|-----------------------|
 | Host, group and bundle Software tab | one or more packages | **Remove selected** asks whether to stop managing the package or uninstall it. The answer applies to every selected package. **Link software** and **Create** are in the footer. |
 | Hosts | one or more hosts | **Deploy** and **Capture** work on one host. **Deploy** and **Multi-Cast** work on two or more. Each starts the task at once, and **Multi-Cast** opens the Queue Task form to ask for an image. |
-| Images, Snapins | one or more | FOG 1.9 and later: **Enable**, **Disable**, **Replicate on** and **Replicate off** set the two settings of each selected item. You need the edit permission. See [[1.6/management/web/images#Turn Enabled and Replicate on or off\|images]] and [[management/web/snapins#Turn Enabled and Replicate on or off\|snapins]]. |
+| Images, Snapins | one or more | FOG 1.9 and later: **Enable**, **Disable**, **Replicate on** and **Replicate off** set the two settings of each selected item. You need the edit permission (`image.edit` or `snapin.edit`), and without it you do not see the buttons. See [[1.6/management/web/images#Turn Enabled and Replicate on or off\|images]] and [[management/web/snapins#Turn Enabled and Replicate on or off\|snapins]]. |
 | Recent tasks | one finished task | **Run this task again** opens the deploy form for the same host and task type. |
 | Active tasks | tasks that wait for a slot | **Force start selected** starts each of them now. A forced task shows (Forced) in its Status column. |
 | Active multicast sessions | one session | **Request PIN** |

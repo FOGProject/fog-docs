@@ -295,17 +295,19 @@ card shows no size.
 >Applies to FOG 1.9 and later.
 
 You can change **Enabled** and **Replicate** without the edit page. You need
-the edit permission for snapins (`snapin.edit`).
+the edit permission for snapins (`snapin.edit`). Without it, you do not see the
+buttons.
 
 **For several snapins:**
 
 1. Open **Snapins** → **List All Snapins** and select the snapins.
 2. Press **Enable**, **Disable**, **Replicate on** or **Replicate off** below
-   the list.
+   the list. The buttons are off while no snapin is selected.
 
-The **Enabled** and **Replicate** columns show the result. If FOG cannot change
-one of the snapins, the message names it and gives the reason. The other
-snapins are still changed.
+The **Enabled** column, and the **Replicate** column after it, show the result.
+The message lists the snapins that changed and the ones that needed no change.
+If FOG cannot change one of the snapins, the message names it and gives the
+reason. The other snapins are still changed.
 
 **For one snapin:** open **Snapins** → **Overview**. The **Storage** card
 shows both settings, each with one button that changes it.
