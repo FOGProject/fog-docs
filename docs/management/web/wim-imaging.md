@@ -33,7 +33,10 @@ An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
 - A WinPE media with the PowerShell packages. See [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]].
 - A storage node with HTTPS settings. See [[1.6/management/web/storage-node#WIM imaging needs HTTPS|WIM imaging needs HTTPS]].
 - An https web address and a TLS pin for the FOG server.
-- A registered host that boots in UEFI or in BIOS mode. The host is an x86_64 computer.
+- A computer that boots in UEFI or in BIOS mode. It is an x86_64 computer.
+- A registered host, for a capture. A deploy also works for an unregistered or
+  pending computer. Start it from the boot menu, with a login or a boot PIN. The
+  deploy must start from the main FOG server.
 
 ## Set up WIM imaging
 
@@ -43,7 +46,7 @@ Do these steps once.
 2. Upload the files as a WinPE media. Edit the media, check **Use for WIM imaging** and save it. The media must show **Ready**.
 3. Open the storage node. Give the node an IP address and a TLS pin. Make the FTP path equal the image path. Check **Serve images over HTTPS** and **Accept captures over HTTPS**. You can also turn on these two settings later with [[#Turn on for WIM imaging|Turn on for WIM imaging]], on the **WinPE Boot Media** Overview or on the edit page of a WinPE media or a WIM image.
 4. Open **Images**, then **New Image**. Set **Imaging Engine** to **WIM (WinPE)**. Enter a name and a path, choose the **Operating System** and save. See [[1.6/management/web/images#Imaging Engine|Imaging Engine]].
-5. Register the host. If the host has more than one disk, set its **Host Primary Disk** to the serial or the WWN of the target disk. As an alternative, [[#Choose the target disk at the computer|choose the target disk at the computer]].
+5. Register the host. A computer that only deploys from the boot menu can stay unregistered. See [[#What you need|What you need]]. If a registered host has more than one disk, set its **Host Primary Disk** to the serial or the WWN of the target disk. As an alternative, [[#Choose the target disk at the computer|choose the target disk at the computer]].
 
 ## Check that WIM imaging is ready
 
@@ -285,8 +288,11 @@ Assign an edition image to a host and deploy it, as in [[#Deploy|Deploy]].
 ### Unicast deploy only
 
 An edition image deploys by unicast only. You cannot capture to it. You cannot
-use it for multicast. A Boot PIN does not work for it. You cannot pull an
-edition image from another FOG server.
+use it for multicast. You cannot pull an edition image from another FOG server.
+
+An unregistered or pending computer can also deploy an edition image, as it can
+any WIM image. Start the deploy from the boot menu, with a login or a boot PIN.
+The deploy must start from the main FOG server.
 
 | Action | Message |
 |---|---|
@@ -455,6 +461,10 @@ The checkbox sends `diskselect=1`. The boot menu **Deploy Image** sends
 `diskselect=multi` when `FOG_DISKSELECT_CONSOLE` is on. See
 [[management/web/tasks#Ask for the disk at the boot menu|Ask for the disk at the boot menu]].
 A capture never shows the menu.
+
+The boot menu **Deploy Image** also asks on an unregistered or pending computer.
+`FOG_DISKSELECT_CONSOLE` must be on, and `FOG_NONREG_DEVICE` must be empty. An
+unattended boot PIN does not ask.
 
 The menu lists the disks that have a size, are not read-only and are not the
 WinPE boot disk. External and removable disks are at the end of the list. The
@@ -638,7 +648,9 @@ The agent writes the reason to its log. See
 - The page of a WIM image has no **Multi-Cast** button. On the image list, FOG
   disables the button for a WIM image.
 - The task types are **Deploy**, **Deploy - No Snapins** and **Capture**.
-- The host is registered. A pending host and a Boot PIN do not work.
+- A capture needs a registered host. An unregistered or pending computer can
+  only deploy, from the boot menu. It cannot capture, join a multicast, run a
+  debug deploy or deploy a WIM image by hardware model.
 - A WIM image can allow remote pull. Another FOG server can then pull it. See
   [[remote-fog-servers#WIM images|WIM images on Remote FOG Servers]].
 - **Update firmware first** is not offered.
@@ -665,6 +677,10 @@ FOG shows a message when it refuses a WIM task. Each message has an entry.
 | Message | Entry |
 |---|---|
 | `No complete WinPE media is set to "Use for WIM imaging".` | [[kb/troubleshooting/wim-no-media-flagged\|No WinPE media is set to Use for WIM imaging]] |
+| `A WIM task needs a registered host.` | [[kb/troubleshooting/wim-needs-registered-host\|A WIM task needs a registered host]] |
+| `WIM images support only deploy and capture tasks.` | [[kb/troubleshooting/wim-only-deploy-and-capture\|WIM images support only deploy and capture tasks]] |
+| `A WIM deploy to an unregistered computer cannot use the kernel argument %s. Register the computer, or remove the argument.` | [[kb/troubleshooting/wim-needs-registered-host#A kernel argument stops the deploy\|A kernel argument stops the deploy]] |
+| `A WIM deploy to an unregistered computer must start from the main FOG server.` | [[kb/troubleshooting/wim-needs-registered-host#Other refusals for an unregistered computer\|Other refusals for an unregistered computer]] |
 | `WIM imaging needs an https web address with a TLS pin for the FOG server.` | [[kb/troubleshooting/wim-needs-https-web-address\|WIM imaging needs an https web address]] |
 | `WIM imaging needs "Serve images over HTTPS" on the storage node %s.` | [[kb/troubleshooting/wim-node-needs-serve-https\|WIM imaging needs Serve images over HTTPS]] |
 | `WIM capture needs "Accept captures over HTTPS" on the storage node %s.` | [[kb/troubleshooting/wim-node-needs-accept-captures-https\|WIM capture needs Accept captures over HTTPS]] |
