@@ -126,8 +126,8 @@ changes behind an explicit action and a backup reminder.
 
 1. When an installed plugin's `schema()` defines more steps than its `pSchema`,
    it is "behind."
-2. The **dashboard** shows a warning banner: *"N plugin(s) need a database
-   update."* (computed on dashboard load via
+2. A user who may apply the update sees a [[management/web/dashboard#Notices|notice]]
+   above every page: *"N plugins need a database update"* (computed via
    `PluginManager::getPluginsNeedingUpdate()`).
 3. The **Plugin Management** list shows an amber **"Update available"** button on
    that plugin's row.
@@ -205,7 +205,7 @@ have no `schema()` method, so they never report "update available" and
 | `src/Items/Plugin.php` | `Plugin::installdb()`, `Plugin::needsSchemaUpdate()`; `pSchema` field map |
 | `src/Managers/PluginManager.php` | `PluginManager::getPluginsNeedingUpdate()` |
 | `src/Pages/PluginManagement.php` | `upgrade`/`upgradePost` action; list JSON enrichment |
-| `src/Pages/DashboardPage.php` | "needs update" dashboard banner |
+| `src/Util/Notices.php` | "needs update" notice above every page |
 | `management/js/fog/plugin/fog.plugin.list.js` | "Update available" badge + bulk Update button |
 | `commons/schema.php` | core migration that adds the `plugins.pSchema` column |
 | `lib/plugins/subnetgroup/src/Managers/SubnetGroupManager.php` | reference implementation |

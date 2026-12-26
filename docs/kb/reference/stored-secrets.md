@@ -48,7 +48,7 @@ FOG fails closed. A value that FOG cannot open reads as empty. FOG never sends t
 - Storage node logins fail.
 - A legacy FOG Client host is refused until you reset its token. The FOG server answers `#!ist` for that host.
 - OIDC, ntfy, Pushbullet and Slack do not send or sign in.
-- The Dashboard shows the warning "Stored secret key missing or wrong".
+- FOG shows the notice "Stored secret key missing or wrong" above every page. See [[management/web/dashboard#Notices|Notices]].
 
 A key from another server is the same case as a missing key. FOG detects it with a known test value (the setting `FOG_STORED_SECRET_CHECK`).
 
@@ -71,7 +71,7 @@ Restore `stored.key` before you import the database, and before you run the inst
 3. Import the database.
 4. Run the installer or the updater.
 
-If the installer already made a new key, replace the new `stored.key` with the old one. Then open the Dashboard. The warning goes away when the key opens the stored values.
+If the installer already made a new key, replace the new `stored.key` with the old one. Then open the Dashboard, which checks again. The notice goes away when the key opens the stored values.
 
 If you cannot find the old key, type each password again: the AD join password, the LDAP bind password, and each storage node login.
 
