@@ -20,6 +20,7 @@ or github issues to report the problem and get help.
 - [[fog-agent-host-shows-offline|FOG Agent Host Shows Offline While the Agent Checks In]] — fixed in FOG 1.7.0
 - [[troubleshoot-ftp|Troubleshooting FTP]]
 - [[sector-size-mismatch|Deploy Refused — Sector Size Mismatch]]
+- [[deploy-calculated-filesystem-size-larger|Deploy Fails — Calculated Filesystem Size Is Larger Than Device Size]]
 - [[stored-key-missing|Stored Secret Key Missing or Wrong]] — FOG 1.9 and later
 - [[too-many-failed-sign-ins|Too Many Failed Sign-Ins — the Right Password Is Refused]] — FOG 1.9 and later
 - [[hybrid-mbr-capture-errors|Capture stops - GPT-HYBRID or a failed partition table check]]
