@@ -66,9 +66,9 @@ driver store at `/images/drivers`.
 3. Enter a **Path**, relative to each storage node's FTP path. For example,
    enter `drivers` for `/images/drivers`.
 4. Set **Enabled** and **Replicate**, and click **Create**.
-5. Open the edit page of the new item. From the menu, the page opens by itself.
-   On the **Storage Groups** tab, add the groups that take part, as described
-   in [[#Choose the groups]].
+5. If you created the item from the menu, its edit page is open. If not, open
+   the edit page. On the **Storage Groups** tab, add the groups that take part,
+   as described in [[#Choose the groups]].
 
 When you create from the list, the dialog closes and the list updates. When you
 create on the Overview, the Overview opens the new item. If the item was not in
@@ -110,8 +110,8 @@ on the **Storage Sync** list, without an edit page.
 
 1. Open **Storage Sync**. Select the rows in the sync items table, the
    **Snapins** card or the **Images** card.
-2. Press **Enable**, **Disable**, **Replicate on** or **Replicate off** below
-   that table. The buttons of a table are off while none of its rows is
+2. Click **Enable**, **Disable**, **Replicate on** or **Replicate off** below
+   that table. The buttons of a table are unavailable while none of its rows is
    selected.
 
 **Disable** and **Replicate off** ask first. After either one, no new copy
@@ -551,9 +551,9 @@ the permission that it needs. See [Permissions](#permissions).
   [buttons on the list](#turn-enabled-and-replicate-on-or-off-from-storage-sync).
 - **Add an image or a snapin to a storage group.** Open the image or the
   snapin, and click **Add to a storage group**. The dialog has the item filled
-  in. Pick the storage group, and send the dialog. You can also click **Add
-  image or snapin** and pick the type, the item and the storage group in the
-  dialog.
+  in. Pick the storage group, and submit the dialog. The Overview can also open
+  this dialog with no item filled in. Then pick the type, the item and the
+  storage group.
 
 The add is the same change as on the **Storage Groups** tab of the image or the
 snapin. If FOG refuses it, the dialog stays open and shows the reason. The
