@@ -455,6 +455,54 @@ when you capture or import into the local image, before or after its first pull.
 In the **Moving files** state, the image stays disabled, and its folder holds
 files of two generations.
 
+## Pick a Snapin from a Remote FOG server
+
+Snapin Pick requires FOG 1.9 or later on both servers.
+
+Use **Remote FOG Servers** to copy a shared Snapin from a confirmed peer
+to a local storage group. On the source, enable remote pulling for that
+Snapin and give the peer token `snapintransfer.pull` within the required
+object and site scope. The Snapin must have a stored file hash. On the
+destination, you need `remoteserver.edit`, `snapin.create`, and access to
+the storage group.
+
+Confirm the peer's certificate pin and save its token before opening the
+Snapin catalog. Use an existing pairing token that can pass the Remote FOG
+Servers setup checks and has the Snapin pull permission on the source.
+
+1. Open the paired server under **Remote FOG Servers** and show its Snapins.
+2. Select **Pick Snapin** for the entry you want.
+3. Enter a unique local name, a plain file name, and a storage group.
+   Choose the Snapin type and provide the local run-with program.
+4. Enter any local arguments. When the source uses arguments, the dialog
+   asks you to provide them locally or confirm that none are needed.
+5. Submit the pick and check its status in the list. The storage group's
+   master downloads and verifies the file. The existing Snapin
+   replication process can then copy it to other nodes in that group.
+
+If the connection drops during the download, check the job status and try
+the pick again after the connection returns. If the job reports a
+permission error, ask an administrator to check the current permissions
+and storage group access before retrying.
+
+The local Snapin starts disabled and remote sharing is off. Review the
+local execution settings before enabling or assigning it. The pick creates
+no assignments or execution tasks.
+
+An unchanged entry shows its existing pick. A duplicate destination name
+or file stops the new pick. **Changed on the remote server. Delete the
+local snapin to pick it again.** means the source name or file changed.
+Review existing uses of the local Snapin before deleting it. A new pick
+requires choosing its local settings again. If the catalog is unavailable
+on an older peer, update that peer before using Snapin Pick. A permission
+error in the catalog directs you to check the peer token's
+`snapintransfer.pull` permission and scope.
+
+Removing a pairing leaves its imported Snapins in the local inventory.
+A new pairing creates its own links. If a new pick meets an existing local
+name or file, choose a different local destination or review the existing
+Snapin first.
+
 ## Pull a host group
 
 Available in FOG 1.7.2 and later.
