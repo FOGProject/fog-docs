@@ -95,10 +95,9 @@ account rather than your browser — see [[display-timezone|Display Timezone]].
 
 ## Starting over
 
-To get a list back to how FOG ships it, open **Preferences** from the user menu.
-Under **Saved for you**, click **Reset** next to the list in **Table layouts**,
-or click **Reset all table layouts**. Then close the dialog. The page loads
-again. See [[management/web/users#Saved for you|Saved for you]].
+To get a list back to how FOG ships it, open **Preferences** from the user menu
+and reset its layout under **Saved for you**. See
+[[management/web/users#Saved for you|Saved for you]].
 
 You can also change the arrangement by hand. The new arrangement replaces the
 old one as soon as you make it.
