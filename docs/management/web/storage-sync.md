@@ -100,7 +100,7 @@ Each item has these settings:
 | Setting | Meaning |
 |---|---|
 | Enabled | The item takes part in sync. |
-| Replicate | FOG copies the folder. |
+| Replicate | The schedule copies the folder. A custom item that is enabled with Replicate off is manual only: see [Sync now](#sync-now). |
 | Storage Groups | The groups that take part. One group is the **primary** group, also called the **central** group. |
 
 ### Turn Enabled and Replicate on or off from Storage Sync
@@ -114,8 +114,10 @@ on the **Storage Sync** list, without an edit page.
    that table. The buttons of a table are unavailable while none of its rows is
    selected.
 
-**Disable** and **Replicate off** ask first. After either one, no new copy
-starts. A copy that runs now can continue to its end. The files on the storage
+**Disable** and **Replicate off** ask first. After either one, the schedule
+starts no new copy. You can still copy a custom item with
+[Sync now](#sync-now) if it is enabled with Replicate off. A copy that runs now
+can continue to its end. The files on the storage
 nodes stay. FOG also refuses a deploy of a disabled image.
 
 You see the buttons of a table only if you have the edit permission for its
@@ -497,7 +499,9 @@ Click a sync item or a snapin to see its nodes on the right:
 - **Problems**: the nodes that are **Failed**, **Offline** or **Refused**.
 - **Last Copy**: when a node last became **In sync**.
 - A table with one row for each node: its storage group, its role, its
-  state, when the service last checked it, and the message.
+  state, when the service last checked it, and the message. For a custom sync
+  item that is enabled, the table also has a **Sync now** column. See
+  [Sync now](#sync-now).
 
 In FOG 1.8.x and later, the **Nodes in Sync** and **Problems** tiles are
 buttons. Click one to open a small, read-only dialog that lists the nodes the
@@ -523,8 +527,11 @@ The service writes a state only when it decides something for a node:
 | Refused | The replicator refused the item or the node. See [Refused sync paths](#refused-sync-paths). |
 | Not checked yet | The service has not decided anything for this node yet. |
 
-An item that is disabled, or not set to replicate, shows one line: Storage
-Sync does not copy it.
+A custom sync item that is enabled with Replicate off shows its tiles and its
+node table, with the line **Manual only: the schedule skips this item. Use Sync
+now to copy it.** Its nodes also show in the list and the filters. Any other
+item that is disabled, or not set to replicate, shows one line: Storage Sync
+does not copy it.
 
 The filters at the top of the list are **Type**, **Storage Group** and
 **Storage Node**. **Type** shows **Sync items**, **Snapins** or **Images**, and
@@ -534,7 +541,9 @@ changes to the node's group. The page address keeps the item and the
 filters, so you can share a link to the same view.
 
 The page reads the state again every 10 minutes. The service changes it only
-once each pass, so a faster refresh shows nothing new.
+once each pass, so a faster refresh shows nothing new. A [Sync now](#sync-now)
+is different: while one runs for the item that you have open, the page reads
+again every 5 seconds.
 
 You need `syncpath.view` to open the page.
 
@@ -784,10 +793,89 @@ Until the grant is in place, the nodes of a group whose master is a storage
 node show **Not checked yet**. To run the grant, see
 [[fogstorage-grants-incomplete|fogstorage Grants Incomplete]].
 
+## Sync now
+
+**Sync now** copies one custom sync item to the storage nodes that you select,
+without a wait for the schedule. You find it on the
+[Overview](#overview). The item must be enabled. Replicate can be on or off.
+
+**Replicate off means manual only.** The schedule skips the item, and only a
+Sync now copies it. Built-in items, snapins and images have no Sync now.
+
+> [!important]
+> A copy replaces files in place. While it runs, the folder can hold old and new
+> files.
+
+### Start a copy
+
+1. Open **Storage Sync → Overview**, and click the item.
+2. Click **Sync now** below the node table. You see the button only if you have
+   `syncpath.edit`. When a sync switch is off, the reason shows in place of the
+   button. **Replicate** on the item is not one of these switches.
+3. The **Sync now** dialog shows the item, its folder, and one row for each node
+   that can get it: **Storage Node**, **Storage Group**, **Copied from** and
+   **State**. Select the nodes. The group and node filters of the page do not
+   shorten this list.
+4. Click **Start**.
+
+The dialog also tells you this:
+
+- Under **These storage nodes cannot be selected:**, each such node and the
+  reason.
+- When you select a node but not the node that it is copied from, the dialog
+  says that the first node gets the files that the second node has now.
+- When the item has Replicate on, **The schedule also copies this item to its
+  other nodes.**
+
+After **Start**, a message names the nodes that wait for the copy. It also
+names the nodes where a Sync now already runs.
+
+If FOG refuses the request, the dialog stays open and shows the reason, and no
+selected node gets a request. If the item or a source node changed after the
+dialog opened, the dialog loads again with no node selected. Check the list, and
+select the nodes again.
+
+FOG records each request in the audit log, also a refused one.
+
+### Results
+
+The **Sync now** column of the node table shows the last Sync now of each node:
+the result, the time, the user and the message.
+
+| Result | Meaning |
+|---|---|
+| Waiting | The request waits for the sync service of the node that the files are copied from. |
+| Copying | The copy runs. |
+| Checking | FOG checks the files. |
+| Done | FOG compared every file in full. |
+| Failed | The copy failed. The message gives the reason. |
+
+For **Done** on a large file, **FOGImageVerify** must run on the storage node.
+See [How the replicator compares files](#how-the-replicator-compares-files).
+
+A node that does not answer when the copy starts shows **Failed**. A node that
+goes away during a copy stays on **Copying** while FOG tries again. The copy
+goes on when the node is back.
+
+When a copy that is not finished has had no sign from its service for 10
+minutes, the row shows **Last sign:** and the time.
+
+The results cover only the rows in the table. If a filter hides a node, or
+someone disables the node later, its result does not show.
+
+An old failure of an item with Replicate off counts in the **Problems** tile
+until a Sync now succeeds.
+
+### Try again
+
+A **Failed** row has a **Try again** button when you can start a Sync now. It
+opens the **Sync now** dialog with only that node selected.
+Click **Start**.
+
 ## Settings
 
-Three switches decide what the service copies. An item copies only when all
-three are on:
+Three switches decide what the service copies. The schedule copies an item only
+when all three are on:
 
 | Level | Switch | Turns off |
 |---|---|---|
@@ -834,14 +922,17 @@ old services used.
 
 | Permission | Lets a user |
 |---|---|
-| `syncpath.view` | open **Storage Sync** and read the items |
-| `syncpath.edit` | change a sync item and its storage groups, including **Enable**, **Disable**, **Replicate on** and **Replicate off** for sync items |
+| `syncpath.view` | open **Storage Sync**, read the items, and see the results of a [Sync now](#sync-now) |
+| `syncpath.edit` | change a sync item and its storage groups, including **Enable**, **Disable**, **Replicate on** and **Replicate off** for sync items, and start a [Sync now](#sync-now) |
 | `syncpath.create` | add a custom item, with **Add** on the list or **Create** on the Overview |
 | `syncpath.delete` | delete a custom item |
 | `snapin.view` | see the **Snapins** card, and the snapins on the Overview |
 | `image.view` | see the **Images** card, and the images on the Overview |
 | `snapin.edit` | use **Enable**, **Disable**, **Replicate on** and **Replicate off** for snapins, and add a snapin to a storage group |
 | `image.edit` | use **Enable**, **Disable**, **Replicate on** and **Replicate off** for images, and add an image to a storage group |
+
+A plugin can hide storage nodes from a user. The Overview list, filters, tiles
+and node table, and the **Sync now** dialog, leave those nodes out.
 
 A `syncpath` permission never lets a user change a snapin or an image. To add
 to a storage group from the Overview, a user also needs the view permission for
