@@ -191,3 +191,4 @@ or github issues to report the problem and get help.
 - [[pushbullet-add-account-shows-error|Adding a Pushbullet Account Shows an Error]] — fixed in fog-plugins v1.6.47
 - [[login-page-hangs-ldap|Login Page Hangs When an LDAP Directory Does Not Answer]] — fixed in fog-plugins v1.6.47
 - [[windows-key-report-shows-fogsec1|Windows Key Report Shows Text That Starts With fogsec1]] — fixed in fog-plugins v1.6.47
+- [[installer-scripts-windows-line-endings|FOG Helper Scripts Cannot Start — Windows Line Endings]]
