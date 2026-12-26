@@ -388,7 +388,7 @@ The **Shares** tab of another one says so, and links to that page.
 | **Kind** | `SMB` or `NFS` |
 | **Access** | **Read-only** or **Writable** |
 | **Folder** | The folder that is shared |
-| **Who** | **Everybody, without a password**, the users and the networks of the share |
+| **Who** | **Everybody, without a password** for a guest share, or the users. Also the networks, if the share has them |
 | **State** | **On**, **Off**, **Not active** or **Still shared**, or **Waiting for the node**. See [[#List and remove shares]] for the states |
 | **Last report** | When the node last sent this share |
 
