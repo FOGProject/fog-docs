@@ -46,7 +46,7 @@ or github issues to report the problem and get help.
 - [[storage-group-delete-queued-file-deletion|A Storage Group Cannot Be Deleted Because of a Queued File Deletion]] — fixed on dev-branch
 - [[image-delete-leaves-files-on-nas|A Deleted Image Leaves Its Files on a NAS]] — fixed on dev-branch
 - [[image-delete-waits-no-mntcheck|A Deleted Image Waits in the Queue — No .mntcheck on the Node]]
-- [[new-storage-node-replicates-slowly|Replication to or From a New Storage Node Is Very Slow]] — fixed on dev-branch
+- [[new-storage-node-replicates-slowly|A New Storage Node Never Receives an Image]] — fixed on dev-branch
 - [[deploys-wait-behind-firmware-window|Deploys Wait Behind a Deploy That Waits for the Firmware Window]] — fixed on dev-branch
 - [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.7.0
 - [[deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]] — FOG 1.7.0 and later
