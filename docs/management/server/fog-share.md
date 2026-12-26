@@ -32,7 +32,9 @@ There are two kinds of share:
 Run the command as `root`. The installed command is `/opt/fog/bin/fog-share`.
 The installer copies it there on a master server and on a storage node, from
 `bin/fog-share.sh` in the FOG source. It works only on a computer where FOG is
-installed. It has no web page.
+installed. The web interface does not add or remove shares. It can turn a
+marked share on and off, see
+[[#Turn marked shares on and off in the web interface]].
 
 ## What FOG refuses to share
 
@@ -346,9 +348,9 @@ Add `--web` to `add`:
 ```
 
 `--web` marks a share for the web page of FOG, so that the page may turn it off
-and on. The mark alone adds nothing to the web interface: FOG has no web page
-for shares, and the web server cannot run the command. To mark a share that
-exists, remove it, then add it with `--web`.
+and on, see [[#Turn marked shares on and off in the web interface]]. The web
+server does not run the command. The node runs it. To mark a share that exists,
+remove it, then add it with `--web`.
 
 A marked share has a `rev`, a random value. `list --json` shows it. With
 `--if-rev`, `off` and `on` run only when the share still has that `rev`:
@@ -360,6 +362,86 @@ A marked share has a `rev`, a random value. `list --json` shows it. With
 
 With `--if-rev`, the `rev` stays the same. Each `off` and `on` without it gives
 the share a new `rev`. `--if-rev` is refused for a share that is not marked.
+
+## Turn marked shares on and off in the web interface
+
+The page of a storage node has a **Shares** tab. It shows the shares that
+`root` marked with `--web` on that machine. The tab shows only after the machine
+reported a marked share, and only to a user who can see the storage node that
+holds the shares.
+
+A node sends the list of its marked shares to the FOG server, and gets back what
+you asked for. A storage node signs this report with
+[[1.6/management/web/storage-node#The report key of a node|its report key]].
+FOG takes at most 100 marked shares from one machine. It refuses a longer list
+as a whole.
+
+One machine can have more than one storage node record: records with the same
+report key or the same address. The shares are then on the page of one of them.
+The **Shares** tab of another one says so, and links to that page.
+
+### What the tab shows
+
+| Column | Content |
+|---|---|
+| **Name** | The name of the share |
+| **Kind** | `SMB` or `NFS` |
+| **Access** | **Read-only** or **Writable** |
+| **Folder** | The folder that is shared |
+| **Who** | **Everybody, without a password**, the users and the networks of the share |
+| **State** | **On**, **Off**, **Not active** or **Still shared**, or **Waiting for the node**. See [[#List and remove shares]] for the states |
+| **Last report** | When the node last sent this share |
+
+If the last report is 10 minutes old or more, the tab shows this warning:
+`This node has sent no report for 10 minutes or more. This list can be out of date. Look at FOGScheduler and its log on the node.`
+
+### Turn on and Turn off
+
+Click **Turn on** or **Turn off**. FOG does not show the button for the state
+that the share has, or that you already asked for. The node does what you ask
+at its next report, in about a minute.
+
+Until then, the state is **Waiting for the node**, with who asked and when. A
+new request replaces the one that waits. So **Turn off** wins over a **Turn on**
+that the node has not started.
+
+A request ends in these cases:
+
+- The share has the state that you asked for.
+- The node reports that it could not do it. The reason shows under the state.
+- The share got a new `rev`. For example, somebody ran `off` or `on` on the node
+  without `--if-rev`.
+- The storage node records of the machine changed.
+- A request to turn a share on is 24 hours old. A request to turn a share off
+  has no time limit.
+
+FOG records a request only if the share still has the `rev` that the page
+showed. Each request is in the [[audit-log|audit log]] with the action
+`nodeshare.switch`. The entry names the share, and on or off.
+
+### Who can turn a share on or off
+
+A user needs two permissions:
+
+- `storagenode.view`.
+- `nodeshare.switch`. In a role, the area is **Shares of Storage Nodes (turn on
+  or off a share that was marked for the web page on the node)**, and the action
+  is **Turn on and off**.
+
+No role gets `nodeshare.switch` on upgrade, also not a role that holds every
+`storagenode` permission. Only a role with full access has it until an
+administrator grants it. Grant it with care: **Turn on** opens a folder to the
+network. See [[roles|Roles & Permissions]].
+
+The user also needs access to every storage node record of the machine.
+
+A user who can see the tab but cannot switch gets no buttons. The tab says why:
+
+| Message | What to do |
+|---|---|
+| `You do not have permission to turn these shares on or off.` | Grant `nodeshare.switch` to a role of the user. |
+| `You cannot turn these shares on or off, because you do not have access to every storage node of this machine.` | Give the user access to every storage node record of the machine. |
+| `This node changed since its last report. Wait for the next report.` | The records of the machine are not the ones of the last report. Wait for the node to report again. |
 
 ## Firewall and SELinux
 
@@ -387,7 +469,7 @@ The command does not change the firewall or SELinux.
   also change the files there that its account can change.
 - Do not share a folder with snapins. The command does not know a snapin folder
   that is set only in the web interface, for one storage node.
-- FOG does not install Samba, and it has no web page for shares.
+- FOG does not install Samba. The web interface does not add or remove shares.
 
 ## What the command writes
 
