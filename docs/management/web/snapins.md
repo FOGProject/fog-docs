@@ -6,6 +6,7 @@ description: index page for snapins
 context_id: snapins
 tags:
     - 1_7-changes
+    - 1_9-changes
     - in-progress
     - management
     - web-management
@@ -287,6 +288,34 @@ under a job canceled later still counts by its return code. See
 
 FOG does not record the size of a snapin on each storage node, so the Storage
 card shows no size.
+
+### Turn Enabled and Replicate on or off
+
+>[!info]
+>Applies to FOG 1.9 and later.
+
+You can change **Enabled** and **Replicate** without the edit page. You need
+the edit permission for snapins (`snapin.edit`).
+
+**For several snapins:**
+
+1. Open **Snapins** → **List All Snapins** and select the snapins.
+2. Press **Enable**, **Disable**, **Replicate on** or **Replicate off** below
+   the list.
+
+The **Enabled** and **Replicate** columns show the result. If FOG cannot change
+one of the snapins, the message names it and gives the reason. The other
+snapins are still changed.
+
+**For one snapin:** open **Snapins** → **Overview**. The **Storage** card
+shows both settings, each with one button that changes it.
+
+**Disable** and **Replicate off** ask first. After either one, no new copy to
+the storage nodes starts. A copy that runs now can continue to its end. The
+files on the storage nodes stay.
+
+The FOG Agent does not use a disabled snapin as the install or uninstall snapin
+of a managed software package. Software that is already installed stays.
 
 ### Clickable counts
 
