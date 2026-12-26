@@ -39,7 +39,7 @@ The page uses the `winpe` permission. Set it on a role. See
 
 | Permission | What it allows |
 | --- | --- |
-| `winpe.view` | See the list and the edit page |
+| `winpe.view` | See the Overview, the list and the edit page |
 | `winpe.create` | Upload a new set of media |
 | `winpe.edit` | Change the name or the description, and replace files |
 | `winpe.delete` | Delete a set of media |
@@ -50,6 +50,52 @@ chooses what a client boots, with no login.
 
 The **WinPE media** choice on an iPXE menu entry needs only the iPXE menu
 permissions. It lists names and states, and it gives no access to the files.
+
+## Overview
+
+**Boot** → **WinPE Boot Media** → **Overview** is the first entry of the
+**WinPE Boot Media** menu. The page shows the **WIM imaging readiness** of the
+server and a summary of one media at a time. It needs `winpe.view`.
+
+The **WIM imaging readiness** box is at the top of the page. It is about the
+whole server, so it does not change when you select a media. Its
+**Turn on for WIM imaging** button needs `winpe.edit` and `storagenode.edit`.
+See [[management/web/wim-imaging#Check that WIM imaging is ready|Check that WIM imaging is ready]].
+
+The list of media is on the left:
+
+- Type in **Search boot media** to filter the list by name. `%` and `_` are
+  ordinary characters in the search.
+- The list shows at most 200 media.
+- A yellow badge shows the number of files that a media does not have. A media
+  that is **Ready** has no badge.
+
+Click a media to show its summary on the right: its name, which opens the edit
+page, its description, and these items:
+
+| Item | What it shows |
+| --- | --- |
+| **Status** tile | **Ready** or **Incomplete** |
+| **WIM imaging** tile | **On** or **Off** |
+| **Total size** tile | The size of the stored files together |
+| **Files** card | The **Size** and the **SHA-256** of each of the three files. A missing file shows `Not uploaded yet.` |
+| **Used by** card | The iPXE menu entries that boot the media, and whether a WIM task boots it now |
+
+In the **Used by** card:
+
+- The entry that FOG added for the media has an **Automatic** mark. See
+  [[#The WinPE submenu (FOG 1.9)|The WinPE submenu]].
+- The entry names are links only if you have `ipxe.view`.
+- With no entry, the card shows `No iPXE menu entry boots this media.`
+- The last line is about WIM tasks. It shows
+  `A WIM deploy or capture task boots this media now.` or
+  `A WIM deploy or capture task does not boot this media now.` An ARM client and
+  a 32-bit UEFI client cannot run a WIM task. See
+  [[#Use for WIM imaging (FOG 1.9)|Use for WIM imaging]].
+
+The summary refreshes every 10 seconds. If the media is deleted while its
+summary is open, the page shows `This boot media no longer exists.` and the
+refresh stops.
 
 ## Which files to upload
 
@@ -79,7 +125,8 @@ has a different layout, find the three files by name.
 
 ## Create a set of media
 
-1. Click **WinPE Boot Media** in the sidebar.
+1. In the sidebar, click **WinPE Boot Media**, then
+   **List All WinPE Boot Media**.
 2. On the list, click **Add**. The **Create New WinPE Boot Media** dialog
    opens.
 3. Enter a **Name** and, if you want, a **Description**.
@@ -265,8 +312,9 @@ hand in FOG 1.8 keeps its entry, and FOG does not add a second one.
 >[[wim-imaging|WIM Imaging Through WinPE]].
 
 The create and edit forms have a **Use for WIM imaging** checkbox. A WIM
-deploy or capture task boots a media that has this box checked. The edit page
-of a media also shows whether the server and the storage nodes are ready. See
+deploy or capture task boots a media that has this box checked. The
+[[#Overview|Overview]] and the edit page of a media also show whether the server
+and the storage nodes are ready. See
 [[management/web/wim-imaging#Check that WIM imaging is ready|Check that WIM imaging is ready]].
 
 - Check the box only on a media that holds the WinPE PowerShell components.
