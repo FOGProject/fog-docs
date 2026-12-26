@@ -373,6 +373,8 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
 
 The `--uninstall`, `--dry-run`, `--force` and `--purge-*` options are
 covered in detail in [[uninstall-fog-server|Uninstalling the Fog server]].
+On a storage node, `--uninstall` skips the database backup, and `--purge-db` and
+`--purge-all` are refused because the database is on the main server.
 
 >[!note] Two flags were removed in 1.6
 >`--no-ca-trust` and `--no-sb-name-constraints` are gone, along with the
