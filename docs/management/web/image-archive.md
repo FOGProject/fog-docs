@@ -69,6 +69,12 @@ the master node of the site group that took a branch capture.
 Other nodes keep the live generation only. Replication does not copy the
 archive.
 
+## Images on an additional pool
+
+An image on an [[installation/server/native-storage-pools|additional storage pool]] can keep older generations. They stay in the pool of the image, in the `.chunks/fog-<FOG_UUID>/` folder of that pool, never in the main image folder. See [[management/web/image-archive#Shared storage|Shared storage]] for `<FOG_UUID>`.
+
+A storage node must confirm that it can keep older generations on an additional pool before FOG captures such an image to it. If the capture is refused, update the storage node. See [[installation/server/native-storage-pools#Older generations on a pool|Older generations on a pool]].
+
 ## Turn history on
 
 ### The global setting

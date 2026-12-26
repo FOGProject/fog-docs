@@ -37,13 +37,30 @@ When an image is on an additional pool, FOG captures it to that pool. FOG choose
 FOG creates the capture only when all of these are true:
 
 - The pool is on, and the image is not being moved.
-- The image keeps no archived generations. See [[image-archive|image archive]].
+- If the image keeps older generations and the capture goes to a storage node, the node confirms that it can keep them on an additional pool. See [[#Older generations on a pool]].
 - The storage node runs a FOG version that supports captures to a pool. Run the installer on the node to update it.
 - For a remote node, the storage account can run commands over SSH as well as use SFTP. FOG uses this to check the filesystem UUID.
 
 If the check fails when the upload ends, FOG keeps the upload in the capture folder and does not change the current image.
 
 You cannot delete a storage node or remove a pool while a capture writes to it. Wait for the capture to end, or cancel the task.
+
+### Older generations on a pool
+
+An image on an additional pool can keep older generations. See [[management/web/image-archive|Image Archive]]. The generations stay in the pool of the image, never in the main image folder.
+
+When the capture goes to a storage node, FOG asks the node whether it can do this. It asks when you create the task, and again when the upload ends, because **Generations to keep** can change while the capture runs. FOG does not ask the main FOG server, or for an image that keeps no generations.
+
+If the node does not confirm it, or gives no answer, FOG refuses the capture with this message, where `<name>` is the storage node:
+
+```
+The storage node <name> cannot keep older generations on an additional pool yet. Update the node and try again.
+```
+
+To fix it, update the storage node. Run the installer on the node to update it, then try again.
+
+- **When you create the task:** FOG makes no task.
+- **When the upload ends:** the upload stays in the pool. The message also names the folder that holds it. The capture lands on the next try after the update.
 
 ## Replace a disk intentionally
 
