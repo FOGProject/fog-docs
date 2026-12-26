@@ -30,8 +30,7 @@ An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
 
 ## What you need
 
-- A WinPE media with the PowerShell packages. See [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]].
-- A WIM task needs a complete WinPE media that is set to **Use for WIM imaging**. FOG refuses a new WIM task without one.
+- A WinPE media with the PowerShell packages. See [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]]. A WIM task needs a complete WinPE media that is set to **Use for WIM imaging**. FOG refuses a new WIM task without one.
 - A storage node with HTTPS settings. See [[1.6/management/web/storage-node#WIM imaging needs HTTPS|WIM imaging needs HTTPS]].
 - An https web address and a TLS pin for the FOG server.
 - A computer that boots in UEFI or in BIOS mode. It is an x86_64 computer.

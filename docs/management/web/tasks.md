@@ -228,6 +228,11 @@ answers with HTTP 400 and the same message. The messages are:
 | `A WIM task needs a registered host.` | [[kb/troubleshooting/wim-needs-registered-host\|A WIM task needs a registered host]] |
 | `WIM tasks do not support firmware-first deploys.` | [[kb/troubleshooting/wim-no-firmware-first\|WIM tasks do not support firmware-first deploys]] |
 
+FOG also refuses a new WIM task when no complete WinPE media is set to **Use
+for WIM imaging**. The message is
+`No complete WinPE media is set to "Use for WIM imaging".` See
+[[kb/troubleshooting/wim-no-media-flagged|No WinPE media is set to Use for WIM imaging]].
+
 ### Force a queued task to start
 
 >[!info] Applies to FOG 1.7.0 and later
