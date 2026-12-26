@@ -546,14 +546,14 @@ the permission that it needs. See [Permissions](#permissions).
 - **Create a sync item.** Click **Create**, fill in the **Create New Storage
   Sync Item** dialog, and click **Create**. See
   [Add a custom item](#add-a-custom-item).
-- **Turn Enabled and Replicate on or off.** Open a sync item, a snapin or an
-  image, and use the buttons on the right. They ask the same questions as the
+- **Turn Enabled and Replicate on or off.** Open a custom sync item, a snapin
+  or an image, and use the buttons on the right. They ask the same questions as the
   [buttons on the list](#turn-enabled-and-replicate-on-or-off-from-storage-sync).
 - **Add an image or a snapin to a storage group.** Open the image or the
-  snapin, and click **Add to a storage group**. The dialog has the item filled
-  in. Pick the storage group, and submit the dialog. The Overview can also open
-  this dialog with no item filled in. Then pick the type, the item and the
-  storage group.
+  snapin. If it shows **Add to a storage group**, click it. The dialog has the
+  item filled in. Pick the storage group, and submit the dialog. Another button
+  on the Overview opens this dialog with no item filled in. Then pick the type,
+  the item and the storage group. After the add, the Overview opens the item.
 
 The add is the same change as on the **Storage Groups** tab of the image or the
 snapin. If FOG refuses it, the dialog stays open and shows the reason. The
