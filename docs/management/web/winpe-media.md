@@ -57,7 +57,7 @@ permissions. It lists names and states, and it gives no access to the files.
 **WinPE Boot Media** menu. The page shows the **WIM imaging readiness** of the
 server and a summary of one media at a time. It needs `winpe.view`.
 
-The **WIM imaging readiness** card is at the top of the page. It is about the
+The **WIM imaging readiness** box is at the top of the page. It is about the
 whole server, so it does not change when you select a media. Its
 **Turn on for WIM imaging** button needs `winpe.edit` and `storagenode.edit`.
 See [[management/web/wim-imaging#Check that WIM imaging is ready|Check that WIM imaging is ready]].
@@ -66,7 +66,7 @@ The list of media is on the left:
 
 - Type in **Search boot media** to filter the list by name. `%` and `_` are
   ordinary characters in the search.
-- The list shows up to 200 media at a time.
+- The list shows at most 200 media.
 - A yellow badge shows the number of files that a media does not have. A media
   that is **Ready** has no badge.
 

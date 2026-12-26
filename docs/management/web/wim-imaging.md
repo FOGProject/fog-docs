@@ -53,7 +53,7 @@ edit page of a WinPE media and of a WIM image:
 
 | Page | Where the box is | Storage nodes in the box |
 |---|---|---|
-| **WinPE Boot Media**, [[winpe-media#Overview\|Overview]] | At the top of the page | Every enabled storage node |
+| **WinPE Boot Media**, [[management/web/winpe-media#Overview\|Overview]] | At the top of the page | Every enabled storage node |
 | **WinPE Boot Media**, edit page of a media | Below the media form | Every enabled storage node |
 | **Images**, edit page of a WIM image | The **WIM imaging readiness** tab | The enabled nodes of the storage groups of the image |
 
