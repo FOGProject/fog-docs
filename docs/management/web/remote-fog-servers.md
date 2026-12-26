@@ -58,6 +58,7 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 | Apply the source export (FOG 1.9 and later) | `remoteserver.edit`, and create and edit on hosts and groups |
 | Save a scheduled Apply (FOG 1.9 and later) | The same as Apply the source export |
 | [[#Host image assignments\|Apply host image assignments]] (FOG 1.9 and later) | The same as Apply the source export, and `host.edit` and `image.view` |
+| [[#Host Snapin assignments\|Apply host Snapin assignments]] (FOG 1.9 and later) | `remoteserver.edit`, `host.edit` and `snapin.view`, for hosts and Snapins in your sites |
 | Bind or release a host (FOG 1.9 and later) | `remoteserver.edit` and `host.edit`, for a host in your sites |
 | See [[#The bound state on the host\|Bound to Remote FOG host]] on a host (FOG 1.9 and later) | `remoteserver.view` |
 
@@ -71,6 +72,7 @@ The user of the token needs these permissions on the source:
 | **Pull group** | `group.view` and `host.view` |
 | **Apply source export**, **Scheduled Apply** and **Compare hosts** (FOG 1.9 and later) | `group.view` and `host.view` |
 | [[#Host image assignments\|Apply host image assignments]] (FOG 1.9 and later) | `group.view`, `host.view` and `imagetransfer.pull` |
+| [[#Host Snapin assignments\|Apply host Snapin assignments]] (FOG 1.9 and later) | `host.view` and `snapintransfer.pull`, and `snapintransfer.pull` in the scope of the token |
 
 When the source refuses the token for **Show source groups**, **Pull group**,
 **Apply source export** or **Compare hosts**, the message names the permission.
@@ -774,6 +776,54 @@ run **Apply source export** with **Apply host image assignments** selected.
 Each image that FOG sets adds one to **Updated**. A pending host gets no image,
 and the report does not say so.
 
+### Host Snapin assignments
+
+**Apply host Snapin assignments** gives a host here the same Snapins as on the
+source. It assigns Snapins only. It never creates a task, so nothing runs until
+the next deployment or Snapin task of the host.
+
+#### What you need for Snapin assignments
+
+- One successful **Apply source export** from this source.
+- The host is bound to a host of the source. See [[#Bind an existing host]].
+- Each Snapin is [[#Pick a Snapin from a Remote FOG server|picked]] from this
+  source and is complete. FOG never matches a Snapin by its name.
+- On the source, the Snapin has **Allow remote pull** ticked.
+
+#### Apply the Snapins of one host
+
+1. On the server card of the source, click **Apply host Snapin assignments**.
+2. Choose the host under **Choose a bound host**.
+3. Click **Preview assignments**. The list shows each **Add** and **Remove**.
+4. Select each line that has a box. FOG asks for a confirmation in two cases:
+   - The Snapin is enabled here, so it can run with the next deployment.
+   - The source removed an assignment that Apply made here.
+5. Click **Apply host Snapin assignments**.
+
+If something changed after the preview, FOG writes nothing and asks for a new
+preview.
+
+| Rule | What it means |
+|---|---|
+| Your assignments stay | FOG never moves or removes an assignment that somebody made here. |
+| Order | Your assignments run first. The ones from the source follow, in the order of the source. |
+| Not ready | A Snapin that is not picked, or whose file changed on the source, is not assigned. The preview says that some Snapins need a confirmed, unchanged local Pick. |
+| Limit | FOG refuses more Snapins than `FOG_SNAPIN_LIMIT` allows. |
+
+#### Snapin assignments on a schedule
+
+**Scheduled Apply** can do this too. It is off until you select **Host Snapin
+assignments**, and it needs **Hosts, MAC addresses, and inventory**. The schedule
+adds a Snapin only when it is disabled here. These cases wait for a person, and
+the card counts them under **Snapin assignments to review**:
+
+- The Snapin is enabled here.
+- The source removed an assignment.
+- Somebody removed the Snapin from the host here after Apply assigned it.
+- The Snapin is not picked, or its file changed on the source.
+
+To handle them, click **Apply host Snapin assignments** and use the preview.
+
 ### Hardware reports between servers
 
 A host can belong to one server and report its hardware to another server. For
@@ -838,7 +888,8 @@ schedules on the main server.
 4. Select what to apply: **Hosts, MAC addresses, and inventory**, **Groups**, or
    both. FOG applies group members only when you select both. To also apply the
    images of the hosts, select the hosts and **Apply host image assignments**.
-   See [[#Host image assignments]].
+   See [[#Host image assignments]]. To also add Snapins, select **Host Snapin
+   assignments**. See [[#Snapin assignments on a schedule]].
 5. To limit the schedule to some groups, type their IDs on the source in
    **Source group IDs**, with commas between them. The ID is the number after
    `id=` in the address of the group's page on the source. With hosts selected,
@@ -859,7 +910,7 @@ click on **Apply source export** never run at the same time for one source.
 
 | What happened | What FOG does | What to do |
 |---|---|---|
-| The user was disabled or deleted, or lost a permission or the site. With **Apply host image assignments**, this includes `host.edit` and `image.view`. | It pauses the schedule. | A user with the permissions saves the schedule again. |
+| The user was disabled or deleted, or lost a permission or the site. With **Apply host image assignments**, this includes `host.edit` and `image.view`. With **Host Snapin assignments**, it includes `host.edit` and `snapin.view`. | It pauses the schedule. | A user with the permissions saves the schedule again. |
 | The pin or the server ID of the source changed, or the source refused the token | It pauses the schedule. | Correct the cause. Run **Apply source export** once, then save the schedule again. |
 | A selected group is no longer in the export of the source | It pauses the schedule. | Remove the group ID, or give the token access to the group. Then save the schedule. |
 | The source or the database did not answer | It tries again, with at most one hour between two tries. | Nothing. |
