@@ -471,7 +471,7 @@ Snapin catalog. Use an existing pairing token that can pass the Remote FOG
 Servers setup checks and has the Snapin pull permission on the source.
 
 1. Open the paired server under **Remote FOG Servers** and show its Snapins.
-2. Select **Pick Snapin** for the entry you want.
+2. Select **Pick snapin** for the entry you want.
 3. Enter a unique local name, a plain file name, and a storage group.
    Choose the Snapin type and provide the local run-with program.
 4. Enter any local arguments. When the source uses arguments, the dialog
