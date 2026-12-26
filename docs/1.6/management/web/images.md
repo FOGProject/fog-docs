@@ -714,14 +714,21 @@ that is gone. The **Remove dead UEFI boot entries** option tells FOS to remove
 these entries after a deploy of the image. It is off by default. You can set it
 when you create the image or on the edit page.
 
-FOS removes an entry only when the entry is dead. One of these must be true:
+Choose **Remove dead UEFI boot entries** for the conservative cleanup:
 
 - This deploy removed its partition.
 - Its boot file is missing from the disk.
 
-FOS keeps every other entry. For example, an entry that an earlier deploy left
+With this choice, FOS keeps every other entry. For example, an entry that an earlier deploy left
 for a partition that is gone stays. FOS has no proof that such an entry is dead,
 because the partition was not on the disk before this deploy.
+
+Choose **Also remove known OS entries on disconnected disks** to include known
+Windows Boot Manager, shim and GRUB entries whose short GPT path references
+a partition on none of the disks FOS detects. This includes a system on a disk
+that is unplugged during the deploy. Its firmware entry may need to be recreated
+after reconnecting the disk. Use the conservative choice when those entries
+must remain available.
 
 Some entries always stay. Examples are a USB or network entry, a firmware entry
 and the entry that started the host this time. FOS also removes nothing if no
@@ -735,7 +742,9 @@ The task log shows each entry that FOS checked, and why FOS kept or removed it.
 See [[uefi-boot-entry-cleanup|Dead UEFI boot entry cleanup]] for the lines and
 for every reason to keep an entry.
 
-An older FOS ignores the option and deploys as before.
+A FOS version with conservative cleanup and without the newer option runs
+conservative cleanup for either enabled choice. Versions without UEFI cleanup
+deploy as before.
 
 ## Adding Existing Image objects
 
