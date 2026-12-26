@@ -5,15 +5,18 @@ aliases:
     - still has its files in the folder
     - now has its files in the folder
     - still needs the file
+    - FOG could not check whether a snapin in Recently Deleted needs the file
     - FOG could not check whether an image in Recently Deleted has its files in the folder
     - The folder of another image is now inside the folder
     - This storage node cannot check whether an image in Recently Deleted has its files in the folder
-description: Why FOG refuses a capture or another write into a folder that an image in Recently Deleted needs for a restore, and what to do
+description: Why FOG refuses a capture or another write into a folder that an image in Recently Deleted needs for a restore, and why it refuses a snapin upload over a file that a deleted snapin needs
 context_id: capture-refused-deleted-image-folder
 tags:
     - troubleshooting
     - images
     - capture
+    - snapins
+    - 1_9-changes
 ---
 
 # Capture Refused — An Image in Recently Deleted Has Its Files in That Folder
@@ -154,6 +157,59 @@ sends a file that is missing on the node.
 ```text
 A snapin in Recently Deleted still needs the file <file> on this node. Delete it there for good, or give this snapin a file with another name. If you do not see it there, ask an administrator. The file is not replaced.
 ```
+
+## A snapin upload is refused (FOG 1.9)
+
+>[!info] Applies to FOG 1.9 and later
+
+FOG also refuses an upload that would replace a file that a snapin in Recently
+Deleted needs. You get one of these messages:
+
+```text
+The snapin "<name>" in Recently Deleted still needs the file <file>. Delete it there for good, or use another file name. The file is not replaced.
+```
+
+```text
+A snapin in Recently Deleted still needs the file <file>. Delete it there for good, or use another file name. If you do not see it there, ask an administrator. The file is not replaced.
+```
+
+```text
+FOG could not check whether a snapin in Recently Deleted needs the file <file>. The FOG error log has the cause. The file is not replaced.
+```
+
+You get the second message when FOG cannot show you the name of the deleted
+snapin.
+
+**Cause:** your file has the name of a file that the deleted snapin still needs.
+If FOG replaced it, a restore would give you a snapin that runs the wrong file.
+FOG shows the third message when it cannot read Recently Deleted.
+
+The refusal applies to these uploads:
+
+- Create Snapin
+- the General tab of a snapin with a new file, also when the snapin already
+  uses that file name
+- `POST /snapin/createwithfile`
+- `POST /storagegroup/{id}/uploadsnapinfiles`
+- `POST /api/v2/storage-groups/{id}/snapin-files`
+
+The REST routes answer `409` with the code `request.conflict`. When one file of
+a request is refused, no file of that request is replaced.
+
+**What to do:** delete the entry in Recently Deleted for good, or use another
+file name. For the third message, read the cause in the FOG error log, fix it,
+and try again.
+
+If the snapin was deleted together with its files, and you delete its entry for
+good, send the new file with Create Snapin or `createwithfile`, not with
+`uploadsnapinfiles`. The delete of the entry starts the queued file delete. That
+delete can remove a file from `uploadsnapinfiles` that no snapin uses yet.
+
+Versions before FOG 1.9 replace the file without a warning. On those versions,
+use another file name.
+
+A damaged entry whose file FOG does not know refuses no upload, so an upload can
+replace its file. The FOG error log names the entry.
 
 ## A saved copy that FOG cannot read
 
