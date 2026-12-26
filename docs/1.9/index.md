@@ -90,6 +90,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   [[1.6/management/web/config#Sign-in IDs|sign-in IDs]]
 - [[1.6/management/web/images#Remove dead UEFI boot entries|Remove dead UEFI boot entries]]:
   an image option that removes dead UEFI boot entries after a deploy
+- [[1.6/management/web/images#Turn off Fast Startup|Turn off Fast Startup]]:
+  an image option for both imaging engines that turns off Fast Startup in the
+  deployed Windows
 - [[management/web/users#Disabling an account|Disabling an account]]: turn
   a user account off without deleting it
 - [[1.6/management/web/hosts#Quick tasks on the host list|Quick tasks on the host list]]:
