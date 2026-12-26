@@ -35,7 +35,7 @@ The FOG source was checked out on Windows, for example with
 copied them as they were. Linux cannot start a script whose first line ends in a
 carriage return.
 
-## The fix
+## Fix
 
 - Git checks out every text file of the FOG source with Unix (LF) line endings,
   on Windows too.
@@ -64,7 +64,8 @@ keeps both lines.
 2. From that new copy, run the main server's installer again.
 
 If `fog-cert-renew.service` fails on a storage node that you installed from a
-Windows checkout, do the same on that storage node.
+Windows checkout, get the source with `git clone` on that storage node and run
+its installer again.
 
 ## Related
 
