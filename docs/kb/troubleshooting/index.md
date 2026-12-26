@@ -95,6 +95,7 @@ or github issues to report the problem and get help.
 - [[storage-node-wol-class-fogcore-not-found|Wake-on-LAN Fails Through a Storage Node — Class "FOGCore" not found]] — fixed in FOG 1.7.0
 - [[mariadb-upgrade-collation-mix|Upgrading MariaDB — Illegal mix of collations]] — FOG 1.6 and later
 - [[installer-checking-package-php-pecl-zip-failed|Installer Stops at "Checking package: php-pecl-zip ... Failed!"]] — FOG 1.6 and later
+- [[alpine-storage-node-ssh-key-skipped|Alpine Storage Node — SSH Key Skipped or No Certificate]] — fixed on dev-branch
 - [[alpine-install-fails-token-get-all|Alpine Install Fails With "Call to undefined function FOG\Items\token_get_all()"]] — fixed in FOG 1.7.0
 - [[ipxe-rebuild-missing-build-tools|iPXE Rebuild Fails: "could not find isolinux.bin" or "aarch64-linux-gnu-gcc: command not found"]] — fixed in FOG 1.7.0
 - [[installer-remi-gpg-key-import-read-failed|Installer Stops at "Adjusting repository ... Failed!" — RPM-GPG-KEY-remi: import read failed]] — fixed in FOG 1.7.0
