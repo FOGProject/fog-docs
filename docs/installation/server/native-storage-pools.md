@@ -30,6 +30,21 @@ A failed pool check is reported while the installer continues its other work. If
 
 With `STORAGE_rebuild_nfs_exports` set to anything other than `yes`, or when using the installer option `--no-exportbuild`, FOG leaves the administrator's NFS files in place. The installer lists the additional roots that need exports. Configure the read-only root and writable `dev` as a pair, retain the established NFS access rules, and use unique export IDs. Keep the existing pseudo-root for legacy NFSv4 clients. If an earlier installation generated a pool drop-in, account for it before adding manual entries for the same paths.
 
+## Capture to a pool
+
+When an image is on an additional pool, FOG captures it to that pool. FOG chooses the pool when the task is created and keeps it until the capture ends. It never uses the default path instead.
+
+FOG creates the capture only when all of these are true:
+
+- The pool is on, and the image is not being moved.
+- The image keeps no archived generations. See [[image-archive|image archive]].
+- The storage node runs a FOG version that supports captures to a pool. Run the installer on the node to update it.
+- For a remote node, the storage account can run commands over SSH as well as use SFTP. FOG uses this to check the filesystem UUID.
+
+If the check fails when the upload ends, FOG keeps the upload in the capture folder and does not change the current image.
+
+You cannot delete a storage node or remove a pool while a capture writes to it. Wait for the capture to end, or cancel the task.
+
 ## Replace a disk intentionally
 
 Take the affected pool out of service before changing disks. On the main server, identify the native node ID, exact pool ID, and UUID currently recorded for that pool. On the owning node, mount the replacement at the same path, verify its image data, and confirm the new UUID on both the pool root and its `dev` directory.
