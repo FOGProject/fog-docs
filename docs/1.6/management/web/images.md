@@ -63,6 +63,35 @@ The summary matches such a run by its recorded image name.
 >An image renamed before the update keeps a gap. A run that recorded the old
 >name, and whose task is gone, cannot be linked to the image.
 
+### Turn Enabled and Replicate on or off
+
+>[!info]
+>Applies to FOG 1.9 and later.
+
+You can change **Enabled** and **Replicate** without the edit page. You need
+the edit permission for images (`image.edit`).
+
+**For several images:**
+
+1. Open **Images** → **List All Images** and select the images.
+2. Press **Enable**, **Disable**, **Replicate on** or **Replicate off** below
+   the list.
+
+The **Enabled** and **Replicate** columns show the result. If FOG cannot change
+one of the images, the message names it and gives the reason. The other
+images are still changed.
+
+**For one image:** open **Images** → **Overview**. The **Storage** card
+shows both settings, each with one button that changes it. An
+image that uses the WIM file of another image has no **Replicate** button,
+because it has no files of its own.
+
+**Disable** and **Replicate off** ask first. After either one, no new copy to
+the storage nodes starts. A copy that runs now can continue to its end. The
+files on the storage nodes stay.
+
+FOG refuses a deploy of a disabled image.
+
 ### Newest copy
 
 FOG 1.8 and later. On the image's **Storage Groups** tab, a **Newest copy**
