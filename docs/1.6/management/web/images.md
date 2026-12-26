@@ -711,6 +711,8 @@ curl -sS --fail-with-body -X POST -H "$auth" "$url/cancel-engine-change"
 
 ### Turn off Fast Startup
 
+>[!info] Applies to FOG 1.9 and later
+
 A deploy can turn off Fast Startup in the deployed Windows, so a shutdown there
 is a full shutdown. The **Turn off Fast Startup** box is on the create page, the
 create dialog and the edit page, for both imaging engines. It is off by default.
