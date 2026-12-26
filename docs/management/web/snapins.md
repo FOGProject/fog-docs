@@ -303,6 +303,8 @@ buttons.
 1. Open **Snapins** → **List All Snapins** and select the snapins.
 2. Press **Enable**, **Disable**, **Replicate on** or **Replicate off** below
    the list. The buttons are off while no snapin is selected.
+   **Disable** is in the menu of **Enable**, and **Replicate off** is in the menu
+   of **Replicate on**. Click the arrow of the button to open its menu.
 
 The **Enabled** column, and the **Replicate** column after it, show the result.
 The message lists the snapins that changed and the ones that needed no change.
