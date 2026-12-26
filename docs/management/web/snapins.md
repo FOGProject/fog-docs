@@ -84,6 +84,10 @@ If that limit is lower than your file, or an upload is refused, see
 >`POST /snapin/createwithfile` answers `409` in the same case. Before 1.7.2, the
 >upload replaced the other snapin's file.
 
+>[!info] Applies to FOG 1.9 and later
+>FOG also refuses an upload over a file that a snapin in Recently Deleted needs. See
+>[[kb/troubleshooting/capture-refused-deleted-image-folder#A snapin upload is refused (FOG 1.9)|A snapin upload is refused]].
+
   
 
 As of version 0.17, fog supports using typical msi files as snapin files.

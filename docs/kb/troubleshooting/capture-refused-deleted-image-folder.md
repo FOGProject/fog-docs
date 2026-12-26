@@ -25,6 +25,9 @@ An image in
 [[1.6/management/web/config#Recently Deleted|Recently Deleted]] keeps its files
 for a restore. FOG does not let another image write over them.
 
+For a refused snapin upload, see
+[[#A snapin upload is refused (FOG 1.9)|A snapin upload is refused]].
+
 ## Symptom
 
 FOG refuses a capture with one of these messages:
