@@ -306,9 +306,11 @@ do not have to accept that if you can write `db` directly.
 
 >[!note] Measured on EDK2/OVMF, not on every firmware
 >See [issue 1267](https://github.com/FOGProject/fogproject/issues/1267) for the
->measurements and the rig. Physical firmware menus, PowerShell's
->`Set-SecureBootUEFI` and BitLocker/PCR 7 behaviour are still untested — reports
->welcome on the [FOG forums](https://forums.fogproject.org/) or that issue.
+>measurements and the rig. PowerShell's `Set-SecureBootUEFI` was measured on a
+>Windows 11 VM in User Mode with a vendor PK: every write was refused, as for the
+>other OS tools. Physical firmware menus and BitLocker/PCR 7 behaviour are still
+>untested. Reports are welcome on the [FOG forums](https://forums.fogproject.org/)
+>or that issue.
 
 On VMware, put `MOK.der` in the VM's directory and add to the `.vmx`:
 
