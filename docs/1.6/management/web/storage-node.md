@@ -200,6 +200,41 @@ The master answers only a registered node. So add the node in **Storage
 Management** before you finish the node install, or re-run the installer on the
 node after you add it.
 
+### The key that can only read
+
+>[!info] Applies to FOG 1.9 and later
+
+The installer makes a second key pair on the master,
+`/etc/fog/ssh/fog_pool_read_key`. With it, the master can read the state of the
+storage folders on a node, and do nothing else. A shell, a file copy and a
+tunnel are refused. FOG 1.9 uses it for the state of additional storage folders.
+
+On the master and on each node, `~/.ssh/authorized_keys` of the storage user
+gets one more line:
+
+    restrict,command="/opt/fog/bin/fog-pool-read" ecdsa-sha2-nistp256 AAAA... fog-pool-read
+
+The line starts one script. The script answers with facts about the folders that
+the master names: the real path, the disk, the size, the owner and the NFS export.
+Leave the line as it is. The installer writes it again when you change it, and the
+uninstaller removes it.
+
+A node takes this key from the same signed answer as the FOG SSH key. The node
+also sends its SSH host keys to the master, signed with its node key. The master
+signs in only to a machine with one of these host keys.
+
+When the key cannot be used, the installer goes on and prints one warning:
+`The main server cannot read the state of the storage folders here:` and the
+reason. Everything else on the node works as before.
+
+| Reason in the warning | Cause and fix |
+|---|---|
+| `it is not ready for that` | The master is older than this change, or has no key yet. Run the installer on the master, then on the node. |
+| `sshd has a ForceCommand for <user>` | A `ForceCommand` in `sshd_config` wins over the line, so the key would start that command. Exclude the storage user from it, then run the installer again. |
+| `the settings of sshd could not be read` | `sshd -T` fails. Run `sudo sshd -T` to see why, fix it, and run the installer again. |
+| `sshd does not allow a sign-in with a key for <user>` | Turn on `PubkeyAuthentication` for the storage user. |
+| `AuthorizedKeysFile of sshd does not name ~/.ssh/authorized_keys` | Add `.ssh/authorized_keys` to `AuthorizedKeysFile`. |
+
 ### The check when you save a node
 
 When you add or update a node, FOG checks the node over SSH in two steps. FOG
