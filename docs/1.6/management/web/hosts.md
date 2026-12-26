@@ -279,7 +279,7 @@ Hosts can also include, but are not required:
 >
 > To apply either argument to many hosts, add it to every host at once in
 > **FOG Configuration → FOG Settings → General Settings → FOG_KERNEL_ARGS**,
-> or tick the hosts on the Hosts list and use **Mass edit**. For a whole
+> or tick the hosts on the Hosts list and use **Mass edit** (**Edit** in FOG 1.9 and later). For a whole
 > group, use **Mass edit** on the group's **Host Associations** tab. A group
 > does not keep kernel arguments for later members in 1.6.
 
@@ -392,17 +392,17 @@ outside your sites refuses the whole request. See
 
 >[!info] Applies to FOG 1.9 and later
 
-Select hosts in the list. The **Deploy**, **Capture** and **Multi-Cast**
-buttons below the list start that task on the selected hosts with one click.
-Each button stays off until the selection fits it:
+Select hosts in the list. **Deploy** below the list starts that task on the
+selected hosts with one click. **Capture**, **Multi-Cast** and **Queue Task** are in
+its menu: click the arrow. Each action stays off until the selection fits it:
 
-| Selected hosts | Buttons on |
+| Selected hosts | Actions on |
 |----------------|------------|
 | One | Deploy, Capture |
 | Two or more | Deploy, Multi-Cast |
 
 **Multi-Cast** opens the **Queue Task** form, because one session needs one
-image. A button shows only for a user who may task hosts and may start that
+image. An action shows only for a user who may task hosts and may start that
 task type. Use **Queue Task** for a task that needs options, for example to
 [[1.6/management/web/images#Deploy an archived generation|deploy an archived generation]].
 
@@ -791,7 +791,8 @@ To scan a host, use the Network Discovery task. See [[management/web/tasks#Netwo
 
 ### Editing many hosts at once
 
-Tick the hosts you want on the Hosts list and click **Mass edit**. The form
+Tick the hosts you want on the Hosts list and click **Mass edit** (**Edit** in FOG
+1.9 and later). The form
 opens as *Edit selected hosts*. To edit every host in a group, open the group
 and use **Mass edit** on its **Host Associations** tab instead. It opens the
 same form over the group's current members, so you do not have to filter and
@@ -947,7 +948,7 @@ the fastest way to label a fleet:
     so "everything in *Third Floor* that is not in *Dell PCs*" is a filter
     rather than a cross-referencing exercise.
 2.  Tick the hosts, or use the check-all box in the title row.
-3.  Click **Edit groups**, pick one or more groups, and choose **Add** or
+3.  Click **Edit groups** (in the menu of **Edit** in FOG 1.9 and later), pick one or more groups, and choose **Add** or
     **Remove**.
 
 Typing a name that is not a group yet **creates it** when you add. *Remove*

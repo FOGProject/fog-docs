@@ -115,10 +115,10 @@ that answer under twenty names. Open the group to see which ones.
 
 >[!info] Applies to FOG 1.9 and later
 
-Tick one or more groups on **Groups** → **List All Groups**, then click a button
-under the list.
+Tick one or more groups on **Groups** → **List All Groups**, then click **Deploy**
+under the list, or its arrow for the other two actions.
 
-| Button | Result |
+| Action | Result |
 |---|---|
 | **Deploy** | Opens the group task form for a deploy. |
 | **Multi-Cast** | Opens the group task form for a multicast. All ticked groups go into one multicast task. |
@@ -173,7 +173,8 @@ two ways:
 - **From the group:** open the group → **Host Associations** tab → **Mass
   edit** in the *Mass Edit Member Hosts* card. The form opens over every
   current member of the group.
-- **From the Hosts list:** tick the hosts you want → **Mass edit**. This works
+- **From the Hosts list:** tick the hosts you want → **Mass edit** (**Edit** in
+  FOG 1.9 and later). This works
   on any selection you can build, not only on a group.
 
 Both open the same form, and you can repeat either whenever you like.
@@ -252,7 +253,7 @@ trips through Group Management:
    **Column search**. The search box above the list does not look at it, so "everything in *Third Floor* that is not in
    *Dell PCs*" is a filter rather than a cross-referencing exercise.
 2. Tick the hosts you want.
-3. **Edit groups** → pick one or more groups → **Add** or **Remove**.
+3. **Edit groups** (in the menu of **Edit** in FOG 1.9 and later) → pick one or more groups → **Add** or **Remove**.
 
 Typing a name that is not a group yet **creates it** when you add. *Remove*
 only works on groups that already exist.
