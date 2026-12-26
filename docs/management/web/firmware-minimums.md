@@ -23,7 +23,7 @@ The check uses the final scan from the current deployment attempt. A firmware in
 ## Set or remove a minimum
 
 1. In **Inventory → Hardware Models**, select a model. Confirm that the hosts assigned to it are the ones you intend to cover.
-2. Open **Firmware minimums**. Use the device GUID and version format from the fwupd inventory. Enter the minimum version in that format and select **Save firmware minimum**.
+2. On the **General** tab, find **Firmware minimums**. Use the device GUID and version format from the fwupd inventory. Enter the minimum version in that format and select **Save firmware minimum**.
 3. To remove an entry, enter its GUID, select **Remove minimum for this GUID**, and save. Remove all minimums before deleting a model.
 
 Changing a minimum requires both `hardwaremodel.edit` and `firmware.approve` in the web interface and REST API. The audit entry records the administrator, model, device GUID, and the previous and new values.
@@ -32,7 +32,7 @@ Use `GET /api/v2/hardware-models/{id}/firmware-minimums` to list the minimums. U
 
 ## Read the result
 
-Look in **Task Management → Task Logs**. Select **State changes** or **All** and find the task. Select the row to read the full message for a refusal.
+Look in **Task Management → Task Logs**. Select **State changes** or **All** and find the task. Use the table search to filter by a result such as **Below required minimum**, then select the row to read the refusal reason. Completed deployment entries retain the result recorded at admission if a minimum changes later.
 
 | Result | Meaning |
 | --- | --- |
