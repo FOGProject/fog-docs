@@ -414,6 +414,12 @@ If the capture stops, see
 - Not the other ways to open the disk: a TPM, a FIDO2 key, a recovery key or a second
   passphrase. [Set them up again on each clone](#tpm-and-recovery-keys-on-a-clone).
 
+**The encrypted partition keeps its size.** With *Single Disk - Resizable* on a larger
+disk, all the new space goes to the partitions that FOS can resize, usually only `/boot`.
+For a larger root, capture from a disk whose encrypted partition is already as large as
+you want. Or grow the partition by hand after the deploy. `/boot` is usually in front of
+it and has the new space, so you must make `/boot` smaller first.
+
 At a deploy, a person types a **new** passphrase at each computer. See
 [[kb/how-tos/deploy-an-image#an-image-of-an-encrypted-linux-partition|An image of an encrypted Linux partition]].
 
@@ -547,14 +553,17 @@ cut during this step can lose data on an old LUKS1 partition.
 
 #### What was tested
 
-- **In virtual machines, with FOG tasks:** Debian 13 with encrypted LVM, captured and
-  deployed with *Single Disk - Resizable* and with both *Multiple Partition Image*
-  types, and once to a larger disk. The clones started with the new passphrase and
-  refused the old one.
-- **In virtual machines, by hand with the same steps:** Fedora 45 with encrypted btrfs,
-  also with a TPM. The clones started and asked for the new passphrase. A Debian clone
-  with a key file did not start, so FOS stops there.
-- **Only with automated tests:** the reasons for a raw copy and the stops.
+- **In virtual machines, with FOG tasks:** Debian 13 with encrypted LVM and Fedora 45 with
+  encrypted btrfs, captured and deployed with *Single Disk - Resizable*, also to a larger
+  disk, and with both *Multiple Partition Image* types. The clones started with the new
+  passphrase and refused the old one.
+- **In virtual machines, with nobody at the keyboard:** the capture made a raw copy, and
+  its clone started with the old passphrase. The deploy stopped and left the disk as it
+  was.
+- **In virtual machines, by hand with the same steps:** a Fedora clone of a computer with
+  a TPM asked for the new passphrase. A Debian clone with a key file did not start, so FOS
+  stops there.
+- **Only with automated tests:** the other reasons for a raw copy and the other stops.
 - **Not tested:** real computers, and the commands for `clevis` and recovery keys.
 
 ### LVM snapshots
