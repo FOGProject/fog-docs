@@ -214,16 +214,13 @@ what to do, see
 
 **A PC that you deploy from an image of a BitLocker disk starts to encrypt its
 disk again, by itself.** You do not have to turn anything on. In our test,
-Windows 11 started minutes after the first start. When we checked, two PCs were
-at about 74 and 83 percent.
+Windows 11 started within minutes of the first start.
 
 The image holds no BitLocker, so the new disk starts without it. Windows then
 sees a PC that supports device encryption, and turns it on.
 
 This matters when you capture that PC. The typical case is: deploy an image,
 make a quick change, capture again.
-
-<!-- TODO-VM: the next sentence depends on the VM test of deploy, quick change, capture again. Put its result in. -->
 
 FOS refuses the capture until Windows is done:
 
@@ -248,6 +245,10 @@ Windows is still encrypting or decrypting it. Wait until Windows is done, then c
    `Encryption in Progress` means that Windows is not done. Keep a laptop on
    its power supply: Windows can pause the encryption on battery or while
    somebody uses the PC.
+
+   ![[windows-manage-bde-encryption-done.png|Command Prompt output of manage-bde -status C: with Conversion Status Used Space Only Encrypted, Percentage Encrypted 100.0% and Protection Status Protection Off]]
+   *Windows is done: you can capture.*
+
 4. Look at `Protection Status`. If it shows `Protection On`,
    [suspend BitLocker](#capture-without-decrypting) first.
 5. Shut down fully:
@@ -257,6 +258,16 @@ Windows is still encrypting or decrypting it. Wait until Windows is done, then c
    ```
 
 6. Capture the PC.
+
+What we saw in a test with Windows 11 on a 64 GB disk:
+
+- FOS refused the capture while Windows was still encrypting. The disk and the
+  image from before did not change. After Windows was done, the capture worked.
+- The percentage does not start at 0, and it does not rise evenly. It stood at
+  about 74 percent for some minutes, and then went to 100 percent quickly. A
+  number that stands still for a while is normal.
+- You can shut the PC down while Windows encrypts. Windows goes on by itself at
+  the next start. FOS refuses the capture until it is done.
 
 An older FOS refuses every encrypted disk, also when the encryption is done.
 Decrypt it with `manage-bde -off C:` first.
