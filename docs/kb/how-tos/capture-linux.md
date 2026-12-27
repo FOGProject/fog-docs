@@ -620,7 +620,9 @@ Inserting Extended partitions (Original)
 ```
 
 The *All Disks* type stops before it erases anything when a partition of the image
-starts behind the end of the new disk. The *Single Disk* type does not check this.
+starts behind the end of the new disk. The *Single Disk* type warns, and names the
+partitions that will not exist. It stops when no partition with files would exist.
+See [[deploy-disk-too-small|The Disk Is Too Small for the Image]].
 
 **Check:**
 

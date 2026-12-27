@@ -167,7 +167,7 @@ Each of these messages, except the ones in the last table, says
 
 | Message | Cause | What to do |
 |---|---|---|
-| `The disk /dev/sda is too small for the image. Use a larger disk. No disk was erased.` | The partitions of the image do not fit | Use a larger disk |
+| `The disk /dev/sda is too small for the image. It has 6144 MiB, and the image needs at least 21893 MiB.` | The partitions of the image do not fit | Use a larger disk. See [[deploy-disk-too-small\|The Disk Is Too Small for the Image]] |
 | `The encrypted partition 3 needs 10752 MiB, but it has only 8192 MiB on /dev/sda. Use a larger partition or disk. No disk was erased.` | An encrypted partition does not shrink | Use a disk or a partition of the size in the message, or larger |
 | `FOS cannot tell how large partition 3 is on /dev/sda, or the image does not fit. Use a disk as large as the one of the image. No disk was erased.` | The disk is too small. Or you deploy one partition, and the disk does not have it | Use a disk as large as the one of the source computer. For one partition, make sure that it exists on the disk, or deploy **Everything** |
 | `The size of partition 3 on /dev/sda is not a multiple of 4096 bytes, as its encryption needs. Change the size of the partition, then deploy again. No disk was erased.` | You deploy one partition, and the partition on the disk has an unusual size | Deploy the whole image (**Everything**), or change the size of the partition |
