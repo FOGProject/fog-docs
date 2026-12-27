@@ -127,6 +127,12 @@ node scripts/rtd-build.mjs --language fr -o /tmp/fr-site
     `#route-b--from-the-fog-boot-menu`. Nothing warns when an anchor misses;
     the link renders and lands at the top. Grep the built HTML for the
     `id="…"` you are targeting rather than deriving it by hand.
+- **Screenshots**: a page about something with a screen (web UI, FOS, an error
+  message, a boot menu, the installer, a Windows step) shows a picture of it at
+  the step where the reader meets it. Use the real case, and look at the picture
+  first. Cover tokens, keys, IDs, addresses and names of people. Keep messages
+  and commands on the page as text too, because people search for them. Give
+  each picture alt text. If a picture is missing, keep the pull request a draft.
 - **Arrows in menu paths are the literal `→` character.** Quartz has no
   icon-shortcode support, so mkdocs-material's `:octicons-arrow-right-24:`
   renders as that raw text on the published page. All 76 occurrences were
