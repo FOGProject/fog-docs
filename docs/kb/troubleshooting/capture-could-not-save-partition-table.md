@@ -27,7 +27,8 @@ A capture stops with a message like one of these:
 Could not save the partition table of /dev/sda to /images/<MAC address>/d1.partitions. Check the free space and the permissions of the image folder.
 Could not save the boot loader of /dev/sda to /images/<MAC address>/d1.mbr. Check the free space and the permissions of the image folder.
 ```
-<!-- TODO-SCREENSHOT: this error on the FOS screen -->
+
+![[capture-table-not-saved.png|The FOS error: Could not save the partition table]]
 
 The first part can also name `the GPT`, `the GRUB marker`, `the protective MBR` or
 `the smaller partition table`.

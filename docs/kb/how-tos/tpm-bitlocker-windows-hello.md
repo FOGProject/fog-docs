@@ -222,7 +222,8 @@ The end of the line is the reason:
 ```
  * /dev/sda3 keeps its size in this capture: not enough memory for a temporary layer (2310 MiB needed, 1846 MiB free).
 ```
-<!-- TODO-SCREENSHOT: the two lines above on the FOS screen -->
+
+![[capture-bitlocker-keeps-size.png|FOS keeps the size of /dev/sda3 because there is not enough memory]]
 
 The capture goes on in both cases, and the image is good. On a larger disk the
 partition grows.

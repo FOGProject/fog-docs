@@ -150,7 +150,8 @@ before the first write to the disk:
 Linux on this computer is hibernated (its memory is saved on /dev/sda3). A capture now can damage this computer, and the image would not start correctly. Start Linux, shut it down with: systemctl poweroff, then capture again.
    If this message comes back, the swap area has an old mark that no Linux removes. Only when no Linux on this computer is hibernated: start Linux, find the swap area with: sudo blkid -t TYPE=swsuspend, then remove the mark with: sudo swapon DEVICE. It keeps the UUID and the label.
 ```
-<!-- TODO-SCREENSHOT: the FOS error screen of a hibernated Linux -->
+
+![[capture-hibernated-linux.png|The FOS error: Linux on this computer is hibernated]]
 
 Replace `DEVICE` in the last command with the name that `blkid` shows.
 

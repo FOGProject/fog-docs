@@ -39,7 +39,8 @@ FOS cannot tell which disk is for which disk of the image Lab. No change was mad
    /dev/sdc (1.8T, WDC WD20EZBX-00AYRA0): no match
    Disconnect the disks that are not in the image. Or name the right disks in order, with commas, in the Host Primary Disk field of the host.
 ```
-<!-- TODO-SCREENSHOT: this error on the FOS screen -->
+
+![[all-disks-no-match.png|The FOS error: no disk of this computer matches a disk of the image]]
 
 **FOS erased nothing.** The disks are as they were.
 
