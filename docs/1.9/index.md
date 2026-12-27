@@ -72,8 +72,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   [[management/web/service#Agent/Client Settings|Agent/Client Settings]].
   The box **Enabled by Default** of a module now needs the permission
   `service.edit`. In FOG 1.8, `module.edit` was enough on the Modules page. A
-  role that has only `module.edit` can still add and remove the hosts of a
-  module. Add `service.edit` to the role if it must also change the default.
+  role that has `module.view` and `module.edit` can still add and remove the
+  hosts of a module. Add `service.view` and `service.edit` to the role if it
+  must also change the default.
 - The web interface no longer creates, renames, deletes, imports or exports
   client modules, because FOG works only with its own. The REST API still
   imports and exports them. A refused request can get the message "A client
