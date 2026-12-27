@@ -32,6 +32,9 @@ Start Windows, then restart it or run "shutdown /s /t 0", and capture again.
 To avoid this, turn off Fast Startup in Windows.
 ```
 
+![[capture-fast-startup-refused.png|FOS error screen: Could not mount /dev/sda3, Metadata kept in Windows cache, refused to mount, and the advice about Fast Startup]]
+*A resizable capture after a Fast Startup shutdown, with the newer text at the bottom.*
+
 An older FOS stops in the same place, without these three lines. The fix is the
 same.
 

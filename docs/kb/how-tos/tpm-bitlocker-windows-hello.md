@@ -203,6 +203,9 @@ FOS prints this line for each such partition:
 
 A resizable capture also prints `/dev/sda3 keeps its size in this capture.`
 
+![[capture-bitlocker-not-active.png|FOS capture screen: BitLocker is not active on /dev/sda3. FOS captures it without a key. The image is not encrypted. /dev/sda3 keeps its size in this capture.]]
+*Both lines in a resizable capture.*
+
 FOS still refuses a disk with BitLocker protection on. For every refusal and
 what to do, see
 [[capture-refused-bitlocker-encrypting|Capture Stops at a BitLocker Partition]].
@@ -236,6 +239,9 @@ Windows is still encrypting or decrypting it. Wait until Windows is done, then c
    ```
    manage-bde -status C:
    ```
+
+   ![[windows-manage-bde-encryption-in-progress.png|Command Prompt output of manage-bde -status C: with Conversion Status Encryption in Progress, Percentage Encrypted 74.1% and Protection Status Protection Off]]
+   *Windows is not done: do not capture yet.*
 
 3. Wait until `Conversion Status` shows `Used Space Only Encrypted` or
    `Fully Encrypted`, and `Percentage Encrypted` shows `100.0%`.

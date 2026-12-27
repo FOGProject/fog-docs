@@ -717,6 +717,9 @@ A deploy can turn off Fast Startup in the deployed Windows, so a shutdown there
 is a full shutdown. The **Turn off Fast Startup** box is on the create page, the
 create dialog and the edit page, for both imaging engines. It is off by default.
 
+![[image-turn-off-fast-startup.png|The General tab of an image, with the Turn off Fast Startup checkbox between Imaging Engine and Image Manager]]
+*The box on the **General** tab of an image, not checked.*
+
 The option affects Windows images only. It changes the deployed computer, not
 the image and not the source computer.
 

@@ -30,6 +30,9 @@ A capture stops before it stores anything. The message is:
 Found bitlocker signature in partition /dev/sda3 header. Windows is still encrypting or decrypting it. Wait until Windows is done, then capture again.
 ```
 
+![[capture-bitlocker-still-encrypting.png|FOS error screen: Found bitlocker signature in partition /dev/sda3 header. Windows is still encrypting or decrypting it.]]
+*The capture stops while Windows still encrypts the disk.*
+
 Often FOG deployed this PC a short time ago, and you made a quick change.
 
 ## Cause
@@ -70,6 +73,9 @@ text after it. FOS checks every partition before it stores anything.
 | `FOS cannot open it. Please disable BITLOCKER before capturing an image.` | Another error of `cryptsetup`, the program that opens the partition. The `Info:` line has the reason. | Decrypt with `manage-bde -off C:`, wait for `Fully Decrypted`, then capture again. |
 | `It opens without a key, but it holds no NTFS. Please disable BITLOCKER before capturing an image.` | The volume has another file system, such as exFAT or FAT32. | Decrypt that volume, then capture again. |
 | `FOS could not close it again` | FOS could not release the partition after the check. The `Info:` line has the reason. | Restart the PC and capture again. If it comes back, decrypt the volume. |
+
+![[capture-bitlocker-protection-on.png|FOS error screen: Found bitlocker signature in partition /dev/sda3 header. BitLocker is active. Please disable BITLOCKER, or suspend it, before capturing an image.]]
+*The first message in the table: BitLocker protection is on.*
 
 Two more messages stop a capture. They do not start with that text:
 
