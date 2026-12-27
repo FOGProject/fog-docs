@@ -7,6 +7,7 @@ aliases:
     - Group State
     - Group Resolution
 tags:
+    - 1_9-changes
     - 1_6-changes
     - groups
     - group-management

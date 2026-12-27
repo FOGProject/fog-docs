@@ -47,8 +47,8 @@ hosts.
 ### The hosts of a module
 
 The **Module Host Associations** card ticks a host only when the host's own
-setting is on. A host that gets the module from a group or from the default is
-in the number, but it is not ticked.
+setting is on. A host that gets the module only from a group or from the
+default is in the number, but it is not ticked.
 
 - **Add selected** turns the module on for a host, also for a host whose own
   setting is off.
@@ -59,7 +59,7 @@ in the number, but it is not ticked.
   [[kb/reference/group-shared-state#Modules: the third state|Modules: the third state]].
 
 If one of the hosts in a request is outside your sites, FOG refuses the whole
-request and changes nothing.
+request with a 404 and changes nothing.
 
 ### Who sees what
 
@@ -68,7 +68,7 @@ request and changes nothing.
 | `service.view` | The settings of a module |
 | `service.edit` | Saving those settings, including **Enabled by Default** |
 | `module.view` | The numbers and the hosts of a module |
-| `module.edit` | Adding and removing hosts |
+| `module.edit` | Adding and removing hosts, together with `module.view` |
 
 A user with `module.view` and without `service.view` has the same sidebar entry.
 See [[roles|Roles & Permissions]].
@@ -77,12 +77,14 @@ See [[roles|Roles & Permissions]].
 
 FOG works only with its own modules. You cannot create, rename, delete, import
 or export a module in the web interface. A request to do one of these changes
-nothing. It can get the message "A client module cannot be created, changed,
-deleted, imported or exported here." The REST API still
+nothing. It gets an error status, such as a 404 with the message "A client
+module cannot be created, changed, deleted, imported or exported here." The REST
+API still
 [[1.6/kb/reference/csv_import_export#Through the API|imports and exports modules]].
 
 For plugin authors: the `MODULE_ADD*` and `MODULE_GENERAL_FIELDS` events no
-longer fire.
+longer fire. The module edit page is gone, so `TABDATA_HOOK`,
+`PLUGINS_INJECT_TABDATA` and `EDIT_INFO_DATA` no longer fire for a module.
 
 ## Overview
 
@@ -153,6 +155,9 @@ Added in Version 0.16
 This module of the FOG Service will log a user off of a client pc after X minutes of inactivity. This module will display a screen saver-like GUI after 3/4 of the inactive time is up. So if the time out value is 40 minutes, the GUI will be displayed at 30 minutes of inactivity. When the time is up, the client computer will reboot. This service module can be configured via the management portal via:
 
 FOG Service Configuration -> Auto Log Out
+
+>[!info] Applies to FOG 1.9 and later
+>Select the module on [[#Agent/Client Settings|Agent/Client Settings]].
 
 To enable the module globally, place a check in the box next to **Auto Log Out Enabled?**. The time to auto log off can changed globally via **Default log out time:** The minimum recommended value for this setting is 4 minutes.
 

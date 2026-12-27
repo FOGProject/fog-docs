@@ -9,6 +9,7 @@ aliases:
 description: What the FOG Agent does on a managed host, how it decides when to reboot, and where in the web UI you approve, steer and observe it
 context_id: fog-agent
 tags:
+    - 1_9-changes
     - 1_6-changes
     - management
     - web-management

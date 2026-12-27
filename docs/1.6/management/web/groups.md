@@ -7,6 +7,7 @@ aliases:
 description: "How FOG 1.6 groups work: a group owns its snapins, printers, modules and power schedules and applies them to every member, including hosts added later"
 context_id: groups
 tags:
+    - 1_9-changes
     - 1_6-changes
     - 1_7-changes
     - management
