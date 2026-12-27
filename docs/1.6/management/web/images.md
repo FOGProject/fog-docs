@@ -789,9 +789,9 @@ deploy as before.
 ## Disks and Partitions
 
 The **Information** tab of an image starts with the **Disks and Partitions**
-card. It shows what the image holds, as the last capture reported it. The
-computer itself reported this data at the capture. The card says so under the
-table: `The computer reported this at the capture.`
+card. It shows what the image holds, as the last capture reported it. The data
+comes from the captured computer itself, and the card says so under the table:
+`The computer reported this at the capture.`
 
 The table has a heading row for each disk, such as **Disk 1** with its size in
 parentheses. Under it is one row for each partition of that disk, in the order
