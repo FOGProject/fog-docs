@@ -554,6 +554,11 @@ rather than a checkbox:
 | **Off** | The module does not run, no matter how many groups grant it. |
 | **Not set** | The host has no opinion. The module follows the module default in Module Management. A group grant also switches it on. |
 
+>[!info] Applies to FOG 1.9 and later
+>There is no Module Management page. The module default is **Enabled by
+>Default** on
+>[[management/web/service#Agent/Client Settings|Agent/Client Settings]].
+
 *Off* is the host's own answer and beats every grant and the module default. Note that this is the
 one place where unticking used to mean something different: on the old
 checkbox, unticking deleted the row, which under these rules means *Not set* —

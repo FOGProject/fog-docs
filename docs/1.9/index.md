@@ -68,7 +68,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   when the plugin is active, so turn it on before you upgrade.
 - A new user needs the password in both password fields. FOG refuses a user
   with an empty confirmation, with the message "Confirm the password."
-- **Client Settings** and **Modules** are one page, **Agent/Client Settings**.
+- **Client Settings** and **Modules** are one page,
+  [[management/web/service#Agent/Client Settings|Agent/Client Settings]].
   The box **Enabled by Default** of a module now needs the permission
   `service.edit`. In FOG 1.8, `module.edit` was enough on the Modules page. A
   role that has only `module.edit` can still add and remove the hosts of a

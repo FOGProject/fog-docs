@@ -47,6 +47,10 @@ tab, with group grants resolved the way [[group-shared-state|Group Shared State]
 describes. Turning a module off for a host turns that capability off; the
 agent stays idle on it and logs one line saying so.
 
+>[!info] Applies to FOG 1.9 and later
+>The settings and the hosts of each module are on one page,
+>[[management/web/service#Agent/Client Settings|Agent/Client Settings]].
+
 | Capability | Module | What the agent does |
 |---|---|---|
 | Hostname | Hostname Changer | Renames the machine to the host's name. A rename that needs a reboot waits for the reboot coordinator |

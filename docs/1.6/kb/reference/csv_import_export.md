@@ -32,6 +32,10 @@ snapins, groups, printers, users, modules, storage groups and storage nodes)
 as CSV files from each object's **Import** / **Export** page — see
 [[1.6/management/web/hosts|Host Management]] for where to find the Import Hosts page in the UI.
 
+>[!info] Applies to FOG 1.9 and later
+>The web interface has no import or export for modules. Use the
+>[[#Through the API|REST API]].
+
 > **Two ways to map columns:**
 > 1. **Headered** — if the file's first row names the columns (which is what
 >    Export now produces), FOG maps columns **by name**. Columns may be in any

@@ -11,11 +11,78 @@ tags:
     - web-ui
     - fog-service
     - fog-client
+    - 1_9-changes
 ---
 
 # Fog Service (aka Client) Management
 
 Note: Most of the things here about the FOG Client service apply to the legacy FOG client that came with FOG versions 1.2.0 and older. FOG 1.3.0 now comes with a new FOG Client. Details on this can be found here: [FOG Client](https://wiki.fogproject.org/wiki/index.php?title=FOG_Client "FOG Client")
+
+## Agent/Client Settings
+
+>[!info] Applies to FOG 1.9 and later
+>**Client Settings** and **Modules** are one page, **Agent/Client Settings**, in
+>the sidebar under **Agent**. It has the settings and the hosts of each client
+>module. The module switches apply to the
+>[[fog-agent|FOG Agent]] and to the legacy FOG Client.
+
+The top of the page says "Download the FOG client and its utilities on the
+client page." Select **Open the client page** to get them.
+
+Below that, the **Client Modules** list is on the left. Use **Search modules**
+to find a module by its name. Select a module to see its name, its description,
+its settings and its hosts on the right.
+
+The old addresses still open this page: `?node=service`, `?node=module` and
+`?node=module&sub=edit&id=<n>`. The last one opens the page with that module
+selected.
+
+### The number beside each module
+
+The number is how many hosts have the module on. The host can get it from its
+own setting, from a group or from the module default. FOG counts only the hosts
+that you may see. It does not count pending hosts or temporary maintenance
+hosts.
+
+### The hosts of a module
+
+The **Module Host Associations** card ticks a host only when the host's own
+setting is on. A host that gets the module from a group or from the default is
+in the number, but it is not ticked.
+
+- **Add selected** turns the module on for a host, also for a host whose own
+  setting is off.
+- Removing a host takes away its own "on" setting. A host whose own setting is
+  off stays off.
+- A group or the default can still turn the module on for a host that you
+  removed. See
+  [[kb/reference/group-shared-state#Modules: the third state|Modules: the third state]].
+
+If one of the hosts in a request is outside your sites, FOG refuses the whole
+request and changes nothing.
+
+### Who sees what
+
+| Permission | What it gives on this page |
+|---|---|
+| `service.view` | The settings of a module |
+| `service.edit` | Saving those settings, including **Enabled by Default** |
+| `module.view` | The numbers and the hosts of a module |
+| `module.edit` | Adding and removing hosts |
+
+A user with `module.view` and without `service.view` has the same sidebar entry.
+See [[roles|Roles & Permissions]].
+
+### Modules are a fixed list
+
+FOG works only with its own modules. You cannot create, rename, delete, import
+or export a module in the web interface. A request to do one of these changes
+nothing. It can get the message "A client module cannot be created, changed,
+deleted, imported or exported here." The REST API still
+[[1.6/kb/reference/csv_import_export#Through the API|imports and exports modules]].
+
+For plugin authors: the `MODULE_ADD*` and `MODULE_GENERAL_FIELDS` events no
+longer fire.
 
 ## Overview
 

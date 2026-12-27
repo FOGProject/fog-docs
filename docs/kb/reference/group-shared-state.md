@@ -143,6 +143,11 @@ The module default is the **default** setting of the module in Module
 Management. A host that has no row for a module and no group grant follows it.
 A change to the default reaches every host left *Not set*.
 
+>[!info] Applies to FOG 1.9 and later
+>There is no Module Management page. The module default is **Enabled by
+>Default** on
+>[[management/web/service#Agent/Client Settings|Agent/Client Settings]].
+
 The host's **Modules** tab is therefore a dropdown, not a checkbox: *On*,
 *Off*, *Not set*. *Not set* is the absence of an opinion, and it is what
 unticking the old checkbox actually meant — which is why a checkbox could not
