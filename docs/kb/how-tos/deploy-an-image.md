@@ -172,7 +172,7 @@ a raw copy of the encrypted partition deploys as before, without a question.
 **Before you start the deploy:**
 
 - **Plan a person at each computer.** Somebody must type a new passphrase there. If
-  nobody types within 5 minutes, the deploy stops, and the disk is not changed.
+  nobody types within 5 minutes, the deploy stops, and no disk is erased.
 - **Do not use multicast.** The deploy stops. Use normal (unicast) deploy tasks, also
   for a group.
 - **Use a disk with enough room.** The encrypted partition keeps its size. It does not
@@ -185,9 +185,12 @@ a raw copy of the encrypted partition deploys as before, without a question.
 
 ```text
  * This image has encrypted partitions: 1. Type a new passphrase for this computer. Keyboard layout: us
+ * The files of the encrypted partitions cross the network from the storage node without encryption (NFS).
    New passphrase:
    Type it again:
 ```
+
+The second line is missing when the deploy uses [[kb/reference/https-deploy|HTTPS]].
 
 <!-- TODO-SCREENSHOT: the new passphrase prompt at the deploy -->
 

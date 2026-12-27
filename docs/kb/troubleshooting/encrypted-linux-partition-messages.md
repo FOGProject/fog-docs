@@ -43,15 +43,19 @@ They were not tested on real computers yet.
 ## The capture stops
 
 FOS never writes to the encrypted partition. Most of these stops come before FOS stores
-anything. "Press Enter at the passphrase" always means a
-[raw copy of the whole partition](#fos-copies-the-whole-partition).
+anything. A raw copy is a
+[copy of the whole partition](#fos-copies-the-whole-partition).
+
+Some messages end with "press Enter at the passphrase for a raw copy". When another
+passphrase opened this partition, FOS did not ask for it. The end is then
+"press Enter at each passphrase question for a raw copy".
 
 ### The passphrase
 
 | Message | Cause | What to do |
 |---|---|---|
 | `Three wrong passphrases for /dev/sda3, so the capture stops. Capture again. For a raw copy, press Enter at the passphrase, or type nothing.` | The passphrase is wrong, Caps Lock is on, or the keyboard layout is another one | Look at the layout in the prompt. Set [[1.6/management/web/config#Boot Image Key Map\|FOG_KEYMAP]] if it is wrong. Then capture again |
-| `Nobody finished typing the passphrase for /dev/sda3 (at most 512 characters in 10 minutes), so the capture stops. Check that no key of the keyboard is stuck, then capture again. For a raw copy, press Enter at the passphrase, or type nothing.` | Somebody pressed a key and did not finish. FOS also stops after 5 minutes without a key, or when a key is stuck | Check the keyboard. Capture again, and type the passphrase, or do not touch the keyboard |
+| `Nobody finished typing the passphrase for /dev/sda3, for example 5 minutes without a key, so the capture stops. Check that no key of the keyboard is stuck, then capture again. For a raw copy, press Enter at the passphrase, or type nothing.` | Somebody pressed a key and did not finish, or a key is stuck | Check the keyboard. Capture again, and type the passphrase, or do not touch the keyboard |
 | `FOS could not open the encrypted partition /dev/sda3. This is not a wrong passphrase (cryptsetup exit code 4). Restart the computer, then capture again. If it fails again, press Enter at the passphrase for a raw copy.` | `cryptsetup`, the program that opens the partition, failed. The `Info:` line has the reason. The number can be another one | Do what the message says |
 
 <!-- TODO-SCREENSHOT: three wrong passphrases -->
@@ -66,32 +70,25 @@ anything. "Press Enter at the passphrase" always means a
 ### The file /etc/crypttab
 
 A clone gets a new encryption key. Linux on the clone could not open its disk with these
-settings, so FOS stops. For the steps, see
+settings, so FOS stops. Do the steps in the message on the source computer. For each step
+with an example, see
 [[kb/how-tos/capture-linux#a-key-file-in-crypttab|A key file in crypttab]].
 
-| Message | What to do |
+| Message | What to change in `/etc/crypttab` |
 |---|---|
-| `Linux opens /dev/sda3 with the key file /etc/keys/root.key. A clone has a new key and would not start. Set the key to none in /etc/crypttab, rebuild the initramfs (update-initramfs -u -k all or dracut -f --regenerate-all), then capture again. Or press Enter at the passphrase for a raw copy.` | Make sure that a passphrase opens the partition. Set the third field of its line to `none`. Rebuild the initramfs |
-| `Linux opens /dev/sda3 only with its present key (fixate-volume-key= in /etc/crypttab). A clone has a new key and would not start. Remove that option from /etc/crypttab, rebuild the initramfs (update-initramfs -u -k all or dracut -f --regenerate-all), then capture again. Or press Enter at the passphrase for a raw copy.` | Remove `fixate-volume-key=` and its value from the fourth field. Rebuild the initramfs |
-| `Linux opens /dev/sda3 only with one key slot (key-slot= or keyslot= in /etc/crypttab). A clone has its passphrase in slot 0 and would not start. Remove that option from /etc/crypttab, rebuild the initramfs (update-initramfs -u -k all or dracut -f --regenerate-all), then capture again. Or press Enter at the passphrase for a raw copy.` | Remove `key-slot=` or `keyslot=` and its value from the fourth field. Rebuild the initramfs |
-| `Linux opens /dev/sda3 with a script (keyscript= in /etc/crypttab). A clone has a new key and would not start. Remove that option and set the key to none in /etc/crypttab, rebuild the initramfs (update-initramfs -u -k all or dracut -f --regenerate-all), then capture again. Or press Enter at the passphrase for a raw copy.` | Remove `keyscript=` and its value from the fourth field, and set the third field to `none`. Rebuild the initramfs |
-
-After the change, restart Linux. It must ask for the passphrase. Then shut it down and
-capture again.
-
-**With two encrypted partitions,** the message can name the second one, such as
-`/home`. When the same passphrase opens both, FOS does not ask for the second one, so
-you cannot press Enter only for it. Change `/etc/crypttab`, or press Enter at the first
-question too.
+| `Linux opens /dev/sda3 with the key file /etc/keys/root.key, so a clone would not start. Set the key to none in /etc/crypttab, rebuild the initramfs (update-initramfs -u -k all or dracut -f --regenerate-all) and capture again, or press Enter at the passphrase for a raw copy.` | The third field: `none` |
+| `Linux opens /dev/sda3 only with its present key (fixate-volume-key= in /etc/crypttab), so a clone would not start. Remove that option from /etc/crypttab, rebuild the initramfs (update-initramfs -u -k all or dracut -f --regenerate-all) and capture again, or press Enter at the passphrase for a raw copy.` | The fourth field: remove `fixate-volume-key=` and its value |
+| `Linux opens /dev/sda3 only with one key slot (key-slot= or keyslot= in /etc/crypttab), but a clone has its passphrase in slot 0 and would not start. Remove that option from /etc/crypttab, rebuild the initramfs (update-initramfs -u -k all or dracut -f --regenerate-all) and capture again, or press Enter at the passphrase for a raw copy.` | The fourth field: remove `key-slot=` or `keyslot=` and its value |
+| `Linux opens /dev/sda3 with a script (keyscript= in /etc/crypttab), so a clone would not start. Remove that option and set the key to none in /etc/crypttab, rebuild the initramfs (update-initramfs -u -k all or dracut -f --regenerate-all) and capture again, or press Enter at the passphrase for a raw copy.` | The fourth field: remove `keyscript=` and its value. The third field: `none` |
 
 ### Other stops
 
 | Message | Cause | What to do |
 |---|---|---|
-| `Could not store the description of the encrypted partition /dev/sda3` | FOS could not write a small file of the image. The storage node can be full | Check the free space on the storage node. Capture again |
+| `Could not store the description of the encrypted partition /dev/sda3. Restart the computer, then capture again.` | FOS could not write a small file of the image. The storage node can be full | Check the free space on the storage node first |
 | `FOS cannot read the LVM volumes in the encrypted partition any more: volume group vg0 spans 2 physical volumes. Capture again. If it fails again, press Enter at the passphrase for a raw copy.` | The volumes were readable at the check and not later. The text after the colon can be another one | Do what the message says |
-| `Could not close the encrypted partition /dev/sda3` | FOS could not release the partition. The `Info:` line has the reason | Restart the computer, and capture again |
-| `Could not unmount /dev/vg0/root` | The same, for a file system in the partition | Restart the computer, and capture again |
+| `Could not close the encrypted partition /dev/sda3. Restart the computer, then capture again.` | FOS could not release the partition. The `Info:` line has the reason | Do what the message says |
+| `Could not unmount /dev/vg0/root. Restart the computer, then capture again.` | The same, for a file system in the partition | Do what the message says |
 
 ## FOS copies the whole partition
 
@@ -123,7 +120,8 @@ partition. See
 | `no volume group found on the physical volume` | Keep the raw copy |
 | `the volume group in it is empty` | Keep the raw copy |
 | `FOS cannot read each volume in it` | Restart the computer, and capture again. If it comes back, keep the raw copy |
-| `FOS cannot store what is in it by its files (fogluks-sda3: ntfs)` | FOS stores ext2, ext3, ext4, XFS, btrfs and swap. When it says `LVM2_member`, remove `skiplvm=1` from the **Kernel Arguments** of the host |
+| `FOS cannot store what is in it by its files (fogluks-sda3: ntfs)` | FOS stores ext2, ext3, ext4, XFS, btrfs and swap. Keep the raw copy |
+| `the kernel argument skiplvm=1 is set, so FOS does not store the LVM volumes in it` | Remove `skiplvm=1` from the **Kernel Arguments** of the host, and capture again |
 | `it uses the cipher aes-cbc-essiv:sha256` | FOS stores files only from the cipher `aes-xts-plain64`. Keep the raw copy |
 | `it uses dm-integrity` | Keep the raw copy |
 | `the disk encrypts it itself (OPAL)` | Keep the raw copy |
@@ -148,31 +146,31 @@ It was not tested with a FOG capture.
 ## The deploy stops before it erases the disk
 
 Each of these messages, except the ones in the last table, says
-`This deploy wrote nothing to the disk.` What was on the disk is still there.
+`No disk was erased.` What was on the disk is still there.
 
 ### The new passphrase
 
 | Message | Cause | What to do |
 |---|---|---|
-| `Nobody typed the new passphrase. An image with an encrypted partition needs a person at the computer. This deploy wrote nothing to the disk.` | No key within 5 minutes | Deploy again when a person is at the computer |
-| `Nobody finished typing the new passphrase (at most 512 characters in 10 minutes). Check that no key of the keyboard is stuck, then deploy again. This deploy wrote nothing to the disk.` | Somebody started and did not finish. FOS also stops after 5 minutes without a key | Check the keyboard, and deploy again |
-| `A key of the keyboard is stuck, so nobody can type the new passphrase. Check the keyboard, then deploy again. This deploy wrote nothing to the disk.` | Keys came before the question, and did not stop | Look for a stuck key, or for something that lies on the keyboard |
-| `Three tries without the same passphrase twice. This deploy wrote nothing to the disk. Deploy again.` | The two passphrases were different three times. An empty one counts too | Deploy again, and type slowly |
+| `Nobody typed the new passphrase. An image with an encrypted partition needs a person at the computer. No disk was erased.` | No key within 5 minutes | Deploy again when a person is at the computer |
+| `Nobody finished typing the new passphrase, for example 5 minutes without a key. Check that no key of the keyboard is stuck, then deploy again. No disk was erased.` | Somebody pressed a key and did not finish, or a key is stuck | Check the keyboard, and deploy again |
+| `A key of the keyboard is stuck, so nobody can type the new passphrase. Check the keyboard, then deploy again. No disk was erased.` | Keys came before the question, and did not stop | Look for a stuck key, or for something that lies on the keyboard |
+| `Three tries without the same passphrase twice. No disk was erased. Deploy again.` | The two passphrases were different three times. An empty one counts too | Deploy again, and type slowly |
 
 ### Multicast
 
 | Message | Cause | What to do |
 |---|---|---|
-| `Multicast cannot deploy this image. Cancel the session, then deploy it with unicast. This deploy wrote nothing to the disk.` | Each computer needs its own passphrase and key | Cancel the multicast session in FOG. It does not end by itself. Then make normal deploy tasks |
+| `Multicast cannot deploy this image. Cancel the session, then deploy it with unicast. No disk was erased.` | Each computer needs its own passphrase and key | Cancel the multicast session in FOG. It does not end by itself. Then make normal deploy tasks |
 
 ### The size of the disk
 
 | Message | Cause | What to do |
 |---|---|---|
-| `The disk /dev/sda is too small for the image. Use a larger disk. This deploy wrote nothing to the disk.` | The partitions of the image do not fit | Use a larger disk |
-| `The encrypted partition 3 needs 10752 MiB, but it has only 8192 MiB on /dev/sda. Use a larger partition or disk. This deploy wrote nothing to the disk.` | An encrypted partition does not shrink | Use a disk or a partition of the size in the message, or larger |
-| `FOS cannot tell how large partition 3 is on /dev/sda, or the image does not fit. Use a disk as large as the one of the image. This deploy wrote nothing to the disk.` | The disk is too small. Or you deploy one partition, and the disk does not have it | Use a disk as large as the one of the source computer. For one partition, make sure that it exists on the disk, or deploy **Everything** |
-| `The size of partition 3 on /dev/sda is not a multiple of 4096 bytes, as its encryption needs. Change the size of the partition, then deploy again. This deploy wrote nothing to the disk.` | You deploy one partition, and the partition on the disk has an unusual size | Deploy the whole image (**Everything**), or change the size of the partition |
+| `The disk /dev/sda is too small for the image. Use a larger disk. No disk was erased.` | The partitions of the image do not fit | Use a larger disk |
+| `The encrypted partition 3 needs 10752 MiB, but it has only 8192 MiB on /dev/sda. Use a larger partition or disk. No disk was erased.` | An encrypted partition does not shrink | Use a disk or a partition of the size in the message, or larger |
+| `FOS cannot tell how large partition 3 is on /dev/sda, or the image does not fit. Use a disk as large as the one of the image. No disk was erased.` | The disk is too small. Or you deploy one partition, and the disk does not have it | Use a disk as large as the one of the source computer. For one partition, make sure that it exists on the disk, or deploy **Everything** |
+| `The size of partition 3 on /dev/sda is not a multiple of 4096 bytes, as its encryption needs. Change the size of the partition, then deploy again. No disk was erased.` | You deploy one partition, and the partition on the disk has an unusual size | Deploy the whole image (**Everything**), or change the size of the partition |
 
 A `Sector size mismatch` has its own page:
 [[sector-size-mismatch|Deploy Refused — Sector Size Mismatch]].
@@ -181,15 +179,15 @@ A `Sector size mismatch` has its own page:
 
 | Message | Cause | What to do |
 |---|---|---|
-| `A newer FOS captured the encrypted partition 3 of this image. Update FOS, then deploy again. This deploy wrote nothing to the disk.` | The FOS of this computer is older than the FOS of the capture | Update the kernel and the init |
-| `The description of the encrypted partition 3 (d1p3.lvm) is not valid. Capture the image again. This deploy wrote nothing to the disk.` | The file is damaged, or somebody changed it | Copy the image again from a good storage node, or capture again |
+| `A newer FOS captured the encrypted partition 3 of this image. Update FOS, then deploy again. No disk was erased.` | The FOS of this computer is older than the FOS of the capture | Update the kernel and the init |
+| `The description of the encrypted partition 3 (d1p3.lvm) is not valid. Capture the image again. No disk was erased.` | The file is damaged, or somebody changed it | Copy the image again from a good storage node, or capture again |
 
 ### The computer
 
 | Message | Cause | What to do |
 |---|---|---|
-| `This computer cannot make the encrypted partition. This deploy wrote nothing to the disk. Restart the computer, then deploy again. If it fails again, the text below says why.` | FOS tests the encryption in memory first, and the test failed | Do what the message says. The `Info:` line has the reason |
-| `This computer has too little free memory to protect the passphrase well. This deploy wrote nothing to the disk. Use a computer with more memory, or an image without an encrypted partition.` | Less than 64 MiB of memory is free for this step | Do what the message says |
+| `This computer cannot make the encrypted partition. No disk was erased. Restart the computer, then deploy again. If it fails again, the text below says why.` | FOS tests the encryption in memory first, and the test failed | Do what the message says. The `Info:` line has the reason |
+| `This computer has too little free memory to protect the passphrase well. No disk was erased. Use a computer with more memory, or an image without an encrypted partition.` | Less than 64 MiB of memory is free for this step | Do what the message says |
 
 ### Before a capture or a deploy
 
@@ -207,12 +205,12 @@ was written, but FOS has not written anything at this point.
 
 | Message | Cause | What to do |
 |---|---|---|
-| `The description of the encrypted partition /dev/sda3 changed during the deploy. Deploy again.` It can also say `partition 3 on /dev/sda` | The image changed on the server while the deploy ran, for example by a new capture or by replication | Wait until the capture or the replication is done, and deploy again |
-| `Could not make the encrypted partition /dev/sda3` | `cryptsetup` failed. The `Info:` line has the reason | Deploy again. If it comes back, check the disk |
-| `Could not open the encrypted partition /dev/sda3` | The same | The same |
-| `Could not create swap on /dev/sda3` | FOS could not write to the partition | The same |
-| `The image has no file d1p3.luks.img` | A file of the image is missing on the storage node | Copy the image again from a good storage node, or capture again |
-| `Could not close the encrypted partition /dev/sda3` | FOS could not release the partition. The `Info:` line has the reason | Restart the computer, and deploy again |
+| `The description of the encrypted partition /dev/sda3 changed during the deploy. The disk is erased already. Deploy again when no capture or replication of this image runs.` It can also say `partition 3 on /dev/sda`. When you deploy only one partition, the sentence about the erased disk is missing, because the other partitions stay | The image changed on the server while the deploy ran | Do what the message says |
+| `Could not make the encrypted partition /dev/sda3. Restart the computer, then deploy again.` | `cryptsetup` failed. The `Info:` line has the reason | Do what the message says. If it comes back, check the disk |
+| `Could not open the encrypted partition /dev/sda3. Restart the computer, then deploy again.` | The same | The same |
+| `Could not create swap on /dev/sda3. Restart the computer, then deploy again.` | FOS could not write to the partition | The same |
+| `The image has no file d1p3.luks.img. Capture the image again.` | A file of the image is missing on the storage node | Do what the message says |
+| `Could not close the encrypted partition /dev/sda3. Restart the computer, then deploy again.` | FOS could not release the partition. The `Info:` line has the reason | Do what the message says |
 
 **An older FOS** shows this message for such an image, also after it erased the disk (from
 the code). Update FOS, and deploy again:
@@ -228,10 +226,12 @@ A FOS without LVM support fails with an error of Partclone instead.
 | Line | What it means | What to do |
 |---|---|---|
 | `This passphrase does not open /dev/sda3. Check the keyboard layout (us) and Caps Lock.` | A wrong passphrase at the capture | Type it again. You have three tries |
-| `FOS found no line for /dev/sda3 in /etc/crypttab of the encrypted partitions. If Linux opens it with a key file, a clone does not start.` | FOS could not check for a key file | If Linux asks for the passphrase at each start, do nothing. If not, see [[kb/how-tos/capture-linux#a-key-file-in-crypttab\|A key file in crypttab]] |
-| `The capture could not check /etc/crypttab for /dev/sda3. If Linux opens it with a key file, this computer does not start.` | The same, at the deploy | Start the computer. If it does not ask for the passphrase and does not start, change the source computer and capture again |
-| `/dev/sda3 has 1 more key slots (systemd-tpm2). They are not in the image. Set up TPM, FIDO2 and recovery keys again on each clone.` | The source computer has another way to open the disk | After the deploy, see [[kb/how-tos/capture-linux#tpm-and-recovery-keys-on-a-clone\|TPM and recovery keys on a clone]] |
-| `The captured computer had 1 more key slots on /dev/sda3 (TPM, FIDO2, recovery or another passphrase). Set them up again on this computer.` | The same, at the deploy | The same |
+| `FOS stores the files of the encrypted partition /dev/sda3. The image is NOT encrypted on the server.` | The passphrase was correct | Protect the server: [[kb/how-tos/capture-linux#encrypted-disks-luks\|Encrypted disks (LUKS)]] |
+| `The files also cross the network to the storage node without encryption (NFS).` | The capture uses NFS | Use a network that you trust, or HTTPS |
+| `The files of the encrypted partitions cross the network from the storage node without encryption (NFS).` | The deploy uses NFS | The same |
+| `FOS could not find in /etc/crypttab how Linux opens /dev/sda3. If it uses a key file, a clone does not start.` | FOS found no line for the partition, or could not read the file. The line comes at the capture and at the deploy | If the source computer asks for the passphrase at each start, do nothing. If not, see [[kb/how-tos/capture-linux#a-key-file-in-crypttab\|A key file in crypttab]] |
+| `Other key slots of /dev/sda3: 1 (systemd-tpm2). They are not in the image. Set up TPM, FIDO2 and recovery keys again on each clone.` | The source computer has another way to open the disk | After the deploy, see [[kb/how-tos/capture-linux#tpm-and-recovery-keys-on-a-clone\|TPM and recovery keys on a clone]] |
+| `Other key slots of /dev/sda3 on the captured computer: 1. They are not in the image. Set up TPM, FIDO2 and recovery keys again on this computer.` | The same, at the deploy | The same |
 | `The two passphrases are not the same.` | A typing error at the deploy | Type the new passphrase again, twice |
 | `An empty passphrase is not possible.` | You pressed only Enter at the deploy | Type a new passphrase |
 | `The passphrase protection uses 256 MiB of memory, less than normal.` | The computer has little memory. A short passphrase is then easier to guess | Use a long passphrase |

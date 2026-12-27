@@ -355,7 +355,9 @@ sudo cryptsetup luksDump /dev/sda3 | grep Version
 - Know the passphrase, and test it: `sudo cryptsetup open --test-passphrase /dev/sda3`.
   No error means that it is correct.
 - If Linux starts without a question for the passphrase, it uses a TPM or a key file.
-  With [a key file](#a-key-file-in-crypttab), change that first.
+  With [a key file](#a-key-file-in-crypttab), change that first. If you have only the
+  key file and no passphrase, add a passphrase before you change anything:
+  `sudo cryptsetup luksAddKey --key-file /etc/keys/root.key /dev/sda3`.
 - With *Single Disk - Resizable*, the disk needs one more partition that FOS can
   resize. A normal `/boot` partition is enough.
 - Shut Linux down with `sudo systemctl poweroff`. **FOS does not finish open work in
@@ -391,8 +393,8 @@ swapped.
 With more than one encrypted partition, FOS tries the passphrase that you typed on
 the next partition too. It asks again only when that does not open it.
 
-After the correct passphrase, FOS shows these lines. The second one is missing when
-the capture uses HTTPS:
+After the correct passphrase, FOS shows these lines, also in the task log. The second
+one is missing when the capture uses HTTPS:
 
 ```text
  * FOS stores the files of the encrypted partition /dev/sda3. The image is NOT encrypted on the server.
@@ -438,21 +440,14 @@ A clone has a new encryption key, so the old key file does not open it. The clon
 would not start. So the capture stops and names the key file:
 
 ```text
-Linux opens /dev/sda3 with the key file /etc/keys/root.key. A clone has a new key and would not start. Set the key to none in /etc/crypttab, rebuild the initramfs (update-initramfs -u -k all or dracut -f --regenerate-all), then capture again. Or press Enter at the passphrase for a raw copy.
+Linux opens /dev/sda3 with the key file /etc/keys/root.key, so a clone would not start. Set the key to none in /etc/crypttab, rebuild the initramfs (update-initramfs -u -k all or dracut -f --regenerate-all) and capture again, or press Enter at the passphrase for a raw copy.
 ```
 
 <!-- TODO-SCREENSHOT: the stop for a key file in crypttab -->
 
-**What to do**, on the source computer:
+**The same steps with an example**, on the source computer:
 
-1. Make sure that a passphrase opens the partition. If you have only the key file,
-   add a passphrase:
-
-    ```bash
-    sudo cryptsetup luksAddKey --key-file /etc/keys/root.key /dev/sda3
-    ```
-
-2. Open `/etc/crypttab`. The third field is the key file. Change it to `none`:
+1. Open `/etc/crypttab`. The third field is the key file. Change it to `none`:
 
     ```text
     sda3_crypt UUID=1b2c3d4e-0000-4000-8000-123456789abc /etc/keys/root.key luks
@@ -461,7 +456,7 @@ Linux opens /dev/sda3 with the key file /etc/keys/root.key. A clone has a new ke
 
     The first line is before the change, the second line is after it.
 
-3. Rebuild the initramfs. On Debian and Ubuntu:
+2. Rebuild the initramfs. On Debian and Ubuntu:
 
     ```bash
     sudo update-initramfs -u -k all
@@ -473,8 +468,8 @@ Linux opens /dev/sda3 with the key file /etc/keys/root.key. A clone has a new ke
     sudo dracut -f --regenerate-all
     ```
 
-4. Restart. **Linux must now ask for the passphrase.** If it does not, do not capture.
-5. Shut down with `sudo systemctl poweroff`, and capture again.
+3. Restart. **Linux must now ask for the passphrase.** If it does not, do not capture.
+4. Shut down with `sudo systemctl poweroff`, and capture again.
 
 FOS reads `/etc/crypttab` only **inside** the encrypted partitions. It does not see
 these cases, and then a clone does not open the partition:
@@ -487,10 +482,10 @@ these cases, and then a clone does not open the partition:
 When FOS finds no line for the partition, it shows this and goes on:
 
 ```text
- * FOS found no line for /dev/sda3 in /etc/crypttab of the encrypted partitions. If Linux opens it with a key file, a clone does not start.
+ * FOS could not find in /etc/crypttab how Linux opens /dev/sda3. If it uses a key file, a clone does not start.
 ```
 
-If Linux asks for the passphrase at each start, you can ignore it.
+The deploy shows the same line. If Linux asks for the passphrase at each start, you can ignore it.
 
 #### TPM and recovery keys on a clone
 
