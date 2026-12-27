@@ -234,6 +234,10 @@ change. If you generated your client, generate it again.
 - a new field that a request must have
 - a stricter validation rule, other than the security fix above
 
+**Plugins.** The routes of a plugin are under `/ext/`, and a server has them only
+while the plugin is on. The plugins that FOG ships follow this same policy. The
+author of any other plugin decides about the fields of that plugin.
+
 Write your client for this:
 
 - Accept a field that you do not know.
