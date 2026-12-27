@@ -375,7 +375,9 @@ FOS asks before it stores anything:
 
 <!-- TODO-SCREENSHOT: the passphrase prompt at the capture -->
 
-**Type the passphrase and press Enter.** The screen shows nothing while you type.
+**Wait for the question, then type the passphrase and press Enter.** The screen shows nothing
+while you type. FOS ignores what you type before the question, and early keys can be readable
+on the screen.
 
 | What you do | What happens |
 |---|---|

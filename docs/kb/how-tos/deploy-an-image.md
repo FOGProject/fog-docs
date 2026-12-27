@@ -198,7 +198,8 @@ The second line is missing when the deploy uses [[kb/reference/https-deploy|HTTP
 
 <!-- TODO-SCREENSHOT: the new passphrase prompt at the deploy -->
 
-1. Type a **new** passphrase, and press Enter. The screen shows nothing while you type.
+1. Wait for the question. Then type a **new** passphrase, and press Enter. The screen shows
+   nothing while you type.
 2. Type it again, and press Enter.
 3. Write it down in a safe place. **FOG does not store it. Without it, nobody can open
    the disk.**
