@@ -93,9 +93,16 @@ this happens and why:
 Layouts that fall back:
 
 - **Multi-PV volume groups** — a VG spanning two or more disks/partitions.
-- **Thin pools, RAID/mirror LVs, cache LVs, snapshots** — any non-linear LV
-  in the VG.
+- **Thin pools, RAID/mirror LVs, cache LVs** — any non-linear LV in the VG.
 - **A PV with no volume group** on it.
+
+> [!warning]
+> **A volume group with a normal (not thin) snapshot does not fall back.** The
+> capture stops with `Could not activate volume group`, because the kernel of
+> FOS has no support for LVM snapshots. This was read in the FOS code and not
+> tested. Remove the snapshot before the capture, or use
+> [`skiplvm=1`](#reverting-to-the-old-behavior-skiplvm1). See
+> [[kb/how-tos/capture-linux#lvm-snapshots|LVM snapshots]].
 
 A raw-captured PV deploys the same way it did before: byte-for-byte, only
 onto a partition of identical size (in practice this means the
@@ -103,11 +110,20 @@ onto a partition of identical size (in practice this means the
 
 Two more cases worth knowing:
 
-- **LUKS inside an LV** (e.g. Ubuntu's "encrypt with LVM" option) is fine —
-  the encrypted LV is captured raw, but only at the LV's size, and restores
-  working.
+- **LUKS inside an LV** is fine — the encrypted LV is captured raw, but only
+  at the LV's size, and restores working.
+- **LVM inside LUKS** is the other way around, and it is what an installer
+  usually makes when you choose encrypted LVM. FOS sees one encrypted
+  partition, and captures all of it raw. See
+  [[kb/how-tos/capture-linux#encrypted-disks-luks|Encrypted disks (LUKS)]].
 - **Whole-disk PVs** (a PV created directly on `/dev/sdb` with no partition
   table) are not detected and not captured. This is unchanged from before.
+
+> [!danger] Whole-disk PVs and the All Disks image type
+> FOS skips a whole-disk PV without a message. With *Multiple Partition Image -
+> All Disks*, a deploy can then overwrite the wrong disk. Read
+> [[kb/how-tos/capture-linux#all-disks-a-disk-without-partitions|All Disks: a disk without partitions]]
+> first.
 
 ## Sizing: deploying to different disk sizes
 
@@ -121,7 +137,9 @@ the target's size relative to the source:
   then the PV partition and physical volume grow into the extra space,
   which is distributed among the non-swap logical volumes **proportionally
   to their original sizes**. Swap LVs stay their original size. Every UUID
-  is preserved here too.
+  is preserved here too. An ext file system then grows to fill its volume.
+  XFS and btrfs do not, so grow them on the clone. See
+  [[kb/how-tos/capture-linux#xfs-or-btrfs-inside-lvm-on-a-larger-disk|XFS or btrfs inside LVM on a larger disk]].
 - **Smaller** — the volume group is rebuilt with the standard LVM tools at
   each volume's recorded minimum size plus a proportional share of whatever
   room the target has beyond that. The VG and LV **names**, the PV UUID,
@@ -195,6 +213,7 @@ Image was captured with a newer LVM format (LVMFORMAT 3), update FOS
 ## See also
 
 - [[1.6/management/web/images|Image Management]] — image types and their constraints
+- [[capture-linux|Capture and Deploy a Linux Computer]]
 - [[capture-an-image|Capture an Image]]
 - [[deploy-an-image|Deploy an Image]]
 - [[sector-size-imaging|Sector Sizes and Imaging]] — the other geometry
