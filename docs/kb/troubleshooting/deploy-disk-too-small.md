@@ -4,6 +4,7 @@ aliases:
     - The disk is too small for the image
     - These will not exist on it
     - These may not exist on it
+    - Could not make a partition table with smaller LVM partitions
 description: What FOS checks before a deploy erases a disk, why a disk of exactly the size in the message can still be too small for Windows, and what a warning about missing partitions means
 context_id: deploy-disk-too-small
 tags:
@@ -44,8 +45,26 @@ the disk is still there.
 >start, and they need some GB. In a test, a deploy to a disk of exactly that size
 >completed, but Windows did not start.
 
-A resizable image of a Linux with LVM can need more than the size of its files.
-FOS then stops here, also when the files would fit.
+A resizable image of a Linux with LVM can need more than the size of its files:
+
+- XFS and btrfs volumes keep their full size.
+- A partition behind the LVM partition keeps its place on the disk.
+- An LVM inside an encrypted partition (LUKS) keeps its full size.
+- A FOS older than 20261227-171200 cannot put an LVM on a disk with a GPT partition table on a
+  smaller disk, also when its files would fit. Update FOS. You do not have to capture
+  again.
+
+### Could not make a partition table with smaller LVM partitions
+
+```
+Could not make a partition table with smaller LVM partitions for the disk /dev/sda. No disk was erased.
+```
+
+**Cause:** FOS makes a smaller copy of the partition table of the image for this disk,
+and that failed. The file `d1.mbr` of the image can be damaged.
+
+**Fix:** use a disk of the size of the source disk or larger, or capture the image
+again.
 
 ## The deploy goes on with a warning
 
