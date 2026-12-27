@@ -939,7 +939,7 @@ Set these in **FOG Configuration → FOG Settings → API System**.
 | `FOG_API_TOKEN` | generated at install | 1.5 | The global token of the token pair. From FOG 1.9, FOG stores only its hash |
 | `FOG_API_ETAG_KEY` | generated at first use | 1.7.1 | The key of the [[kb/integrations/api-write-safety\|ETags]]. Do not edit it |
 | `FOG_API_RATE_LIMIT_ENABLED` | `1` | 1.7.1 | The switch for all [[kb/integrations/api-write-safety#Rate limits\|rate limits]] |
-| `FOG_API_RATE_LIMIT_PER_MINUTE` | `1200` | 1.7.1 | Requests each minute for one token or user. `0` turns the limit off |
+| `FOG_API_RATE_LIMIT_PER_MINUTE` | `1200` | 1.7.1 | Requests each minute for one user or OAuth client. `0` turns the limit off. Before FOG 1.9, each Bearer token has its own limit |
 | `FOG_API_RATE_LIMIT_ANON_PER_MINUTE` | `300` | 1.7.1 | Requests each minute for one IP address on a route with no sign-in. `0` turns the limit off |
 | `FOG_API_AUTH_FAIL_LIMIT` | `20` | 1.7.1 | Failed sign-ins in one window before FOG answers 429. `0` turns the limit off |
 | `FOG_API_AUTH_FAIL_WINDOW` | `300` | 1.7.1 | The seconds in that window |

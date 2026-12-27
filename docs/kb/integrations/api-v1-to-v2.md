@@ -345,7 +345,7 @@ multicast sessions and history. See
 | Create | 201 on `/api/v1`, 200 on unversioned | 201 with the object and `Location`. A boot PIN and an agent token have no `Location` |
 | Delete | 200 | 204. An image generation answers 202 |
 | `ETag`, `If-Match` | On a single `GET`, `PUT`, `PATCH` and `DELETE` | The same. The tag also covers the lists of ids |
-| `Idempotency-Key` | On `POST` routes. See [[kb/integrations/api-write-safety\|API Write Safety]] | On every `POST` that changes state, except the four that [[kb/integrations/api-v2#A secret is shown once\|answer a secret]] |
+| `Idempotency-Key` | On `POST` routes. See [[kb/integrations/api-write-safety\|API Write Safety]] | On every `POST`, also the four that [[kb/integrations/api-v2#A secret is shown once\|answer a secret]] |
 
 To replace an object, read it, change it, and send it back.
 
