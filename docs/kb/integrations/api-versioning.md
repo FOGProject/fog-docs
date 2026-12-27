@@ -81,6 +81,8 @@ The answer has more keys than this one:
 | `stable` | The version changes only by additions |
 | `preview` | The version can still change |
 
+FOG can add other values later. Treat a value that you do not know as "not stable".
+
 In your client, look for the version that you wrote it for. If the version is
 not in the list, tell the user that the server is too old. This example is for a
 client of version 2:
