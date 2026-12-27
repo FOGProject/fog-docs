@@ -272,6 +272,13 @@ only the hosts in your sites.
 
 #### Multiple Partition Image - All Disks (Not Resizable)
 
+>[!danger] Data loss: a deploy can overwrite the wrong disk
+>FOS does not capture a disk that has no partitions, such as a whole-disk LVM
+>disk, and it does not tell you. A deploy to a computer that has such a disk can
+>then write to it. Disconnect these disks before the capture and before each
+>deploy. See
+>[[kb/how-tos/capture-linux#all-disks-a-disk-without-partitions|All Disks: a disk without partitions]].
+
 -   This is what you should pick when you want all partitions from
     multiple disks to be captured.
 
