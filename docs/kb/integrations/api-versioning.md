@@ -27,7 +27,7 @@ tags:
 |---|---|
 | 1.7.1 | `/api/v1`, problem documents and the `Deprecation` header for column names |
 | 1.7.2 | The version 1 data layer: typed values, UTC times and new list bodies |
-| 1.9 (Beta) | Deprecated unversioned prefix and duplicate paths, and the version 2 preview |
+| 1.9 (Beta) | Deprecated unversioned prefix and duplicate paths, the version 2 preview and the list of API versions |
 
 The FOG REST API has a version in its path. This page explains what the
 version gives you, what stays fixed, and how FOG tells you that something
@@ -52,6 +52,54 @@ get a new number.
 > [!warning]
 > `/fog/api/v1/agent/v1/...` answers 404. The fog-agent channel has its own
 > version (`/agent/v1/`) and does not nest under the REST version.
+
+## Which versions a server has
+
+> [!note] FOG 1.9 and later
+
+`system/status` and `system/info` list the API versions of the server. You do
+not need to sign in. Both routes send the list, unversioned and under
+`/api/v1`.
+
+```bash
+curl -s https://fog.example.com/fog/api/v1/system/status
+```
+
+The answer has more keys than this one:
+
+```json
+{
+  "apiVersions": [
+    {"version": "v1", "stability": "stable"},
+    {"version": "v2", "stability": "preview"}
+  ]
+}
+```
+
+| `stability` | Meaning |
+|---|---|
+| `stable` | The version changes only by additions |
+| `preview` | The version can still change |
+
+In your client, look for the version that you wrote it for. If the version is
+not in the list, tell the user that the server is too old. This example is for a
+client of version 2:
+
+```bash
+curl -s https://fog.example.com/fog/api/v1/system/status \
+  | jq -e '.apiVersions[]? | select(.version == "v2")' >/dev/null \
+  || echo "This FOG server is too old: it has no API version 2"
+```
+
+An older server does not send `apiVersions`. A server from FOG 1.7.1 has
+version 1 but no list. So a client of version 1 must not treat a missing list as
+a missing version 1.
+
+### There is no `/api/latest`
+
+FOG has no `/api/latest` path. A script on such a path would get a different
+contract on the day a new version comes out, with no change in the script. Put
+the version in the path.
 
 ## The unversioned routes are frozen
 
