@@ -373,7 +373,7 @@ FOS asks before it stores anything:
    Passphrase for the encrypted partition /dev/sda3 (Enter: raw copy, 60 seconds):
 ```
 
-<!-- TODO-SCREENSHOT: the passphrase prompt at the capture -->
+![[luks-capture-prompt.png|FOS asks for the passphrase of the encrypted partition and waits 60 seconds]]
 
 **Wait for the question, then type the passphrase and press Enter.** The screen shows nothing
 while you type. FOS ignores what you type before the question, and early keys can be readable
@@ -386,6 +386,7 @@ on the screen.
 | You type nothing for 60 seconds | FOS copies the whole partition. It does not ask for the other encrypted partitions |
 | You type a wrong passphrase | You get three tries. Then the capture stops |
 | You start to type and do not finish | The capture stops after 5 minutes without a key. It does not make a raw copy |
+| You press Ctrl-C | Nothing changes, and FOS makes the raw copy after the 60 seconds. To stop the capture, turn the computer off |
 
 **The keyboard has the US layout**, unless you set another one in
 [[1.6/management/web/config#Boot Image Key Map|FOG_KEYMAP]]. The prompt shows the
@@ -403,7 +404,7 @@ one is missing when the capture uses HTTPS:
  * The files also cross the network to the storage node without encryption (NFS).
 ```
 
-<!-- TODO-SCREENSHOT: the "NOT encrypted on the server" line and the NFS line -->
+![[luks-not-encrypted.png|FOS says that the image is not encrypted on the server]]
 
 If the capture stops, see
 [[encrypted-linux-partition-messages|Messages About an Encrypted Linux Partition]].
@@ -421,7 +422,7 @@ disk, all the new space goes to the partitions that FOS can resize, usually only
 For a larger encrypted partition, capture from a computer that already has the size you
 want. To keep `/boot` as it is, use *Multiple Partition Image - Single Disk (Not
 Resizable)*. Every partition then keeps its size and place, and the extra space stays
-free at the end of the disk (from the code).
+free at the end of the disk.
 
 At a deploy, a person types a **new** passphrase at each computer. See
 [[kb/how-tos/deploy-an-image#an-image-of-an-encrypted-linux-partition|An image of an encrypted Linux partition]].
@@ -452,7 +453,7 @@ would not start. So the capture stops and names the key file:
 Linux opens /dev/sda3 with the key file /etc/keys/root.key, so a clone would not start. Set the key to none in /etc/crypttab, rebuild the initramfs (update-initramfs -u -k all or dracut -f --regenerate-all) and capture again, or press Enter at the passphrase for a raw copy.
 ```
 
-<!-- TODO-SCREENSHOT: the stop for a key file in crypttab -->
+![[luks-key-file-stop.png|The capture stops because Linux opens the partition with a key file]]
 
 **The same steps with an example**, on the source computer:
 
@@ -522,7 +523,7 @@ the task log say why:
  * The encrypted partition /dev/sda3 is copied whole, so each clone has the encryption key and the passphrase of this computer. Reason: nobody typed its passphrase.
 ```
 
-<!-- TODO-SCREENSHOT: the raw copy line with its reason -->
+![[luks-raw-copy.png|Nobody typed the passphrase, so FOS copies the whole partition]]
 
 The image works, but note these points:
 
@@ -563,9 +564,11 @@ cut during this step can lose data on an old LUKS1 partition.
 - **In virtual machines, with nobody at the keyboard:** the capture made a raw copy, and
   its clone started with the old passphrase. The deploy stopped and left the disk as it
   was.
-- **In virtual machines, by hand with the same steps:** a Fedora clone of a computer with
-  a TPM asked for the new passphrase. A Debian clone with a key file did not start, so FOS
-  stops there.
+- **In virtual machines, the stops:** three wrong passphrases, a stuck key, a key file, a
+  hibernated Linux, a Linux that lost its power, a disk that is too small, and multicast.
+  Each one left the disk as it was.
+- **In virtual machines, also:** a TPM, LUKS1, two encrypted partitions, an MBR disk, HTTPS,
+  and a computer with 2 GB of memory.
 - **Only with automated tests:** the other reasons for a raw copy and the other stops.
 - **Not tested:** real computers, and the commands for `clevis` and recovery keys.
 

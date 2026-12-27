@@ -196,7 +196,7 @@ a raw copy of the encrypted partition deploys as before, without a question.
 
 The second line is missing when the deploy uses [[kb/reference/https-deploy|HTTPS]].
 
-<!-- TODO-SCREENSHOT: the new passphrase prompt at the deploy -->
+![[luks-deploy-prompt.png|FOS asks for a new passphrase twice, then tests the encryption]]
 
 1. Wait for the question. Then type a **new** passphrase, and press Enter. The screen shows
    nothing while you type.

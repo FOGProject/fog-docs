@@ -58,7 +58,7 @@ passphrase opened this partition, FOS did not ask for it. The end is then
 | `Nobody finished typing the passphrase for /dev/sda3, for example 5 minutes without a key, so the capture stops. Check that no key of the keyboard is stuck, then capture again. For a raw copy, press Enter at the passphrase, or type nothing.` | Somebody pressed a key and did not finish, or a key is stuck | Check the keyboard. Capture again, and type the passphrase, or do not touch the keyboard |
 | `FOS could not open the encrypted partition /dev/sda3. This is not a wrong passphrase (cryptsetup exit code 4). Restart the computer, then capture again. If it fails again, press Enter at the passphrase for a raw copy.` | `cryptsetup`, the program that opens the partition, failed. The `Info:` line has the reason. The number can be another one | Do what the message says |
 
-<!-- TODO-SCREENSHOT: three wrong passphrases -->
+![[luks-three-wrong-stop.png|The capture stops after three wrong passphrases]]
 
 ### Linux on the computer
 
@@ -98,7 +98,7 @@ The capture goes on. The screen and the task log show this line:
  * The encrypted partition /dev/sda3 is copied whole, so each clone has the encryption key and the passphrase of this computer. Reason: nobody typed its passphrase.
 ```
 
-<!-- TODO-SCREENSHOT: the raw copy line with its reason -->
+![[luks-raw-copy.png|Nobody typed the passphrase, so FOS copies the whole partition]]
 
 The image works, but it is large, and the new disk must have room for the full
 partition. See
