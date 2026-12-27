@@ -337,6 +337,10 @@ No data is lost here. With *Single Disk - Resizable*, FOS makes the LVM volume
 larger on a larger disk. It makes an ext4 file system larger too. It does not do
 this for XFS and btrfs (from the code). `df -h /` then still shows the old size.
 
+XFS on a normal partition, without LVM, also keeps its old size after a
+*Single Disk - Resizable* deploy to a larger disk. The partition grows, but the
+file system in it does not. This was tested. The same command fixes it.
+
 Run one of these on the clone, for the file system that `/` uses:
 
 ```bash
