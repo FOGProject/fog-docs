@@ -183,7 +183,7 @@ the target's size relative to the source:
   which is distributed among the non-swap logical volumes **proportionally
   to their original sizes**. Swap LVs stay their original size. Every UUID
   is preserved here too. An ext file system then grows to fill its volume.
-  XFS and btrfs do not, so grow them on the clone. See
+  XFS and btrfs grow too, from FOS 20261227-182651. See
   [[kb/how-tos/capture-linux#xfs-or-btrfs-inside-lvm-on-a-larger-disk|XFS or btrfs inside LVM on a larger disk]].
 - **Smaller** — the volume group is rebuilt with the standard LVM tools at
   each volume's recorded minimum size plus a proportional share of whatever

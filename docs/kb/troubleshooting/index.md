@@ -175,6 +175,7 @@ or github issues to report the problem and get help.
 - [[encrypted-linux-partition-messages|Messages About an Encrypted Linux Partition (LUKS)]] — FOS Latest
 - [[capture-fast-startup-windows-cache|Capture of a Windows That Used Fast Startup]] — also `Metadata kept in Windows cache`
 - [[capture-ntfs-journal-unreadable|Capture Stops — FOS Cannot Read the NTFS Journal]] — FOS Latest, also without Fast Startup
+- [[lvm-debug-task-loses-volumes|A Debug Capture Stores Only One LVM Volume]] — fixed in FOS 20261227-182651
 - [[deploy-disk-too-small|Deploy Stops — The Disk Is Too Small for the Image]] — FOS Latest
 - [[vista-does-not-start-after-capture|A Windows Vista PC Does Not Start After a Capture]] — fixed in FOS Latest
 - [[wim-capture-bitlocker|WIM Capture Finds a BitLocker Signature]] — FOG 1.9 and later
