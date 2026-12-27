@@ -14,8 +14,8 @@ tags:
 
 # Deploy Stops — The Disk Is Too Small for the Image
 
->[!info] This page describes FOS Latest from TODO-RELEASE
->A FOS older than TODO-RELEASE does not have this check. A deploy to a disk that
+>[!info] This page describes FOS Latest from 20261227-160151
+>A FOS older than 20261227-160151 does not have this check. A deploy to a disk that
 >is too small erased the disk first and failed after that.
 
 It applies to the image types **Single Disk - Resizable** and **Multiple Partition

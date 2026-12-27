@@ -325,8 +325,8 @@ file system, and back it up in another way, for example with
 
 ### Encrypted disks (LUKS)
 
->[!info] This section describes FOS Latest from TODO-RELEASE
->A FOS older than TODO-RELEASE never asks for the passphrase and always
+>[!info] This section describes FOS Latest from 20261227-160151
+>A FOS older than 20261227-160151 never asks for the passphrase and always
 >[copies the whole partition](#when-fos-copies-the-whole-partition).
 
 **Be at the computer when the capture starts, and type the passphrase of the

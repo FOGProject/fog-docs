@@ -21,8 +21,8 @@ With Fast Startup on, a normal **Shut down** does not close Windows fully. It si
 the user out, and saves the rest of Windows to the file `hiberfil.sys` for the next
 start.
 
->[!info] This page describes FOS Latest from TODO-RELEASE
->A FOS older than TODO-RELEASE always stops at such a PC. See
+>[!info] This page describes FOS Latest from 20261227-160151
+>A FOS older than 20261227-160151 always stops at such a PC. See
 >[an older FOS](#an-older-fos).
 
 ## What a resizable capture does

@@ -139,8 +139,8 @@ Two more cases worth knowing:
 
 ## LVM inside LUKS
 
-> [!info] This section describes FOS Latest from TODO-RELEASE
-> A FOS older than TODO-RELEASE always captures the whole encrypted partition raw.
+> [!info] This section describes FOS Latest from 20261227-160151
+> A FOS older than 20261227-160151 always captures the whole encrypted partition raw.
 
 **Type the passphrase at the computer when the capture starts.** FOS then stores each
 logical volume, as it does without encryption. If nobody types within 60 seconds, FOS

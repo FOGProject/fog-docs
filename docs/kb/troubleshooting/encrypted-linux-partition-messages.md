@@ -20,8 +20,8 @@ tags:
 
 # Messages About an Encrypted Linux Partition
 
->[!info] This page describes FOS Latest from TODO-RELEASE
->A FOS older than TODO-RELEASE does not have these messages. It copies an encrypted
+>[!info] This page describes FOS Latest from 20261227-160151
+>A FOS older than 20261227-160151 does not have these messages. It copies an encrypted
 >partition whole, without a question.
 
 **Search this page for the words on your screen.** In the messages, `/dev/sda3` is an

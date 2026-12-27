@@ -161,8 +161,8 @@ if all goes well, Windows should start.
 
 ## An image of an encrypted Linux partition
 
->[!info] This section describes FOS Latest from TODO-RELEASE
->A FOS older than TODO-RELEASE cannot deploy such an image. It stops with an error
+>[!info] This section describes FOS Latest from 20261227-160151
+>A FOS older than 20261227-160151 cannot deploy such an image. It stops with an error
 >after it erased the disk.
 
 This is about an image for which somebody typed the passphrase at the capture. See
