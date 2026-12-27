@@ -141,10 +141,12 @@ From FOG 1.9, these `POST` routes read it too: join, import, create with file,
 snapin file upload, plugin install, image restore and verify, image engine
 change, retry and cancel, lease import,
 webhook test and redeliver, enrollment decision, seat removal, saved filters,
-user preferences and the settings cache routes. A route that answers a secret
-never reads it. A plugin route does not read it. In
-[[kb/integrations/api-v2#A secret is shown once|version 2]], such a route refuses the key
-with 422.
+user preferences and the settings cache routes. A plugin route does not read it.
+On version 1, a route that answers a secret ignores it.
+
+In version 2, every `POST` reads it. FOG stores
+[[kb/integrations/api-v2#A secret is shown once|an answer that holds a secret]]
+encrypted, and only the same caller gets it again.
 
 ```
 $ curl -si -X POST -H "Authorization: Bearer $TOKEN" \
@@ -189,7 +191,7 @@ and `Retry-After`, the number of seconds to wait.
 
 | Limit | Counts | Default | Code |
 |---|---|---|---|
-| Per caller | Each request of a signed-in API token, or of a user who signs in with basic auth or the fog-api-token and fog-user-token headers. | 1200 each minute | [[kb/integrations/api-problems\|`rate_limit.exceeded`]] |
+| Per caller | Each request of one signed-in user, with any credential: a personal API token, basic auth, or the fog-api-token and fog-user-token headers. An OAuth client has a count of its own, for all its tokens. Before FOG 1.9, each Bearer token has its own count. | 1200 each minute | [[kb/integrations/api-problems\|`rate_limit.exceeded`]] |
 | Per IP, no sign-in | Each request to a route that needs no sign-in, such as `system/status`. | 300 each minute | [[kb/integrations/api-problems\|`rate_limit.exceeded`]] |
 | Failed sign-ins per IP and credential | Each request that presents a credential and gets a 401: a bad token, a bad password. The count is for one IP address and one presented credential or user name, and a password counts for the user name. A request with no credential at all also gets a 401, but it is not counted. An `Authorization: Bearer` header with no token after it counts as no credential. | 20 each 300 seconds | [[kb/integrations/api-problems\|`rate_limit.auth_failures`]] |
 
@@ -255,7 +257,7 @@ Under FOG Configuration → FOG Settings → API System:
 | Setting | Default | Meaning |
 |---|---|---|
 | `FOG_API_RATE_LIMIT_ENABLED` | on | The switch for all three limits. |
-| `FOG_API_RATE_LIMIT_PER_MINUTE` | 1200 | Requests each minute for one token or user. 0 turns this limit off. |
+| `FOG_API_RATE_LIMIT_PER_MINUTE` | 1200 | Requests each minute for one user or OAuth client. 0 turns this limit off. Before FOG 1.9, each Bearer token has its own limit. |
 | `FOG_API_RATE_LIMIT_ANON_PER_MINUTE` | 300 | Requests each minute for one IP on a route that needs no sign-in. 0 turns this limit off. |
 | `FOG_API_AUTH_FAIL_LIMIT` | 20 | Failed sign-ins from one IP with one credential or user name in a window. `FOG_API_AUTH_FAIL_LIMIT=0` disables the failed sign-in limit; the window is at least 1 second. |
 | `FOG_API_AUTH_FAIL_WINDOW` | 300 | Seconds in the failed sign-in window. The window is at least 1 second. A 0 here does not disable the limit: use `FOG_API_AUTH_FAIL_LIMIT=0`. |

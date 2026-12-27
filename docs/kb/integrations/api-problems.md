@@ -109,10 +109,9 @@ the notes say.
 | <a id="request.if_match_refused"></a>`request.if_match_refused` | 422 | This operation takes no If-Match | New in FOG 1.9, on `/api/v2` only, for the delete of a boot PIN or an agent token. No route gives their `ETag`. Nothing is deleted. Send the request without the header. |
 | <a id="request.too_large"></a>`request.too_large` | 413 | The request is too large | The body is larger than the server accepts. |
 | <a id="idempotency.key_invalid"></a>`idempotency.key_invalid` | 400 | The Idempotency-Key is not valid | The key is empty, is longer than 255 characters, or has a character that is not printable ASCII. |
-| <a id="idempotency.key_refused"></a>`idempotency.key_refused` | 422 | This operation takes no Idempotency-Key | New in FOG 1.9, on `/api/v2` only. The answer of the route holds a secret. Send the request without the header. |
 | <a id="idempotency.key_reused"></a>`idempotency.key_reused` | 422 | The Idempotency-Key was used for another request | The key was already used with a different method, path or body. On version 2, a token with another scope list gives this answer too. |
 | <a id="idempotency.in_progress"></a>`idempotency.in_progress` | 409 | The first request with this key is still running | Wait for `Retry-After` seconds and send the same request again. |
-| <a id="rate_limit.exceeded"></a>`rate_limit.exceeded` | 429 | Too many requests | The token, the user or the IP address sent more requests than its limit in the current minute. `Retry-After` gives the seconds to wait. |
+| <a id="rate_limit.exceeded"></a>`rate_limit.exceeded` | 429 | Too many requests | The user, the OAuth client or the IP address sent more requests than its limit in the current minute. Before FOG 1.9, each Bearer token has its own limit. `Retry-After` gives the seconds to wait. |
 | <a id="rate_limit.auth_failures"></a>`rate_limit.auth_failures` | 429 | Too many failed sign-ins | The IP address sent too many requests with the same credential or user name, and it failed each time. The server does not test the credential of a request it refuses for this reason. `Retry-After` gives the seconds to wait. |
 | <a id="auth.unauthenticated"></a>`auth.unauthenticated` | 401 | Authentication required | The request has no credential, or the credential is not complete. |
 | <a id="auth.token_invalid"></a>`auth.token_invalid` | 401 | The token is not valid | The token is unknown or malformed. |
@@ -137,6 +136,8 @@ the notes say.
 | <a id="server.busy"></a>`server.busy` | 503 | The server is busy | Another request holds the lock of this object for more than 5 seconds. `Retry-After` is 1. Send the request again. |
 | <a id="imagetransfer.not_verified"></a>`imagetransfer.not_verified` | 409 | No server holds a verified copy of this image | New in FOG 1.7.2. A pull between servers needs a verified image. |
 | <a id="imagetransfer.no_serving_node"></a>`imagetransfer.no_serving_node` | 409 | No server that holds this image can serve it over HTTPS | New in FOG 1.7.2. |
+| <a id="imagetransfer.engine_unsupported"></a>`imagetransfer.engine_unsupported` | 409 | The pulling server did not name the imaging engine of this image | New in FOG 1.9. The image is a [[management/web/wim-imaging\|WIM image]], and the request for the transfer did not say that the pulling server knows WIM. Update the pulling server to FOG 1.9. |
+| <a id="snapintransfer.no_serving_node"></a>`snapintransfer.no_serving_node` | 409 | No server can serve this snapin over HTTPS | New in FOG 1.9. A [[management/web/remote-fog-servers\|remote FOG server]] asked for a snapin, and no storage node that has it can send it over HTTPS. |
 | <a id="webhook.key_unavailable"></a>`webhook.key_unavailable` | 503 | The webhook signing key is not available | A webhook create or secret rotation needs the signing key file, and it is missing or bad. Run the installer. From 1.7.2. See [[kb/integrations/webhooks\|Webhooks]]. |
 
 ### Not found for a class

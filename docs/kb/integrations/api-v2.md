@@ -222,16 +222,26 @@ is listed.
 
 ### A secret is shown once
 
-`secret`, `pin` and `token` are in one answer, and no later answer has them.
-The answer has `Cache-Control: no-store`. These four `POST` routes refuse an
-`Idempotency-Key` with 422 `idempotency.key_refused`, so FOG never stores a
-secret for a replay.
+`secret`, `pin` and `token` are in the answer of these four `POST` routes, and
+in no other answer. The answer has `Cache-Control: no-store`.
+
+Send an [[kb/integrations/api-write-safety#Idempotency-Key|Idempotency-Key]] with
+these routes. FOG stores the answer encrypted for 24 hours. If the answer is
+lost, send the same request with the same key again. You get the same answer,
+with the secret in it.
+
+- Only the same caller gets the stored answer: the same user or OAuth client,
+  with a token that has the same list of scopes. Another OAuth client of the
+  user, or a token with other scopes, gets 422 `idempotency.key_reused`.
+- If the server has no key file to encrypt the answer, a request with an
+  `Idempotency-Key` gets 503 `server.unavailable` and does not run. Run the FOG
+  installer to make the key file.
 
 In the OpenAPI document, a secret property has `format: password`. This applies
 to these three, and to a secret that a request takes, such as the password of a
 user. A client can use the format to hide the value.
 
-If the answer is lost:
+If the answer is lost and the request had no `Idempotency-Key`:
 
 | Operation | What to do |
 |---|---|
