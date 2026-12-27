@@ -26,6 +26,11 @@ different machine: **BitLocker**, which asks for a recovery key at boot, and
 are working as designed, both are avoidable, and both are repairable. This
 page covers all three angles.
 
+>[!warning] A PC deployed from an image of a BitLocker disk starts encrypting itself again
+>Windows 11 does this by itself, minutes after the first start. Wait until it is
+>done before you capture that PC. See
+>[A deployed PC starts encrypting itself again](#a-deployed-pc-starts-encrypting-itself-again).
+
 >[!note] Terms used on this page
 >The **TPM** (Trusted Platform Module) is a small chip, or a firmware
 >equivalent, that holds secrets *for one machine* and never hands them out
@@ -57,11 +62,18 @@ suspend BitLocker first.
 
 ## What FOG does, and does not do
 
-- **FOS refuses to capture an encrypted partition.** It reads the partition
-  header and stops with `Found bitlocker signature in partition ... Please
-  disable BITLOCKER before capturing an image`. Suspending BitLocker is not
-  enough; the volume is still encrypted and the signature is still there.
-  Decrypt it fully.
+- **FOS refuses to capture a partition that BitLocker protects.** It never asks
+  for a recovery key. What it does with a BitLocker partition depends on the
+  FOS release:
+  <!-- TODO-RELEASE: put the FOS Latest tag or date in the first row -->
+
+  | FOS | BitLocker suspended, or no key set yet | BitLocker protection on |
+  |---|---|---|
+  | A release that includes FOGProject/fos#331 | Captured without a key. See [Capture without decrypting](#capture-without-decrypting) | Refused. Suspend or decrypt first |
+  | Older | Refused. Suspending is not enough: the volume is still encrypted. Decrypt it fully | Refused. Decrypt it fully |
+
+  An older FOS stops with `Found bitlocker signature in partition ... Please
+  disable BITLOCKER before capturing an image`.
 - **FOG never touches the TPM.** Nothing in a deploy task reads, clears or
   provisions it. The FOS kernel is built without the TPM driver, so a
   post-download script cannot reach it either.
@@ -74,7 +86,10 @@ suspend BitLocker first.
 Do this on the reference machine, before the Sysprep step in
 [[capture-an-image|Capture an Image]].
 
-**Decrypt BitLocker fully.** From an elevated command prompt:
+**Decrypt BitLocker fully.** This works with every FOS, and a resizable image
+can then go to a smaller disk. With a newer FOS you can also
+[capture without decrypting](#capture-without-decrypting). To decrypt, run
+this from an elevated command prompt:
 
 ```
 manage-bde -off C:
@@ -91,18 +106,157 @@ local administrator signing in with a password. A PIN enrolled here is
 useless on every machine the image lands on, and it leaves behind the
 container that produces the error instead of a clean set-up prompt.
 
-**Keep Windows from re-encrypting behind your back.** Recent Windows 11
-builds turn on device encryption automatically during first sign-in on
-hardware that supports it, and store the recovery key in the Microsoft or
-Entra account that signed in. If you would rather turn BitLocker on
-deliberately after deploy, set this in the image before Sysprep:
-
-```
-reg add HKLM\SYSTEM\CurrentControlSet\Control\BitLocker /v PreventDeviceEncryption /t REG_DWORD /d 1 /f
-```
+**Keep Windows from re-encrypting behind your back.** Windows 11 turns on
+device encryption by itself after setup, on hardware that supports it. It
+stores the recovery key in the Microsoft or Entra account that signs in. To
+turn BitLocker on yourself after deploy instead, set
+[PreventDeviceEncryption](#stop-the-automatic-encryption) in the image before
+Sysprep.
 
 Then Sysprep and capture as usual. An image prepared this way deploys with
 nothing to repair.
+
+### Stop the automatic encryption
+
+Do one of these on the reference PC, before Sysprep:
+
+- **Registry value.** Windows reads it before it starts the automatic
+  encryption. It is part of the image, so it also works on the deployed PCs.
+  From an elevated command prompt:
+
+  ```
+  reg add HKLM\SYSTEM\CurrentControlSet\Control\BitLocker /v PreventDeviceEncryption /t REG_DWORD /d 1 /f
+  ```
+
+  Microsoft documents it under
+  [Disable device encryption](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/#disable-device-encryption).
+- **Settings.** Turn off **Settings → Privacy & security → Device encryption**.
+  Microsoft says that Windows then no longer turns device encryption on by
+  itself. For an image, use the registry value: Microsoft does not say if the
+  switch also counts for a PC deployed from the image.
+
+The registry value does not decrypt a disk that is already encrypted. For
+that, use `manage-bde -off C:`.
+
+>[!warning]
+>With the automatic encryption off, the disks of the deployed PCs are not
+>encrypted until you turn BitLocker on. See
+>[Turning it on, on the new machine](#turning-it-on-on-the-new-machine).
+>Microsoft recommends to keep device encryption on, and does not recommend the
+>registry value on
+>[devices with the Recall feature](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-bitlocker#disable-bitlocker-automatic-device-encryption).
+
+### Capture without decrypting
+
+This needs a FOS release that includes FOGProject/fos#331.
+<!-- TODO-RELEASE: put the FOS Latest tag or date here -->
+
+FOS captures a disk that has BitLocker data when the key is on the disk,
+unprotected. FOS then needs no recovery key and asks for nothing. Two states
+count:
+
+- **BitLocker is on, but no key is set yet.** Windows 11 encrypts the disk
+  after setup and leaves a **clear key** on it. The clear key goes away when
+  the recovery key is stored in a Microsoft account, in Entra ID or in Active
+  Directory. On a PC with only local accounts it stays.
+- **BitLocker is suspended.** To suspend it until you resume it yourself, run
+  this from an elevated command prompt:
+
+  ```
+  manage-bde -protectors -disable C: -RebootCount 0
+  ```
+
+  Resume it after the capture with `manage-bde -protectors -enable C:`.
+  Without `-RebootCount 0`, Windows resumes it at the next restart.
+
+Before the capture, `manage-bde -status C:` must show all three:
+
+| Line | Value |
+|---|---|
+| `Conversion Status` | `Used Space Only Encrypted` or `Fully Encrypted` |
+| `Percentage Encrypted` | `100.0%` |
+| `Protection Status` | `Protection Off` |
+
+Check every other encrypted volume of the disk too. Then shut down fully with
+`shutdown /s /t 0`. A normal shutdown with Fast Startup leaves Windows
+hibernated, and FOS refuses the disk.
+
+What to know about such a capture:
+
+- **The image is stored not encrypted.** Anyone who can read the image store
+  can read the files in it, as with any other image. A PC deployed from it
+  starts without BitLocker.
+- **FOS only reads the BitLocker partition.** It does not change it on the
+  source PC.
+- **The partition keeps its full size, also in a resizable image.** The disk of
+  the target PC must have room for it. On a larger disk the partition grows.
+  <!-- TODO-LAYER: a later FOS change makes this partition fit a smaller disk; update this item then -->
+- **It applies to the Single Disk and Multiple Partition image types.** For a
+  WIM image, BitLocker must be off. See
+  [[wim-capture-bitlocker|WIM Capture Finds a BitLocker Signature]].
+
+FOS prints this line for each such partition:
+
+```
+ * BitLocker is not active on /dev/sda3. FOS captures it without a key. The image is not encrypted.
+```
+
+A resizable capture also prints `/dev/sda3 keeps its size in this capture.`
+
+FOS still refuses a disk with BitLocker protection on. For every refusal and
+what to do, see
+[[capture-refused-bitlocker-encrypting|Capture Stops at a BitLocker Partition]].
+
+## A deployed PC starts encrypting itself again
+
+**A PC that you deploy from an image of a BitLocker disk starts to encrypt its
+disk again, by itself.** You do not have to turn anything on. In our test,
+Windows 11 started minutes after the first start. When we checked, two PCs were
+at about 74 and 83 percent.
+
+The image holds no BitLocker, so the new disk starts without it. Windows then
+sees a PC that supports device encryption, and turns it on.
+
+This matters when you capture that PC. The typical case is: deploy an image,
+make a quick change, capture again.
+
+<!-- TODO-VM: the next sentence depends on the VM test of deploy, quick change, capture again. Put its result in. -->
+
+FOS refuses the capture until Windows is done:
+
+```
+Windows is still encrypting or decrypting it. Wait until Windows is done, then capture again.
+```
+
+**Before you capture a deployed PC:**
+
+1. Start Windows and open a command prompt as administrator.
+2. Run this command:
+
+   ```
+   manage-bde -status C:
+   ```
+
+3. Wait until `Conversion Status` shows `Used Space Only Encrypted` or
+   `Fully Encrypted`, and `Percentage Encrypted` shows `100.0%`.
+   `Encryption in Progress` means that Windows is not done. Keep a laptop on
+   its power supply: Windows can pause the encryption on battery or while
+   somebody uses the PC.
+4. Look at `Protection Status`. If it shows `Protection On`,
+   [suspend BitLocker](#capture-without-decrypting) first.
+5. Shut down fully:
+
+   ```
+   shutdown /s /t 0
+   ```
+
+6. Capture the PC.
+
+An older FOS refuses every encrypted disk, also when the encryption is done.
+Decrypt it with `manage-bde -off C:` first.
+
+To avoid the wait, stop Windows from doing this in the image. See
+[Stop the automatic encryption](#stop-the-automatic-encryption).
 
 ## After deploy: BitLocker
 
@@ -265,7 +419,8 @@ BitLocker and Hello as above.
 
 | You see | Cause | Do |
 |---|---|---|
-| FOS: `Found bitlocker signature in partition` at capture | Volume still encrypted, even if suspended | `manage-bde -off C:`, wait for *Fully Decrypted*, capture again |
+| FOS: `Found bitlocker signature in partition` at capture | BitLocker protection is on, or Windows still encrypts the disk. On an older FOS: any encrypted volume, also a suspended one | See [[capture-refused-bitlocker-encrypting\|Capture Stops at a BitLocker Partition]]. On an older FOS: `manage-bde -off C:`, wait for *Fully Decrypted*, capture again |
+| A deployed PC encrypts its disk by itself | Windows 11 turns device encryption on | Wait until it is done before a capture, or [stop it in the image](#stop-the-automatic-encryption) |
 | BitLocker recovery screen after deploy | TPM protector was made by another TPM | Enter recovery key, delete and re-add the TPM protector |
 | BitLocker recovery screen after a firmware or Secure Boot change | PCRs changed | Enter recovery key, re-add the protector; next time suspend first |
 | *Your PIN is no longer available* | Hello key is in another TPM | Set up the PIN again when prompted |

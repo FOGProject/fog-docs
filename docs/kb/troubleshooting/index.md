@@ -167,6 +167,9 @@ or github issues to report the problem and get help.
 - [[remote-hardware-old-on-one-server|Hardware of a Host Is Old on One Server]] — FOG 1.9 and later
 - [[wim-node-needs-ip-address|WIM Imaging Needs an IP Address for the Storage Node]] — FOG 1.9 and later
 - [[wim-no-usable-storage-node|WIM Imaging Found No Usable Storage Node]] — FOG 1.9 and later
+- [[capture-refused-bitlocker-encrypting|Capture Stops — Windows Is Still Encrypting or Decrypting It, and Other BitLocker Messages]] — FOS Latest
+- [[capture-fast-startup-windows-cache|Resizable Capture Stops — Metadata Kept in Windows Cache (Fast Startup)]]
+- [[vista-does-not-start-after-capture|A Windows Vista PC Does Not Start After a Capture]] — fixed in FOS Latest
 - [[wim-capture-bitlocker|WIM Capture Finds a BitLocker Signature]] — FOG 1.9 and later
 - [[wim-capture-hibernated|WIM Capture Finds Windows Hibernated or Shut Down With Fast Startup]] — FOG 1.9 and later
 - [[wim-deploy-disk-too-small|WIM Deploy Finds the Disk Too Small for the Image]] — FOG 1.9 and later
