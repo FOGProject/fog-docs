@@ -786,6 +786,50 @@ A FOS version with conservative cleanup and without the newer option runs
 conservative cleanup for either enabled choice. Versions without UEFI cleanup
 deploy as before.
 
+## Disks and Partitions
+
+The **Information** tab of an image starts with the **Disks and Partitions**
+card. It shows what the image holds, as the last capture reported it. The data
+comes from the captured computer itself, and the card says so under the table:
+`The computer reported this at the capture.`
+
+The table has a heading row for each disk, such as **Disk 1** with its size in
+parentheses. Under it is one row for each partition of that disk, in the order
+of the partition numbers. A disk without any shows **No partitions**.
+
+| Column | What it shows |
+|---|---|
+| **Partition** | The partition number. |
+| **Size** | The size of the partition. |
+| **File System** | The file system on the partition. |
+| **Encryption** | **BitLocker**, **LUKS**, **None** or **Unknown**. |
+| **Capture** | How the partition was copied. See the list below. |
+| **Can Be Resized** | **Yes** or **No**. |
+| **Stored Data Encrypted** | Whether the stored data is encrypted: **Yes** or **No**. |
+
+The **Capture** column shows one of four capture methods:
+
+- **Used blocks**
+- **Raw copy**
+- **Used blocks and raw copy**
+- **UUID only**
+
+When FOS sends a reason, the card shows it in muted text under the capture
+method. Under **Raw copy**, the reason tells you why the partition was copied
+raw.
+
+A value that the report does not have shows **Not known**. When the image has
+no report at all, the card shows this line in place of the table:
+
+`Not known — FOG records this at the next capture, with a FOS version that sends it.`
+
+It stays until you capture the image again with a FOS version that sends the
+report. A report from an earlier capture does not count after a newer one. If
+the newer capture sent no report, the card shows the same line.
+
+A WIM image has no **Disks and Partitions** card. An edition image of a WIM
+file has no card either.
+
 ## Adding Existing Image objects
 
 -   To restore an image to the FOG database:
