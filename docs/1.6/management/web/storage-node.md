@@ -473,6 +473,12 @@ The node needs these services:
   path. On a Synology, turn on SFTP in **File Services**. The user needs no
   other SSH access.
 
+A NAS recycle bin keeps what FOG deletes. On a Synology with the Recycle Bin
+on for the images share, a deleted image goes to `#recycle` in the share, and
+no disk space comes back. Turn the Recycle Bin off for that share: **Control
+Panel → Shared Folder → Edit → Enable Recycle Bin**. Or empty it on a schedule:
+**Task Scheduler → Create → Scheduled Task → Recycle Bin**.
+
 Some work still needs FOG software on the group's master node, so it does not
 run for a group whose master is an external node:
 
