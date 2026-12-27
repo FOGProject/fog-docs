@@ -53,7 +53,8 @@ source PC.
 
 1. Wait until the screen says `Computer will reboot in 1 minute`.
 2. Read the error, and correct its cause. Often the image folder is full, or FOS
-   cannot write to it.
+   cannot write to it. See
+   [[capture-could-not-save-partition-table|Could Not Save the Partition Table or the Boot Loader]].
 3. Start the capture again.
 
 ## If the PC lost power, or the drive is still small

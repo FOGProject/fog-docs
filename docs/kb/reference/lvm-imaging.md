@@ -26,6 +26,11 @@ FOG images these installs **per logical volume**. This is part of the FOS
 imaging engine, so it applies to any FOG server version running a FOS build
 that includes it.
 
+> [!info] This page describes FOS Latest from TODO-RELEASE
+> With a FOS older than TODO-RELEASE, a capture of a volume group with a snapshot
+> stops, and FOS does not check for a hibernated Linux or for open work after a
+> power cut.
+
 > [!note]
 > **Older FOS behavior.** FOS builds without per-LV support capture the whole
 > PV partition byte-for-byte with `partclone.imager`, which has no used-block
@@ -57,6 +62,17 @@ content, so it works regardless of the partition's type ID), it:
 
 Image size and capture time become proportional to the **data in the logical
 volumes**, not the size of the PV partition.
+
+Before these steps, FOS looks into the volume group for two things:
+
+- **A hibernated Linux.** The capture stops. FOS also looks when it copies the
+  group raw.
+- **A file system that was not shut down cleanly.** FOS finishes the open work in
+  the volume first, or the capture stops. It does not do this in a group that it
+  copies raw.
+
+See [[kb/how-tos/capture-linux#shut-linux-down-cleanly|Shut Linux down cleanly]]
+for the messages and what to do.
 
 ## What deploy does
 
@@ -94,15 +110,11 @@ Layouts that fall back:
 
 - **Multi-PV volume groups** — a VG spanning two or more disks/partitions.
 - **Thin pools, RAID/mirror LVs, cache LVs** — any non-linear LV in the VG.
+- **A volume group with a snapshot**, also a normal (not thin) one. This was read
+  in the FOS code and not tested on a real computer. For a small image, remove
+  the snapshot before the capture. See
+  [[kb/how-tos/capture-linux#lvm-snapshots|LVM snapshots]].
 - **A PV with no volume group** on it.
-
-> [!warning]
-> **A volume group with a normal (not thin) snapshot does not fall back.** The
-> capture stops with `Could not activate volume group`, because the kernel of
-> FOS has no support for LVM snapshots. This was read in the FOS code and not
-> tested. Remove the snapshot before the capture, or use
-> [`skiplvm=1`](#reverting-to-the-old-behavior-skiplvm1). See
-> [[kb/how-tos/capture-linux#lvm-snapshots|LVM snapshots]].
 
 A raw-captured PV deploys the same way it did before: byte-for-byte, only
 onto a partition of identical size (in practice this means the
@@ -117,11 +129,12 @@ Two more cases worth knowing:
   partition, and captures all of it raw. See
   [[kb/how-tos/capture-linux#encrypted-disks-luks|Encrypted disks (LUKS)]].
 - **Whole-disk PVs** (a PV created directly on `/dev/sdb` with no partition
-  table) are not detected and not captured. This is unchanged from before.
+  table) are not captured.
 
-> [!danger] Whole-disk PVs and the All Disks image type
-> FOS skips a whole-disk PV without a message. With *Multiple Partition Image -
-> All Disks*, a deploy can then overwrite the wrong disk. Read
+> [!warning] Whole-disk PVs and the All Disks image type
+> A capture with *Multiple Partition Image - All Disks* says on the screen and in
+> the task log that this disk is not in the image. A deploy to a computer with such
+> a disk can stop, because it has more disks than the image. Read
 > [[kb/how-tos/capture-linux#all-disks-a-disk-without-partitions|All Disks: a disk without partitions]]
 > first.
 

@@ -26,6 +26,10 @@ different machine: **BitLocker**, which asks for a recovery key at boot, and
 are working as designed, both are avoidable, and both are repairable. This
 page covers all three angles.
 
+>[!info] This page describes FOS Latest from TODO-RELEASE
+>A FOS older than TODO-RELEASE refuses every partition with BitLocker data, also a
+>suspended one, so decrypt it fully with `manage-bde -off C:` before a capture.
+
 >[!warning] A PC deployed from an image of a BitLocker disk starts encrypting itself again
 >Windows 11 does this by itself, minutes after the first start. Wait until it is
 >done before you capture that PC. See
@@ -63,17 +67,12 @@ suspend BitLocker first.
 ## What FOG does, and does not do
 
 - **FOS refuses to capture a partition that BitLocker protects.** It never asks
-  for a recovery key. What it does with a BitLocker partition depends on the
-  FOS release:
-  <!-- TODO-RELEASE: put the FOS Latest tag or date in the first row -->
+  for a recovery key. What it does depends on the state of BitLocker:
 
-  | FOS | BitLocker suspended, or no key set yet | BitLocker protection on |
-  |---|---|---|
-  | A release that includes FOGProject/fos#331 | Captured without a key. See [Capture without decrypting](#capture-without-decrypting) | Refused. Suspend or decrypt first |
-  | Older | Refused. Suspending is not enough: the volume is still encrypted. Decrypt it fully | Refused. Decrypt it fully |
+  | BitLocker suspended, or no key set yet | BitLocker protection on |
+  |---|---|
+  | Captured without a key. See [Capture without decrypting](#capture-without-decrypting) | Refused. Suspend or decrypt first |
 
-  An older FOS stops with `Found bitlocker signature in partition ... Please
-  disable BITLOCKER before capturing an image`.
 - **FOG never touches the TPM.** Nothing in a deploy task reads, clears or
   provisions it. The FOS kernel is built without the TPM driver, so a
   post-download script cannot reach it either.
@@ -86,8 +85,7 @@ suspend BitLocker first.
 Do this on the reference machine, before the Sysprep step in
 [[capture-an-image|Capture an Image]].
 
-**Decrypt BitLocker fully.** This works with every FOS, and a resizable image
-can then go to a smaller disk. With a newer FOS you can also
+**Decrypt BitLocker fully.** This is the simple way. You can also
 [capture without decrypting](#capture-without-decrypting). To decrypt, run
 this from an elevated command prompt:
 
@@ -107,7 +105,8 @@ useless on every machine the image lands on, and it leaves behind the
 container that produces the error instead of a clean set-up prompt.
 
 **Keep Windows from re-encrypting behind your back.** Windows 11 turns on
-device encryption by itself after setup, on hardware that supports it. It
+device encryption by itself after setup, on hardware that supports it. It also
+encrypts a new data partition on an internal disk by itself. It
 stores the recovery key in the Microsoft or Entra account that signs in. To
 turn BitLocker on yourself after deploy instead, set
 [PreventDeviceEncryption](#stop-the-automatic-encryption) in the image before
@@ -148,9 +147,6 @@ that, use `manage-bde -off C:`.
 
 ### Capture without decrypting
 
-This needs a FOS release that includes FOGProject/fos#331.
-<!-- TODO-RELEASE: put the FOS Latest tag or date here -->
-
 FOS captures a disk that has BitLocker data when the key is on the disk,
 unprotected. FOS then needs no recovery key and asks for nothing. Two states
 count:
@@ -177,7 +173,9 @@ Before the capture, `manage-bde -status C:` must show all three:
 | `Percentage Encrypted` | `100.0%` |
 | `Protection Status` | `Protection Off` |
 
-Check every other encrypted volume of the disk too. Then shut down fully with
+Check every other volume of the disk too, also a new data partition: Windows can
+encrypt it by itself. `manage-bde -status` without a drive letter lists all
+volumes. Then shut down fully with
 `shutdown /s /t 0`. A normal shutdown with Fast Startup leaves Windows
 hibernated, and FOS refuses the disk.
 
@@ -188,9 +186,10 @@ What to know about such a capture:
   starts without BitLocker.
 - **FOS only reads the BitLocker partition.** It does not change it on the
   source PC.
-- **The partition keeps its full size, also in a resizable image.** The disk of
-  the target PC must have room for it. On a larger disk the partition grows.
-  <!-- TODO-LAYER: a later FOS change makes this partition fit a smaller disk; update this item then -->
+- **A resizable image fits a smaller disk.** FOS makes the partition smaller in
+  memory, and not on the disk of the source PC. When that is not possible, the
+  partition keeps its full size. See
+  [When the partition keeps its full size](#when-the-partition-keeps-its-full-size).
 - **It applies to the Single Disk and Multiple Partition image types.** For a
   WIM image, BitLocker must be off. See
   [[wim-capture-bitlocker|WIM Capture Finds a BitLocker Signature]].
@@ -201,14 +200,50 @@ FOS prints this line for each such partition:
  * BitLocker is not active on /dev/sda3. FOS captures it without a key. The image is not encrypted.
 ```
 
-A resizable capture also prints `/dev/sda3 keeps its size in this capture.`
-
-![[capture-bitlocker-not-active.png|FOS capture screen: BitLocker is not active on /dev/sda3. FOS captures it without a key. The image is not encrypted. /dev/sda3 keeps its size in this capture.]]
-*Both lines in a resizable capture.*
+![[capture-bitlocker-not-active.png|FOS capture screen: BitLocker is not active on /dev/sda3. FOS captures it without a key. The image is not encrypted.]]
+*FOS found a BitLocker partition that it can read without a key.*
 
 FOS still refuses a disk with BitLocker protection on. For every refusal and
 what to do, see
 [[capture-refused-bitlocker-encrypting|Capture Stops at a BitLocker Partition]].
+
+#### When the partition keeps its full size
+
+A *Single Disk - Resizable* capture shows one of two lines for each such
+partition. With this line, the image fits a smaller disk:
+
+```
+ * /dev/sda3 is shrunk on a temporary layer in memory. The disk is not changed.
+```
+
+With this line, the disk of the target PC must have room for the full partition.
+The end of the line is the reason:
+
+```
+ * /dev/sda3 keeps its size in this capture: not enough memory for a temporary layer (2310 MiB needed, 1846 MiB free).
+```
+<!-- TODO-SCREENSHOT: the two lines above on the FOS screen -->
+
+The capture goes on in both cases, and the image is good. On a larger disk the
+partition grows.
+
+**Why memory counts:** FOS only reads the partition, so everything that the shrink
+changes goes to memory. That is the data that Windows has near the end of the
+partition, and a little more. FOS also keeps 1 GiB free for the capture.
+
+| Reason in the line | What to do for a smaller image |
+|---|---|
+| `not enough memory for a temporary layer (... MiB needed, ... MiB free)` | Use a PC with more memory, or decrypt with `manage-bde -off C:` first |
+| `Windows did not shut it down cleanly, or it has errors` | Start Windows, run `chkdsk C: /scan`, shut down with `shutdown /s /t 0`, and capture again |
+| `it cannot get smaller` | Free some space in Windows. Some volumes cannot shrink at all |
+| `this FOS kernel has no layer support` | Use the FOS kernel and init of the same release. A custom kernel needs loop devices and the snapshot target of Device Mapper |
+| `it is a fixed size partition`, `it is not part of this capture` | Nothing. This is normal |
+| `the volume check failed`, `the shrink failed`, `it could not be mounted`, `the temporary layer could not be made` | Capture again. If the line comes back, decrypt with `manage-bde -off C:` first |
+
+If the temporary layer fails while FOS already stores the partition, the capture
+stops, and the image is not valid. Capture again.
+
+The capture with a smaller partition was not tested on a real computer yet.
 
 ## A deployed PC starts encrypting itself again
 
@@ -268,9 +303,6 @@ What we saw in a test with Windows 11 on a 64 GB disk:
   number that stands still for a while is normal.
 - You can shut the PC down while Windows encrypts. Windows goes on by itself at
   the next start. FOS refuses the capture until it is done.
-
-An older FOS refuses every encrypted disk, also when the encryption is done.
-Decrypt it with `manage-bde -off C:` first.
 
 To avoid the wait, stop Windows from doing this in the image. See
 [Stop the automatic encryption](#stop-the-automatic-encryption).
@@ -436,7 +468,7 @@ BitLocker and Hello as above.
 
 | You see | Cause | Do |
 |---|---|---|
-| FOS: `Found bitlocker signature in partition` at capture | BitLocker protection is on, or Windows still encrypts the disk. On an older FOS: any encrypted volume, also a suspended one | See [[capture-refused-bitlocker-encrypting\|Capture Stops at a BitLocker Partition]]. On an older FOS: `manage-bde -off C:`, wait for *Fully Decrypted*, capture again |
+| FOS: `Found bitlocker signature in partition` at capture | BitLocker protection is on, or Windows still encrypts the disk | See [[capture-refused-bitlocker-encrypting\|Capture Stops at a BitLocker Partition]] |
 | A deployed PC encrypts its disk by itself | Windows 11 turns device encryption on | Wait until it is done before a capture, or [stop it in the image](#stop-the-automatic-encryption) |
 | BitLocker recovery screen after deploy | TPM protector was made by another TPM | Enter recovery key, delete and re-add the TPM protector |
 | BitLocker recovery screen after a firmware or Secure Boot change | PCRs changed | Enter recovery key, re-add the protector; next time suspend first |

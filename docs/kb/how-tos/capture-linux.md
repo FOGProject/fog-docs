@@ -28,20 +28,27 @@ check for it, and what to do. Read it together with
 Run the commands on the Linux computer, in a terminal. Replace `/dev/sda` with
 the name of your disk. `lsblk` lists the disks.
 
+>[!info] This page describes FOS Latest from TODO-RELEASE
+>With a FOS older than TODO-RELEASE, the new stops and warnings on this page are
+>missing, so shut Linux down cleanly before each capture, and disconnect each
+>disk that is not in an *All Disks* image before a deploy.
+
 >[!info] How we know
 >Most of this page was tested on disk image files with the tools that FOS uses.
 >A line that says **from the code** was read in the FOS code and not tested.
+>**The new stops and the All Disks rules were not tested on real computers yet.**
 
 ## Check these first
 
 | Your computer | What can happen | Section |
 |---|---|---|
-| Lost power, or was forced off | Files in the image are wrong, with no error | [Shut Linux down cleanly](#shut-linux-down-cleanly) |
-| Is hibernated | The files on the source computer can be damaged | [Never capture a hibernated Linux](#never-capture-a-hibernated-linux) |
-| Has a disk without partitions, and you use the *All Disks* image type | A deploy can overwrite the wrong disk | [All Disks image type](#all-disks-a-disk-without-partitions) |
+| Lost power, or was forced off | FOS finishes the open work, or the capture stops | [Shut Linux down cleanly](#shut-linux-down-cleanly) |
+| Is hibernated | The capture stops. FOS does not find every hibernated Linux | [Never capture a hibernated Linux](#never-capture-a-hibernated-linux) |
+| Has a disk without partitions, and you use the *All Disks* image type | That disk is not in the image, and a deploy can stop | [A disk without partitions](#all-disks-a-disk-without-partitions) |
+| Has more disks than the *All Disks* image that you deploy | The deploy can stop. In one case FOS can still choose the wrong disk | [How FOS chooses the disks](#all-disks-how-fos-chooses-the-disks) |
 | Has btrfs on two or more devices | The image cannot be restored | [btrfs](#btrfs-on-two-or-more-devices) |
 | Is encrypted with LUKS | Large image, and the same key on every clone | [LUKS](#encrypted-disks-luks) |
-| Has an LVM snapshot | The capture stops | [LVM](#lvm-snapshots) |
+| Has an LVM snapshot | Large image that does not fit a smaller disk | [LVM](#lvm-snapshots) |
 | Has logical partitions, and the new disk is smaller | Partitions are missing after the deploy | [Logical partitions](#logical-partitions-and-a-smaller-disk) |
 | Has its first partition at sector 63 or 8 | The clone does not start | [Sector 63](#first-partition-at-sector-63) |
 
@@ -49,21 +56,52 @@ the name of your disk. `lsblk` lists the disks.
 
 ### Shut Linux down cleanly
 
->[!warning] Do not capture after a power cut or a forced power-off
->**The image can hold wrong file contents, and FOG shows no error.** Start
->Linux once, let it start completely, and shut it down. Then capture.
+>[!warning] Shut Linux down before each capture
+>FOS can finish the open work after a power cut, but not in every case. **A clean
+>shutdown is still the safe way.** After a power cut, start Linux once, let it
+>start completely, and shut it down. Then capture.
 
 Linux writes some changes to a journal first, and to their final place later. A
 clean shutdown finishes this work. After a power cut, the work is still open.
 Linux finishes it at the next start.
 
-FOS does not always finish that work before it copies the disk:
+An image without that work can have old or damaged files. So FOS finishes it
+before it copies the file system. **This writes to the source disk**, as the next
+start of Linux would. FOS does not write to a file system without open work for
+this.
 
 | File system | *Single Disk - Resizable* | *Multiple Partition Image* types |
 |---|---|---|
-| ext2, ext3, ext4 | FOS checks and repairs the file system first | Copied as it is. In our test, a file on the clone had wrong contents, and the file system check found no error |
-| XFS | Copied as it is (from the code) | Copied as it is (from the code) |
-| btrfs | FOS mounts it first, which finishes the open work (from the code) | Copied as it is (from the code) |
+| ext3, ext4 | FOS checks and repairs the file system | FOS finishes the open work. It repairs nothing else |
+| XFS, btrfs | FOS mounts and unmounts the file system, which finishes the open work | The same |
+| F2FS | Copied as it is, with no message (from the code) | The same |
+
+FOS does the same for the volumes in an LVM group. It does not do it for an LVM
+group that it copies raw, or for the *Raw Image* type. These copies hold the open
+work too.
+
+FOS shows this line for each file system with open work:
+
+```text
+ * Finishing the last writes on sda2.................Done
+```
+
+**When FOS cannot finish the work, the capture stops** before it stores anything:
+
+```text
+Linux was not shut down cleanly, and FOS cannot finish the last writes on /dev/sda2. An image of it could have damaged files. Start Linux, shut it down with: systemctl poweroff, then capture again.
+```
+
+Do what the message says.
+
+**When FOS cannot read the state of an ext or btrfs file system, the capture goes
+on.** The screen and the task log show a warning:
+
+```text
+FOS cannot read the state of the extfs file system on /dev/sda2. If it was not shut down cleanly, the image can have old files.
+```
+
+Start Linux, shut it down, and capture again.
 
 XFS is the default on Red Hat Enterprise Linux, Rocky Linux and AlmaLinux.
 
@@ -91,27 +129,41 @@ sudo journalctl -b -1 | grep "Reached target" | grep -iE "power.?off|reboot"
 In both cases, Linux has now started and finished the open work. Shut it down
 cleanly, and then capture.
 
-An image that you captured after a power cut stays wrong. Capture a new one.
+An image that already has wrong files stays wrong. Capture a new one.
 
 ### Never capture a hibernated Linux
 
->[!warning] A capture can damage the files on the source computer
->FOS does not see that a Linux computer is hibernated, and it shows no message.
+>[!warning] FOS stops the capture, but it does not find every hibernated Linux
+>A capture of a hibernated Linux can damage the files on the source computer.
 >**Start Linux, and then shut it down. Do not hibernate it.**
 
 A hibernated Linux keeps its memory on the disk. That memory still describes the
-files as they were. The *Single Disk - Resizable* type changes the file system
-during the capture. At the next start, the old memory no longer matches the disk.
-The Linux kernel documentation
+files as they were. When a capture changes the file system, the old memory no
+longer matches the disk at the next start. The Linux kernel documentation
 [warns about data loss](https://docs.kernel.org/power/swsusp.html) when anything
 on the disk changes during hibernation.
 
-We tested that FOS moves file data in this case. We did not test the start after
-it.
+FOS looks for that memory in the swap areas. When it finds it, the capture stops
+before the first write to the disk:
 
-The *Multiple Partition Image* types do not resize the source. But the image
-still holds the hibernated memory of the source computer. Do not use such an
-image.
+```text
+Linux on this computer is hibernated (its memory is saved on /dev/sda3). A capture now can damage this computer, and the image would not start correctly. Start Linux, shut it down with: systemctl poweroff, then capture again.
+   If this message comes back, the swap area has an old mark that no Linux removes. Only when no Linux on this computer is hibernated: start Linux, find the swap area with: sudo blkid -t TYPE=swsuspend, then remove the mark with: sudo swapon DEVICE. It keeps the UUID and the label.
+```
+<!-- TODO-SCREENSHOT: the FOS error screen of a hibernated Linux -->
+
+Replace `DEVICE` in the last command with the name that `blkid` shows.
+
+**FOS does not see the hibernation in these cases:**
+
+- Linux hibernates to a swap **file**.
+- The swap area is encrypted.
+- The swap area is an LVM volume that has a snapshot, or that is not a plain
+  (linear) volume.
+- The image type is *Raw Image*. FOS does not look then.
+
+FOS also looks at the other disks of the computer. For an image of one disk, it
+does so only when that disk has a Linux file system or LVM.
 
 **Check** in one of these ways:
 
@@ -134,13 +186,17 @@ are not sure, start Linux and shut it down.
 
 ### All Disks: a disk without partitions
 
-This section is about the image type *Multiple Partition Image - All Disks (Not
-Resizable)*.
+This section and the next one are about the image type *Multiple Partition Image -
+All Disks (Not Resizable)*.
 
->[!danger] Data loss: a deploy can overwrite the wrong disk
->FOS skips a disk that has no partitions, and it does not tell you. The disk
->numbers in the image then no longer match the computer. **The deploy can erase
->or overwrite a disk that is not in the image.**
+**FOS does not capture a disk that has no partitions.** The capture goes on. The
+screen and the task log name the disk:
+
+```text
+ * /dev/sdb (931.5G, ST1000DM010-2EP102) has no partitions, so it is not in the image.
+```
+
+When no disk of the computer has partitions, the capture stops.
 
 Disks without partitions are:
 
@@ -153,22 +209,12 @@ Disks without partitions are:
 **Example.** A server has three disks of the same size. `sda` holds Linux, `sdb`
 is a whole-disk LVM disk with your data, and `sdc` holds more partitions.
 
-- The capture saves `sda` as disk 1 and `sdc` as disk 2. It says nothing about
-  `sdb`.
-- The deploy cannot tell the disks apart by size. It uses their order. So disk 2
-  goes to `sdb`, your data disk.
-- FOS writes the partition table of disk 2 over the start of `sdb`. It then
-  erases the partition table of `sdc`, finds no disk 3 in the image, and stops
-  with an error.
-
-At a deploy, FOS compares the size of each disk with the sizes in the image. It
-uses the order of the disks when a size does not match **exactly one** disk. This
-happens when disks have the same size. It also happens when the new computer has
-disks of other sizes. FOS then shows this line and continues:
-
-```text
-WARNING: Could not uniquely match disk for expected size 107374182400 (found 3 exact matches). Falling back to enumeration order.
-```
+- The capture saves `sda` as disk 1 and `sdc` as disk 2. It says that `sdb` is not
+  in the image.
+- At a deploy to this server, FOS finds three disks for an image of two. The sizes
+  do not help. FOS stops before it erases anything.
+- You name `sda` and `sdc` in **Host Primary Disk**, and deploy again. FOS leaves
+  `sdb` alone.
 
 **Check** for such disks:
 
@@ -181,13 +227,71 @@ not captured.
 
 **What to do:**
 
-- Disconnect these disks before the capture **and** before each deploy to a
-  computer that has such a disk. Shut the computer down first.
+- Before a deploy to a computer that has such a disk,
+  [name the disks of the image](#all-disks-how-fos-chooses-the-disks) in
+  **Host Primary Disk**. Or shut the computer down and disconnect the data disk.
 - Or use *Single Disk - Resizable* or *Multiple Partition Image - Single Disk*.
   These types write to one disk only. When the computer has more than one disk,
   set **Host Primary Disk** on the **General** tab of the host, so that FOS uses
   the correct one.
 - Back up the data disks in another way. FOG does not save them.
+
+### All Disks: how FOS chooses the disks
+
+At a deploy, FOS decides which disk gets which disk of the image. It does this
+before it erases anything, in this order:
+
+- **Host Primary Disk.** The disks that you name are disk 1, disk 2 and so on of
+  the image.
+- **The exact size.** FOS uses the sizes when they give each disk of the image that
+  is left a disk.
+- **The order of the disks.** FOS uses it only when the computer has no more
+  internal disks than the image.
+
+**When the computer has more internal disks than the image, and the sizes do not
+decide, FOS stops.** For the messages and what to do, see
+[[all-disks-which-disk|FOS Cannot Tell Which Disk Is for Which Disk of the Image]].
+
+>[!danger] One risk stays: a data disk of the same size
+>The computer has more disks than the image. A data disk has exactly the size of a
+>disk of the image, and the disk that you mean has another size. **FOS then
+>overwrites the data disk.** All 1 TB disks often have the same exact size. Name
+>the disks by serial number, or disconnect the data disk.
+
+**When the computer has as many internal disks as the image, or fewer, a deploy
+writes to all of them.** With fewer disks, it deploys the first disks of the image
+and shows a warning. An image with an operating system on disk 1 and data on disk 2
+then gives a computer without the data.
+
+**USB disks and other removable disks:**
+
+- **At a deploy, FOS does not write to a USB disk by itself** when the computer has
+  another disk. To deploy to it, name it in **Host Primary Disk**.
+- FOS can also stop when a USB disk has the exact size of a disk of the image. That
+  USB disk can be the one that the image is of.
+- **At a capture, a USB disk with partitions is in the image too.** Remove USB
+  sticks before you capture.
+
+**Name the disks by serial number.** A name such as `/dev/sda` can change between
+two starts. A serial number does not.
+
+1. Start Linux on the computer, and list the serial numbers:
+
+    ```bash
+    lsblk -d -o NAME,SIZE,MODEL,SERIAL,TRAN
+    ```
+
+2. Open the host in FOG. On the **General** tab, set **Host Primary Disk** to the
+   serial numbers, in the order of the image, with commas between them:
+
+    ```text
+    S3Z8NB0K123456,ZN1A2B3C
+    ```
+
+3. Click **Update**, and deploy.
+
+Each computer has its own serial numbers, so set the field for each host. The field
+also counts at a capture: the disks that you name are the first disks of the image.
 
 ### btrfs on two or more devices
 
@@ -252,11 +356,13 @@ cut during this step can lose data on an old LUKS1 partition.
 
 ### LVM snapshots
 
-FOS cannot open an LVM snapshot. The kernel of FOS has no support for it. The
-capture stops when FOS starts the volume group (from the code):
+When a volume group has a snapshot, FOS copies the whole LVM partition, sector by
+sector (from the code). The capture works, but the image is large, and the
+partition does not shrink. FOS shows:
 
 ```text
-Could not activate volume group vg0
+ * LVM layout is not supported for per-LV capture: volume group vg0 contains non-linear volumes (thin/RAID/cache/snapshot)
+ * Falling back to raw capture of the whole physical volume
 ```
 
 **Check:**
@@ -267,8 +373,8 @@ sudo lvs -o vg_name,lv_name,lv_role
 
 A snapshot has the word `snapshot` in the last column.
 
-**What to do:** remove the snapshot before the capture. This deletes the old
-state that the snapshot kept. The volume itself stays as it is now. Use the names
+**What to do:** for a small image that fits other disks, remove the snapshot before
+the capture. This deletes the old state that the snapshot kept. The volume itself stays as it is now. Use the names
 from the list:
 
 ```bash
@@ -279,9 +385,7 @@ Give [`lvremove`](https://man7.org/linux/man-pages/man8/lvremove.8.html) the nam
 of the **snapshot**. If you give it the name of the volume, it deletes the volume
 and all its snapshots.
 
-To keep the snapshot, set the kernel argument `skiplvm=1` on the host. FOS then
-copies the whole LVM partition, sector by sector. See
-[[lvm-imaging|LVM and Imaging]].
+See [[lvm-imaging|LVM and Imaging]].
 
 ### Logical partitions and a smaller disk
 
@@ -296,6 +400,9 @@ Partition Image* types. These types need a disk of the same size or larger.
 ```text
 Inserting Extended partitions (Original)
 ```
+
+The *All Disks* type stops before it erases anything when a partition of the image
+starts behind the end of the new disk. The *Single Disk* type does not check this.
 
 **Check:**
 
@@ -446,6 +553,7 @@ On Debian and Ubuntu, also change the old name in `/etc/hosts`.
 
 ## See also
 
+- [[all-disks-which-disk|FOS Cannot Tell Which Disk Is for Which Disk of the Image]]
 - [[lvm-imaging|LVM and Imaging]]
 - [[raid-imaging|RAID and Imaging]]
 - [[sector-size-imaging|Sector Sizes and Imaging]]
