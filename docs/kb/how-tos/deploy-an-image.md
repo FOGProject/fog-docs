@@ -179,8 +179,8 @@ a raw copy of the encrypted partition deploys as before, without a question.
   shrink, also with *Single Disk - Resizable*. When you deploy only this partition, the
   partition on the computer must be at least as large as the one of the image.
 - **A larger disk does not give Linux more room.** With *Single Disk - Resizable*, the new
-  space usually goes to `/boot`. For a larger root, capture from a disk with a larger
-  encrypted partition, or grow the partition by hand after the deploy. See
+  space usually goes to `/boot`. For a larger encrypted partition, capture from a computer
+  that already has the size you want. See
   [[kb/how-tos/capture-linux#what-the-image-holds|What the image holds]].
 - **Wipe the disk first if its old data is secret.** The deploy writes only the used
   parts. Old data in the free parts can stay readable until something overwrites it.

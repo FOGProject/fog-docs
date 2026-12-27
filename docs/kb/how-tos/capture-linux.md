@@ -416,9 +416,10 @@ If the capture stops, see
 
 **The encrypted partition keeps its size.** With *Single Disk - Resizable* on a larger
 disk, all the new space goes to the partitions that FOS can resize, usually only `/boot`.
-For a larger root, capture from a disk whose encrypted partition is already as large as
-you want. Or grow the partition by hand after the deploy. `/boot` is usually in front of
-it and has the new space, so you must make `/boot` smaller first.
+For a larger encrypted partition, capture from a computer that already has the size you
+want. To keep `/boot` as it is, use *Multiple Partition Image - Single Disk (Not
+Resizable)*. Every partition then keeps its size and place, and the extra space stays
+free at the end of the disk (from the code).
 
 At a deploy, a person types a **new** passphrase at each computer. See
 [[kb/how-tos/deploy-an-image#an-image-of-an-encrypted-linux-partition|An image of an encrypted Linux partition]].
