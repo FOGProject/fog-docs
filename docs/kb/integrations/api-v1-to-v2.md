@@ -297,7 +297,7 @@ in version 1:
 
 | Field | Version 1 | Version 2 |
 |---|---|---|
-| Host `useAd`. Plugin `state`, `installed`. Snapin `reboot`. Storage node `isMaster`, `isEnabled`. Task `isForced`, `shutdown`. Scheduled task `isGroupTask`, `isActive`, `shutdown` | Text: `""` or `"0"` is off, `"1"` is on | `false` or `true` |
+| Host `useAd`. Plugin `state`, `installed`. Snapin `reboot`. Storage node `isMaster`, `isEnabled`. Task `isForced`, `shutdown`. Scheduled task `isGroupTask`, `isActive`, `shutdown`. iPXE entry `success`, `failure` | Text: `""` or `"0"` is off, `"1"` is on | `false` or `true` |
 | Image and snapin `protected`. Module `isDefault`. Task `isDebug`. Boot menu item `default` | A number: `0` is off, `1` is on | `false` or `true` |
 | Image `format` | A number from 0 to 6, or `null` | `partclone-gzip` (0 or `null`), `partimage` (1), `partclone-gzip-split` (2), `partclone-uncompressed` (3), `partclone-uncompressed-split` (4), `partclone-zstd` (5), `partclone-zstd-split` (6) |
 | Hardware model `firmwarePolicy` | `""` uses the global setting | `inherit` |
