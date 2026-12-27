@@ -27,6 +27,7 @@ const EXPLICIT_ORDER = {
   "kb/how-tos": [
     "capture-an-image",
     "deploy-an-image",
+    "capture-linux",
     "fog-client-example-tasks",
     "change-fog-server-ip-address",
     "bios-and-uefi-co-existence",

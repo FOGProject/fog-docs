@@ -24,7 +24,8 @@ tags:
 > [[kb/integrations/api-versioning|API Versioning]].
 
 Version 2 is under `https://fog.example.com/fog/api/v2`. The API version does
-not follow the FOG version.
+not follow the FOG version. To find out if a server has version 2, read
+[[kb/integrations/api-versioning#Which versions a server has|the list of versions]].
 
 Generate a client from the OpenAPI 3.1 document at `<base>/api/v2/openapi`. It
 lists every path, every field and both list limits. The document needs a token,
