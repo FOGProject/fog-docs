@@ -796,7 +796,13 @@ deploy as before.
 The **Information** tab of an image starts with the **Disks and Partitions**
 card. It shows what the image holds, as the last capture reported it. The data
 comes from the captured computer itself, and the card says so under the table:
-`The computer reported this at the capture.`
+`The computer reported this at the capture.` It needs FOS 20261227-171200 or later.
+
+![[image-partitions-windows-bitlocker.png|Disks and Partitions card of a Windows 11 image: partition 3 is ntfs with BitLocker, copied as used blocks, can be resized, and its stored data is not encrypted]]
+*A Windows 11 with automatic BitLocker. The stored data of drive C: is not encrypted.*
+
+![[image-partitions-linux-luks.png|Disks and Partitions card of an encrypted Linux image: partition 3 is an LVM2_member with LUKS, copied as used blocks, and its stored data is not encrypted]]
+*An encrypted Linux with LVM. Someone typed the passphrase at the capture.*
 
 The table has a heading row for each disk, such as **Disk 1** with its size in
 parentheses. Under it is one row for each partition of that disk, in the order
@@ -822,6 +828,10 @@ The **Capture** column shows one of four capture methods:
 When FOS sends a reason, the card shows it in muted text under the capture
 method. Under **Raw copy**, the reason tells you why the partition was copied
 raw.
+
+A small partition without a file system shows **Unknown** and **Raw copy**. This is
+normal. Examples are the Microsoft reserved partition (16 MiB) of Windows and a BIOS
+boot partition of Linux.
 
 A value that the report does not have shows **Not known**. When the image has
 no report at all, the card shows this line in place of the table:

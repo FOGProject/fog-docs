@@ -192,6 +192,10 @@ the target's size relative to the source:
   GRUB, and initramfs references keep working; the VG and LV UUIDs
   themselves are regenerated (nothing in a standard install references
   those).
+    - On a disk with a GPT partition table, this needs FOS 20261227-171200 or later. An
+      older FOS stops. An image that you already have works too.
+    - A volume group with XFS or btrfs volumes cannot get smaller than those
+      volumes. Another partition behind the LVM partition also keeps its place.
 - **Smaller than the recorded minimum** — the deploy refuses with a message
   stating the minimum, before anything is written to the disk.
 
