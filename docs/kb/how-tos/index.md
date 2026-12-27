@@ -16,6 +16,7 @@ Start here:
 
 - [[capture-an-image|Capture an Image]]
 - [[deploy-an-image|Deploy an Image]]
+- [[capture-linux|Capture and Deploy a Linux Computer]]
 - [[fog-client-example-tasks|Example tasks with the FOG client]]
 
 More advanced/situational guides:
