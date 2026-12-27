@@ -68,6 +68,14 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   when the plugin is active, so turn it on before you upgrade.
 - A new user needs the password in both password fields. FOG refuses a user
   with an empty confirmation, with the message "Confirm the password."
+- **Client Settings** and **Modules** are one page, **Agent/Client Settings**.
+  The box **Enabled by Default** of a module now needs the permission
+  `service.edit`. In FOG 1.8, `module.edit` was enough on the Modules page. A
+  role that has only `module.edit` can still add and remove the hosts of a
+  module. Add `service.edit` to the role if it must also change the default.
+- The web interface no longer creates, renames, deletes, imports or exports
+  client modules, because FOG works only with its own. The REST API still
+  imports and exports them.
 - Only root can read `fog_update_error.log`, the full output of `updatefog.sh`.
   See [[1.6/management/web/config#Automatic updates|the update log]].
 - [[kb/troubleshooting/capture-refused-deleted-image-folder#A snapin upload is refused (FOG 1.9)|A snapin upload is refused]]

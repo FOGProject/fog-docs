@@ -57,6 +57,8 @@ arranges its buttons in the same way:
 **Rotate secret** and **Apply rules now** are amber, because they can break
 something that works now. An amber button is never in a menu.
 
+![[card-buttons-oauth-clients.png|The OAuth Clients card of a user. Delete selected in red, Rotate secret in amber and Enable selected in gray are on the left, with Disable selected in the open menu. Create Client is on the right]]
+
 | Where | Left | Right |
 |-------|------|-------|
 | **MAC Addresses** tab of a host | **Delete selected**, **Mark selected image ignore** (the other mark actions are in its menu) | **Add New MAC Address** |
@@ -70,7 +72,7 @@ something that works now. An amber button is never in a menu.
 | Boot PINs | The red revoke button, **Reveal PIN** | |
 | Webhooks | The red delete button, **View deliveries** (only without `webhook.edit`) | **Create Webhook** |
 | **Deliveries** tab of a webhook | **Redeliver selected** | |
-| Hardware model list | **Apply rules now** (amber) | |
+| Hardware model list | **Delete selected**, **Apply rules now** (amber) | |
 | **Secret** tab of a webhook | **Rotate secret** (amber) | |
 | **Rules** tab of a hardware model | **Remove selected**, **Apply rules now**, **Edit selected** | **Add rule** |
 | Hosts With No Model | **Apply rules now**, **Assign model to selected** | **Create rule from selected** |
