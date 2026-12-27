@@ -28,8 +28,8 @@ check for it, and what to do. Read it together with
 Run the commands on the Linux computer, in a terminal. Replace `/dev/sda` with
 the name of your disk. `lsblk` lists the disks.
 
->[!info] This page describes FOS Latest from TODO-RELEASE
->With a FOS older than TODO-RELEASE, the new stops and warnings on this page are
+>[!info] This page describes FOS Latest from 2026-12-27
+>With a FOS older than 2026-12-27, the new stops and warnings on this page are
 >missing, so shut Linux down cleanly before each capture, and disconnect each
 >disk that is not in an *All Disks* image before a deploy.
 

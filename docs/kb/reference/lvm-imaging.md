@@ -26,8 +26,8 @@ FOG images these installs **per logical volume**. This is part of the FOS
 imaging engine, so it applies to any FOG server version running a FOS build
 that includes it.
 
-> [!info] This page describes FOS Latest from TODO-RELEASE
-> With a FOS older than TODO-RELEASE, a capture of a volume group with a snapshot
+> [!info] This page describes FOS Latest from 2026-12-27
+> With a FOS older than 2026-12-27, a capture of a volume group with a snapshot
 > stops, and FOS does not check for a hibernated Linux or for open work after a
 > power cut.
 
@@ -110,8 +110,8 @@ Layouts that fall back:
 
 - **Multi-PV volume groups** — a VG spanning two or more disks/partitions.
 - **Thin pools, RAID/mirror LVs, cache LVs** — any non-linear LV in the VG.
-- **A volume group with a snapshot**, also a normal (not thin) one. This was read
-  in the FOS code and not tested on a real computer. For a small image, remove
+- **A volume group with a snapshot**, also a normal (not thin) one. This was
+  tested in a virtual machine. For a small image, remove
   the snapshot before the capture. See
   [[kb/how-tos/capture-linux#lvm-snapshots|LVM snapshots]].
 - **A PV with no volume group** on it.

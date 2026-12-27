@@ -18,14 +18,15 @@ tags:
 
 # FOS Cannot Tell Which Disk Is for Which Disk of the Image
 
->[!info] This page describes FOS Latest from TODO-RELEASE
->A FOS older than TODO-RELEASE does not have these messages.
+>[!info] This page describes FOS Latest from 2026-12-27
+>A FOS older than 2026-12-27 does not have these messages.
 
 This page is about the image type *Multiple Partition Image - All Disks (Not
 Resizable)*, for Windows and for Linux.
 
-The rules on this page were tested with simulated disks. They were not tested on
-real computers yet.
+The rules on this page were tested in virtual machines. They were not tested on
+real computers yet. The [release notes of FOS 2026-12-27](https://github.com/FOGProject/fos/releases/tag/20261227-070600)
+list all changes of that release.
 
 ## Symptom
 

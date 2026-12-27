@@ -15,8 +15,8 @@ tags:
 
 # Capture Stops — Could Not Save the Partition Table or the Boot Loader
 
->[!info] This page describes FOS Latest from TODO-RELEASE
->A FOS older than TODO-RELEASE does not stop here, so an image can be incomplete
+>[!info] This page describes FOS Latest from 2026-12-27
+>A FOS older than 2026-12-27 does not stop here, so an image can be incomplete
 >without an error.
 
 ## Symptom

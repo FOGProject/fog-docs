@@ -170,6 +170,7 @@ or github issues to report the problem and get help.
 - [[capture-refused-bitlocker-encrypting|Capture Stops — Windows Is Still Encrypting or Decrypting It, and Other BitLocker Messages]] — FOS Latest
 - [[capture-failed-do-not-turn-off|A Capture Failed — Do Not Turn Off the PC Yet]]
 - [[capture-could-not-save-partition-table|Capture Stops — Could Not Save the Partition Table or the Boot Loader]] — FOS Latest
+- [[deploy-wrote-nothing|Deploy Stops — This Deploy Restored No Partition]] — FOS Latest
 - [[all-disks-which-disk|FOS Cannot Tell Which Disk Is for Which Disk of the Image, and Other All Disks Messages]] — FOS Latest
 - [[capture-fast-startup-windows-cache|Resizable Capture Stops — Metadata Kept in Windows Cache (Fast Startup)]]
 - [[vista-does-not-start-after-capture|A Windows Vista PC Does Not Start After a Capture]] — fixed in FOS Latest

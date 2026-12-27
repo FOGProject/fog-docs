@@ -280,7 +280,7 @@ only the hosts in your sites.
 >See
 >[[kb/how-tos/capture-linux#all-disks-how-fos-chooses-the-disks|How FOS chooses the disks]].
 >
->With a FOS older than TODO-RELEASE, the deploy does not stop in time, so
+>With a FOS older than 2026-12-27, the deploy does not stop in time, so
 >disconnect each disk that is not in the image.
 
 -   A disk without partitions, such as a whole-disk LVM disk, is not in the image.

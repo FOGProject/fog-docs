@@ -32,8 +32,7 @@ First the error, then this line:
 ![[capture-failed-grow-back.png|FOS screen after a failed capture: Growing the file systems that this capture shrank. Do not turn off this computer. Resizing ntfs volume, Done. Clearing ntfs flag, Done. Computer will reboot in 1 minute.]]
 *FOS gives the drive its size back. When the reboot box shows, it is done.*
 
-This line is in FOS from the release that includes the fix.
-<!-- TODO-RELEASE: put the FOS Latest tag or date in the line above -->
+This line is in FOS Latest from 2026-12-27.
 
 ## Why the PC must stay on
 

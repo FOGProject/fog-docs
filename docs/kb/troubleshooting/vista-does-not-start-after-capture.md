@@ -14,8 +14,7 @@ tags:
 
 # A Windows Vista PC Does Not Start After a Capture
 
->[!info] Fixed in FOS from the Latest release that includes FOGProject/fos#333
-<!-- TODO-RELEASE: put the FOS Latest tag or date in the callout above -->
+>[!info] Fixed in FOS Latest from 2026-12-27
 
 ## Symptom
 

@@ -23,8 +23,7 @@ A capture of a **Single Disk - Resizable** image stops with
 Metadata kept in Windows cache, refused to mount.
 ```
 
-A newer FOS also says what to do:
-<!-- TODO-RELEASE: name the FOS Latest tag or date that first shows this text -->
+FOS Latest from 2026-12-27 also says what to do:
 
 ```
 Windows was shut down with Fast Startup, is hibernated, or did not shut down cleanly.

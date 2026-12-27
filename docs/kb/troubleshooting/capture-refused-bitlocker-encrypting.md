@@ -17,10 +17,9 @@ tags:
 
 # Capture Stops — Windows Is Still Encrypting or Decrypting It
 
->[!info] Applies to FOS from the Latest release that includes FOGProject/fos#331
+>[!info] This page describes FOS Latest from 2026-12-27
 >An older FOS shows one message for every BitLocker partition. See
 >[An older FOS](#an-older-fos).
-<!-- TODO-RELEASE: put the FOS Latest tag or date in the callout above -->
 
 ## Symptom
 

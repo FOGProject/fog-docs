@@ -26,8 +26,8 @@ different machine: **BitLocker**, which asks for a recovery key at boot, and
 are working as designed, both are avoidable, and both are repairable. This
 page covers all three angles.
 
->[!info] This page describes FOS Latest from TODO-RELEASE
->A FOS older than TODO-RELEASE refuses every partition with BitLocker data, also a
+>[!info] This page describes FOS Latest from 2026-12-27
+>A FOS older than 2026-12-27 refuses every partition with BitLocker data, also a
 >suspended one, so decrypt it fully with `manage-bde -off C:` before a capture.
 
 >[!warning] A PC deployed from an image of a BitLocker disk starts encrypting itself again
