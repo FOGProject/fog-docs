@@ -89,7 +89,7 @@ replaces the object. See [Write changes](#write-changes).
 | `/snapintask` | `/snapin-tasks` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
 | `/printer` | `/printers` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
 | `/printerassociation` | `/printer-associations` | `GET` | `GET`, `PUT`, `PATCH` | create, delete |
-| `/module` | `/modules` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
+| `/module` | `/modules` | `GET` | `GET`, `PUT`, `PATCH` | create, delete |
 | `/moduleassociation` | `/module-associations` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
 | `/storagegroup` | `/storage-groups` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
 | `/storagenode` | `/storage-nodes` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
@@ -235,6 +235,9 @@ other data.
 | `/printer-associations` | `printerIds` of a host | `isDefault` |
 | `/image-associations` | `storageGroupIds` of an image | `primary` |
 | `/snapin-group-associations` | `storageGroupIds` of a snapin | `primary` |
+
+You cannot create or delete a client module either, and only its `isDefault` can
+change. The modules are a fixed list in FOG.
 
 A group grants `snapinIds`, `printerIds` and `moduleIds`. `moduleIds` of a host
 is read-only. Change `/module-associations`.
