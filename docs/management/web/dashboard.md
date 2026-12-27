@@ -231,6 +231,9 @@ On FOG 1.6 and later, the menu on the left side of every page replaces this menu
 >| **Plugin Options** | the options pages of the installed plugins |
 >| **Resources** | API Documentation, Donate, News, Forums, Documentation |
 >
+>From FOG 1.9, **Client Settings** and **Modules** are one entry,
+>[[management/web/service#Agent/Client Settings|Agent/Client Settings]].
+>
 >A heading shows only when you may open at least one entry under it. No heading collapses. Users, User Groups and Roles were under a **User Administration** entry before 1.8.
 
 ![[MenuBar.png]]

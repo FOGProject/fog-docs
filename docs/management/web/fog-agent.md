@@ -9,6 +9,7 @@ aliases:
 description: What the FOG Agent does on a managed host, how it decides when to reboot, and where in the web UI you approve, steer and observe it
 context_id: fog-agent
 tags:
+    - 1_9-changes
     - 1_6-changes
     - management
     - web-management
@@ -46,6 +47,10 @@ Client**, and per host on the host's **Service Settings → Client Settings**
 tab, with group grants resolved the way [[group-shared-state|Group Shared State]]
 describes. Turning a module off for a host turns that capability off; the
 agent stays idle on it and logs one line saying so.
+
+>[!info] Applies to FOG 1.9 and later
+>The settings and the hosts of each module are on one page,
+>[[management/web/service#Agent/Client Settings|Agent/Client Settings]].
 
 | Capability | Module | What the agent does |
 |---|---|---|
