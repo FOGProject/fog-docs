@@ -33,6 +33,8 @@ Below that, the **Client Modules** list is on the left. Use **Search modules**
 to find a module by its name. Select a module to see its name, its description,
 its settings and its hosts on the right.
 
+![[agent-client-settings.png|The page Agent/Client Settings. The modules with their numbers are on the left. The settings and the hosts of User Tracker are on the right]]
+
 The old addresses still open this page: `?node=service`, `?node=module` and
 `?node=module&sub=edit&id=<n>`. The last one opens the page with that module
 selected.
