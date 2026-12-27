@@ -70,6 +70,8 @@ something that works now. An amber button is never in a menu.
 | Boot PINs | The red revoke button, **Reveal PIN** | |
 | Webhooks | The red delete button, **View deliveries** (only without `webhook.edit`) | **Create Webhook** |
 | **Deliveries** tab of a webhook | **Redeliver selected** | |
+| Hardware model list | **Apply rules now** (amber) | |
+| **Secret** tab of a webhook | **Rotate secret** (amber) | |
 | **Rules** tab of a hardware model | **Remove selected**, **Apply rules now**, **Edit selected** | **Add rule** |
 | Hosts With No Model | **Apply rules now**, **Assign model to selected** | **Create rule from selected** |
 | Agent Enrollment Tokens | The red revoke button | **Create token** |

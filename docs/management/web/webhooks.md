@@ -63,7 +63,7 @@ pass. The test message appears in the **Deliveries** tab.
 
 ### Secret
 
-Click **Rotate secret** and confirm. FOG makes a new secret and shows it once.
+Click the amber **Rotate secret**, on the left, and confirm. FOG makes a new secret and shows it once.
 The old secret keeps working for 24 hours, so the receiver can switch over.
 
 ### Deliveries
