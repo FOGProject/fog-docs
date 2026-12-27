@@ -524,6 +524,8 @@ The buttons are below the table of the host's **MAC Addresses** tab:
     **Unmark selected image ignore**.
 -   On the right, **Add New MAC Address**.
 
+![[card-buttons-host-mac.png|The MAC Addresses tab of a host, with the menu of Mark selected image ignore open]]
+
 #### Describing a MAC address
 
 Each MAC address on a host has an optional description, such as
