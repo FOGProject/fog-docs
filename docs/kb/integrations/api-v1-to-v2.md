@@ -3,7 +3,7 @@ title: Move from API Version 1 to Version 2
 aliases:
     - Move from API Version 1 to Version 2
     - API Migration Guide
-description: What changes between version 1 and the version 2 preview of the FOG REST API - sign-in, paths, names, lists, writes, errors, and a worked example
+description: What changes between version 1 and version 2 of the FOG REST API - sign-in, paths, names, lists, writes, errors, and a worked example
 context_id: api-v1-to-v2
 tags:
     - 1_9-changes
@@ -17,18 +17,14 @@ tags:
 > [!note]
 > This page applies to FOG 1.9 (Beta) and later.
 
-> [!warning] Preview
-> Version 2 can change without notice until it is frozen. See
-> [[kb/integrations/api-v2|API Version 2]].
-
 "Version 1" on this page means `/api/v1` and the unversioned routes.
 
 ## Who should move, and when
 
 | Your integration | What to do |
 |---|---|
-| It must not break | Stay on version 1. It stays supported, and no end date is decided |
-| It is new, and you can follow changes | Try version 2 and report problems |
+| It works on version 1 | You can leave it there. Version 1 stays supported, and no end date is decided |
+| It is new, and every server has FOG 1.9 or later | Use version 2. It is [[kb/integrations/api-versioning#Frozen v2 change policy\|frozen]] |
 | It uses something in [What stays on version 1](#what-stays-on-version-1) | Keep those calls on version 1. You can use both versions in one client |
 
 ## Sign-in changes
@@ -93,7 +89,7 @@ replaces the object. See [Write changes](#write-changes).
 | `/snapintask` | `/snapin-tasks` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
 | `/printer` | `/printers` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
 | `/printerassociation` | `/printer-associations` | `GET` | `GET`, `PUT`, `PATCH` | create, delete |
-| `/module` | `/modules` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
+| `/module` | `/modules` | `GET` | `GET`, `PUT`, `PATCH` | create, delete |
 | `/moduleassociation` | `/module-associations` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
 | `/storagegroup` | `/storage-groups` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
 | `/storagenode` | `/storage-nodes` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
@@ -240,6 +236,9 @@ other data.
 | `/image-associations` | `storageGroupIds` of an image | `primary` |
 | `/snapin-group-associations` | `storageGroupIds` of a snapin | `primary` |
 
+You cannot create or delete a client module either, and only its `isDefault` can
+change. The modules are a fixed list in FOG.
+
 A group grants `snapinIds`, `printerIds` and `moduleIds`. `moduleIds` of a host
 is read-only. Change `/module-associations`.
 
@@ -301,7 +300,8 @@ in version 1:
 
 | Field | Version 1 | Version 2 |
 |---|---|---|
-| Host `useAd`. Plugin `state`, `installed`. Snapin `reboot`. Storage node `isMaster`, `isEnabled`. Task `isForced`, `shutdown`. Scheduled task `isGroupTask`, `isActive`, `shutdown` | Text: `""` or `"0"` is off, `"1"` is on | `false` or `true` |
+| Host `useAd`. Plugin `state`, `installed`. Snapin `reboot`. Storage node `isMaster`, `isEnabled`. Task `isForced`, `shutdown`. Scheduled task `isGroupTask`, `isActive`, `shutdown`. iPXE entry `success`, `failure` | Text: `""` or `"0"` is off, `"1"` is on | `false` or `true` |
+| Image and snapin `protected`. Module `isDefault`. Task `isDebug`. Boot menu item `default` | A number: `0` is off, `1` is on | `false` or `true` |
 | Image `format` | A number from 0 to 6, or `null` | `partclone-gzip` (0 or `null`), `partimage` (1), `partclone-gzip-split` (2), `partclone-uncompressed` (3), `partclone-uncompressed-split` (4), `partclone-zstd` (5), `partclone-zstd-split` (6) |
 | Hardware model `firmwarePolicy` | `""` uses the global setting | `inherit` |
 | Plugin `icon` | HTML | Icon classes, an image address or `null`. Read-only |

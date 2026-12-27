@@ -27,7 +27,7 @@ tags:
 |---|---|
 | 1.7.1 | `/api/v1`, problem documents and the `Deprecation` header for column names |
 | 1.7.2 | The version 1 data layer: typed values, UTC times and new list bodies |
-| 1.9 (Beta) | Deprecated unversioned prefix and duplicate paths, the version 2 preview and the list of API versions |
+| 1.9 (Beta) | Deprecated unversioned prefix and duplicate paths, version 2 and the list of API versions |
 
 The FOG REST API has a version in its path. This page explains what the
 version gives you, what stays fixed, and how FOG tells you that something
@@ -71,15 +71,17 @@ The answer has more keys than this one:
 {
   "apiVersions": [
     {"version": "v1", "stability": "stable"},
-    {"version": "v2", "stability": "preview"}
+    {"version": "v2", "stability": "stable"}
   ]
 }
 ```
 
 | `stability` | Meaning |
 |---|---|
-| `stable` | The version changes only by additions |
+| `stable` | The version changes by additions. The release notes name each bug fix that changes an answer |
 | `preview` | The version can still change |
+
+A server with an early FOG 1.9 Beta answers `preview` for version 2.
 
 FOG can add other values later. Treat a value that you do not know as "not stable".
 
@@ -131,7 +133,7 @@ version 1 also corrects the data layer.
 | A refusal with no specific code | 422 | 406 |
 | Everything else | Same | Same |
 
-New integrations should use `/api/v1`. From FOG 1.9 there is also a preview of
+New integrations should use `/api/v1`. From FOG 1.9 you can also use
 [[kb/integrations/api-v2|version 2]]. Generate a version 1 client from
 `<base>/api/v1/system/openapi`. That document lists the version 1 server and
 the version 1 shapes. From FOG 1.7.2, the unversioned document lists only the
@@ -179,6 +181,9 @@ number changes only with a new path prefix. The FOG release is in
 
 ## What is a breaking change
 
+This table is for version 1. Version 2 has
+[[#Frozen v2 change policy|a policy of its own]].
+
 | Additive: any 1.x release, no new version | Breaking: needs a new version |
 |---|---|
 | A new route, class or operation | Removing or renaming a route, a class or a property |
@@ -191,6 +196,56 @@ number changes only with a new path prefix. The FOG release is in
 
 Write your client so that it ignores a response key it does not know, and treats
 an unknown `code` as the generic error for its status.
+
+## Frozen v2 change policy
+
+> [!note] FOG 1.9 and later
+
+Version 2 is frozen. This is what FOG can still change in it.
+
+**At any time, with no announcement:**
+
+- a new route
+- a new optional field or query parameter in a request
+- a new field in an answer
+- a new value in an enum, and a new problem `code`
+- a new optional header
+- a looser validation rule
+- a fix that makes the server do what the OpenAPI document says
+- a 5xx answer that becomes the documented 4xx answer
+
+**A correction of the document.** Sometimes the OpenAPI document is wrong, and
+the server has always sent something else. An example is a field that the
+document calls a string, and that the server always sends as an integer. FOG
+corrects the document and names it in the release notes. The answers do not
+change. If you generated your client, generate it again.
+
+**Only when the FOG maintainer approves it.** The release notes name each one:
+
+- a bug fix that changes an answer: the type of a field, the meaning of a field,
+  or a status code. When it is possible, FOG adds a new field and deprecates the
+  old one
+- a security fix that must refuse a request that worked, or hide a value
+
+**Only in a version 3:**
+
+- a route or a field that goes away
+- a field with another name
+- a new field that a request must have
+- a stricter validation rule, other than the security fix above
+
+**Plugins.** The routes of a plugin are under `/ext/`, and a server has them only
+while the plugin is on. The plugins that FOG ships follow this same policy. The
+author of any other plugin decides about the fields of that plugin.
+
+Write your client for this:
+
+- Accept a field that you do not know.
+- Accept an enum value that you do not know. The FOG SDKs for PowerShell, Python
+  and TypeScript do.
+- Treat an unknown `code` as the generic error for its status.
+- A `PUT` names every writable field that the object had at the freeze. You can
+  leave out a field that FOG added later, and it keeps its value.
 
 ## How FOG announces a deprecation
 
@@ -273,5 +328,5 @@ the code `validation.unknown_field`.
 
 To move a client, see [[kb/integrations/api-v1-to-v2|Move from API Version 1 to Version 2]].
 
-FOG 1.9 and later also serve `/api/v2`, as a preview. Version 1 stays beside it.
+FOG 1.9 and later also serve `/api/v2`. Version 1 stays beside it.
 See [[kb/integrations/api-v2|version 2]].
