@@ -80,7 +80,7 @@ ETag: "3f1c0a9b6d2e47f8a1b5c0d9e8f7a6b5"
 
 ### Change only if nobody else did
 
-Send the tag in `If-Match` on a `PUT /{class}/{id}` or a `DELETE /{class}/{id}`.
+Send the tag in `If-Match` on a `PUT`, a `PATCH` or a `DELETE` of `/{class}/{id}`.
 The change happens only if the tag still matches.
 
 In [[kb/integrations/api-v2|version 2]] (FOG 1.9), `DELETE /boot-pins/{id}` and
@@ -121,6 +121,8 @@ Rules:
   ([fogproject#3238](https://github.com/FOGProject/fogproject/issues/3238)),
   a client that accepted gzip got 412 on every `If-Match`. Update to
   `dev-branch`, or send `Accept-Encoding: identity` on the `GET`.
+- [[kb/integrations/api-v2|Version 2]] does not accept a changed tag. It
+  answers 412. Send the `etag` field of the body, which no web server changes.
 - With no `If-Match`, the request is unconditional, as before.
 - With `If-Match`, the server holds a lock on the object while it compares and
   writes, so two requests with the same tag cannot both succeed. One gets 200
