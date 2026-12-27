@@ -1,9 +1,9 @@
 ---
-title: API Version 2 (Preview)
+title: API Version 2
 aliases:
     - API Version 2
     - API v2
-description: The /api/v2 preview of the FOG REST API - credentials, paths, lists, writes, errors, and how it differs from version 1
+description: The /api/v2 prefix of the FOG REST API - credentials, paths, lists, writes, errors, and how it differs from version 1
 context_id: api-v2
 tags:
     - 1_9-changes
@@ -12,16 +12,20 @@ tags:
     - api
 ---
 
-# API version 2 (preview)
+# API version 2
 
 > [!note]
 > This page applies to FOG 1.9 (Beta) and later.
 
-> [!warning] Preview
-> Version 2 can change without notice until it is frozen. Every answer carries
-> `FOG-API-Stability: preview`. For an integration that must not break, use
-> `/api/v1`. Version 1 stays supported, and no end date is decided. See
-> [[kb/integrations/api-versioning|API Versioning]].
+> [!tip] Version 2 is stable
+> Version 2 is frozen, and every answer carries `FOG-API-Stability: stable`. FOG
+> can still add to it, so your client must accept a field and an enum value that
+> it does not know. See
+> [[kb/integrations/api-versioning#Frozen v2 change policy|Frozen v2 change policy]].
+> Version 1 stays supported, and no end date is decided.
+>
+> An early FOG 1.9 Beta sends `preview` here. Update that server, and generate
+> your client again.
 
 Version 2 is under `https://fog.example.com/fog/api/v2`. The API version does
 not follow the FOG version. To find out if a server has version 2, read

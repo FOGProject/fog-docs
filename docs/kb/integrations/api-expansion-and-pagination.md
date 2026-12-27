@@ -31,7 +31,7 @@ tags:
 |---|---|
 | 1.6.0 and later | `start` and `length` paging, `?expand` and `pluginItems` |
 | 1.7.2 | Also `?sort`, `?fields`, filter operators and `?cursor` |
-| 1.9 (Beta) | The [[kb/integrations/api-v2\|version 2]] preview pages its lists another way |
+| 1.9 (Beta) | [[kb/integrations/api-v2\|Version 2]] pages its lists another way |
 
 This page describes version 1 and the unversioned routes.
 

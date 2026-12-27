@@ -18,8 +18,8 @@ tags:
 FOG has a REST API. A script or another program can read and change hosts,
 images, tasks and most other objects.
 
-The API has its own version. Version 1 is the supported one. Version 2 is a
-preview.
+The API has its own version. Version 1 and version 2 are both
+supported. Version 2 needs FOG 1.9 or later.
 
 ## Find your FOG version
 
@@ -39,7 +39,7 @@ curl https://fog.example.com/fog/system/info
 | 1.7.1 | Also `/api/v1`, problem documents, ETags, `Idempotency-Key` and rate limits | [[kb/integrations/api-versioning\|API Versioning]] |
 | 1.7.2 | Also token scopes and expiry, OAuth 2.0, webhooks, sorting and cursor paging. Bearer tokens on `/api/v1` need HTTPS | [[kb/integrations/webhooks\|Webhooks]] |
 | 1.8 | Every credential on `/api/v1` needs HTTPS | [[kb/integrations/api-v1#HTTPS\|HTTPS]] |
-| 1.9 (Beta) | Also the version 2 preview, metrics and more webhook events | [[kb/integrations/api-v2\|API Version 2]] |
+| 1.9 (Beta) | Also version 2, metrics and more webhook events | [[kb/integrations/api-v2\|API Version 2]] |
 
 ## Turn the API on
 
@@ -86,16 +86,17 @@ If your server uses its own certificate authority, add
 
 ## Choose version 1 or version 2
 
-Version 2 is a preview. It can change without notice until it is frozen. Use
-version 1 for an integration that must not break. Use version 2 to try it, and
-to prepare a new client.
+Use version 2 for a new integration, when every server has FOG 1.9 or later.
+Use version 1 when a server can be older. Both versions are frozen, so an
+integration that works today keeps working. You do not have to move a script
+from version 1.
 
 ## Find what you need
 
 | You want | Page |
 |---|---|
 | Sign in, tokens, HTTPS, settings, headers and examples for version 1 | [[kb/integrations/api-v1\|API Version 1]] |
-| The version 2 preview | [[kb/integrations/api-v2\|API Version 2]] |
+| Sign in, paths, lists, writes and errors for version 2 | [[kb/integrations/api-v2\|API Version 2]] |
 | To move a script from version 1 to version 2 | [[kb/integrations/api-v1-to-v2\|Move from API Version 1 to Version 2]] |
 | What is fixed, what changes and how FOG announces it | [[kb/integrations/api-versioning\|API Versioning]] |
 | An error body or an error code | [[kb/integrations/api-problems\|API Errors]] |

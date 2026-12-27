@@ -35,7 +35,7 @@ examples on this page use the unversioned spelling.
 | 1.7.1 | `/api/v1`, problem documents, request ids, ETags, `Idempotency-Key` and rate limits |
 | 1.7.2 | Token scopes and expiry, OAuth 2.0, `PATCH`, webhooks, sorting and cursor paging, and HTTPS for Bearer tokens on `/api/v1` |
 | 1.8 | HTTPS for every credential and session on `/api/v1` |
-| 1.9 (Beta) | Tokens stored as hashes, a `Deprecation` header on unversioned routes, HTTP Basic and the token pair, trace ids, metrics and the version 2 preview |
+| 1.9 (Beta) | Tokens stored as hashes, a `Deprecation` header on unversioned routes, HTTP Basic and the token pair, trace ids, metrics and version 2 |
 
 FOG 1.5 has its own page: [[1.5/kb/integrations/api|API (1.5)]].
 
@@ -979,7 +979,7 @@ own headers, and they are not listed here.
 | `FOG-Request-Id` | 1.7.1 | The id of this request. Search the server log for it |
 | `FOG-Trace-Id` | 1.9 (Beta) | Your trace id, sent back |
 | `X-Request-Id` | 1.9 (Beta) | Sent back when your trace id came in `X-Request-Id` |
-| `FOG-API-Stability` | 1.9 (Beta) | `preview` on every [[kb/integrations/api-v2\|version 2]] answer |
+| `FOG-API-Stability` | 1.9 (Beta) | `stable` on every [[kb/integrations/api-v2\|version 2]] answer |
 | `ETag` | 1.7.1 | The version of the object |
 | `Idempotent-Replayed` | 1.7.1 | `true` when the answer is a stored one |
 | `Retry-After` | 1.7.1 | The seconds to wait before you send the request again |
