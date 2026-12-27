@@ -41,8 +41,16 @@ have done the following:
 -   Install the FOG client on it: after deployment, the FOG client takes
     care of additional tasks, like changing the host name, install
     additional applications, install printers, etc..
--   Decrypt BitLocker fully and do not enroll a Windows Hello PIN; FOS
-    refuses an encrypted partition and a PIN cannot survive imaging. See
+-   Decrypt BitLocker fully, or suspend it with a newer FOS. FOS refuses a
+    partition that BitLocker protects. See
+    [[kb/how-tos/tpm-bitlocker-windows-hello#Before you capture|BitLocker: before you capture]]
+-   **Did FOG deploy this PC from an image? Check that Windows is not
+    encrypting the disk.** Windows 11 can start this by itself, minutes after
+    the first start, and FOS refuses the capture until it is done. Run
+    `manage-bde -status C:` as administrator, and wait while it shows
+    `Encryption in Progress`. See
+    [[kb/how-tos/tpm-bitlocker-windows-hello#A deployed PC starts encrypting itself again|A deployed PC starts encrypting itself again]]
+-   Do not enroll a Windows Hello PIN; a PIN cannot survive imaging. See
     [[tpm-bitlocker-windows-hello|TPM, BitLocker and Windows Hello after imaging]]
 -   On FOG 1.6, install the FOG Agent instead of the FOG client. Leave
     its service running through Sysprep. See
@@ -158,6 +166,12 @@ actions like resizing partitions and then Partclone will be executed:
 The contents of the harddisk will be read and via the network written as
 a compressed image file on the Fog server. Depending on the speed of
 your network and computers this may take a while.
+
+>[!danger] Do not turn off the PC during a capture, also not after an error
+>A resizable capture makes the partitions of this PC smaller and then full size
+>again. If the PC loses power at that moment, you can lose data. After an error,
+>wait for `Computer will reboot in 1 minute`. See
+>[[capture-failed-do-not-turn-off|A Capture Failed — Do Not Turn Off the PC Yet]].
 
 Partclone may be invoked a couple of times depending on the number of
 partitions that need to be imaged.

@@ -272,6 +272,20 @@ only the hosts in your sites.
 
 #### Multiple Partition Image - All Disks (Not Resizable)
 
+>[!danger] Data loss: a deploy can overwrite a data disk of the same size
+>When the computer has more disks than the image, FOS uses the exact sizes. If they
+>do not decide, the deploy stops before it erases anything. **One risk stays:** a
+>data disk with exactly the size of a disk of the image can be overwritten. Name the
+>disks by serial number in **Host Primary Disk**, or disconnect the data disk.
+>See
+>[[kb/how-tos/capture-linux#all-disks-how-fos-chooses-the-disks|How FOS chooses the disks]].
+>
+>With a FOS older than 2026-12-27, the deploy does not stop in time, so
+>disconnect each disk that is not in the image.
+
+-   A disk without partitions, such as a whole-disk LVM disk, is not in the image.
+    The capture says so on the screen and in the task log.
+
 -   This is what you should pick when you want all partitions from
     multiple disks to be captured.
 
@@ -716,6 +730,9 @@ curl -sS --fail-with-body -X POST -H "$auth" "$url/cancel-engine-change"
 A deploy can turn off Fast Startup in the deployed Windows, so a shutdown there
 is a full shutdown. The **Turn off Fast Startup** box is on the create page, the
 create dialog and the edit page, for both imaging engines. It is off by default.
+
+![[image-turn-off-fast-startup.png|The General tab of an image, with the Turn off Fast Startup checkbox between Imaging Engine and Image Manager]]
+*The box on the **General** tab of an image, not checked.*
 
 The option affects Windows images only. It changes the deployed computer, not
 the image and not the source computer.
