@@ -47,7 +47,7 @@ the name of your disk. `lsblk` lists the disks.
 | Has a disk without partitions, and you use the *All Disks* image type | That disk is not in the image, and a deploy can stop | [A disk without partitions](#all-disks-a-disk-without-partitions) |
 | Has more disks than the *All Disks* image that you deploy | The deploy can stop. In one case FOS can still choose the wrong disk | [How FOS chooses the disks](#all-disks-how-fos-chooses-the-disks) |
 | Has btrfs on two or more devices | The image cannot be restored | [btrfs](#btrfs-on-two-or-more-devices) |
-| Is encrypted with LUKS | Large image, and the same key on every clone | [LUKS](#encrypted-disks-luks) |
+| Is encrypted with LUKS | Somebody must type the passphrase at the capture. Without it, the image is large and every clone has the same key | [LUKS](#encrypted-disks-luks) |
 | Has an LVM snapshot | Large image that does not fit a smaller disk | [LVM](#lvm-snapshots) |
 | Has logical partitions, and the new disk is smaller | Partitions are missing after the deploy | [Logical partitions](#logical-partitions-and-a-smaller-disk) |
 | Has its first partition at sector 63 or 8 | The clone does not start | [Sector 63](#first-partition-at-sector-63) |
@@ -78,7 +78,8 @@ this.
 
 FOS does the same for the volumes in an LVM group. It does not do it for an LVM
 group that it copies raw, or for the *Raw Image* type. These copies hold the open
-work too.
+work too. In an [encrypted partition](#encrypted-disks-luks), FOS never finishes the
+work. The capture stops when you typed the passphrase.
 
 FOS shows this line for each file system with open work:
 
@@ -158,7 +159,7 @@ Replace `DEVICE` in the last command with the name that `blkid` shows.
 **FOS does not see the hibernation in these cases:**
 
 - Linux hibernates to a swap **file**.
-- The swap area is encrypted.
+- The swap area is encrypted, and nobody types the passphrase at the capture.
 - The swap area is an LVM volume that has a snapshot, or that is not a plain
   (linear) volume.
 - The image type is *Raw Image*. FOS does not look then.
@@ -324,8 +325,202 @@ file system, and back it up in another way, for example with
 
 ### Encrypted disks (LUKS)
 
-FOS cannot read a LUKS partition. It copies the whole partition, sector by
-sector. The image works, but note these points:
+>[!info] This section describes FOS Latest from TODO-RELEASE
+>A FOS older than TODO-RELEASE never asks for the passphrase and always
+>[copies the whole partition](#when-fos-copies-the-whole-partition).
+
+**Be at the computer when the capture starts, and type the passphrase of the
+disk.** FOS then stores only the files, and each clone gets its own encryption key.
+If nobody types within 60 seconds, FOS copies the whole partition.
+
+>[!danger] The image on the server is NOT encrypted
+>FOS stores the files without encryption. A person who can read the image folder can
+>read every file, also saved passwords and key files. Over NFS, which FOG uses by
+>default, **the files also cross the network without encryption**.
+>
+>Protect the server and the storage nodes. Use a network that you trust, or turn on
+>[[1.6/management/web/storage-node#Accept captures over HTTPS|Accept captures over HTTPS]]
+>and [[kb/reference/https-deploy|HTTPS Image Deploy]]. If the image must stay
+>encrypted, press Enter at the passphrase. FOS then copies the whole partition.
+
+**Check:** `lsblk -f` shows `crypto_LUKS` for an encrypted partition. This command
+shows the version, `1` or `2`. Use the name of your encrypted partition:
+
+```bash
+sudo cryptsetup luksDump /dev/sda3 | grep Version
+```
+
+#### Before you capture
+
+- Know the passphrase, and test it: `sudo cryptsetup open --test-passphrase /dev/sda3`.
+  No error means that it is correct.
+- If Linux starts without a question for the passphrase, it uses a TPM or a key file.
+  With [a key file](#a-key-file-in-crypttab), change that first.
+- With *Single Disk - Resizable*, the disk needs one more partition that FOS can
+  resize. A normal `/boot` partition is enough.
+- Shut Linux down with `sudo systemctl poweroff`. **FOS does not finish open work in
+  an encrypted partition**, because it never writes to it. The capture stops, and you
+  start again.
+
+#### At the capture
+
+FOS asks before it stores anything:
+
+```text
+ * Type the passphrase to store the files of /dev/sda3, not the whole partition. Keyboard layout: us
+   Passphrase for the encrypted partition /dev/sda3 (Enter: raw copy, 60 seconds):
+```
+
+<!-- TODO-SCREENSHOT: the passphrase prompt at the capture -->
+
+**Type the passphrase and press Enter.** The screen shows nothing while you type.
+
+| What you do | What happens |
+|---|---|
+| You type the correct passphrase | FOS stores the files |
+| You press only Enter | FOS copies the whole partition |
+| You type nothing for 60 seconds | FOS copies the whole partition. It does not ask for the other encrypted partitions |
+| You type a wrong passphrase | You get three tries. Then the capture stops |
+| You start to type and do not finish | The capture stops after 5 minutes without a key. It does not make a raw copy |
+
+**The keyboard has the US layout**, unless you set another one in
+[[1.6/management/web/config#Boot Image Key Map|FOG_KEYMAP]]. The prompt shows the
+layout. On a German keyboard with the US layout, for example, `y` and `z` are
+swapped.
+
+With more than one encrypted partition, FOS tries the passphrase that you typed on
+the next partition too. It asks again only when that does not open it.
+
+After the correct passphrase, FOS shows these lines. The second one is missing when
+the capture uses HTTPS:
+
+```text
+ * FOS stores the files of the encrypted partition /dev/sda3. The image is NOT encrypted on the server.
+ * The files also cross the network to the storage node without encryption (NFS).
+```
+
+<!-- TODO-SCREENSHOT: the "NOT encrypted on the server" line and the NFS line -->
+
+If the capture stops, see
+[[encrypted-linux-partition-messages|Messages About an Encrypted Linux Partition]].
+
+#### What the image holds
+
+- The used parts of each file system in the encrypted partition, without encryption.
+- For swap, only its UUID.
+- Not the encryption key and not the passphrase of the source computer.
+- Not the other ways to open the disk: a TPM, a FIDO2 key, a recovery key or a second
+  passphrase. [Set them up again on each clone](#tpm-and-recovery-keys-on-a-clone).
+
+At a deploy, a person types a **new** passphrase at each computer. See
+[[kb/how-tos/deploy-an-image#an-image-of-an-encrypted-linux-partition|An image of an encrypted Linux partition]].
+
+#### Which setups work
+
+| Setup | What FOS does |
+|---|---|
+| LUKS2 with ext4, XFS, btrfs on one device, or swap | Stores the files |
+| LUKS2 with LVM on one partition and plain (linear) volumes, the usual "encrypted LVM" of an installer | Stores the files of each volume |
+| LUKS1 | Copies the whole partition, without a question |
+| GRUB opens the encrypted partition, because `/boot` is in it | Copies the whole partition |
+| btrfs on two or more devices, LVM on two or more partitions, LVM snapshots, thin or RAID volumes | Copies the whole partition |
+| F2FS, NTFS or FAT inside | Copies the whole partition |
+| Image type *Raw Image* | Copies the whole disk, without a question |
+| Linux opens the partition with a [key file](#a-key-file-in-crypttab) | The capture stops |
+| Linux is hibernated, or was not shut down cleanly | The capture stops |
+
+For the full list of reasons, see
+[[kb/troubleshooting/encrypted-linux-partition-messages#fos-copies-the-whole-partition|FOS copies the whole partition]].
+
+#### A key file in crypttab
+
+A clone has a new encryption key, so the old key file does not open it. The clone
+would not start. So the capture stops and names the key file:
+
+```text
+Linux opens /dev/sda3 with the key file /etc/keys/root.key. A clone has a new key and would not start. Set the key to none in /etc/crypttab, rebuild the initramfs (update-initramfs -u -k all or dracut -f --regenerate-all), then capture again. Or press Enter at the passphrase for a raw copy.
+```
+
+<!-- TODO-SCREENSHOT: the stop for a key file in crypttab -->
+
+**What to do**, on the source computer:
+
+1. Make sure that a passphrase opens the partition. If you have only the key file,
+   add a passphrase:
+
+    ```bash
+    sudo cryptsetup luksAddKey --key-file /etc/keys/root.key /dev/sda3
+    ```
+
+2. Open `/etc/crypttab`. The third field is the key file. Change it to `none`:
+
+    ```text
+    sda3_crypt UUID=1b2c3d4e-0000-4000-8000-123456789abc /etc/keys/root.key luks
+    sda3_crypt UUID=1b2c3d4e-0000-4000-8000-123456789abc none luks
+    ```
+
+    The first line is before the change, the second line is after it.
+
+3. Rebuild the initramfs. On Debian and Ubuntu:
+
+    ```bash
+    sudo update-initramfs -u -k all
+    ```
+
+    On Fedora, Red Hat, Rocky Linux and AlmaLinux:
+
+    ```bash
+    sudo dracut -f --regenerate-all
+    ```
+
+4. Restart. **Linux must now ask for the passphrase.** If it does not, do not capture.
+5. Shut down with `sudo systemctl poweroff`, and capture again.
+
+FOS reads `/etc/crypttab` only **inside** the encrypted partitions. It does not see
+these cases, and then a clone does not open the partition:
+
+- Linux is on a normal partition, only another partition (such as `/home`) is
+  encrypted, and it has a key file.
+- The key file is on the kernel command line (`rd.luks.key=`).
+- You changed `/etc/crypttab`, but you did not rebuild the initramfs.
+
+When FOS finds no line for the partition, it shows this and goes on:
+
+```text
+ * FOS found no line for /dev/sda3 in /etc/crypttab of the encrypted partitions. If Linux opens it with a key file, a clone does not start.
+```
+
+If Linux asks for the passphrase at each start, you can ignore it.
+
+#### TPM and recovery keys on a clone
+
+When the source computer has more than one way to open the disk, FOS says so at the
+capture and at the deploy. A clone then asks for the new passphrase at the start. Set
+the rest up again on each clone, with the tool that you used before:
+
+```bash
+sudo systemd-cryptenroll --tpm2-device=auto /dev/sda3
+sudo systemd-cryptenroll --recovery-key /dev/sda3
+sudo clevis luks bind -d /dev/sda3 tpm2 '{}'
+```
+
+The first and the third command both set up the TPM. Use only one of them. See the
+manual of
+[`systemd-cryptenroll`](https://www.freedesktop.org/software/systemd/man/latest/systemd-cryptenroll.html)
+and of [`clevis`](https://github.com/latchset/clevis).
+
+#### When FOS copies the whole partition
+
+FOS copies the partition sector by sector, as an older FOS always does. The screen and
+the task log say why:
+
+```text
+ * The encrypted partition /dev/sda3 is copied whole, so each clone has the encryption key and the passphrase of this computer. Reason: nobody typed its passphrase.
+```
+
+<!-- TODO-SCREENSHOT: the raw copy line with its reason -->
+
+The image works, but note these points:
 
 - **The image is large.** FOS cannot skip free space, and encrypted data does not
   compress well. Expect an image near the size of the partition.
@@ -334,13 +529,13 @@ sector. The image works, but note these points:
 - **Every clone has the same encryption key and the same passphrase.** A person
   who knows the passphrase of one clone can open all of them. A new passphrase
   does not change the encryption key.
+- **The image stays encrypted on the server.**
 
-**Check:** `lsblk -f` shows `crypto_LUKS` for an encrypted partition.
+**What to do:** capture again, and type the passphrase. When FOS cannot store the files
+of your setup, capture Linux without encryption, and encrypt each computer when you
+set it up.
 
-**What to do:** the simple way is to capture Linux without encryption. Encrypt
-each computer when you set it up.
-
-If you deploy an encrypted image, change both on each clone. **Make a backup
+If you deploy such an image, change both on each clone. **Make a backup
 first.** Use the name of the encrypted partition:
 
 ```bash
@@ -354,6 +549,18 @@ changes the passphrase.
 makes a new encryption key and writes all data again. Run them in this order, as
 the manual says. Read the manual page of `reencrypt` before you use it. A power
 cut during this step can lose data on an old LUKS1 partition.
+
+#### What was tested
+
+- **In virtual machines, with FOG tasks:** Debian 13 with encrypted LVM, captured and
+  deployed with *Single Disk - Resizable* and with both *Multiple Partition Image*
+  types, and once to a larger disk. The clones started with the new passphrase and
+  refused the old one.
+- **In virtual machines, by hand with the same steps:** Fedora 45 with encrypted btrfs,
+  also with a TPM. The clones started and asked for the new passphrase. A Debian clone
+  with a key file did not start, so FOS stops there.
+- **Only with automated tests:** the reasons for a raw copy and the stops.
+- **Not tested:** real computers, and the commands for `clevis` and recovery keys.
 
 ### LVM snapshots
 
@@ -554,6 +761,7 @@ On Debian and Ubuntu, also change the old name in `/etc/hosts`.
 
 ## See also
 
+- [[encrypted-linux-partition-messages|Messages About an Encrypted Linux Partition]]
 - [[all-disks-which-disk|FOS Cannot Tell Which Disk Is for Which Disk of the Image]]
 - [[lvm-imaging|LVM and Imaging]]
 - [[raid-imaging|RAID and Imaging]]

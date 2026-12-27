@@ -158,3 +158,63 @@ will be copied and unpacked on your machine:
 
 When the deployment has been completed, your machine will reboot now and
 if all goes well, Windows should start.
+
+## An image of an encrypted Linux partition
+
+>[!info] This section describes FOS Latest from TODO-RELEASE
+>A FOS older than TODO-RELEASE cannot deploy such an image. It stops with an error
+>after it erased the disk.
+
+This is about an image for which somebody typed the passphrase at the capture. See
+[[kb/how-tos/capture-linux#encrypted-disks-luks|Encrypted disks (LUKS)]]. An image with
+a raw copy of the encrypted partition deploys as before, without a question.
+
+**Before you start the deploy:**
+
+- **Plan a person at each computer.** Somebody must type a new passphrase there. If
+  nobody types within 5 minutes, the deploy stops, and the disk is not changed.
+- **Do not use multicast.** The deploy stops. Use normal (unicast) deploy tasks, also
+  for a group.
+- **Use a disk with enough room.** The encrypted partition keeps its size. It does not
+  shrink, also with *Single Disk - Resizable*. When you deploy only this partition, the
+  partition on the computer must be at least as large as the one of the image.
+- **Wipe the disk first if its old data is secret.** The deploy writes only the used
+  parts. Old data in the free parts can stay readable until something overwrites it.
+
+**At the computer**, FOS asks before it erases the disk:
+
+```text
+ * This image has encrypted partitions: 1. Type a new passphrase for this computer. Keyboard layout: us
+   New passphrase:
+   Type it again:
+```
+
+<!-- TODO-SCREENSHOT: the new passphrase prompt at the deploy -->
+
+1. Type a **new** passphrase, and press Enter. The screen shows nothing while you type.
+2. Type it again, and press Enter.
+3. Write it down in a safe place. **FOG does not store it. Without it, nobody can open
+   the disk.**
+
+You have three tries. One passphrase is for all encrypted partitions of the image.
+
+>[!warning] The keyboard has the US layout in FOS
+>Linux on the computer can use another layout. The same keys then give another
+>passphrase, and the disk does not open. Set
+>[[1.6/management/web/config#Boot Image Key Map|FOG_KEYMAP]] to the layout of your
+>keyboards before the deploy, or use only letters and digits that are on the same keys
+>in both layouts.
+
+**After the deploy:**
+
+- Start the computer and type the new passphrase. The old one does not work.
+- Set up a TPM, a FIDO2 key and recovery keys again. See
+  [[kb/how-tos/capture-linux#tpm-and-recovery-keys-on-a-clone|TPM and recovery keys on a clone]].
+
+Each computer gets its own encryption key, also when you type the same passphrase
+everywhere. A post-download script does not get the passphrase.
+
+If the deploy stops, see
+[[encrypted-linux-partition-messages|Messages About an Encrypted Linux Partition]].
+
+This was tested in virtual machines. It was not tested on real computers yet.
