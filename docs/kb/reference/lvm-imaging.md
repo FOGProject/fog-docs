@@ -162,8 +162,8 @@ captures the whole encrypted partition raw.
 - **Multicast does not work** for such an image.
 
 The files of the image have the same names as without encryption (`dNpM.<lvname>.img`).
-The first line of `dNpM.lvm` is `LUKSFORMAT 1`. `dNpM.img` is only a short text, so that
-an older FOS stops with an error.
+The first line of `dNpM.lvm` is `LUKSFORMAT 1`. `dNpM.img` is only a short text, so an
+older FOS cannot deploy such an image. Update FOS first.
 
 A Debian 13 with encrypted LVM was tested in virtual machines, not on real computers.
 

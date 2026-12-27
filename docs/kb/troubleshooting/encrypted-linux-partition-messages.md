@@ -212,14 +212,15 @@ was written, but FOS has not written anything at this point.
 | `The image has no file d1p3.luks.img. Capture the image again.` | A file of the image is missing on the storage node | Do what the message says |
 | `Could not close the encrypted partition /dev/sda3. Restart the computer, then deploy again.` | FOS could not release the partition. The `Info:` line has the reason | Do what the message says |
 
-**An older FOS** shows this message for such an image, also after it erased the disk (from
-the code). Update FOS, and deploy again:
+**An older FOS** shows this message for such an image, also after it erased the disk.
+Update FOS, and deploy again:
 
 ```text
 Image was captured with a newer LVM format (LUKSFORMAT 1), update FOS
 ```
 
-A FOS without LVM support fails with an error of Partclone instead.
+A FOS without LVM support shows a warning that the image failed to restore. It then ends
+the task as complete, but the encrypted partition is empty.
 
 ## Lines that do not stop the task
 
