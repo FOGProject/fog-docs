@@ -89,7 +89,7 @@ replaces the object. See [Write changes](#write-changes).
 | `/snapintask` | `/snapin-tasks` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
 | `/printer` | `/printers` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
 | `/printerassociation` | `/printer-associations` | `GET` | `GET`, `PUT`, `PATCH` | create, delete |
-| `/module` | `/modules` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
+| `/module` | `/modules` | `GET` | `GET`, `PUT`, `PATCH` | Only `isDefault` can change. The modules are a fixed list |
 | `/moduleassociation` | `/module-associations` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
 | `/storagegroup` | `/storage-groups` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
 | `/storagenode` | `/storage-nodes` | `GET`, `POST` | `GET`, `PUT`, `PATCH`, `DELETE` |  |
