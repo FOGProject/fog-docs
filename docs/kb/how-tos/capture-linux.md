@@ -660,15 +660,26 @@ partition. `2048` is safe. `63` is common on disks from the time of CentOS 5 and
 
 ### XFS or btrfs inside LVM on a larger disk
 
-No data is lost here. With *Single Disk - Resizable*, FOS makes the LVM volume
-larger on a larger disk. It makes an ext4 file system larger too. It does not do
-this for XFS and btrfs (from the code). `df -h /` then still shows the old size.
+From FOS 20261227-182651, a *Single Disk - Resizable* deploy to a larger disk also makes
+these file systems larger:
 
-XFS on a normal partition, without LVM, also keeps its old size after a
-*Single Disk - Resizable* deploy to a larger disk. The partition grows, but the
-file system in it does not. This was tested. The same command fixes it.
+- XFS on a normal partition
+- XFS and btrfs on an LVM volume
 
-Run one of these on the clone, for the file system that `/` uses:
+![[fos-lvm-volumes-grow.png|The end of a deploy to a larger disk. The lines Resizing btrfs volume, Resizing extfs volume and Resizing xfs volume each end with Done]]
+
+The `conflicting device node` lines in the picture are harmless.
+
+When a file system cannot get larger, the deploy continues. FOS shows
+`FOS could not finish growing the xfs file system on` with the device and the
+command below, and the server gets the same warning. The clone works, but the
+file system keeps its old size.
+
+An older FOS makes only the partition and the volume larger. No data is lost.
+`df -h /` then still shows the old size.
+
+To make the file system larger on such a clone, run one of these on it, for the
+file system that `/` uses:
 
 ```bash
 sudo xfs_growfs /
