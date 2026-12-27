@@ -167,6 +167,12 @@ The contents of the harddisk will be read and via the network written as
 a compressed image file on the Fog server. Depending on the speed of
 your network and computers this may take a while.
 
+>[!danger] Do not turn off the PC during a capture, also not after an error
+>A resizable capture makes the partitions of this PC smaller and then full size
+>again. If the PC loses power at that moment, you can lose data. After an error,
+>wait for `Computer will reboot in 1 minute`. See
+>[[capture-failed-do-not-turn-off|A Capture Failed — Do Not Turn Off the PC Yet]].
+
 Partclone may be invoked a couple of times depending on the number of
 partitions that need to be imaged.
 
