@@ -289,7 +289,8 @@ PIN. An unattended PIN skips the image confirmation. See
 [[1.6/management/web/images#Unattended deploy|Unattended deploy]]. You can
 revoke PINs here. The page
 needs the `task.task` permission. A user with the `bootpin.reveal` permission
-can also click **Reveal** to show an active image PIN again. See
+can also select one active image PIN and click **Reveal PIN**, below the list
+on the left, to show it again. See
 [[1.6/management/web/images#Show a PIN again|Show a PIN again]]. See
 [[1.6/management/web/multicast#Join by PIN|Join by PIN]] and
 [[1.6/management/web/images#Deploy Image by PIN|Deploy Image by PIN]].
@@ -554,6 +555,9 @@ that were deleted. In FOG 1.8.0 and earlier, this page is **FOG Configuration
 → Recently Deleted**, and it is the only list of deleted items. In FOG 1.9 and
 later, the same copies also show in **Administration → Recently Deleted**.
 Both views use the same retention setting.
+
+**Restore selected** and **Delete permanently** are below the list on the left,
+because both act on the ticked rows.
 
 - **Restore selected** puts the item back with its original id, password and
   networks. FOG refuses the restore, and changes nothing, when another item

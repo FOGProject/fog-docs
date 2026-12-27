@@ -164,8 +164,9 @@ and the Pending MACs report show only the rows of hosts in your sites. A row
 that has no host, such as an agent that asks to enroll for the first time,
 shows to every user who can open the page.
 
-Approve, deny and delete act only on rows that you can see. **Approve all**
-approves the rows in your list. If one row in a request is outside your sites,
+Approve, deny and delete act only on rows that you can see. **Approve all
+matching**, on **Pending MACs**, is in the menu of **Approve selected**. It
+approves the rows in your list that match the filter, and needs no ticked row. If one row in a request is outside your sites,
 or someone else already handled it, FOG changes nothing and answers
 `An item in this request was not found. Nothing was changed.` Reload the page,
 then select the rows again.

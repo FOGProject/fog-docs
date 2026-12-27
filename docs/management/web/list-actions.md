@@ -44,6 +44,38 @@ A list shows only the actions that it has, and only the ones that you may use. I
 you may not use the first action, the next one is the button. An action that is
 alone has no menu.
 
+### Tables in cards and tabs
+
+A table in a card or a tab, and a page such as **Pending MACs** or **Firmware**,
+arranges its buttons in the same way:
+
+- On the left, the red button first, then an amber button, then the gray buttons
+  for the ticked rows.
+- On the right, only the buttons that make or fetch something new. The blue button
+  is the rightmost.
+
+**Rotate secret** and **Apply rules now** are amber, because they can break
+something that works now. An amber button is never in a menu.
+
+| Where | Left | Right |
+|-------|------|-------|
+| **MAC Addresses** tab of a host | **Delete selected**, **Mark selected image ignore** (the other mark actions are in its menu) | **Add New MAC Address** |
+| Pending MACs | **Delete selected**, **Approve selected** (**Approve all matching** is in its menu) | |
+| Pending Hosts | **Delete selected**, **Approve selected** | |
+| Pending Agents | **Deny selected**, **Approve selected** | |
+| API tokens, also on the **API** tab of a user | The red delete button, **Enable selected** (**Disable selected** is in its menu) | **Issue Token** |
+| **OAuth Clients** card of a user | **Delete selected**, **Rotate secret**, **Enable selected** (**Disable selected** is in its menu) | **Create Client** |
+| **Firmware** page | **Clear selected**, **Approve selected** (**Exclude selected** is in its menu) | **Fetch approved firmware** |
+| Deleted Menu Items | The red delete button, **Restore selected** | |
+| Boot PINs | The red revoke button, **Reveal PIN** | |
+| Webhooks | The red delete button, **View deliveries** (only without `webhook.edit`) | **Create Webhook** |
+| **Deliveries** tab of a webhook | **Redeliver selected** | |
+| Hardware model list | **Apply rules now** (amber) | |
+| **Secret** tab of a webhook | **Rotate secret** (amber) | |
+| **Rules** tab of a hardware model | **Remove selected**, **Apply rules now**, **Edit selected** | **Add rule** |
+| Hosts With No Model | **Apply rules now**, **Assign model to selected** | **Create rule from selected** |
+| Agent Enrollment Tokens | The red revoke button | **Create token** |
+
 ## Lists that follow this pattern
 
 | List | Select | Button below the list |

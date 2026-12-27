@@ -515,6 +515,15 @@ suggest multicast groups.
     information on the MAC Addresses and their manufactures, listing it
     under the Host.
 
+#### The buttons on the MAC Addresses tab
+
+The buttons are below the table of the host's **MAC Addresses** tab:
+
+-   On the left, the red **Delete selected**, then the gray **Mark selected image
+    ignore**. Its arrow opens a menu with the other mark actions, such as
+    **Unmark selected image ignore**.
+-   On the right, **Add New MAC Address**.
+
 #### Describing a MAC address
 
 Each MAC address on a host has an optional description, such as

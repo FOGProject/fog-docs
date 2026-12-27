@@ -79,14 +79,15 @@ reported hostname and identity. The reasons, and when approval is automatic,
 are explained in the install guide under
 [[installation/client/install-fog-agent#enrollment-and-approval|Enrollment and approval]].
 
-- **Approve Pending Agents** issues each selected agent a certificate. The
+- **Approve selected** issues each selected agent a certificate. The
   agent collects it on its next attempt, within five minutes.
-- **Deny Pending Agents** refuses the key. A denied agent keeps asking, hourly,
+- **Deny selected** refuses the key. A denied agent keeps asking, hourly,
   and keeps being refused until it is enrolled with a new key.
 
 **Host Management → Agent Enrollment Tokens** is where you mint the tokens
 that let an install approve itself. Give a token a name, a number of uses or
-unlimited, and an expiry, which is required. The token value is shown once,
+unlimited, and an expiry, which is required. **Create token** is below the list
+on the right. The token value is shown once,
 with a Copy button, and only its hash is stored. Revoking a token stops it
 approving anything further; enrollments it already approved are unaffected.
 

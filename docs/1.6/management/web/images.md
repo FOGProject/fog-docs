@@ -1032,7 +1032,7 @@ You need the `bootpin.reveal` permission. A role with full access (`*`) has it.
 You can give it to other roles. See [[roles|Roles & Permissions]].
 
 1. Go to **Imaging → Boot → Boot PINs**. In FOG 1.8.0 and earlier, go to **FOG Configuration → Boot PINs**.
-2. Find the image PIN. Click **Reveal** in its **PIN** column.
+2. Select the image PIN, then click **Reveal PIN** below the list on the left.
 3. Read the PIN in the window.
 
 FOG shows a PIN again only when all of these are true:

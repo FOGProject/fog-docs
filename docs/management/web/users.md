@@ -340,7 +340,10 @@ A client token gets exactly what its scopes allow. This includes agent enrollmen
 
 ### Rotate, enable, disable and delete
 
-Select a client in the card, then click the button.
+Select a client in the card, then click the button. The buttons are below the
+table. **Delete selected**, the amber **Rotate secret** and **Enable selected**
+are on the left. **Disable selected** is in the menu of **Enable selected**: click
+the arrow beside it. **Create Client** is on the right.
 
 | Button | What happens |
 |---|---|
