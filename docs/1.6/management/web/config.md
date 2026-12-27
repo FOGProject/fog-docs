@@ -555,7 +555,8 @@ that were deleted. In FOG 1.8.0 and earlier, this page is **FOG Configuration
 later, the same copies also show in **Administration → Recently Deleted**.
 Both views use the same retention setting.
 
-Both buttons are below the list on the left, because both act on the ticked rows.
+**Restore selected** and **Delete permanently** are below the list on the left,
+because both act on the ticked rows.
 
 - **Restore selected** puts the item back with its original id, password and
   networks. FOG refuses the restore, and changes nothing, when another item
