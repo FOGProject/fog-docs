@@ -172,7 +172,9 @@ or github issues to report the problem and get help.
 - [[capture-could-not-save-partition-table|Capture Stops — Could Not Save the Partition Table or the Boot Loader]] — FOS Latest
 - [[deploy-wrote-nothing|Deploy Stops — This Deploy Restored No Partition]] — FOS Latest
 - [[all-disks-which-disk|FOS Cannot Tell Which Disk Is for Which Disk of the Image, and Other All Disks Messages]] — FOS Latest
-- [[capture-fast-startup-windows-cache|Resizable Capture Stops — Metadata Kept in Windows Cache (Fast Startup)]]
+- [[encrypted-linux-partition-messages|Messages About an Encrypted Linux Partition (LUKS)]] — FOS Latest
+- [[capture-fast-startup-windows-cache|Capture of a Windows That Used Fast Startup]] — also `Metadata kept in Windows cache`
+- [[deploy-disk-too-small|Deploy Stops — The Disk Is Too Small for the Image]] — FOS Latest
 - [[vista-does-not-start-after-capture|A Windows Vista PC Does Not Start After a Capture]] — fixed in FOS Latest
 - [[wim-capture-bitlocker|WIM Capture Finds a BitLocker Signature]] — FOG 1.9 and later
 - [[wim-capture-hibernated|WIM Capture Finds Windows Hibernated or Shut Down With Fast Startup]] — FOG 1.9 and later

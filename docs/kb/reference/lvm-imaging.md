@@ -125,9 +125,8 @@ Two more cases worth knowing:
 - **LUKS inside an LV** is fine — the encrypted LV is captured raw, but only
   at the LV's size, and restores working.
 - **LVM inside LUKS** is the other way around, and it is what an installer
-  usually makes when you choose encrypted LVM. FOS sees one encrypted
-  partition, and captures all of it raw. See
-  [[kb/how-tos/capture-linux#encrypted-disks-luks|Encrypted disks (LUKS)]].
+  usually makes when you choose encrypted LVM. See
+  [LVM inside LUKS](#lvm-inside-luks).
 - **Whole-disk PVs** (a PV created directly on `/dev/sdb` with no partition
   table) are not captured.
 
@@ -138,7 +137,40 @@ Two more cases worth knowing:
 > [[kb/how-tos/capture-linux#all-disks-a-disk-without-partitions|All Disks: a disk without partitions]]
 > first.
 
+## LVM inside LUKS
+
+> [!info] This section describes FOS Latest from 20261227-160151
+> A FOS older than 20261227-160151 always captures the whole encrypted partition raw.
+
+**Type the passphrase at the computer when the capture starts.** FOS then stores each
+logical volume, as it does without encryption. If nobody types within 60 seconds, FOS
+captures the whole encrypted partition raw.
+
+- **The image is not encrypted on the server.** Read
+  [[kb/how-tos/capture-linux#encrypted-disks-luks|Encrypted disks (LUKS)]] before you
+  capture.
+- **The volume group must have a [supported layout](#supported-layouts).** If not, FOS
+  captures the encrypted partition raw, and the line on the screen gives the reason. It
+  does the same with [`skiplvm=1`](#reverting-to-the-old-behavior-skiplvm1).
+- **The encrypted partition keeps its size.** The volumes do not shrink, and on a larger
+  disk the free space goes to other partitions or stays free. The volumes grow only when
+  you deploy this one partition to a larger partition.
+- **FOS does not finish open work in the volumes** after a power cut. The capture stops.
+- **At a deploy, a person types a new passphrase at each computer.** FOS makes a new
+  encrypted partition with a new key, and restores the volume group in it. The names and
+  the UUIDs stay the same.
+- **Multicast does not work** for such an image.
+
+The files of the image have the same names as without encryption (`dNpM.<lvname>.img`).
+The first line of `dNpM.lvm` is `LUKSFORMAT 1`. `dNpM.img` is only a short text, so an
+older FOS cannot deploy such an image. Update FOS first.
+
+A Debian 13 with encrypted LVM was tested in virtual machines, not on real computers.
+
 ## Sizing: deploying to different disk sizes
+
+This section is about LVM without encryption. For an encrypted partition, see
+[LVM inside LUKS](#lvm-inside-luks).
 
 With the *Single Disk - Resizable* image type, LVM images resize to fit
 the target disk, the same way flat partitions do. What happens depends on
@@ -199,6 +231,10 @@ a multicast task.
 
 Split-file images (a non-default capture option) are not multicast-capable
 for any image type; that limitation is unchanged.
+
+An image with [LVM inside LUKS](#lvm-inside-luks) that was captured with the passphrase
+cannot use multicast. Each computer stops before it erases its disk. Cancel the session,
+and deploy with unicast tasks.
 
 ## Reverting to the old behavior: `skiplvm=1`
 

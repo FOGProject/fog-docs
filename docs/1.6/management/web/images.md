@@ -741,6 +741,11 @@ For a Partclone image with the box checked, FOG sends FOS the kernel argument
 `faststartupoff=1` with a deploy task, a multicast deploy and a deploy without a
 task. A capture sends nothing.
 
+>[!warning] Capture the image after a full shutdown
+>When the image was captured after a Fast Startup shutdown, Windows can turn Fast
+>Startup on again at its first start. FOS warns about it. See
+>[[kb/troubleshooting/capture-fast-startup-windows-cache|Capture of a Windows That Used Fast Startup]].
+
 A WIM image uses WinPE instead. See
 [[management/web/wim-imaging#Turn off Fast Startup|Turn off Fast Startup]] on
 the WIM imaging page.

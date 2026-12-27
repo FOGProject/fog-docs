@@ -177,7 +177,8 @@ Check every other volume of the disk too, also a new data partition: Windows can
 encrypt it by itself. `manage-bde -status` without a drive letter lists all
 volumes. Then shut down fully with
 `shutdown /s /t 0`. A normal shutdown with Fast Startup leaves Windows
-hibernated, and FOS refuses the disk.
+hibernated. Only a *Single Disk - Resizable* capture can use such a disk. See
+[[capture-fast-startup-windows-cache|Capture of a Windows That Used Fast Startup]].
 
 What to know about such a capture:
 
