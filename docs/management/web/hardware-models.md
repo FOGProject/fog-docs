@@ -143,7 +143,7 @@ FOG refuses a rule that is not valid. The message names the problem.
 To edit a rule:
 
 1. On the **Rules** tab, select one row.
-2. Select **Edit selected**, which is to the left of **Add rule**. The button is
+2. Select **Edit selected**, which is below the rows on the left. The button is
    on only when exactly one row is selected. FOG opens the **Edit rule** form,
    filled from the row.
 3. Change the fields. You can add and remove conditions.
@@ -401,7 +401,7 @@ some sites sees only the hosts of those sites, in the rows and in the count.
 search by it.
 
 To give a model to hosts by hand, select one or more hosts. Then select
-**Assign model to selected**, below the rows. Choose a model, or **None**, and
+**Assign model to selected**, which is below the rows on the left. Choose a model, or **None**, and
 save. FOG sets the choice on every selected host as a manual choice, so the rules
 never change it. You need the `host.edit` permission to see the button.
 
@@ -418,7 +418,8 @@ can match first. See [[#Rule order|Rule order]].
 
 **Apply rules now** runs the rules over the hosts that are set to
 **Automatic**. It is on the model list, on **Hosts With No Model** and on the
-**Rules** tab of a model. FOG asks you to confirm.
+**Rules** tab of a model. It is the amber button below the rows on the left. FOG
+asks you to confirm.
 
 The form that adds or edits a rule on the **Rules** tab also has the box
 **Apply the rules to existing hosts now**. The box is off each time the form

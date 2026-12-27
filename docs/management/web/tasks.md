@@ -423,7 +423,7 @@ This task installs firmware updates on a host. It is an advanced task of a host.
 
 The task installs the updates that fwupd offers for the devices of the host. When the setting `FOG_FIRMWARE_APPROVAL` is `off` (the default), starting the task is the approval, and the task installs every offered update except an excluded one.
 
-When the setting is `required`, the task installs only a release that an administrator approved on the **Firmware** page. The page is in the main menu. A release is one version of a device firmware, shown with its device name. To approve a release, select its row and click **Approve**. To block a release, click **Exclude**. To remove a decision, click **Clear**. An excluded release is never installed, in either mode. FOS gets the list of decisions from the server and skips a release that is not approved. The server also refuses to send the CAB file of such a release. The permission `firmware.approve` is needed to approve, exclude or clear.
+When the setting is `required`, the task installs only a release that an administrator approved on the **Firmware** page. The page is in the main menu. A release is one version of a device firmware, shown with its device name. To approve a release, select its row and click **Approve selected**, below the list on the left. To block a release, open the menu of that button and click **Exclude selected**. To remove a decision, click the red **Clear selected**. An excluded release is never installed, in either mode. FOS gets the list of decisions from the server and skips a release that is not approved. The server also refuses to send the CAB file of such a release. The permission `firmware.approve` is needed to approve, exclude or clear.
 
 A hardware model can make this rule stricter for its hosts, never looser. In FOG 1.8 and later, see [[management/web/hardware-models#Firmware policy|Firmware policy]].
 
@@ -583,7 +583,7 @@ On the FOG server that has internet access:
 
 1. Run a Firmware Update task on a host. The task puts the LVFS metadata in the cache. To install nothing, set `FOG_FIRMWARE_APPROVAL` to `required` first.
 2. On the **Firmware** page, approve the releases that you need.
-3. Click **Fetch approved firmware**. FOG downloads the CAB file of each approved release that the cache does not hold. The button needs the permission `firmware.approve`.
+3. Click **Fetch approved firmware**, below the list on the right. FOG downloads the CAB file of each approved release that the cache does not hold. The button needs the permission `firmware.approve`.
 
 On the server that will be offline:
 
