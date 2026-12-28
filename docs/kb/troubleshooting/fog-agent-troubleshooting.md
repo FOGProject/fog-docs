@@ -199,6 +199,13 @@ the server. `fog-agent service status` on Windows, `systemctl status
 fog-agent` on Linux. Then try `fog-agent run --once` from an administrator
 or root shell, which prints what the service would have logged.
 
+**The error starts with `sudo: unable to resolve host <name>`.** That line is
+only a warning, not the reason. The name of the FOG server itself is not in DNS
+or in `/etc/hosts`, so `sudo` prints it before the server signs the
+certificate. Read the text after it: that is the reason. To remove the warning,
+add the name of the server to its `/etc/hosts`. Fixed in FOG 1.8.1 on the
+Patches channel (FOGProject/fogproject#4085): the error shows only the reason.
+
 ## It was enrolled and stopped checking in
 
 **"server no longer recognizes this certificate; enrolling again".** The

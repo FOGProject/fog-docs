@@ -91,6 +91,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   See [[1.6/management/web/config#Automatic updates|the update log]].
 - [[kb/troubleshooting/capture-refused-deleted-image-folder#A snapin upload is refused (FOG 1.9)|A snapin upload is refused]]
   when it would replace a file that a snapin in Recently Deleted needs.
+- With FOS Latest, a capture stops when FOS cannot save the partition
+  information of the disk. The message is "Could not save ... to <file>".
+  Before, the capture went on and left an image with a missing or wrong file.
+  Check the free space and the permissions of the image folder on the storage
+  node, then capture again.
 
 ## Management
 
