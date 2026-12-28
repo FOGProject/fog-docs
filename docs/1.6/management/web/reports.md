@@ -237,6 +237,19 @@ that order.
 >the Fleet Report counts them separately rather than bucketing them
 >together.
 
+### Open the rows behind a number
+
+>[!info] Applies to FOG 1.9 and later
+
+Each number at the top of a report is a link. Click it to open the tab that holds its rows, with the same dates.
+
+- **A number for a part of the rows** opens only those rows. For example, **Slow computers** opens the slow hosts, **Never imaged** opens the hosts that were never imaged, and **Failed** opens the failed runs. A line above the table names the filter. Click **Show all** to remove it.
+- **CSV (All)** exports the same rows that the table shows, so the filter applies to it too.
+- **A number of 0** for a part of the rows is not a link.
+- **Storage nodes** in the Storage Report opens the list of storage nodes. It is a link only when you can view storage nodes.
+
+In the Performance Report, **Computers tested** and **Slow computers** count only the model that you choose in the form.
+
 ### Unregistered machines in the Imaging Report
 
 >[!info] Applies to FOG 1.6.1 and later
