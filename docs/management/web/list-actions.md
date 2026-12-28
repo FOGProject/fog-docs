@@ -21,6 +21,12 @@ To select a row, click it, or tick its box when the list has a box column.
 Hold Shift to select a range in a list that allows more than one row. A
 button below a list stays off until the selection fits what it does.
 
+On a narrow screen, a list hides the columns that do not fit, and each row starts
+with an arrow. Click the arrow to open the hidden columns of the row. That does
+not select the row. Click beside the arrow or the name to select it. In a list
+where you cannot select a row, such as a report, the whole first cell opens the
+hidden columns.
+
 In FOG 1.9 and later, a button that is off says what to select first when you
 point at it.
 
