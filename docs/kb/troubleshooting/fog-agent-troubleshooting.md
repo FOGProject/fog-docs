@@ -653,6 +653,23 @@ also a reason.
 hosts, so the agent stops renaming the machine back. Rename the host in FOG by
 hand.
 
+## A scheduled shutdown or restart does not happen
+
+The symptom: Power Management has a scheduled shutdown for the host. The
+computer stays on that night, and shuts down on other nights.
+
+The cause: the agent was installing software or running snapins when the
+scheduled time came. Versions up to v0.1.54 skip a schedule that comes due
+during that work
+([fog-agent#107](https://github.com/FOGProject/fog-agent/issues/107)).
+
+The fix: update the agent to a version after v0.1.54. The schedule then runs
+when the work ends, at most two hours late. After two hours it is skipped, so
+a laptop that slept during the work does not shut down the next morning.
+
+**Workaround on an older version.** Add a second shutdown schedule one or two
+hours after the first.
+
 ## Two agents on one machine
 
 If the legacy FOG client and the agent are both installed, whichever polls
