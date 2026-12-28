@@ -87,7 +87,7 @@ An unavailable node can return pool state `unknown` even when the state
 request succeeds. After an edit or removal, read `notice` for any remaining
 export work. On a refusal, use `detail` to find the cause. For example, a pool
 that still holds an image returns HTTP 409 and names what is in the way.
-See [[kb/integrations/api-problems#storage_pool.conflict|Storage pool problem codes]].
+See [[kb/integrations/api-problems#Codes|API problem codes]].
 
 ## Provision an approved pool
 
