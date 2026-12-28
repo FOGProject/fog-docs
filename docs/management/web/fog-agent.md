@@ -489,7 +489,8 @@ All of these must be true before the agent uses a node:
   Pin**. These are the node settings that FOS uses to pull images over HTTPS.
   See [[1.6/management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]].
 - A scope under **DHCP Scopes** covers the address of the host. It lists the
-  node in **Site storage nodes**, or the node address is inside the scope. See
+  node in **Site storage nodes**, or the **IP Address** of the node is inside
+  the scope. An extra address on the **Addresses** tab does not count. See
   [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
 - The node is in the storage group of the snapin.
 - The node is not on the main server itself.
