@@ -92,3 +92,25 @@ image. Its log says why:
 ```
 Not deleting image folder <path> on <node>: <path> in it is a kept copy of image <name> (id <number>).
 ```
+
+It also keeps a folder when another image has the same image path, a path inside
+it, or a path around it, on any storage node:
+
+```
+Not deleting image folder <path> on <node>: image <name> (id <number>) has the image path <path>. It can use these files, because storage nodes can share one disk. Before you delete the folder by hand, check that the storage nodes of that image do not use the same disk.
+```
+
+Two storage nodes can mount the same NAS. Their folders are then one folder, but
+FOG sees two addresses. Before this rule, a delete of one image with its files
+could remove the files of the other image. Current FOG versions refuse two
+images with one path, so only images from an older version can be in this state.
+
+What to do:
+
+- The two storage nodes use the same NAS or disk: keep the folder. The other
+  image needs it.
+- They have separate disks: the folder is left over on that node. Delete it by
+  hand when you need the space.
+
+This rule is on `dev-branch` now (fogproject#4176). It is in stable with the
+next release.

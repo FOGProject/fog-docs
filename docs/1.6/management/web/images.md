@@ -1750,7 +1750,8 @@ runs: cancel its task if you do not want it. Deploys are not affected.
 
 >[!note] Two images that use one folder
 >When you delete an image with its files, FOG 1.8.1 keeps the folder while
->another image still uses it, or uses a folder inside it.
+>another image still uses it, or uses a folder inside it. See
+>[[kb/troubleshooting/capture-refused-image-folder-holds-another-image#The file deleter keeps a folder|The file deleter keeps a folder]].
 
 ## Image archive
 
