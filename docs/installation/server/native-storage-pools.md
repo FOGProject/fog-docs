@@ -15,8 +15,8 @@ tags:
 >[!info] Applies to FOG 1.9 and later
 >Native storage nodes can use additional image pools. External storage nodes keep their existing single image path.
 
->[!note] Provisional interface details
->The UI labels, messages, and API examples will be confirmed after [the pool API](https://github.com/FOGProject/fogproject/issues/4095) and [the Storage Pools tab](https://github.com/FOGProject/fogproject/issues/4096) merge. Screenshots in both themes will be added from that implementation.
+>[!note] Provisional web interface details
+>The UI labels, messages, and screenshots in both themes will be confirmed after [the Storage Pools tab](https://github.com/FOGProject/fogproject/issues/4096) merges. The API workflow below follows the merged 1.9 routes.
 
 ## Add and edit a pool
 
@@ -30,7 +30,8 @@ filesystem, verify that the mount and folder match your intended layout.
 
 | Action | Required access |
 | --- | --- |
-| List pools | `storagenode.view` |
+| List pools and their last known state | `storagenode.view` |
+| Refresh pool state from the node | `storagenode.edit` |
 | Edit minimum free space, enabled state, or default | `storagenode.edit` |
 | Add or remove a pool | Full access |
 
@@ -64,9 +65,29 @@ check for any remaining NFSv4 alias mount.
 
 ## REST API
 
-The pool API uses the same permissions and validation as the storage node
-page. Route examples and response fields are provisional pending the merged
-API and its OpenAPI reference.
+Use the [[kb/integrations/api-v1#Storage pools|Storage pools API reference]] for the route list, request fields, and example for adding a pool.
+After adding a pool, list the pools to find its ID. To check the current mount
+and export state before changing it, request a state refresh with a token that
+has `storagenode.edit`. The example uses synthetic node and pool IDs. Set
+`FOG_URL` to your HTTPS FOG web root and `TOKEN` to your API token.
+
+```sh
+curl --silent --show-error --fail-with-body \
+  -H "Authorization: Bearer $TOKEN" \
+  "$FOG_URL/api/v1/storagenode/3/pools/state"
+
+curl --silent --show-error --fail-with-body --request PATCH \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  --data '{"minFree":53687091200}' \
+  "$FOG_URL/api/v1/storagenode/3/pools/7"
+```
+
+An unavailable node can return pool state `unknown` even when the state
+request succeeds. After an edit or removal, read `notice` for any remaining
+export work. On a refusal, use `detail` to find the cause. For example, a pool
+that still holds an image returns HTTP 409 and names what is in the way.
+See [[kb/integrations/api-problems#storage_pool.conflict|Storage pool problem codes]].
 
 ## Provision an approved pool
 
