@@ -147,6 +147,8 @@ Version 1 serves these by fixed routes. Version 2 makes them resources.
 | `GET /image/{id}/integrity` | `GET /image-verifications?filter[imageId]={id}`. A node with no row was never verified |
 | `GET /whoami`, `/system/status`, `/system/info` | `GET /server-information`. It needs a token |
 | `GET /system/openapi`, `/swagger.json` | `GET /openapi` |
+| `GET /availablekernels`, `/availableinitrds` | `GET /available-kernels`, `/available-initrds`. `downloadUrl` is the file on GitHub, and `type` is plain text |
+| `GET /logfiles/{id}` | `GET /storage-nodes/{id}/log-files`. A node that does not answer is a 503, not an empty text |
 
 ### Routes that give or end a credential
 
@@ -268,7 +270,7 @@ object.
 | `/system/userprefs`, `/system/userpref/{key}`, `/system/savedfilters`, `/system/savedfilter/{id}`, `/system/savedfiltertargets` | State of the web interface |
 | `/unisearch` | One search over many classes, shaped for the web page |
 | `/settings/cache` and its flush and refresh routes | A cache inside this server |
-| `/bandwidth/{dev}`, `/logfiles/{id}`, `/availablekernels`, `/availableinitrds` | Parts of the web interface |
+| `/bandwidth/{dev}` | A part of the web interface |
 | `POST /network/leases/import` | A push from a DHCP server script |
 | `/{class}/export`, `/{class}/import` | The CSV format of the web interface |
 | The page that shows a stored PIN again | A second path to a secret |

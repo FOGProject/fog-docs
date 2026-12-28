@@ -250,11 +250,45 @@ If the answer is lost and the request had no `Idempotency-Key`:
 | `POST /boot-pins` | Revoke the PIN on the web page, or let it end. No list has it |
 | `rotate-secret` | Do not send it again without a check. A second rotation drops the secret that the receiver holds, and ends the 24 hours in which the old one works |
 
+## Kernels, initrds and log files
+
+These lists do not come from the database. FOG reads them when you ask. They
+need the permission `settings.view`, and they take the same `limit`, `cursor`,
+`sort`, `fields` and `filter` as every other list.
+
+| Route | What it lists |
+|---|---|
+| `GET /available-kernels` | The kernels of the newest 100 FOS releases on GitHub |
+| `GET /available-initrds` | The initrds of the same releases |
+| `GET /storage-nodes/{id}/log-files` | The log files on one storage node: `path` and `name`, and no content |
+
+To find the released 64-bit kernels, newest first:
+
+```bash
+curl -G -H "Authorization: Bearer $FOG_TOKEN" \
+  --data-urlencode "filter[type]=release" \
+  --data-urlencode "filter[architecture]=x86_64" \
+  --data-urlencode "sort=-createdTime" \
+  "https://fog.example.com/fog/api/v2/available-kernels"
+```
+
+- `downloadUrl` is the file on GitHub. Version 1 gives a link into the web
+  interface instead.
+- `version` sorts as text, so `6.18.9` comes after `6.18.65`. Sort by
+  `createdTime` to get the newest file.
+- FOG keeps the list from GitHub for 15 minutes.
+- When GitHub does not answer, the answer is 503
+  [[kb/integrations/api-problems#upstream.unavailable|upstream.unavailable]].
+  Version 1 answers an empty list.
+- A log file has no `id`. Its `path` identifies it.
+- When the node does not answer, the answer is 503
+  [[kb/integrations/api-problems#storagenode.unavailable|storagenode.unavailable]].
+  An external storage node keeps no FOG logs, so its list is empty.
+
 ## Not in version 2
 
 Use version 1 for these: the search across all classes, saved filters, user
-preferences, logs, bandwidth, the kernel and initrd lists, the settings cache,
-CSV import and export, the page that shows a stored PIN again, and metrics.
+preferences, bandwidth, the settings cache, CSV import and export, the page that shows a stored PIN again, and metrics.
 
 [[kb/integrations/api-v1-to-v2#What stays on version 1|What stays on version 1]]
 gives each route and the reason.
