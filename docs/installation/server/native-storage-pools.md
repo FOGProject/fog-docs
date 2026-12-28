@@ -15,18 +15,20 @@ tags:
 >[!info] Applies to FOG 1.9 and later
 >Native storage nodes can use additional image pools. External storage nodes keep their existing single image path.
 
->[!note] Provisional web interface details
->The UI labels, messages, and screenshots in both themes will be confirmed after [the Storage Pools tab](https://github.com/FOGProject/fogproject/issues/4096) merges. The API workflow below follows the merged 1.9 routes.
+>[!note] Two-disk acceptance pending
+>The Storage Pools workflow follows the merged 1.9 tab. Screenshots in both themes will come from the two-disk acceptance run. The new-image pool selection is tracked in [#4098](https://github.com/FOGProject/fogproject/issues/4098).
 
 ## Add and edit a pool
 
 Mount the filesystem on the owning node. Prepare the image folder and its
-writable `dev` directory for the FOG storage account. In the storage node's
-pool management tab, check the folder before saving it. FOG reads the
-filesystem UUID, free space, ownership, and export state on the node. Leave
-the UUID to FOG. A pool cannot contain another storage folder of the same
-machine or be contained by one. If the check asks you to confirm a shared
-filesystem, verify that the mount and folder match your intended layout.
+writable `dev` directory for the FOG storage account. Open the storage node
+and choose **Storage Pools** → **Add storage pool**. Enter the full folder
+path and select **Check**. FOG reads the filesystem UUID, free space,
+ownership, and export state from the node. **Add** becomes available after
+the check passes for the entered path. A pool cannot contain another storage
+folder of the same machine or be contained by one. If FOG identifies a shared
+filesystem, verify the layout and select **Use a folder on this disk** if the
+shared disk is intentional.
 
 | Action | Required access |
 | --- | --- |
@@ -35,18 +37,28 @@ filesystem, verify that the mount and folder match your intended layout.
 | Edit minimum free space, enabled state, or default | `storagenode.edit` |
 | Add or remove a pool | Full access |
 
-The path stays fixed after you add the pool. Changing the default preserves
-the locations of existing images. Use the export state on the page to decide
-whether to update exports on the owning node. The pool page leaves exports to
-the installer or the administrator.
+The table first shows the last observed state and its time. With
+`storagenode.edit`, opening the tab or selecting **Refresh** also requests
+current state, at most once a minute. A view-only user sees the recorded state.
+
+Select **Edit** to change **Minimum free space**, **Enabled**, or **Make this
+the default pool**. The path stays fixed after you add the pool. Changing the
+default preserves the locations of existing images. **On the node** shows
+available commands for the selected pool. Export changes are applied on the
+owning node by the installer or the administrator.
 
 ### Minimum free space
 
-The minimum is a threshold for new captures and replica data. A capture is
-refused and a replica waits if the pool is known to be below its minimum. If
-FOG cannot read the available space, it logs the condition and continues. The
-threshold leaves existing deploy, delete, and in-sync replication behavior in
-place and does not reserve space for a task.
+The field accepts GB and TB in powers of 1024. The table shows binary units,
+such as 50.00 GiB. Set the minimum to zero to disable the check.
+
+When known free space is below the minimum, FOG refuses a new capture before
+creating a task. A replication destination waits until the next pass. Push
+checks before replacing files. Pull checks before the first file of each pass
+and keeps its staged files while it waits. Free space on the affected disk or
+lower its configured minimum. If free space is unknown, FOG logs the condition
+and lets work proceed. The threshold does not reserve space, and existing
+deployments, deletions, and in-sync copies retain their usual behavior.
 
 ## Choose a pool for a new image
 
@@ -58,10 +70,11 @@ problem and the image remains assigned to that pool.
 
 ## Remove an unused pool
 
-FOG refuses removal while an image, archived generation, active task, or
-pending delete still needs the pool. Removing an unused pool leaves the files
-on disk. Before unmounting a disk, update the exports on the owning node and
-check for any remaining NFSv4 alias mount.
+Select the pools and choose **Remove selected**. FOG reports each refusal with
+its pool path. A pool remains in use while an image, archived generation,
+active task, or pending delete needs it. Removing an unused pool leaves the
+files on disk. Before unmounting a disk, update the exports on the owning node
+and check for any remaining NFSv4 alias mount.
 
 ## REST API
 
