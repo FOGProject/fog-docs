@@ -76,7 +76,9 @@ To flatten the menu, move the items out of a submenu, then delete it:
 4. Open the empty submenu and delete it.
 
 An update does not move an item you moved out. Only an unchanged stock entry
-moves into a stock submenu.
+moves into a stock submenu. There is one exception: an entry that you moved out
+and then saved on its edit page can move once more. See
+[[stock-menu-entry-stays-on-top|A stock entry stays on the top boot menu]].
 
 When a client chooses a submenu, the boot menu asks the FOG server for
 that submenu's items. So the top menu stays small, however many items the

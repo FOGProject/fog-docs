@@ -57,7 +57,8 @@ The schema update leaves an entry where it is in these cases:
 - You changed the submenu itself, for example its description or which hosts
   see it.
 
-To move such an entry, use the workaround below.
+To move such an entry, use the workaround below. FOG does not let you move the
+default item into a submenu. Make another item the default first.
 
 ## An entry that you moved back to the top moves again
 
