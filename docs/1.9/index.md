@@ -56,6 +56,13 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   while a snapin in Recently Deleted holds the file, also when the saved copy of
   that snapin is damaged. Delete that snapin permanently, or use another file
   name.
+- [[1.6/management/web/storage-node#The SSH host key check|FOG checks the SSH host key of a storage node]]:
+  when another server answers at the address of a node, or when you replaced or
+  reset the server, FOG does not sign in. A user with full access accepts the new
+  key on the page of the node.
+- [[1.6/management/web/storage-node#The report key of a node|A new report key of a node]]
+  needs full access to approve when the node has reported its SSH host keys.
+  Before, `storagenode.edit` was enough.
 - [[1.6/management/web/config#Recently Deleted|Recently Deleted]] reports
   conflicting unique values when you restore plugin records.
 - [[management/web/location#Move from the Location plugin|The Location plugin is retired]]:
