@@ -209,3 +209,4 @@ or github issues to report the problem and get help.
 - [[login-page-hangs-ldap|Login Page Hangs When an LDAP Directory Does Not Answer]] — fixed in fog-plugins v1.6.47
 - [[windows-key-report-shows-fogsec1|Windows Key Report Shows Text That Starts With fogsec1]] — fixed in fog-plugins v1.6.47
 - [[installer-scripts-windows-line-endings|FOG Helper Scripts Cannot Start — Windows Line Endings]]
+- [[history-total-and-task-name-time|A History Tab Counts Other Rows, or a Task Name Shows UTC Time]]
