@@ -148,11 +148,32 @@ Then name the account in `--users`.
 - `drivers` is the name of the share. `/images/drivers` is the folder.
 - `--users` lists who can open the share. Separate the items with commas. A
   name with `@` in front is a group. Write a user of a Windows domain as
-  `DOMAIN\name`. `root` is refused.
+  `DOMAIN\name`. When the server does not know a name, the command adds the share
+  and shows a note with that name.
+- A user or group name can have single spaces in it. Put the whole list in
+  single quotes, and no quotes around a name inside it, for example
+  `--users 'ann,@Lab Staff,@CORP\Domain Users'`.
+- Give names, not SIDs. `--users` refuses an item such as `S-1-5-32-544`.
+- `root` is refused. The share also tells Samba to refuse every account with the
+  number 0, so `root` cannot come in through a group either.
 - `--network` is optional. With it, only computers in that network can open the
   share. Repeat it for more networks.
 
 A Windows computer opens the share as `\\<server>\drivers`.
+
+### Accounts that Samba refuses
+
+The share keeps a copy of `invalid users` from `[global]` in `smb.conf`. The
+command tells you when there is one. After you change that value, run `on` for
+each SMB share with users:
+
+```sh
+/opt/fog/bin/fog-share on drivers
+```
+
+If the copy is old, the command turns the share off and on. This ends the open
+connections. Do the same once for a share that an earlier build of FOG 1.9 made:
+it does not refuse `root` by number yet.
 
 ## Add a writable SMB share
 
@@ -182,6 +203,18 @@ with `--guest`, with `nfs`, and without `--users`.
 
 Each user writes with the rights that their own account has in the folder. The
 command does not change the owner or the mode of a folder. Do that yourself.
+
+A new file or folder in the share gets the read and write rights of the shared
+folder. So in a folder that a group can write to, each member can change the files
+of the others. For a group of a Windows domain, for example:
+
+```sh
+chgrp 'CORP\Lab Staff' /srv/wimfiles
+chmod 2775 /srv/wimfiles
+```
+
+A writable share that you made with an earlier build of FOG 1.9 gets this after you
+run `off` and then `on` for it.
 
 ### Notes after the add
 

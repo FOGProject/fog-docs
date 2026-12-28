@@ -44,6 +44,29 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   later than in FOG 1.8.
 - [[kb/integrations/api-versioning#The unversioned routes are frozen|API versioning]]:
   every answer on the unversioned API prefix carries a `Deprecation` header
+- [[1.6/management/web/images#Old files of a failed capture (FOG 1.9)|Files of a failed capture]]:
+  the files of a capture over HTTPS that failed are deleted after 7 days. Before,
+  they stayed until you deleted them. The 7 days count from the last change in
+  the folder, not from the upgrade. So older files go right after the upgrade.
+  To keep them, copy them to another folder before you upgrade.
+- [[kb/troubleshooting/check-in-refused-for-one-minute|A refused check-in stops]]:
+  when the server has no task for a computer, FOS stops after about one minute and
+  shows the reason. Before, it tried again without a limit. A computer that waits
+  for its turn still waits. This needs FOS `20261228-164754` or newer.
+- [[kb/troubleshooting/capture-could-not-read-partition-table|A capture stops without a partition table]]:
+  FOS stops when it cannot read the partition table of a disk that has partitions.
+  Before, the image got an empty table. This needs FOS `20261228-164754` or newer.
+- [[kb/troubleshooting/capture-refused-deleted-image-folder#A snapin upload is refused (FOG 1.9)|A snapin upload is refused]]
+  while a snapin in Recently Deleted holds the file, also when the saved copy of
+  that snapin is damaged. Delete that snapin permanently, or use another file
+  name.
+- [[1.6/management/web/storage-node#The SSH host key check|FOG checks the SSH host key of a storage node]]:
+  when another server answers at the address of a node, or when you replaced or
+  reset the server, FOG does not sign in. A user with full access accepts the new
+  key on the page of the node.
+- [[1.6/management/web/storage-node#The report key of a node|A new report key of a node]]
+  needs full access to approve when the node has reported its SSH host keys.
+  Before, `storagenode.edit` was enough.
 - [[1.6/management/web/config#Recently Deleted|Recently Deleted]] reports
   conflicting unique values when you restore plugin records.
 - [[management/web/location#Move from the Location plugin|The Location plugin is retired]]:
@@ -216,6 +239,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Security
 
+- [[1.6/management/web/ldap#A server with more than one address|Kerberos sign-in on other addresses]]:
+  let a person sign in with Kerberos when they open FOG under another name
 - [[kb/reference/stored-secrets|Stored secrets and stored.key]]: FOG encrypts
   the stored passwords with a key on the server
 

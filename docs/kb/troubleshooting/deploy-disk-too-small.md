@@ -81,8 +81,8 @@ of the source disk gets no warning.
 image with hibernation off (`powercfg /h off` before the capture) needs less
 space.
 
-A FOS without this check shows no warning. The check is in FOS Latest from the
-first release after 2026-12-28.
+A FOS without this check shows no warning. The check is in FOS
+`20261228-131635` or newer.
 
 ## The deploy goes on with a warning
 

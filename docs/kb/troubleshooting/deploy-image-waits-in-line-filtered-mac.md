@@ -23,7 +23,11 @@ A computer that is not registered starts **Deploy Image**, **Deploy Image by PIN
 Attempting to check in
 ```
 
-The text `In line for` and a time that grows can show after it.
+The text `In line for` and a time that grows can show after it. A FOS release after
+`20261228-164754` says `waiting` in place of `In line for`.
+
+FOS `20261228-164754` or newer can stop after one minute instead. See
+[[check-in-refused-for-one-minute|The Server Refused the Check-In for One Minute]].
 
 This happens only when every network address of the computer matches the setting `FOG_QUICKREG_PENDING_MAC_FILTER`.
 
