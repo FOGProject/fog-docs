@@ -965,6 +965,23 @@ A multicast session PIN has no unattended mode. The audit entries
 **Imaging → Boot → Boot PINs** shows the mode of each PIN in the **Mode**
 column.
 
+#### How a deploy with a PIN ended
+
+>[!info] Applies to FOG 1.9 and later
+
+Each confirmed image PIN writes one `bootpin.used` entry. The entry says how the
+deploy ended.
+
+| Outcome | Text of the entry | Meaning |
+|---|---|---|
+| `allowed` | `matched, deploy requested by host` | FOG checks the deploy. |
+| `allowed` | `used to deploy by host` | FOG started the deploy. |
+| `denied` | `matched but the deploy was refused`, and the reason | FOG refused the deploy. For example, no storage node has a verified copy. |
+| `failed` | `matched but the deploy failed` | A server fault stopped the deploy. |
+
+In FOG 1.8 and earlier, the entry says `used to deploy by host` also when FOG
+refused the deploy after the PIN.
+
 ### Use the PIN at the boot menu
 
 1. At the iPXE boot menu, choose **Deploy Image by PIN**.
