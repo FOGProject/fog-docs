@@ -160,9 +160,9 @@ who cannot use **Edit** sees **Test** as a plain button.
 ## Check the setup
 
 On a server card, open the menu of **Edit**, on the left, and click **Test**. See
-[[#Buttons on the server card]]. FOG checks what a pull from that server needs.
-Use it when you add a server, and when a pull does not start. You do not have to
-remember the steps.
+[[#Buttons on the server card]]. When you cannot use **Edit**, **Test** is a
+plain button. FOG checks what a pull from that server needs. Use it when you add
+a server, and when a pull does not start. You do not have to remember the steps.
 
 Test only reads on the source. Here it changes only the contact status on the
 card: when the source accepts the token, FOG updates **Last contact** and clears
