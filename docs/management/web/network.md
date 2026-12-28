@@ -20,6 +20,7 @@ context_id: network-menu
 tags:
     - 1_6-changes
     - 1_7-changes
+    - 1_9-changes
     - management
     - web-management
     - web-ui
@@ -475,17 +476,16 @@ The **site storage nodes** of a scope are one of these:
   matches when its name resolves to an address inside the network.
 
 >[!info] Applies to FOG 1.9 and later
->When you choose neither, the extra addresses on the **Addresses** tab of a node
->count too, but only for unicast deploys and captures. The **Site storage
->nodes** column then shows such a node as `Automatic: nas (images only)`.
+>With neither chosen, the extra addresses of a node count too, for image deploys
+>and captures. These are the addresses on the node's **Addresses** tab. The
+>**Site storage nodes** cell of the scope list shows **(images only)** after the
+>name of a node that only an extra address puts in the network. FOG sends image
+>deploys and captures to that node there, but no snapins and no boot files.
 >
->**(images only)** means that only an extra address puts the node in the
->network. The node serves images to the scope over NFS. It serves no snapins,
->boot files, firmware files or software cache to it. It does not serve a WIM
->image that way. A node with **Accept captures over HTTPS** on does not take a
->capture that way. A node with **Serve images over HTTPS** on is not chosen that
->way, and the column does not show it. See
->[[1.6/management/web/storage-node#Which address a client uses|Which address a client uses]].
+>The list does not name a node with **Serve images over HTTPS** on that only an
+>extra address puts in the network. For all the cases where a scope does not
+>choose a node by an extra address, see
+>[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
 
 Choose the nodes when they are on another network than the clients, for
 example a server VLAN.
