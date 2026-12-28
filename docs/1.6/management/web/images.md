@@ -759,6 +759,9 @@ that is gone. The **Remove dead UEFI boot entries** option tells FOS to remove
 these entries after a deploy of the image. It is off by default. You can set it
 when you create the image or on the edit page.
 
+An older version of the image that you restore as a new image, and an image that
+you pick from another FOG server, keep the choice of their source.
+
 Choose **Remove dead UEFI boot entries** for the conservative cleanup:
 
 - This deploy removed its partition.
@@ -1104,7 +1107,12 @@ things:
   the node's storage group. It reads a file again only when the size or a
   time stamp of the file changes.
 - It checks for a Verify Image request every 60 seconds. A request does not
-  wait for the next full pass.
+  wait for the next full pass. During a full pass, FOG looks for a request
+  after each image (`dev-branch` after 2026-12-28; before, a request
+  waited for the end of the pass).
+- It checks a new capture within about a minute, on the node that has it. Before
+  that version, it did so only when the node serves images over HTTPS or
+  `IMAGEVERIFYREPAIR` is on. Otherwise the check came with the next full pass.
 - It skips an image that has a capture queued or running. It does not hash a
   file that is less than 60 seconds old, because the file may still be in
   writing.

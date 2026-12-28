@@ -23,7 +23,9 @@ The check uses the final scan from the current deployment attempt. A firmware in
 ## Set or remove a minimum
 
 1. In **Inventory → Hardware Models**, select a model. Confirm that the hosts assigned to it are the ones you intend to cover.
-2. On the **General** tab, find **Firmware minimums**. Use the device GUID and version format from the fwupd inventory. Enter the minimum version in that format and select **Save firmware minimum**.
+2. On the **General** tab, find **Firmware minimums**. Choose a **Device**. The list shows the devices that the computers of this model reported, with the newest installed version of each. FOG fills in the GUID and the version format. Enter the minimum version in that format and select **Save firmware minimum**.
+
+   The list needs the `host.view` permission and shows only devices of hosts that you can see. If a device is not in the list, enter its GUID and version format from the fwupd inventory by hand.
 3. To remove an entry, enter its GUID, select **Remove minimum for this GUID**, and save. Remove all minimums before deleting a model.
 
 Changing a minimum requires both `hardwaremodel.edit` and `firmware.approve` in the web interface and REST API. The audit entry records the administrator, model, device GUID, and the previous and new values.
@@ -32,7 +34,7 @@ Use `GET /api/v2/hardware-models/{id}/firmware-minimums` to list the minimums. U
 
 ## Read the result
 
-Look in **Task Management → Task Logs**. Select **State changes** or **All** and find the task. Use the table search to filter by a result such as **Below required minimum**, then select the row to read the refusal reason. Completed deployment entries retain the result recorded at admission if a minimum changes later.
+Look in **Task Management → Task Logs**. Select **State changes** or **All** and find the task. Use the table search to filter by a result such as **Below required minimum**, then select the row to read the refusal reason. The reason names the device. It says if the version is too low, if the computer did not report the device, or if the version cannot be compared. Completed deployment entries retain the result recorded at admission if a minimum changes later.
 
 | Result | Meaning |
 | --- | --- |

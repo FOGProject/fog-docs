@@ -45,7 +45,9 @@ The usual reasons:
   main server to `dev-branch` or a later release. The node records the
   manifest on its next check.
 - The image was captured again, and the nodes have not checked the new
-  capture yet. Their old result is **Stale**.
+  capture yet. Their old result is **Stale**. On a `dev-branch` from after
+  2026-12-28, the node that has the capture checks it within about a minute.
+  An older FOG can take up to an hour.
 - A node's copy is **Failed** or **Unavailable**.
 - The FOGImageVerify service does not run on the node.
 - `IMAGEVERIFYVALIDDAYS` is set, and the copy is **Expired**. FOG refuses an

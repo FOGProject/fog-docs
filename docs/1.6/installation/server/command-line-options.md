@@ -786,6 +786,14 @@ time, systemd starts the missed run after the next boot. The run uses
   installer writes that file. Do not edit it.
 - It updates to that channel, which then becomes the channel this server tracks.
 - It skips the run while an imaging task is queued or active.
+- It installs nothing when nothing is new, so the FOG services do not restart.
+  Nothing is new when the last install finished, the channel has no newer
+  commit, and the FOS files are the ones that the installer would download. The
+  result is then **Success** with `already up to date`. After an install that
+  failed or that left a step for the next run, the next run installs again. The
+  run also installs when it cannot check one of these points, for example
+  because GitHub does not answer, or when you changed a file in the `bin`, `lib`,
+  `packages` or `src` folder of the checkout.
 
 The setting stays on when you run the installer again without these options. To
 change the channel, pass `--auto-update=<channel>` again. Both options need

@@ -168,7 +168,7 @@ shows this. It cannot start or change an update. To see the page, you need
 | **Schedule** | When automatic updates are on: **Daily, between 03:00 and 04:00 server time. A missed run starts after the next boot.** When they are off: **None**. |
 | **Next window** | The start and end of the next window, or **None** when automatic updates are off. |
 | **Last run** | When the last unattended run ended. |
-| **Result** | **Success**, **Failed** or **Skipped**. A reason can follow, for example `1 imaging task(s) active`. |
+| **Result** | **Success**, **Failed** or **Skipped**. A reason can follow, for example `1 imaging task(s) active`, or `already up to date` when nothing was new and nothing was installed. |
 | **Version before the last run** | The FOG version when the run started. |
 | **Version after the last run** | The FOG version when the run ended. |
 | **Last successful update** | When the last successful run ended. |
