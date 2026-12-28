@@ -46,11 +46,14 @@ or github issues to report the problem and get help.
 - [[storage-group-delete-queued-file-deletion|A Storage Group Cannot Be Deleted Because of a Queued File Deletion]] — fixed on dev-branch
 - [[image-delete-leaves-files-on-nas|A Deleted Image Leaves Its Files on a NAS]] — fixed on dev-branch
 - [[image-delete-waits-no-mntcheck|A Deleted Image Waits in the Queue — No .mntcheck on the Node]]
+- [[second-capture-in-one-boot|A Capture Started Again in the Same Boot Ends With Old or Partial Files]] — fixed in FOS
 - [[new-storage-node-replicates-slowly|A New Storage Node Never Receives an Image]] — fixed on dev-branch
 - [[deploys-wait-behind-firmware-window|Deploys Wait Behind a Deploy That Waits for the Firmware Window]] — fixed on dev-branch
 - [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.7.0
 - [[deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]] — FOG 1.7.0 and later
+- [[plugin-list-could-not-be-read|The List of Plugins Could Not Be Read From the Database]]
 - [[edit-page-another-user-changed|Save Refused — Another User Changed It Since You Opened This Page]] — FOG 1.7.1 and later
+- [[list-details-cut-off-on-a-phone|The Details of a List Row Are Cut Off on a Phone]] — fixed on dev-branch
 - [[uefi-hang-after-nbp-download-pentium-celeron|UEFI Client Hangs After "Succeed to download NBP file" (Pentium and Celeron)]] — fixed in FOG 1.7.1
 - [[group-scheduled-tasks-gone-after-host-delete|Group Scheduled Tasks Disappear After a Host Is Deleted]] — fixed on dev-branch
 - [[scheduled-tasks-remain-after-group-delete|Scheduled Tasks Remain After a Group Is Deleted]] — fixed on dev-branch
@@ -171,6 +174,7 @@ or github issues to report the problem and get help.
 - [[wim-no-usable-storage-node|WIM Imaging Found No Usable Storage Node]] — FOG 1.9 and later
 - [[capture-refused-bitlocker-encrypting|Capture Stops — Windows Is Still Encrypting or Decrypting It, and Other BitLocker Messages]] — FOS Latest
 - [[capture-failed-do-not-turn-off|A Capture Failed — Do Not Turn Off the PC Yet]]
+- [[capture-could-not-read-partition-table|Capture Stops — Could Not Read the Partition Table]] — FOS Latest
 - [[capture-could-not-save-partition-table|Capture Stops — Could Not Save the Partition Table or the Boot Loader]] — FOS Latest
 - [[deploy-wrote-nothing|Deploy Stops — This Deploy Restored No Partition]] — FOS Latest
 - [[all-disks-which-disk|FOS Cannot Tell Which Disk Is for Which Disk of the Image, and Other All Disks Messages]] — FOS Latest
@@ -200,6 +204,7 @@ or github issues to report the problem and get help.
 - [[group-wake-up-refused-hosts-have-tasks|Group Wake-Up Refused — No Hosts Available to Task]] — fixed on dev-branch
 - [[upload-refused-php-limit|Upload Refused — "Choose all three files" or No File Was Uploaded]] — fixed on dev-branch
 - [[deploy-image-returns-to-menu-eight-ports|Deploy Image Returns to the Menu — Eight or More Network Ports]] — fixed on dev-branch
+- [[check-in-refused-for-one-minute|FOS Stops — The Server Refused the Check-In for One Minute]] — FOS Latest
 - [[deploy-image-waits-in-line-filtered-mac|Deploy Image Waits "In line" Forever — Filtered Network Address]] — fixed on dev-branch
 - [[slack-notifications-do-not-arrive|Slack Notifications Do Not Arrive]] — fixed in fog-plugins v1.6.46
 - [[location-storage-group-does-not-follow-node|Location Storage Group Does Not Follow the Storage Node]] — fixed in fog-plugins v1.6.46

@@ -204,9 +204,16 @@ file name. For the third message, read the cause in the FOG error log, fix it,
 and try again.
 
 If the snapin was deleted together with its files, and you delete its entry for
-good, send the new file with Create Snapin or `createwithfile`, not with
-`uploadsnapinfiles`. The delete of the entry starts the queued file delete. That
-delete can remove a file from `uploadsnapinfiles` that no snapin uses yet.
+good, the queued file delete starts to count down. A new upload with that file
+name cancels the queued delete, so your new file stays. An old copy on another
+storage node of the group stays too, until Storage Sync replaces it.
+
+When FOG deletes the old file at that moment, `uploadsnapinfiles` answers `409`
+and writes nothing:
+
+```text
+The storage server is deleting an old file with the name <file> now. Try again later.
+```
 
 Versions before FOG 1.9 replace the file without a warning. On those versions,
 use another file name.

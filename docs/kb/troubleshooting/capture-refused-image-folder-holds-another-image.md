@@ -58,6 +58,15 @@ with the next release.
 The folder of image <A> contains the folder of image <B>, so a capture of <A> would remove the files of <B>. Change the image path of <A> to a folder of its own.
 ```
 
+## The message says "another image"
+
+You may not see the other image, so FOG hides its name and its folder. An
+administrator finds the full message in the log on the FOG server:
+
+```
+/opt/fog/log/faults/faults-web.log
+```
+
 ## When a capture ends
 
 FOG checks again before it moves the files. When it refuses, it moves and

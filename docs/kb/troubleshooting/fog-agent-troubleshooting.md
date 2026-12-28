@@ -153,6 +153,16 @@ each. Two are worth pausing on:
 agent will never be approved with that key. Stop the service, delete the
 state directory, start it again, and it arrives as a new pending agent.
 
+**`enroll: HTTP 409 with status "error"`, again and again, although the
+computer is approved.** The agent started before the network was up, so it
+could not ask the server which features it has. Its request then left one
+out, and the server refuses it. The line `directory rejoin: could not ask the
+server which features it offers` in the log, before the first 409, shows this case. Restart the
+`fog-agent` service while the network is up. The agent then collects its
+certificate, and you do not approve it again. Agents up to v0.1.55 have this
+fault. v0.1.56 asks the server again by itself
+(FOGProject/fogproject#4168).
+
 **"server does not support agent protocol 1".** The server URL points at a
 FOG 1.5 server, or at a 1.6 server whose web root does not serve the
 `/agent/` routes. Check that `https://fogserver/fog/agent/v1/enroll`

@@ -235,6 +235,49 @@ reason. Everything else on the node works as before.
 | `sshd does not allow a sign-in with a key for <user>` | Turn on `PubkeyAuthentication` for the storage user. |
 | `AuthorizedKeysFile of sshd does not name ~/.ssh/authorized_keys` | Add `.ssh/authorized_keys` to `AuthorizedKeysFile`. |
 
+### The SSH host key check
+
+>[!info] Applies to FOG 1.9 and later
+
+Each SSH server has a host key that identifies it. FOG checks this key before it
+sends the storage password or signs in. So another machine that takes the address
+of a node does not get the password.
+
+| Node | Which key FOG accepts |
+|---|---|
+| A FOG storage node | One of the keys that the installer on the node reported. The node signs this report with its [[#The report key of a node|report key]]. |
+| A server that reports no keys, for example a NAS | The key that FOG saw at the first sign-in. FOG remembers it for this address and port. |
+
+FOG does not check the first sign-in to a server that reports no keys, because it
+has nothing to compare. FOG also learns the key of each existing node of this type
+at its first sign-in after the upgrade.
+
+The **SSH Host Key** row on the edit page of the node shows the state.
+
+**When the key is a different one,** FOG does not sign in, and a job that needs the
+connection fails. The messages are:
+
+- `The SSH host key of <address> has changed. FOG did not sign in.`
+- `The SSH host key of <address> is not one that this node reported. FOG did not
+  sign in.`
+
+This is normal after you replace the server, install it again or reset it. To
+accept the new key, do these steps:
+
+- If it is a FOG storage node that you installed again, run the FOG installer on
+  it. Then approve its new report key on the edit page of the node.
+- For any other server, open the node in **Storage Management**. The page shows the
+  new key and a command.
+- Run that command on the server itself. Compare its output with the new key.
+- Click **Accept new key** only when the two are the same. If they differ, another
+  machine answers at the address of the node.
+
+You need full access (the `*` permission) to accept a key. FOG records it in the
+audit log.
+
+**Remove saved key** shows when FOG saved a key beside the keys that the node
+reported. After you remove it, only the reported keys count.
+
 ### The check when you save a node
 
 When you add or update a node, FOG checks the node over SSH in two steps. FOG
@@ -473,6 +516,31 @@ The node needs these services:
   path. On a Synology, turn on SFTP in **File Services**. The user needs no
   other SSH access.
 
+The node also needs these items in the image folder. The FOG installer makes
+them on a FOG server, but it does not run on a NAS:
+
+- A folder with the name `dev`, for captures. The Node Service Account must be
+  able to write in it.
+- An empty file with the name `.mntcheck` in the image folder, and one in `dev`.
+  A computer stops with `Could not verify mount point, check if .mntcheck exists`
+  when the file is missing.
+
+Give the NFS share the smallest rights that work. The FOG installer sets the
+same rights on a FOG server, apart from the networks:
+
+| Setting on the NAS | Value | Why |
+|---|---|---|
+| Rights of the image folder | Read-only | A computer that deploys only reads. |
+| Rights of the `dev` folder | Read and write | A capture writes here. FOG moves the finished image out of it over SFTP. |
+| User mapping (squash) | All users to the Node Service Account | FOG can then move and delete what a capture wrote. No computer gets root rights on the NAS. |
+| Allowed clients | Only the networks that you image from | NFS asks for no password. Each computer that the rule allows can read every image. |
+
+>[!warning]
+>Some NAS systems have one rule for the whole share, not one for `dev`. Captures
+>then need read and write rights on all of it. Each computer that the rule allows
+>can then change or delete every image. Allow only the networks that you image
+>from, and keep a backup of the images.
+
 A NAS recycle bin keeps what FOG deletes. On a Synology with the Recycle Bin
 on for the images share, a deleted image goes to `#recycle` in the share, and
 no disk space comes back. Turn the Recycle Bin off for that share: **Control
@@ -493,6 +561,9 @@ each network. See
 [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
 A client then deploys from the address on its own network, and each image is
 in one group.
+
+Give the NAS one address in each network, and never two in the same network. The
+image data then does not go through a router or a firewall.
 
 **Max Clients** counts for each node, so for each address. Set it on each node
 to the number of clients that one network may image at once.
@@ -753,8 +824,10 @@ steps:
 - Click **Approve pending key** in the **Report Key** row.
 
 FOG approves only the key that the page showed, and it records the approval in
-the audit log. You need the `storagenode.edit` permission. Approve the key on
-each node record that has the node's address.
+the audit log. You need the `storagenode.edit` permission. In FOG 1.9 and later,
+you need full access (the `*` permission) when the node has reported its SSH host
+keys, because the approval also decides which server gets the storage password.
+Approve the key on each node record that has the node's address.
 
 If you add a second node record for a machine that already is a storage node,
 run the installer on that machine again. The new record has no key until then,

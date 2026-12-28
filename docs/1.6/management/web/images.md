@@ -975,6 +975,23 @@ A multicast session PIN has no unattended mode. The audit entries
 **Imaging → Boot → Boot PINs** shows the mode of each PIN in the **Mode**
 column.
 
+#### How a deploy with a PIN ended
+
+>[!info] Applies to FOG 1.9 and later
+
+Each confirmed image PIN writes one `bootpin.used` entry. The entry says how the
+deploy ended.
+
+| Outcome | Text of the entry | Meaning |
+|---|---|---|
+| `allowed` | `matched, deploy requested by host` | FOG checks the deploy. |
+| `allowed` | `used to deploy by host` | FOG started the deploy. |
+| `denied` | `matched but the deploy was refused`, and the reason | FOG refused the deploy. For example, no storage node has a verified copy. |
+| `failed` | `matched but the deploy failed` | A server fault stopped the deploy. |
+
+In FOG 1.8 and earlier, the entry says `used to deploy by host` also when FOG
+refused the deploy after the PIN.
+
 ### Use the PIN at the boot menu
 
 1. At the iPXE boot menu, choose **Deploy Image by PIN**.
@@ -1140,6 +1157,26 @@ The log file is `/opt/fog/log/fogimageverify.log`. Find the settings in
 | `IMAGEVERIFYSLEEPTIME` | FOG Linux Service Sleep Times | 3600 seconds |
 | `IMAGEVERIFYLOGFILENAME` | FOG Linux Service Logs | `fogimageverify.log` |
 | `IMAGEVERIFYDEVICEOUTPUT` | FOG Linux Service TTY Output | `/dev/tty7` |
+
+### Old files of a failed capture (FOG 1.9)
+
+When a capture over HTTPS fails, its files stay in `dev-https/<MAC>` in the
+image store. The FOGImageVerify service looks for them once a day. It deletes
+the files of a computer when both are true:
+
+- nothing in the folder changed for 7 days;
+- no capture of that computer is queued or running.
+
+The 7 days count from the last change in the folder, not from the upgrade to
+FOG 1.9. So files that are already older go when the service starts after the
+upgrade. To keep them, copy them to another folder before you upgrade.
+
+It writes one line in its log for each folder that it deletes. A folder that
+holds anything other than regular files stays, and the log says so.
+
+The service does not delete these files while image verification is turned off
+(`IMAGEVERIFYGLOBALENABLED`). It never touches `dev/<MAC>`, the folder of a
+capture over NFS.
 
 ### The states
 

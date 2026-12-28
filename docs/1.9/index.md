@@ -44,6 +44,29 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   later than in FOG 1.8.
 - [[kb/integrations/api-versioning#The unversioned routes are frozen|API versioning]]:
   every answer on the unversioned API prefix carries a `Deprecation` header
+- [[1.6/management/web/images#Old files of a failed capture (FOG 1.9)|Files of a failed capture]]:
+  the files of a capture over HTTPS that failed are deleted after 7 days. Before,
+  they stayed until you deleted them. The 7 days count from the last change in
+  the folder, not from the upgrade. So older files go right after the upgrade.
+  To keep them, copy them to another folder before you upgrade.
+- [[kb/troubleshooting/check-in-refused-for-one-minute|A refused check-in stops]]:
+  when the server has no task for a computer, FOS stops after about one minute and
+  shows the reason. Before, it tried again without a limit. A computer that waits
+  for its turn still waits. This needs FOS `20261228-164754` or newer.
+- [[kb/troubleshooting/capture-could-not-read-partition-table|A capture stops without a partition table]]:
+  FOS stops when it cannot read the partition table of a disk that has partitions.
+  Before, the image got an empty table. This needs FOS `20261228-164754` or newer.
+- [[kb/troubleshooting/capture-refused-deleted-image-folder#A snapin upload is refused (FOG 1.9)|A snapin upload is refused]]
+  while a snapin in Recently Deleted holds the file, also when the saved copy of
+  that snapin is damaged. Delete that snapin permanently, or use another file
+  name.
+- [[1.6/management/web/storage-node#The SSH host key check|FOG checks the SSH host key of a storage node]]:
+  when another server answers at the address of a node, or when you replaced or
+  reset the server, FOG does not sign in. A user with full access accepts the new
+  key on the page of the node.
+- [[1.6/management/web/storage-node#The report key of a node|A new report key of a node]]
+  needs full access to approve when the node has reported its SSH host keys.
+  Before, `storagenode.edit` was enough.
 - [[1.6/management/web/config#Recently Deleted|Recently Deleted]] reports
   conflicting unique values when you restore plugin records.
 - [[management/web/location#Move from the Location plugin|The Location plugin is retired]]:
@@ -116,11 +139,47 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   Before, the capture went on and left an image with a missing or wrong file.
   Check the free space and the permissions of the image folder on the storage
   node, then capture again.
+- A deploy or a multicast is refused when no storage node can send the image,
+  because its [[installation/server/native-storage-pools#Deploy from a pool|storage pool]]
+  is turned off or the disk of the pool is not mounted. Before, FOG made the
+  task, and the computer refused it at its boot. The message names the pool and
+  the storage node. Turn on the pool or mount the disk, then deploy again. An
+  image outside an extra storage pool deploys as before.
+- When you remove a storage pool, FOG deletes the parts of HTTPS captures that
+  were cut off in it. It does not delete a whole upload of a failed capture. It
+  refuses the removal and names the folder. Copy what you need, delete the
+  folder, and remove the pool again.
+- [[kb/integrations/api-write-safety#After a failed request (FOG 1.9)|An API request that fails after its change]]
+  does not run again with the same `Idempotency-Key`. A repeat gets the stored
+  answer, or a 409. Before, a repeat could make the change twice. A refused task
+  create is now stored for 24 hours too, so send a new key after you fix the cause.
 - A new image is refused when a plugin hides its storage group, or the master
-  node of that group, from the user. This applies to the web pages, to the
-  unversioned API and to API version 1. Before, FOG saved the image. Give the
+  node of that group, from the user. This applies to the web pages and to
+  every version of the API. Before, FOG saved the image. Give the
   user access to the storage group and its master node, or choose another group.
   A server with no such plugin sees no change.
+- The same limit now holds for later changes of an image, and for snapins.
+  Before, FOG checked only a new image. When a plugin hides a storage group, or
+  the master node of that group, from the user, FOG refuses these changes on
+  the web pages and in every version of the API:
+    - Add an image or a snapin to that storage group, or import one into it.
+    - Remove an image or a snapin from its last storage group, when the default
+      storage group is hidden from the user.
+    - Restore from **Recently Deleted**, when the item would go to a hidden
+      default storage group. An item can always go back to its own groups.
+    - Delete a storage group, when its images or snapins would go to a hidden
+      default storage group.
+
+  For a hidden storage group, the answer is the same as for a group that does
+  not exist. Ask an administrator who can see the storage group to make the
+  change, or give the user access to it. A server with no such plugin sees no
+  change.
+- The **Remote FOG Servers** pages follow the same limit. A storage group or node
+  that a plugin hides from the user is not shown, cannot be changed and gets no
+  image or snapin there. A pull by another FOG server can stop too, when a plugin
+  hides the storage from the owner of the token. Give that user access to the
+  storage node and its group. See
+  [[management/web/remote-fog-servers#Permissions on the source token|Permissions on the source token]].
 - The image pages show no folder before the path when the primary storage group
   has no master node that is turned on, or when a plugin hides that node from
   the user. The **General** tab shows the reason. Before, FOG showed the folder
@@ -216,6 +275,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Security
 
+- [[1.6/management/web/ldap#A server with more than one address|Kerberos sign-in on other addresses]]:
+  let a person sign in with Kerberos when they open FOG under another name
 - [[kb/reference/stored-secrets|Stored secrets and stored.key]]: FOG encrypts
   the stored passwords with a key on the server
 
