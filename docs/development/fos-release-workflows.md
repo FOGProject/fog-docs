@@ -39,6 +39,9 @@ that mark. The FOG version decides which FOS release the installer downloads:
 | `dev-branch` or a `working-*` branch | The one marked Latest, from `releases/latest/download/` |
 | A stable FOG release | The official one, whose tag is that FOG version |
 
+The installer option `--fos-channel` changes this default for a stable FOG
+release.
+
 So a new Latest release is live for every `dev-branch` and `working-*` install as
 soon as it is published.
 
