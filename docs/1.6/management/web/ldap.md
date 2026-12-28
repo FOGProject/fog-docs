@@ -762,6 +762,31 @@ OpenID Connect provider.
 Use the name in the SPN to open FOG. A browser asks for a ticket for the
 name in its address bar. An IP address gets no ticket.
 
+### A server with more than one address
+
+>[!info] Applies to FOG 1.9 and later
+
+By default, Kerberos sign-in goes through the address in `FOG_WEB_HOST`. If
+people also open FOG under another name, add that name:
+
+1. Register an SPN for the name, and add its `HTTP/<name>` entry to the keytab.
+   Without it, Windows gives no ticket for that name.
+2. Open the LDAP server that has **Kerberos sign-in** on. In **Other addresses
+   of this server**, enter each other name on its own line, for example
+   `fog.example.com`. Enter it as the browser's address bar shows it. Add a port
+   only if the browser shows one.
+3. Click **Update**.
+4. Add the name to the browsers' intranet zone, as in step 5 of
+   [[#Set up the domain side]].
+
+FOG uses a name only when the browser asked for exactly that name, with the
+same port. For any other name, FOG uses `FOG_WEB_HOST`. The names of all LDAP
+servers with Kerberos sign-in on count together, because they share one sign-in
+address.
+
+Only a user with full access can change this list. If the field is not there,
+open the **Plugins** page and update the LDAP plugin.
+
 ### Set up Apache
 
 Install the module: `libapache2-mod-auth-gssapi` (Debian, Ubuntu; then
