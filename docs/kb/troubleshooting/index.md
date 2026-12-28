@@ -46,11 +46,13 @@ or github issues to report the problem and get help.
 - [[storage-group-delete-queued-file-deletion|A Storage Group Cannot Be Deleted Because of a Queued File Deletion]] — fixed on dev-branch
 - [[image-delete-leaves-files-on-nas|A Deleted Image Leaves Its Files on a NAS]] — fixed on dev-branch
 - [[image-delete-waits-no-mntcheck|A Deleted Image Waits in the Queue — No .mntcheck on the Node]]
+- [[second-capture-in-one-boot|A Capture Started Again in the Same Boot Ends With Old or Partial Files]] — fixed in FOS
 - [[new-storage-node-replicates-slowly|A New Storage Node Never Receives an Image]] — fixed on dev-branch
 - [[deploys-wait-behind-firmware-window|Deploys Wait Behind a Deploy That Waits for the Firmware Window]] — fixed on dev-branch
 - [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.7.0
 - [[deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]] — FOG 1.7.0 and later
 - [[edit-page-another-user-changed|Save Refused — Another User Changed It Since You Opened This Page]] — FOG 1.7.1 and later
+- [[list-details-cut-off-on-a-phone|The Details of a List Row Are Cut Off on a Phone]] — fixed on dev-branch
 - [[uefi-hang-after-nbp-download-pentium-celeron|UEFI Client Hangs After "Succeed to download NBP file" (Pentium and Celeron)]] — fixed in FOG 1.7.1
 - [[group-scheduled-tasks-gone-after-host-delete|Group Scheduled Tasks Disappear After a Host Is Deleted]] — fixed on dev-branch
 - [[scheduled-tasks-remain-after-group-delete|Scheduled Tasks Remain After a Group Is Deleted]] — fixed on dev-branch
