@@ -193,6 +193,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Security
 
+- [[1.6/management/web/ldap#A server with more than one address|Kerberos sign-in on other addresses]]:
+  let a person sign in with Kerberos when they open FOG under another name
 - [[kb/reference/stored-secrets|Stored secrets and stored.key]]: FOG encrypts
   the stored passwords with a key on the server
 
