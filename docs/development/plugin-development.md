@@ -1030,6 +1030,11 @@ host edit page and shown every host on the way to it, names, MACs and all.
 | `API_SCOPE_WHERE` | bound a list, as SQL | `$arguments['where'] = '<fragment>'` |
 | `API_SCOPE_IDS` | bound a list, as ids | `$arguments['ids'] = [1, 2, …]` |
 
+FOG also asks `OBJECT_SCOPE_CHECK` on the API routes that name one object without
+`/{class}/{id}` in the path. There `node` is `storagenode`, `plugin`,
+`storagegroup`, `agentenrolltoken`, `agentenrollment`, `webhookendpoint` or
+`webhookdelivery`. (FOG 1.9, and 1.8 after 2026-12-28)
+
 ```php
 public function scopeWhere($arguments)
 {
