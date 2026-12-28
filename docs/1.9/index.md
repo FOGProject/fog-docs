@@ -75,6 +75,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/management/web/plugins#Capone is retired in FOG 1.9|The Capone plugin is retired]]:
   Deploy by Hardware Model replaces it. The upgrade converts the Capone rules only
   when the plugin is active, so turn it on before you upgrade.
+- [[kb/integrations/api-write-safety#Retry rules|A repeated API request]] with an
+  `Idempotency-Key` gets its stored answer only while the caller has the same
+  access as before. Otherwise the answer is a refusal. A script that repeats a
+  request across the update can get 422 `idempotency.key_reused`. Check if the
+  object exists before you send a new key.
 - A new user needs the password in both password fields. FOG refuses a user
   with an empty confirmation, with the message "Confirm the password."
 - **Client Settings** and **Modules** are one page,

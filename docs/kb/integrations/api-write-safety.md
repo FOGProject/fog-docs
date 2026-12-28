@@ -158,8 +158,8 @@ $ curl -si -X POST -H "Authorization: Bearer $TOKEN" \
 
 The server runs the first request with a key and stores the answer. A request
 with the same key and the same method, path and body gets the stored status and
-body. In [[kb/integrations/api-v2|version 2]], the token must also have the same
-list of scopes. The replay carries `Idempotent-Replayed: true`. Nothing is
+body. From FOG 1.9, the caller must also have the same access as before: the
+same permissions, sites and token scopes. The replay carries `Idempotent-Replayed: true`. Nothing is
 created twice.
 
 ### Retry rules
@@ -170,19 +170,31 @@ created twice.
 | The same key, the same request, the first one is done. | The stored answer, with `Idempotent-Replayed: true`. |
 | The same key, the first request is still running. | 409 [[kb/integrations/api-problems\|`idempotency.in_progress`]] with `Retry-After: 1`. Send it again. |
 | The same key, another method, path or body. | 422 [[kb/integrations/api-problems\|`idempotency.key_reused`]]. |
-| [[kb/integrations/api-v2\|Version 2]]: the same key, from a token with another list of scopes. | 422. |
+| FOG 1.9: the same key, but the permissions, the sites or the token scopes of the caller changed. | 422 [[kb/integrations/api-problems\|`idempotency.key_reused`]]. The first request may have run. |
+| FOG 1.9: the same key, but the caller may no longer see the object in the path. | The answer of a new request: 403 or 404. |
+| FOG 1.9, [[kb/integrations/api-v2\|version 2]]: a repeat of the create of a boot PIN, an image restore or a webhook. The caller may no longer see the new object, or it was deleted. | 422. |
 | The key is empty, longer than 255 characters, or not printable ASCII. | 400 [[kb/integrations/api-problems\|`idempotency.key_invalid`]]. |
-| The first request failed with a 5xx. | The server forgets the key. A retry runs again. |
+| The first request failed with a 5xx and changed nothing. | The server forgets the key. A retry runs again. |
+| FOG 1.9: the first request changed something and then failed with a 5xx. | The stored 5xx. If the server stopped before it stored an answer, 409 for 24 hours. |
 
 A 4xx answer is stored too, so a retry of a refused request gets the same
-refusal.
+refusal. From FOG 1.9, the server does not store a 401, a 403 or a 404. After you
+give the caller the missing access, the same key works.
+
+Before you use a new key after a 422, a repeated 5xx or a 409 that does not end,
+read the object. The first request may have made it.
+
+The update to this version counts as a change of access. A key from before the
+update answers 422, for up to 24 hours.
 
 - A key belongs to the user. Two users can use the same key without a clash.
 - The server keeps a key for 24 hours.
 - A request with no `Idempotency-Key` header runs as it always did.
 - If the server cannot read or write its key store, a request that carries a key
   answers 503 [[kb/integrations/api-problems|`server.unavailable`]].
-  It does not run the request without protection.
+  It does not run the request without protection. From FOG 1.9, you get the same
+  answer when the server cannot read the access of the caller. Send the same
+  key again.
 
 ## Rate limits
 
