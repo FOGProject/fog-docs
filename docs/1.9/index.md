@@ -149,11 +149,31 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   were cut off in it. It does not delete a whole upload of a failed capture. It
   refuses the removal and names the folder. Copy what you need, delete the
   folder, and remove the pool again.
+- [[kb/integrations/api-write-safety#After a failed request (FOG 1.9)|An API request that fails after its change]]
+  does not run again with the same `Idempotency-Key`. A repeat gets the stored
+  answer, or a 409. Before, a repeat could make the change twice. A refused task
+  create is now stored for 24 hours too, so send a new key after you fix the cause.
 - A new image is refused when a plugin hides its storage group, or the master
   node of that group, from the user. This applies to the web pages and to
   every version of the API. Before, FOG saved the image. Give the
   user access to the storage group and its master node, or choose another group.
   A server with no such plugin sees no change.
+- The same limit now holds for later changes of an image, and for snapins.
+  Before, FOG checked only a new image. When a plugin hides a storage group, or
+  the master node of that group, from the user, FOG refuses these changes on
+  the web pages and in every version of the API:
+    - Add an image or a snapin to that storage group, or import one into it.
+    - Remove an image or a snapin from its last storage group, when the default
+      storage group is hidden from the user.
+    - Restore from **Recently Deleted**, when the item would go to a hidden
+      default storage group. An item can always go back to its own groups.
+    - Delete a storage group, when its images or snapins would go to a hidden
+      default storage group.
+
+  For a hidden storage group, the answer is the same as for a group that does
+  not exist. Ask an administrator who can see the storage group to make the
+  change, or give the user access to it. A server with no such plugin sees no
+  change.
 - The image pages show no folder before the path when the primary storage group
   has no master node that is turned on, or when a plugin hides that node from
   the user. The **General** tab shows the reason. Before, FOG showed the folder
