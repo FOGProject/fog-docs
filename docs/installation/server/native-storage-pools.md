@@ -15,9 +15,6 @@ tags:
 >[!info] Applies to FOG 1.9 and later
 >Native storage nodes can use additional image pools. External storage nodes keep their existing single image path.
 
->[!note] Two-disk acceptance pending
->The Storage Pools workflow and new-image pool choice follow the merged FOG 1.9 implementation. Screenshots in both themes will come from the two-disk acceptance run.
-
 ## Add and edit a pool
 
 Mount the filesystem on the owning node. Prepare the image folder and its
@@ -29,6 +26,10 @@ the check passes for the entered path. A pool cannot contain another storage
 folder of the same machine or be contained by one. If FOG identifies a shared
 filesystem, verify the layout and select **Use a folder on this disk** if the
 shared disk is intentional.
+
+If the ownership or `dev` check fails, the dialog names the node's storage
+account and shows the commands for the path you entered. Run the commands on
+the owning node and check the folder again.
 
 | Action | Required access |
 | --- | --- |
@@ -74,9 +75,14 @@ See [[1.6/management/web/images#Storage pool|Choose a storage pool when creating
 
 Select the pools and choose **Remove selected**. FOG reports each refusal with
 its pool path. A pool remains in use while an image, archived generation,
-active task, or pending delete needs it. Removing an unused pool leaves the
-files on disk. Before unmounting a disk, update the exports on the owning node
-and check for any remaining NFSv4 alias mount.
+active task, or pending delete needs it. For a queued delete, open **Task
+Management** → **Queued Path Deletions** to see its state or cancel it.
+
+Removing an unused pool leaves its image and archive files on disk. FOG
+cleans up partial HTTPS uploads that were interrupted. If a failed capture
+left a complete upload, FOG refuses removal and names its folder so you can
+inspect it first. Before unmounting a disk, update the exports on the owning
+node and check for any remaining NFSv4 alias mount.
 
 ## REST API
 
@@ -145,6 +151,12 @@ FOG creates the capture only when all of these are true:
 - For a remote node, the storage account can run commands over SSH as well as use SFTP. FOG uses this to check the filesystem UUID.
 
 If the check fails when the upload ends, FOG keeps the upload in the capture folder and does not change the current image.
+
+If the message says the pool is turned off, check **Enabled** in **Storage
+Pools**. If it says the disk is missing or another disk is mounted there,
+check the mount and UUID on the owning node before retrying. See
+[[#Deploy from a pool]] for how FOG handles those states when creating a
+deploy or multicast task.
 
 You cannot delete a storage node or remove a pool while a capture writes to it. Wait for the capture to end, or cancel the task.
 
