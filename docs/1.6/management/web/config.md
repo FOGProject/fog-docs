@@ -423,6 +423,11 @@ The retention sweep does the same to each copy that is older than
 `FOG_RECYCLEBIN_RETENTION_DAYS`. For an image or a snapin, this is the time
 when FOG removes the files. See the next section.
 
+>[!warning] Scripts of a storage group (FOG 1.9 and later)
+>When a storage group is deleted permanently, by hand or by the retention sweep,
+>FOG also deletes its scripts in `/opt/fog/fos-scripts/<group ID>/`. Copy the
+>scripts that you want to keep before that.
+
 ### Images and snapins with their files
 
 >[!note] Changed in FOG 1.9

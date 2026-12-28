@@ -199,6 +199,7 @@ or github issues to report the problem and get help.
 - [[capture-refused-image-folder-holds-another-image|Capture or Image Path Refused — One Image Folder Is Inside Another]] — fixed on dev-branch
 - [[image-path-already-in-use|The Path Requested Is Already in Use by Another Image]] — fixed on dev-branch
 - [[capture-refused-deleted-image-folder|Capture Refused — An Image in Recently Deleted Has Its Files in That Folder]]
+- [[capture-refused-storage-node-ssh|Capture Refused — The Storage Node Does Not Answer or Refuses the Sign-in over SSH]] — FOG 1.9 and later
 - [[capture-two-uploads|Capture Fails at the End — FOG Cannot Tell Which Upload Is the New Capture]] — fixed on dev-branch
 - [[image-path-reserved-folder|Please Choose a Different Filename/Path as This Is Reserved]]
 - [[archived-image-nothing-to-check-against|Archived Image Deploy Ends With "Nothing to check against"]] — FOG 1.9 and later

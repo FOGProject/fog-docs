@@ -443,6 +443,47 @@ FTP stays in passive mode. The node setting changes only the FTP control port.
 The passive data ports do not change. See
 [[firewall|Firewall configuration for a FOG server]].
 
+## Storage Pools
+
+>[!info] Applies to FOG 1.9 and later
+>The **Storage Pools** tab of a node lists its
+>[[installation/server/native-storage-pools|additional image storage pools]].
+
+### Not mounted
+
+When the disk of a pool is not mounted, the pool shows **Not mounted** with this
+text:
+
+> The disk of this pool is not mounted. FOG does not write here. Mount it. If a computer still cannot open it then, restart the NFS server of the node.
+
+Mount the disk. Restart the NFS server of the node only if a computer still
+cannot open the pool after that.
+
+### Remove a pool
+
+When you remove a pool, older generations of images can stay on its disk, in the
+`.chunks/fog-<ID>` folder of the pool. `<ID>` is the ID of this FOG server. FOG
+does not delete this folder. See
+[[management/web/image-archive#Images on an additional pool|Images on an additional pool]].
+
+When the folder is there, the message of the removal names it, where `<pool>` is
+the folder of the pool:
+
+```
+The folder <pool>/.chunks/fog-<ID> stays on the disk. It can hold older generations of images. FOG does not delete it.
+```
+
+When FOG cannot look in the pool, the message is:
+
+```
+FOG could not look for older generations of images in this storage pool. They are in the folder <pool>/.chunks/fog-<ID>, if there are any. FOG does not delete them.
+```
+
+>[!warning]
+>Do not delete the `.chunks` folder itself. Other FOG servers can use it. The
+>message names only the folder of this server. Delete that folder only when you
+>no longer need the older generations in it.
+
 ## A node that is its own FOG server (1.6)
 
 >[!info] FOG 1.5
