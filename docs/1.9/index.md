@@ -29,6 +29,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   folder to keep it longer.
 - [[installation/server/native-storage-pools|Native Image Storage Pools]] covers
   installer provisioning, filesystem UUID validation, and disk replacement.
+  A pool can have a minimum of free space. Below it, FOG refuses a new capture
+  with `The storage pool <folder> has <size> free, and its minimum is <size>.`
+  A copy to that pool waits and tries again. Deploys and deletes still work. Free
+  space on the disk, or lower the minimum of the pool.
 - [[1.6/management/web/storage-node#The key that can only read|A key that can only read]]:
   the installer adds one line to `~/.ssh/authorized_keys` of the storage user on
   the master and on each node. The key starts one script and nothing else.
