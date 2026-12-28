@@ -555,18 +555,27 @@ run for a group whose master is an external node:
 
 ### One NAS on several networks
 
-A NAS often has one address on each client network. Make one storage group,
-and add one external node for each address. Then add a site-only scope for
-each network. See
-[[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
-A client then deploys from the address on its own network, and each image is
-in one group.
+A NAS often has one address on each client network. One storage node can serve
+image deploys and captures over NFS from each of these addresses:
 
-Give the NAS one address in each network, and never two in the same network. The
-image data then does not go through a router or a firewall.
+1. Make one storage group, and add the NAS as one external node, with one of its
+   addresses in **IP Address**.
+2. Add the other addresses on the **Addresses** tab of the node.
+3. Add each client network as a scope. See
+   [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
+4. Turn off **Serve images over HTTPS** on the node.
 
-**Max Clients** counts for each node, so for each address. Set it on each node
-to the number of clients that one network may image at once.
+A client then uses the address on its own network, and each image is in one
+group. **Max Clients** counts for the whole NAS. For the rules, see
+[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
+
+Give the NAS one address in each network. The image data then does not go
+through a router or a firewall.
+
+A setup with several storage nodes for one NAS, one for each address, keeps
+working. Never give the NAS two addresses in the same network there. **Max
+Clients** then counts for each node, so for each address. Set it on each node to
+the number of clients that one network may image at once.
 
 ### Image size on a remote master
 
@@ -610,6 +619,9 @@ The **IP Address** field on the **General** tab stays the primary address.
 The extra addresses do not replace it. FOG uses an extra address when a
 multicast task asks for an IP family that the primary address does not have.
 See [[1.6/management/web/multicast#Multicast IP family|Multicast IP family]].
+On FOG 1.9 and later, image deploys and captures over NFS can use an extra
+address too. See
+[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
 
 To add an address:
 
@@ -642,6 +654,54 @@ the same way as from its primary address. See
 [Trusted Node CIDRs](#trusted-node-cidrs-16). A server that has the address
 on one of its own interfaces also finds its own node and group by that
 address.
+
+### Image deploys and captures from an extra address
+
+>[!info] Applies to FOG 1.9 and later
+
+One storage node can serve image deploys and captures over NFS from each of its
+addresses. So a NAS with an address on each client network needs one storage
+node, and **Max Clients** counts for the whole NAS.
+
+To have a client network use an extra address:
+
+1. Add the address on the **Addresses** tab of the storage node.
+2. Add the client network as a scope on **Network → DHCP Scopes**. If FOG does
+   not manage DHCP there, add a
+   [[management/web/network#Site-only scopes|site-only scope]].
+3. Turn off **Serve images over HTTPS** on the node. While it is on, a scope
+   does not choose the node by an extra address.
+
+For the scope to choose the node by its addresses, leave **Site storage nodes**
+and **Site nodes from storage group** of the scope empty. See
+[[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
+
+The network of a client is the scope that holds the client's address. The scope
+that a host is pinned to with **Site scope** does not count here. FOG then picks
+the address of the node:
+
+| Case | Address that FOG uses |
+|---|---|
+| The **IP Address** on the **General** tab is in the client's scope. | That address. |
+| Only extra addresses are in the client's scope. | The one that was added first. |
+| The client is in no scope, or the node has no address in the scope. | The **IP Address** on the **General** tab. |
+
+A node that is chosen another way, for example from the **Site storage nodes**
+list of a scope, uses its extra address for NFS too.
+
+A scope does not choose a node by an extra address in these cases:
+
+- The node has **Serve images over HTTPS** on.
+- The image is a WIM image.
+- The task is a capture, and the node accepts captures over HTTPS.
+
+HTTPS and WIM imaging still use the **IP Address** on the **General** tab.
+Multicast does not change.
+
+>[!warning]
+>A node that already has an extra address, also one that you added only for
+>multicast, now serves images from that address to the clients in the scope of
+>that address. Make sure that those clients can reach the images over NFS there.
 
 ## Trusted Node CIDRs (1.6)
 

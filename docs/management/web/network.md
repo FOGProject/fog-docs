@@ -20,6 +20,7 @@ context_id: network-menu
 tags:
     - 1_6-changes
     - 1_7-changes
+    - 1_9-changes
     - management
     - web-management
     - web-ui
@@ -473,6 +474,18 @@ The **site storage nodes** of a scope are one of these:
   scope's network. For example, the scope `172.16.2.0/24` gets the nodes at
   `172.16.2.5` and `172.16.2.6` with no setup. A node entered by host name
   matches when its name resolves to an address inside the network.
+
+>[!info] Applies to FOG 1.9 and later
+>With neither chosen, the extra addresses of a node count too, for image deploys
+>and captures. These are the addresses on the node's **Addresses** tab. The
+>**Site storage nodes** cell of the scope list shows **(images only)** after the
+>name of a node that only an extra address puts in the network. FOG sends image
+>deploys and captures to that node there, but no snapins and no boot files.
+>
+>The list does not name a node with **Serve images over HTTPS** on that only an
+>extra address puts in the network. For all the cases where a scope does not
+>choose a node by an extra address, see
+>[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
 
 Choose the nodes when they are on another network than the clients, for
 example a server VLAN.

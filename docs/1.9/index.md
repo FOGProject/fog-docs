@@ -19,6 +19,12 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[1.6/management/web/storage-node#Image deploys and captures from an extra address|A node serves images from its extra addresses]]:
+  a node with an extra address, also one that you added only for multicast, now
+  serves images over NFS from that address to the clients in the network scope
+  of that address. A scope with no chosen storage nodes and no storage group can
+  now choose such a node for image deploys and captures. It does not do so in
+  every case, for example while **Serve images over HTTPS** is on for the node.
 - [[management/web/hardware-models#Rule order|Hardware model rules are one ordered list]]:
   FOG tries the rules from the top and stops at the first match. The upgrade
   keeps the order. A machine that got no model because two models matched it
