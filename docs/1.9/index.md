@@ -52,6 +52,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   a join by name matches the image of the host, and `%` is no longer a wildcard.
   A [[1.6/management/fos/using-fog-boot-menu#When FOG refuses a multicast join|refused join]]
   shows its reason on the boot menu.
+- [[management/web/tasks#Find hosts with outdated firmware|The list of firmware by device]]
+  is now the **All devices** tab of the Firmware page. **By host** opens first.
+  **Reported** is now a date in your time zone and format. Its filter offers
+  before, after and between. A saved filter on **Reported** that uses contains,
+  starts with or ends with loses that rule.
 - Forms hide a field while it does not apply. If a field that you expect is not
   on the page, set the field that it depends on first. Example: on a storage
   node, the option to accept uploads shows after you turn on HTTPS and set the
