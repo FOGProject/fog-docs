@@ -74,7 +74,8 @@ Warning: The disk /dev/sda is only just large enough for the image Lab. Windows 
 
 **Cause:** the files of the resizable image fit on the disk, but little space is
 left. The number is half of the memory of the computer. Windows makes its page
-file and its hibernation file again at the first start.
+file and its hibernation file again at the first start. A disk of at least the size
+of the source disk gets no warning.
 
 **Fix:** the deploy goes on. When Windows does not start, use a larger disk. An
 image with hibernation off (`powercfg /h off` before the capture) needs less
