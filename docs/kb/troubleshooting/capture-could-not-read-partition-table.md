@@ -14,7 +14,7 @@ tags:
 
 # Capture Stops — Could Not Read the Partition Table
 
->[!info] This page describes a FOS release after 2026-12-27
+>[!info] This page describes FOS `20261228-164754` or newer
 >An older FOS does not stop here. The image gets an empty partition table, and
 >nothing says so.
 

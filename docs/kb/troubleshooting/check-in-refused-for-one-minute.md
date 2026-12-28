@@ -13,7 +13,7 @@ tags:
 
 # FOS Stops — The Server Refused the Check-In for One Minute
 
->[!info] This page describes a FOS release after 2026-12-27
+>[!info] This page describes FOS `20261228-164754` or newer
 >An older FOS tries again without a limit, and shows `In line for` with a time that
 >grows. A multicast task needs FOG 1.9 on the server also.
 
