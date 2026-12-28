@@ -29,6 +29,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   folder to keep it longer.
 - [[installation/server/native-storage-pools|Native Image Storage Pools]] covers
   installer provisioning, filesystem UUID validation, and disk replacement.
+  A pool can have a minimum of free space. Below it, FOG refuses a new capture
+  with `The storage pool <folder> has <size> free, and its minimum is <size>.`
+  A copy to that pool waits and tries again. Deploys and deletes still work. Free
+  space on the disk, or lower the minimum of the pool.
 - [[1.6/management/web/storage-node#The key that can only read|A key that can only read]]:
   the installer adds one line to `~/.ssh/authorized_keys` of the storage user on
   the master and on each node. The key starts one script and nothing else.
@@ -71,6 +75,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/management/web/plugins#Capone is retired in FOG 1.9|The Capone plugin is retired]]:
   Deploy by Hardware Model replaces it. The upgrade converts the Capone rules only
   when the plugin is active, so turn it on before you upgrade.
+- [[kb/integrations/api-write-safety#Retry rules|A repeated API request]] with an
+  `Idempotency-Key` gets its stored answer only while the caller has the same
+  access as before. Otherwise the answer is a refusal. A script that repeats a
+  request across the update can get 422 `idempotency.key_reused`. Check if the
+  object exists before you send a new key.
 - A new user needs the password in both password fields. FOG refuses a user
   with an empty confirmation, with the message "Confirm the password."
 - **Client Settings** and **Modules** are one page,
@@ -87,6 +96,12 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - A plugin that hooks the module pages: the `MODULE_ADD*` and
   `MODULE_GENERAL_FIELDS` events no longer fire, and `TABDATA_HOOK`,
   `PLUGINS_INJECT_TABDATA` and `EDIT_INFO_DATA` no longer fire for a module.
+- A plugin that hides objects from a user now also limits these API routes:
+  the log files of a storage node, a plugin install, an enrollment token or
+  decision, a snapin upload and one webhook. The webhook lists leave out what
+  the plugin hides, and the Log Viewer page skips a hidden storage node. A
+  server with no such plugin sees no change. See
+  [[development/plugin-development|Plugin development]].
 - [[1.6/installation/server/command-line-options#Unattended updates|An unattended update]]
   installs nothing when nothing is new. Before, it ran the installer every night
   and restarted the FOG services. The first run after this change still installs.

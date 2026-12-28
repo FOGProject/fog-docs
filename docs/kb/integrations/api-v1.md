@@ -885,6 +885,11 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" \
 - `notice` in the answer of a `PATCH` or a `DELETE` tells you what you must
   still do on the node. It is null when there is nothing to do.
 - A node that does not answer is not an error. The state of its pools is `unknown`.
+- `state.detail` is a sentence when the folder of the pool overlaps another
+  folder of the same machine. This can happen when two storage node records
+  prove to be one machine after you added the pool. Deploys and captures do not
+  stop. Move one of the two folders, because a delete in one can remove files of
+  the other.
 
 ## Fields you leave out of a create
 
