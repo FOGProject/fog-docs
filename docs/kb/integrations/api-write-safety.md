@@ -139,9 +139,9 @@ example a UUID.
 
 From FOG 1.9, these `POST` routes read it too: join, import, create with file,
 snapin file upload, plugin install, image restore and verify, image engine
-change, retry and cancel, lease import,
-webhook test and redeliver, enrollment decision, seat removal, saved filters,
-user preferences and the settings cache routes. A plugin route does not read it.
+change, retry and cancel, lease import, storage pool create, webhook test and
+redeliver, enrollment decision, seat removal, saved filters, user preferences
+and the settings cache routes. A plugin route does not read it.
 On version 1, a route that answers a secret ignores it.
 
 In version 2, every `POST` reads it. FOG stores
