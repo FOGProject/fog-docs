@@ -278,11 +278,11 @@ curl -G -H "Authorization: Bearer $FOG_TOKEN" \
   `createdTime` to get the newest file.
 - FOG keeps the list from GitHub for 15 minutes.
 - When GitHub does not answer, the answer is 503
-  [[kb/integrations/api-problems#upstream.unavailable|upstream.unavailable]].
+  [[kb/integrations/api-problems|upstream.unavailable]].
   Version 1 answers an empty list.
 - A log file has no `id`. Its `path` identifies it.
 - When the node does not answer, the answer is 503
-  [[kb/integrations/api-problems#storagenode.unavailable|storagenode.unavailable]].
+  [[kb/integrations/api-problems|storagenode.unavailable]].
   An external storage node keeps no FOG logs, so its list is empty.
 
 ## Not in version 2
