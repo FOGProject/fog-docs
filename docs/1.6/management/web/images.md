@@ -759,6 +759,9 @@ that is gone. The **Remove dead UEFI boot entries** option tells FOS to remove
 these entries after a deploy of the image. It is off by default. You can set it
 when you create the image or on the edit page.
 
+An older version of the image that you restore as a new image, and an image that
+you pick from another FOG server, keep the choice of their source.
+
 Choose **Remove dead UEFI boot entries** for the conservative cleanup:
 
 - This deploy removed its partition.
