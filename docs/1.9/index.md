@@ -116,6 +116,15 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   Before, the capture went on and left an image with a missing or wrong file.
   Check the free space and the permissions of the image folder on the storage
   node, then capture again.
+- A new image is refused when a plugin hides its storage group, or the master
+  node of that group, from the user. This applies to the web pages, to the
+  unversioned API and to API version 1. Before, FOG saved the image. Give the
+  user access to the storage group and its master node, or choose another group.
+  A server with no such plugin sees no change.
+- The image pages show no folder before the path when the primary storage group
+  has no master node that is turned on, or when a plugin hides that node from
+  the user. The **General** tab shows the reason. Before, FOG showed the folder
+  of any node in the group. Turn on a master node for the group.
 
 ## Management
 
