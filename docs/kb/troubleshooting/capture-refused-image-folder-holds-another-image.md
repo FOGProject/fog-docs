@@ -97,7 +97,7 @@ It also keeps a folder when another image has the same image path, a path inside
 it, or a path around it, on any storage node:
 
 ```
-Not deleting image folder <path> on <node>: image <name> (id <number>) has the image path <path>. It can use these files, because storage nodes can share one disk. Before you delete the folder by hand, check that the storage nodes of that image do not use the same disk.
+Not deleting image folder <path> on <node>: image <name> (id <number>) has the image path <path>. It can use these files, because two storage nodes can use the same folder. Before you delete the folder by hand, check that the storage nodes of that image do not use the same folder.
 ```
 
 Two storage nodes can mount the same NAS. Their folders are then one folder, but
@@ -111,6 +111,13 @@ What to do:
   image needs it.
 - They have separate disks: the folder is left over on that node. Delete it by
   hand when you need the space.
+
+Older copies of the deleted image can stay beside that folder. The log names
+them on the next line:
+
+```
+Older copies that belong to no image any more stay on <node> too: <path>, <path>
+```
 
 This rule is on `dev-branch` now (fogproject#4176). It is in stable with the
 next release.
