@@ -525,6 +525,22 @@ them on a FOG server, but it does not run on a NAS:
   A computer stops with `Could not verify mount point, check if .mntcheck exists`
   when the file is missing.
 
+Give the NFS share the smallest rights that work. The FOG installer sets the
+same rights on a FOG server, apart from the networks:
+
+| Setting on the NAS | Value | Why |
+|---|---|---|
+| Rights of the image folder | Read-only | A computer that deploys only reads. |
+| Rights of the `dev` folder | Read and write | A capture writes here. FOG moves the finished image out of it over SFTP. |
+| User mapping (squash) | All users to the Node Service Account | FOG can then move and delete what a capture wrote. No computer gets root rights on the NAS. |
+| Allowed clients | Only the networks that you image from | NFS asks for no password. Each computer that the rule allows can read every image. |
+
+>[!warning]
+>Some NAS systems have one rule for the whole share, not one for `dev`. Captures
+>then need read and write rights on all of it. Each computer that the rule allows
+>can then change or delete every image. Allow only the networks that you image
+>from, and keep a backup of the images.
+
 A NAS recycle bin keeps what FOG deletes. On a Synology with the Recycle Bin
 on for the images share, a deleted image goes to `#recycle` in the share, and
 no disk space comes back. Turn the Recycle Bin off for that share: **Control
@@ -545,6 +561,9 @@ each network. See
 [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
 A client then deploys from the address on its own network, and each image is
 in one group.
+
+Give the NAS one address in each network, and never two in the same network. The
+image data then does not go through a router or a firewall.
 
 **Max Clients** counts for each node, so for each address. Set it on each node
 to the number of clients that one network may image at once.
