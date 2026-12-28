@@ -141,9 +141,26 @@ key in `remote.key`. The page never shows the token again.
 If `remote.key` is missing, FOG refuses to save the token. Run the FOG installer
 again. It creates the key.
 
+## Buttons on the server card
+
+The buttons at the bottom of a server card are in groups. To open the menu of a
+button, click the arrow beside it.
+
+| Side | Button | Actions in its menu |
+|---|---|---|
+| Left | **Delete server** | No menu |
+| Left | **Edit** | **Test** |
+| Right | **Pull firmware cache** (FOG 1.9 and later) | **Apply host Snapin assignments** (FOG 1.9 and later) |
+| Right | **Show source images** | **Show source groups**, **Show source snapins** (FOG 1.9 and later) |
+
+You see only the actions that you can use on that server. When you cannot use
+the button before an action, the action is a plain button. For example, a user
+who cannot use **Edit** sees **Test** as a plain button.
+
 ## Check the setup
 
-Click **Test** on a server card. FOG checks what a pull from that server needs.
+On a server card, open the menu of **Edit**, on the left, and click **Test**. See
+[[#Buttons on the server card]]. FOG checks what a pull from that server needs.
 Use it when you add a server, and when a pull does not start. You do not have to
 remember the steps.
 
@@ -166,7 +183,7 @@ green tick, a yellow warning or a red cross. The checks are in two groups.
 
 A failed check has a link to the page where you fix it. A link to the source
 opens the source's own page in a new tab. Sign in there as the source
-administrator. After the fix, click **Test** again.
+administrator. After the fix, click **Test** again, in the menu of **Edit**.
 
 `remoteserver.view` is enough to run Test.
 
@@ -481,7 +498,8 @@ Confirm the peer's certificate pin and save its token before opening the
 Snapin catalog. Use an existing pairing token that can pass the Remote FOG
 Servers setup checks and has the Snapin pull permission on the source.
 
-1. Open the paired server under **Remote FOG Servers** and show its Snapins.
+1. On the card of the paired server under **Remote FOG Servers**, open the menu
+   of **Show source images**, on the right, and click **Show source snapins**.
 2. Select **Pick snapin** for the entry you want.
 3. Enter a unique local name, a plain file name, and a storage group.
    Choose the Snapin type and provide the local run-with program.
@@ -529,7 +547,8 @@ user. Put the token's user in a site that holds the groups to pull. A user in no
 site sees no groups, and **Show source groups** comes back empty with no error.
 **Test** warns about this in releases after FOG 1.8.1.30.
 
-1. On the server card, click **Show source groups**.
+1. On the server card, open the menu of **Show source images**, on the right,
+   and click **Show source groups**.
 2. On the row of the group, click **Pull group**.
 3. Click **OK** to confirm.
 
@@ -802,7 +821,10 @@ the next deployment or Snapin task of the host.
 
 #### Apply the Snapins of one host
 
-1. On the server card of the source, click **Apply host Snapin assignments**.
+1. On the server card of the source, open the menu of **Pull firmware cache**
+   and click **Apply host Snapin assignments**. When the card has no
+   **Pull firmware cache** button, **Apply host Snapin assignments** is a plain
+   button.
 2. Choose the host under **Choose a bound host**.
 3. Click **Preview assignments**. The list shows each **Add** and **Remove**.
 4. Select each line that has a box. FOG asks for a confirmation in two cases:
@@ -832,7 +854,8 @@ the card counts them under **Snapin assignments to review**:
 - Somebody removed the Snapin from the host here after Apply assigned it.
 - The Snapin is not picked, or its file changed on the source.
 
-To handle them, click **Apply host Snapin assignments** and use the preview.
+To handle them, click **Apply host Snapin assignments** on the server card, as
+in [[#Apply the Snapins of one host]], and use the preview.
 
 ### Hardware reports between servers
 
@@ -1340,10 +1363,10 @@ server as local images.
   **Allowed Networks** and the address of this server is not on the list. Check
   the list when this server gets a new address. See
   [[roles#Limiting where a role can sign in from|Allowed Networks]].
-- After you fix the cause, click **Test** to clear the old error on the card. If
-  you do not, the next pass of FOGSyncReplicator that succeeds clears it. The
-  time between passes is `SYNCREPSLEEPTIME`, 600 seconds by default. In FOG
-  1.8.1.30 and earlier, only the pass clears the error.
+- After you fix the cause, click **Test**, in the menu of **Edit**, to clear the
+  old error on the card. If you do not, the next pass of FOGSyncReplicator that
+  succeeds clears it. The time between passes is `SYNCREPSLEEPTIME`, 600 seconds
+  by default. In FOG 1.8.1.30 and earlier, only the pass clears the error.
 
 ## An image that is pulled
 
