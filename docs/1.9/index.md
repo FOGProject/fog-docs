@@ -116,6 +116,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   Before, the capture went on and left an image with a missing or wrong file.
   Check the free space and the permissions of the image folder on the storage
   node, then capture again.
+- [[kb/integrations/api-write-safety#After a failed request (FOG 1.9)|An API request that fails after its change]]
+  does not run again with the same `Idempotency-Key`. A repeat gets the stored
+  answer, or a 409. Before, a repeat could make the change twice. A refused task
+  create is now stored for 24 hours too, so send a new key after you fix the cause.
 
 ## Management
 
