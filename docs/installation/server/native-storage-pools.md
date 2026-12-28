@@ -41,6 +41,12 @@ The table first shows the last observed state and its time. With
 `storagenode.edit`, opening the tab or selecting **Refresh** also requests
 current state, at most once a minute. A view-only user sees the recorded state.
 
+A newly added pool can show **Not exported** even when its filesystem and
+`dev` folder passed the folder check. Apply the NFS export pair on the owning
+node, then refresh the tab. **Ready** confirms that FOG recognizes the active
+pair and the expected filesystem. For administrator-managed exports, check
+the live NFS options as well as the configuration file.
+
 Select **Edit** to change **Minimum free space**, **Enabled**, or **Make this
 the default pool**. The path stays fixed after you add the pool. Changing the
 default preserves the locations of existing images. **On the node** shows
