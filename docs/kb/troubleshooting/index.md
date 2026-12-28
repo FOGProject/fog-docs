@@ -56,6 +56,7 @@ or github issues to report the problem and get help.
 - [[scheduled-tasks-remain-after-group-delete|Scheduled Tasks Remain After a Group Is Deleted]] — fixed on dev-branch
 - [[fos-scripts-fetch-failed|FOS Stops With "The postinit scripts from the FOG server failed"]] — FOS 1.7.0 and FOG 1.7.0
 - [[fos-scripts-no-tls-pin|FOS Refuses to Fetch the Scripts — Cannot Verify the TLS Certificate]] — FOS 1.7.0 and FOG 1.7.0
+- [[fos-release-missing-from-kernel-list|A Stable FOS Release Is Missing From the Kernel List]] — fixed on dev-branch
 - [[storage-node-cert-refused-name-not-permitted|Storage Node Web Certificate Refused — The FOG Web CA Does Not Permit the Name]] — FOG 1.6.0 and later
 - [[replication-cannot-run-as-storage-account|Replication Cannot Run as the Storage Account]]
 - [[macos-web-certificate-not-standards-compliant|Safari Rejects the FOG Web Certificate — Not Standards Compliant]] — fixed in FOG 1.7.0
