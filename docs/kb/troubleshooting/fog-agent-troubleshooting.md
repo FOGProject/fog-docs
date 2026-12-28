@@ -160,7 +160,7 @@ out, and the server refuses it. The line `directory rejoin: could not ask the
 server which features it offers` in the log, before the first 409, shows this case. Restart the
 `fog-agent` service while the network is up. The agent then collects its
 certificate, and you do not approve it again. Agents up to v0.1.55 have this
-fault. A later version asks the server again by itself
+fault. v0.1.56 asks the server again by itself
 (FOGProject/fogproject#4168).
 
 **"server does not support agent protocol 1".** The server URL points at a
