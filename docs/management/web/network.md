@@ -482,11 +482,9 @@ The **site storage nodes** of a scope are one of these:
 >name of a node that only an extra address puts in the network. FOG sends image
 >deploys and captures to that node there, but no snapins and no boot files.
 >
->A scope does not choose a node by an extra address when the node has **Serve
->images over HTTPS** on, or when the image is a WIM image. It also does not for
->a capture when the node accepts captures over HTTPS. The list does not name a
->node with **Serve images over HTTPS** on that only an extra address puts in
->the network. See
+>The list does not name a node with **Serve images over HTTPS** on that only an
+>extra address puts in the network. For all the cases where a scope does not
+>choose a node by an extra address, see
 >[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
 
 Choose the nodes when they are on another network than the clients, for

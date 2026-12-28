@@ -573,7 +573,9 @@ Give the NAS one address in each network. The image data then does not go
 through a router or a firewall.
 
 A setup with several storage nodes for one NAS, one for each address, keeps
-working. **Max Clients** then counts for each node.
+working. Never give the NAS two addresses in the same network there. **Max
+Clients** then counts for each node, so for each address. Set it on each node to
+the number of clients that one network may image at once.
 
 ### Image size on a remote master
 
