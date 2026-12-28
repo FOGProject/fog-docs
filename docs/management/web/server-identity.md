@@ -5,6 +5,8 @@ aliases:
     - Server Label
     - FOG_SERVER_LABEL
     - FOG_SERVER_COLOR
+    - FOG_IPXE_USE_SERVER_COLOR
+    - FOG_IPXE_SHOW_SERVER
 description: show which FOG server you are signed in to, with a label, a color, the host name and the IP address on every page
 context_id: server-identity
 tags:
@@ -34,8 +36,8 @@ The top bar shows:
 When a label is set, the browser tab title starts with it, for example
 `Production · Hosts`.
 
-The sign-in page shows none of this, so the server tells nothing about itself
-to a person who is not signed in.
+The sign-in page shows none of this. The network boot menu shows it only when you
+turn that on, see [[#Show the server in the network boot menu]].
 
 ## Set the label and the color
 
@@ -52,6 +54,27 @@ are empty after an install or an upgrade.
 
 FOG accepts the color only as six hex digits, for example `C0392B`. FOG ignores
 any other value and shows no color.
+
+## Show the server in the network boot menu
+
+The network boot menu can show the same server. Go to **FOG Configuration → FOG
+Settings → FOG Boot Settings**. Both settings are off after an install or an
+upgrade.
+
+| Setting | What it does |
+|---|---|
+| **FOG_IPXE_USE_SERVER_COLOR** | The background of the menu gets the color of **FOG_SERVER_COLOR**. FOG picks white or black text, whichever is easier to read. The other `FOG_IPXE` color settings are not used while it is on. |
+| **FOG_IPXE_SHOW_SERVER** | The bottom right of the menu shows the label, the host name and the IP address, for example `Production - fogserver (10.255.20.1)`. |
+
+- Every person who can start a computer from the network sees them, without a
+  sign-in. That is why they are off.
+- Your own background picture stays. The color does nothing then, and the server
+  text is a line under the host line. See
+  [[management/server/supported-customizations#iPXE boot menu background|iPXE boot menu background]].
+- A computer that starts from a storage node shows the host name and the IP
+  address of that node.
+- The text line can hold only plain English letters, digits and signs. FOG leaves
+  out a label with another letter there, and shows the host name and the address.
 
 ## See also
 

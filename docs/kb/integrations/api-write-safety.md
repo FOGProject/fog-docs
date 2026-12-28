@@ -174,14 +174,33 @@ created twice.
 | FOG 1.9: the same key, but the caller may no longer see the object in the path. | The answer of a new request: 403 or 404. |
 | FOG 1.9, [[kb/integrations/api-v2\|version 2]]: a repeat of the create of a boot PIN, an image restore or a webhook. The caller may no longer see the new object, or it was deleted. | 422. |
 | The key is empty, longer than 255 characters, or not printable ASCII. | 400 [[kb/integrations/api-problems\|`idempotency.key_invalid`]]. |
-| The first request failed with a 5xx. | The server forgets the key. A retry runs again. |
+| The first request failed with a 5xx and changed nothing. | The server forgets the key. A retry runs again. |
+| FOG 1.9: the first request changed something, then failed with a 5xx. | The stored 5xx, with `Idempotent-Replayed: true`. The change does not run again. |
+| FOG 1.9: the first request changed something, then ended without an answer. | 409 [[kb/integrations/api-problems\|`idempotency.in_progress`]] for 24 hours. |
 
 A 4xx answer is stored too, so a retry of a refused request gets the same
-refusal. From FOG 1.9, the server does not store a 401, a 403 or a 404. After you
-give the caller the missing access, the same key works.
+refusal for 24 hours. Fix the cause, then send a new key. From FOG 1.9, this
+includes a refused task create, such as "This host already has an active task".
 
-Before you send a new key after a 422, or the same key after a 5xx, read the
-object. The first request may have made it.
+From FOG 1.9, the server does not store a 401, a 403 or a 404 when the request
+changed nothing. After you give the caller the missing access, the same key works.
+
+Before you send a new key after a 422, read the object. The first request may
+have made it. Before FOG 1.9, do the same before you repeat a request after a 5xx.
+
+### After a failed request (FOG 1.9)
+
+| What you get | What it means | What to do |
+|---|---|---|
+| A 5xx without `Idempotent-Replayed` | The first answer. The request may have changed something. | Send the same key again. |
+| A 5xx with `Idempotent-Replayed: true` | The first request changed something, then failed. | Read the object, then send a new key for what is missing. |
+| A 409 `idempotency.in_progress` that does not end | The first request changed something, then ended without an answer. | Read the object, then send a new key for what is missing. |
+
+An answer can hold a secret, such as a boot PIN, an agent token or a webhook
+secret. In the last two rows, that value is lost. Make a new one with a new key.
+
+The server records changes in the database. It does not record a change of a
+file, such as an uploaded snapin file.
 
 The update to this version counts as a change of access. A key from before the
 update answers 422, for up to 24 hours.

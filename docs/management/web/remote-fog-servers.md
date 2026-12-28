@@ -83,6 +83,12 @@ For example, **Apply source export** and **Compare hosts** show:
 **Show source groups** names `group.view`. **Pull group** names the permission
 of the read that failed, `group.view` or `host.view`. The HTTP status in the message is 401 or 403.
 
+>[!note] A plugin that hides storage (FOG 1.9)
+>A plugin can hide storage groups or nodes from some users. The owner of the
+>token must be able to see a storage node that has the image or the snapin, and
+>its storage group. If not, the pull stops with a 409. Without such a plugin
+>there is nothing to do.
+
 ## Add a server
 
 1. Open **Remote FOG Servers**.
