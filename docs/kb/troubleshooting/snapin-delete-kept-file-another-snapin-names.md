@@ -46,6 +46,19 @@ group, or in a group with a node at the same address and snapin path. If one
 does, it keeps the file there and logs which snapin names it. If the check
 itself fails, it keeps the file and logs that.
 
+## Two storage nodes on one NAS
+
+>[!info] On `dev-branch` now, and in stable with the next release (fogproject#4176)
+
+Two storage nodes can mount the same NAS. FOG sees two addresses, but the file is
+one file. So FOG now keeps the file when another snapin names it on **any**
+storage node. The log line is:
+
+*"Not deleting snapin file /opt/fog/snapins/setup.exe on Node2: snapin Office-Site2 (id 31) names the file setup.exe. It can use this file, because two storage nodes can use the same folder. Before you delete the file by hand, check that the storage nodes of that snapin do not use the same folder."*
+
+When the storage nodes have separate disks, the file is left over on that node.
+You can delete it by hand.
+
 ## Workaround
 
 None is needed: the file belongs to the other snapin. If you want the file gone,
