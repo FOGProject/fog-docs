@@ -20,11 +20,13 @@ with these columns. Then one or more of these happen:
 - Long text ends in `...`.
 - A list with one or two rows shows only a small part of the details.
 - A long list ends in blank space.
+- The line under the list has wrong numbers, for example
+  `Showing 13 to 3 of 3 entries`.
 
 ## Cause
 
 FOG used the rules of a normal row for the details: one line of text, and the
-height of one row.
+height of one row. It also counted the height of the details as rows.
 
 ## Fixed in
 
