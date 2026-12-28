@@ -1157,6 +1157,10 @@ the files of a computer when both are true:
 - nothing in the folder changed for 7 days;
 - no capture of that computer is queued or running.
 
+The 7 days count from the last change in the folder, not from the upgrade to
+FOG 1.9. So files that are already older go when the service starts after the
+upgrade. To keep them, copy them to another folder before you upgrade.
+
 It writes one line in its log for each folder that it deletes. A folder that
 holds anything other than regular files stays, and the log says so.
 
