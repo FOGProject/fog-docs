@@ -164,6 +164,12 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   not exist. Ask an administrator who can see the storage group to make the
   change, or give the user access to it. A server with no such plugin sees no
   change.
+- The **Remote FOG Servers** pages follow the same limit. A storage group or node
+  that a plugin hides from the user is not shown, cannot be changed and gets no
+  image or snapin there. A pull by another FOG server can stop too, when a plugin
+  hides the storage from the owner of the token. Give that user access to the
+  storage node and its group. See
+  [[management/web/remote-fog-servers#Permissions on the source token|Permissions on the source token]].
 - The image pages show no folder before the path when the primary storage group
   has no master node that is turned on, or when a plugin hides that node from
   the user. The **General** tab shows the reason. Before, FOG showed the folder
