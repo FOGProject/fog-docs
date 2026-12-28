@@ -396,8 +396,10 @@ login is then only the fallback. When the warning appears, it names one reason:
 | `AuthorizedKeysFile does not include ~/.ssh/authorized_keys` | The key is authorized, but sshd reads other files. Add `.ssh/authorized_keys` to `AuthorizedKeysFile`, or allow password login for the user. |
 
 In each case, without a working login every capture ends with
-`Unable to connect to ssh during move upload`. The installer does not change
-`sshd_config`. The password fallback is this block, followed by an sshd reload:
+`Unable to connect to ssh during move upload`. On FOG 1.9 and later, a capture
+to an additional storage pool is refused before it starts. See
+[[kb/troubleshooting/capture-refused-storage-node-ssh|Capture Refused — The Storage Node Does Not Answer or Refuses the Sign-in over SSH]].
+The installer does not change `sshd_config`. The password fallback is this block, followed by an sshd reload:
 
     Match User fogproject
         PasswordAuthentication yes
@@ -481,8 +483,7 @@ FOG could not look for older generations of images in this storage pool. They ar
 
 >[!warning]
 >Do not delete the `.chunks` folder itself. Other FOG servers can use it. The
->message names only the folder of this server. Delete that folder only when you
->no longer need the older generations in it.
+>message names only the folder of this server.
 
 ## A node that is its own FOG server (1.6)
 

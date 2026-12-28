@@ -1426,7 +1426,7 @@ The FOGImageVerify log (`fogimageverify.log`) shows the progress:
 To turn the index off, clear the setting. FOG keeps the `.idx` files that
 exist. It does not read them yet, so you can delete the `.chunks/index` folder.
 Do not delete the `.chunks` folder itself. It also holds the
-[[#Image archive|image archive]], and other FOG servers can use it.
+[[1.6/management/web/images#Image archive|image archive]], and other FOG servers can use it.
 
 ### Image archive
 
