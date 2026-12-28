@@ -740,7 +740,7 @@ To start a check without an image task, use the Disk Diagnostics task. See [[man
 
 ### Performance tab
 
-The **Performance** tab of a host is under the **History** menu. It is read only. It has one row for each run of the Performance Test task, newest first. The columns are Date, Disk, Disk MB/s, Network MB/s, Decompress MB/s, Ratio, Format, Limited by, Kernel and Init. A rate of `not measured` means that FOS skipped the stage. **Limited by** names the slowest stage. See [[slow-imaging-performance|Slow Imaging — How to Measure Where the Time Goes]].
+The **Performance** tab of a host is under the **History** menu. It is read only. It has one row for each run of the Performance Test task, newest first. The columns are Date, Disk, Disk MB/s, Network MB/s, Decompress MB/s, Ratio, Format, Limited by, Kernel and Init. A rate of `not measured` means that FOS skipped the stage. **Limited by** names the slowest stage. In FOG 1.9 and later, the link **Compare with this model** opens the [[1.6/management/web/reports#The Performance Report|Performance Report]] for the model of the host. See [[slow-imaging-performance|Slow Imaging — How to Measure Where the Time Goes]].
 
 ### Firmware tab
 
