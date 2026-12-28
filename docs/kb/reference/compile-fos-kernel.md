@@ -2,10 +2,9 @@
 title: Compile FOS kernel
 aliases:
     - Compile FOS kernel
-description: index page for compile-fos-kernel
+description: How to build your own FOS kernel with build.sh, change its drivers, keep the change, and serve the kernel to chosen hosts
 context_id: compile-fos-kernel
 tags:
-    - in-progress
     - how-to
     - kernel
     - fos
@@ -13,113 +12,86 @@ tags:
 
 # Compile FOS kernel
 
-FOS kernels (Linux kernel used by the FOG OS - a minimal Linux OS doing
-all the imaging work) are updated regularly to provide drivers for newer
-hardware and fix issues. The vanilla Linux kernel is used and very few
-(currently none) patches are added to keep it as close to the official
-source as possible. In case you want to compile your own binaries for
-whatever reason you might want to follow the below instructions.
+The FOS kernel is the Linux kernel that a client boots for an imaging task. The
+FOG Project updates it regularly for new hardware. Build your own only when you
+need a driver or an option that the released kernel does not have. First try the
+newest released kernel: see [[manual-kernel-upgrade|Manual Kernel Upgrade]].
 
-## Prerequisites
+## Use the build script
 
-To be able to build the kernel from source you need tools to checkout
-and compile source code:
+Build with `build.sh` from the [fos repository](https://github.com/FOGProject/fos).
+Do not build a plain kernel from kernel.org with only the FOG configuration file.
+The script also adds the FOG kernel patches, the extra network drivers, and the
+firmware files that are built into the kernel. A plain kernel has none of these.
 
-    debian/ubuntu# sudo apt install git build-essential flex bison libelf-dev
-    fedora/centos# sudo yum install git gcc gcc-c++ make flex bison elfutils-libelf-devel 
+You need a Debian or Red Hat based Linux computer. It does not have to be the FOG
+server.
 
-## Build script
+```bash
+git clone https://github.com/FOGProject/fos
+cd fos
+./build.sh --install-dep --kernel-only --arch x64
+```
 
-Within the fos repository a build script is provided:
+`--install-dep` tries to install the build tools. The script downloads the
+kernel source and the firmware files, so it needs internet access.
 
-    git clone https://github.com/FOGProject/fos
-    cd fos
-    ./build.sh --kernel-only --arch x64
+| Client | `--arch` | Result in `dist/` |
+|---|---|---|
+| Intel/AMD 64-bit | `x64` | `bzImage` |
+| Intel/AMD 32-bit | `x86` | `bzImage32` |
+| ARM 64-bit | `arm64` | `arm_Image` |
 
-## Manual compilation
+Add `--noconfirm` to build with no questions. `./build.sh --help` lists every
+option.
 
-Checkout the code and download our config header files from github. The
-header files need to be a little different for BIOS and UEFI and
-therefore I usually checkout the source twice to have one ready for each
-platform.
+## Change a driver or an option
 
-    mkdir fos
-    cd fos
-    wget https://www.kernel.org/pub/linux/kernel/v5.x/linux-5.10.83.tar.gz
-    tar xzf linux-5.10.83.tar.gz
-    cd linux-5.10.83/
-    git clone git://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+1. Run the script without `--noconfirm`.
+2. Answer `y` to "Would you like to edit the config file". The kernel menu opens.
+3. Change the options, save, and leave the menu.
+4. Answer `y` to "We are ready to build are you".
 
-Up to this point your kernel source is prepared and ready. Now you need
-to choose which architecture you want to compile for: Intel/AMD 64 bit
-or 32 bit or ARM 64 bit.
+Set a driver to built in (`y`), never to module (`m`). The FOS kernel does not
+load modules.
 
-### Intel/AMD 64 bit
+**Keep your change.** Each kernel build deletes `kernelsourcex64/` and starts from
+`configs/kernelx64.config`. Copy your configuration back after the build, or the
+next build loses it:
 
-    make mrproper
-    wget -O .config https://github.com/FOGProject/fos/raw/master/configs/kernelx64.config
-    make oldconfig
-    #if you wish to customize the config further with different drivers or options uncomment this line and use the menu to adjust config options
-    #make menuconfig
-    make -j $(nproc) bzImage
-    #to not overwrite the default kernel, change the name of the destination file in the cp command
-    cp arch/x86/boot/bzImage /var/www/html/fog/service/ipxe/bzImage
+```bash
+cp kernelsourcex64/.config configs/kernelx64.config
+```
 
-### Intel/AMD 32 bit
+**Check your change.** The kernel build drops an option without a message when
+another option that it needs is off. So look for your option after the build:
 
-    make mrproper
-    wget -O .config https://github.com/FOGProject/fos/raw/master/configs/kernelx86.config
-    make ARCH=i386 oldconfig
-    #if you wish to customize the config further with different drivers or options uncomment this line and use the menu to adjust config options
-    #make menuconfig
-    make ARCH=i386 -j $(nproc) bzImage
-    #to not overwrite the default kernel, change the name of the destination file in the cp command
-    cp arch/x86/boot/bzImage /var/www/html/fog/service/ipxe/bzImage32
+```bash
+grep CONFIG_IWLWIFI kernelsourcex64/.config
+```
 
-### ARM 64 bit
+## Serve the kernel
 
-    make mrproper
-    wget -O .config https://raw.githubusercontent.com/FOGProject/fos/master/configs/kernelarm64.config
-    make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- oldconfig
-    #if you wish to customize the config further with different drivers or options uncomment this line and use the menu to adjust config options
-    #make menuconfig
-    make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j $(nproc) Image
-    #to not overwrite the default kernel, change the name of the destination file in the cp command
-    cp arch/arm64/boot/Image /var/www/html/fog/service/ipxe/arm_Image
+1. Copy the kernel to the FOG server under **its own name**, in
+   `service/ipxe/` of the FOG web folder. That is usually
+   `/var/www/html/fog/service/ipxe/`:
 
-## Additional patches
+   ```bash
+   cp dist/bzImage /var/www/html/fog/service/ipxe/bzImage-custom
+   ```
 
-As mentioned above the number of additional patches is kept low. For
-quite some time in the 4.x kernel series we added the following patches
-which are not need for 5.x kernels anymore.
+2. In the web UI, open one test host and set **Host Kernel** to
+   `bzImage-custom`.
+3. Run a task on that host. Then set more hosts.
 
-### drivers/net/usb/r8152.c
+Do not overwrite `bzImage`. A FOG update replaces it, but it keeps a file with
+any other name. See
+[[supported-customizations#kernels-and-inits-bzimage-initxz-|Supported customizations]].
 
-See
-<https://forums.fogproject.org/topic/12465/microsoft-surface-go-usb-c-to-ethernet-adapter-compatibility>
+If your clients use Secure Boot, the kernel needs a signature that they trust.
+See [[secure-boot-signing|Secure Boot: signing FOS with your own key]].
 
-Search for
+## Related pages
 
-    REALTEK_USB_DEVICE(VENDOR_ID_REALTEK
-
-and add this line
-
-    {REALTEK_USB_DEVICE(VENDOR_ID_MICROSOFT, 0x0927)}
-
-### drivers/scsi/storvsc_drv.c
-
-This is an important patch to help prevent from major performance issues
-in HyperV:
-<https://forums.fogproject.org/topic/6695/performance-decrease-using-hyper-v-win10-clients>
-
-Search for
-
-    blk_queue_virt_boundary
-
-Delete the line and add this instead
-
-    if (PAGE_SIZE - 1 < 4096) {
-        blk_queue_virt_boundary(sdevice->request_queue, 4096);
-    } else {
-        blk_queue_virt_boundary(sdevice->request_queue, PAGE_SIZE - 1);
-    }
+- [[customize-the-fos-init|Customize the FOS init]]
+- [[wifi-imaging|Imaging over Wi-Fi]]
