@@ -29,7 +29,8 @@ community-maintained compatibility list.
 -   **Disks and controllers:** SATA, NVMe, and most common storage controllers
     are handled by the FOS kernel.
 -   **Network:** most onboard wired NICs work out of the box. Wireless is not used
-    for imaging — FOG always images over a wired connection.
+    for imaging — FOG always images over a wired connection. See
+    [[wifi-imaging|Imaging over Wi-Fi]] for the reasons.
 
 The FOS kernel bundles drivers for a very wide range of hardware. When a
 brand-new machine isn't recognized, the usual fix is a newer kernel — see

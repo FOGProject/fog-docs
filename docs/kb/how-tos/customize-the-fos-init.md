@@ -4,7 +4,7 @@ aliases:
     - Customize the FOS init
     - Modify init.xz
     - Edit the FOS init
-description: How to add or change files inside the FOS init (init.xz, init_32.xz) for an initramfs init and for an older ext2 init, and how to serve the result to chosen hosts
+description: How to add or change files inside the FOS init (init.xz, init_32.xz) for an initramfs init and for an older ext2 init, how to build an init from source to add a program, and how to serve the result to chosen hosts
 context_id: customize-the-fos-init
 tags:
     - how-to
@@ -41,6 +41,9 @@ xz -dc init.xz | file -
 |---|---|---|
 | `ASCII cpio archive (SVR4 with no CRC)` | initramfs (newer inits) | [Append an overlay](#method-a-append-an-overlay-initramfs) |
 | `Linux rev 1.0 ext2 filesystem data` | ext2 image (older inits) | [Loop mount](#method-b-loop-mount-ext2) |
+
+To add a program that FOS does not have, use
+[Method C](#method-c-build-the-init-from-source).
 
 The 64-bit and 32-bit inits move from ext2 to initramfs because Linux is
 removing support for booting an ext2 init. The arm64 init
@@ -102,6 +105,45 @@ xz -9 --check=crc32 -c init.img > init-custom.xz
 This method does not work on an initramfs init, because there is no file
 system in it to mount.
 
+## Method C: build the init from source
+
+Use this method to add a program, or to change how one is built. FOS builds its
+init with [Buildroot](https://buildroot.org/), which compiles every program from
+source. A program that you copy from another Linux computer often does not run in
+FOS, because the libraries it needs are not there.
+
+You need a Debian or Red Hat based Linux computer. It does not have to be the FOG
+server.
+
+1. Get the source and start the build:
+
+   ```bash
+   git clone https://github.com/FOGProject/fos
+   cd fos
+   ./build.sh --install-dep --filesystem-only --arch x64
+   ```
+
+2. Answer `y` to "Would you like to edit the config file". The Buildroot menu
+   opens. Turn on the packages that you need, save, and leave the menu.
+3. Answer `y` to "We are ready to build are you". The script writes
+   `dist/init.xz`.
+
+Use `--arch x86` for `init_32.xz`, and `--arch arm64` for `arm_init.cpio.gz`.
+
+**To add your own files** in the same build, put them in
+`Buildroot/board/FOG/FOS/rootfs_overlay/` before you start, at the paths they must
+have inside FOS. Method A also works on an init that you built.
+
+**Keep your change.** Your package choices are in `fssourcex64/.config`. Later
+builds in the same folder use that file. Copy it to `configs/fsx64.config` to use
+it in a new copy of the source.
+
+An init that you build does not update itself. Build it again for each FOS
+release that you want.
+
+For a driver, you need a custom kernel and not a custom init. See
+[[compile-fos-kernel|Compile the FOS kernel]].
+
 ## A custom init and the script store
 
 A custom init that is built from a FOS release without the script store
@@ -112,7 +154,8 @@ server. A custom init must not run a file from a share.
 
 ## Compress with `--check=crc32`
 
-Both methods use `xz --check=crc32`. The Linux xz decoder accepts only CRC32
+Methods A and B use `xz --check=crc32`. The build script in Method C does this for
+you. The Linux xz decoder accepts only CRC32
 or no check. xz's default is CRC64, and a client fails to boot an init
 compressed with it.
 
