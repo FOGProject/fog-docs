@@ -62,6 +62,33 @@ To fix it, update the storage node, then try again.
 - **When you create the task:** FOG makes no task.
 - **When the upload ends:** the upload stays in the pool. The message also names the folder that holds it. The capture lands on the next try after the update.
 
+## Deploy from a pool
+
+When FOG chooses the storage node of a deploy, it skips a node that cannot send
+the image, because the pool is turned off or its disk is not mounted. Another
+node of the storage group with a copy sends it. When no node can, FOG refuses
+the task at once:
+
+> The image W11 cannot be deployed. Its storage pool /srv/pool2 on the storage node node1 is turned off, and no other storage node can serve it.
+
+Turn on the pool, or mount the disk, and deploy again.
+
+| Case | What FOG does |
+|---|---|
+| Multicast | Only the master node sends. FOG refuses when the master node cannot send, also when another node has a copy. |
+| A location sets the storage node or group of the computer | FOG stays inside that limit, and refuses when nothing in it can send the image. |
+| A group of computers | One image that cannot be sent refuses the task of the whole group. |
+| A scheduled task that runs once | FOG tries it again until it runs. |
+| A scheduled task that repeats | FOG skips this run. |
+| The disk of another storage node | FOG uses the state that it read in the last 10 minutes. After you mount the disk, open the **Storage Pools** tab of that node. When FOG has no state, it accepts the task, and the computer checks at its boot. |
+
+The log of the FOG Task Scheduler service shows a scheduled task that was
+refused. A user who may not see the storage node gets a message without the name
+of the pool and the node.
+
+The screen of a computer that boots does not name the pool or the storage node.
+The FOG error log on the server has the full text.
+
 ## Replace a disk intentionally
 
 Take the affected pool out of service before changing disks. On the main server, identify the native node ID, exact pool ID, and UUID currently recorded for that pool. On the owning node, mount the replacement at the same path, verify its image data, and confirm the new UUID on both the pool root and its `dev` directory.

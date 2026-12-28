@@ -139,6 +139,16 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   Before, the capture went on and left an image with a missing or wrong file.
   Check the free space and the permissions of the image folder on the storage
   node, then capture again.
+- A deploy or a multicast is refused when no storage node can send the image,
+  because its [[installation/server/native-storage-pools#Deploy from a pool|storage pool]]
+  is turned off or the disk of the pool is not mounted. Before, FOG made the
+  task, and the computer refused it at its boot. The message names the pool and
+  the storage node. Turn on the pool or mount the disk, then deploy again. An
+  image outside an extra storage pool deploys as before.
+- When you remove a storage pool, FOG deletes the parts of HTTPS captures that
+  were cut off in it. It does not delete a whole upload of a failed capture. It
+  refuses the removal and names the folder. Copy what you need, delete the
+  folder, and remove the pool again.
 - [[kb/integrations/api-write-safety#After a failed request (FOG 1.9)|An API request that fails after its change]]
   does not run again with the same `Idempotency-Key`. A repeat gets the stored
   answer, or a 409. Before, a repeat could make the change twice. A refused task
