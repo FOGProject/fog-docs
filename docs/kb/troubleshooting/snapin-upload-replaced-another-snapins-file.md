@@ -55,8 +55,10 @@ needs the file. See
 
 A file delete that is still queued for an older snapin of the same name could
 remove a file from `uploadsnapinfiles`. FOG now cancels that delete before it
-writes the new file. While FOG deletes the old file, the route answers 409, and
-nothing is written. Try again later.
+writes the new file. A new snapin with a file, and a new file on the snapin
+page, do the same. While FOG deletes the old file, the upload is refused, and
+nothing is written: *"The storage server is deleting an old file with the name
+\<file\> now. Try again later."* The API answers 409 (`request.conflict`).
 
 The check covers the storage group the file is uploaded to. A snapin can also
 belong to other storage groups, and Storage Sync copies its file into them.
