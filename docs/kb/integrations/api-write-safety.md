@@ -174,15 +174,14 @@ created twice.
 | FOG 1.9: the same key, but the caller may no longer see the object in the path. | The answer of a new request: 403 or 404. |
 | FOG 1.9, [[kb/integrations/api-v2\|version 2]]: a repeat of the create of a boot PIN, an image restore or a webhook. The caller may no longer see the new object, or it was deleted. | 422. |
 | The key is empty, longer than 255 characters, or not printable ASCII. | 400 [[kb/integrations/api-problems\|`idempotency.key_invalid`]]. |
-| The first request failed with a 5xx and changed nothing. | The server forgets the key. A retry runs again. |
-| FOG 1.9: the first request changed something and then failed with a 5xx. | The stored 5xx. If the server stopped before it stored an answer, 409 for 24 hours. |
+| The first request failed with a 5xx. | The server forgets the key. A retry runs again. |
 
 A 4xx answer is stored too, so a retry of a refused request gets the same
 refusal. From FOG 1.9, the server does not store a 401, a 403 or a 404. After you
 give the caller the missing access, the same key works.
 
-Before you use a new key after a 422, a repeated 5xx or a 409 that does not end,
-read the object. The first request may have made it.
+Before you send a new key after a 422, or the same key after a 5xx, read the
+object. The first request may have made it.
 
 The update to this version counts as a change of access. A key from before the
 update answers 422, for up to 24 hours.
@@ -193,8 +192,8 @@ update answers 422, for up to 24 hours.
 - If the server cannot read or write its key store, a request that carries a key
   answers 503 [[kb/integrations/api-problems|`server.unavailable`]].
   It does not run the request without protection. From FOG 1.9, you get the same
-  answer when the server cannot read the access of the caller. Send the same
-  key again.
+  answer when the server cannot read the access of the caller or the new object.
+  Send the same key again.
 
 ## Rate limits
 
