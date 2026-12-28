@@ -84,6 +84,13 @@ Sector size mismatch
 This is a refusal, not a corruption — nothing has been written to the disk at
 this point.
 
+If FOS cannot read the sector size of the target disk, it also stops before it writes
+(in a FOS release after 2026-12-27):
+
+```
+Could not read the sector size of /dev/sda, so FOS did not write to it. Check this disk.
+```
+
 ### NVMe targets can be reformatted to match
 
 NVMe namespaces can often be **low-level reformatted** to a different logical
@@ -114,6 +121,16 @@ sector size, FOS reformats it to match instead of simply refusing:
 > 512-byte LBA format; those can only receive 4Kn images. No other device type
 > can be re-sectored — see the per-type breakdown below. In every case where the
 > geometry can't be matched, FOS refuses rather than produce a bad disk.
+
+## Capture a 4Kn image again
+
+The space before the first partition can hold a part of the boot loader. A FOS from
+2026-12-27 or older saves only one eighth of that space from a **4Kn** disk. A newer
+FOS saves all of it, up to 1 MiB.
+
+- An image that you have does not change. If a computer does not start after a deploy
+  of a 4Kn image, capture the image again with a newer FOS.
+- Images from disks with 512-byte logical sectors do not have this fault.
 
 ## Sector sizes by device type
 

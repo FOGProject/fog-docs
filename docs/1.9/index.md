@@ -45,6 +45,13 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   they stayed until you deleted them. The 7 days count from the last change in
   the folder, not from the upgrade. So older files go right after the upgrade.
   To keep them, copy them to another folder before you upgrade.
+- [[kb/troubleshooting/check-in-refused-for-one-minute|A refused check-in stops]]:
+  when the server has no task for a computer, FOS stops after about one minute and
+  shows the reason. Before, it tried again without a limit. A computer that waits
+  for its turn still waits. This needs a FOS release after 2026-12-27.
+- [[kb/troubleshooting/capture-could-not-read-partition-table|A capture stops without a partition table]]:
+  FOS stops when it cannot read the partition table of a disk that has partitions.
+  Before, the image got an empty table. This needs a FOS release after 2026-12-27.
 - [[kb/troubleshooting/capture-refused-deleted-image-folder#A snapin upload is refused (FOG 1.9)|A snapin upload is refused]]
   while a snapin in Recently Deleted holds the file, also when the saved copy of
   that snapin is damaged. Delete that snapin permanently, or use another file
