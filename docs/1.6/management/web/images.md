@@ -771,7 +771,7 @@ With this choice, FOS keeps every other entry. For example, an entry that an ear
 for a partition that is gone stays. FOS has no proof that such an entry is dead,
 because the partition was not on the disk before this deploy.
 
-Choose **Also remove known OS entries on disconnected disks** to include known
+Choose **Also remove disconnected disk entries** to include known
 Windows Boot Manager, shim and GRUB entries whose short GPT path references
 a partition on none of the disks FOS detects. This includes a system on a disk
 that is unplugged during the deploy. Its firmware entry may need to be recreated
@@ -815,7 +815,7 @@ of the partition numbers. A disk without any shows **No partitions**.
 |---|---|
 | **Partition** | The partition number. |
 | **Size** | The size of the partition. |
-| **File System** | The file system on the partition. |
+| **File System** | The file system on the partition. An LVM partition shows **LVM**. |
 | **Encryption** | **BitLocker**, **LUKS**, **None** or **Unknown**. |
 | **Capture** | How the partition was copied. See the list below. |
 | **Can Be Resized** | **Yes** or **No**. |
