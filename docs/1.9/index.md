@@ -82,6 +82,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - A plugin that hooks the module pages: the `MODULE_ADD*` and
   `MODULE_GENERAL_FIELDS` events no longer fire, and `TABDATA_HOOK`,
   `PLUGINS_INJECT_TABDATA` and `EDIT_INFO_DATA` no longer fire for a module.
+- [[1.6/installation/server/command-line-options#Unattended updates|An unattended update]]
+  installs nothing when nothing is new. Before, it ran the installer every night
+  and restarted the FOG services. The first run after this change still installs.
+- `updatefog.sh` that you run by hand says how many imaging tasks are active
+  before it asks to continue. The update can interrupt them.
 - Only root can read `fog_update_error.log`, the full output of `updatefog.sh`.
   See [[1.6/management/web/config#Automatic updates|the update log]].
 - [[kb/troubleshooting/capture-refused-deleted-image-folder#A snapin upload is refused (FOG 1.9)|A snapin upload is refused]]
