@@ -86,6 +86,9 @@ The log of the FOG Task Scheduler service shows a scheduled task that was
 refused. A user who may not see the storage node gets a message without the name
 of the pool and the node.
 
+The screen of a computer that boots does not name the pool or the storage node.
+The FOG error log on the server has the full text.
+
 ## Replace a disk intentionally
 
 Take the affected pool out of service before changing disks. On the main server, identify the native node ID, exact pool ID, and UUID currently recorded for that pool. On the owning node, mount the replacement at the same path, verify its image data, and confirm the new UUID on both the pool root and its `dev` directory.
