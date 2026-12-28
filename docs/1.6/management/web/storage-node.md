@@ -245,7 +245,7 @@ of a node does not get the password.
 
 | Node | Which key FOG accepts |
 |---|---|
-| A FOG storage node | One of the keys that the installer on the node reported. The node signs this report with its [[#The report key of a node|report key]]. |
+| A FOG storage node | One of the keys that the installer on the node reported. The node signs this report with its [[#The report key of a node\|report key]]. |
 | A server that reports no keys, for example a NAS | The key that FOG saw at the first sign-in. FOG remembers it for this address and port. |
 
 FOG does not check the first sign-in to a server that reports no keys, because it
@@ -784,8 +784,9 @@ replication only.
 
 The **Serve images over HTTPS** checkbox is on the node create and edit pages.
 When it is checked, the node may serve images for a deploy over HTTPS, with a
-read token for each deploy task, instead of NFS. The box is off by default. An
-upgrade changes nothing for a node until you check the box.
+read token for each deploy task, instead of NFS. In FOG 1.9 the box is on for a
+new node, and it was off in earlier versions. An upgrade keeps the box of a node
+as it is.
 
 ### When FOG offers HTTPS
 
