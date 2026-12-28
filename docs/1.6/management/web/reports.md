@@ -7,6 +7,7 @@ description: What the FOG reports answer, how the date window works, how to expo
 context_id: reports
 tags:
     - 1_7-changes
+    - 1_9-changes
     - reports
     - management
     - web-management
@@ -62,6 +63,37 @@ default range so it shows you something useful before you touch anything.
 | **Storage Report** | How much the image estate weighs, and where it is meant to live | Last 365 days |
 | **Run History** | What ran, and when it started and finished | Last 24 hours |
 | **Audit Report** | Who changed what, who was refused, and when | Last 30 days |
+| **Performance Report** (FOG 1.9 and later) | Which computers are slower than others of the same model | Last 365 days |
+
+### The Performance Report
+
+>[!info] Applies to FOG 1.9 and later
+
+The **Performance Report** compares computers of one model. It uses the results of the [[management/web/tasks#Performance Test|Performance Test]] task. It starts no test itself.
+
+For each host, the report takes the newest result in the date window. It compares each rate with the median of the model. The median is the middle value, so one broken disk does not move it.
+
+A host is **slow** when a rate is below 75 % of the median of its model. FOG shows a median only when at least three hosts of the model have a result.
+
+The model comes from the [[management/web/hardware-models|hardware model]] of the host. A host without one uses the manufacturer and the product name of its inventory.
+
+The **By model** tab has one row for each model:
+
+| Column | What it shows |
+|---|---|
+| **Model** | The model. **Unknown model** holds the hosts that have no model and no inventory. FOG does not compare those hosts. |
+| **Computers** | The number of hosts with a result. |
+| **Median disk** | The median read rate of the disk. |
+| **Median network (on the wire)** | The median network rate. FOG divides the rate of the task by the compression ratio of the test image. So hosts that tested with different images are comparable. |
+| **Median decompression** | The median rate, with the format and the test image. Different images give different rates, so FOG compares only hosts that used the same image. The name of the image needs the `image.view` permission. |
+| **Slow computers** | The number of slow hosts. |
+
+The **Computers** tab has one row for each host. The slow hosts are first. A rate shows its percentage of the median, for example `480 (23 %)`. **Slow stages** names the stages that are slow. **Deploy limited by** is the slowest stage of the host itself, as the task reports it.
+
+All rates are in MB/s. Use **Model** at the top to show one model. The **Performance** tab of a host has the link **Compare with this model**, which opens the report for its model.
+
+>[!note]
+>Slow means slower than the others. It does not mean that the hardware is faulty. Check the network path, the storage node and the type of the disk first. See [[slow-imaging-performance|Slow Imaging — How to Measure Where the Time Goes]].
 
 ## The lists
 
@@ -314,7 +346,7 @@ Management cannot read them through the Imaging Report either.
 
 | Report | Requires |
 |---|---|
-| Fleet Report, Hardware Report, Disk Health | `host.view` |
+| Fleet Report, Hardware Report, Performance Report, Disk Health | `host.view` |
 | Imaging Report, Run History | `task.view` |
 | Snapin Report | `snapin.view` |
 | Storage Report | `storagenode.view` |

@@ -99,6 +99,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Management
 
+- [[1.6/management/web/reports#The Performance Report|The Performance Report]]:
+  compare the Performance Test results of computers of one model, and find the
+  slow ones
 - [[management/server/fog-share|Share a Folder with SMB or NFS]]: share a
   folder of a server or storage node, read-only or writable for named SMB
   users, with the `fog-share` command

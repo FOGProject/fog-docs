@@ -99,6 +99,11 @@ The name is the slowest of the stages that FOS measured. A stage that FOS did no
 The result also shows on the **Performance** tab of the host, under **History**. The newest run is
 first. See [[1.6/management/web/hosts#Performance tab|Performance tab]]. The column **Limited by** holds the name.
 
+>[!info] Applies to FOG 1.9 and later
+>To compare computers of one model, run the task on at least three of them. Then open
+>**Reports** → **Performance Report**. It names each computer that is slower than the others. See
+>[[1.6/management/web/reports#The Performance Report|The Performance Report]].
+
 >[!warning] The disk stage reads
 >The task measures the disk read speed. A deploy writes to the disk. A disk can read fast and write slowly.
 >When the task does not show `disk`, still run [[#Stage 1: Client disk write speed|Stage 1]] before you rule the disk out.
