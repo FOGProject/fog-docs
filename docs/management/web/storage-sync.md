@@ -855,9 +855,12 @@ the result, the time, the user and the message.
 For **Done** on a large file, **FOGImageVerify** must run on the storage node.
 See [How the replicator compares files](#how-the-replicator-compares-files).
 
-A node that does not answer when the copy starts shows **Failed**. A node that
-goes away during a copy stays on **Copying** while FOG tries again. The copy
-goes on when the node is back.
+A node that does not answer when the copy starts shows **Failed**.
+
+If the target node stops answering during a copy, its row stays **Copying** and
+says `<node> does not answer. FOG keeps trying.` The message goes away at the
+next check after the node answers, about a minute later. FOG does not stop the
+copy because of this check. The copy goes on when the node is back.
 
 When a copy that is not finished has had no sign from its service for 10
 minutes, the row shows **Last sign:** and the time.
