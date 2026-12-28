@@ -443,6 +443,15 @@ The **Host devices** table on the **Firmware** page lists each device of each ho
 
 Type in the box under a column header to filter that column. In FOG 1.9 and later, click **Column search** first to show the boxes. For example, type `Dell` under Manufacturer and `7090` under Model. In FOG 1.9 and later, the main search box looks for the full text in one column, so `Dell 7090` does not find a maker and a model that are in two columns. Select **Update offered only** to show only the devices with an offered release. Click a host name to open the host's Firmware tab.
 
+In FOG 1.9 and later, the card has two tabs, and **Update offered only** applies to both:
+
+- **By host** opens first. It has one row for each host, with the number of its devices, its updates, the date of its newest report and its firmware policy.
+    - **Updates** shows how many devices have an offered release, `No update offered`, or `No firmware report`. `No update offered` does not prove that the host is up to date, because only a Firmware Update task reports offered releases.
+    - Click the arrow in front of a host name to see the devices of that host.
+    - The search box also finds a host by one of its devices, for example `Thunderbolt`.
+    - A host that never reported firmware is in the list. A pending host is in the list only after it reported firmware.
+- **All devices** is the table with one row for each device.
+
 Only a Firmware Update task reports offered releases. A Firmware Inventory task reports the installed versions only. To see the offered releases, run a Firmware Update task, with `FOG_FIRMWARE_APPROVAL` set to `required` if nothing must be installed yet.
 
 A user who is limited to some sites sees only the hosts of those sites, in this table and in the host counts of the release table. The release table also hides, for that user, a decided release that is offered only to hosts outside those sites.

@@ -855,6 +855,37 @@ DELETE /fog/bootpin/<id>
 An id that does not exist answers `404`. `bootpin` is not a class. It has no
 generic list, get, or edit route.
 
+## Storage pools
+
+New in FOG 1.9. These routes list and change the
+[[installation/server/native-storage-pools|image storage pools]] of a storage
+node. They exist on `/api/v1` and on the unversioned routes, not on version 2.
+
+| Route | What it does | Needs |
+|---|---|---|
+| `GET /storagenode/<id>/pools` | Lists the pools, with the state that FOG read last. It does not contact the node. | `storagenode.view` |
+| `GET /storagenode/<id>/pools/state` | Reads the state of the pools from the node now, at most once a minute. | `storagenode.edit` |
+| `POST /storagenode/<id>/pools` | Adds a pool. Answers `201` and the pool. | Full access (`*`) |
+| `PATCH /storagenode/<id>/pools/<poolID>` | Changes `minFree`, `enabled` or `default`. | `storagenode.edit` |
+| `DELETE /storagenode/<id>/pools/<poolID>` | Removes a pool. It does not delete files on the node. | Full access (`*`) |
+
+```
+$ curl -s -X POST -H "Authorization: Bearer $TOKEN" \
+    -H 'Idempotency-Key: 0c7f3b52-8a51-4d0e-b7a3-5f1f3f0a9d11' \
+    -H 'Content-Type: application/json' \
+    -d '{"path":"/images2","minFree":53687091200}' \
+    https://fog.example.com/fog/api/v1/storagenode/3/pools
+```
+
+- `path` is the folder on the node. Only `POST` takes it, and it cannot change later.
+- `minFree` is the minimum free space in bytes. Send a whole number, not a text.
+- `sharedFilesystem` on `POST` is `true` when you confirm that the folder is on
+  the system disk of the node, or on the disk of another folder of FOG. Without
+  it, FOG refuses such a folder with `409`.
+- `notice` in the answer of a `PATCH` or a `DELETE` tells you what you must
+  still do on the node. It is null when there is nothing to do.
+- A node that does not answer is not an error. The state of its pools is `unknown`.
+
 ## Fields you leave out of a create
 
 When you create an object, a field that the request leaves out takes the
