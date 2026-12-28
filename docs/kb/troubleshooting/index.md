@@ -98,6 +98,7 @@ or github issues to report the problem and get help.
 - [[quick-registration-duplicate-host-names|Two hosts get the same name with Quick Registration]] — fixed in FOG 1.7.0
 - [[quick-registration-mac-conflict-and-missing-macs|Quick Registration Reports a MAC Conflict, or Leaves Out the Secondary MACs]] — fixed in FOG 1.7.0
 - [[memtest-kernel-not-recognized|FOG_MEMTEST_KERNEL Shows "This name is not a recognized file in the boot directory"]] — FOG 1.6 and later
+- [[stock-menu-entry-stays-on-top|Run Memtest86+ (or another stock entry) stays on the top boot menu instead of in Tools, Imaging or Secure Boot Enrollment]]
 - [[storage-node-not-registered|Storage Node Not in Storage Management After Install]] — fixed in FOG 1.7.0
 - [[storage-node-wol-class-fogcore-not-found|Wake-on-LAN Fails Through a Storage Node — Class "FOGCore" not found]] — fixed in FOG 1.7.0
 - [[mariadb-upgrade-collation-mix|Upgrading MariaDB — Illegal mix of collations]] — FOG 1.6 and later
