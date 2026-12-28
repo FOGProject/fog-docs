@@ -66,6 +66,23 @@ and that failed. The file `d1.mbr` of the image can be damaged.
 **Fix:** use a disk of the size of the source disk or larger, or capture the image
 again.
 
+## The disk is only just large enough for Windows
+
+```
+Warning: The disk /dev/sda is only just large enough for the image Lab. Windows needs about 4096 MiB of free space for its page file and its hibernation file, and may not start. Use a larger disk if it does not.
+```
+
+**Cause:** the files of the resizable image fit on the disk, but little space is
+left. The number is half of the memory of the computer. Windows makes its page
+file and its hibernation file again at the first start.
+
+**Fix:** the deploy goes on. When Windows does not start, use a larger disk. An
+image with hibernation off (`powercfg /h off` before the capture) needs less
+space.
+
+A FOS without this check shows no warning. The check is in FOS Latest from the
+first release after 2026-12-28.
+
 ## The deploy goes on with a warning
 
 This is about an image of the type **Multiple Partition Image - Single Disk** from

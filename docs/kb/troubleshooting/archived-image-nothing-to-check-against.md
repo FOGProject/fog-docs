@@ -56,7 +56,12 @@ The checksums of archived generation <number> of image ID <ID> on <path> are not
 ## A generation on a storage node
 
 The main server does not accept a list from a storage node for an older
-generation. FOG refuses such a deploy when you create the task:
+generation. The node must send the list while the generation is still the
+newest one. On a `dev-branch` from after 2026-12-28, that is within about a
+minute after the capture. An older FOG can take up to an hour, and a new
+capture in that time leaves the older generation without a list.
+
+FOG refuses such a deploy when you create the task:
 
 ```
 FOG has no recorded checksums for this archived generation on its storage node, so it cannot deploy it. Restore the generation as a new image, and deploy that image.
