@@ -40,6 +40,14 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   later than in FOG 1.8.
 - [[kb/integrations/api-versioning#The unversioned routes are frozen|API versioning]]:
   every answer on the unversioned API prefix carries a `Deprecation` header
+- [[1.6/management/web/images#Old files of a failed capture (FOG 1.9)|Files of a failed capture]]:
+  the files of a capture over HTTPS that failed are deleted after 7 days. Before,
+  they stayed until you deleted them. Copy them to another folder within 7 days
+  to keep them.
+- [[kb/troubleshooting/capture-refused-deleted-image-folder#A snapin upload is refused (FOG 1.9)|A snapin upload is refused]]
+  while a snapin in Recently Deleted holds the file, also when the saved copy of
+  that snapin is damaged. Delete that snapin permanently, or use another file
+  name.
 - [[1.6/management/web/config#Recently Deleted|Recently Deleted]] reports
   conflicting unique values when you restore plugin records.
 - [[management/web/location#Move from the Location plugin|The Location plugin is retired]]:

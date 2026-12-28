@@ -1148,6 +1148,22 @@ The log file is `/opt/fog/log/fogimageverify.log`. Find the settings in
 | `IMAGEVERIFYLOGFILENAME` | FOG Linux Service Logs | `fogimageverify.log` |
 | `IMAGEVERIFYDEVICEOUTPUT` | FOG Linux Service TTY Output | `/dev/tty7` |
 
+### Old files of a failed capture (FOG 1.9)
+
+When a capture over HTTPS fails, its files stay in `dev-https/<MAC>` in the
+image store. The FOGImageVerify service looks for them once a day. It deletes
+the files of a computer when both are true:
+
+- nothing in the folder changed for 7 days;
+- no capture of that computer is queued or running.
+
+It writes one line in its log for each folder that it deletes. A folder that
+holds anything other than regular files stays, and the log says so.
+
+The service does not delete these files while image verification is turned off
+(`IMAGEVERIFYGLOBALENABLED`). It never touches `dev/<MAC>`, the folder of a
+capture over NFS.
+
 ### The states
 
 | State | Meaning |
