@@ -2,7 +2,7 @@
 title: Native Image Storage Pools
 aliases:
     - Native Image Storage Pools
-description: Provision node-local image pools, verify their filesystem UUIDs, and replace a disk intentionally.
+description: Add and manage native image storage pools, choose a pool for a new image, and maintain pool exports.
 context_id: native-storage-pools
 tags:
     - installation
@@ -13,11 +13,64 @@ tags:
 # Native Image Storage Pools
 
 >[!info] Applies to FOG 1.9 and later
->This page covers native server-side provisioning. Additional pools are **NFSv3 only**. The existing NFSv4 pseudo-root stays on the legacy image path. [NFSv4 pool follow-up #3322](https://github.com/FOGProject/fogproject/issues/3322)
+>Native storage nodes can use additional image pools. External storage nodes keep their existing single image path.
+
+>[!note] Provisional interface details
+>The UI labels, messages, and API examples will be confirmed after [the pool API](https://github.com/FOGProject/fogproject/issues/4095) and [the Storage Pools tab](https://github.com/FOGProject/fogproject/issues/4096) merge. Screenshots in both themes will be added from that implementation.
+
+## Add and edit a pool
+
+Mount the filesystem on the owning node. Prepare the image folder and its
+writable `dev` directory for the FOG storage account. In the storage node's
+pool management tab, check the folder before saving it. FOG reads the
+filesystem UUID, free space, ownership, and export state on the node. Leave
+the UUID to FOG. A pool cannot contain another storage folder of the same
+machine or be contained by one. If the check asks you to confirm a shared
+filesystem, verify that the mount and folder match your intended layout.
+
+| Action | Required access |
+| --- | --- |
+| List pools | `storagenode.view` |
+| Edit minimum free space, enabled state, or default | `storagenode.edit` |
+| Add or remove a pool | Full access |
+
+The path stays fixed after you add the pool. Changing the default preserves
+the locations of existing images. Use the export state on the page to decide
+whether to update exports on the owning node. The pool page leaves exports to
+the installer or the administrator.
+
+### Minimum free space
+
+The minimum is a threshold for new captures and replica data. A capture is
+refused and a replica waits if the pool is known to be below its minimum. If
+FOG cannot read the available space, it logs the condition and continues. The
+threshold leaves existing deploy, delete, and in-sync replication behavior in
+place and does not reserve space for a task.
+
+## Choose a pool for a new image
+
+When the primary storage group's master has additional pools, choose the
+default or a named pool when creating the image. Other nodes resolve their
+own storage locations. To check the placement, view the storage pool on the
+image's details. If an assigned pool becomes unavailable, FOG reports the
+problem and the image remains assigned to that pool.
+
+## Remove an unused pool
+
+FOG refuses removal while an image, archived generation, active task, or
+pending delete still needs the pool. Removing an unused pool leaves the files
+on disk. Before unmounting a disk, update the exports on the owning node and
+check for any remaining NFSv4 alias mount.
+
+## REST API
+
+The pool API uses the same permissions and validation as the storage node
+page. Route examples and response fields are provisional pending the merged
+API and its OpenAPI reference.
 
 ## Provision an approved pool
 
-The FOG installer reads enabled pool records for the native node it is running on. It provisions existing approved records. Pool creation, image placement, and conversion of imaging consumers are tracked separately in [FOG issue #3128](https://github.com/FOGProject/fogproject/issues/3128). The node's existing image and FTP/SFTP paths continue to serve its legacy default. External NAS nodes retain their single legacy default, and snapin storage uses its existing path.
+The FOG installer reads enabled pool records for the native node it is running on. It provisions existing approved records. The node's existing image and FTP/SFTP paths continue to serve its legacy default, and snapin storage uses its existing path.
 
 1. On the owning node, mount the filesystem at the approved pool path. Prepare the `dev` directory on the same filesystem with the access required by the existing FOG NFS setup.
 2. Use `findmnt -rn -o UUID --target` on the pool root and its `dev` directory. Both should report the recorded filesystem UUID. Use the UUID of the filesystem that backs the path, including the system filesystem when that placement is intentional.
@@ -29,6 +82,20 @@ A failed pool check is reported while the installer continues its other work. If
 ## Administrator-managed NFS exports
 
 With `STORAGE_rebuild_nfs_exports` set to anything other than `yes`, or when using the installer option `--no-exportbuild`, FOG leaves the administrator's NFS files in place. The installer lists the additional roots that need exports. Configure the read-only root and writable `dev` as a pair, retain the established NFS access rules, and use unique export IDs. Keep the existing pseudo-root for legacy NFSv4 clients. If an earlier installation generated a pool drop-in, account for it before adding manual entries for the same paths.
+
+### NFSv4 aliases
+
+Pools exported by the native installer can be mounted over NFSv4 at
+`/.fog-pools-<pool-id>` under the existing pseudo-root. The root is read-only
+and the separate `dev` export is writable. Existing NFSv3 paths remain
+available and FOS continues to use NFSv3. Administrator-owned NFS exports do
+not automatically get a pool alias. Switching to manual management preserves
+existing working aliases.
+
+An alias can keep a disk busy after you withdraw its exports. Check the mount
+table and retire the alias mounts before unmounting the pool. If uninstall
+stops because an alias remains mounted, resolve that mount and rerun uninstall
+before removing image data. [Alias and uninstall behavior](https://github.com/FOGProject/fogproject/pull/3914)
 
 ## Capture to a pool
 
