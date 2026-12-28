@@ -164,6 +164,16 @@ only the hosts in your sites.
     button on the left hand menu. An image object requires a name and a
     image file path.
 
+### Storage pool
+
+>[!info] Applies to FOG 1.9 and later
+>The **Storage pool** field appears when the selected storage group's master has a choice of pools. Choose the default or a named pool for the new image. Other storage nodes use their own defaults.
+
+The **General** tab shows the image's storage pool on the master node of its
+primary group. If FOG cannot use that pool, the tab gives the reason. The
+pool choice is made at image creation and cannot be changed by editing the image.
+See [[installation/server/native-storage-pools|Native Image Storage Pools]].
+
 ### Image Name and Path
 
 -   **Image Name** is the friendly name used to identify the image

@@ -16,7 +16,7 @@ tags:
 >Native storage nodes can use additional image pools. External storage nodes keep their existing single image path.
 
 >[!note] Two-disk acceptance pending
->The Storage Pools workflow follows the merged 1.9 tab. Screenshots in both themes will come from the two-disk acceptance run. The new-image pool selection is tracked in [#4098](https://github.com/FOGProject/fogproject/issues/4098).
+>The Storage Pools workflow and new-image pool choice follow the merged FOG 1.9 implementation. Screenshots in both themes will come from the two-disk acceptance run.
 
 ## Add and edit a pool
 
@@ -62,11 +62,7 @@ deployments, deletions, and in-sync copies retain their usual behavior.
 
 ## Choose a pool for a new image
 
-When the primary storage group's master has additional pools, choose the
-default or a named pool when creating the image. Other nodes resolve their
-own storage locations. To check the placement, view the storage pool on the
-image's details. If an assigned pool becomes unavailable, FOG reports the
-problem and the image remains assigned to that pool.
+See [[1.6/management/web/images#Storage pool|Choose a storage pool when creating an image]] for the field on the create form and the read-only placement on the General tab.
 
 ## Remove an unused pool
 
