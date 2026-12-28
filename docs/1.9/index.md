@@ -19,6 +19,16 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[1.6/management/web/storage-node#Which address a client uses|An extra address of a storage node now serves images]]:
+  also an address that you added only for multicast. When a client's address is
+  in a DHCP scope that holds the extra address, but not the **IP Address** of the
+  node, unicast deploys and captures use the extra address over NFS. A scope with
+  no chosen nodes and no storage group can now also choose that node. Its clients
+  then use it, and wait when it is full. This does not happen for a WIM image, for
+  a node with **Serve images over HTTPS** on, or for a capture on a node with
+  **Accept captures over HTTPS** on. No setting turns this off. To go back,
+  remove the extra address on the **Addresses** tab. A multicast task can then
+  no longer use that address.
 - [[management/web/hardware-models#Rule order|Hardware model rules are one ordered list]]:
   FOG tries the rules from the top and stops at the first match. The upgrade
   keeps the order. A machine that got no model because two models matched it

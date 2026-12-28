@@ -555,18 +555,43 @@ run for a group whose master is an external node:
 
 ### One NAS on several networks
 
-A NAS often has one address on each client network. Make one storage group,
-and add one external node for each address. Then add a site-only scope for
-each network. See
-[[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
-A client then deploys from the address on its own network, and each image is
-in one group.
+A NAS often has one address on each client network. Add the NAS as one external
+node, and add its other addresses to that node. A client then deploys and
+captures over NFS through the address in its own network. **Max Clients** counts
+for the whole NAS.
 
-Give the NAS one address in each network, and never two in the same network. The
-image data then does not go through a router or a firewall.
+In this example, the NAS `nas` has two addresses: `10.0.1.5` in the client
+network `10.0.1.0/24`, and `10.0.2.5` in the client network `10.0.2.0/24`.
+`10.0.1.5` is the **IP Address** on the **General** tab.
 
-**Max Clients** counts for each node, so for each address. Set it on each node
-to the number of clients that one network may image at once.
+1. Open the node and select the **Addresses** tab.
+2. Enter `10.0.2.5` in **New Address**, then click **Add**. You need full access
+   (`*`).
+3. Go to **Network → DHCP Scopes**. For each client network that has no scope,
+   click **Add scope** and add one. Here the networks are `10.0.1.0/24` and
+   `10.0.2.0/24`. Leave **Site storage nodes** and **Site nodes from storage
+   group** empty. FOG then chooses the node by its address.
+4. On the **General** tab of the node, clear **Serve images over HTTPS**, then
+   click **Update**. A node that you add in FOG 1.9 has this box on. While it is
+   on, an extra address does not make the node a site node. A NAS serves no
+   HTTPS.
+5. On the NAS, let both networks use the NFS share.
+
+On the **DHCP Scopes** page, the scope `10.0.2.0/24` now shows
+`Automatic: nas (images only)`. The scope `10.0.1.0/24` shows `Automatic: nas`.
+A client at `10.0.2.77` uses `10.0.2.5`. A client at `10.0.1.77` uses
+`10.0.1.5`.
+
+If FOG manages DHCP, you cannot add a scope for the Primary network. You do not
+need one there when the **IP Address** of the node is in that network.
+
+Give the NAS one address in each network. The image data then does not go
+through a router or a firewall.
+
+See [[#Which address a client uses]] for the rules and the limits.
+
+Before FOG 1.9 added this, one NAS needed one node for each address. That setup
+keeps working.
 
 ### Image size on a remote master
 
@@ -611,6 +636,9 @@ The extra addresses do not replace it. FOG uses an extra address when a
 multicast task asks for an IP family that the primary address does not have.
 See [[1.6/management/web/multicast#Multicast IP family|Multicast IP family]].
 
+In FOG 1.9 and later, FOG also uses an extra address for unicast deploys and
+captures. See [[#Which address a client uses]].
+
 To add an address:
 
 1. Open the storage node and select the **Addresses** tab.
@@ -642,6 +670,57 @@ the same way as from its primary address. See
 [Trusted Node CIDRs](#trusted-node-cidrs-16). A server that has the address
 on one of its own interfaces also finds its own node and group by that
 address.
+
+### Which address a client uses
+
+>[!info] Applies to FOG 1.9 and later
+
+A unicast deploy or a capture uses NFS through one address of the node. FOG
+chooses it by the client's address:
+
+1. FOG finds the scope under **Network → DHCP Scopes** that holds the client's
+   address. A site-only scope counts too.
+2. If the **IP Address** on the **General** tab is in that scope, FOG uses it.
+3. If not, FOG uses an extra address in that scope. With several, it uses the
+   one that was added first.
+4. In every other case, FOG uses the **IP Address** on the **General** tab. For
+   example, no scope holds the client, or no address of the node is in the
+   scope.
+
+FOG does not test the address first. If the client cannot reach it, FOG does not
+try another address. The **Site scope** of a host does not change the address:
+the client's own address decides.
+
+For example, [[#One NAS on several networks]] uses this rule.
+
+An extra address can also make the node a
+[[management/web/network#Storage nodes for a scope|site node]] of a scope. This
+applies to a scope with no chosen nodes and no storage group. It applies only to
+unicast deploys and captures, and not in these cases:
+
+| Case | The node has no extra-address match when |
+|---|---|
+| Deploy or capture | The image is a WIM image |
+| Deploy or capture | The node has **Serve images over HTTPS** on |
+| Capture | The node has **Accept captures over HTTPS** on |
+
+FOG then chooses a node as if this node was not in the scope. The box decides,
+also when the node has no TLS pin.
+
+These limits also apply:
+
+- WIM imaging and HTTPS transfers always use the **IP Address** on the
+  **General** tab.
+- A node with **Serve images over HTTPS** on can still be chosen another way, for
+  example in **Site storage nodes**. Its NFS transfers then follow the rule
+  above.
+- A boot file that FOG writes for TFTP has no client address. It keeps the
+  **IP Address** on the **General** tab.
+- Multicast follows the
+  [[1.6/management/web/multicast#Multicast IP family|IP family of the session]],
+  not the client's scope.
+- Snapins, boot files, firmware files and the software cache from site nodes do
+  not use extra addresses. Neither does the FOG server.
 
 ## Trusted Node CIDRs (1.6)
 

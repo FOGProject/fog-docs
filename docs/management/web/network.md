@@ -474,6 +474,19 @@ The **site storage nodes** of a scope are one of these:
   `172.16.2.5` and `172.16.2.6` with no setup. A node entered by host name
   matches when its name resolves to an address inside the network.
 
+>[!info] Applies to FOG 1.9 and later
+>When you choose neither, the extra addresses on the **Addresses** tab of a node
+>count too, but only for unicast deploys and captures. The **Site storage
+>nodes** column then shows such a node as `Automatic: nas (images only)`.
+>
+>**(images only)** means that only an extra address puts the node in the
+>network. The node serves images to the scope over NFS. It serves no snapins,
+>boot files, firmware files or software cache to it. It does not serve a WIM
+>image that way. A node with **Accept captures over HTTPS** on does not take a
+>capture that way. A node with **Serve images over HTTPS** on is not chosen that
+>way, and the column does not show it. See
+>[[1.6/management/web/storage-node#Which address a client uses|Which address a client uses]].
+
 Choose the nodes when they are on another network than the clients, for
 example a server VLAN.
 

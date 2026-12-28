@@ -546,7 +546,7 @@ This feature is off by default. A default install changes nothing. Every host do
 To use it, do these steps:
 
 - Go to **FOG Configuration → FOG Settings**. Open the category **Firmware**. Turn on `FOG_FIRMWARECACHE_NODES`.
-- Make sure the network scope of the host names the node. Use **Site storage nodes** on the scope, or give the node an address inside the scope. See [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
+- Make sure the network scope of the host names the node. Use **Site storage nodes** on the scope, or give the node an **IP Address** (**General** tab) inside the scope. An extra address on the **Addresses** tab does not count for firmware files. See [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
 - On the node, check **Serve images over HTTPS**. See [[1.6/management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]].
 
 The setting applies to the same tasks as the cache on the FOG server: Firmware Update, Deploy with **Update firmware first**, and Secure Boot dbx Update.
