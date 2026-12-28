@@ -91,6 +91,12 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - A plugin that hooks the module pages: the `MODULE_ADD*` and
   `MODULE_GENERAL_FIELDS` events no longer fire, and `TABDATA_HOOK`,
   `PLUGINS_INJECT_TABDATA` and `EDIT_INFO_DATA` no longer fire for a module.
+- A plugin that hides objects from a user now also limits these API routes:
+  the log files of a storage node, a plugin install, an enrollment token or
+  decision, a snapin upload and one webhook. The webhook lists leave out what
+  the plugin hides, and the Log Viewer page skips a hidden storage node. A
+  server with no such plugin sees no change. See
+  [[development/plugin-development|Plugin development]].
 - [[1.6/installation/server/command-line-options#Unattended updates|An unattended update]]
   installs nothing when nothing is new. Before, it ran the installer every night
   and restarted the FOG services. The first run after this change still installs.
