@@ -516,6 +516,15 @@ The node needs these services:
   path. On a Synology, turn on SFTP in **File Services**. The user needs no
   other SSH access.
 
+The node also needs these items in the image folder. The FOG installer makes
+them on a FOG server, but it does not run on a NAS:
+
+- A folder with the name `dev`, for captures. The Node Service Account must be
+  able to write in it.
+- An empty file with the name `.mntcheck` in the image folder, and one in `dev`.
+  A computer stops with `Could not verify mount point, check if .mntcheck exists`
+  when the file is missing.
+
 A NAS recycle bin keeps what FOG deletes. On a Synology with the Recycle Bin
 on for the images share, a deleted image goes to `#recycle` in the share, and
 no disk space comes back. Turn the Recycle Bin off for that share: **Control
