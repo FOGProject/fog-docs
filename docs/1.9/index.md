@@ -19,6 +19,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- The **Secure Boot** page shows the state of the server and the steps first. The
+  background is in closed sections below. The page now says that a file without
+  a shim needs the certificate of the server in `db`. The MOK list is not
+  enough. See [[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] and
+  [[1.6/kb/reference/secure-boot-trust-stores|the two trust stores]].
 - Export and Import are one menu entry, **Import & Export**, and one page. You
   see a part only when your role lets you use it. Bookmarks to the old pages
   still work. See [[1.6/kb/reference/csv_import_export|CSV Import / Export]].

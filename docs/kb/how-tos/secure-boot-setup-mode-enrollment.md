@@ -25,8 +25,10 @@ tags:
 >**Setup Mode** is the UEFI specification's term — it is the `SetupMode`
 >variable. Dell, HP, Lenovo and AMI firmware menus almost all label it
 >**Custom** or **Custom mode** instead, so searching your own firmware for
->"Setup Mode" tends to find nothing. Look for "Custom mode", "Erase all Secure
->Boot settings" or "Clear Secure Boot keys".
+>"Setup Mode" tends to find nothing. Look for "Custom mode". If the firmware can
+>remove only the platform key (`PK`), for example with "Reset to Setup Mode",
+>use that. "Erase all Secure Boot settings" or "Clear Secure Boot keys" also
+>deletes the keys of the maker, and FOG cannot bring them back.
 
 Many firmwares support **Setup Mode** — a state that lets you write
 certificates directly into UEFI's own trust database (`PK`, `KEK`, `db`),
@@ -65,12 +67,28 @@ split), start at [[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]].
 
 ## Running it
 
-Schedule the **Enroll Secure Boot Key** task exactly as in
-[[1.6/kb/how-tos/secure-boot-mok-enrollment#route-b--from-the-fog-boot-menu-no-operating-system-and-no-usb-stick|Route B]].
-FOS decides which route to take by itself — it reads the firmware state
-at boot, and only takes this path if it finds Setup Mode. Anything else falls
-back to staging a MOK request, so scheduling the task against a mixed fleet
-is safe.
+On the Secure Boot page (**Imaging → Boot → Secure Boot**, or **FOG Configuration → Secure Boot** in FOG 1.8.0 and earlier), check the **This server** card: automatic enrollment must be ready. If it is not, the **More information** card has a section **Why automatic enrollment is not ready**.
+
+The steps are in the **Enroll a computer** card, under **The computer is in Setup Mode**. Nobody has to confirm anything at the computer. You need no USB stick and no password, and no blue screen opens.
+
+1. If the disk uses BitLocker, save the recovery key first. New Secure Boot keys
+   can start BitLocker recovery.
+2. Open the firmware of the computer and put it in Setup Mode. Most firmware
+   calls this "Custom mode". Remove only the platform key if the firmware can
+   (see the tip above).
+3. Schedule the task **Enroll Secure Boot** for the host or the group.
+4. The computer starts FOS, enrolls the keys and finishes. Secure Boot can turn
+   on at the next start. If it does not, turn it on in the firmware.
+
+>[!warning] Secure Boot off is not Setup Mode
+>A computer with Secure Boot off still has its platform key and refuses the new
+>keys. The task then only makes a request, and someone must confirm it at the
+>computer. That is the other heading on the page, **The computer is not in Setup
+>Mode**: see [[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]].
+
+FOS reads the firmware state at boot and decides by itself, so scheduling the
+task against a mixed fleet is safe. The computers that are not in Setup Mode
+still need someone at the console.
 
 What it writes, in this order and no other:
 

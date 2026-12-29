@@ -702,7 +702,7 @@ Four things report the state:
   reports its state the first time it registers or runs any task.
 - **The FOG agent**, on its regular poll. See
   [[management/web/fog-agent|FOG Agent]].
-- **The Enroll Secure Boot Key task**, when it finishes.
+- **The Enroll Secure Boot task**, when it finishes.
 
 An older FOS sends no state, so the field keeps its last value.
 

@@ -89,7 +89,8 @@ find /tftpboot -name autoexec.ipxe -printf '%i  links=%n  %p\n'
 >filenames the client asked for and whether they were served, which beats
 >guessing every time.
 
-Your existing clients are unaffected — FOG's own unsigned `snponly.efi` stays
+Your existing clients are unaffected — FOG's own `snponly.efi`, signed only by
+this server, stays
 at the TFTP root, and non-Secure-Boot machines keep booting it. The signed copy
 lives under `secureboot/` and is reached only by machines you point there.
 
@@ -97,8 +98,10 @@ lives under `secureboot/` and is reached only by machines you point there.
 >`/tftpboot/snponly.efi` is FOG's own build. `/tftpboot/secureboot/snponly.efi`
 >is upstream's, signed by the iPXE project. Both read their script from
 >`autoexec.ipxe`; what differs is who vouches for the binary — upstream's is
->trusted through shim and Microsoft's key, FOG's through the MOK this server
->publishes. That is why the signed one gets its own directory rather than
+>trusted through shim and Microsoft's key. FOG's has no shim in front, so the
+>firmware trusts it only with this server's certificate in `db`; a MOK is not
+>enough (see [[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]]).
+>That is why the signed one gets its own directory rather than
 >replacing the other, and which you point DHCP at decides which trust root the
 >client has to have enrolled.
 
@@ -154,8 +157,9 @@ $ sbverify --list /var/www/fog/service/ipxe/bzImage
    issuer:  /CN=FOG Server CA
 ```
 
-The signer shown should match the fingerprint on the **FOG Configuration →
-Secure Boot** page; that page's fingerprint is the digest of the certificate
+The signer shown should match the fingerprint in the **This server** card of the
+Secure Boot page (**Imaging → Boot → Secure Boot**, or **FOG Configuration →
+Secure Boot** in FOG 1.8.0 and earlier); that page's fingerprint is the digest of the certificate
 your clients enroll — the CA, not the leaf.
 
 The installer keeps a `.unsigned` copy of each kernel beside the signed one,

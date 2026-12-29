@@ -488,9 +488,11 @@ Option 067 should name one of these:
 
 The `secureboot/` names are the signed shim chain, and are the right value for
 every 64-bit UEFI client whether or not Secure Boot is enabled. `snponly.efi` and
-`arm64-efi/snponly.efi` are FOG's own builds; under Secure Boot they need this
-server's certificate enrolled on the client first, which is why the
-`secureboot/` names are the better default.
+`arm64-efi/snponly.efi` are FOG's own builds, signed only by this server. Under
+Secure Boot the client needs this server's certificate in `db` to load them; a
+MOK is not enough (see
+[[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]]). That is why
+the `secureboot/` names are the better default.
 
 See [[1.6/installation/network-setup/dhcp-server-settings|DHCP Server Settings]] for the full option 066/067
 reference, and [[secure-boot-netboot|Moving to Secure Boot]] if you are switching
