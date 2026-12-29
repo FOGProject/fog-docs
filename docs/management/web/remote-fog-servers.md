@@ -478,7 +478,7 @@ and the space free. FOG changes nothing in that case.
 | Failed | A file did not match, the manifest was not safe, or there was not enough space. In FOG 1.9 and later, also when FOG [[#When FOG refuses a WIM image\|refuses a WIM image]]. |
 
 An automatic pull that failed does not run again until the source lists another
-generation. **Pull now** runs it at once. A paused pull is not a failure. It runs
+generation. To run it at once, tick the image and click **Pull now**. A paused pull is not a failure. It runs
 again at every pass.
 
 In FOG 1.9 and later, **Storage Sync → Overview** lists every linked image in
@@ -578,7 +578,7 @@ page button. FOG stops after 1,000 requests to the source and shows
 | `Select one snapin` | Tick exactly one row. |
 | `This snapin is already here. Delete the local snapin to pick it again.` | The pick is complete. |
 | `The last pick of this snapin is not finished.` | Wait for the pick to end. |
-| `The source cannot send this snapin.` | The source does not offer the file for transfer. |
+| `The source cannot send this snapin.` | The source reports that it cannot transfer this snapin. |
 | `There is no storage group to pick this snapin into.` | You have no storage group to choose for the pick. |
 
 An unchanged entry shows its existing pick. A duplicate destination name
