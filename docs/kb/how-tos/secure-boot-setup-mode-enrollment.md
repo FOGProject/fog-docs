@@ -124,11 +124,12 @@ firmware computes it during POST.
 
 >[!note] What still needs a human
 >*Getting into* Setup Mode means clearing the `PK` at the firmware screen. That
->is not reachable from a running OS by design. Secure Boot can turn on at the
->next start after enrollment. If it does not, turn it on in the firmware. So Route C trades "a visit with a live
->USB, or keypresses at MokManager" for "a firmware visit" — the win is that the
->firmware half is scriptable through vendor tooling (Dell `cctk`, Redfish) where
->Routes A and B never were, and that once done it is permanent.
+>is not reachable from a running OS by design. So Route C trades "a visit with a
+>live USB, or keypresses at MokManager" for "a firmware visit" — the win is that
+>the firmware half is scriptable through vendor tooling (Dell `cctk`, Redfish)
+>where Routes A and B never were, and that once done it is permanent. Secure
+>Boot can turn on at the next start after enrollment. If it does not, turn it on
+>in the firmware.
 
 >[!danger] The task cannot run on a machine already enforcing Secure Boot
 >iPXE 2.0.0 verifies both the kernel *and* the initrd through shim. On a machine
