@@ -280,9 +280,8 @@ next one:
 
 In FOG 1.9 and later, the **Reservations** table follows
 `FOG_TABLE_SCROLL_MODE`: with `infinite` it has no pages, and with `paged` it
-has pages. In earlier versions, it shows a page of rows at a time. The **DNS
-Records** table scrolls in its card with all its rows, unless
-`FOG_TABLE_SCROLL_MODE` is `paged`. You can search and sort each table.
+has pages. The **DNS Records** table scrolls in its card with all its rows,
+unless `FOG_TABLE_SCROLL_MODE` is `paged`. You can search and sort each table.
 Addresses and numbers sort by value, so `10.0.0.9` comes before `10.0.0.10`.
 After a change, only the table loads again. Your search text and your place in
 the list stay.
