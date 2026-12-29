@@ -7,6 +7,7 @@ description: Why the Export Software page showed only its column headers, and ho
 context_id: export-software-page-shows-no-table
 tags:
     - troubleshooting
+    - 1_9-changes
     - export
     - software
 ---
@@ -23,6 +24,10 @@ title and a row of column names, but no list of software. The **CSV (All)**,
 **JSON (All)**, **Copy**, **Excel** and **Print** buttons do not show. No
 error message shows. The export pages of the other areas, such as
 **Export Host**, work.
+
+>[!info] Applies to FOG 1.9 and later
+>If your role may also import software, the menu entry is **Import & Export**,
+>not **Export Software**. The export part is at the top of that page.
 
 ## Cause
 

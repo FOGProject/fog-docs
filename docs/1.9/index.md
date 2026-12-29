@@ -19,6 +19,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- Export and Import are one menu entry, **Import & Export**, and one page. You
+  see a part only when your role lets you use it. Bookmarks to the old pages
+  still work. See [[1.6/kb/reference/csv_import_export|CSV Import / Export]].
 - [[1.6/management/web/storage-node#Image deploys and captures from an extra address|A node serves images from its extra addresses]]:
   a node with an extra address, also one that you added only for multicast, now
   serves images over NFS from that address to the clients in the network scope
