@@ -760,6 +760,8 @@ historical sender or pool ID.
 | Pull recorded, activity unconfirmed | The native record shows that a pull entered placement. Current worker activity is unknown. |
 | Copy verification recorded | FOG has a valid verification result for the copy at this generation. |
 
+A disabled pool is shown as a configuration fact.
+
 ##### A storage pool that is turned off
 
 A row shows **Waiting to copy** when both of these are true:
