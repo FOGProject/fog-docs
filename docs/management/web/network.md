@@ -278,10 +278,12 @@ next one:
 - A row that FOG refuses to enable or disable keeps its tick, so you can try
   again.
 
-Each table shows a page of rows at a time, and you can search and sort it.
+The **Reservations** table shows a page of rows at a time. The **DNS Records**
+table scrolls in its card with all its rows, unless `FOG_TABLE_SCROLL_MODE` is
+`paged`. You can search and sort each table.
 Addresses and numbers sort by value, so `10.0.0.9` comes before `10.0.0.10`.
-After a change, only the table loads again. Your search text and page number
-stay.
+After a change, only the table loads again. Your search text and your place in
+the list stay.
 
 ## Reservations
 

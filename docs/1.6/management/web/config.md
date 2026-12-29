@@ -320,8 +320,8 @@ FOG sends the files to the server one at a time:
   FOG continues with the other files.
 - When the server gives no answer, FOG sends no more files.
 
-After the work, the table loads again. You stay on the tab, and the page number
-and the search text stay.
+After the work, the table loads again. You stay on the tab, and your place in
+the list and the search text stay.
 
 >[!warning] Cancel does not bring back deleted files
 >**Cancel**, Esc or a click beside the delete dialog stops the files that FOG
