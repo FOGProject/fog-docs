@@ -1192,9 +1192,11 @@ Read the warnings in the dialog before you click **Apply**:
 
 ### Confirm the change
 
-The FOGNetworkServices service makes the change and then waits for you. The
-row shows **Waiting for confirmation** and a countdown. Click **Confirm** before
-the countdown ends.
+The FOGNetworkServices service makes the change and then waits for you. A
+yellow line shows above the table. It names the interface, for example "The new
+VLAN enp0s8.30 waits for confirmation." or "The removal of enp0s8.30 waits for
+confirmation." It also shows the time left, as "Seconds left to confirm: 90".
+Click **Confirm** in that line before the time ends.
 
 If you do not confirm, the server undoes the change by itself. This protects
 you when a change cuts you off: you cannot confirm, so the change rolls back.
@@ -1204,8 +1206,10 @@ change.
 
 ### Remove a VLAN
 
-You can remove only a confirmed VLAN that FOG made. Click **Remove**, then type
-the interface name, for example `enp0s8.30`, to enable the button. A removal
+You can remove only a confirmed VLAN that FOG made. Tick the row of that VLAN,
+then click **Remove selected** below the table. The button works only when
+exactly one row is ticked and that VLAN is confirmed. In the dialog, type the
+interface name, for example `enp0s8.30`, to enable the button there. A removal
 waits for **Confirm** in the same way as an add.
 
 FOG refuses a removal in these cases:
@@ -1287,8 +1291,12 @@ record, an `AAAA` record, or both).
 To add a name:
 
 - Open **Network → DNS Names**.
-- In **Add a Server Name**, type the name, for example `fog.example.com`.
+- In **Names Added Here**, click **Add server name**.
+- In the dialog, type the name in **Server name**, for example
+  `fog.example.com`.
 - Click **Add**.
+
+If the page refuses the name, the dialog stays open and shows why.
 
 The page stores the request, and the FOGNetworkServices service applies it
 within about a minute. The **Recent name requests** table shows the result.
@@ -1307,23 +1315,31 @@ The page refuses a name in these cases:
 - FOG does not issue this server's web certificate, for example an ACME
   certificate. Add the name to that certificate instead.
 
-**Names Added Here** lists the names added on this page. Click **Remove**
-beside a name to remove it. FOG removes only a name that was added on this
-page. The server name, the names
+To remove a name:
+
+- In **Names Added Here**, tick the row of the name. You can remove one name at
+  a time.
+- Click **Remove selected**.
+- The dialog shows the name and says "FOG issues the web certificate again
+  without this name." Click **Remove**.
+
+FOG removes only a name that was added on this page. The server name, the names
 `fogserver` and `fog-server`, and the names given to the installer cannot be
 removed here.
 
 #### Where each name lives
 
+The table **Names Added Here** lists the names added on this page.
+
 | Name | Saved in | How to remove it |
 |---|---|---|
-| Added on this page | `/opt/fog/.fognetwork` (`NET_extra_server_names`) | The **Remove** button on this page |
+| Added on this page | `/opt/fog/.fognetwork` (`NET_extra_server_names`) | **Remove selected** in **Names Added Here** |
 | Given to the installer (`--extra-server-name`) | `/opt/fog/.fogsettings` (`PKI_san_dns_names`) | Run the installer with a new `--extra-server-name` list |
 
 Each install or update uses both lists. So a later update keeps a name that
 was added on this page. Running the installer with a different
 `--extra-server-name` list does **not** remove a name added on this page. Use
-the **Remove** button for that name.
+**Remove selected** for that name.
 
 If the change fails, FOG puts the previous certificate and web server
 configuration back. The request then shows **Failed** with the reason.
