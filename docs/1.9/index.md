@@ -316,6 +316,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   deployed Windows
 - [[management/web/users#Disabling an account|Disabling an account]]: turn
   a user account off without deleting it
+- [[management/web/users#Change several users at once (1.9)|Change several users at once]]:
+  enable or disable the selected users, or turn their API access on or off
 - [[1.6/management/web/hosts#Quick tasks on the host list|Quick tasks on the host list]]:
   start a deploy, a capture or a multicast on the selected hosts
 - [[1.6/management/web/multicast#Creating a session|Multicast from the image pages]]:
