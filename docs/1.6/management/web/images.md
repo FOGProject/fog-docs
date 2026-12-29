@@ -1246,12 +1246,10 @@ The row shows `The storage pool <path> is turned off.`, where `<path>` is the
 path of the pool. A user who may not see the storage node reads
 `The storage pool of the image is turned off.` instead.
 
-This text takes the place of the two lines that the next section describes,
-`Waits for the newest copy since <time>: <reason>` and
-`Not copied to this storage node since <time>: <reason>`.
+This text takes the place of a recorded wait or refusal for that node, such as
+the lines that the next section describes.
 
-Turn on the pool. The text goes away the next time the tab reads the list, for
-example when you click **Refresh**.
+Turn on the pool. The text goes away the next time the tab reads the list.
 
 The tab does not show this text in these cases:
 
