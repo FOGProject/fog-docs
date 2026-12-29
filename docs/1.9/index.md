@@ -460,6 +460,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   the background work that FOG services do on images
 - [[management/web/remote-fog-servers#Apply on a schedule|Scheduled Apply]]: keep
   the hosts and groups of another FOG server up to date by itself
+- [[management/web/remote-fog-servers#Host deployment settings|Host deployment settings]]:
+  give the hosts of another FOG server the same kernel, exit types and domain
+  here. It is off by default
 - [[management/web/remote-fog-servers#Hardware reports between servers|Hardware reports between servers]]:
   a host can report its hardware to a second FOG server, and other servers get
   it from there
