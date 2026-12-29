@@ -73,6 +73,8 @@ or github issues to report the problem and get help.
 - [[dhcp-engine-switch-keeps-old-engine|Switching the DHCP Engine Leaves the Old Engine Running]] — fixed in FOG 1.7.0
 - [[bios-ipxe-gets-default-ipxe-params-not-found|Legacy BIOS iPXE Client Fails with "params: command not found"]] — fixed in FOG 1.7.0
 - [[snapin-page-500-node-offline|Snapins Page Answers 500 When a Storage Node Is Offline]]
+- [[storage-node-edit-field-is-required|Storage Node Cannot Be Renamed Because of "Field is required"]] — fixed on `dev-branch`, FOG 1.8
+- [[storage-node-interface-card-does-not-open|Interface Card of a Storage Node Does Not Open]] — fixed on `dev-branch`, FOG 1.8
 - [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]] — FOG 1.6 and later
 - [[database-schema-update|Database Schema Updates]] — differs between FOG 1.5 and 1.6
 - [[schema-update-shows-completed-after-an-error|Schema Update Page Shows Completed After an Error]] — fixed in FOG 1.8.0
