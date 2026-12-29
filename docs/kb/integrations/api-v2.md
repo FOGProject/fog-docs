@@ -74,6 +74,9 @@ curl -H "Authorization: Bearer $FOG_TOKEN" \
 The files go to the master node of the storage group. The FOG server must be
 able to sign in to that node over SSH.
 
+PHP takes at most `max_file_uploads` files in one request, 20 by default. A
+request with more answers 422, and FOG stores none of them.
+
 ## Lists
 
 A list answers with pages. Follow `links.next` until it is `null`.
@@ -166,6 +169,31 @@ there. You cannot create or delete a link there.
 - `DELETE /boot-pins/{id}` and `DELETE /agent-tokens/{id}` take no `If-Match`,
   because no route gives their `ETag`. FOG answers 422
   `request.if_match_refused` and deletes nothing.
+
+### A list of ids has a limit
+
+A list of ids in a request, for example `hostIds`, takes at most 2500 ids. A
+longer list answers 422 `validation.invalid`, which names the field and the
+limit, and FOG writes nothing. On version 1 the answer is the same, and on the
+unversioned routes it is 400. A list in an answer has no limit.
+
+When you edit the hosts or the users of an object, only the ids that you add
+count. So a group with 3000 hosts can get or lose one host: send the whole new
+list in `hostIds`. One request can add at most 2500.
+
+The other lists in a request have a limit too, with the same answer:
+
+| List | At most |
+|---|---|
+| `macs` of a host | 2500 |
+| `events` of a webhook | 100 |
+| `fields` in the address | 100 names |
+| `names` of `POST /group/join` on version 1 | 2500 |
+| A list in any field of a filter in the body, on version 1 | 2500 |
+| The rows of an import on version 1 | 100,000 |
+
+An edit of `macs` or `events` replaces the whole list, so do not send one in
+parts.
 
 ## Errors
 

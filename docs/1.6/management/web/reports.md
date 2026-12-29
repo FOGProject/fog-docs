@@ -250,6 +250,22 @@ Each number at the top of a report is a link. Click it to open the tab that hold
 
 In the Performance Report, **Computers tested** and **Slow computers** count only the model that you choose in the form.
 
+### Open the rows behind a graph
+
+>[!info] Applies to FOG 1.9 and later
+
+The parts of the graphs are links too. Click a slice of a ring, its legend entry, a bar or a point on a line. FOG opens the tab with the table, with the same dates, and shows only the rows that the part counts.
+
+- A line above the table names the filter. Click **Show all** to remove it.
+- **CSV (All)** has the same filter.
+- **Other** opens the rows of the rest, which have no slice of their own.
+- A part that counts 0 is not a link.
+- When you set new dates, FOG keeps the filter. A filter for one day is the exception: new dates remove it.
+- In a graph with two lines, a click on the legend still hides or shows a line. It does not open rows.
+- The **Largest images** graph is now a bar graph.
+
+With the keyboard, press Tab to reach the same links. Each graph has a list of its links, which shows while one of them has the focus.
+
 ### Unregistered machines in the Imaging Report
 
 >[!info] Applies to FOG 1.6.1 and later

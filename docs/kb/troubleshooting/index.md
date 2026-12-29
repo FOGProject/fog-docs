@@ -49,6 +49,7 @@ or github issues to report the problem and get help.
 - [[storage-group-delete-queued-file-deletion|A Storage Group Cannot Be Deleted Because of a Queued File Deletion]] — fixed on dev-branch
 - [[image-delete-leaves-files-on-nas|A Deleted Image Leaves Its Files on a NAS]] — fixed on dev-branch
 - [[image-delete-waits-no-mntcheck|A Deleted Image Waits in the Queue — No .mntcheck on the Node]]
+- [[image-delete-waits-store-id|A Deleted Image Waits — The Image Store Does Not Show Its ID]]
 - [[second-capture-in-one-boot|A Capture Started Again in the Same Boot Ends With Old or Partial Files]] — fixed in FOS
 - [[new-storage-node-replicates-slowly|A New Storage Node Never Receives an Image]] — fixed on dev-branch
 - [[deploys-wait-behind-firmware-window|Deploys Wait Behind a Deploy That Waits for the Firmware Window]] — fixed on dev-branch
@@ -68,7 +69,8 @@ or github issues to report the problem and get help.
 - [[replication-cannot-run-as-storage-account|Replication Cannot Run as the Storage Account]]
 - [[macos-web-certificate-not-standards-compliant|Safari Rejects the FOG Web Certificate — Not Standards Compliant]] — fixed in FOG 1.7.0
 - [[log-viewer-no-transfer-logs|Log Viewer Lists No Transfer Log]] — fixed in FOG 1.7.0
-- [[log-viewer-other-node-unauthorized|Log Viewer Shows No Log of Another Storage Node]] — fixed on dev-branch
+- [[log-viewer-other-node-unauthorized|Log Viewer Shows No Log of Another Storage Node]] — fixed in FOG 1.8.1.1299
+- [[log-viewer-servicemaster-wrong-time|Log Viewer Shows the Wrong Time for servicemaster.log]] — fixed on dev-branch
 - [[no-disk-intel-raid-mode|FOS Finds No Disk on an Intel Machine in RAID Mode]] — fixed in FOS kernels built after 2026-12-01
 - [[wake-up-completes-queued-snapin-task|A Wake-up Task Completes the Host's Queued Snapin Task]] — fixed in FOG 1.7.2
 - [[check-tasks-use-only-one-disk|Disk Surface Test, Test Disk or File Recovery Uses Only One Disk]] — fixed in FOS Latest 20261203-135316
@@ -140,6 +142,7 @@ or github issues to report the problem and get help.
 - [[primary-storage-group-cannot-be-removed|Primary Storage Group Cannot Be Removed — The Removed Storage Group Comes Back]] — fixed in FOG 1.7.0
 - [[host-edit-saves-then-host-is-not-valid|A Host Change Saves, Then Shows "Host is not valid!"]] — fixed in FOG 1.7.0
 - [[secure-boot-dbx-update-refused|Secure Boot dbx Update Refused]] — FOG 1.7 and later
+- [[firmware-installed-release-still-offered|Firmware Page Still Offers a Release That Is Installed]] — fixed on dev-branch
 - [[firmware-update-capsule-skipped-or-not-applied|Firmware Update Skips a Capsule or the Capsule Is Not Applied]] — FOG 1.7 and later
 - [[group-task-no-image|Group Task Fails With "No hosts are assigned an image"]] — fixed in FOG 1.7.2
 - [[ad-tab-save-blanks-product-key|Saving a Host's Active Directory Tab Blanks Its Windows Product Key]] — fixed in FOG 1.7.2
@@ -200,6 +203,7 @@ or github issues to report the problem and get help.
 - [[wim-capture-not-enough-free-space|WIM Capture Needs More Free Space on the Windows Volume]] — FOG 1.9 and later
 - [[wim-import-refuses-esd-split-incomplete|WIM Import Refuses an ESD, Split or Incomplete File]] — FOG 1.9 and later
 - [[list-keeps-old-row-count|A List Keeps the Old Row Count]] — fixed on dev-branch
+- [[list-opens-empty-rows-gone|A List Opens Empty, With "Showing 212 to 180 of 180 Entries"]] — fixed on dev-branch
 - [[menu-item-sends-no-platform|A Custom Menu Item Sends No Computer Fields or Platform]] — fixed on dev-branch
 - [[replication-image-inside-image-folder|Replication of an Image Changes the Files of an Image Inside Its Folder]] — fixed on dev-branch
 - [[capture-refused-image-folder-holds-another-image|Capture or Image Path Refused — One Image Folder Is Inside Another]] — fixed on dev-branch

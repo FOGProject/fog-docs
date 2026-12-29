@@ -50,7 +50,9 @@ A resizable capture changes the source disk for a short time:
 > A power loss or a hard reset during a resizable capture leaves the source
 > MBR protective. The disk then boots only through UEFI. To recover, use the
 > `h` option (make hybrid MBR) in the recovery menu of `gdisk`. Select the GPT
-> partitions that `d<N>.hybrid` lists. You can also capture the disk again.
+> partitions that `d<N>.hybrid` lists. You can also capture the disk again. A FOS
+> later than `20261229-135903` then puts the original 64 bytes back at the end. See
+> [[capture-failed-do-not-turn-off|A Capture Failed — Do Not Turn Off the PC Yet]].
 
 The Multiple Partition Image image types do not shrink the disk. They only read the source disk.
 

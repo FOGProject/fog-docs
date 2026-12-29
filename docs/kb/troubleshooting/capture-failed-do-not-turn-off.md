@@ -4,6 +4,8 @@ aliases:
     - Growing the file systems that this capture shrank. Do not turn off this computer.
     - The file system is still smaller than its partition
     - Drive C is full after a failed capture
+    - An earlier capture was cut off. FOS first puts the partitions back to their full size
+    - The partitions stay small after a capture lost power
 description: Why a PC must stay on after a failed resizable capture, what can happen if it loses power, and how to give a drive its full size back
 context_id: capture-failed-do-not-turn-off
 tags:
@@ -48,6 +50,39 @@ with data that you cannot replace, make a backup.
 An image type that is not resizable does not change the size of anything on the
 source PC.
 
+## If the PC lost power in the middle
+
+>[!info] Applies to the FOS that comes after `20261229-135903`
+
+**Start the same capture again.** FOS keeps a small record of the original
+partitions on the disk during a resizable capture. The next resizable capture
+finds it, and first shows:
+
+```
+ * An earlier capture of /dev/sda was cut off. FOS first puts the partitions back to their full size. Do not turn off this computer.
+```
+
+FOS puts the partition table back, makes the file systems full size, and then
+starts the capture from the beginning.
+
+- **Windows started in between, with Fast Startup on:** FOS cannot change the
+  drive then. It says so and stops. Start Windows, run `shutdown /s /t 0`, and
+  capture again.
+- **You changed the partitions yourself in between, or put new data on one that was
+  moved:** FOS leaves your partitions as they are.
+- **FOS stops with `FOS cannot tell which is right`:** the power was cut while a
+  partition was moved, and there is data at its old and at its new place. FOS
+  changed nothing. The message has one command for each choice. Run the one you
+  want in a debug capture task, and capture again. In doubt, make a copy of the disk
+  first.
+- **Only a resizable capture does this.** Another image type leaves the partitions
+  small.
+- **The record needs 16 KiB of empty space before the first partition.** Almost
+  every disk has it. When it is not free, FOS shows a warning and captures without
+  the record. After a power cut, use the steps in the next section.
+
+The record is not in the image. FOS removes it at the end of the capture.
+
 ## What to do
 
 1. Wait until the screen says `Computer will reboot in 1 minute`.
@@ -56,9 +91,9 @@ source PC.
    [[capture-could-not-save-partition-table|Could Not Save the Partition Table or the Boot Loader]].
 3. Start the capture again.
 
-## If the PC lost power, or the drive is still small
+## If the drive is still small
 
-An older FOS does not grow the drives after an error. FOS also says so when it
+An older FOS does not put anything back after a power cut, and does not grow the drives after an error. FOS also says so when it
 cannot grow one:
 
 ```

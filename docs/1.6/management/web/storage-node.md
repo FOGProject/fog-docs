@@ -464,11 +464,74 @@ The buttons are below the table:
 | **Remove selected** | Removes the selected pools. See [[1.6/management/web/storage-node#Remove a pool\|Remove a pool]]. | A user with full access (`*`) |
 | **Add storage pool** | Opens the **Add storage pool** dialog. | A user with full access (`*`) |
 
-The row for the node's own folder has no checkbox while the folder has no pool
-record.
+Click anywhere on a row to select it. The row for the node's own folder cannot be
+selected while the folder has no pool record: change that folder on the
+**General** tab.
 
 The card **Commands to run on the node** is below the pools. Run its commands on
 the node, as root. FOG never runs them from this page.
+
+### Image stores and their IDs
+
+An image store is a folder that holds images: the image folder of a storage node, and
+each of its storage pools. FOG gives each one a unique ID, so it can tell when two
+storage nodes use one folder of a NAS. FOGFileDeleter writes the ID, so a new store has
+none for a short time.
+
+| File in the image folder | What it is |
+|---|---|
+| `.mntcheck` | Shows that the disk is mounted. FOG gives a store without it no ID. |
+| `.fog-store-id` | The ID. The file belongs to FOG. FOG replaces a change. |
+| `.fog-store-id.copy` | A second copy of the ID. It belongs to FOG too. |
+
+The **Image stores** card of the **Storage Pools** tab lists the stores of the node, for a
+NAS too. A user with `storagenode.edit` sees the state:
+
+| State | What it means | What to do |
+|---|---|---|
+| **OK** | The folder shows its ID. | Nothing |
+| **Shared by two groups** | A storage node of another storage group uses the same folder. A delete in one group removes the images of the other. | See [[1.6/management/web/storage-node#One image store in two storage groups\|One image store in two storage groups]]. |
+| **New** | FOG gives the store an ID, or records it, in the next pass. | Nothing. A pass runs every 4 hours by default (`FILEDELETEQUEUESLEEPTIME`), and when the FOGFileDeleter service starts. When the state stays after a pass, read the log of FOGFileDeleter. |
+| **No .mntcheck file** | The disk is possibly not mounted. | Mount the disk. For a new disk, run the FOG installer on the node, or make an empty `.mntcheck` file in the folder. |
+| **ID lost** or **Another ID** | The share is possibly not mounted, or the disk is new. | Mount the share. For a new disk, select the folder and click **Use as a new image store**. |
+| **Copy** | The folder looks like a copy of another image store. | When it is a store of its own, select the folder and click **Use as a new image store**. |
+| **No second copy** or **No ID** | FOG cannot read or write its files in the folder. | Correct the rights of the storage account in the folder. |
+| **Not checked** | The node or the folder does not answer. | Read the text beside the state. |
+
+**Use as a new image store** tells FOG that the disk of a folder is new. It needs full
+access (`*`). Select one or more folders and click the button below the list. The dialog
+lists the folders with their states. It lists a selected folder that cannot become a new
+image store apart, and FOG does not change it. After you confirm, FOG changes the folders
+one after the other. One message names each folder that FOG refused. **Cancel** stops the
+changes that FOG has not sent yet. A user without full access cannot select a folder and
+does not get the button.
+
+>[!warning]
+>Click **Use as a new image store** only when the right disk of each selected folder is
+>mounted. When a share is
+>only off, FOG would take the empty local folder for the image store. A later delete could
+>then remove images that another storage node needs.
+
+FOG writes a lost ID again by itself when each other node with that store is on and sees the
+folder. When one of these nodes is off, switch it on. When it is gone, delete it in FOG.
+
+#### One image store in two storage groups
+
+A delete of an image in one storage group would remove the image of the other. So FOG refuses
+a new node, a change of a node, a move to another storage group, or a new pool that makes two
+groups use one folder. The message starts with `This folder is the image store of the storage node`.
+
+- Put both nodes in one storage group, or use another folder.
+- To move both nodes to another group, open the page of that storage group and add both at one time.
+- When the other node is gone, delete it first.
+
+FOG refuses only when it can prove it. When a node does not answer, FOG saves the change.
+Storage groups that share a folder since before FOG 1.9 keep working, and the card shows a warning.
+
+#### Move images to a NAS
+
+When you copy a local image folder to a NAS and mount the NAS on the same path, empty the
+old local folder first. Below a share that is off, the old folder looks like the image store.
 
 ### Not mounted
 
@@ -644,7 +707,9 @@ Give the NAS one address in each network. The image data then does not go
 through a router or a firewall.
 
 A setup with several storage nodes for one NAS, one for each address, keeps
-working. Never give the NAS two addresses in the same network there. **Max
+working. Put these nodes in one storage group: FOG refuses a new node when a node of
+another group uses the same folder. See
+[[1.6/management/web/storage-node#One image store in two storage groups|One image store in two storage groups]]. Never give the NAS two addresses in the same network there. **Max
 Clients** then counts for each node, so for each address. Set it on each node to
 the number of clients that one network may image at once.
 

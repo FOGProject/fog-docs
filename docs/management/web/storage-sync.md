@@ -411,7 +411,9 @@ the whole file.
   **Failed** for the current capture. A damaged master would otherwise
   overwrite every good replica. The log says `the copy on this node failed
   verification; it is not replicated until it verifies`. Fix or capture the
-  master copy again, then click **Verify Image**.
+  master copy again, then click **Verify Image**. A master of a second storage
+  group can be **Pending** instead of **Failed**: see the warning in
+  [[1.6/management/web/images#The API|Image Management]].
 - The service does not replace a copy that Image Verify has verified with one
   that it has not (1.8.1.566 and later). The log says `the copy on <target>
   is verified and the copy on <source> is not; nothing is sent to <target>
@@ -754,12 +756,28 @@ historical sender or pool ID.
 | Status | Meaning |
 |---|---|
 | Replication unconfirmed | FOG has no applicable replication observation for this generation and target. |
-| Waiting to copy | Native replication recorded a refusal. **Details** gives the same reason as the image's **Integrity** tab. For example, an image in **Recently Deleted** can still need the destination files. |
+| Waiting to copy | Either the [[#A storage pool that is turned off\|storage pool of the target is turned off]], or native replication recorded a refusal. **Details** gives the reason. For a refusal, it is the reason on the image's **Integrity** tab. For example, an image in **Recently Deleted** can still need the destination files. |
 | Pull recorded, activity unconfirmed | The native record shows that a pull entered placement. Current worker activity is unknown. |
 | Copy verification recorded | FOG has a valid verification result for the copy at this generation. |
 
-A disabled pool is shown as a configuration fact. A recorded wait for that
-pool depends on the native status available from [storage resolver Phase 5](https://github.com/FOGProject/fogproject/issues/3128).
+A disabled pool is shown as a configuration fact.
+
+##### A storage pool that is turned off
+
+A row shows **Waiting to copy** when both of these are true:
+
+- The [[1.6/management/web/storage-node#Storage Pools|storage pool]] that is
+  selected for the image on the target node is turned off.
+- The target node has no verified or expired copy of the current generation.
+
+**Details** says `The storage pool <path> is turned off.`, where `<path>` is the
+path of the pool. This reason comes before a recorded refusal. The row has no
+**Last Attempt** and no **Recorded Generation**. A row for an external storage
+node, or for an image that is being moved, does not get this reason.
+
+FOG reads this from the settings each time it reads the rows. So the reason
+goes away at the next read after you turn on the pool. The **Integrity** tab of
+the image [[1.6/management/web/images#A storage pool that is turned off|says the same]].
 
 #### Filters, limit and refresh
 

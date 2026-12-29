@@ -19,10 +19,24 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- In the lists **Storage Pools** of a storage node, **Deliveries** of a webhook
+  and **Software** of a host, group or bundle, a click anywhere on a row
+  selects it. There is no checkbox any more.
+  In **Deliveries**, the arrow at the left of a row opens the attempts.
 - Tables that hold all their rows in the browser and can have tall rows (for
   example Integrity, Storage Pools, Installed FOS boot files and VLANs) now
   scroll in their card and have no "entries per page" menu, unless
   `FOG_TABLE_SCROLL_MODE` is `paged`.
+- The reports Files Deleted List, Full History, User Logins, Pending MAC
+  Addresses and Host Product Keys, the Login, Task and Snapin History tabs of a
+  group, and the lists of kernel and initrd downloads are no longer grouped.
+  They scroll or have pages as `FOG_TABLE_SCROLL_MODE` says. In User Logins, a
+  click on User Name now sorts by the user name.
+- [[management/web/tasks#Find hosts with outdated firmware|Firmware → By host]],
+  the lists on the **Overview** pages and
+  [[management/web/network#Reservations|Network → Reservations]] now follow
+  [[1.6/management/web/config#Table display mode (infinite scroll vs. paging)|FOG_TABLE_SCROLL_MODE]].
+  With `infinite`, they have no pages. With `paged`, they have pages.
 - The status scripts of the web UI ask for more. `status/kernelvers.php` with a
   `url` and `status/logtoview.php` need the `settings.view` permission, which
   their pages already need. `service/getversion.php` with a `url` needs a
@@ -118,8 +132,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   to change the box.
 - [[management/web/network#Work on the ticked rows|DHCP scopes, reservations and DNS records]]:
   **Edit**, **Delete**, **Enable** and **Disable** are below the table and work
-  on the ticked rows. No row has its own buttons any more. The reservations
-  table shows a page of rows at a time.
+  on the ticked rows. No row has its own buttons any more.
 - The [[management/web/network#VLANs|VLANs]] and
   [[management/web/network#DNS Names|DNS Names]] pages use the standard table:
   to remove a server name, you now tick it and click **Remove selected**, and
@@ -278,16 +291,25 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   Check the free space and the permissions of the image folder on the storage
   node, then capture again.
 - A permanent delete of an image or snapin keeps its files when another image or
-  snapin on **any** storage node can use the same path. Two storage nodes can use
-  one folder on a NAS, and FOG cannot see that. While the other entry is in
+  snapin on **any** storage node can use the same path. While the other entry is in
   Recently Deleted, the files stay and the delete waits. When your storage nodes
   have separate disks, some files stay that FOG deleted before. The log of
   FOGFileDeleter names them. See
   [[kb/troubleshooting/capture-refused-image-folder-holds-another-image#The file deleter keeps a folder|The file deleter keeps a folder]].
 - An imaging engine change is also refused when an image on another storage node
   has a path around the image folder, or when such an entry is in Recently Deleted.
-- Mount a NAS at the same depth on each storage node that uses it. With different
-  depths, such as `/nas` and `/nas/images`, FOG cannot see that the folder is the same.
+- FOG gives each image store a unique ID, in the file `.fog-store-id` in the image
+  folder. With it, FOG sees that two storage nodes use one folder of a NAS, also when
+  they mount it at different depths. See
+  [[1.6/management/web/storage-node#Image stores and their IDs|Image stores and their IDs]].
+  - A save of a storage node, a move to another storage group, and a new storage pool
+    are refused when a node of another storage group uses the same folder. Storage
+    groups that share a folder already keep working, with a warning.
+  - The files of a deleted image stay for now while a storage node or its share hangs, or
+    when an image store does not show the ID that it had. See
+    [[kb/troubleshooting/image-delete-waits-store-id|A Deleted Image Waits — The Image Store Does Not Show Its ID]].
+- When you upload a snapin file again, FOG cancels a waiting delete of the same file
+  name in every storage group.
 - A deploy or a multicast is refused when no storage node can send the image,
   because its [[installation/server/native-storage-pools#Deploy from a pool|storage pool]]
   is turned off or the disk of the pool is not mounted. Before, FOG made the
@@ -343,20 +365,56 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/management/web/images#See the results|The Integrity tab of an image]] is
   a standard table. **Refresh** shows the result of **Verify Image** with no
   page load.
+- A list of ids in an API request takes at most 2500 ids, on every version of
+  the API. A longer list was accepted before. It now answers 422, or 400 on the
+  unversioned routes, and FOG writes nothing. An edit of the hosts or the users
+  of an object counts only the ids that it adds. Send a bulk edit
+  (`PUT /{class}/join`) of more objects in parts. See
+  [[kb/integrations/api-v2#A list of ids has a limit|the limit of a list of ids]].
+- The other lists in an API request have a limit too: 2500 MAC addresses of a
+  host, 2500 names in `POST /group/join`, 100 events of a webhook, 100 names in
+  `fields`, and 100,000 rows of an import. The answer is the same. The Import
+  page has no new limit.
+- An API upload of snapin files with more files than PHP takes in one request
+  (`max_file_uploads`, 20 by default) is refused. Before, FOG stored the first
+  files and answered success. Send the files in more than one request.
 - On [[management/web/certificates#The certificate chain|**Certificates**]],
   select a certificate and click **Download** below the table. The links in the
   rows are gone.
+- Four lists no longer have buttons in their rows. Select one or more rows, then
+  click the button below the list:
+  [[management/web/temporary-firmware-maintenance#Release a temporary host|**Release Reservation**]]
+  in Temporary Firmware Maintenance, the two buttons of the
+  [[management/server/fog-share#Turn on and Turn off|**Shares** tab]] of a storage node,
+  [[1.6/management/web/storage-node#Image stores and their IDs|**Use as a new image store**]]
+  on the **Image stores** card, and
+  [[management/web/software#Remove a program from Installed Software|**Remove**]]
+  on the **Installed Software** tab of a host. A row that a search hides stays
+  selected, but the button does not act on it.
+- [[1.6/management/web/reports#Open the rows behind a graph|A click on the legend of a ring in a report]]
+  opens the rows of that slice. It no longer hides the slice.
 
 ## Management
 
+- Each block of commands or example text on a page has a **Copy** button
+- Group any sortable list by one of its columns; FOG remembers it for you. See
+  [[management/web/list-layout#Group a list by a column|Group a list by a column]].
+- [[1.6/management/web/images#A storage pool that is turned off|A storage pool that is turned off]]:
+  the **Integrity** tab and **Background Operations** say when a copy of an
+  image waits because its storage pool is turned off
 - [[1.6/management/web/images#A storage pool that waits for the newest copy|A storage pool that waits for the newest copy]]:
   the **Integrity** tab and a banner say when an extra storage pool of another
   storage node cannot get the newest copy of an image, and why
+- [[1.6/management/web/images#A copy with problems that FOG may not replace|A copy with problems that FOG may not replace]]:
+  the **Integrity** tab now also says why FOG does not replace a copy in which a
+  check found problems
 - [[1.6/management/web/reports#The Performance Report|The Performance Report]]:
   compare the Performance Test results of computers of one model, and find the
   slow ones
 - [[1.6/management/web/reports#Open the rows behind a number|Open the rows behind a number]]:
   click a number at the top of a report to see its rows
+- [[1.6/management/web/reports#Open the rows behind a graph|Open the rows behind a graph]]:
+  click a part of a report graph to see its rows
 - [[management/server/fog-share|Share a Folder with SMB or NFS]]: share a
   folder of a server or storage node, read-only or writable for named SMB
   users, with the `fog-share` command
@@ -415,6 +473,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   the background work that FOG services do on images
 - [[management/web/remote-fog-servers#Apply on a schedule|Scheduled Apply]]: keep
   the hosts and groups of another FOG server up to date by itself
+- [[management/web/remote-fog-servers#Host deployment settings|Host deployment settings]]:
+  give the hosts of another FOG server the same kernel, exit types and domain
+  here. It is off by default
 - [[management/web/remote-fog-servers#Hardware reports between servers|Hardware reports between servers]]:
   a host can report its hardware to a second FOG server, and other servers get
   it from there
