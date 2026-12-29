@@ -54,6 +54,7 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 | Pull the firmware cache (FOG 1.9 and later) | `remoteserver.edit` |
 | Delete a server | `remoteserver.delete` |
 | Pick an image | `remoteserver.edit` and `image.create` |
+| [[#Pull all images\|Turn on Pull all images]] (FOG 1.9 and later) | `remoteserver.edit` and `image.create`, and you must see the storage group of the server and its master node |
 | Pull a host group | `remoteserver.edit`, `group.create` and `host.create` |
 | Apply the source export (FOG 1.9 and later) | `remoteserver.edit`, and create and edit on hosts and groups |
 | Save a scheduled Apply (FOG 1.9 and later) | The same as Apply the source export |
@@ -362,6 +363,59 @@ A pick needs `image.create` as well as `remoteserver.edit`.
 
 The **Auto** column shows **Yes** or **No** for a linked image. To change it,
 tick the images and click **Turn on Auto** or **Turn off Auto**.
+
+### Pull all images
+
+>[!info] Applies to FOG 1.9 and later
+
+FOG can pick the images of the source for you. Use it for a second site that
+must have the same images as the first one.
+
+1. On the card of the remote server, click **Edit**.
+2. Tick **Pull all images that this server offers** and save.
+
+The option is off for every server until you turn it on. When it is on, each pull
+pass adds every image that is ready to pull and that you did not pick before. An
+added image is the same as a picked one with **Auto** on: it is disabled until
+its first pull finishes, and **Allow remote pull** is off. When the source offers
+a new image later, the next pass adds it.
+
+>[!warning] Check the free space first
+>The source decides how many images it offers. An image that is enabled on the
+>source is enabled on this server after its first pull.
+
+FOG does not add these images:
+
+- **An image that you unlinked or deleted on this server.** FOG does not add it
+  again. You can still pick it by hand.
+- **An image whose name is in use on this server.** FOG makes no copy with
+  another name. When the name is free, the next pass adds the image.
+- **An image that this server cannot use,** for example because it has no
+  operating system of that name.
+
+The reason shows on the row of the image in the list of source images. If the
+list says `Ask an administrator for the reason.`, your account does not see all
+the images that the reason can name.
+
+#### The user of the option
+
+FOG adds the images with the permissions of the user who turned the option on,
+and checks them again for each image. If that user is disabled or deleted, or
+loses a permission or the storage group, FOG adds no more images. The server card
+says why. Linked images still update.
+
+To continue, a user with the permissions turns the option off and saves, then
+turns it on and saves again. FOG then uses that user.
+
+These changes also affect the option:
+
+| Change | Result |
+|---|---|
+| A new token, a newly confirmed pin or another storage group | If the user who saves may turn the option on, it stays on and uses that user. If not, it turns off, and the message says so |
+| Another address | The option turns off. FOG forgets which images you unlinked or deleted |
+
+Each added image has an entry in the audit log with the user, the remote server
+and the image.
 
 ## WIM images
 
