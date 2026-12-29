@@ -172,8 +172,8 @@ Replace the failed disk, and let the volume synchronize. In a **Debug** task,
 the lines are in `/tmp/fog-raid.log` too, until the computer restarts.
 
 > [!note]
-> **FOS version.** The `mdmon` check and the state line are in FOS built after
-> 2026-12-29 (fogproject#4343).
+> **FOS version.** The `mdmon` check and the state line are in the FOS
+> release `20261229-202932` and later (fogproject#4343).
 
 ## The mdraid kernel argument
 
