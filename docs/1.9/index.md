@@ -19,6 +19,14 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[1.6/management/web/images#A storage pool that waits for the newest copy|An extra storage pool gets all changed files of an image together]]:
+  a pool of another storage node gets them in one cycle, and only after that
+  node has confirmed every file of the image that it has. Until then the older
+  copy stays whole, and the FOG Image Replicator log says
+  `the copy on <node> is not confirmed: <reason>`. Check that FOGImageVerify
+  runs on the receiving node, and that the sending node and its storage account
+  can read each changed file. Correct the owner or the mode of such a file. A
+  pool with no file of the image yet gets the whole image at once.
 - [[management/web/tasks#The Tasks tab of a host and of a group|The Tasks tab of a host and of a group]]
   is one table. Choose a category above it, and click the name of a task to start
   it. The group tab now shows only the task types that your role can start.
