@@ -11,6 +11,7 @@ tags:
     - management
     - web-management
     - web-ui
+    - 1_9-changes
 ---
 
 # Arranging Lists
@@ -58,6 +59,57 @@ administrator changes **FOG_VIEW_DEFAULT_SCREEN** or
 **FOG_TABLE_SCROLL_MODE**. Then the list uses the default again. See
 [[kb/troubleshooting/list-keeps-old-row-count|A List Keeps the Old Row Count]].
 
+## Group a list by a column
+
+>[!info] Applies to FOG 1.9 and later
+
+You can group a list by one of its columns. Each group has a heading, and the
+rows with the same value are together under it. No list is grouped until you
+group it.
+
+**From a column heading.** Right-click the heading, or move to it and press the
+menu key or Shift+F10. The menu has **Group by** with the name of the column.
+On a grouped list it also has **Remove grouping**. A column that you cannot
+group by does not open this menu.
+
+**From the toolbar.** Click **Group by**, after **Column Visibility**, and
+choose a column. Choose **None** to remove the grouping. The arrow keys move in
+the menu, and Escape closes it. Use this button on a touch screen.
+
+After you choose, the page loads again on the same tab. If a form on the page
+has changes that are not saved, FOG first asks **This page has unsaved changes.
+Discard them?**
+
+In a grouped list:
+
+- The list has pages, also when your lists otherwise scroll. See
+  [[1.6/management/web/config#Table display mode (infinite scroll vs. paging)|Table display mode]].
+- The list always sorts by the grouped column first. A click on another heading
+  sorts the rows inside each group.
+- To turn the groups around, click the heading of the grouped column, or move
+  to it and press Enter or Space.
+- Upper and lower case and accents do not make separate groups.
+- A date column has one heading for each day.
+- Rows with no value in the column are under **(empty)**.
+- A heading shows what the cell shows. A checkbox or a text field in a heading
+  is a copy that you cannot change.
+
+The column headings and the **Group by** button offer only visible columns that
+sort by their own value, so not every column is a choice. The **Group by**
+button also keeps the grouped column when that column is hidden.
+
+Some lists have no **Group by** button:
+
+- a list that you cannot sort
+- a list that always sorts by a column of its own first, such as an
+  association tab
+- a list that never has pages
+- a list that already has its own row groups
+- a list with no column that can be grouped
+
+FOG saves the choice for your user account, for each list. A reset of the table
+layout also removes the grouping. See [[#Starting over|Starting over]].
+
 ## What FOG remembers
 
 Saved per user, per list:
@@ -65,6 +117,8 @@ Saved per user, per list:
 - the order the columns are in
 - which columns are showing
 - the sort column and direction
+- the column that the list is grouped by, and the direction of the groups
+  (FOG 1.9 and later)
 - how many rows per page
 - whether the per-column search row is showing — the row itself, never what was
   typed in it (see [[filtering-lists|Filtering Lists]])
