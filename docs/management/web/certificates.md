@@ -40,7 +40,7 @@ Three questions, answerable without an SSH session:
 - **What will the next installer run do?**
 
 And two things it can change: importing a root CA into the server's trust, and
-setting the three PKI preferences.
+setting the PKI preferences.
 
 >[!important] Changes here need the `system.pki` permission
 >It is **deny-by-default and not seeded**, so immediately after an upgrade
@@ -86,12 +86,20 @@ FOG (an ACME client, a corporate issuance process).
 
 ### The certificate chain
 
-Every certificate this server holds, with subject, expiry, and a **Download**
-link for each:
+Every certificate this server holds, in a table with the columns
+**Certificate**, **Subject**, **Expires** and **SHA-256**. You can search and
+sort the table. To download a certificate, select its row, then click
+**Download** below the table, on the right.
+
+- You can select only one row at a time.
+- **Download** is off when no row is selected, and when a search hides the
+  selected row. Its tooltip then says "Select a certificate first".
+- One click on a fingerprint marks all of it, ready to copy. That click does not
+  select the row.
 
 | Row | What it is |
 |---|---|
-| Trust anchor | The root. Published as `ca.cert.der`, pinned by fog-client |
+| Root | The root. Published as `ca.cert.der`, pinned by fog-client |
 | Web CA | Signs the web server certificate and every storage node certificate |
 | Web trust chain | Web CA plus the root that anchors it — what a client needs to verify this server |
 | Trust anchor bundle | What this server itself trusts: FOG's root, plus any root imported below |
@@ -155,9 +163,9 @@ on my laptop but not here" afternoon starts.
 
 ### Install preferences
 
-Three switches. **Nothing here takes effect until the installer runs again** —
+Four switches. **Nothing here takes effect until the installer runs again** —
 the page records the preference, it does not rewrite the web server
-configuration or reissue anything.
+configuration or reissue anything. The table describes three of them.
 
 | Switch | What it means |
 |---|---|
@@ -193,8 +201,8 @@ So it does not try. It calls a small root helper, `fog-pki-admin`, through a
 narrow `sudo` rule. The helper takes **no path arguments** — every path it
 touches comes from a root-only configuration file written at install time — and
 it offers exactly five operations: report status, export one of eight named
-certificate slots, import a root, clear the imported root, and set one of three
-named preferences to `yes` or `no`.
+certificate slots, import a root, clear the imported root, and set a named
+preference to `yes` or `no`.
 
 That last one is the load-bearing part. `.fogsettings` is **sourced as shell, by
 root**, on the next installer run — so an unvalidated value written into it is a
