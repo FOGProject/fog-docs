@@ -313,6 +313,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   let **Apply source export** update a host that is already on this server
 - [[management/web/tasks#Firmware on a server with no internet|Firmware on a server with no internet]]:
   copy the firmware cache from another FOG server, and turn on offline mode
+- [[management/web/temporary-firmware-maintenance|Temporary Firmware Maintenance]]:
+  read or update the firmware of a computer that is not registered in FOG
 - [[management/web/hardware-models#Manufacturers and aliases|Manufacturers and aliases]]
   and [[management/web/hardware-models#Bundles|Bundles for a model]]
 - [[management/web/winpe-media#The WinPE submenu (FOG 1.9)|The WinPE submenu]]:
