@@ -1202,6 +1202,58 @@ shows the same state for each node.
 The **Image Integrity** list in **Reports** shows these rows for every image at
 once. See [[1.6/management/web/reports#The Image Integrity list|Report Management]].
 
+### A storage pool that waits for the newest copy
+
+>[!info] Applies to FOG 1.9 and later
+
+Before FOG copies an image to an
+[[installation/server/native-storage-pools|extra storage pool]] of another
+storage node, that node must confirm its files. Until it does, the pool keeps
+the older copy.
+
+>[!warning]
+>Computers can still get the older copy from that storage node.
+
+FOG shows the wait in two places:
+
+- **The Integrity tab.** From the first time the replicator reports the wait,
+  the row of that storage node shows
+  `Waits for the newest copy since <time>: <reason>`.
+- **A banner above every page.** It shows when an image has waited 4 hours or
+  more. See [[management/web/dashboard#Notices|Notices]]. Its title is
+  `1 image has no newest copy in a storage pool`, or
+  `N images have no newest copy in a storage pool`. The text names the image
+  that has waited longest, the storage node and the reason:
+  `<image> on <node>: <reason>. Computers can still get the older copy from there.`
+  **Open the image** goes to that image.
+
+You need the `image.view` permission to see the banner. It counts and names
+only the images, storage groups and storage nodes that you may see.
+
+Both go away when the storage node confirms the files, or when the last report
+of the wait is 24 hours old. The replicator renews the reason and the time of
+the last report at most once an hour, so the reason shown can be up to an hour
+old.
+
+#### The reasons
+
+In these texts, `this node` and `this server` mean the one that sends the
+image. `the target` is the storage node that must confirm the files. That is
+also true in the banner, where the reason follows the name of the target node.
+
+| Reason | What it means |
+|---|---|
+| `the target has no TLS pin` | The target has no valid [[1.6/management/web/storage-node#The TLS pin of a node\|TLS pin]]. |
+| `this node is not registered by an IP address` | The address of the sending node is not an IP address. |
+| `the name of a file has a character that cannot be sent` | FOG cannot ask the target about a file with that name. |
+| `this server has no node key` | The sending server cannot sign its request. |
+| `the target runs an older FOG version` | The target answered HTTP 400 or 404. |
+| `the target refused the request, or runs an older FOG version` | The target answered HTTP 401 or 403. |
+| `the target could not answer` | The target answered with an error or with an answer that cannot be used. |
+| `the target did not answer` | No complete answer came from the target. |
+| `the target is still reading its files` | The target has not finished reading its files. Check that the [[#The FOGImageVerify service\|FOGImageVerify service]] runs on that storage node. The banner says this too. |
+| `a file on this node cannot be read, or changed less than a minute ago` | The problem is with a file on the sending node, not on the target. |
+
 ### Verify Image
 
 Click **Verify Image** on the **Integrity** tab, or in the **Storage** card of

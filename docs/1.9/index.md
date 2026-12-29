@@ -237,6 +237,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Management
 
+- [[1.6/management/web/images#A storage pool that waits for the newest copy|A storage pool that waits for the newest copy]]:
+  the **Integrity** tab and a banner say when an extra storage pool of another
+  storage node cannot get the newest copy of an image, and why
 - [[1.6/management/web/reports#The Performance Report|The Performance Report]]:
   compare the Performance Test results of computers of one model, and find the
   slow ones
