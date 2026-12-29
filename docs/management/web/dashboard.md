@@ -232,7 +232,7 @@ own. Each level starts further to the right than the one above it.
   whole row is one button that opens and closes it.
 
 The section that holds the current page is open after the page loads, also when
-you closed it. It closes again when you leave its pages.
+you closed it. A section that you closed closes again when you leave its pages.
 
 To open a page in a new tab or window, hold Ctrl, Cmd or Shift when you click
 it.
