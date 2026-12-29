@@ -28,6 +28,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   group, and the lists of kernel and initrd downloads are no longer grouped.
   They scroll or have pages as `FOG_TABLE_SCROLL_MODE` says. In User Logins, a
   click on User Name now sorts by the user name.
+- [[management/web/tasks#Find hosts with outdated firmware|Firmware → By host]],
+  the lists on the **Overview** pages and
+  [[management/web/network#Reservations|Network → Reservations]] now follow
+  [[1.6/management/web/config#Table display mode (infinite scroll vs. paging)|FOG_TABLE_SCROLL_MODE]].
+  With `infinite`, they have no pages. With `paged`, they have pages.
 - The status scripts of the web UI ask for more. `status/kernelvers.php` with a
   `url` and `status/logtoview.php` need the `settings.view` permission, which
   their pages already need. `service/getversion.php` with a `url` needs a
@@ -123,8 +128,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   to change the box.
 - [[management/web/network#Work on the ticked rows|DHCP scopes, reservations and DNS records]]:
   **Edit**, **Delete**, **Enable** and **Disable** are below the table and work
-  on the ticked rows. No row has its own buttons any more. The reservations
-  table shows a page of rows at a time.
+  on the ticked rows. No row has its own buttons any more.
 - The [[management/web/network#VLANs|VLANs]] and
   [[management/web/network#DNS Names|DNS Names]] pages use the standard table:
   to remove a server name, you now tick it and click **Remove selected**, and
