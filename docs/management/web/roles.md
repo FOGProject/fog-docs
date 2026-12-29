@@ -389,6 +389,14 @@ does not check it again when the task runs.
 >needed only a valid sign-in. They now need the Deploy task type. The iPXE
 >debug shell needs the Debug task type.
 
+### Who can change a task type through the API
+
+A task type holds the kernel arguments that its tasks use. To create, change,
+import or delete one through the API, a role needs `tasktype.*` beside the task
+permission. A role with a list of single task types gets a 403 error, also when
+the list names every type. A token needs `tasktype.*` in its scope. A role with
+**Tasks → View** can still read the task types.
+
 ### What the upgrade does
 
 The database upgrade gives `tasktype.*` to every role that held a task
