@@ -464,8 +464,9 @@ The buttons are below the table:
 | **Remove selected** | Removes the selected pools. See [[1.6/management/web/storage-node#Remove a pool\|Remove a pool]]. | A user with full access (`*`) |
 | **Add storage pool** | Opens the **Add storage pool** dialog. | A user with full access (`*`) |
 
-The row for the node's own folder has no checkbox while the folder has no pool
-record.
+Click anywhere on a row to select it. The row for the node's own folder cannot be
+selected while the folder has no pool record: change that folder on the
+**General** tab.
 
 The card **Commands to run on the node** is below the pools. Run its commands on
 the node, as root. FOG never runs them from this page.

@@ -70,9 +70,9 @@ The old secret keeps working for 24 hours, so the receiver can switch over.
 
 The tab lists every delivery of this webhook: the event, the type, the state,
 the number of attempts, the next attempt, the last status and the last
-duration. Click a row to see each attempt.
+duration. Click the arrow at the left of a row to see each attempt.
 
-To send deliveries again, click the box at the left of each dead or delivered
+To send deliveries again, click the row of each dead or delivered
 delivery, then click **Redeliver selected** below the list. The button stays off
 while a pending delivery is selected.
 
