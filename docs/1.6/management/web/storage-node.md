@@ -1283,11 +1283,11 @@ phone, the two columns are one above the other.
 
 | Column | What it shows |
 |---|---|
-| Left | **Storage Node**, **FOG Version**, **Hostname**, **IP**, **Kernel**, **Uptime** and **Load** |
+| Left | **Storage Node**, **FOG Version**, **Hostname**, **IP**, **Kernel**, **Uptime**. **Load** too, when the node reports it |
 | Right | **Processor** (one line), **Memory** and **Disk** |
 
-**Memory** and **Disk** show the used, total and free sizes, with a bar for the
-used part. The disk bar changes color at 75 percent and again at 90 percent.
+**Memory** and **Disk** show the used, total and free sizes. A bar shows the
+used part. Update the node if you see no bars. The disk bar changes color at 75 percent and again at 90 percent.
 The memory bar does not change color, because high use of memory is normal.
 Linux keeps files in memory as cache. The free memory size does not include
 that cache, so used and free do not add up to the total.
