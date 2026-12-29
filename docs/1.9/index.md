@@ -402,6 +402,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   selected, but the button does not act on it.
 - [[1.6/management/web/reports#Open the rows behind a graph|A click on the legend of a ring in a report]]
   opens the rows of that slice. It no longer hides the slice.
+- A size under 1 KiB now shows the unit `B` instead of `iB`, for example
+  `0.00 B` or `512.00 B`. This applies to the web interface and to API answers
+  that hold a formatted size, such as `inventory.memory`. A script that compares
+  the text `0.00 iB` must change. No key or type changes.
 
 ## Management
 
