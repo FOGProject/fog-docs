@@ -132,7 +132,7 @@ A line shows only when its count is more than 0, and only to a user who has its 
 | "1 pending MAC", or "N pending MACs" | Pending MAC addresses | `host.view` | The list of pending MAC addresses |
 | "1 pending agent", or "N pending agents" | Agents that wait for approval | `host.view` | The list of pending agents |
 
-When there is no line to show, the card shows "Nothing needs attention". This covers only the checks that your permissions allow.
+When there is no line to show and every check gave an answer, the card shows "Nothing needs attention". This covers only the checks that your permissions allow.
 
 ### When a failed task or a damaged copy counts
 
@@ -146,7 +146,7 @@ An enabled storage node counts as not answering when neither its web port nor SS
 ### Refresh times
 
 -   The storage node line refreshes every five minutes. The other lines refresh every minute.
--   A browser tab that is hidden does not ask for new counts. It asks again when you show it.
+-   A browser tab that is hidden does not ask for new counts. When you show it again, it asks at once if a refresh was due.
 
 ### Some checks gave no answer
 
