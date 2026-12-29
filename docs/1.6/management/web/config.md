@@ -456,9 +456,19 @@ These items never reach the list:
 
 ### Restore
 
-Select an item and click **Restore**. Then read the restore notes, if they
-show.
+Select one or more items and click **Restore selected**. The items can be of
+different types. Then read the message.
 
+- The message says how many items came back. Then it names each item that did
+  not, with the reason, and it shows the restore notes.
+- An item that FOG refuses does not stop the others. It stays selected, so you
+  can try again.
+- FOG restores the last deleted item first. So a host that you deleted after its
+  image gets the image again, when you select both.
+- FOG tries a refused item again when another item came back. So a submenu comes
+  back with its parent menu, when you select both.
+- **Stop** ends the run. The items that FOG did not restore yet stay in the
+  list.
 - A restore puts the item back with its original id.
 - FOG refuses the restore, and changes nothing, when a live item now has the
   same name, id or path. The message names that item if you can see it.
@@ -472,8 +482,8 @@ show.
   snapin jobs. The restore notes count what was left out.
 - A restored host, image or snapin sends its `.created` webhook with
   `restored: true`.
-- If you deleted a host and then its group, restore the group first, then the
-  host. The copy of the host holds its group membership.
+- If you deleted a host and then its group, select both, or restore the group
+  first. The copy of the host holds its group membership.
 - A restored group gets back each host that still exists and that you can
   see. It comes back in the sites it was in. Its schedules are not restored.
 - A restored registration profile makes its boot menu entry again, after
@@ -482,8 +492,13 @@ show.
 
 ### Delete permanently
 
-Select an item, click **Delete permanently**, then confirm. FOG removes the
-copy. You cannot undo this.
+Select one or more items and click **Delete permanently**. The dialog names each
+item that goes, also an item that a search hides. Then confirm. FOG removes the
+copies one after the other. You cannot undo this.
+
+An item that you may not delete stays, and the message at the end names it.
+**Cancel** during the run stops it. The items that FOG did not delete yet stay in
+the list.
 
 The retention sweep does the same to each copy that is older than
 `FOG_RECYCLEBIN_RETENTION_DAYS`. For an image or a snapin, this is the time

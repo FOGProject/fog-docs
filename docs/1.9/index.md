@@ -19,6 +19,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[1.6/management/web/config#Recently Deleted|Recently Deleted]] works on
+  several items at once. **Restore selected** is on the left, beside **Delete
+  permanently**. A click on a second row adds it to the selection.
 - The menu has no Create New entries for hosts, images and the other items whose
   list has an Add button. Open the list and click Add. Bookmarks to the old
   pages still work. Plugin entries stay. A new
