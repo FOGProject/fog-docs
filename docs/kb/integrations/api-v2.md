@@ -74,6 +74,9 @@ curl -H "Authorization: Bearer $FOG_TOKEN" \
 The files go to the master node of the storage group. The FOG server must be
 able to sign in to that node over SSH.
 
+PHP takes at most `max_file_uploads` files in one request, 20 by default. A
+request with more answers 422, and FOG stores none of them.
+
 ## Lists
 
 A list answers with pages. Follow `links.next` until it is `null`.
@@ -166,6 +169,18 @@ there. You cannot create or delete a link there.
 - `DELETE /boot-pins/{id}` and `DELETE /agent-tokens/{id}` take no `If-Match`,
   because no route gives their `ETag`. FOG answers 422
   `request.if_match_refused` and deletes nothing.
+
+### A list of ids has a limit
+
+A list of ids in a request, for example `hostIds`, takes at most 2500 ids. A
+longer list answers 422 `validation.invalid`, which names the field and the
+limit, and FOG writes nothing. On version 1 the answer is the same, and on the
+unversioned routes it is 400. A list in an answer has no limit.
+
+A write replaces the whole list. So the API cannot change the hosts of a group
+that has more than 2500 with this list. Leave `hostIds` out when you edit
+another field of such a group. To add or remove one host, use the web interface
+or `groupassociation` on version 1.
 
 ## Errors
 

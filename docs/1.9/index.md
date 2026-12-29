@@ -343,6 +343,13 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/management/web/images#See the results|The Integrity tab of an image]] is
   a standard table. **Refresh** shows the result of **Verify Image** with no
   page load.
+- A list of ids in an API request takes at most 2500 ids, on every version of
+  the API. A longer list was accepted before. It now answers 422, or 400 on the
+  unversioned routes, and FOG writes nothing. See
+  [[kb/integrations/api-v2#A list of ids has a limit|the limit of a list of ids]].
+- An API upload of snapin files with more files than PHP takes in one request
+  (`max_file_uploads`, 20 by default) is refused. Before, FOG stored the first
+  files and answered success. Send the files in more than one request.
 
 ## Management
 
