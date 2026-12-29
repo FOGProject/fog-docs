@@ -82,6 +82,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   FOG tries the rules from the top and stops at the first match. The upgrade
   keeps the order. A machine that got no model because two models matched it
   equally well now gets the first one.
+- [[management/web/firmware-minimums#Set, edit or remove a minimum|The firmware minimums of a hardware model are a table]]:
+  **Add firmware minimum**, **Edit selected** and **Remove selected** are below
+  it. They replace the form and its checkbox **Remove minimum for this GUID**.
 - [[1.6/installation/server/install-fog-server#Install backups|Install backups]]:
   a successful install keeps only the 3 most recent web copies and the 3 most
   recent database dumps, and removes the older ones. Copy a backup to another
