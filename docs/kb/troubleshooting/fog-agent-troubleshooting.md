@@ -464,7 +464,7 @@ The host ID in the agent's `config.json` is not the host that its certificate
 belongs to. This happens when a script or a restore puts back only some of the
 files in the state directory. Up to v0.1.56, a restart does not correct it, and
 domain join results do not reach FOG. Later versions take the host ID that the
-server confirms, and continue. On an earlier version, reset the agent as
+server confirms. On an earlier version, reset the agent as
 [[#Starting over on one machine|Starting over on one machine]] describes. Do
 not copy or edit single files in the state directory.
 
@@ -714,7 +714,14 @@ Start-Service fog-agent
 ```
 
 The agent makes a new key and enrolls again. It keeps the server address and
-the CA it trusts (`ca.pem`).
+the CA it trusts (`ca.pem`). FOG approves the new key with no click after a
+recent Deploy from this server. Otherwise, approve it under **Hosts → Pending
+Agents**.
+
+The reset keeps the record of an unfinished domain operation,
+`directory-rejoin-attempt.json` in the state directory. If that file came with
+an image, it holds the rename and the domain join. Delete it while the service
+is stopped.
 
 To remove everything on Windows, stop the service and delete the state directory
 `%ProgramFiles%\FOG\agent`. Delete `%ProgramData%\FOG\agent` too if it is
