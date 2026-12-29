@@ -181,6 +181,20 @@ When you edit the hosts or the users of an object, only the ids that you add
 count. So a group with 3000 hosts can get or lose one host: send the whole new
 list in `hostIds`. One request can add at most 2500.
 
+The other lists in a request have a limit too, with the same answer:
+
+| List | At most |
+|---|---|
+| `macs` of a host | 2500 |
+| `events` of a webhook | 100 |
+| `fields` in the address | 100 names |
+| `names` of `POST /group/join` on version 1 | 2500 |
+| A list in any field of a filter in the body, on version 1 | 2500 |
+| The rows of an import on version 1 | 100,000 |
+
+An edit of `macs` or `events` replaces the whole list, so do not send one in
+parts.
+
 ## Errors
 
 An error is a problem document (RFC 9457) with a `code`. A 422 names each field
