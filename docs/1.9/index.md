@@ -23,6 +23,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   example Integrity, Storage Pools, Installed FOS boot files and VLANs) now
   scroll in their card and have no "entries per page" menu, unless
   `FOG_TABLE_SCROLL_MODE` is `paged`.
+- The reports Files Deleted List, Full History, User Logins, Pending MAC
+  Addresses and Host Product Keys, the Login, Task and Snapin History tabs of a
+  group, and the lists of kernel and initrd downloads are no longer grouped.
+  They scroll or have pages as `FOG_TABLE_SCROLL_MODE` says. In User Logins, a
+  click on User Name now sorts by the user name.
 - The status scripts of the web UI ask for more. `status/kernelvers.php` with a
   `url` and `status/logtoview.php` need the `settings.view` permission, which
   their pages already need. `service/getversion.php` with a `url` needs a
