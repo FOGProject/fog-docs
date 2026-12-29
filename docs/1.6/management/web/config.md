@@ -161,7 +161,7 @@ links to **Kernels & Inits**.
 
 >[!warning] The next install removes a backup
 >To keep a backup, mark it with
->[[management/server/supported-customizations#Marking a boot file to keep|Keep]]
+>[[management/server/supported-customizations#Marking a boot file to keep|Keep selected]]
 >before you run the next install.
 
 A file that a boot setting or a host uses is not a backup file. It stays in its
@@ -268,7 +268,9 @@ changes a paired server.
 
 ## Local boot files
 
->[!info] Applies to FOG 1.9 and later
+This section describes the tab in FOG 1.9 and later, where the list is a
+standard table and the buttons are below it. In FOG 1.8 and earlier, each row
+has its own buttons.
 
 Open **Imaging → Boot → Kernels & Inits**, then **Kernel Update** or **Initrd
 Update**, and the **Local files** tab. It lists the files in the boot directory
