@@ -336,6 +336,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - On the [[management/web/software#Assigning it|Software tab]] of a host, a group
   and a bundle, **Create New Software** is in the menu of the **Link software**
   button.
+- [[1.6/management/web/images#See the results|The Integrity tab of an image]] is
+  a standard table. **Refresh** shows the result of **Verify Image** with no
+  page load.
 
 ## Management
 
