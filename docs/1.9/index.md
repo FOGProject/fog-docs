@@ -355,6 +355,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - On [[management/web/certificates#The certificate chain|**Certificates**]],
   select a certificate and click **Download** below the table. The links in the
   rows are gone.
+- [[1.6/management/web/reports#Open the rows behind a graph|A click on the legend of a ring in a report]]
+  opens the rows of that slice. It no longer hides the slice.
 
 ## Management
 
@@ -366,6 +368,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   slow ones
 - [[1.6/management/web/reports#Open the rows behind a number|Open the rows behind a number]]:
   click a number at the top of a report to see its rows
+- [[1.6/management/web/reports#Open the rows behind a graph|Open the rows behind a graph]]:
+  click a part of a report graph to see its rows
 - [[management/server/fog-share|Share a Folder with SMB or NFS]]: share a
   folder of a server or storage node, read-only or writable for named SMB
   users, with the `fog-share` command
