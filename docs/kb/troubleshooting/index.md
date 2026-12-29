@@ -201,6 +201,7 @@ or github issues to report the problem and get help.
 - [[capture-refused-deleted-image-folder|Capture Refused — An Image in Recently Deleted Has Its Files in That Folder]]
 - [[capture-refused-storage-node-ssh|Capture Refused — The Storage Node Does Not Answer or Refuses the Sign-in over SSH]] — FOG 1.9 and later
 - [[capture-two-uploads|Capture Fails at the End — FOG Cannot Tell Which Upload Is the New Capture]] — fixed on dev-branch
+- [[image-size-wrong-after-canceled-capture|The Host HDD Size of an image is 0 or too small after a canceled or failed capture]] — fixed in FOG 1.9
 - [[image-path-reserved-folder|Please Choose a Different Filename/Path as This Is Reserved]]
 - [[archived-image-nothing-to-check-against|Archived Image Deploy Ends With "Nothing to check against"]] — FOG 1.9 and later
 - [[group-wake-up-refused-hosts-have-tasks|Group Wake-Up Refused — No Hosts Available to Task]] — fixed on dev-branch
