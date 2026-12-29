@@ -32,6 +32,7 @@ platform's state directory below.
 |---|---|
 | `fog-agent identity` | Prints the firmware identity and MAC list the agent will present: system UUID, system and board serials, chassis asset tag, SMBIOS version. This is what the server matches against a host record |
 | `fog-agent enroll --server URL --ca FILE [--token T] [--once]` | Creates the key if needed, sends the enrollment request, and waits until a certificate is issued. `--once` sends one request, prints the answer as JSON and exits |
+| `fog-agent enroll --reset-identity [--once]` | Windows, v0.1.19 and later. Discards the key and the certificate, makes a new key and enrolls again. It keeps the server address and the trusted CA. Needs an administrator prompt and a stopped service. See [[fog-agent-troubleshooting#Starting over on one machine\|Starting over on one machine]] |
 | `fog-agent run [--server URL] [--ca FILE] [--token T] [--once]` | The service loop: enroll if there is no certificate, then poll. `--server` and `--ca` are needed only the first time; both are remembered. `--once` does one poll and exits |
 | `fog-agent status` | Prints the state directory, server URL, host id, whether a key exists and whether the machine is enrolled |
 | `fog-agent renew` | Renews the certificate now for the same key, regardless of expiry |
