@@ -88,9 +88,13 @@ the one to build a script on — and for anything past a one-off,
 [FogApi](https://fogapi.readthedocs.io/en/latest/) is a PowerShell module built around this API and
 worth reaching for first.
 
-> [!warning] The snippet contains your token
-> Whatever you entered under **Authorize** is in the snippet, because it was in the request. Strip
-> it before pasting a snippet into a ticket, a chat, or a repository.
+> [!warning] The copied snippet contains your token
+> The panel shows `********` in place of what you entered under **Authorize**. The copy button
+> copies the command with your real token in it, so that it runs as-is. Strip the token before you
+> paste the command into a ticket, a chat, or a repository.
+>
+> An older FOG version also shows the token on the screen. Do not share a screenshot of the
+> panel from such a version.
 
 ## The raw document
 
