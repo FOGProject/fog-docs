@@ -923,6 +923,12 @@ things stay off for that node:
   [[management/web/tasks#Firmware files from storage nodes|Firmware files from storage nodes]].
 - Image deploys over HTTPS. The deploy uses NFS.
 
+>[!note] A node with an IPv6 address, from FOG 1.8.1 on
+>On a FOG server with nginx and IPv6, FOG took such a node for the server
+>itself. So the node could use HTTPS with no saved pin. Now it needs its pin,
+>like a node with an IPv4 address. If the **TLS Pin** field of the node is empty,
+>do the steps above.
+
 These messages can appear:
 
 | Message | Cause |
