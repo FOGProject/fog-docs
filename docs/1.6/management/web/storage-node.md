@@ -1268,13 +1268,15 @@ more CPU time. In the lab, capture did not take longer on 12 CPUs.
 >[!info] Applies to FOG 1.9 and later
 
 On the **Storage Nodes** tab of the storage group, the **Master** column of the
-table marks the master of this group. To choose another one:
+table marks the master of this group.
 
 >[!warning] The new master can delete files on the other nodes
 >FOG copies the images and snapins of the new master to the other nodes of the
 >group. Files that differ there are replaced, and files that the new master does
 >not have can be deleted there. Captures also go to the new master. Make sure
 >that it has all images and snapins of this group before you confirm.
+
+To choose another master:
 
 1. Tick one node of this group that is not the master.
 2. Click **Make master**.
