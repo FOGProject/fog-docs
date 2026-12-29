@@ -59,6 +59,31 @@ FOG accounts can be modified from within the users section.
 >stop the user from using the API, clear **User API Enable**. You cannot clear the
 >token from this page. Before 1.7.2, the tab showed the token.
 
+### Change several users at once (1.9)
+
+>[!info] Applies to FOG 1.9 and later
+>In the user list, select one or more users. The buttons are below the table.
+>**Enable selected** has a menu with the other three.
+>
+>| Action | What it does |
+>|---|---|
+>| **Enable selected** | The accounts work again, with the API access they had. |
+>| **Disable selected** | The users are signed out at their next request. Their API tokens stop until you enable the accounts again. |
+>| **Turn on API access** | The same as **User API Enable** on the API tab. |
+>| **Turn off API access** | The User API Token and Basic sign-in stop. Tokens that start with `fog_` keep working. To stop those, disable the account or the token. |
+>
+>Disable and Turn off ask first. FOG changes one user after the other. Cancel
+>stops the users that FOG did not change yet.
+>
+>You need `user.edit`, and the rules of the edit page apply to each user. A
+>refused user stays selected, and the message says why. For example, FOG does
+>not disable your own account, and it does not disable the last administrator.
+>
+>For a user who signs in through LDAP or OpenID Connect, an account that you
+>disable stays disabled, and API access that you turn off stays off. If "Allow
+>API" is off on the LDAP server or the provider, the next sign-in turns API
+>access off again. The message then says so.
+
 ### Who can change how another user signs in (1.8.1)
 
 >[!info] Applies to FOG 1.8.1 and later
@@ -198,6 +223,8 @@ To turn an account off, open the user, clear **Enabled** on the **General** tab,
 and click **Update**. To turn it on again, select **Enabled** and click
 **Update**. You need the `user.edit` permission, and all the access that the
 account has.
+To do this for several users, see
+[Change several users at once](#change-several-users-at-once-19).
 
 A disabled account keeps its roles, groups, sites, API tokens and OAuth
 clients. FOG refuses it everywhere it can be used:
