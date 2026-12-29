@@ -52,8 +52,9 @@ The **Enroll a computer** card gives the steps, under one of two headings:
 - **The computer is not in Setup Mode** — this is MOK enrollment, the subject of this page. Someone must be at the computer.
 
 >[!warning] Set the DHCP boot file to the shim first
->Set it to `secureboot/snponly-shimx64.efi` before you start a computer from the
->network, also when Secure Boot is off. Without the shim, the blue MOK Manager
+>It must be `secureboot/snponly-shimx64.efi` before you start a computer from
+>the network, also when Secure Boot is off. When FOG runs your DHCP server, FOG
+>sets the file. Without the shim, the blue MOK Manager
 >screen does not open after the **Enroll Secure Boot** task. `snponly.efi` in
 >the TFTP root is signed only by this server, so a computer that does not have
 >this server's certificate in `db` refuses it with Secure Boot on. A MOK is not
@@ -109,8 +110,8 @@ mokutil --list-enrolled | grep -A2 "FOG"
 
 MokManager can read a certificate straight off a FAT filesystem, so a Linux
 session is not required at all. The boot menu carries an **Enroll Secure Boot
-Key** entry (**Secure Boot Enrollment → Enroll Secure Boot Key** in FOG 1.8.1.30
-and later) that takes you straight there — and the boot menu fetches
+Key (MOK attended setup)** entry (under **Secure Boot Enrollment** in FOG
+1.8.1.30 and later) that takes you straight there — and the boot menu fetches
 `MOK.der` into iPXE's memory before chaining to MokManager, the same way a
 normal netboot already puts the FOS kernel and initrd there. MokManager's own
 file browser walks that same in-memory image list, so the certificate shows up
@@ -201,8 +202,8 @@ you are already standing at the machine when the enrollment happens.
 >computer starts FOS, which makes the enrollment request and shows a one-time
 >password. Write it down and let the computer start from the network again.
 >When the blue MOK Manager screen opens, press a key at once and choose
->`Enroll MOK`. After the boot menu, choose `Enroll key from disk` and
->`MOK.der`. Open `View key` and compare the fingerprint. Choose `Continue` and
+>`Enroll MOK`. (`Enroll key from disk` and `MOK.der` are for the boot menu
+>route instead.) Open `View key` and compare the fingerprint. Choose `Continue` and
 >`Yes`, enter the password if the screen asks for it, and restart. Someone
 >still has to be at the console.
 >
@@ -228,7 +229,7 @@ you are already standing at the machine when the enrollment happens.
 >client reported at boot. There is nothing to select.
 
 >[!danger] If MokManager does not appear
->Confirm you picked **`Enroll Secure Boot Key`** and not an ordinary boot
+>Confirm you picked **`Enroll Secure Boot Key (MOK attended setup)`** and not an ordinary boot
 >entry. Booting through the shim normally will not show MokManager: that
 >needs a *pending* MOK request staged first, and this route does not stage
 >one. Secure Boot being on or off is not the cause either way — this route
@@ -291,7 +292,7 @@ is the state a machine is in before it has ever met your FOG server. This run
 also confirmed the network-delivery mechanism above, **on physical hardware**:
 
 ```
-PXE boot → FOG menu → Enroll Secure Boot Key
+PXE boot → FOG menu → Enroll Secure Boot Key (MOK attended setup)
   └─ imgfetch MOK.der over the network into iPXE's memory
       └─ secureboot/mmx64.efi          ← chained through shim, not the firmware
           └─ Enroll key from disk → MOK.der already listed → reboot

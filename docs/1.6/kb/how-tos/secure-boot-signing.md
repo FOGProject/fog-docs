@@ -192,7 +192,8 @@ The consequence is easy to get wrong: **MOK cannot help the first binary in the
 chain.** When the firmware PXE-boots a file directly, it checks that file
 against `db` only, because nothing has loaded shim yet to consult MOK. That is
 why the shim — not iPXE — has to be your DHCP boot file. Point DHCP straight at
-an iPXE binary and no amount of signing or enrolling will save you.
+an iPXE binary and no MOK will save you: only this server's certificate in `db`
+lets the firmware load FOG's own build.
 
 The iPXE shim decides what to load next **from its own filename**, by stripping
 `-shim` out of it. Named `snponly-shimx64.efi`, it loads `snponly.efi` from the
@@ -210,10 +211,10 @@ is covered in
 flowchart TD
     S{Can the firmware be<br/>put into Setup Mode?<br/><em>clear the PK — often scriptable<br/>via Dell cctk / Redfish</em>}
     S -- Yes --> C["<b>Setup Mode</b><br/>Schedule the task; FOS writes db/KEK/PK<br/><b>nobody at the console</b><br/>FOG 1.6"]
-    S -- No --> H{Standing at<br/>the machine?}
+    S -- No --> H{Does 'Enroll key<br/>from disk' work on<br/>this firmware?}
     H -- Yes --> B["<b>MOK, Route B</b><br/>FOG boot menu — no USB stick, no live image<br/>Keypresses at MokManager"]
-    H -- No --> A["<b>MOK, Route A</b><br/>Ubuntu/Debian live USB<br/>The reliable fallback when<br/>'Enroll key from disk' hangs"]
-    C --> D["Turn Secure Boot back <b>on</b><br/>in firmware — always manual"]
+    H -- No, it hangs --> A["<b>MOK, Route A</b><br/>Ubuntu/Debian live USB<br/>The reliable fallback"]
+    C --> D["Secure Boot <b>on</b><br/>if it is not on at the next start,<br/>turn it on in firmware"]
     B --> D
     A --> D
 ```

@@ -241,8 +241,8 @@ Secure Boot's security property, not a limitation.
 The quickest route needs no USB stick and no live image:
 
 1. PXE-boot the client. Secure Boot on or off makes no difference to this step.
-2. Choose **Enroll Secure Boot Key** from the FOG boot menu. In FOG 1.8.1.30 and
-   later, open **Secure Boot Enrollment** first. FOG fetches
+2. Choose **Enroll Secure Boot Key (MOK attended setup)** from the FOG boot
+   menu. In FOG 1.8.1.30 and later, open **Secure Boot Enrollment** first. FOG fetches
    `MOK.der` into iPXE's memory and hands off to MokManager.
 3. `Enroll key from disk`.
 4. Pick `MOK.der` — it is already in the list.
@@ -278,9 +278,10 @@ Where to go for more:
 
 ## Step 3 — Turn Secure Boot on in firmware
 
-Always manual, and never something FOG can do for you. Worth stating so it is
-not a surprise at the end: if you enrolled with Secure Boot off, someone still
-has to enable it in each machine's firmware settings.
+After a MOK enrollment this is manual. Worth stating so it is not a surprise at
+the end: if you enrolled with Secure Boot off, someone still has to enable it in
+each machine's firmware settings. After a Setup Mode enrollment, Secure Boot can
+turn on at the next start. If it does not, turn it on in the firmware.
 
 ## Where this does not apply
 

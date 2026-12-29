@@ -123,9 +123,9 @@ firmware computes it during POST.
 >a machine that no longer PXE boots.
 
 >[!note] What still needs a human
->*Getting into* Setup Mode means clearing the `PK` at the firmware screen, and
->turning Secure Boot back **on** afterward is a firmware toggle too. Neither is
->reachable from a running OS by design. So Route C trades "a visit with a live
+>*Getting into* Setup Mode means clearing the `PK` at the firmware screen. That
+>is not reachable from a running OS by design. Secure Boot can turn on at the
+>next start after enrollment. If it does not, turn it on in the firmware. So Route C trades "a visit with a live
 >USB, or keypresses at MokManager" for "a firmware visit" — the win is that the
 >firmware half is scriptable through vendor tooling (Dell `cctk`, Redfish) where
 >Routes A and B never were, and that once done it is permanent.

@@ -484,7 +484,8 @@ The menu can show these messages to the technician:
 
 ### Enroll Secure Boot Key
 
-> -   Only relevant to clients booting with UEFI Secure Boot enabled. The
+> -   Only relevant to UEFI clients that are to boot with Secure Boot on.
+>     Secure Boot can be on or off when you enroll. The
 >     menu entry itself originated in FOG 1.6.0 and has since been ported to
 >     the 1.5.x line too, so it is available on either version — see the
 >     [[1.5/management/fos/using-fog-boot-menu#Enroll Secure Boot Key|1.5 version of this page]]
