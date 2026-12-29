@@ -58,6 +58,7 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 | Apply the source export (FOG 1.9 and later) | `remoteserver.edit`, and create and edit on hosts and groups |
 | Save a scheduled Apply (FOG 1.9 and later) | The same as Apply the source export |
 | [[#Host image assignments\|Apply host image assignments]] (FOG 1.9 and later) | The same as Apply the source export, and `host.edit` and `image.view` |
+| [[#Host deployment settings\|Apply host deployment settings]] (FOG 1.9 and later) | The same as Apply the source export, and `host.edit` for each host |
 | [[#Host Snapin assignments\|Apply host Snapin assignments]] (FOG 1.9 and later) | `remoteserver.edit`, `host.edit` and `snapin.view`, for hosts and Snapins in your sites |
 | Bind or release a host (FOG 1.9 and later) | `remoteserver.edit` and `host.edit`, for a host in your sites |
 | See [[#The bound state on the host\|Bound to Remote FOG host]] on a host (FOG 1.9 and later) | `remoteserver.view` |
@@ -70,7 +71,7 @@ The user of the token needs these permissions on the source:
 |---|---|
 | **Show source groups** | `group.view` |
 | **Pull group** | `group.view` and `host.view` |
-| **Apply source export**, **Scheduled Apply** and **Compare hosts** (FOG 1.9 and later) | `group.view` and `host.view` |
+| **Apply source export**, **Scheduled Apply** and **Compare hosts** (FOG 1.9 and later). This includes [[#Host deployment settings]] | `group.view` and `host.view` |
 | [[#Host image assignments\|Apply host image assignments]] (FOG 1.9 and later) | `group.view`, `host.view` and `imagetransfer.pull` |
 | [[#Host Snapin assignments\|Apply host Snapin assignments]] (FOG 1.9 and later) | `host.view` and `snapintransfer.pull`, and `snapintransfer.pull` in the scope of the token |
 
@@ -773,8 +774,9 @@ update a host that you [[#Bind an existing host|bind]].
 
 It applies the name, all MAC addresses, the hardware inventory and the group
 members. It can also apply the image of a host, see
-[[#Host image assignments]]. It does not copy image files, and it does not apply
-snapins or other settings.
+[[#Host image assignments]], and its boot and domain settings, see
+[[#Host deployment settings]]. It does not copy image files, and it does not
+apply Snapins or other settings.
 
 The source token needs `host.view` and `group.view`. The source sends only the
 records that belong to it, see [[#Export origin]].
@@ -785,9 +787,11 @@ records that belong to it, see [[#Export origin]].
    site must choose.
 3. To also apply the images of the hosts, select **Apply host image
    assignments**. See [[#Host image assignments]].
-4. On the server card, click **Apply source export**.
-5. Click **OK** to confirm.
-6. Read the report below the button.
+4. To also apply the boot and domain settings of the hosts, select **Apply host
+   deployment settings**. See [[#Host deployment settings]].
+5. On the server card, click **Apply source export**.
+6. Click **OK** to confirm.
+7. Read the report below the button.
 
 FOG applies nothing when you do not have the permission for one of the records.
 
@@ -871,6 +875,65 @@ run **Apply source export** with **Apply host image assignments** selected.
 
 Each image that FOG sets adds one to **Updated**. A pending host gets no image,
 and the report does not say so.
+
+### Host deployment settings
+
+>[!info] Applies to FOG 1.9 and later
+
+**Apply host deployment settings** gives a host here the same boot and domain
+settings as on the source. It is off by default. You select it for each manual
+Apply, and in each schedule.
+
+>[!warning] The source can change what these computers boot
+>Select this option only for a server whose administrators you trust with your
+>computers.
+
+| Setting | Name in a conflict |
+|---|---|
+| **Host Kernel** | `settings.kernel` |
+| **Host Kernel Arguments** | `settings.kernelArgs` |
+| **Host Primary Disk** | `settings.kernelDevice` |
+| **Host Init** | `settings.init` |
+| **Host BIOS Exit Type** | `settings.biosExit` |
+| **Host EFI Exit Type** | `settings.efiExit` |
+| Active Directory domain | `settings.adDomain` |
+| Active Directory OU | `settings.adOu` |
+
+FOG never sends or applies these:
+
+- The switch that joins a computer to the domain
+- The Active Directory user name and password
+- The Windows product key
+
+Set them on each server by hand.
+
+#### What you need for the settings
+
+- Both servers run a FOG 1.9 version that has this option. If the source is too
+  old, FOG changes no setting. The manual report and the schedule card show
+  `The source server does not support host deployment settings. Update it to use this option.`
+- The host belongs to the source, and Apply made it here or you
+  [[#Bind an existing host|bound]] it.
+- Your user has `host.edit`, and the host is in your sites. For a schedule, this
+  is the **Run as** user.
+- A kernel or init file that the source names is also on this server. FOG copies
+  no kernel files.
+
+#### When FOG keeps your setting
+
+FOG compares each setting on its own. A conflict in one setting does not stop
+the others.
+
+| Case | What FOG does |
+|---|---|
+| The setting is empty here, and Apply never set it | It applies the value of the source. |
+| The setting still has the value that Apply set | It applies the new value of the source, also an empty one. |
+| Somebody set or changed the setting here | It keeps your value and reports a conflict. |
+| This server does not have the kernel or init file | It keeps your value and reports `This server has no boot file for settings.kernel. The local value stays.` |
+| This server cannot store the value, or does not know the exit type | It keeps your value and reports a conflict. |
+| The host has a queued or running task | It keeps your values until the task ends. Then apply again. |
+
+A pending host gets no settings, and the report does not say so.
 
 ### Host Snapin assignments
 
@@ -988,7 +1051,9 @@ schedules on the main server.
 4. Select what to apply: **Hosts, MAC addresses, and inventory**, **Groups**, or
    both. FOG applies group members only when you select both. To also apply the
    images of the hosts, select the hosts and **Apply host image assignments**.
-   See [[#Host image assignments]]. To also add Snapins, select **Host Snapin
+   See [[#Host image assignments]]. To also apply their boot and domain settings,
+   select **Apply host deployment settings**. See [[#Host deployment settings]].
+   To also add Snapins, select **Host Snapin
    assignments**. See [[#Snapin assignments on a schedule]].
 5. To limit the schedule to some groups, type their IDs on the source in
    **Source group IDs**, with commas between them. The ID is the number after
@@ -1010,7 +1075,7 @@ click on **Apply source export** never run at the same time for one source.
 
 | What happened | What FOG does | What to do |
 |---|---|---|
-| The user was disabled or deleted, or lost a permission or the site. With **Apply host image assignments**, this includes `host.edit` and `image.view`. With **Host Snapin assignments**, it includes `host.edit` and `snapin.view`. | It pauses the schedule. | A user with the permissions saves the schedule again. |
+| The user was disabled or deleted, or lost a permission or the site. With **Apply host image assignments**, this includes `host.edit` and `image.view`. With **Apply host deployment settings**, it includes `host.edit`. With **Host Snapin assignments**, it includes `host.edit` and `snapin.view`. | It pauses the schedule. | A user with the permissions saves the schedule again. |
 | The pin or the server ID of the source changed, or the source refused the token | It pauses the schedule. | Correct the cause. Run **Apply source export** once, then save the schedule again. |
 | A selected group is no longer in the export of the source | It pauses the schedule. | Remove the group ID, or give the token access to the group. Then save the schedule. |
 | The source or the database did not answer | It tries again, with at most one hour between two tries. | Nothing. |
