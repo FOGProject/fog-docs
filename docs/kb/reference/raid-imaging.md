@@ -75,6 +75,23 @@ To fix it, repair the volume in the BIOS RAID utility. Or, if you want to
 image the disks one at a time, add `mdraid=false` to the host's kernel
 arguments.
 
+### The deploy stops because mdmon is not running
+
+Linux writes to an Intel volume with redundancy (RAID1, RAID5 or RAID10) with
+the help of a program named `mdmon`. Just before a deploy writes to the volume,
+FOS checks that `mdmon` runs for it. If it does not, the deploy stops:
+
+```
+Cannot deploy to Intel IMSM RAID volume /dev/md126: mdmon is not running for container /dev/md127. Imaging has not written to the target. Restart FOS and check the RAID assembly before retrying.
+```
+
+Restart the computer and start the task again. If the message comes back, start
+a **Debug** task and run `cat /proc/mdstat` and `mdadm --detail /dev/md126`.
+Check the volume in the BIOS RAID utility too.
+
+A RAID0 volume has no copy to repair and needs no `mdmon`, so FOS does not
+check it.
+
 ### Remapped NVMe on 10th-gen and older chipsets
 
 On Intel chipsets before 11th gen, for example the Comet Lake chipset in a
@@ -124,6 +141,29 @@ array. If the image's `/etc/mdadm.conf` names the source array with an
 array, and the machine does not boot. Before you capture, remove the `ARRAY`
 lines from `/etc/mdadm.conf` and rebuild the initramfs. Then the initramfs
 assembles the array it finds.
+
+## The RAID state line
+
+Before a capture and a deploy, FOS prints one line for each RAID volume that it
+images:
+
+```
+ * RAID before deployment for /dev/md126: synchronizing (resync) 25%
+```
+
+| State | Meaning |
+|---|---|
+| `clean` | The member disks agree. |
+| `dirty` | A write or a synchronization is not finished. |
+| `synchronizing` | The volume copies or checks its data now. The percentage shows when Linux gives one. |
+| `unknown` | Linux gave no state. |
+
+The line stops nothing. A capture or a deploy during a synchronization works,
+but it can be slower.
+
+> [!note]
+> **FOS version.** The `mdmon` check and the state line are in FOS built after
+> 2026-12-29 (fogproject#4343).
 
 ## The mdraid kernel argument
 
