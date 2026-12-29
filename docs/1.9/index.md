@@ -293,6 +293,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   old addresses in the list at the top. The introduction is in the closed
   section **About this API**. See
   [[kb/integrations/api-openapi-reference#Choose the API version|Choose the API version]].
+- On the [[management/web/software#Assigning it|Software tab]] of a host, a group
+  and a bundle, **Create New Software** is in the menu of the **Link software**
+  button.
 
 ## Management
 

@@ -89,7 +89,7 @@ something that works now. An amber button is never in a menu.
 
 | List | Select | Button below the list |
 |------|--------|-----------------------|
-| Host, group and bundle Software tab | one or more packages | **Remove selected** asks whether to stop managing the package or uninstall it. The answer applies to every selected package. **Link software** and **Create** are in the footer. |
+| Host, group and bundle Software tab | one or more packages | **Remove selected** asks whether to stop managing the package or uninstall it. The answer applies to every selected package. **Link software** is in the footer. In FOG 1.9 and later, **Create New Software** is in the menu of that button. In earlier versions, it is a separate button. |
 | Hosts | one or more hosts | **Edit** opens the mass edit form. **Deploy** and **Capture** work on one host. **Deploy** and **Multi-Cast** work on two or more. Each starts the task at once, and **Multi-Cast** opens the Queue Task form to ask for an image. |
 | Images, Snapins | one or more | FOG 1.9 and later: **Enable**, **Disable**, **Replicate on** and **Replicate off** set the two settings of each selected item. You need the edit permission (`image.edit` or `snapin.edit`), and without it you do not see the buttons. See [[1.6/management/web/images#Turn Enabled and Replicate on or off\|images]] and [[management/web/snapins#Turn Enabled and Replicate on or off\|snapins]]. |
 | Recent tasks | one finished task | **Run this task again** opens the deploy form for the same host and task type. |
