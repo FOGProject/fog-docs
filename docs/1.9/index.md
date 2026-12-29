@@ -19,6 +19,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[1.6/management/web/config#Work on the ticked files|Local boot files]]: on
+  the **Local files** tab, **Keep**, **Set as default** and **Delete** are now
+  below the table and work on the ticked rows.
 - [[1.6/management/web/config#Recently Deleted|Recently Deleted]] works on
   several items at once. **Restore selected** is on the left, beside **Delete
   permanently**. A click on a second row adds it to the selection.
