@@ -33,6 +33,7 @@ or github issues to report the problem and get help.
 - [[debug-task-invalid-os-id-0|Debug Task Shows "Invalid OS ID (0)" and Is Marked Failed]] — fixed on dev-branch
 - [[fos-refuses-scripts-storage-node-boot|FOS Refuses Its Scripts When a Host Boots From a Storage Node]] — fixed on dev-branch
 - [[storage-node-https-unable-to-verify-first-certificate|Storage Node HTTPS Fails — Unable to Verify the First Certificate]] — fixed on dev-branch
+- [[site-user-group-grant-not-removed|Site Granted To User Groups — Remove Selected Shows No Dialog]] — fixed on dev-branch
 - [[storage-node-ipv6-shows-offline|Storage Node With an IPv6 Address Shows Offline]] — fixed on dev-branch
 - [[storage-node-update-loses-ipxe-files|A Storage Node Loses Its Custom iPXE Files After an Update]]
 - [[storage-node-certificate-answer-not-signed|Storage Node Certificate — The Master's Answer Is Not Signed]] — dev-branch and later
