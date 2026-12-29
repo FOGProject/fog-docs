@@ -22,7 +22,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/management/web/images#A storage pool that waits for the newest copy|An extra storage pool gets all changed files of an image together]]:
   a pool of another storage node gets them in one cycle, and only after that
   node has confirmed every file of the image that it has. Until then the older
-  copy stays whole, and the FOG Image Replicator log says
+  copy stays whole, and the replicator log says
   `the copy on <node> is not confirmed: <reason>`. Check that FOGImageVerify
   runs on the receiving node, and that the sending node and its storage account
   can read each changed file. Correct the owner or the mode of such a file. A

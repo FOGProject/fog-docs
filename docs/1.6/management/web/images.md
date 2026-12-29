@@ -1208,21 +1208,21 @@ once. See [[1.6/management/web/reports#The Image Integrity list|Report Managemen
 
 Before FOG replaces an image in an
 [[installation/server/native-storage-pools|extra storage pool]] of another
-storage node, that node must confirm every file of the image that it has. Until
-it does, FOG deletes nothing and copies nothing of this image there, also when
-another file has a different size. So the older copy stays whole. When every
-file is confirmed, one cycle of the FOG Image Replicator service sends all the
+storage node, that node must confirm every file of the image that it has. While
+one file is not confirmed, FOG deletes nothing and copies nothing of this image
+there, also when a different file has another size. So the older copy stays
+whole. When every file is confirmed, one cycle of the replicator sends all the
 files that changed.
 
 A pool that has no file of the image yet gets the whole image at once.
 
-While FOG waits, the log of the FOG Image Replicator service says
+While FOG waits, the replicator log says
 `the copy on <node> is not confirmed: <reason>`. If the wait does not end,
 check these two causes:
 
 - **FOGImageVerify does not run on the receiving node.** The pool gets no new
   version of an image that it already has. Start the
-  [[#The FOGImageVerify service|FOGImageVerify service]] on that node.
+  [[1.6/management/web/images#The FOGImageVerify service|FOGImageVerify service]] on that node.
 - **The sending node, or its storage account, cannot read a changed file.**
   Correct the owner or the mode of the file. When only the storage account
   cannot read it, the log names the file:
@@ -1236,7 +1236,7 @@ check these two causes:
 >[!warning]
 >A copy that stops halfway, or an old file that the storage node does not
 >delete, can still leave the pool with files of two versions. A deploy from
->that pool then uses both.
+>that pool can then use both.
 
 FOG shows the wait in two places:
 
