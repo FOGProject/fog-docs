@@ -433,12 +433,11 @@ If the last report is 10 minutes old or more, the tab shows this warning:
 
 Select one or more shares and click **Turn on** or **Turn off** below the list.
 A button skips a selected share that already has that state, or already waits
-for it. The button is off when that is true for every selected share. While a
-request waits, you can ask for the opposite. The node does what you ask at its
-next report, in about a minute.
+for it. The button is off when that is true for every selected share.
 
 FOG sends one request for each share, and then shows one message. It names each
-share that FOG refused, with the reason.
+share that FOG refused, with the reason. While a request waits, you can ask for
+the opposite. The node does what you ask at its next report, in about a minute.
 
 Until then, the state is **Waiting for the node**, with who asked and when. A
 new request replaces the one that waits. So **Turn off** wins over a **Turn on**
