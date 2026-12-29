@@ -254,14 +254,44 @@ Two controls help you register the machines that the external server serves:
 The upload needs the `network.leaseimport` permission. An account with only
 this permission can upload leases and can do nothing else in the API.
 
+## Work on the ticked rows
+
+The **Reservations**, **DHCP Scopes** and **DNS Records** tables work the same
+way. Tick one or more rows, then use the buttons below the table. No row has
+buttons of its own.
+
+| Button | Rows | What it does |
+|---|---|---|
+| **Delete selected** | One or more | Lists the ticked rows and asks you to confirm. |
+| **Edit selected** | Exactly one | Opens the form for that row. |
+| **Enable selected** | One or more | Enables the ticked rows that are disabled. |
+| **Disable selected** | One or more | Disables the ticked rows that are enabled. It is in the menu of **Enable selected**. |
+
+FOG handles the rows one at a time, and a row that it refuses does not stop the
+next one:
+
+- A refused row stays in the delete dialog with its reason. Deleting again asks
+  only for the rows that are left.
+- Closing the delete dialog stops the rows that are not sent yet. It does not
+  bring back a row that is already deleted.
+- A request that gets no answer also stops the rows that are not sent yet.
+- A row that FOG refuses to enable or disable keeps its tick, so you can try
+  again.
+
+Each table shows a page of rows at a time, and you can search and sort it.
+Addresses and numbers sort by value, so `10.0.0.9` comes before `10.0.0.10`.
+After a change, only the table loads again. Your search text and page number
+stay.
+
 ## Reservations
 
 >[!info] Applies to FOG 1.7.0 and later
 
 **Network → Reservations** lists the reservations. A **reservation** gives one
-client the same address every time. The page has the reservations table, and
-**Add**, **Edit**, **Delete** and **Enable**/**Disable** for each reservation. To add, edit, enable, disable or
-delete one, you need the `settings.edit` permission.
+client the same address every time. The page has the reservations table. To add,
+edit, enable, disable or delete a reservation, you need the `settings.edit`
+permission. **Add reservation** adds one. The buttons for the others are below
+the table. See [[#Work on the ticked rows]].
 
 - **Reserve**, on a lease row of the **DHCP Leases** page, opens the form filled
   from that lease: the MAC address for IPv4, the DUID for IPv6, the address, and
@@ -387,8 +417,13 @@ networks than the network of the FOG interface. A **scope** is one more subnet w
 address range. The page opens with the `settings.view` permission. To add,
 edit, enable, disable or delete a scope, you need `settings.edit`.
 
-The first row is the **Primary** network: the subnet of the FOG interface, from
-**Network → Settings**. You change it on that page, not here.
+When the page opens, the first row is the **Primary** network: the subnet of
+the FOG interface, from **Network → Settings**. You change it on that page, not
+here.
+
+To edit, delete, enable or disable scopes, tick their rows and use the buttons
+below the table. You cannot tick a **Primary** row, and Select All skips it.
+See [[#Work on the ticked rows]].
 
 A scope is one of two kinds:
 
@@ -1342,9 +1377,11 @@ This page does not set those servers. See [[#Network Settings|Network Settings]]
 - Click **Add DNS record**.
 - Choose the **Type**, fill in the fields, and click the save button.
 
-Use **Edit** to change a record. Use **Disable** to keep a record in the table
-but stop FOG from serving it, and **Enable** to serve it again. Use **Delete**
-to remove it after you confirm.
+To change records, tick their rows and use the buttons below the table. Use
+**Edit selected** to change one record. Use **Disable selected** to keep records
+in the table but stop FOG from serving them, and **Enable selected** to serve
+them again. Use **Delete selected** to remove them after you confirm. See
+[[#Work on the ticked rows]].
 
 The page stores the record. The FOGNetworkServices service checks it again,
 writes the DNS configuration, and applies it within about a minute. The
