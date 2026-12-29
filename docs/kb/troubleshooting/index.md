@@ -225,3 +225,4 @@ or github issues to report the problem and get help.
 - [[fogbackup-relative-path-backups-backups|FOGBackup.sh -B with a relative path creates backups/backups]]
 - [[services-log-cannot-connect-between-passes|Delete or Sync Service Logs "Cannot connect to database"]]
 - [[update-mac-list-shows-nothing|Update MAC List Shows Nothing, and the Count Stays the Same]]
+- [[delete-dialog-cancel-still-deletes|Cancel in a Delete Dialog, but the Items Are Still Deleted]]
