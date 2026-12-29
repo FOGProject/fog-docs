@@ -19,6 +19,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- The **Secure Boot** page shows the state of the server and the steps first. The
+  background is in closed sections below. The page now says that a file without
+  a shim needs the certificate of the server in `db`. The MOK list is not
+  enough. See [[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] and
+  [[1.6/kb/reference/secure-boot-trust-stores|the two trust stores]].
 - The backup boot files on **Versions & Updates** are in the column **Backups**
   of the table. The closed section is gone. See
   [[1.6/management/web/config#Backup boot files|Backup boot files]].

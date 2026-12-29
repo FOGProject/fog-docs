@@ -62,7 +62,7 @@ The stock menu groups related entries into submenus. This is the layout:
     - **Join Multicast Session by PIN**
     - **Deploy by Hardware Model** (FOG 1.9)
 - **Secure Boot Enrollment**
-    - **Enroll Secure Boot Key (MOK)**
+    - **Enroll Secure Boot Key (MOK attended setup)**
     - **Enroll Secure Boot Key (Unattended)**
 - **Tools**
     - **Client System Information (Compatibility)**
@@ -484,7 +484,8 @@ The menu can show these messages to the technician:
 
 ### Enroll Secure Boot Key
 
-> -   Only relevant to clients booting with UEFI Secure Boot enabled. The
+> -   Only relevant to UEFI clients that are to boot with Secure Boot on.
+>     Secure Boot can be on or off when you enroll. The
 >     menu entry itself originated in FOG 1.6.0 and has since been ported to
 >     the 1.5.x line too, so it is available on either version — see the
 >     [[1.5/management/fos/using-fog-boot-menu#Enroll Secure Boot Key|1.5 version of this page]]
@@ -496,11 +497,12 @@ The menu can show these messages to the technician:
 >
 > -   **No USB stick is needed.** `MOK.der` is delivered over the network,
 >     so the certificate no longer has to be staged on local media before
->     you start. You can still get the file from **FOG Configuration →
->     Secure Boot** if you want it by hand.
+>     you start. You can still get the file from **Downloads** in the **This
+>     server** card of **Imaging → Boot → Secure Boot** (**FOG Configuration →
+>     Secure Boot** in FOG 1.8.0 and earlier) if you want it by hand.
 >
 > -   It also does not have to be driven from this menu. **Enroll Secure
->     Boot Key** is a task type, schedulable from **Task Scheduling**
+>     Boot** is a task type, schedulable from **Task Scheduling**
 >     against one host or a whole group — a host with it pending skips the
 >     menu and runs it on the next PXE boot. This scheduling path is FOG 1.6
 >     only.

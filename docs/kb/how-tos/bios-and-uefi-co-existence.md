@@ -45,8 +45,9 @@ work with these various architecture types. They are located in the
 > the Secure Boot ones: it boots identically whether Secure Boot is enabled or
 > not. See [[secure-boot-netboot|Moving to Secure Boot]]. If you are deliberately
 > serving FOG's own build instead, use `snponly.efi` in its place — but note it
-> is signed with *this server's* key, so a Secure Boot client needs that
-> certificate enrolled before it will load. Only 32-bit UEFI has no option at
+> is signed only with *this server's* key, so a Secure Boot client needs that
+> certificate in `db` before it will load. A MOK is not enough; see
+> [[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]]. Only 32-bit UEFI has no option at
 > all: there is no Microsoft-signed 32-bit shim.
 >
 > ARM64 clients (arch `00011`, added after RFC 4578's table above) take

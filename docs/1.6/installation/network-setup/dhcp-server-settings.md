@@ -64,8 +64,9 @@ simply enter this file name into the dhcp setting):
 The alternative is FOG's own builds, in the TFTP root rather than under
 `secureboot/`. These are the **same binaries FOG has always served**, and under
 Secure Boot they behave differently from the pair above: FOG signs them with
-*this server's* key, so a client has to have this server's certificate enrolled
-before it will load one at all. The `secureboot/` chain starts from a signature
+*this server's* key only, so with Secure Boot on a client needs this server's
+certificate in `db` to load one. A MOK is not enough; see
+[[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]]. The `secureboot/` chain starts from a signature
 the firmware already trusts, which is why it is the default:
 
 * `snponly.efi` — 64-bit UEFI
@@ -137,7 +138,7 @@ You can find other pxe boot files in you `/tftpboot` directory on your fogserver
 
 ### How UEFI clients get their boot script
 
->[!note] 1.5 works the other way round for FOG's own (unsigned) UEFI builds
+>[!note] 1.5 works the other way round for FOG's own UEFI builds
 >On 1.5, the plain root `snponly.efi`/`i386-efi/snponly.efi`/`arm64-efi/snponly.efi`/`ipxe.efi`
 >have their script compiled in — same as legacy BIOS. Only the `secureboot/`
 >chain is script-less there. See
@@ -388,7 +389,9 @@ server-side: swap `snponly-` for `ipxe-` (`secureboot/ipxe-shimx64.efi`) if the
 chain loads but the network never comes up, or the client hangs at the handoff to
 the FOS kernel, which points at the firmware's own UEFI SNP driver; or drop back
 to the plain `snponly.efi` / `arm64-efi/snponly.efi` if you want FOG's own builds
-instead of upstream's signed pair.
+instead of upstream's signed pair. With Secure Boot on, those two need this
+server's certificate in `db`
+([[1.6/kb/reference/secure-boot-trust-stores|the two trust stores]]).
 
 > [!important] FOG's own DHCP server: use the installer option, not a hand edit
 > When FOG runs your DHCP server, the installer rewrites the whole DHCP config on

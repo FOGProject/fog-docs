@@ -241,8 +241,8 @@ Secure Boot's security property, not a limitation.
 The quickest route needs no USB stick and no live image:
 
 1. PXE-boot the client. Secure Boot on or off makes no difference to this step.
-2. Choose **Enroll Secure Boot Key** from the FOG boot menu. In FOG 1.8.1.30 and
-   later, open **Secure Boot Enrollment** first. FOG fetches
+2. Choose **Enroll Secure Boot Key (MOK attended setup)** from the FOG boot
+   menu. In FOG 1.8.1.30 and later, open **Secure Boot Enrollment** first. FOG fetches
    `MOK.der` into iPXE's memory and hands off to MokManager.
 3. `Enroll key from disk`.
 4. Pick `MOK.der` — it is already in the list.
@@ -257,10 +257,10 @@ The quickest route needs no USB stick and no live image:
 >*before* you select the menu item, not after.
 
 >[!tip] Push it as a task instead of walking to each menu
->**Enroll Secure Boot Key** is also a task type, schedulable from **Task
->Scheduling** against a host or a whole group. A host with the task pending
->chains straight into the flow above on its next PXE boot. The final
->`Enroll key from disk` → `Yes` still happens at the console.
+>You can also schedule the task **Enroll Secure Boot** for a host or a group.
+>The computer starts FOS, which makes the enrollment request and shows a
+>one-time password. Someone still has to confirm it at the console. See
+>[[1.6/kb/how-tos/secure-boot-mok-enrollment#route-b--from-the-fog-boot-menu-no-operating-system-and-no-usb-stick|Route B]].
 
 Enrollment does **not** require Secure Boot to be currently enabled, so you can
 stage a whole fleet while it is still off and switch enforcement on afterward.
@@ -278,9 +278,10 @@ Where to go for more:
 
 ## Step 3 — Turn Secure Boot on in firmware
 
-Always manual, and never something FOG can do for you. Worth stating so it is
-not a surprise at the end: if you enrolled with Secure Boot off, someone still
-has to enable it in each machine's firmware settings.
+After a MOK enrollment this is manual. Worth stating so it is not a surprise at
+the end: if you enrolled with Secure Boot off, someone still has to enable it in
+each machine's firmware settings. After a Setup Mode enrollment, Secure Boot can
+turn on at the next start. If it does not, turn it on in the firmware.
 
 ## Where this does not apply
 
@@ -294,8 +295,12 @@ has to enable it in each machine's firmware settings.
   `undionly.kkpxe` alone.
 - **HTTPS netboot with a private CA** — a signed binary cannot be rebuilt to
   embed your CA without voiding the signature. A publicly-issued certificate on
-  an FQDN needs no rebuild and keeps the signed shim; a private CA means either
-  keeping netboot on HTTP or enrolling into `db` via Setup Mode. See
+  an FQDN needs no rebuild and keeps the signed shim. With a private CA, use
+  the `secureboot-local/` chain when the server has it (see
+  [[1.6/installation/network-setup/dhcp-server-settings#https-netboot-with-your-own-ca---rebuild-ipxe-with-my-ca|HTTPS netboot with your own CA]]).
+  Without that chain, `snponly.efi` in the TFTP root works only with this
+  server's certificate in `db`; a MOK is not enough (see
+  [[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]]). See
   [[1.6/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]] and
   [[1.6/kb/reference/pki-zones#https-and-netboot|HTTPS and netboot]].
 
@@ -307,7 +312,7 @@ has to enable it in each machine's firmware settings.
 | Shim loads, iPXE starts, then no link or no DHCP; or the client hangs at the handoff to the FOS kernel | The firmware's own UEFI SNP driver | Change the DHCP boot file to `secureboot/ipxe-shimx64.efi` (arm64: `secureboot/arm64-efi/ipxe-shimaa64.efi`). DHCP-only change, nothing renamed server-side. If FOG runs your DHCP server, re-run the installer with `--uefi-bootfile ipxe` instead, because the installer rewrites a hand-edited config on the next upgrade |
 | Signed iPXE loads, then the kernel is refused | Certificate not enrolled on that machine | Step 2 |
 | `secureboot/...` not found over TFTP | The binaries were never staged | Re-run the installer; see the note at the top of this page |
-| Boot worked before this change, fails now | The old name was FOG's own build, which your clients' firmware trusted via an enrolled MOK; the `secureboot/` chain starts from Microsoft's signature instead | Nothing to undo — this is the chain that needs *no* enrollment to load. If it still fails, the failure is at the kernel, which is Step 2 |
+| Boot worked before this change, fails now | The old name was FOG's own build, which has no shim in front, so it loaded under Secure Boot only with this server's certificate in `db` ([[1.6/kb/reference/secure-boot-trust-stores\|the two trust stores]]); the `secureboot/` chain starts from Microsoft's signature instead | Nothing to undo — this is the chain that needs *no* enrollment to load. If it still fails, the failure is at the kernel, which is Step 2 |
 
 Deeper detail — how `autoexec.ipxe` is resolved, how the kernels are signed, and
 how to verify a signature end to end — is in
