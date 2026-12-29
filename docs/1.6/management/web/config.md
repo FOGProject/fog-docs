@@ -278,6 +278,55 @@ advanced menu) are text areas there. In earlier versions, they are on
 
 The Certificates tab has its own page: [[management/web/certificates|The Certificates Page]].
 
+## MAC Address List
+
+**FOG Configuration → MAC Address List** holds the list of MAC vendors, under
+the title **MAC Address Manufacturer Listing**. **Current Records** is the number
+of makers in the list. FOG downloads the list from
+`https://standards-oui.ieee.org/oui/oui.txt`, so the FOG server must reach that
+site over HTTPS.
+
+The page has two buttons, one to update the list and one to delete it. Each
+opens a dialog that asks you to confirm:
+
+| Dialog | Button that starts the work | Text while it runs |
+| --- | --- | --- |
+| **Update MAC Listing** | **Update MAC List** | `FOG downloads the list and imports it. This can take a minute or two. Keep this page open.` |
+| **Delete MAC Listings** | **Delete MAC List** | `FOG deletes the list.` |
+
+While the work runs, the dialog shows a spinner and both of its buttons are off.
+Esc, **Cancel** and a click beside the dialog do not close it until the server
+answers.
+
+### Success
+
+The dialog closes, the count changes, and a green message shows the result.
+
+| Title | Message |
+| --- | --- |
+| `MAC vendor list updated` | `FOG imported <number> makers.` |
+| `MAC vendor list deleted` | `The MAC vendor list is empty now.` |
+
+### Failure
+
+The dialog stays open and shows the reason in red, next to the normal error
+message. You can try again or cancel. The title of the message is
+`MAC vendor list not updated` or `MAC vendor list not deleted`. The audit log
+shows the action as failed.
+
+| Message | Meaning and what to do |
+| --- | --- |
+| `Another update of the list runs now. Try again when it is done.` | Another update or delete is running. Wait for it to end, then try again. |
+| `The site standards-oui.ieee.org did not answer. The old list stays.` | The download got no complete answer. FOG gives it 90 seconds. Check that the server reaches the site over HTTPS. See [[update-mac-list-shows-nothing\|Update MAC List shows nothing]]. |
+| `The site standards-oui.ieee.org answered with the error <number>. The old list stays.` | The site answered with that HTTP status, not with the list. Try again later. |
+| `The answer of the site had no list in it. The old list stays.` | The site answered, but FOG found no maker in the answer. |
+| `The database could not save the list. The old list stays. The PHP error log has the cause.` | Search the PHP error log for `MAC vendor list:`. |
+| `The database could not delete the list. The PHP error log has the cause.` | Search the PHP error log for `MAC vendor list:`. |
+
+If the server gives no answer that the page can read, the title is
+`No answer from the server` and the message is
+`The server gave no answer. Reload this page to see the count.`
+
 ## Multicast Settings
 
 The settings under **FOG Settings → Multicast Settings**

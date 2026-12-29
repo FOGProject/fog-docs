@@ -223,3 +223,4 @@ or github issues to report the problem and get help.
 - [[history-total-and-task-name-time|A History Tab Counts Other Rows, or a Task Name Shows UTC Time]]
 - [[fogbackup-relative-path-backups-backups|FOGBackup.sh -B with a relative path creates backups/backups]]
 - [[services-log-cannot-connect-between-passes|Delete or Sync Service Logs "Cannot connect to database"]]
+- [[update-mac-list-shows-nothing|Update MAC List Shows Nothing, and the Count Stays the Same]]
