@@ -108,6 +108,7 @@ A task that any check refuses cancels nothing. The queued snapins stay queued.
 A machine that is not registered can pick **Deploy Image** or **Join Multicast Session** in the iPXE boot menu. FOG now creates a real task for the run. The task has no host.
 
 -   The task shows in **Active Tasks** and in the Imaging Report as `<MAC> (unregistered)`. It shows full progress. It ends *Complete* or *Failed*.
+-   When you [[management/web/list-layout#Group a list by a column|group]] the **Active Tasks**, **Recent** or **Logs** list by **Host**, machines with no host are under the heading **Unregistered hosts**. Each row still shows `<MAC> (unregistered)`. A group that also holds another row with no name stays **(empty)**.
 -   The FOG user who signed in at the boot menu is the creator of the task.
 -   The task respects the **Max Clients** limit of the storage node. At the limit, the task waits in the queue like the task of a registered host.
 -   A host that is registered but still pending is treated as unregistered for this. It images and reports.

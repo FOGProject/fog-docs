@@ -2,7 +2,7 @@
 title: Audit Log
 aliases:
     - Audit Log
-description: the sign-in source that the audit log records for an API request
+description: the sign-in source that the audit log records for an API request, and the row for a sign-in that changes API access
 context_id: audit-log
 tags:
     - management
@@ -33,3 +33,14 @@ example `oidc`.
 
 A row for an API request that signed in with a credential, written before FOG
 recorded these values, keeps an empty sign-in source.
+
+## A sign-in that changes API access
+
+A sign-in can turn the API access of a user off or on. See
+[[management/web/users#API access of a directory user|API access of a directory user]].
+Such a sign-in writes one `user.api.signin` row about that account, with the old
+and new values.
+
+- If FOG cannot store the audit row, the sign-in still changes the API access.
+- If FOG refuses to save the change, the row is marked `failed`, or it is
+  removed when the save is rolled back.

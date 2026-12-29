@@ -533,7 +533,9 @@ different types. Then read the message.
   list.
 - A restore puts the item back with its original id.
 - FOG refuses the restore, and changes nothing, when a live item now has the
-  same name, id or path. The message names that item if you can see it.
+  same name, id or path. The message names that item if you can see it, and it
+  names the field, not the database column. For example:
+  `Not restored: user #4 (lab) already uses the saved name.`
 - A row that belongs to an item that no longer exists, or to an item outside
   your sites, is not restored. The restore notes list each row that was
   skipped.
