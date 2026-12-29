@@ -763,8 +763,7 @@ pool depends on the native status available from [storage resolver Phase 5](http
 
 #### Filters, limit and refresh
 
-The search of the table covers all columns. Two lists above the table filter it
-together with the search:
+Two lists above the table filter it together with the search of the table:
 
 - The **Operation** list shows one operation or **All operations**.
 - The **Status** list shows one status or **All statuses**. When you pick an
