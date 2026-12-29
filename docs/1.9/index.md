@@ -60,6 +60,13 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   **Edit**, **Delete**, **Enable** and **Disable** are below the table and work
   on the ticked rows. No row has its own buttons any more. These tables show a
   page of rows at a time.
+- The [[management/web/network#VLANs|VLANs]] and
+  [[management/web/network#DNS Names|DNS Names]] pages use the standard table:
+  to remove a server name, you now tick it and click **Remove selected**, and
+  FOG asks first. **Confirm** for a VLAN change is in a yellow line above the
+  table, not in the row. These tables show a page of rows at a time. A `POST` to
+  `?node=network&sub=netdns` answers JSON with status 200, 403 or 422, not the
+  page. A script that posts there must read the new answer.
 - [[management/web/remote-fog-servers#The lists of the source|Source images, groups and snapins]]:
   the actions are below each table and work on the ticked rows.
   **Accept source copy** asks first. The snapin list shows all snapins, with no
