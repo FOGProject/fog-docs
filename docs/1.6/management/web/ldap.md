@@ -418,7 +418,8 @@ v1.6.44 on, FOG then also ends what the directory gave before:
 
 When the person is back in a mapped group, the next sign-in gives the roles
 back. The API tokens and OAuth clients stay disabled until an administrator
-enables them.
+enables them. API access comes back too, but not when an administrator turned it
+off. See [[#API access]].
 
 FOG ends rights only when the directory gives a clear answer. It removes nothing
 when a server does not answer, when the password is wrong, or when none of the
@@ -606,8 +607,9 @@ because it is down:
 - a new account starts without it;
 - an account that has it keeps it, if the server that accepted the person allows it.
 
-The next sign-in where every server answers sets it again. The web server's error
-log names the server. If that server is gone for good, delete its entry.
+The next sign-in where every server answers sets it again. From FOG 1.9 on, it
+does not turn on what an administrator turned off. The web server's error log
+names the server. If that server is gone for good, delete its entry.
 
 ## A domain for each LDAP server
 
@@ -700,6 +702,22 @@ whether accounts authenticated through that server may use the
 [REST API](../../kb/integrations/api.md). A directory user's API token
 still carries only their role's permissions — see
 [[management/web/roles#API tokens follow roles|API tokens follow roles]].
+
+>[!info] Applies to FOG 1.9 with LDAP plugin 1.8.0 or later
+>**Allow API** is the upper limit for the people of this server, and the start
+>value of a new account. FOG applies it at each sign-in:
+>
+>- **Off:** the person loses API access at the next sign-in here. Until then
+>  the User API Token of the person still works. To stop it now, turn off API
+>  access of the person.
+>- **On again:** the person gets API access back at the next sign-in, if a
+>  sign-in took it.
+>- **On:** an administrator can still turn API access off for one person, and it
+>  stays off. See
+>  [[management/web/users#API access of a directory user|API access of a directory user]].
+>
+>Before, each sign-in wrote the setting of the server over the setting of the
+>person.
 
 ## Kerberos sign-in
 

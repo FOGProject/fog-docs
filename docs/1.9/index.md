@@ -19,6 +19,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[management/web/users#API access of a directory user|API access that an administrator turned off stays off]]
+  for a person who signs in through LDAP or OpenID Connect. Before, the next
+  sign-in turned it on again. After the update, a directory user whose API access
+  is off keeps it off, also when **Allow API** is on. Turn it on once on the page
+  of the user.
 - The menu has no Create New entries for hosts, images and the other items whose
   list has an Add button. Open the list and click Add. Bookmarks to the old
   pages still work. Plugin entries stay. A new
