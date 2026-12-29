@@ -1210,7 +1210,9 @@ capture over NFS.
 ### See the results
 
 Open the image and click the **Integrity** tab. The table has one row for each
-storage node:
+storage node. You can search and sort the table. Click **Refresh** to read the
+list again. If FOG cannot read the list, the table says
+`The list could not be read. Click Refresh to try again.`
 
 | Column | Meaning |
 |---|---|
@@ -1310,9 +1312,11 @@ also true in the banner, where the reason follows the name of the target node.
 
 Click **Verify Image** on the **Integrity** tab, or in the **Storage** card of
 **Images Overview**. Every enabled node of the image checks it again within
-about a minute. The rows show **Pending** until each node answers. You need
-the `image.edit` permission to see the button. A user with `image.view` can
-read the results.
+about a minute. FOG does not ask a disabled node. The rows of the nodes that
+FOG asks show **Pending** until each node answers. The table does not update by
+itself. On the **Integrity** tab, click **Refresh** to see the result without a
+page load. You need the `image.edit` permission to see the button. A user with
+`image.view` can read the results.
 
 ### An image captured before this feature
 
