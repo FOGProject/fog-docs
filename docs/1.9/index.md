@@ -19,6 +19,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[management/web/dashboard#Side menu|The sections of the side menu open and close]],
+  and FOG remembers this for each user. A click on an area such as Hosts opens
+  it and shows its Overview. Click the arrow to only open or close it.
 - [[management/web/users#API access of a directory user|API access that an administrator turned off stays off]]
   for a person who signs in through LDAP or OpenID Connect. Before, the next
   sign-in turned it on again. After the update, a directory user whose API access

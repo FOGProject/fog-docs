@@ -216,6 +216,30 @@ type, the status and the progress.
 
 From FOG 1.7.0, the **Agent Versions** card is on **Hosts** → **Overview**, not on the dashboard. See [[1.6/management/web/hosts#Hosts Overview|Hosts Overview]].
 
+## Side menu
+
+>[!info] Applies to FOG 1.9 and later
+
+The menu on the left has sections, such as **Inventory** and **Imaging**. A
+section holds areas and pages, and an area such as **Hosts** holds pages of its
+own. Each level starts further to the right than the one above it.
+
+- **A section:** click its heading to open or close it. FOG remembers the closed
+  sections for each user.
+- **An area:** click its name to open it and show its first page, usually the
+  Overview. Click the arrow beside the name to only open or close it.
+- **An area with no page of its own,** such as **Logging** or **Reports:** the
+  whole row is one button that opens and closes it.
+
+The section that holds the current page is open after the page loads, also when
+you closed it. It closes again when you leave its pages.
+
+To open a page in a new tab or window, hold Ctrl, Cmd or Shift when you click
+it.
+
+To open all sections again, reset **Closed sections** in
+[[management/web/users#Saved for you|Saved for you]].
+
 ## Menu Bar
 
 On FOG 1.6 and later, the menu on the left side of every page replaces this menu bar. The links in the table below are the same.
@@ -239,7 +263,7 @@ On FOG 1.6 and later, the menu on the left side of every page replaces this menu
 >From FOG 1.9, **Client Settings** and **Modules** are one entry,
 >[[management/web/service#Agent/Client Settings|Agent/Client Settings]].
 >
->A heading shows only when you may open at least one entry under it. No heading collapses. Users, User Groups and Roles were under a **User Administration** entry before 1.8.
+>A heading shows only when you may open at least one entry under it. Before FOG 1.9, no heading collapses. Users, User Groups and Roles were under a **User Administration** entry before 1.8.
 
 ![[MenuBar.png]]
 
