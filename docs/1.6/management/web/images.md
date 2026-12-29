@@ -1464,6 +1464,9 @@ This applies with `IMAGEVERIFYREPAIR` on or off, while Image Verify is on
 With Image Verify off, the copy keeps its state while the replicator replaces
 its files.
 
+With `IMAGEVERIFYREPAIR` off, a master of a second storage group needs care: see the
+warning in [[#The API|The API]].
+
 With `IMAGEVERIFYREPAIR` off, there is no limit of attempts and FOG writes no
 `image.repair.*` audit rows. A transfer that always stops part way shows
 **Pending**, then **Failed**, then **Pending** again when the replicator next
