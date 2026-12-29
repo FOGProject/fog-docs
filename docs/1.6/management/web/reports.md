@@ -270,7 +270,7 @@ With the keyboard, press Tab to reach the same links. Each graph has a list of i
 
 **Started** and **Finished** show in your time zone and your date format. See [[display-timezone|Display Timezone]] and [[date-time-format|Date and Time Format]].
 
-The CSV export of the report also holds these two times in your time zone. A CSV file that you exported before this fix holds them in UTC.
+The CSV export of the report also holds these two times in your time zone. It used to hold them in UTC, so do not compare the times in an older CSV file directly with those in a new one.
 
 ### Unregistered machines in the Imaging Report
 
