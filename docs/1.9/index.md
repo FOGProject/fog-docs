@@ -19,6 +19,13 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- The status scripts of the web UI ask for more. `status/kernelvers.php` with a
+  `url` and `status/logtoview.php` need the `settings.view` permission, which
+  their pages already need. `service/getversion.php` with a `url` needs a
+  signed-in user. All three accept only the address of a storage node that the
+  user can see. Another address is refused with `Host not allowed`. A script of
+  your own that sends another address stops working: ask that machine directly.
+  The version answers for clients and for hosts that image do not change.
 - The master node of a storage group is a column of the Storage Nodes table.
   **Make master** asks first. Before you confirm, make sure that the new master
   has all images and snapins of the group. FOG copies them to the other nodes,
