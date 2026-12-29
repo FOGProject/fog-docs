@@ -57,7 +57,19 @@ In the text modus, you will be asked several questions:
 Enter the hostname that this machine will get after imaging. The machine
 will also be registered under this hostname in the FOG Web UI.
 
-Type in a name, for example 'testpc'.
+Type in a name, for example 'testpc'. A name has 1 to 15 characters, with no
+spaces.
+
+In a FOS later than `20261229-135903`, the question shows a name in brackets, and
+Enter takes it. It is the MAC address of the machine without the colons:
+
+```
+ * Enter hostname for this computer [001122334455]:
+```
+
+A server from after 1.8.1.1299 refuses a bad name here and asks again. An older
+server refuses it after the last question, with `Unsafe hostname entered, please
+try again`. Then start the registration again and type a valid name.
 
 ### Image ID
 
