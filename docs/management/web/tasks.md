@@ -461,7 +461,7 @@ In FOG 1.9 and later, the card has two tabs, and **Update offered only** applies
 
 - **By host** opens first. It has one row for each host, with the number of its devices, its updates, the date of its newest report and its firmware policy.
     - **Updates** shows how many devices have an offered release, `No update offered`, or `No firmware report`. `No update offered` does not prove that the host is up to date, because only a Firmware Update task reports offered releases.
-    - Click the arrow in front of a host name to see the devices of that host.
+    - For a host with reported devices, click the list button in front of its name. A dialog **Devices of &lt;host&gt;** shows the devices of that host. Click **Close** to close it.
     - The search box also finds a host by one of its devices, for example `Thunderbolt`.
     - A host that never reported firmware is in the list. A pending host is in the list only after it reported firmware.
 - **All devices** is the table with one row for each device.
