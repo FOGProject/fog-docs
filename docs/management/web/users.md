@@ -417,6 +417,7 @@ The list has these groups. A group with nothing in it does not show.
 | **Hidden notices** | Each notice that you hid, with **permanently** or **until** and a date and time | **Show again** |
 | **Table layouts** | Each list or table with a saved [[list-layout\|layout]] | **Reset** on each row, and **Reset all table layouts** for the group |
 | **Log viewer** | **Lines and order**, the log viewer options | **Reset** |
+| **Side menu** | **Closed sections**, the [[management/web/dashboard#Side menu\|sections of the side menu]] that you closed (FOG 1.9 and later) | **Reset** |
 | **Other** | Any other saved item, shown by its key | **Reset** |
 
 Your theme, language, time zone and time format are not rows in this list. They have their own controls in the same dialog.
