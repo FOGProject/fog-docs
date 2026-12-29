@@ -457,6 +457,17 @@ DELETE FROM hostFactState
 WHERE hfsHostID IN (SELECT hostID FROM hosts WHERE hostName LIKE 'LAB1-%');
 ```
 
+**Directory: the log says "directory rejoin: the saved host ID differs from the
+one this certificate belongs to; off until the agent restarts", then "directory
+result: result: HTTP 404 with status "error": not this host's membership".**
+The host ID in the agent's `config.json` is not the host that its certificate
+belongs to. This happens when a script or a restore puts back only some of the
+files in the state directory. Up to v0.1.56, a restart does not correct it, and
+domain join results do not reach FOG. Later versions take the host ID that the
+server confirms, and continue. On an earlier version, reset the agent as
+[[#Starting over on one machine|Starting over on one machine]] describes. Do
+not copy or edit single files in the state directory.
+
 **Directory: the "Confirm that this account is assigned to this host"
 checkbox does nothing.** Through FOG 1.6.1, the tab saved the confirmation
 but never showed it, and the checkbox always shows clear. The confirmation
@@ -690,11 +701,27 @@ Features on Windows, or stop and remove the legacy service on Linux.
 
 ## Starting over on one machine
 
-On Windows, stop the service and delete the state directory
+You do not need this after a normal Deploy. The agent finds out that it is on
+another machine, and enrolls again by itself.
+
+On Windows, with agent v0.1.19 or later, run this in an administrator
+PowerShell:
+
+```powershell
+Stop-Service fog-agent
+& "$env:ProgramFiles\FOG\fog-agent.exe" enroll --reset-identity --once
+Start-Service fog-agent
+```
+
+The agent makes a new key and enrolls again. It keeps the server address and
+the CA it trusts (`ca.pem`).
+
+To remove everything on Windows, stop the service and delete the state directory
 `%ProgramFiles%\FOG\agent`. Delete `%ProgramData%\FOG\agent` too if it is
 there. The server address was in that directory, so run the MSI again with
 `SERVER`. On Linux, stop the service, delete `/var/lib/fog-agent`, run
 `fog-agent enroll` again with `--server`, and start the service. The agent
 generates a new key and arrives on Pending Agents as a new request for
 the same host, with reason `rebind`, because the host still has the old key
-bound. Approving it replaces the binding.
+bound. Approving it replaces the binding. After a recent Deploy from this
+server, FOG approves it with no click.
