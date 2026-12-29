@@ -625,8 +625,14 @@ A user who holds none of these sees the page as before, with no tab.
 
 #### The table
 
-All operations share one table. Timestamps use your FOG display time zone and
-date and time format. The site defaults apply until you set a display preference.
+All operations share one table. It is a standard FOG table, with a search over
+all columns, sort on a column header, **Column Visibility**, **Refresh** and
+infinite scroll. **Last Attempt** and **Last Success** sort by the stored time,
+and the two generation columns sort as numbers. In ascending order, an empty
+value in these four columns comes first.
+
+Timestamps use your FOG display time zone and date and time format. The site
+defaults apply until you set a display preference.
 
 | Column | Meaning |
 |---|---|
@@ -757,27 +763,27 @@ pool depends on the native status available from [storage resolver Phase 5](http
 
 #### Filters, limit and refresh
 
-Three controls narrow the table:
+Two lists above the table filter it together with the search of the table:
 
-- The search box matches the image, the source, the destination and the
-  storage group. It ignores letter case.
 - The **Operation** list shows one operation or **All operations**.
 - The **Status** list shows one status or **All statuses**. When you pick an
   operation, the list holds only the statuses of that operation.
 
-The controls change the rows at once and need no new request. They filter the
-rows that the page already loaded. **Filters apply to the displayed snapshot.**
+The search and the lists need no new request. They filter all the rows that the
+page loaded, also the rows that infinite scroll has not drawn yet. **Filters
+apply to the displayed snapshot.**
 
-Each operation returns at most 1,000 rows. If an operation has more, the tab
-says `Showing up to 1000 rows per operation. Metadata limits may leave some
-states unknown. Filters apply to the displayed snapshot.` Search and filters do
-not reach the rows that the snapshot left out.
+Each operation returns at most 1,000 rows. If an operation has more, the line
+above the table says `Showing up to 1000 rows per operation. Metadata limits may
+leave some states unknown. Filters apply to the displayed snapshot.` Search and
+filters do not reach the rows that the snapshot left out.
 
 The tab loads when you open it. While it is open, the page reads the rows again
-every minute. A refresh keeps the search text and the filters. If the read
-fails, the tab shows **Unable to load background operations.** If no row
-exists, it shows **No background operations are visible.** If the filters match
-no row, it shows **No background operations match.**
+every minute. A refresh keeps the search text and the filters. If a read fails,
+the table shows **Unable to load background operations.** until the next good
+load. If no row exists, the table shows **No background operations are
+visible.** If the search and the lists match no row, it shows **No background
+operations match.**
 
 ### Storage nodes need a database grant
 
