@@ -19,6 +19,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[management/web/tasks#The Tasks tab of a host and of a group|The Tasks tab of a host and of a group]]
+  is one table. Choose a category above it, and click the name of a task to start
+  it. The group tab now shows only the task types that your role can start.
+  Wake-Up of a group is under Power.
 - The **Secure Boot** page shows the state of the server and the steps first. The
   background is in closed sections below. The page now says that a file without
   a shim needs the certificate of the server in `db`. The MOK list is not
