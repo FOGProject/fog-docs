@@ -169,14 +169,15 @@ the table. You cannot tick a generation that is waiting or deleting.
 | **Unprotect selected** | One or more | Removes the protection from the ticked generations that are protected. It is in the menu of **Protect selected**. |
 | **Edit label** | Exactly one | Opens the label of the generation. It is in the menu of **Protect selected**. |
 
-A button that is off says why. You see only the buttons that your
+You see only the buttons that your
 [[management/web/image-archive#Permissions|permissions]] allow. With `image.view`
 alone, you see both tables with no buttons and no tick boxes.
 
 FOG sends the ticked rows one at a time. A row that did not change keeps its
 tick, so you can try again. When the server gives no reason, FOG shows
 `The server gave no answer.` The tables then load again, and your search text
-and page number stay.
+and page number stay. If a list cannot be read, both tables show
+`Unable to load the generations of this image.`
 
 ### Restore requests
 
@@ -188,9 +189,9 @@ The new image is a link.
 ## Restore a generation
 
 1. Open the image, and open the **Generations** tab.
-2. Tick one **Archived** generation, and click **Restore selected** below the
-   table. In FOG 1.8 and earlier, click **Restore** in the row of the
-   generation.
+2. In FOG 1.9 and later, tick one **Archived** generation, and click
+   **Restore selected** below the table. In FOG 1.8 and earlier, click
+   **Restore** in the row of the generation.
 3. Read the confirmation. When FOG knows the size, it names the free space
    that the restore needs on the storage node.
 4. Confirm. In FOG 1.9 and later, click **Restore** in the dialog.
@@ -255,11 +256,11 @@ restore also fails.
 
 ## Delete a generation
 
-Tick one or more **Archived** or **Broken** generations, and click
-**Delete selected** below the table. FOG asks you to confirm. Click **Delete**
-in the dialog. A deleted generation cannot be restored.
+A deleted generation cannot be restored.
 
-In FOG 1.9 and later, the dialog names the number of each ticked generation.
+In FOG 1.9 and later, tick one or more **Archived** or **Broken** generations,
+and click **Delete selected** below the table. FOG asks you to confirm. Click
+**Delete** in the dialog. The dialog names the number of each ticked generation.
 **Cancel** stops the requests that are not sent yet, and so does Esc while the
 focus is in the dialog. **Delete selected** is off while a protected generation
 is ticked, and says
@@ -279,16 +280,17 @@ that no other generation uses.
 
 ## Protect and label a generation
 
-To keep a generation, protect it: tick it, and click **Protect selected** below
-the table. In FOG 1.8 and earlier, click **Protect** in its row. FOG never trims a protected
+To keep a generation, protect it. In FOG 1.9 and later, tick it, and click
+**Protect selected** below the table. In FOG 1.8 and earlier, click **Protect**
+in its row. FOG never trims a protected
 generation. A protected generation does not count toward the **Generations to
 keep** number. FOG never trims a **Broken** generation either, and it does not
 count toward that number. The trim takes only **Archived** generations. You cannot delete a protected generation. Remove the
-protection first: tick the generation, and click **Unprotect selected** in the
-menu of **Protect selected**. In FOG 1.8 and earlier, click **Unprotect** in its
-row.
+protection first. In FOG 1.9 and later, tick the generation, and click
+**Unprotect selected** in the menu of **Protect selected**. In FOG 1.8 and
+earlier, click **Unprotect** in its row.
 
-To name a generation, tick it, and click **Edit label** in the menu of
+To name a generation in FOG 1.9 and later, tick it, and click **Edit label** in the menu of
 **Protect selected**. Type the name in the **Label** box of the dialog, and click
 **Save label**. When FOG refuses the label, the dialog stays open and keeps your
 text. In FOG 1.8 and earlier, type the name in the **Label** column, and click

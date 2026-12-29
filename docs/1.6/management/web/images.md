@@ -1646,18 +1646,12 @@ Running, Placing, Done or Failed. An image with no request shows "No restore
 requests."
 
 >[!info] Applies to FOG 1.9 and later
->The two tables are standard tables, so you can sort and search them. No row has
->buttons of its own. Tick one or more rows of **Archived Generations**, then use
->the buttons below the table:
->
->- **Restore selected** needs exactly one Archived row and the `image.create`
->  permission.
->- **Delete selected** takes Archived and Broken rows and needs the
->  `image.delete` permission. It is off while a protected generation is ticked.
->- **Protect selected** needs the `image.edit` permission. Its menu holds
->  **Unprotect selected** and **Edit label**.
->
->See [[management/web/image-archive#Buttons below the table (FOG 1.9)|Buttons below the table]].
+>The two tables are standard tables, and no row has buttons of its own. Tick
+>rows of **Archived Generations**, then use **Delete selected**, **Restore
+>selected** or **Protect selected** below the table. See
+>[[management/web/image-archive#Buttons below the table (FOG 1.9)|Buttons below the table]].
+>If a list cannot be read, both tables show "Unable to load the generations of
+>this image."
 
 In FOG 1.8 and earlier, the buttons are in each row. These two act on a
 generation:
