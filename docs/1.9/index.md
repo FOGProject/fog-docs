@@ -387,6 +387,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 ## Management
 
 - Each block of commands or example text on a page has a **Copy** button
+- Group any sortable list by one of its columns; FOG remembers it for you. See
+  [[management/web/list-layout#Group a list by a column|Group a list by a column]].
 - [[1.6/management/web/images#A storage pool that waits for the newest copy|A storage pool that waits for the newest copy]]:
   the **Integrity** tab and a banner say when an extra storage pool of another
   storage node cannot get the newest copy of an image, and why
