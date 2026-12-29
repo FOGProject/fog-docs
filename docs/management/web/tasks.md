@@ -56,7 +56,7 @@ In the tasks section of FOG you can perform tasks on single hosts or groups of h
 
 >[!info] Applies to FOG 1.9 and later
 
-The **Tasks** tab of a host and of a group is one table with the columns **Task**, **Category** and **Description**. The rows come in the order **Basic**, **Power**, **Advanced**. Where this page speaks of the **Advanced** tasks of a host, look for the **Advanced** category.
+The **Tasks** tab of a host and of a group is one table with the columns **Task**, **Category** and **Description**. The rows come in the order **Basic**, **Power**, **Advanced**. Where this page says to start a task from the **Advanced** tasks of a host, look in the **Advanced** category.
 
 - **Filter:** choose **Basic**, **Power** or **Advanced** in the **Category** list above the table. **All** shows every row again. The list offers only the categories that have a task for you.
 - **Search:** the search also finds words in the part of a description that is not shown.
