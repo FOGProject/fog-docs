@@ -22,6 +22,14 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/management/web/config#Recently Deleted|Recently Deleted]] works on
   several items at once. **Restore selected** is on the left, beside **Delete
   permanently**. A click on a second row adds it to the selection.
+- [[management/web/dashboard#Side menu|The sections of the side menu open and close]],
+  and FOG remembers this for each user. A click on an area such as Hosts opens
+  it and shows its Overview. Click the arrow to only open or close it.
+- [[management/web/users#API access of a directory user|API access that an administrator turned off stays off]]
+  for a person who signs in through LDAP or OpenID Connect. Before, the next
+  sign-in turned it on again. After the update, a directory user whose API access
+  is off keeps it off, also when **Allow API** is on. Turn it on once on the page
+  of the user.
 - The menu has no Create New entries for hosts, images and the other items whose
   list has an Add button. Open the list and click Add. Bookmarks to the old
   pages still work. Plugin entries stay. A new
@@ -76,10 +84,15 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   the actions are below each table and work on the ticked rows.
   **Accept source copy** asks first. The snapin list shows all snapins, with no
   next page button.
+- [[management/web/image-archive#Buttons below the table (FOG 1.9)|Restore, Delete, Protect and the label of a generation]]
+  are below the table and work on the ticked rows.
 - [[management/web/hardware-models#Rule order|Hardware model rules are one ordered list]]:
   FOG tries the rules from the top and stops at the first match. The upgrade
   keeps the order. A machine that got no model because two models matched it
   equally well now gets the first one.
+- [[management/web/firmware-minimums#Set, edit or remove a minimum|The firmware minimums of a hardware model are a table]]:
+  **Add firmware minimum**, **Edit selected** and **Remove selected** are below
+  it. They replace the form and its checkbox **Remove minimum for this GUID**.
 - [[1.6/installation/server/install-fog-server#Install backups|Install backups]]:
   a successful install keeps only the 3 most recent web copies and the 3 most
   recent database dumps, and removes the older ones. Copy a backup to another
@@ -308,6 +321,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   deployed Windows
 - [[management/web/users#Disabling an account|Disabling an account]]: turn
   a user account off without deleting it
+- [[management/web/users#Change several users at once (1.9)|Change several users at once]]:
+  enable or disable the selected users, or turn their API access on or off
 - [[1.6/management/web/hosts#Quick tasks on the host list|Quick tasks on the host list]]:
   start a deploy, a capture or a multicast on the selected hosts
 - [[1.6/management/web/multicast#Creating a session|Multicast from the image pages]]:

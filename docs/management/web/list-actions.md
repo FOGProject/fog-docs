@@ -81,6 +81,7 @@ something that works now. An amber button is never in a menu.
 | Hardware model list | **Delete selected**, **Apply rules now** (amber) | |
 | **Secret** tab of a webhook | **Rotate secret** (amber) | |
 | **Rules** tab of a hardware model | **Remove selected**, **Apply rules now**, **Edit selected** | **Add rule** |
+| **Firmware minimums** on the **General** tab of a hardware model | **Remove selected**, **Edit selected** | **Add firmware minimum** |
 | Hosts With No Model | **Apply rules now**, **Assign model to selected** | **Create rule from selected** |
 | Agent Enrollment Tokens | The red revoke button | **Create token** |
 

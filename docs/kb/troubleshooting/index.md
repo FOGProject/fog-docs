@@ -33,6 +33,9 @@ or github issues to report the problem and get help.
 - [[debug-task-invalid-os-id-0|Debug Task Shows "Invalid OS ID (0)" and Is Marked Failed]] — fixed on dev-branch
 - [[fos-refuses-scripts-storage-node-boot|FOS Refuses Its Scripts When a Host Boots From a Storage Node]] — fixed on dev-branch
 - [[storage-node-https-unable-to-verify-first-certificate|Storage Node HTTPS Fails — Unable to Verify the First Certificate]] — fixed on dev-branch
+- [[site-user-group-grant-not-removed|Site Granted To User Groups — Remove Selected Shows No Dialog]] — fixed on dev-branch
+- [[power-schedule-created-twice|A Power Schedule Is Created Twice, or a Power Action Is Sent Twice]] — fixed on dev-branch
+- [[dialog-cancel-still-sends|Cancel in a Dialog Does Nothing, or the Action Still Runs]] — fixed on dev-branch
 - [[storage-node-ipv6-shows-offline|Storage Node With an IPv6 Address Shows Offline]] — fixed on dev-branch
 - [[storage-node-update-loses-ipxe-files|A Storage Node Loses Its Custom iPXE Files After an Update]]
 - [[storage-node-certificate-answer-not-signed|Storage Node Certificate — The Master's Answer Is Not Signed]] — dev-branch and later
@@ -224,3 +227,4 @@ or github issues to report the problem and get help.
 - [[fogbackup-relative-path-backups-backups|FOGBackup.sh -B with a relative path creates backups/backups]]
 - [[services-log-cannot-connect-between-passes|Delete or Sync Service Logs "Cannot connect to database"]]
 - [[update-mac-list-shows-nothing|Update MAC List Shows Nothing, and the Count Stays the Same]]
+- [[delete-dialog-cancel-still-deletes|Cancel in a Delete Dialog, but the Items Are Still Deleted]]
