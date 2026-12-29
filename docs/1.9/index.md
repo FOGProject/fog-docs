@@ -39,6 +39,17 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   with `The storage pool <folder> has <size> free, and its minimum is <size>.`
   A copy to that pool waits and tries again. Deploys and deletes still work. Free
   space on the disk, or lower the minimum of the pool.
+- A storage group that is deleted for good, by hand or by age, also loses its
+  scripts in `/opt/fog/fos-scripts/<group ID>/`. Copy the scripts that you want
+  to keep before that. A group in
+  [[1.6/management/web/config#Recently Deleted|Recently Deleted]] keeps its
+  scripts. When FOG cannot remove the folder, the group is still deleted, and
+  the FOG error log names the folder.
+- [[1.6/management/web/storage-node#Remove a pool|When you remove a storage pool]],
+  the message names the `.chunks/fog-<ID>` folder of older image generations
+  when it is there. FOG does not delete it.
+- [[kb/troubleshooting/capture-refused-storage-node-ssh|A capture that FOG refuses because of SSH]]
+  now says whether the storage node does not answer or FOG cannot sign in.
 - [[1.6/management/web/storage-node#The key that can only read|A key that can only read]]:
   the installer adds one line to `~/.ssh/authorized_keys` of the storage user on
   the master and on each node. The key starts one script and nothing else.
