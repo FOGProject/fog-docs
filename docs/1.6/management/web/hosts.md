@@ -100,8 +100,8 @@ tag columns, but it does not write the tag values to the hosts.
 
 >[!info] Applies to FOG 1.9 and later
 >When your role may both export and import hosts, the **Hosts** menu has one
->**Import & Export** entry. It opens one page with **Export Hosts** at the top
->and **Import Hosts** below it.
+>**Import & Export** entry. It opens one page with the export part at the top
+>and the import part below it.
 
 ## Adding a new host
 
@@ -355,8 +355,8 @@ let the rules choose, leave **Automatic**. See
     FOG Management Portal.
 2.  Then click on the Hosts icon .
 3.  On the left-hand menu, click on **Import Hosts**. In FOG 1.9 and later, a
-    user who may also export clicks **Import & Export**, and uses the **Import
-    Hosts** part below the export part.
+    user who may also export clicks **Import & Export**, and uses the import
+    part below the export part.
 4.  Browse for your file, then click "**Upload CSV**".
 
 #### Create CSV From Network Scan

@@ -429,8 +429,8 @@ the search. [[1.6/kb/reference/csv_import_export#json-files|JSON files]]
 describes the JSON shape.
 
 >[!info] Applies to FOG 1.9 and later
->When your role may both export and import the menu, **iPXE Management** has
->one **Import & Export** entry. It opens one page with **Export iPXE Menu
+>When your role may both export and import iPXE menu items, the
+>**iPXE Management** menu has one **Import & Export** entry. It opens one page with **Export iPXE Menu
 >Items** at the top and **Import iPXE Menu Items** below it.
 
 The file holds each item's settings and script, with these differences:
@@ -451,7 +451,7 @@ The file name is `ipxe-menu-items-<date>.csv` or `.json`.
 Menu Items** wrote, CSV or JSON. A CSV file must have its header row.
 
 >[!info] Applies to FOG 1.9 and later
->If your role may also export the menu, open **Import & Export** and use the
+>If your role may also export iPXE menu items, open **Import & Export** and use the
 >**Import iPXE Menu Items** part, below the export part.
 
 The import is all or nothing. FOG checks the whole file before it writes

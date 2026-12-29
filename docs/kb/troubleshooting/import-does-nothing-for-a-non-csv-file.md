@@ -23,8 +23,9 @@ pick a file and click **Import**. Nothing happens, and no message shows. The
 file is not a CSV or JSON file, for example a `.xlsx` or `.pdf` file.
 
 >[!info] Applies to FOG 1.9 and later
->If your role may also export, the menu entry is **Import & Export**, not
->**Import Hosts**. The import part is below the export part on that page.
+>If your role may also export, the menu has one **Import & Export** entry in
+>place of the separate import entry. The import part is below the export part
+>on that page.
 
 With the fix, the page shows this message instead:
 
