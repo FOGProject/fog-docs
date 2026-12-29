@@ -272,6 +272,43 @@ account *to* a directory takes its local password away, which is how an
 install locks itself out, and that is not something a general-details form
 should do as a side effect. See [[local-login|The Local Login Page]].
 
+### API access of a directory user
+
+>[!info] Applies to FOG 1.9 with LDAP plugin 1.8.0 and OpenID Connect plugin 1.7.0 or later
+
+Two things decide about the API access of a person who signs in through LDAP or
+OpenID Connect:
+
+- **Allow API** on the LDAP server or the provider is the upper limit. When it
+  is off, the next sign-in turns API access off.
+- **User API Enable** on the **API** tab of the person is your decision for this
+  person. When you turn it off, no sign-in turns it on again.
+
+FOG remembers who turned API access off, and the **API** tab says it:
+
+| Text on the API tab | What it means |
+|---|---|
+| `A sign-in keeps API access off: the directory does not allow it, or did not answer.` | A sign-in took it. A later sign-in gives it back when the directory allows it. |
+| `API access is off, and no sign-in turns it on, also when "Allow API" is on.` | An administrator turned it off, or FOG does not know who did. Only an administrator turns it on. |
+
+To make an off by a sign-in your own decision, turn API access on and click
+**Update**. Then turn it off and click **Update** again.
+
+When you turn API access on while the server or the provider does not allow it,
+FOG saves it and shows a warning. The next sign-in turns it off again.
+
+>[!warning] After the update to FOG 1.9
+>FOG cannot know who turned API access off before the update. So each directory
+>user whose API access is off keeps it off, also when **Allow API** is on. To
+>give it, turn it on once on the page of the user.
+
+**API clients:** a request that sends `api` with the value off counts as the
+decision of an administrator, also when it only sends back what it read before.
+So a program that reads a user, changes the display name and sends the whole
+user back can make an off by a sign-in permanent. Send only the fields that you
+change. The field `apiOffBy` shows `signin` when a sign-in turned API access off.
+No client can set it.
+
 ## OAuth clients
 
 >[!info] FOG 1.7.2 and later
