@@ -51,6 +51,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/management/web/storage-node#Remove a pool|When you remove a storage pool]],
   the message names the `.chunks/fog-<ID>` folder of older image generations
   when it is there. FOG does not delete it.
+- [[kb/troubleshooting/image-size-wrong-after-canceled-capture|A capture that does not finish keeps the stored size of the image]]:
+  the size changes only when the capture finishes. Before, a canceled or failed
+  capture could leave the image with no size, or with only a part of it.
 - [[kb/troubleshooting/capture-refused-storage-node-ssh|A capture that FOG refuses because of SSH]]
   now says whether the storage node does not answer or FOG cannot sign in.
 - [[1.6/management/web/storage-node#The key that can only read|A key that can only read]]:
