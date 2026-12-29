@@ -19,6 +19,20 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- The master node of a storage group is a column of the Storage Nodes table.
+  **Make master** asks first. Before you confirm, make sure that the new master
+  has all images and snapins of the group. FOG copies them to the other nodes,
+  replaces files that differ, and can delete files that the new master does not
+  have. Captures also go to it. A master node that you move on the Storage Nodes
+  tab into a group that has any node becomes a normal member. Then choose a new
+  master for the group that it leaves, because replication there stops until
+  then. A request for a node that is not in the group is refused with
+  `This storage node is not in this storage group. Nothing was changed.` It
+  shows when another user moved the node while the page was open. Load the page
+  again. See
+  [[1.6/management/web/storage-node#Change the master of a storage group|the master node steps]]
+  and
+  [[1.6/management/web/storage-node#Moving a master node|moving a master node]].
 - The primary storage group of an image or a snapin is a column of the Storage
   Groups table. Tick a group and click **Make primary**. **Make primary** asks
   first. The checkbox of the primary group is locked while another group is
