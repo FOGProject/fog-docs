@@ -44,6 +44,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   **Edit**, **Delete**, **Enable** and **Disable** are below the table and work
   on the ticked rows. No row has its own buttons any more. These tables show a
   page of rows at a time.
+- [[management/web/remote-fog-servers#The lists of the source|Source images, groups and snapins]]:
+  the actions are below each table and work on the ticked rows.
+  **Accept source copy** asks first. The snapin list shows all snapins, with no
+  next page button.
 - [[management/web/hardware-models#Rule order|Hardware model rules are one ordered list]]:
   FOG tries the rules from the top and stops at the first match. The upgrade
   keeps the order. A machine that got no model because two models matched it
