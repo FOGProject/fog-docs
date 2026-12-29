@@ -62,6 +62,8 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 | [[#Host deployment settings\|Apply host deployment settings]] (FOG 1.9 and later) | The same as Apply the source export, and `host.edit` for each host |
 | [[#Host Snapin assignments\|Apply host Snapin assignments]] (FOG 1.9 and later) | `remoteserver.edit`, `host.edit` and `snapin.view`, for hosts and Snapins in your sites |
 | Bind or release a host (FOG 1.9 and later) | `remoteserver.edit` and `host.edit`, for a host in your sites |
+| [[#Map a printer of a Remote FOG server\|Map or unlink a source printer]] (FOG 1.9 and later) | `remoteserver.edit` and `printer.view` |
+| [[#Create a local printer from the list\|Create a local printer]] from the list (FOG 1.9 and later) | `remoteserver.edit`, `printer.view` and `printer.create` |
 | See [[#The bound state on the host\|Bound to Remote FOG host]] on a host (FOG 1.9 and later) | `remoteserver.view` |
 
 ### Permissions on the source token
@@ -75,6 +77,7 @@ The user of the token needs these permissions on the source:
 | **Apply source export**, **Scheduled Apply** and **Compare hosts** (FOG 1.9 and later). This includes [[#Host deployment settings]] | `group.view` and `host.view` |
 | [[#Host image assignments\|Apply host image assignments]] (FOG 1.9 and later) | `group.view`, `host.view` and `imagetransfer.pull` |
 | [[#Host Snapin assignments\|Apply host Snapin assignments]] (FOG 1.9 and later) | `host.view` and `snapintransfer.pull`, and `snapintransfer.pull` in the scope of the token |
+| **Show source printers** (FOG 1.9 and later) | `printercatalog.export` and `printer.view`, and `printercatalog.export` in the scope of the token |
 
 When the source refuses the token for **Show source groups**, **Pull group**,
 **Apply source export** or **Compare hosts**, the message names the permission.
@@ -153,7 +156,7 @@ button, click the arrow beside it.
 | Left | **Delete server** | No menu |
 | Left | **Edit** | **Test** |
 | Right | **Pull firmware cache** (FOG 1.9 and later) | **Apply host Snapin assignments** (FOG 1.9 and later) |
-| Right | **Show source images** | **Show source groups**, **Show source snapins** (FOG 1.9 and later) |
+| Right | **Show source images** | **Show source groups**, **Show source snapins** (FOG 1.9 and later), **Show source printers** (FOG 1.9 and later) |
 
 You see only the actions that you can use on that server. When you cannot use
 the button before an action, the action is a plain button. For example, a user
@@ -161,10 +164,10 @@ who cannot use **Edit** sees **Test** as a plain button.
 
 ## The lists of the source
 
-**Show source images**, **Show source groups** and **Show source snapins** each
-open a table in the server card. While a list is open, its button reads
-**Hide source images**, **Hide source groups** or **Hide source snapins**. Click
-it to close the list.
+**Show source images**, **Show source groups**, **Show source snapins** and
+**Show source printers** each open a table in the server card. While a list is
+open, its button reads **Hide source images**, **Hide source groups**, **Hide
+source snapins** or **Hide source printers**. Click it to close the list.
 
 Each table has search, sort and **Refresh**, and it saves its layout. The
 buttons are below the table, and they work on the ticked rows. No row has
@@ -649,6 +652,94 @@ Removing a pairing leaves its imported Snapins in the local inventory.
 A new pairing creates its own links. If a new pick meets an existing local
 name or file, choose a different local destination or review the existing
 Snapin first.
+
+## Map a printer of a Remote FOG server
+
+This needs FOG 1.9 or later on both servers.
+
+**Show source printers** lists the printers of a paired source server. You link
+each one to a printer on this server. FOG never links two printers because they
+have the same name.
+
+A link only records which local printer stands for a source printer. It assigns
+no printer to a host.
+
+### What you need for source printers
+
+- On the source, the API token needs `printercatalog.export` in its scope, by
+  name. A token with full access (`*`) does not include it. The user of the
+  token needs `printercatalog.export` and `printer.view`.
+- The same token needs `imagetransfer.pull`, because **Save token and test**
+  tests the image list. See [[#Permissions on the source token]].
+- On this server, you need `remoteserver.edit` and `printer.view`.
+
+The source sends the name, the type, and whether a driver file and a settings
+file are set. It never sends the address, the port, the driver path or the
+settings path. Enter the values of this server yourself.
+
+### Map a source printer
+
+1. On the server card, open the menu of **Show source images** and click
+   **Show source printers**.
+2. Tick one printer and click **Map printer** below the table.
+3. Choose the local printer and click **Map**.
+
+The column **Local printer** shows the link. To change it, map the printer
+again. Two source printers can use the same local printer.
+
+### Create a local printer from the list
+
+1. Tick one printer. Open the menu of **Map printer** and click
+   **Create a local printer**.
+2. The dialog has the form of [[printers|the printer page]]. FOG fills in the
+   name and the type of the source. Enter the address, the port, the driver
+   file and the settings file for this server.
+3. Click **Create**. FOG makes the printer and links it.
+
+You need `printer.create` to see this action.
+
+### Unlink a source printer
+
+Tick one or more printers, click **Unlink selected**, and click **Unlink** in the
+dialog. The local printer stays on this server. This also works while the source
+is away and its list is still open.
+
+A row that says `No longer on the source server` is a link whose source printer
+is gone. It was deleted there, or the user of the token may not see it any more.
+Tick it and click **Unlink selected** to remove the link.
+
+### When a button is off
+
+| Message | Meaning |
+|---|---|
+| `Select one printer` | Tick exactly one row for **Map printer** and **Create a local printer**. |
+| `Select one or more printers that have a local printer` | **Unlink selected** works on linked printers only. |
+| `You may not see the local printer of this row. Ask an administrator to change it.` | The source printer is linked to a local printer that a plugin hides from you. |
+| `This server does not know this printer type. Update this FOG server.` | The source is newer and has a printer type that this server does not have. |
+| `No longer on the source server` | The source printer is gone. You can only unlink this row. |
+| `There is no local printer to map to. Create one.` | This server has no printer that you can see. |
+
+### When a link goes away
+
+- You unlink it.
+- You change the web address of the server. The message says that the links are
+  removed. Map the printers again.
+- You delete the server on this page.
+- You delete the local printer. When you restore that printer from Recently
+  Deleted, it comes back with no link. Map it again.
+
+### When FOG refuses a source printer
+
+- **The source printer changed.** Its name or its type is not the one that the
+  list showed. Nothing is stored. Click **Refresh** and check the printer again.
+- **The link changed.** Another administrator changed it. Click **Refresh**.
+- **HTTP 403 from the source.** Check the scope of the token and the permissions
+  of its user, as in [[#What you need for source printers]].
+- **The source is too old.** Update the source server to FOG 1.9 or later.
+
+Each map and each unlink is in the audit log, with the source printer ID and the
+local printer ID. The link rows hold no path. A printer that you create from the
+list has its own row, with its paths, as on the printer page.
 
 ## Pull a host group
 
@@ -1533,6 +1624,8 @@ other image pulls on this server wait.
   the server. Unlink the images first, with **Unlink selected**.
 - A new address drops the confirmed pin and the saved token. Confirm the new pin
   and save the token again.
+- A new address also removes the links of the source printers (FOG 1.9 and
+  later). The local printers stay. Map them again after you save the new token.
 
 **Delete server** removes the server and its links. The images stay on this
 server as local images.
