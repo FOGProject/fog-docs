@@ -187,8 +187,8 @@ tag columns, but it does not write the tag values to the hosts.
 Tutorial](http://freeghost.sourceforge.net/videotutorials/addimghost.html)
 
 -   Adding a new host can be done in the hosts section of FOG.
--   Then by clicking on the "Add New Host" button on the left hand
-    menu. In FOG 1.9 and later, open the host list and click **Add**.
+-   In FOG 1.9 and later, open the host list and click **Add**. In earlier
+    versions, click on the "Add New Host" button on the left hand menu.
 -   At least a hostname and a MAC address must be entered in order to
     add the host to the FOG database.
 

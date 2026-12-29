@@ -4,6 +4,7 @@ description: Copy folders you add, snapins, and images between storage groups an
 context_id: storage-sync
 tags:
     - 1_7-changes
+    - 1_9-changes
     - storage
     - storage-node
     - post-download
@@ -70,9 +71,9 @@ driver store at `/images/drivers`.
    groups that take part, as described in [[#Choose the groups]].
 
 In FOG 1.9 and later, a create from the list opens the edit page of the new
-item. Before 1.9, a create from the list closes the dialog and updates the
-list, so you open the edit page from the list. A create from the menu opens the
-edit page.
+item. Before FOG 1.9, a create from the list closes the dialog and updates the
+list, so you open the edit page from the list. Before FOG 1.9, a create from
+the menu opens the edit page.
 
 When you create on the Overview, the Overview opens the new item. If the item
 was not in the left list, the search box and the filters are cleared.

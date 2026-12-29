@@ -77,7 +77,7 @@ share. A script that runs a file from a share reopens the hole. See
 - To Add a Node 
     1. Log into the FOG Management Portal 
     2. Navigate to the **Storage Management** section. 
-    3. Click on **Add Storage Nodes**. 
+    3. Click on **Add Storage Nodes**. In FOG 1.9 and later, open the storage node list and click **Add** instead. 
     4. For the **Storage Node Name**, enter any alpha numeric string to represent the storage node. 
     5. Enter any description you wish 
     6. Enter the IP address of the storage node you are adding. This must be the IP address of the node, DO NOT use a hostname here or the node will not function correctly. Each node needs its own address. If another node already uses it, FOG refuses the save with `Storage node <name> already uses this address.` (the API answers 409). The storage node installer adds the node for you, so check the node list before you add it by hand.
