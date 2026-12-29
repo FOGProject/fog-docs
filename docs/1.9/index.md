@@ -381,6 +381,16 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - On [[management/web/certificates#The certificate chain|**Certificates**]],
   select a certificate and click **Download** below the table. The links in the
   rows are gone.
+- Four lists no longer have buttons in their rows. Select one or more rows, then
+  click the button below the list:
+  [[management/web/temporary-firmware-maintenance#Release a temporary host|**Release Reservation**]]
+  in Temporary Firmware Maintenance, the two buttons of the
+  [[management/server/fog-share#Turn on and Turn off|**Shares** tab]] of a storage node,
+  [[1.6/management/web/storage-node#Image stores and their IDs|**Use as a new image store**]]
+  on the **Image stores** card, and
+  [[management/web/software#Remove a program from Installed Software|**Remove**]]
+  on the **Installed Software** tab of a host. A row that a search hides stays
+  selected, but the button does not act on it.
 - [[1.6/management/web/reports#Open the rows behind a graph|A click on the legend of a ring in a report]]
   opens the rows of that slice. It no longer hides the slice.
 

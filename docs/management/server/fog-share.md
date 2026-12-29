@@ -431,10 +431,14 @@ If the last report is 10 minutes old or more, the tab shows this warning:
 
 ### Turn on and Turn off
 
-Click **Turn on** or **Turn off**. FOG does not show the button for the state
-that the share has. While a request waits, FOG hides only the button for what
-you asked for, so you can ask for the opposite. The node does what you ask at
-its next report, in about a minute.
+Select one or more shares and click **Turn on** or **Turn off** below the list.
+A button skips a selected share that already has that state, or already waits
+for it. The button is off when that is true for every selected share. While a
+request waits, you can ask for the opposite. The node does what you ask at its
+next report, in about a minute.
+
+FOG sends one request for each share, and then shows one message. It names each
+share that FOG refused, with the reason.
 
 Until then, the state is **Waiting for the node**, with who asked and when. A
 new request replaces the one that waits. So **Turn off** wins over a **Turn on**
@@ -469,7 +473,8 @@ network. See [[roles|Roles & Permissions]].
 
 The user also needs access to every storage node record of the machine.
 
-A user who can see the tab but cannot switch gets no buttons. The tab says why:
+A user who can see the tab but cannot switch cannot select a share and gets no
+buttons. The tab says why:
 
 | Message | What to do |
 |---|---|
