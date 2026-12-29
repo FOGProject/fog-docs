@@ -92,7 +92,7 @@ In a grouped list:
 - A date column has one heading for each day.
 - Rows with no value in the column are under **(empty)**. For an exception on
   the task lists, see
-  [[tasks#Deploys to unregistered machines|Deploys to unregistered machines]].
+  [[management/web/tasks#Deploys to unregistered machines|Deploys to unregistered machines]].
 - A heading shows what the cell shows. A checkbox or a text field in a heading
   is a copy that you cannot change.
 
