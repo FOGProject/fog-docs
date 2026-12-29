@@ -20,7 +20,7 @@ A [[hardware-models|hardware model]] can require a minimum installed firmware ve
 
 The check uses the final scan from the current deployment attempt. A firmware inventory gathered earlier is useful when choosing settings. Every new attempt needs its own final scan. FOG enforces minimums whether firmware updates are off, scheduled after deployment, or attempted before deployment.
 
-## Set or remove a minimum
+## Set, edit or remove a minimum
 
 In **Inventory → Hardware Models**, select a model. Confirm that the hosts assigned to it are the ones you intend to cover. The **General** tab has a **Firmware minimums** table with the columns **Device**, **Device GUID**, **Minimum version** and **Version format**. With no entry, the table says `No firmware minimum is configured.` If FOG cannot read the minimums, the **General** tab still opens and an error message shows the reason.
 
