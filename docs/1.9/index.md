@@ -363,6 +363,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   of an object counts only the ids that it adds. Send a bulk edit
   (`PUT /{class}/join`) of more objects in parts. See
   [[kb/integrations/api-v2#A list of ids has a limit|the limit of a list of ids]].
+- The other lists in an API request have a limit too: 2500 MAC addresses of a
+  host, 2500 names in `POST /group/join`, 100 events of a webhook, 100 names in
+  `fields`, and 100,000 rows of an import. The answer is the same. The Import
+  page has no new limit.
 - An API upload of snapin files with more files than PHP takes in one request
   (`max_file_uploads`, 20 by default) is refused. Before, FOG stored the first
   files and answered success. Send the files in more than one request.
