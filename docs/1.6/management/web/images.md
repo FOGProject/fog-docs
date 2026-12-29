@@ -1289,6 +1289,21 @@ Both go away when FOG no longer waits, or when the last report
 of the wait is 24 hours old. The replicator renews the reason and the time of
 the last report at most once an hour, so the reason shown can be out of date.
 
+#### A copy with problems that FOG may not replace
+
+*FOG 1.9 and later.*
+
+A check can find problems in a copy, and FOG can also be stopped from replacing
+that copy. An example is an image in **Recently Deleted** that still uses the
+same folder. The row on the **Integrity** tab then keeps the result of the check
+and its problems, and shows below it:
+
+`Not copied to this storage node since <time>: <reason>`
+
+Do what the reason says. The line goes away when nothing stops the copy any more,
+when a check finds no problems, or when the image is captured again. The problems
+stay until a check finds none.
+
 #### The reasons
 
 In these texts, `this node` and `this server` mean the one that sends the
