@@ -31,6 +31,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   [[1.6/management/web/images#Choose the primary storage group|the image steps]]
   and
   [[management/web/snapins#Choose the primary storage group|the snapin steps]].
+  See also
+  [[kb/troubleshooting/primary-storage-group-cannot-be-removed|removing the primary group]].
 - [[management/web/roles#Who can change a task type through the API|Changing a task type through the API]]
   needs a role that can start all task types. Other roles get a 403 error.
 - [[1.6/management/web/config#Work on the ticked files|Local boot files]]: on
