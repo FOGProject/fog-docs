@@ -24,7 +24,9 @@ tasks from the pxe menu (i.e. deploy/capture)
 
 All accounts are created under the **Users** section of the FOG Web UI.
 
--   To create a new account click on the "New User" button on the left hand side of the page.
+-   To create a new account in FOG 1.9 and later, open the user list and click
+    **Add**. In earlier versions, click on the "New User" button on the left
+    hand side of the page.
 
     -   All accounts must have a unique username, and a password.
 
@@ -56,6 +58,31 @@ FOG accounts can be modified from within the users section.
 >it empty to keep the stored token. Click **Reset Token** to make a new one. To
 >stop the user from using the API, clear **User API Enable**. You cannot clear the
 >token from this page. Before 1.7.2, the tab showed the token.
+
+### Change several users at once (1.9)
+
+>[!info] Applies to FOG 1.9 and later
+>In the user list, select one or more users. The buttons are below the table.
+>**Enable selected** has a menu with the other three.
+>
+>| Action | What it does |
+>|---|---|
+>| **Enable selected** | The accounts work again, with the API access they had. |
+>| **Disable selected** | The users are signed out at their next request. Their API tokens stop until you enable the accounts again. |
+>| **Turn on API access** | The same as **User API Enable** on the API tab. |
+>| **Turn off API access** | The User API Token and Basic sign-in stop. Tokens that start with `fog_` keep working. To stop those, disable the account or the token. |
+>
+>Disable and Turn off ask first. FOG changes one user after the other. Cancel
+>stops the users that FOG did not change yet.
+>
+>You need `user.edit`, and the rules of the edit page apply to each user. A
+>refused user stays selected, and the message says why. For example, FOG does
+>not disable your own account, and it does not disable the last administrator.
+>
+>For a user who signs in through LDAP or OpenID Connect, an account that you
+>disable stays disabled, and API access that you turn off stays off. If "Allow
+>API" is off on the LDAP server or the provider, the next sign-in turns API
+>access off again. The message then says so.
 
 ### Who can change how another user signs in (1.8.1)
 
@@ -196,6 +223,8 @@ To turn an account off, open the user, clear **Enabled** on the **General** tab,
 and click **Update**. To turn it on again, select **Enabled** and click
 **Update**. You need the `user.edit` permission, and all the access that the
 account has.
+To do this for several users, see
+[Change several users at once](#change-several-users-at-once-19).
 
 A disabled account keeps its roles, groups, sites, API tokens and OAuth
 clients. FOG refuses it everywhere it can be used:
@@ -269,6 +298,43 @@ There is no way to go the other direction from this page. Handing an
 account *to* a directory takes its local password away, which is how an
 install locks itself out, and that is not something a general-details form
 should do as a side effect. See [[local-login|The Local Login Page]].
+
+### API access of a directory user
+
+>[!info] Applies to FOG 1.9 with LDAP plugin 1.8.0 and OpenID Connect plugin 1.7.0 or later
+
+Two things decide about the API access of a person who signs in through LDAP or
+OpenID Connect:
+
+- **Allow API** on the LDAP server or the provider is the upper limit. When it
+  is off, the next sign-in turns API access off.
+- **User API Enable** on the **API** tab of the person is your decision for this
+  person. When you turn it off, no sign-in turns it on again.
+
+FOG remembers who turned API access off, and the **API** tab says it:
+
+| Text on the API tab | What it means |
+|---|---|
+| `A sign-in keeps API access off: the directory does not allow it, or did not answer.` | A sign-in took it. A later sign-in gives it back when the directory allows it. |
+| `API access is off, and no sign-in turns it on, also when "Allow API" is on.` | An administrator turned it off, or FOG does not know who did. Only an administrator turns it on. |
+
+To make an off by a sign-in your own decision, turn API access on and click
+**Update**. Then turn it off and click **Update** again.
+
+When you turn API access on while the server or the provider does not allow it,
+FOG saves it and shows a warning. The next sign-in turns it off again.
+
+>[!warning] After the update to FOG 1.9
+>FOG cannot know who turned API access off before the update. So each directory
+>user whose API access is off keeps it off, also when **Allow API** is on. To
+>give it, turn it on once on the page of the user.
+
+**API clients:** a request that sends `api` with the value off counts as the
+decision of an administrator, also when it only sends back what it read before.
+So a program that reads a user, changes the display name and sends the whole
+user back can make an off by a sign-in permanent. Send only the fields that you
+change. The field `apiOffBy` shows `signin` when a sign-in turned API access off.
+No client can set it.
 
 ## OAuth clients
 
@@ -378,6 +444,7 @@ The list has these groups. A group with nothing in it does not show.
 | **Hidden notices** | Each notice that you hid, with **permanently** or **until** and a date and time | **Show again** |
 | **Table layouts** | Each list or table with a saved [[list-layout\|layout]] | **Reset** on each row, and **Reset all table layouts** for the group |
 | **Log viewer** | **Lines and order**, the log viewer options | **Reset** |
+| **Side menu** | **Closed sections**, the [[management/web/dashboard#Side menu\|sections of the side menu]] that you closed (FOG 1.9 and later) | **Reset** |
 | **Other** | Any other saved item, shown by its key | **Reset** |
 
 Your theme, language, time zone and time format are not rows in this list. They have their own controls in the same dialog.

@@ -340,7 +340,7 @@ The account signs in exactly as it would in the web UI, so its roles apply the
 same way. A user whose roles do not include `user.view` gets `403 Forbidden`
 from `/fog/user` whether they authenticated by token or by password. Accounts
 from an external directory (LDAP) can authenticate this way too, provided
-**Allow API** is enabled on the LDAP server.
+**Allow API** is enabled on the LDAP server and API access is on for the account.
 
 >[!warning] Upgrading an existing server: re-run the installer
 >Basic auth **and Bearer** both depend on the `Authorization` header reaching

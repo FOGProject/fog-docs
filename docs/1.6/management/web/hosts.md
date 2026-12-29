@@ -6,6 +6,7 @@ description: index page for hosts
 context_id: hosts
 tags:
     - 1_7-changes
+    - 1_9-changes
     - in-progress
     - management
     - hosts
@@ -97,6 +98,11 @@ The `otherTag1` and `otherTag2` fields contain the inventory tag values
 as plain text. You can import the file again. **Import Hosts** accepts the two
 tag columns, but it does not write the tag values to the hosts.
 
+>[!info] Applies to FOG 1.9 and later
+>When your role may both export and import hosts, the **Hosts** menu has one
+>**Import & Export** entry. It opens one page with the export part at the top
+>and the import part below it.
+
 ## Adding a new host
 
 [[1.6/management/web/storage-node#Adding a Storage Node|Adding a Storage Node]]
@@ -181,8 +187,8 @@ tag columns, but it does not write the tag values to the hosts.
 Tutorial](http://freeghost.sourceforge.net/videotutorials/addimghost.html)
 
 -   Adding a new host can be done in the hosts section of FOG.
--   Then by clicking on the "Add New Host" button on the left hand
-    menu.
+-   In FOG 1.9 and later, open the host list and click **Add**. In earlier
+    versions, click on the "Add New Host" button on the left hand menu.
 -   At least a hostname and a MAC address must be entered in order to
     add the host to the FOG database.
 
@@ -348,7 +354,9 @@ let the rules choose, leave **Automatic**. See
 1.  After the file is prepared and saved, you will need to log into the
     FOG Management Portal.
 2.  Then click on the Hosts icon .
-3.  On the left-hand menu, click on **Import Hosts**.
+3.  On the left-hand menu, click on **Import Hosts**. In FOG 1.9 and later, a
+    user who may also export clicks **Import & Export**, and uses the import
+    part below the export part.
 4.  Browse for your file, then click "**Upload CSV**".
 
 #### Create CSV From Network Scan
@@ -412,7 +420,7 @@ task type. Use **Queue Task** for a task that needs options, for example to
 >Open **Administration → Recently Deleted** to recover a deleted host.
 
 1. Set **Object type** to **Host**.
-2. Select the host and click **Restore**.
+2. Select the host and click **Restore selected**.
 3. Read any restore notes, then open the host to verify its configuration.
 
 The host keeps its original ID, saved MAC addresses, and available
@@ -694,7 +702,7 @@ Four things report the state:
   reports its state the first time it registers or runs any task.
 - **The FOG agent**, on its regular poll. See
   [[management/web/fog-agent|FOG Agent]].
-- **The Enroll Secure Boot Key task**, when it finishes.
+- **The Enroll Secure Boot task**, when it finishes.
 
 An older FOS sends no state, so the field keeps its last value.
 
@@ -926,6 +934,9 @@ the selection a minute later is not affected, and nothing is scheduled.
 
 The same three are on a single host's own page, on the same **Queue Task**
 button, so you do not have to go back to the list to restart one machine.
+
+>[!info] Applies to FOG 1.9 and later
+>On a host's own page, the **Tasks** tab is one table with a **Category** filter. Click the name of a task to start it. **Wake-Up**, **Shut Down** and **Restart** are in the **Power** category. See [[management/web/tasks#The Tasks tab of a host and of a group|The Tasks tab]].
 
 That is now the *only* place to ask for one. A host's **Power Management**
 tab used to carry a *Create New Immediate* button beside its schedules; it

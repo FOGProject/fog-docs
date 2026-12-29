@@ -8,6 +8,7 @@ context_id: software
 tags:
     - 1_6-changes
     - 1_7-changes
+    - 1_9-changes
     - management
     - web-management
     - software
@@ -478,7 +479,8 @@ The package is a PSAppDeployToolkit folder, zipped as a snapin pack named
 `HKLM\SOFTWARE\Acme\VPN\Version` when it finishes.
 
 1. Create the snapin "Acme VPN PSADT" as a snapin pack, and upload the zip.
-2. Go to **Software → Create New Software**.
+2. In FOG 1.9 and later, open the **Software** list and click **Add**. In
+   earlier versions, go to **Software → Create New Software**.
 3. Set **Software Name** to `Acme VPN`, **Backend** to *Snapin* and **Package**
    to `acme-vpn`.
 4. Set **Install snapin** to "Acme VPN PSADT".
@@ -627,7 +629,8 @@ set is unknown.
 
 ## Creating a software entry
 
-**Software → Create New Software**:
+In FOG 1.9 and later, open the **Software** list and click **Add**. In earlier
+versions, go to **Software → Create New Software**. The fields are:
 
 | Field | Meaning |
 |---|---|
@@ -668,8 +671,9 @@ Their **#** cell is empty. Set an action on one of them to link it to the
 host with that action.
 
 Use **Link software** to add entries, and **Create New Software** to make a
-new entry and link it. Nothing changes until you click **Save changes**. The
-**Unsaved changes** badge shows that an edit is waiting.
+new entry and link it. In FOG 1.9 and later, **Create New Software** is in the
+menu of the **Link software** button. Nothing changes until you click
+**Save changes**. The **Unsaved changes** badge shows that an edit is waiting.
 
 A host gets one entry for each backend and package. When two enabled entries
 name the same package, the first one in that order applies and the other one

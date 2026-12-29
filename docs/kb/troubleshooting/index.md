@@ -33,6 +33,9 @@ or github issues to report the problem and get help.
 - [[debug-task-invalid-os-id-0|Debug Task Shows "Invalid OS ID (0)" and Is Marked Failed]] — fixed on dev-branch
 - [[fos-refuses-scripts-storage-node-boot|FOS Refuses Its Scripts When a Host Boots From a Storage Node]] — fixed on dev-branch
 - [[storage-node-https-unable-to-verify-first-certificate|Storage Node HTTPS Fails — Unable to Verify the First Certificate]] — fixed on dev-branch
+- [[site-user-group-grant-not-removed|Site Granted To User Groups — Remove Selected Shows No Dialog]] — fixed on dev-branch
+- [[power-schedule-created-twice|A Power Schedule Is Created Twice, or a Power Action Is Sent Twice]] — fixed on dev-branch
+- [[dialog-cancel-still-sends|Cancel in a Dialog Does Nothing, or the Action Still Runs]] — fixed on dev-branch
 - [[storage-node-ipv6-shows-offline|Storage Node With an IPv6 Address Shows Offline]] — fixed on dev-branch
 - [[storage-node-update-loses-ipxe-files|A Storage Node Loses Its Custom iPXE Files After an Update]]
 - [[storage-node-certificate-answer-not-signed|Storage Node Certificate — The Master's Answer Is Not Signed]] — dev-branch and later
@@ -65,6 +68,7 @@ or github issues to report the problem and get help.
 - [[replication-cannot-run-as-storage-account|Replication Cannot Run as the Storage Account]]
 - [[macos-web-certificate-not-standards-compliant|Safari Rejects the FOG Web Certificate — Not Standards Compliant]] — fixed in FOG 1.7.0
 - [[log-viewer-no-transfer-logs|Log Viewer Lists No Transfer Log]] — fixed in FOG 1.7.0
+- [[log-viewer-other-node-unauthorized|Log Viewer Shows No Log of Another Storage Node]] — fixed on dev-branch
 - [[no-disk-intel-raid-mode|FOS Finds No Disk on an Intel Machine in RAID Mode]] — fixed in FOS kernels built after 2026-12-01
 - [[wake-up-completes-queued-snapin-task|A Wake-up Task Completes the Host's Queued Snapin Task]] — fixed in FOG 1.7.2
 - [[check-tasks-use-only-one-disk|Disk Surface Test, Test Disk or File Recovery Uses Only One Disk]] — fixed in FOS Latest 20261203-135316
@@ -73,6 +77,8 @@ or github issues to report the problem and get help.
 - [[dhcp-engine-switch-keeps-old-engine|Switching the DHCP Engine Leaves the Old Engine Running]] — fixed in FOG 1.7.0
 - [[bios-ipxe-gets-default-ipxe-params-not-found|Legacy BIOS iPXE Client Fails with "params: command not found"]] — fixed in FOG 1.7.0
 - [[snapin-page-500-node-offline|Snapins Page Answers 500 When a Storage Node Is Offline]]
+- [[storage-node-edit-field-is-required|Storage Node Cannot Be Renamed Because of "Field is required"]] — fixed on `dev-branch`, FOG 1.8
+- [[storage-node-interface-card-does-not-open|Interface Card of a Storage Node Does Not Open]] — fixed on `dev-branch`, FOG 1.8
 - [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]] — FOG 1.6 and later
 - [[database-schema-update|Database Schema Updates]] — differs between FOG 1.5 and 1.6
 - [[schema-update-shows-completed-after-an-error|Schema Update Page Shows Completed After an Error]] — fixed in FOG 1.8.0
@@ -98,6 +104,7 @@ or github issues to report the problem and get help.
 - [[quick-registration-duplicate-host-names|Two hosts get the same name with Quick Registration]] — fixed in FOG 1.7.0
 - [[quick-registration-mac-conflict-and-missing-macs|Quick Registration Reports a MAC Conflict, or Leaves Out the Secondary MACs]] — fixed in FOG 1.7.0
 - [[memtest-kernel-not-recognized|FOG_MEMTEST_KERNEL Shows "This name is not a recognized file in the boot directory"]] — FOG 1.6 and later
+- [[stock-menu-entry-stays-on-top|Run Memtest86+ (or another stock entry) stays on the top boot menu instead of in Tools, Imaging or Secure Boot Enrollment]]
 - [[storage-node-not-registered|Storage Node Not in Storage Management After Install]] — fixed in FOG 1.7.0
 - [[storage-node-wol-class-fogcore-not-found|Wake-on-LAN Fails Through a Storage Node — Class "FOGCore" not found]] — fixed in FOG 1.7.0
 - [[mariadb-upgrade-collation-mix|Upgrading MariaDB — Illegal mix of collations]] — FOG 1.6 and later
@@ -198,7 +205,9 @@ or github issues to report the problem and get help.
 - [[capture-refused-image-folder-holds-another-image|Capture or Image Path Refused — One Image Folder Is Inside Another]] — fixed on dev-branch
 - [[image-path-already-in-use|The Path Requested Is Already in Use by Another Image]] — fixed on dev-branch
 - [[capture-refused-deleted-image-folder|Capture Refused — An Image in Recently Deleted Has Its Files in That Folder]]
+- [[capture-refused-storage-node-ssh|Capture Refused — The Storage Node Does Not Answer or Refuses the Sign-in over SSH]] — FOG 1.9 and later
 - [[capture-two-uploads|Capture Fails at the End — FOG Cannot Tell Which Upload Is the New Capture]] — fixed on dev-branch
+- [[image-size-wrong-after-canceled-capture|The Host HDD Size of an image is 0 or too small after a canceled or failed capture]] — fixed in FOG 1.9
 - [[image-path-reserved-folder|Please Choose a Different Filename/Path as This Is Reserved]]
 - [[archived-image-nothing-to-check-against|Archived Image Deploy Ends With "Nothing to check against"]] — FOG 1.9 and later
 - [[group-wake-up-refused-hosts-have-tasks|Group Wake-Up Refused — No Hosts Available to Task]] — fixed on dev-branch
@@ -218,3 +227,5 @@ or github issues to report the problem and get help.
 - [[history-total-and-task-name-time|A History Tab Counts Other Rows, or a Task Name Shows UTC Time]]
 - [[fogbackup-relative-path-backups-backups|FOGBackup.sh -B with a relative path creates backups/backups]]
 - [[services-log-cannot-connect-between-passes|Delete or Sync Service Logs "Cannot connect to database"]]
+- [[update-mac-list-shows-nothing|Update MAC List Shows Nothing, and the Count Stays the Same]]
+- [[delete-dialog-cancel-still-deletes|Cancel in a Delete Dialog, but the Items Are Still Deleted]]

@@ -114,14 +114,19 @@ update. After a copy, the page shows **Copied.** If the copy fails, it shows
 
 ### Installed FOS boot files
 
-The table has one row for each FOS boot file, with its **File** and **Role**.
-Three more columns compare the file with the published FOS builds.
+The table has one row for each FOS boot file. You can search, sort and filter
+it, and choose the columns that show. **Installed**, **FOS Release** and
+**Latest** sort by version, so 6.6.9 comes before 6.12.35. In ascending order,
+unknown versions come last.
 
 | Column | What it shows |
 | --- | --- |
+| **File** | The name of the file. |
+| **Role** | **FOS Kernel** or **FOS Init**. |
 | **Installed** | The version and the **Release tag** of the file on this server. |
 | **FOS Release** | The version and the release tag of the FOS Release build for the file. |
 | **Latest** | The version and the release tag of the Latest build for the file. |
+| **Backups** | The [[#Backup boot files\|backup copies]] of the file. |
 
 The **FOS Release** and **Latest** cells can show these messages instead:
 
@@ -142,14 +147,26 @@ build is newer than the installed file:
 
 ### Backup boot files
 
-An update can leave the old boot files beside the new ones, for example
-`bzImage.20260806-111046` or `bzImage.prev`. The page puts these backup files in
-a closed section named **Backup boot files**. Open it to see the **File**,
-**Role**, **Version** and **Release tag** of each backup file.
+A backup is the file from before an update. You keep it so that you can go back
+to it. An update can leave these old files beside the new ones, for example
+`bzImage.20260806-111046` or `bzImage.prev`.
 
-A file that a boot setting or a host uses is not a backup file. It stays in the
-main table. The version tab of a Storage Node also has the **Backup boot files**
-section.
+The **Backups** column lists the backups of each file, newest first, with the
+full name, the version and the release tag of each one. If the file itself is
+missing, its backup has a row of its own with the badge **Backup**.
+
+To go back to a backup, note its name. Then open **Imaging → Boot → Kernels &
+Inits**, tab [[#Local boot files|Local files]]. When there is a backup, a line below the table
+links to **Kernels & Inits**.
+
+>[!warning] The next install removes a backup
+>To keep a backup, mark it with
+>[[management/server/supported-customizations#Marking a boot file to keep|Keep selected]]
+>before you run the next install.
+
+A file that a boot setting or a host uses is not a backup file. It stays in its
+own row. The version tab of a Storage Node still lists the backup files in a
+closed section named **Backup boot files**.
 
 ### Automatic updates
 
@@ -249,6 +266,68 @@ files before either enters installation. The version overview and channel
 selector leave FOG server updates to the administrator. The overview never
 changes a paired server.
 
+## Local boot files
+
+This section describes the tab in FOG 1.9 and later, where the list is a
+standard table and the buttons are below it. In FOG 1.8 and earlier, each row
+has its own buttons.
+
+Open **Imaging → Boot → Kernels & Inits**, then **Kernel Update** or **Initrd
+Update**, and the **Local files** tab. It lists the files in the boot directory
+on the FOG server, and says what each file is for. Both pages show the same list.
+To see the list, you need `settings.view`.
+
+You can search and sort the list, choose the columns that show, and use
+**Refresh**.
+
+| Column | What it shows |
+| --- | --- |
+| **File** | The name of the file. It also names the other files with the same contents. |
+| **Role** | **FOS Kernel**, **FOS Init**, **Boot Payload** or **Unclassified**. |
+| **Version** | The version of the file, when FOG can read it. |
+| **FOS Release** | The release tag of the file, or the reason that there is none. |
+| **Size** | The size of the file. |
+| **Modified** | When the file last changed. |
+| **In use as** | The settings that use the file as a default. Each setting has its own badge. |
+| **Keep** | **Kept** when the file is [[management/server/supported-customizations#Marking a boot file to keep\|marked to keep]]. |
+
+When FOG cannot read the boot directory, the tab shows this message in place of
+the list, with the folder in it:
+`The boot directory cannot be read. <folder> Check FOG_TFTP_PXE_KERNEL_DIR.`
+When the list does not load, the table says so. It does not show an empty
+directory.
+
+### Work on the ticked files
+
+Tick one or more files, then use the buttons below the table. With only
+`settings.view`, the list has no ticks and no buttons.
+
+| Button | What it does |
+| --- | --- |
+| **Delete selected** | Deletes the ticked files. A dialog names them first. |
+| **Keep selected** | Marks the ticked files to keep. |
+| **Stop keeping selected** | In the menu of **Keep selected**. Removes the mark from the ticked files. |
+| **Set as default** | Makes one file the default for a setting. A dialog offers only the settings that fit the role of the file. |
+
+- **Delete selected** is off when a ticked file is kept, is in use as a default,
+  or is a file that FOG ships for the boot menu. A hint says why.
+- **Set as default** needs exactly one ticked file. It is off for an
+  **Unclassified** file, and a hint says why.
+
+FOG sends the files to the server one at a time:
+
+- When FOG refuses a file, it shows the reason. That file keeps its tick, and
+  FOG continues with the other files.
+- When the server gives no answer, FOG sends no more files.
+
+After the work, the table loads again. You stay on the tab, and your place in
+the list and the search text stay.
+
+>[!warning] Cancel does not bring back deleted files
+>**Cancel**, Esc or a click beside the delete dialog stops the files that FOG
+>has not sent yet. The files that are already deleted stay deleted. The file
+>that FOG is deleting at that moment can still be deleted.
+
 ## iPXE settings
 
 In FOG 1.8.1 and later, the **iPXE Menu Configuration** page is gone. Its 16
@@ -260,6 +339,55 @@ advanced menu) are text areas there. In earlier versions, they are on
 ## Certificates
 
 The Certificates tab has its own page: [[management/web/certificates|The Certificates Page]].
+
+## MAC Address List
+
+**FOG Configuration → MAC Address List** holds the list of MAC vendors, under
+the title **MAC Address Manufacturer Listing**. **Current Records** is the number
+of makers in the list. FOG downloads the list from
+`https://standards-oui.ieee.org/oui/oui.txt`, so the FOG server must reach that
+site over HTTPS.
+
+The page has two buttons, one to update the list and one to delete it. Each
+opens a dialog that asks you to confirm:
+
+| Dialog | Button that starts the work | Text while it runs |
+| --- | --- | --- |
+| **Update MAC Listing** | **Update MAC List** | `FOG downloads the list and imports it. This can take a minute or two. Keep this page open.` |
+| **Delete MAC Listings** | **Delete MAC List** | `FOG deletes the list.` |
+
+While the work runs, the dialog shows a spinner and both of its buttons are off.
+Esc, **Cancel** and a click beside the dialog do not close it until the server
+answers.
+
+### Success
+
+The dialog closes, the count changes, and a green message shows the result.
+
+| Title | Message |
+| --- | --- |
+| `MAC vendor list updated` | `FOG imported <number> makers.` |
+| `MAC vendor list deleted` | `The MAC vendor list is empty now.` |
+
+### Failure
+
+The dialog stays open and shows the reason in red, next to the normal error
+message. You can try again or cancel. The title of the message is
+`MAC vendor list not updated` or `MAC vendor list not deleted`. The audit log
+shows the action as failed.
+
+| Message | Meaning and what to do |
+| --- | --- |
+| `Another update of the list runs now. Try again when it is done.` | Another update or delete is running. Wait for it to end, then try again. |
+| `The site standards-oui.ieee.org did not answer. The old list stays.` | The download got no complete answer. FOG gives it 90 seconds. Check that the server reaches the site over HTTPS. See [[update-mac-list-shows-nothing\|Update MAC List shows nothing]]. |
+| `The site standards-oui.ieee.org answered with the error <number>. The old list stays.` | The site answered with that HTTP status, not with the list. Try again later. |
+| `The answer of the site had no list in it. The old list stays.` | The site answered, but FOG found no maker in the answer. |
+| `The database could not save the list. The old list stays. The PHP error log has the cause.` | Search the PHP error log for `MAC vendor list:`. |
+| `The database could not delete the list. The PHP error log has the cause.` | Search the PHP error log for `MAC vendor list:`. |
+
+If the server gives no answer that the page can read, the title is
+`No answer from the server` and the message is
+`The server gave no answer. Reload this page to see the count.`
 
 ## Multicast Settings
 
@@ -390,9 +518,19 @@ These items never reach the list:
 
 ### Restore
 
-Select an item and click **Restore**. Then read the restore notes, if they
-show.
+Select one or more items and click **Restore selected**. The items can be of
+different types. Then read the message.
 
+- The message says how many items came back. Then it names each item that did
+  not, with the reason, and it shows the restore notes.
+- An item that FOG refuses does not stop the others. It stays selected, so you
+  can try again.
+- FOG restores the last deleted item first. So a host that you deleted after its
+  image gets the image again, when you select both.
+- FOG tries a refused item again when another item came back. So a submenu comes
+  back with its parent menu, when you select both.
+- **Stop** ends the run. The items that FOG did not restore yet stay in the
+  list.
 - A restore puts the item back with its original id.
 - FOG refuses the restore, and changes nothing, when a live item now has the
   same name, id or path. The message names that item if you can see it.
@@ -406,8 +544,8 @@ show.
   snapin jobs. The restore notes count what was left out.
 - A restored host, image or snapin sends its `.created` webhook with
   `restored: true`.
-- If you deleted a host and then its group, restore the group first, then the
-  host. The copy of the host holds its group membership.
+- If you deleted a host and then its group, select both, or restore the group
+  first. The copy of the host holds its group membership.
 - A restored group gets back each host that still exists and that you can
   see. It comes back in the sites it was in. Its schedules are not restored.
 - A restored registration profile makes its boot menu entry again, after
@@ -416,12 +554,22 @@ show.
 
 ### Delete permanently
 
-Select an item, click **Delete permanently**, then confirm. FOG removes the
-copy. You cannot undo this.
+Select one or more items and click **Delete permanently**. The dialog names each
+item that goes, also an item that a search hides. Then confirm. FOG removes the
+copies one after the other. You cannot undo this.
+
+An item that you may not delete stays, and the message at the end names it.
+**Cancel** during the run stops it. The items that FOG did not delete yet stay in
+the list.
 
 The retention sweep does the same to each copy that is older than
 `FOG_RECYCLEBIN_RETENTION_DAYS`. For an image or a snapin, this is the time
 when FOG removes the files. See the next section.
+
+>[!warning] Scripts of a storage group (FOG 1.9 and later)
+>When a storage group is deleted permanently, by hand or by the retention sweep,
+>FOG also deletes its scripts in `/opt/fog/fos-scripts/<group ID>/`. Copy the
+>scripts that you want to keep before that.
 
 ### Images and snapins with their files
 

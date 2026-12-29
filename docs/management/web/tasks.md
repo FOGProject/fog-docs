@@ -6,6 +6,7 @@ description: index page for tasks
 context_id: tasks
 tags:
     - 1_7-changes
+    - 1_9-changes
     - in-progress
     - management
     - web-management
@@ -50,6 +51,19 @@ tags:
 
   
 In the tasks section of FOG you can perform tasks on single hosts or groups of hosts. This section also allows you to monitor selective tasks, and stop/cancel tasks.
+
+## The Tasks tab of a host and of a group
+
+>[!info] Applies to FOG 1.9 and later
+
+The **Tasks** tab of a host and of a group is one table with the columns **Task**, **Category** and **Description**. The rows come in the order **Basic**, **Power**, **Advanced**. Where this page says to start a task from the **Advanced** tasks of a host, look in the **Advanced** category.
+
+- **Filter:** choose **Basic**, **Power** or **Advanced** in the **Category** list above the table. **All** shows every row again. The list offers only the categories that have a task for you.
+- **Search:** the search also finds words in the part of a description that is not shown.
+- **Start a task:** click its name. This opens the task form. On a host, **Shut Down** and **Restart** have no form: one click sends the action.
+- **Read a description:** a row shows the first sentence, or only the start of a long one. When there is more, click the arrow button after the text to open the whole description below the row. Click it again to close it.
+
+**Wake-Up** is in the **Power** category. On a host, **Shut Down** and **Restart** are there too. The tab shows only the task types that your role can start. The role check does not apply to **Shut Down** and **Restart**, because they are not task types. See [[management/web/roles|Roles]].
 
 ## General Tasks
 
@@ -546,7 +560,7 @@ This feature is off by default. A default install changes nothing. Every host do
 To use it, do these steps:
 
 - Go to **FOG Configuration → FOG Settings**. Open the category **Firmware**. Turn on `FOG_FIRMWARECACHE_NODES`.
-- Make sure the network scope of the host names the node. Use **Site storage nodes** on the scope, or give the node an address inside the scope. See [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
+- Make sure the network scope of the host names the node. Use **Site storage nodes** on the scope, or give the node an **IP Address** (**General** tab) inside the scope. An extra address on the **Addresses** tab does not count for firmware files. See [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
 - On the node, check **Serve images over HTTPS**. See [[1.6/management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]].
 
 The setting applies to the same tasks as the cache on the FOG server: Firmware Update, Deploy with **Update firmware first**, and Secure Boot dbx Update.

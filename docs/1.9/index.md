@@ -19,10 +19,127 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- Tables that hold all their rows in the browser and can have tall rows (for
+  example Integrity, Storage Pools, Installed FOS boot files and VLANs) now
+  scroll in their card and have no "entries per page" menu, unless
+  `FOG_TABLE_SCROLL_MODE` is `paged`.
+- The status scripts of the web UI ask for more. `status/kernelvers.php` with a
+  `url` and `status/logtoview.php` need the `settings.view` permission, which
+  their pages already need. `service/getversion.php` with a `url` needs a
+  signed-in user. All three accept only the address of a storage node that the
+  user can see. Another address is refused with `Host not allowed`. A script of
+  your own that sends another address stops working: ask that machine directly.
+  The version answers for clients and for hosts that image do not change.
+- The master node of a storage group is a column of the Storage Nodes table.
+  **Make master** asks first. Before you confirm, make sure that the new master
+  has all images and snapins of the group. FOG copies them to the other nodes,
+  replaces files that differ, and can delete files that the new master does not
+  have. Captures also go to it. A master node that you move on the Storage Nodes
+  tab into a group that has any node becomes a normal member. Then choose a new
+  master for the group that it leaves, because replication there stops until
+  then. A request for a node that is not in the group is refused with
+  `This storage node is not in this storage group. Nothing was changed.` It
+  shows when another user moved the node while the page was open. Load the page
+  again. See
+  [[1.6/management/web/storage-node#Change the master of a storage group|the master node steps]]
+  and
+  [[1.6/management/web/storage-node#Moving a master node|moving a master node]].
+- The primary storage group of an image or a snapin is a column of the Storage
+  Groups table. Tick a group and click **Make primary**. **Make primary** asks
+  first. The checkbox of the primary group is locked while another group is
+  associated: make another group primary first, or use **Remove selected**.
+  Before you confirm, make sure that the group has the right copy. FOG copies a
+  snapin from the primary group to the other groups and replaces their file. It
+  does the same with the files of an image when no group has a newer copy. A
+  request that names a group that is not associated is refused with
+  `This storage group is not associated. Nothing was changed.` See
+  [[1.6/management/web/images#Choose the primary storage group|the image steps]]
+  and
+  [[management/web/snapins#Choose the primary storage group|the snapin steps]].
+  See also
+  [[kb/troubleshooting/primary-storage-group-cannot-be-removed|removing the primary group]].
+- [[management/web/roles#Who can change a task type through the API|Changing a task type through the API]]
+  needs a role that can start all task types. Other roles get a 403 error.
+- [[management/web/roles#Who can change a task type on the Task Types page|The Task Types page]]
+  of the **tasktypeedit** plugin has the same rule. A role that can start only
+  some task types can read the page, but it cannot save, import or delete there.
+- [[1.6/management/web/config#Work on the ticked files|Local boot files]]: on
+  the **Local files** tab, **Keep**, **Set as default** and **Delete** are now
+  below the table and work on the ticked rows.
+- [[1.6/management/web/config#Recently Deleted|Recently Deleted]] works on
+  several items at once. **Restore selected** is on the left, beside **Delete
+  permanently**. A click on a second row adds it to the selection.
+- [[management/web/dashboard#Side menu|The sections of the side menu open and close]],
+  and FOG remembers this for each user. A click on an area such as Hosts opens
+  it and shows its Overview. Click the arrow to only open or close it.
+- [[management/web/users#API access of a directory user|API access that an administrator turned off stays off]]
+  for a person who signs in through LDAP or OpenID Connect. Before, the next
+  sign-in turned it on again. After the update, a directory user whose API access
+  is off keeps it off, also when **Allow API** is on. Turn it on once on the page
+  of the user.
+- The menu has no Create New entries for hosts, images and the other items whose
+  list has an Add button. Open the list and click Add. Bookmarks to the old
+  pages still work. Plugin entries stay. A new
+  [[management/web/storage-sync#Add a custom item|Storage Sync item]] created
+  from its list now opens its page.
+- [[1.6/management/web/storage-node#Information tab|The Information tab of a storage node]]
+  shows one card for the server and one table of network interfaces. Update the
+  nodes to see the bars for memory and disk.
+- [[1.6/management/web/images#A storage pool that waits for the newest copy|An extra storage pool gets all changed files of an image together]]:
+  a pool of another storage node gets them in one cycle, and only after that
+  node has confirmed every file of the image that it has. Until then the older
+  copy stays whole, and the replicator log says
+  `the copy on <node> is not confirmed: <reason>`. Check that FOGImageVerify
+  runs on the receiving node, and that the sending node and its storage account
+  can read each changed file. Correct the owner or the mode of such a file. A
+  pool with no file of the image yet gets the whole image at once.
+- [[management/web/tasks#The Tasks tab of a host and of a group|The Tasks tab of a host and of a group]]
+  is one table. Choose a category above it, and click the name of a task to start
+  it. The group tab now shows only the task types that your role can start.
+  Wake-Up of a group is under Power.
+- The **Secure Boot** page shows the state of the server and the steps first. The
+  background is in closed sections below. The page now says that a file without
+  a shim needs the certificate of the server in `db`. The MOK list is not
+  enough. See [[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] and
+  [[1.6/kb/reference/secure-boot-trust-stores|the two trust stores]].
+- The backup boot files on **Versions & Updates** are in the column **Backups**
+  of the table. The closed section is gone. See
+  [[1.6/management/web/config#Backup boot files|Backup boot files]].
+- Export and Import are one menu entry, **Import & Export**, and one page. You
+  see a part only when your role lets you use it. Bookmarks to the old pages
+  still work. See [[1.6/kb/reference/csv_import_export|CSV Import / Export]].
+- [[1.6/management/web/storage-node#Image deploys and captures from an extra address|A node serves images from its extra addresses]]:
+  a node with an extra address, also one that you added only for multicast, now
+  serves images over NFS from that address to the clients in the network scope
+  of that address. A scope with no chosen storage nodes and no storage group can
+  now choose such a node for image deploys and captures. It does not do so in
+  every case, for example when **Serve images over HTTPS** is on and FOG has a
+  certificate pin for the node. A NAS has no pin, so you usually do not need
+  to change the box.
+- [[management/web/network#Work on the ticked rows|DHCP scopes, reservations and DNS records]]:
+  **Edit**, **Delete**, **Enable** and **Disable** are below the table and work
+  on the ticked rows. No row has its own buttons any more. The reservations
+  table shows a page of rows at a time.
+- The [[management/web/network#VLANs|VLANs]] and
+  [[management/web/network#DNS Names|DNS Names]] pages use the standard table:
+  to remove a server name, you now tick it and click **Remove selected**, and
+  FOG asks first. **Confirm** for a VLAN change is in a yellow line above the
+  table, not in the row. A `POST` to
+  `?node=network&sub=netdns` answers JSON with status 200, 403 or 422, not the
+  page. A script that posts there must read the new answer.
+- [[management/web/remote-fog-servers#The lists of the source|Source images, groups and snapins]]:
+  the actions are below each table and work on the ticked rows.
+  **Accept source copy** asks first. The snapin list shows all snapins, with no
+  next page button.
+- [[management/web/image-archive#Buttons below the table (FOG 1.9)|Restore, Delete, Protect and the label of a generation]]
+  are below the table and work on the ticked rows.
 - [[management/web/hardware-models#Rule order|Hardware model rules are one ordered list]]:
   FOG tries the rules from the top and stops at the first match. The upgrade
   keeps the order. A machine that got no model because two models matched it
   equally well now gets the first one.
+- [[management/web/firmware-minimums#Set, edit or remove a minimum|The firmware minimums of a hardware model are a table]]:
+  **Add firmware minimum**, **Edit selected** and **Remove selected** are below
+  it. They replace the form and its checkbox **Remove minimum for this GUID**.
 - [[1.6/installation/server/install-fog-server#Install backups|Install backups]]:
   a successful install keeps only the 3 most recent web copies and the 3 most
   recent database dumps, and removes the older ones. Copy a backup to another
@@ -33,6 +150,20 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   with `The storage pool <folder> has <size> free, and its minimum is <size>.`
   A copy to that pool waits and tries again. Deploys and deletes still work. Free
   space on the disk, or lower the minimum of the pool.
+- A storage group that is deleted for good, by hand or by age, also loses its
+  scripts in `/opt/fog/fos-scripts/<group ID>/`. Copy the scripts that you want
+  to keep before that. A group in
+  [[1.6/management/web/config#Recently Deleted|Recently Deleted]] keeps its
+  scripts. When FOG cannot remove the folder, the group is still deleted, and
+  the FOG error log names the folder.
+- [[1.6/management/web/storage-node#Remove a pool|When you remove a storage pool]],
+  the message names the `.chunks/fog-<ID>` folder of older image generations
+  when it is there. FOG does not delete it.
+- [[kb/troubleshooting/image-size-wrong-after-canceled-capture|A capture that does not finish keeps the stored size of the image]]:
+  the size changes only when the capture finishes. Before, a canceled or failed
+  capture could leave the image with no size, or with only a part of it.
+- [[kb/troubleshooting/capture-refused-storage-node-ssh|A capture that FOG refuses because of SSH]]
+  now says whether the storage node does not answer or FOG cannot sign in.
 - [[1.6/management/web/storage-node#The key that can only read|A key that can only read]]:
   the installer adds one line to `~/.ssh/authorized_keys` of the storage user on
   the master and on each node. The key starts one script and nothing else.
@@ -112,6 +243,13 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   role that has `module.view` and `module.edit` can still add and remove the
   hosts of a module. Add `service.view` and `service.edit` to the role if it
   must also change the default.
+- [[management/web/roles#All is not the same as Administrator|A role holds only the permissions that you tick]].
+  Before, a role with every box of an area ticked also got each new permission
+  of that area. After an update, look at the roles that need a new permission
+  and tick it. **Administrator (full access)** still covers everything.
+- The [[management/web/roles#The Permissions tab in FOG 1.9|Permissions tab of a role]]
+  shows the areas in groups, and has buttons that fill the boxes. The **Task
+  Types** tab is a table, and **Allow selected** saves at once.
 - The web interface no longer creates, renames, deletes, imports or exports
   client modules, because FOG works only with its own. The REST API still
   imports and exports them. A refused request can get the message "A client
@@ -139,6 +277,17 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   Before, the capture went on and left an image with a missing or wrong file.
   Check the free space and the permissions of the image folder on the storage
   node, then capture again.
+- A permanent delete of an image or snapin keeps its files when another image or
+  snapin on **any** storage node can use the same path. Two storage nodes can use
+  one folder on a NAS, and FOG cannot see that. While the other entry is in
+  Recently Deleted, the files stay and the delete waits. When your storage nodes
+  have separate disks, some files stay that FOG deleted before. The log of
+  FOGFileDeleter names them. See
+  [[kb/troubleshooting/capture-refused-image-folder-holds-another-image#The file deleter keeps a folder|The file deleter keeps a folder]].
+- An imaging engine change is also refused when an image on another storage node
+  has a path around the image folder, or when such an entry is in Recently Deleted.
+- Mount a NAS at the same depth on each storage node that uses it. With different
+  depths, such as `/nas` and `/nas/images`, FOG cannot see that the folder is the same.
 - A deploy or a multicast is refused when no storage node can send the image,
   because its [[installation/server/native-storage-pools#Deploy from a pool|storage pool]]
   is turned off or the disk of the pool is not mounted. Before, FOG made the
@@ -184,9 +333,25 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   has no master node that is turned on, or when a plugin hides that node from
   the user. The **General** tab shows the reason. Before, FOG showed the folder
   of any node in the group. Turn on a master node for the group.
+- The **API Documentation** page starts with version 2. Choose version 1 or the
+  old addresses in the list at the top. The introduction is in the closed
+  section **About this API**. See
+  [[kb/integrations/api-openapi-reference#Choose the API version|Choose the API version]].
+- On the [[management/web/software#Assigning it|Software tab]] of a host, a group
+  and a bundle, **Create New Software** is in the menu of the **Link software**
+  button.
+- [[1.6/management/web/images#See the results|The Integrity tab of an image]] is
+  a standard table. **Refresh** shows the result of **Verify Image** with no
+  page load.
+- On [[management/web/certificates#The certificate chain|**Certificates**]],
+  select a certificate and click **Download** below the table. The links in the
+  rows are gone.
 
 ## Management
 
+- [[1.6/management/web/images#A storage pool that waits for the newest copy|A storage pool that waits for the newest copy]]:
+  the **Integrity** tab and a banner say when an extra storage pool of another
+  storage node cannot get the newest copy of an image, and why
 - [[1.6/management/web/reports#The Performance Report|The Performance Report]]:
   compare the Performance Test results of computers of one model, and find the
   slow ones
@@ -212,6 +377,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   deployed Windows
 - [[management/web/users#Disabling an account|Disabling an account]]: turn
   a user account off without deleting it
+- [[management/web/users#Change several users at once (1.9)|Change several users at once]]:
+  enable or disable the selected users, or turn their API access on or off
 - [[1.6/management/web/hosts#Quick tasks on the host list|Quick tasks on the host list]]:
   start a deploy, a capture or a multicast on the selected hosts
 - [[1.6/management/web/multicast#Creating a session|Multicast from the image pages]]:
@@ -260,6 +427,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   let **Apply source export** update a host that is already on this server
 - [[management/web/tasks#Firmware on a server with no internet|Firmware on a server with no internet]]:
   copy the firmware cache from another FOG server, and turn on offline mode
+- [[management/web/temporary-firmware-maintenance|Temporary Firmware Maintenance]]:
+  read or update the firmware of a computer that is not registered in FOG
 - [[management/web/hardware-models#Manufacturers and aliases|Manufacturers and aliases]]
   and [[management/web/hardware-models#Bundles|Bundles for a model]]
 - [[management/web/winpe-media#The WinPE submenu (FOG 1.9)|The WinPE submenu]]:

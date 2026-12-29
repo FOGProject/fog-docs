@@ -52,7 +52,8 @@ grant access a role does not already allow.
 
 ## Creating sites
 
-1. Go to **Sites → Create New Site**.
+1. In FOG 1.9 and later, click **Sites** to open the list, then click **Add**.
+   In earlier versions, go to **Sites → Create New Site**.
 2. Give the site a unique name (and optional description) and click
    **Create**.
 

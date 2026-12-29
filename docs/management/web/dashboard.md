@@ -8,6 +8,7 @@ aliases:
 tags:
   - 1_7-changes
   - 1_8-changes
+  - 1_9-changes
   - dashboard
   - management
   - web-management
@@ -65,10 +66,11 @@ FOG shows the most serious notice. The others wait behind the **N more** button,
 | "Host login records are kept forever" | yellow | `FOG_USERTRACKING_RETENTION_DAYS` is 0 and FOG holds login records. **Choose a window** opens that setting. | A user with the `audit.manage` permission |
 | "Stored secret key missing or wrong" | red | `stored.key` is missing, or is from another server, and FOG holds encrypted values. See [[stored-key-missing\|Stored secret key missing or wrong]]. | Every signed-in user |
 | "The HTTPS certificate expires in N days", or "The HTTPS certificate has expired" | yellow, or red when expired | See [[#Certificate expiry warning]]. | Every signed-in user |
+| "1 image has no newest copy in a storage pool", or "N images have no newest copy in a storage pool" | yellow | FOG 1.9 and later: an image has waited 4 hours or more for an extra storage pool of another storage node. **Open the image** goes to the image that has waited longest. See [[1.6/management/web/images#A storage pool that waits for the newest copy\|A storage pool that waits for the newest copy]]. | A user with the `image.view` permission, for the images, storage groups and storage nodes that the user may see |
 
 A plugin can also add notices of its own.
 
-FOG checks the notices when the browser loads a page, and each time you open the dashboard. On other pages, FOG can use a result that is up to 5 minutes old. So a problem that you solved can still show there for that long. A link to another page does not refresh the notices. Open the dashboard to check again. The certificate is the exception: see [[#Certificate expiry warning]].
+FOG checks the notices when the browser loads a page, and each time you open the dashboard. On other pages, FOG can use a result that is up to 5 minutes old. So a problem that you solved can still show there for that long. A link to another page does not refresh the notices. Open the dashboard to check again. The certificate is the exception: see [[#Certificate expiry warning]]. The 5 minutes do not apply to the notice about an image with no newest copy.
 
 ### Hide a notice
 
@@ -83,6 +85,7 @@ The notice goes away after FOG saves your choice. If FOG cannot save it, the not
 -   For FOG's own notices, when you solved the problem and it came back. FOG must see that it was solved while you use the web UI, so open the dashboard after you fix a problem.
 -   For the plugin update notice, when the list of plugins that wait for an update, or their versions, changes.
 -   For the certificate notice, when a certificate that was near its end expires, or when the server serves a certificate with a different end date that is also expired or near its end.
+-   For the notice about an image with no newest copy, when the images and storage nodes that have waited 4 hours or more change.
 -   For a notice that a plugin added, when the plugin says that the notice changed.
 
 You can also show a hidden notice again yourself. See [[management/web/users#Saved for you|Saved for you]].
@@ -162,6 +165,8 @@ A certificate from Let's Encrypt or your own CA is not renewed by FOG. Renew it 
     storage server.
 -   Select a storage node in the top right corner of the card to
     monitor its disk usage.
+-   Click the chart to open the server information of that node. It shows the
+    same as the node's [[1.6/management/web/storage-node#Information tab|Information tab]].
 -   If you get an error in this box, please see \[\[Dashboard Error:
     Permission denied\...\]\] #page doesn't exist in rst yet
 
@@ -211,6 +216,30 @@ type, the status and the progress.
 
 From FOG 1.7.0, the **Agent Versions** card is on **Hosts** → **Overview**, not on the dashboard. See [[1.6/management/web/hosts#Hosts Overview|Hosts Overview]].
 
+## Side menu
+
+>[!info] Applies to FOG 1.9 and later
+
+The menu on the left has sections, such as **Inventory** and **Imaging**. A
+section holds areas and pages, and an area such as **Hosts** holds pages of its
+own. Each level starts further to the right than the one above it.
+
+- **A section:** click its heading to open or close it. FOG remembers the closed
+  sections for each user.
+- **An area:** click its name to open it and show its first page, usually the
+  Overview. Click the arrow beside the name to only open or close it.
+- **An area with no page of its own,** such as **Logging** or **Reports:** the
+  whole row is one button that opens and closes it.
+
+The section that holds the current page is open after the page loads, also when
+you closed it. A section that you closed closes again when you leave its pages.
+
+To open a page in a new tab or window, hold Ctrl, Cmd or Shift when you click
+it.
+
+To open all sections again, reset **Closed sections** in
+[[management/web/users#Saved for you|Saved for you]].
+
 ## Menu Bar
 
 On FOG 1.6 and later, the menu on the left side of every page replaces this menu bar. The links in the table below are the same.
@@ -234,7 +263,7 @@ On FOG 1.6 and later, the menu on the left side of every page replaces this menu
 >From FOG 1.9, **Client Settings** and **Modules** are one entry,
 >[[management/web/service#Agent/Client Settings|Agent/Client Settings]].
 >
->A heading shows only when you may open at least one entry under it. No heading collapses. Users, User Groups and Roles were under a **User Administration** entry before 1.8.
+>A heading shows only when you may open at least one entry under it. Before FOG 1.9, no heading collapses. Users, User Groups and Roles were under a **User Administration** entry before 1.8.
 
 ![[MenuBar.png]]
 

@@ -96,7 +96,9 @@ should. A shim that loaded any binary calling itself iPXE would be worthless.
 What FOG *does* do is sign them itself. Every `.efi` in FOG's TFTP tree is
 signed with this server's own Secure Boot key, and shim will load one once that
 key has been enrolled as a MOK on the machine — which is the physical visit
-this guide is about. So the choice is not "signed shim or custom binary"; it is
+this guide is about. With no shim in front of the file, a MOK is not enough:
+the firmware needs this server's certificate in `db` (see
+[[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]]). So the choice is not "signed shim or custom binary"; it is
 whether you need a custom binary badly enough to enrol a key before the machine
 can netboot. Most sites do not, which is why the section below matters.
 
@@ -133,8 +135,9 @@ the machine, choose to trust. That is what
 >own certificate to `db` directly — see
 >[[secure-boot-setup-mode-enrollment|Setup Mode enrollment]]. That removes
 >shim from the picture — sign whatever you like and the firmware loads it.
->It is the only route if you need HTTPS netboot with FOG's own or your
->internal CA under Secure Boot at the same time; see
+>For HTTPS netboot with FOG's own or your internal CA under Secure Boot, a MOK
+>also works when the server has the `secureboot-local/` chain. Without that
+>chain, the certificate must be in `db`; see
 >[[1.6/kb/reference/pki-zones#https-and-netboot|HTTPS and netboot]].
 
 ---
@@ -145,11 +148,11 @@ Less than most people expect.
 
 | Component | Signed? | Why |
 | --- | --- | --- |
-| iPXE (`snponly.efi` / `ipxe.efi`) | **No — use upstream's signed build** | Signed by the iPXE project via its shim; FOG's own builds are custom and unsigned |
+| iPXE (`snponly.efi` / `ipxe.efi`) | **No — use upstream's signed build** | Signed by the iPXE project via its shim; FOG's own builds are custom and signed only by this server |
 | shim (`snponly-shimx64.efi` / `ipxe-shimx64.efi`) | **No — Microsoft already signed it** | Published by the iPXE project |
 | FOS kernel (`bzImage`, `bzImage32`) | **Yes — this is your job** | The firmware refuses to load an unsigned kernel |
 | FOS init (`init.xz`, `init_32.xz`) | **No** | See below |
-| Custom-built iPXE with your CA embedded (`TRUST=`) | **Optional — only if you bypass shim entirely** | Lets you sign your own rebuilt iPXE (e.g. for HTTPS netboot with an internal CA) with your own key; requires enrolling that CA straight into `db` via [[secure-boot-setup-mode-enrollment\|Setup Mode enrollment]], since shim only trusts iPXE's own certificate |
+| Custom-built iPXE with your CA embedded (`TRUST=`) | **Optional — only if you bypass shim entirely** | Lets you sign your own rebuilt iPXE (e.g. for HTTPS netboot with an internal CA) with your own key. With no shim in front, the certificate must be in `db` ([[1.6/kb/reference/secure-boot-trust-stores\|the two trust stores]]). Behind the shim in `secureboot-local/`, a MOK is enough |
 | Your images, snapins, scripts | **No** | They are never executed by firmware |
 
 ### The initrd is not verified — by anyone
@@ -189,7 +192,8 @@ The consequence is easy to get wrong: **MOK cannot help the first binary in the
 chain.** When the firmware PXE-boots a file directly, it checks that file
 against `db` only, because nothing has loaded shim yet to consult MOK. That is
 why the shim — not iPXE — has to be your DHCP boot file. Point DHCP straight at
-an iPXE binary and no amount of signing or enrolling will save you.
+an iPXE binary and no MOK will save you: only this server's certificate in `db`
+lets the firmware load FOG's own build.
 
 The iPXE shim decides what to load next **from its own filename**, by stripping
 `-shim` out of it. Named `snponly-shimx64.efi`, it loads `snponly.efi` from the
@@ -207,10 +211,10 @@ is covered in
 flowchart TD
     S{Can the firmware be<br/>put into Setup Mode?<br/><em>clear the PK — often scriptable<br/>via Dell cctk / Redfish</em>}
     S -- Yes --> C["<b>Setup Mode</b><br/>Schedule the task; FOS writes db/KEK/PK<br/><b>nobody at the console</b><br/>FOG 1.6"]
-    S -- No --> H{Standing at<br/>the machine?}
+    S -- No --> H{Does 'Enroll key<br/>from disk' work on<br/>this firmware?}
     H -- Yes --> B["<b>MOK, Route B</b><br/>FOG boot menu — no USB stick, no live image<br/>Keypresses at MokManager"]
-    H -- No --> A["<b>MOK, Route A</b><br/>Ubuntu/Debian live USB<br/>The reliable fallback when<br/>'Enroll key from disk' hangs"]
-    C --> D["Turn Secure Boot back <b>on</b><br/>in firmware — always manual"]
+    H -- No, it hangs --> A["<b>MOK, Route A</b><br/>Ubuntu/Debian live USB<br/>The reliable fallback"]
+    C --> D["Secure Boot <b>on</b><br/>if it is not on at the next start,<br/>turn it on in firmware"]
     B --> D
     A --> D
 ```
@@ -301,9 +305,9 @@ sbverify --list /tftpboot/secureboot/snponly.efi
 ```
 
 The signer should be **iPXE Secure Boot Intermediate G1A**. FOG's own builds
-in the TFTP root — `/tftpboot/ipxe.efi`, `/tftpboot/snponly.efi` — are either
-unsigned or signed by **FOG Project Secure Boot Signing**, this server's own
-key. Either of those means you are looking at the wrong file.
+in the TFTP root — `/tftpboot/ipxe.efi`, `/tftpboot/snponly.efi` — are signed
+by **FOG Project Secure Boot Signing**, this server's own key. If you see that
+signer, or none, you are looking at the wrong file.
 
 On arm64 the equivalents are `arm64-efi/snponly-shimaa64.efi` and
 `arm64-efi/snponly.efi`.

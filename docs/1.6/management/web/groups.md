@@ -277,6 +277,10 @@ there is no second step, and no button to press afterwards.
   current member. Tasking acts on the membership at the moment you start the
   task, which is what you want from a task. A deploy or a multicast asks which
   image to send; see [[#Deploying an image to a group]].
+
+  >[!info] Applies to FOG 1.9 and later
+  >The **Tasks** tab is one table with a **Category** filter. Click the name of a task to start it. **Wake-Up** is in the **Power** category. The tab shows only the task types that your role can start. See [[management/web/tasks#The Tasks tab of a host and of a group|The Tasks tab]].
+
 - **Associations → Host Associations** — who is in the group. Add and remove
   members here, or from the Hosts list as above.
 - **Associations → Printer Associations** — the group's printers, plus which

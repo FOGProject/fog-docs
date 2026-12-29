@@ -96,7 +96,8 @@ on the same build.
 
 ### 2. Create the snapin
 
-1. **Snapin Management → Create New Snapin.**
+1. In FOG 1.9 and later, open the snapin list and click **Add**. In earlier
+   versions, go to **Snapin Management → Create New Snapin**.
 2. Give it a name and description.
 3. Leave **Snapin Type** as **Normal**.
 4. Browse to your `.config` file.
@@ -159,7 +160,8 @@ zip, not a folder containing them.
 
 ### 2. Create the snapin
 
-1. **Snapin Management → Create New Snapin.**
+1. In FOG 1.9 and later, open the snapin list and click **Add**. In earlier
+   versions, go to **Snapin Management → Create New Snapin**.
 2. Set **Snapin Type** to **Snapin Pack**.
 3. Browse to your zip.
 4. In **Template**, choose **Chocolatey (offline source)**.

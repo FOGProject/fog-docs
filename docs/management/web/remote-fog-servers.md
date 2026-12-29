@@ -141,11 +141,52 @@ key in `remote.key`. The page never shows the token again.
 If `remote.key` is missing, FOG refuses to save the token. Run the FOG installer
 again. It creates the key.
 
+## Buttons on the server card
+
+The buttons at the bottom of a server card are in groups. To open the menu of a
+button, click the arrow beside it.
+
+| Side | Button | Actions in its menu |
+|---|---|---|
+| Left | **Delete server** | No menu |
+| Left | **Edit** | **Test** |
+| Right | **Pull firmware cache** (FOG 1.9 and later) | **Apply host Snapin assignments** (FOG 1.9 and later) |
+| Right | **Show source images** | **Show source groups**, **Show source snapins** (FOG 1.9 and later) |
+
+You see only the actions that you can use on that server. When you cannot use
+the button before an action, the action is a plain button. For example, a user
+who cannot use **Edit** sees **Test** as a plain button.
+
+## The lists of the source
+
+**Show source images**, **Show source groups** and **Show source snapins** each
+open a table in the server card. While a list is open, its button reads
+**Hide source images**, **Hide source groups** or **Hide source snapins**. Click
+it to close the list.
+
+Each table has search, sort and **Refresh**, and it saves its layout. The
+buttons are below the table, and they work on the ticked rows. No row has
+buttons of its own. See [[list-actions|Actions on List Rows]].
+
+A button that is off says why. You see only the buttons that your permissions
+allow.
+
+When a button posts several rows, FOG sends them one at a time. A refused row
+shows its reason and keeps its tick, and the other rows still go. A server that
+does not answer stops the rows that are not sent yet, and FOG shows
+`The server gave no answer.` The same message shows for an error reply with no
+reason in it. When the run ends, the list loads again.
+
+**Unlink selected**, **Accept source copy** and **Pull group** open a dialog
+that names the rows. **Cancel** in the dialog stops the rows that are not sent
+yet.
+
 ## Check the setup
 
-Click **Test** on a server card. FOG checks what a pull from that server needs.
-Use it when you add a server, and when a pull does not start. You do not have to
-remember the steps.
+On a server card, open the menu of **Edit**, on the left, and click **Test**. See
+[[#Buttons on the server card]]. When you cannot use **Edit**, **Test** is a
+plain button. FOG checks what a pull from that server needs. Use it when you add
+a server, and when a pull does not start. You do not have to remember the steps.
 
 Test only reads on the source. Here it changes only the contact status on the
 card: when the source accepts the token, FOG updates **Last contact** and clears
@@ -166,7 +207,7 @@ green tick, a yellow warning or a red cross. The checks are in two groups.
 
 A failed check has a link to the page where you fix it. A link to the source
 opens the source's own page in a new tab. Sign in there as the source
-administrator. After the fix, click **Test** again.
+administrator. After the fix, click **Test** again, in the menu of **Edit**.
 
 `remoteserver.view` is enough to run Test.
 
@@ -277,15 +318,16 @@ before it serves over HTTPS.
 
 ## Pull an image
 
-The server card lists the images that the source offers. Each row shows the
-generation, the size and **Ready to pull**.
+Click **Show source images** to list the images that the source offers. The
+table shows the generation, the **Size**, **Ready to pull**, **Local copy** and
+**Auto** of each image.
 
-1. Click **Pull** on an image.
+1. Tick one image and click **Pull** below the table.
 2. Check the **Local image path**. FOG proposes the source name made safe. It adds
    a suffix when the name is in use.
 3. Tick **Pull again when the source has a new generation** to keep the image
    current. This is the **Auto** setting.
-4. Click **Pull**.
+4. Click **Pull** in the dialog.
 
 FOG creates a local image. The image is disabled and has **Allow remote pull** off.
 In FOG 1.9 and later, at the pick, a Partclone or WIM image takes
@@ -306,6 +348,19 @@ FOG refuses a pick when:
   that the source uses.
 
 A pick needs `image.create` as well as `remoteserver.edit`.
+
+### The buttons below the image list
+
+| Button | On when you tick | When it is off |
+|---|---|---|
+| **Unlink selected** | One or more linked images | `Select one or more linked images` |
+| **Accept source copy** | One or more images, all with **Local copy changed** | `Select one or more images whose local copy changed` |
+| **Pull now** | One or more linked images | `Select one or more linked images` |
+| **Turn on Auto** and **Turn off Auto** | One or more linked images | `Select one or more linked images` |
+| **Pull** | One image that is ready to pull and not linked | `Select one image`, `This image is linked already.` or `The source is not ready to send this image.` |
+
+The **Auto** column shows **Yes** or **No** for a linked image. To change it,
+tick the images and click **Turn on Auto** or **Turn off Auto**.
 
 ## WIM images
 
@@ -345,7 +400,7 @@ creates nothing. A refused later pull leaves the local copy as it is.
 |---|---|
 | `The source sent WIM settings that this server cannot use.` | Check **WIM Compression** and the WIM file of the image on the source. Import the file there again, or capture the image again. |
 | `The source sent an imaging engine that this server does not know.` | Update this server. |
-| `The source image uses another imaging engine than the local image. Pick the image again.` | Click **Unlink**. Then pick the image again with a new image name and path, or delete the old local image first. |
+| `The source image uses another imaging engine than the local image. Pick the image again.` | Tick the image and click **Unlink selected**. Then pick the image again with a new image name and path, or delete the old local image first. |
 
 FOG also reads the pulled `image.wim` before it moves a file into place.
 
@@ -423,7 +478,7 @@ and the space free. FOG changes nothing in that case.
 | Failed | A file did not match, the manifest was not safe, or there was not enough space. In FOG 1.9 and later, also when FOG [[#When FOG refuses a WIM image\|refuses a WIM image]]. |
 
 An automatic pull that failed does not run again until the source lists another
-generation. **Pull now** runs it at once. A paused pull is not a failure. It runs
+generation. To run it at once, tick the image and click **Pull now**. A paused pull is not a failure. It runs
 again at every pass.
 
 In FOG 1.9 and later, **Storage Sync → Overview** lists every linked image in
@@ -441,8 +496,14 @@ In FOG 1.8.1 and earlier, a pull that waited or was cut did not make this
 check when it resumed. It could replace a new local capture. Update the server
 to get the fix.
 
-- Click **Unlink** to keep the image as a local image.
+Tick the image in the list of source images, then:
+
+- Click **Unlink selected** to keep the image as a local image.
 - Click **Accept source copy** to replace the local copy with the source copy.
+
+>[!warning] Accept source copy removes your local changes
+>The dialog asks:
+>`Accept the source copy of each image below? The next pass replaces the local copy, and the changes in it are lost.`
 
 Files that somebody copied into the image folder by hand, before the first pull,
 also give this state. FOG changes nothing and shows
@@ -453,7 +514,7 @@ pull. Update the server to get the fix.
 In FOG 1.9 and later, an imported WIM file is local work too. You get this state
 when you capture or import into the local image, before or after its first pull.
 
-- **Unlink** keeps your capture or your imported file. The image gets no more
+- **Unlink selected** keeps your capture or your imported file. The image gets no more
   pulls from the source.
 - **Accept source copy** replaces your file at the next pass. Your capture or
   import is lost. If FOG shows
@@ -462,9 +523,14 @@ when you capture or import into the local image, before or after its first pull.
 
 ### Unlink
 
-**Unlink** works in every state. The image stays on this server as a local image.
-In the **Moving files** state, the image stays disabled, and its folder holds
-files of two generations.
+**Unlink selected** works on a linked image in every state. The image stays on
+this server as a local image. In the **Moving files** state, the image stays
+disabled, and its folder holds files of two generations.
+
+1. Tick one or more linked images.
+2. Click **Unlink selected**.
+3. Check the images that the dialog names, and confirm. The dialog marks an
+   image in the **Moving files** state.
 
 ## Pick a Snapin from a Remote FOG server
 
@@ -481,8 +547,9 @@ Confirm the peer's certificate pin and save its token before opening the
 Snapin catalog. Use an existing pairing token that can pass the Remote FOG
 Servers setup checks and has the Snapin pull permission on the source.
 
-1. Open the paired server under **Remote FOG Servers** and show its Snapins.
-2. Select **Pick snapin** for the entry you want.
+1. On the card of the paired server under **Remote FOG Servers**, open the menu
+   of **Show source images**, on the right, and click **Show source snapins**.
+2. Tick one snapin and click **Pick snapin** below the table.
 3. Enter a unique local name, a plain file name, and a storage group.
    Choose the Snapin type and provide the local run-with program.
 4. Enter any local arguments. When the source uses arguments, the dialog
@@ -499,6 +566,20 @@ and storage group access before retrying.
 The local Snapin starts disabled and remote sharing is off. Review the
 local execution settings before enabling or assigning it. The pick creates
 no assignments or execution tasks.
+
+The list shows all the snapins of the source in one table, so it has no next
+page button. FOG stops after 1,000 requests to the source and shows
+`The source sent too many snapins to list.`
+
+**Pick snapin** works on one snapin. When it is off, it says why:
+
+| Message | Meaning |
+|---|---|
+| `Select one snapin` | Tick exactly one row. |
+| `This snapin is already here. Delete the local snapin to pick it again.` | The pick is complete. |
+| `The last pick of this snapin is not finished.` | Wait for the pick to end. |
+| `The source cannot send this snapin.` | The source reports that it cannot transfer this snapin. |
+| `There is no storage group to pick this snapin into.` | You have no storage group to choose for the pick. |
 
 An unchanged entry shows its existing pick. A duplicate destination name
 or file stops the new pick. **Changed on the remote server. Delete the
@@ -518,8 +599,8 @@ Snapin first.
 
 Available in FOG 1.7.2 and later.
 
-**Pull group** copies one host group of the source, and the hosts in it, to
-this server. It copies the records only. It copies no image files: pick the
+**Pull group** copies the ticked host groups of the source, and the hosts in
+them, to this server. It copies the records only. It copies no image files: pick the
 images the hosts use as shown above.
 
 The source token also needs `group.view` and `host.view`.
@@ -529,9 +610,13 @@ user. Put the token's user in a site that holds the groups to pull. A user in no
 site sees no groups, and **Show source groups** comes back empty with no error.
 **Test** warns about this in releases after FOG 1.8.1.30.
 
-1. On the server card, click **Show source groups**.
-2. On the row of the group, click **Pull group**.
-3. Click **OK** to confirm.
+1. On the server card, open the menu of **Show source images**, on the right,
+   and click **Show source groups**.
+2. Tick one or more groups and click **Pull group** below the table.
+3. The dialog names the groups. If this server has sites, choose the site. The
+   one choice applies to all the ticked groups.
+4. Confirm in the dialog. It asks:
+   `Pull each group below and its hosts? A group or host whose name exists here is skipped.`
 
 FOG reads the source's group export and host export, narrowed to the group,
 and runs this server's own import. The group is imported first, so each host
@@ -542,17 +627,18 @@ joins it.
 - A host keeps an association, such as its image or a snapin, only when an
   item with the same name exists on this server. The import skips any other
   name, and the result message lists it.
-- When this server has sites, a **Put the group and its hosts in site** list
-  shows above the source groups. Choose a site to put the group and every
-  host in it. A user who is limited to sites sees only their own sites.
-- Leave the list blank to use the source's site names. A host or a group goes
+- When this server has sites, the dialog has a list of sites. Choose a site to
+  put each ticked group and every host in it. A user who is limited to sites
+  sees only their own sites.
+- Keep **The site of the same name as on the source** to use the source's site
+  names. A host or a group goes
   to the site of the same name on this server. When this server has no site of
   that name, a user who is limited to sites gets their own site. A user with
   more than one site must choose a site in the list, or the pull is refused and
   imports nothing. This is the rule of the import, see
   [[csv_import_export|CSV Import / Export]].
 - A pull is one-shot. A later change on the source does not reach this server.
-  Click **Pull group** again to add hosts that are new on the source.
+  Pull the group again to add hosts that are new on the source.
 - If the source cuts its host export short at the row cap, FOG imports nothing
   and shows a message.
 
@@ -681,7 +767,7 @@ After the command:
 >Both servers need FOG 1.9 or later.
 
 **Apply source export** makes the hosts and groups of the source on this server,
-and updates them each time you click it. **Pull group** copies one group once.
+and updates them each time you click it. **Pull group** copies the ticked groups once.
 Apply knows which records it made, so it can update them later. It can also
 update a host that you [[#Bind an existing host|bind]].
 
@@ -802,7 +888,10 @@ the next deployment or Snapin task of the host.
 
 #### Apply the Snapins of one host
 
-1. On the server card of the source, click **Apply host Snapin assignments**.
+1. On the server card of the source, open the menu of **Pull firmware cache**
+   and click **Apply host Snapin assignments**. When the card has no
+   **Pull firmware cache** button, **Apply host Snapin assignments** is a plain
+   button.
 2. Choose the host under **Choose a bound host**.
 3. Click **Preview assignments**. The list shows each **Add** and **Remove**.
 4. Select each line that has a box. FOG asks for a confirmation in two cases:
@@ -832,7 +921,8 @@ the card counts them under **Snapin assignments to review**:
 - Somebody removed the Snapin from the host here after Apply assigned it.
 - The Snapin is not picked, or its file changed on the source.
 
-To handle them, click **Apply host Snapin assignments** and use the preview.
+To handle them, click **Apply host Snapin assignments** on the server card, as
+in [[#Apply the Snapins of one host]], and use the preview.
 
 ### Hardware reports between servers
 
@@ -1322,7 +1412,7 @@ FOG pulls one image at a time. While a large file arrives at a low limit, the
 other image pulls on this server wait.
 
 - FOG refuses a change of address or storage group while images are linked to
-  the server. Unlink the images first.
+  the server. Unlink the images first, with **Unlink selected**.
 - A new address drops the confirmed pin and the saved token. Confirm the new pin
   and save the token again.
 
@@ -1340,10 +1430,10 @@ server as local images.
   **Allowed Networks** and the address of this server is not on the list. Check
   the list when this server gets a new address. See
   [[roles#Limiting where a role can sign in from|Allowed Networks]].
-- After you fix the cause, click **Test** to clear the old error on the card. If
-  you do not, the next pass of FOGSyncReplicator that succeeds clears it. The
-  time between passes is `SYNCREPSLEEPTIME`, 600 seconds by default. In FOG
-  1.8.1.30 and earlier, only the pass clears the error.
+- After you fix the cause, click **Test**, in the menu of **Edit**, to clear the
+  old error on the card. If you do not, the next pass of FOGSyncReplicator that
+  succeeds clears it. The time between passes is `SYNCREPSLEEPTIME`, 600 seconds
+  by default. In FOG 1.8.1.30 and earlier, only the pass clears the error.
 
 ## An image that is pulled
 

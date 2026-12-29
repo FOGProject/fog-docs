@@ -172,6 +172,10 @@ deploy or multicast task.
 
 You cannot delete a storage node or remove a pool while a capture writes to it. Wait for the capture to end, or cancel the task.
 
+Older generations of images can stay on the disk of a pool that you remove. See [[1.6/management/web/storage-node#Remove a pool|Remove a pool]].
+
+If FOG refuses a capture because of SSH, see [[kb/troubleshooting/capture-refused-storage-node-ssh|Capture Refused — The Storage Node Does Not Answer or Refuses the Sign-in over SSH]].
+
 ### Older generations on a pool
 
 An image on an additional pool can keep older generations. See [[management/web/image-archive|Image Archive]]. The generations stay in the pool of the image, never in the main image folder.

@@ -20,6 +20,7 @@ context_id: network-menu
 tags:
     - 1_6-changes
     - 1_7-changes
+    - 1_9-changes
     - management
     - web-management
     - web-ui
@@ -253,14 +254,46 @@ Two controls help you register the machines that the external server serves:
 The upload needs the `network.leaseimport` permission. An account with only
 this permission can upload leases and can do nothing else in the API.
 
+## Work on the ticked rows
+
+The **Reservations**, **DHCP Scopes** and **DNS Records** tables work the same
+way. Tick one or more rows, then use the buttons below the table. No row has
+buttons of its own.
+
+| Button | Rows | What it does |
+|---|---|---|
+| **Delete selected** | One or more | Lists the ticked rows and asks you to confirm. |
+| **Edit selected** | Exactly one | Opens the form for that row. |
+| **Enable selected** | One or more | Enables the ticked rows that are disabled. |
+| **Disable selected** | One or more | Disables the ticked rows that are enabled. It is in the menu of **Enable selected**. |
+
+FOG handles the rows one at a time, and a row that it refuses does not stop the
+next one:
+
+- A refused row stays in the delete dialog with its reason. Deleting again asks
+  only for the rows that are left.
+- Closing the delete dialog stops the rows that are not sent yet. It does not
+  bring back a row that is already deleted.
+- A request that gets no answer also stops the rows that are not sent yet.
+- A row that FOG refuses to enable or disable keeps its tick, so you can try
+  again.
+
+The **Reservations** table shows a page of rows at a time. The **DNS Records**
+table scrolls in its card with all its rows, unless `FOG_TABLE_SCROLL_MODE` is
+`paged`. You can search and sort each table.
+Addresses and numbers sort by value, so `10.0.0.9` comes before `10.0.0.10`.
+After a change, only the table loads again. Your search text and your place in
+the list stay.
+
 ## Reservations
 
 >[!info] Applies to FOG 1.7.0 and later
 
 **Network → Reservations** lists the reservations. A **reservation** gives one
-client the same address every time. The page has the reservations table, and
-**Add**, **Edit**, **Delete** and **Enable**/**Disable** for each reservation. To add, edit, enable, disable or
-delete one, you need the `settings.edit` permission.
+client the same address every time. The page has the reservations table. To add,
+edit, enable, disable or delete a reservation, you need the `settings.edit`
+permission. **Add reservation** adds one. The buttons for the others are below
+the table. See [[#Work on the ticked rows]].
 
 - **Reserve**, on a lease row of the **DHCP Leases** page, opens the form filled
   from that lease: the MAC address for IPv4, the DUID for IPv6, the address, and
@@ -386,8 +419,13 @@ networks than the network of the FOG interface. A **scope** is one more subnet w
 address range. The page opens with the `settings.view` permission. To add,
 edit, enable, disable or delete a scope, you need `settings.edit`.
 
-The first row is the **Primary** network: the subnet of the FOG interface, from
-**Network → Settings**. You change it on that page, not here.
+When the page opens, the first row is the **Primary** network: the subnet of
+the FOG interface, from **Network → Settings**. You change it on that page, not
+here.
+
+To edit, delete, enable or disable scopes, tick their rows and use the buttons
+below the table. You cannot tick a **Primary** row, and Select All skips it.
+See [[#Work on the ticked rows]].
 
 A scope is one of two kinds:
 
@@ -473,6 +511,20 @@ The **site storage nodes** of a scope are one of these:
   scope's network. For example, the scope `172.16.2.0/24` gets the nodes at
   `172.16.2.5` and `172.16.2.6` with no setup. A node entered by host name
   matches when its name resolves to an address inside the network.
+
+>[!info] Applies to FOG 1.9 and later
+>With neither chosen, the extra addresses of a node count too, for image deploys
+>and captures. These are the addresses on the node's **Addresses** tab. The
+>**Site storage nodes** cell of the scope list shows **(images only)** after the
+>name of a node that only an extra address puts in the network. FOG sends image
+>deploys and captures to that node there, but no snapins and no boot files.
+>
+>The list does not name a node that only an extra address puts in the network
+>when **Serve images over HTTPS** is on for the node, and FOG has a certificate
+>pin for it or it is the FOG server itself. A NAS has no pin, so the list names
+>it with the box on. For all the cases where a scope does not choose a node by
+>an extra address, see
+>[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
 
 Choose the nodes when they are on another network than the clients, for
 example a server VLAN.
@@ -1144,9 +1196,11 @@ Read the warnings in the dialog before you click **Apply**:
 
 ### Confirm the change
 
-The FOGNetworkServices service makes the change and then waits for you. The
-row shows **Waiting for confirmation** and a countdown. Click **Confirm** before
-the countdown ends.
+The FOGNetworkServices service makes the change and then waits for you. A
+yellow line shows above the table. It names the interface, for example **The new
+VLAN enp0s8.30 waits for confirmation.** or **The removal of enp0s8.30 waits for
+confirmation.** It also shows the time left, as **Seconds left to confirm: 90**.
+Click **Confirm** in that line before the time ends.
 
 If you do not confirm, the server undoes the change by itself. This protects
 you when a change cuts you off: you cannot confirm, so the change rolls back.
@@ -1156,8 +1210,10 @@ change.
 
 ### Remove a VLAN
 
-You can remove only a confirmed VLAN that FOG made. Click **Remove**, then type
-the interface name, for example `enp0s8.30`, to enable the button. A removal
+You can remove only a confirmed VLAN that FOG made. Tick the row of that VLAN,
+then click **Remove selected** below the table. The button works only when
+exactly one row is ticked and that VLAN is confirmed. In the dialog, type the
+interface name, for example `enp0s8.30`, to enable the button there. A removal
 waits for **Confirm** in the same way as an add.
 
 FOG refuses a removal in these cases:
@@ -1239,8 +1295,12 @@ record, an `AAAA` record, or both).
 To add a name:
 
 - Open **Network → DNS Names**.
-- In **Add a Server Name**, type the name, for example `fog.example.com`.
+- In **Names Added Here**, click **Add server name**.
+- In the dialog, type the name in **Server name**, for example
+  `fog.example.com`.
 - Click **Add**.
+
+If the page refuses the name, the dialog stays open and shows why.
 
 The page stores the request, and the FOGNetworkServices service applies it
 within about a minute. The **Recent name requests** table shows the result.
@@ -1259,23 +1319,31 @@ The page refuses a name in these cases:
 - FOG does not issue this server's web certificate, for example an ACME
   certificate. Add the name to that certificate instead.
 
-**Names Added Here** lists the names added on this page. Click **Remove**
-beside a name to remove it. FOG removes only a name that was added on this
-page. The server name, the names
+To remove a name:
+
+- In **Names Added Here**, tick the row of the name. You can remove one name at
+  a time.
+- Click **Remove selected**.
+- The dialog shows the name and says **FOG issues the web certificate again
+  without this name.** Click **Remove**.
+
+FOG removes only a name that was added on this page. The server name, the names
 `fogserver` and `fog-server`, and the names given to the installer cannot be
 removed here.
 
 #### Where each name lives
 
+The table **Names Added Here** lists the names added on this page.
+
 | Name | Saved in | How to remove it |
 |---|---|---|
-| Added on this page | `/opt/fog/.fognetwork` (`NET_extra_server_names`) | The **Remove** button on this page |
+| Added on this page | `/opt/fog/.fognetwork` (`NET_extra_server_names`) | **Remove selected** in **Names Added Here** |
 | Given to the installer (`--extra-server-name`) | `/opt/fog/.fogsettings` (`PKI_san_dns_names`) | Run the installer with a new `--extra-server-name` list |
 
 Each install or update uses both lists. So a later update keeps a name that
 was added on this page. Running the installer with a different
 `--extra-server-name` list does **not** remove a name added on this page. Use
-the **Remove** button for that name.
+**Remove selected** for that name.
 
 If the change fails, FOG puts the previous certificate and web server
 configuration back. The request then shows **Failed** with the reason.
@@ -1329,9 +1397,11 @@ This page does not set those servers. See [[#Network Settings|Network Settings]]
 - Click **Add DNS record**.
 - Choose the **Type**, fill in the fields, and click the save button.
 
-Use **Edit** to change a record. Use **Disable** to keep a record in the table
-but stop FOG from serving it, and **Enable** to serve it again. Use **Delete**
-to remove it after you confirm.
+To change records, tick their rows and use the buttons below the table. Use
+**Edit selected** to change one record. Use **Disable selected** to keep records
+in the table but stop FOG from serving them, and **Enable selected** to serve
+them again. Use **Delete selected** to remove them after you confirm. See
+[[#Work on the ticked rows]].
 
 The page stores the record. The FOGNetworkServices service checks it again,
 writes the DNS configuration, and applies it within about a minute. The

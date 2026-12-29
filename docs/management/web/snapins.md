@@ -70,7 +70,8 @@ If that limit is lower than your file, or an upload is refused, see
 [Video Tutorial](http://freeghost.sourceforge.net/videotutorials/CreateSnapin.swf.html)
 
 1.  In the FOG Management Portal click on the Snapin Icon (Puzzle Pieces).
-2.  On the left-hand menu click on the New Snapin Button.
+2.  In FOG 1.9 and later, open the snapin list and click **Add**. In earlier
+    versions, on the left-hand menu click on the New Snapin Button.
 3.  Enter a Snapin Name and Description.
 4.  Browse to the snapin file you wish to upload.
 5.  If you want the computer to restart after the snapin is installed click on the "Reboot after install"
@@ -250,6 +251,29 @@ On a dual-boot host with the FOG Agent in each OS, the snapin's **Run on**
 field picks the OS that runs it: Any, Windows, Linux or macOS. A snapin set
 to an OS with no agent on the host stays queued and never runs. See
 [[fog-agent#Snapins|The FOG Agent: Snapins]].
+
+## Choose the primary storage group
+
+>[!info] Applies to FOG 1.9 and later
+
+On the snapin's **Storage Groups** tab, the **Primary** column of the table marks
+the primary group. If no group is set as primary, FOG uses the lowest
+associated group. To choose another one:
+
+1. Tick one associated group that is not the primary group.
+2. Click **Make primary**.
+3. Read the question, then click **Make primary** again.
+
+>[!warning]
+>FOG copies this snapin from the new primary group to the other groups and
+>replaces their file. Make sure that the new primary group has the right file
+>before you confirm.
+
+The checkbox of the primary group is locked while another group is associated.
+Make another group primary first, or use **Remove selected**.
+
+A request that names a group that is not associated is refused with
+`This storage group is not associated. Nothing was changed.`
 
 ## Snapins Overview
 

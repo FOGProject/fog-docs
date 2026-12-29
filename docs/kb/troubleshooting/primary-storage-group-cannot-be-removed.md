@@ -11,6 +11,7 @@ tags:
     - images
     - snapins
     - storage
+    - 1_9-changes
 ---
 
 # Primary Storage Group Cannot Be Removed — The Removed Storage Group Comes Back
@@ -38,6 +39,10 @@ the lowest number becomes primary. This promotion is not new.
 
 If you remove every group, FOG assigns the group with the lowest number in the
 system on the next read.
+
+>[!info] Applies to FOG 1.9 and later
+>The **Primary** badge in the Storage Groups table moves at once after **Make
+>primary**.
 
 ## Workaround for older versions
 

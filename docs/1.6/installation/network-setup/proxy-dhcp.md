@@ -49,8 +49,10 @@ FOG 1.6 installer when it configures its own ISC/Kea DHCP server. Those files ar
 safe to hand to *every* 64-bit UEFI and ARM64 client, whether Secure Boot is on
 or off — see [Secure Boot and proxyDHCP](#secure-boot-and-proxydhcp) for why, and
 [[secure-boot-netboot|Moving to Secure Boot]] for the rest of the setup. The
-plain column names FOG's own builds, which under Secure Boot need this
-server's certificate enrolled before a client will load them at all.
+plain column names FOG's own builds. The 64-bit and ARM64 ones are signed only
+by this server, so under Secure Boot a client needs this server's certificate
+in `db` to load them. A MOK is not enough; see
+[[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]].
 
 ## Let the installer set it up
 
@@ -404,7 +406,9 @@ reason: an option that cannot succeed should not be offered.
 > certificate comes from a private CA: iPXE cross-certifies public roots on its
 > own, so a publicly-issued certificate on an FQDN needs no rebuild and keeps the
 > signed shim. Where a rebuild genuinely is required, FOG signs the result with
-> this server's own Secure Boot key and shim loads it once that key is enrolled.
+> this server's own Secure Boot key. The shim in `secureboot-local/` loads it
+> once that key is enrolled. With no shim in front, the certificate must be in
+> `db`.
 > See [[1.6/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]].
 
 > [!important] The boot file is only half of Secure Boot

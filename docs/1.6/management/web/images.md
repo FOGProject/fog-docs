@@ -97,11 +97,36 @@ files on the storage nodes stay.
 
 FOG refuses a deploy of a disabled image.
 
+### Choose the primary storage group
+
+>[!info] Applies to FOG 1.9 and later
+
+On the image's **Storage Groups** tab, the **Primary** column of the table marks
+the primary group. If no group is set as primary, FOG uses the lowest
+associated group. To choose another one:
+
+1. Tick one associated group that is not the primary group.
+2. Click **Make primary**.
+3. Read the question, then click **Make primary** again.
+
+>[!warning]
+>When no group has a newer copy (see [[#Newest copy]]), FOG copies this image
+>from the new primary group to the other groups and replaces their files. Make
+>sure that the new primary group has the right copy before you confirm.
+
+The checkbox of the primary group is locked while another group is associated.
+Make another group primary first, or use **Remove selected**.
+
+A request that names a group that is not associated is refused with
+`This storage group is not associated. Nothing was changed.`
+
 ### Newest copy
 
 FOG 1.8 and later. On the image's **Storage Groups** tab, a **Newest copy**
-badge under the primary group selector names the group that holds the newest
-copy of the image, when that group is not the primary group. The image's info
+badge names the group that holds the newest copy of the image, when that group
+is not the primary group. In FOG 1.8, the badge is under the primary group
+selector. In FOG 1.9 and later, it is in the **Newest Copy** card below the
+Storage Groups table. The card is hidden when there is no newer copy. The image's info
 card shows the same group as **Newest copy**. This happens after a host at a site captures the image
 to its site's master node. That group sends the image to the primary group's
 master. When the primary group holds the same copy, the badge goes away, and
@@ -160,9 +185,10 @@ only the hosts in your sites.
 ## Creating Image objects
 
 -   Image objects in FOG are created in the Images section of the FOG
-    management portal. To create a new image click on the "New Image"
-    button on the left hand menu. An image object requires a name and a
-    image file path.
+    management portal. In FOG 1.9 and later, to create a new image, open the
+    image list and click **Add**. In earlier versions, click on the "New
+    Image" button on the left hand menu. An image object requires a name and
+    an image file path.
 
 ### Storage pool
 
@@ -1194,7 +1220,9 @@ capture over NFS.
 ### See the results
 
 Open the image and click the **Integrity** tab. The table has one row for each
-storage node:
+storage node. You can search and sort the table. Click **Refresh** to read the
+list again. If FOG cannot read the list, the table says
+`The list could not be read. Click Refresh to try again.`
 
 | Column | Meaning |
 |---|---|
@@ -1212,13 +1240,93 @@ shows the same state for each node.
 The **Image Integrity** list in **Reports** shows these rows for every image at
 once. See [[1.6/management/web/reports#The Image Integrity list|Report Management]].
 
+### A storage pool that waits for the newest copy
+
+>[!info] Applies to FOG 1.9 and later
+
+Before FOG replaces an image in an
+[[installation/server/native-storage-pools|extra storage pool]] of another
+storage node, that node must confirm every file of the image that it has. While
+one file is not confirmed, FOG deletes nothing and copies nothing of this image
+there, also when a different file has another size. So the older copy stays
+whole. When every file is confirmed, one cycle of the replicator sends all the
+files that changed.
+
+A pool that has no file of the image yet gets the whole image at once.
+
+While FOG waits, the replicator log says
+`the copy on <node> is not confirmed: <reason>`. If the wait does not end,
+check these two causes:
+
+- **FOGImageVerify does not run on the receiving node.** The pool gets no new
+  version of an image that it already has. Start the
+  [[1.6/management/web/images#The FOGImageVerify service|FOGImageVerify service]] on that node.
+- **The sending node, or its storage account, cannot read a changed file.**
+  Correct the owner or the mode of the file. When only the storage account
+  cannot read it, the log names the file:
+  `the storage account cannot read <file> on this node`.
+
+>[!warning]
+>Computers can still get the older copy from that storage node. Do not count on
+>that node to give the newest capture until the wait is gone. To find the cause,
+>see [[#The reasons|the reasons]].
+
+>[!warning]
+>A copy that stops halfway, or an old file that the storage node does not
+>delete, can still leave the pool with files of two versions. A deploy from
+>that pool can then use both.
+
+FOG shows the wait in two places:
+
+- **The Integrity tab.** From the first time the replicator reports the wait,
+  the row of that storage node shows
+  `Waits for the newest copy since <time>: <reason>`.
+- **A banner above every page.** It shows when an image has waited 4 hours or
+  more. See [[management/web/dashboard#Notices|Notices]]. Its title is
+  `1 image has no newest copy in a storage pool`, or
+  `N images have no newest copy in a storage pool`. The text names the image
+  that has waited longest, the storage node and the reason:
+  `<image> on <node>: <reason>. Computers can still get the older copy from there.`
+  **Open the image** goes to that image.
+
+You need the `image.view` permission to see the banner. It counts and names
+only the images, storage groups and storage nodes that you may see.
+
+FOG also shows the wait for a copy that was marked **Verified**, when one of its
+files is now different and FOG cannot replace it yet.
+
+Both go away when FOG no longer waits, or when the last report
+of the wait is 24 hours old. The replicator renews the reason and the time of
+the last report at most once an hour, so the reason shown can be out of date.
+
+#### The reasons
+
+In these texts, `this node` and `this server` mean the one that sends the
+image. `the target` is the storage node that must confirm the files. That is
+also true in the banner, where the reason follows the name of the target node.
+
+| Reason | What it means |
+|---|---|
+| `the target has no TLS pin` | The target has no valid [[1.6/management/web/storage-node#The TLS pin of a node\|TLS pin]]. |
+| `this node is not registered by an IP address` | The address of the sending node is not an IP address. |
+| `the name of a file has a character that cannot be sent` | FOG cannot ask the target about a file with that name. |
+| `this server has no node key` | The sending server cannot sign its request. |
+| `the target runs an older FOG version` | The target answered HTTP 400 or 404. |
+| `the target refused the request, or runs an older FOG version` | The target answered HTTP 401 or 403. |
+| `the target could not answer` | The target answered with an error or with an answer that cannot be used. |
+| `the target did not answer` | No complete answer came from the target. |
+| `the target is still reading its files` | The target has not finished reading its files. Check that the [[#The FOGImageVerify service\|FOGImageVerify service]] runs on that storage node. The banner says this too. |
+| `a file on this node cannot be read, or changed less than a minute ago` | The problem is with a file on the sending node, not on the target. |
+
 ### Verify Image
 
 Click **Verify Image** on the **Integrity** tab, or in the **Storage** card of
 **Images Overview**. Every enabled node of the image checks it again within
-about a minute. The rows show **Pending** until each node answers. You need
-the `image.edit` permission to see the button. A user with `image.view` can
-read the results.
+about a minute. FOG does not ask a disabled node. The rows of the nodes that
+FOG asks show **Pending** until each node answers. The table does not update by
+itself. On the **Integrity** tab, click **Refresh** to see the result without a
+page load. You need the `image.edit` permission to see the button. A user with
+`image.view` can read the results.
 
 ### An image captured before this feature
 
@@ -1434,7 +1542,9 @@ The FOGImageVerify log (`fogimageverify.log`) shows the progress:
 | `Chunk index failed for image … on node …` | The child ends with an error. The line gives the exit code. |
 
 To turn the index off, clear the setting. FOG keeps the `.idx` files that
-exist. It does not read them yet, so you can delete the `.chunks` folder.
+exist. It does not read them yet, so you can delete the `.chunks/index` folder.
+Do not delete the `.chunks` folder itself. It also holds the
+[[1.6/management/web/images#Image archive|image archive]], and other FOG servers can use it.
 
 ### Image archive
 
@@ -1574,7 +1684,16 @@ that the restore made. A restore request has one of these states: Queued,
 Running, Placing, Done or Failed. An image with no request shows "No restore
 requests."
 
-Two buttons act on a generation:
+>[!info] Applies to FOG 1.9 and later
+>The two tables are standard tables, and no row has buttons of its own. Tick
+>rows of **Archived Generations**, then use **Delete selected**, **Restore
+>selected** or **Protect selected** below the table. See
+>[[management/web/image-archive#Buttons below the table (FOG 1.9)|Buttons below the table]].
+>If a list cannot be read, both tables show "Unable to load the generations of
+>this image."
+
+In FOG 1.8 and earlier, the buttons are in each row. These two act on a
+generation:
 
 - **Restore** shows only on an Archived row, and only for a user with the
   `image.create` permission. It makes a new, disabled image from the
@@ -1760,7 +1879,8 @@ runs: cancel its task if you do not want it. Deploys are not affected.
 
 >[!note] Two images that use one folder
 >When you delete an image with its files, FOG 1.8.1 keeps the folder while
->another image still uses it, or uses a folder inside it.
+>another image still uses it, or uses a folder inside it. See
+>[[kb/troubleshooting/capture-refused-image-folder-holds-another-image#The file deleter keeps a folder|The file deleter keeps a folder]].
 
 ## Image archive
 

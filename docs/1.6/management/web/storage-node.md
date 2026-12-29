@@ -77,7 +77,7 @@ share. A script that runs a file from a share reopens the hole. See
 - To Add a Node 
     1. Log into the FOG Management Portal 
     2. Navigate to the **Storage Management** section. 
-    3. Click on **Add Storage Nodes**. 
+    3. In FOG 1.9 and later, open the storage node list and click **Add**. In earlier versions, click on **Add Storage Nodes**. 
     4. For the **Storage Node Name**, enter any alpha numeric string to represent the storage node. 
     5. Enter any description you wish 
     6. Enter the IP address of the storage node you are adding. This must be the IP address of the node, DO NOT use a hostname here or the node will not function correctly. Each node needs its own address. If another node already uses it, FOG refuses the save with `Storage node <name> already uses this address.` (the API answers 409). The storage node installer adds the node for you, so check the node list before you add it by hand.
@@ -245,7 +245,7 @@ of a node does not get the password.
 
 | Node | Which key FOG accepts |
 |---|---|
-| A FOG storage node | One of the keys that the installer on the node reported. The node signs this report with its [[#The report key of a node|report key]]. |
+| A FOG storage node | One of the keys that the installer on the node reported. The node signs this report with its [[#The report key of a node\|report key]]. |
 | A server that reports no keys, for example a NAS | The key that FOG saw at the first sign-in. FOG remembers it for this address and port. |
 
 FOG does not check the first sign-in to a server that reports no keys, because it
@@ -396,8 +396,10 @@ login is then only the fallback. When the warning appears, it names one reason:
 | `AuthorizedKeysFile does not include ~/.ssh/authorized_keys` | The key is authorized, but sshd reads other files. Add `.ssh/authorized_keys` to `AuthorizedKeysFile`, or allow password login for the user. |
 
 In each case, without a working login every capture ends with
-`Unable to connect to ssh during move upload`. The installer does not change
-`sshd_config`. The password fallback is this block, followed by an sshd reload:
+`Unable to connect to ssh during move upload`. On FOG 1.9 and later, a capture
+to an additional storage pool is refused before it starts. See
+[[kb/troubleshooting/capture-refused-storage-node-ssh|Capture Refused — The Storage Node Does Not Answer or Refuses the Sign-in over SSH]].
+The installer does not change `sshd_config`. The password fallback is this block, followed by an sshd reload:
 
     Match User fogproject
         PasswordAuthentication yes
@@ -442,6 +444,73 @@ The TFTP host is not a storage node. It keeps the global `FOG_SSH_PORT`.
 FTP stays in passive mode. The node setting changes only the FTP control port.
 The passive data ports do not change. See
 [[firewall|Firewall configuration for a FOG server]].
+
+## Storage Pools
+
+>[!info] Applies to FOG 1.9 and later
+>The **Storage Pools** tab of a node lists its
+>[[installation/server/native-storage-pools|additional image storage pools]].
+
+The **Storage pools** card holds a table with the columns **Path**, **State**,
+**Space**, **Images**, **Minimum free space** and **Default**. You can search and
+sort the table. It shows its rows in pages, with a count line, and FOG saves its
+layout. **Space**, **Images** and **Minimum free space** sort by number.
+
+The buttons are below the table:
+
+| Button | What it does | Who sees it |
+|---|---|---|
+| **Edit selected** | Opens the **Edit storage pool** dialog. Select exactly one row first. | A user with `storagenode.edit` |
+| **Remove selected** | Removes the selected pools. See [[1.6/management/web/storage-node#Remove a pool\|Remove a pool]]. | A user with full access (`*`) |
+| **Add storage pool** | Opens the **Add storage pool** dialog. | A user with full access (`*`) |
+
+The row for the node's own folder has no checkbox while the folder has no pool
+record.
+
+The card **Commands to run on the node** is below the pools. Run its commands on
+the node, as root. FOG never runs them from this page.
+
+### Not mounted
+
+When the disk of a pool is not mounted, the pool shows **Not mounted** with this
+text:
+
+> The disk of this pool is not mounted. FOG does not write here. Mount it. If a computer still cannot open it then, restart the NFS server of the node.
+
+Mount the disk. Restart the NFS server of the node only if a computer still
+cannot open the pool after that.
+
+### Waiting for the newest copy
+
+An extra storage pool of another storage node keeps the older copy of an image
+until that node confirms every file of the image that it has. Computers can
+still get the older copy from that node. FOG shows this on the **Integrity** tab
+of the image, and in a banner after 4 hours. See
+[[1.6/management/web/images#A storage pool that waits for the newest copy|A storage pool that waits for the newest copy]].
+
+### Remove a pool
+
+When you remove a pool, older generations of images can stay on its disk, in the
+`.chunks/fog-<ID>` folder of the pool. `<ID>` is the ID of this FOG server. FOG
+does not delete this folder. See
+[[management/web/image-archive#Images on an additional pool|Images on an additional pool]].
+
+When the folder is there, the message of the removal names it, where `<pool>` is
+the folder of the pool:
+
+```
+The folder <pool>/.chunks/fog-<ID> stays on the disk. It can hold older generations of images. FOG does not delete it.
+```
+
+When FOG cannot look in the pool, the message is:
+
+```
+FOG could not look for older generations of images in this storage pool. They are in the folder <pool>/.chunks/fog-<ID>, if there are any. FOG does not delete them.
+```
+
+>[!warning]
+>Do not delete the `.chunks` folder itself. Other FOG servers can use it. The
+>message names only the folder of this server.
 
 ## A node that is its own FOG server (1.6)
 
@@ -555,18 +624,29 @@ run for a group whose master is an external node:
 
 ### One NAS on several networks
 
-A NAS often has one address on each client network. Make one storage group,
-and add one external node for each address. Then add a site-only scope for
-each network. See
-[[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
-A client then deploys from the address on its own network, and each image is
-in one group.
+A NAS often has one address on each client network. One storage node can serve
+image deploys and captures over NFS from each of these addresses:
 
-Give the NAS one address in each network, and never two in the same network. The
-image data then does not go through a router or a firewall.
+1. Make one storage group, and add the NAS as one external node, with one of its
+   addresses in **IP Address**.
+2. Add the other addresses on the **Addresses** tab of the node.
+3. Add each client network as a scope. See
+   [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
 
-**Max Clients** counts for each node, so for each address. Set it on each node
-to the number of clients that one network may image at once.
+The NAS has no certificate pin, so the scope chooses it by an extra address with
+**Serve images over HTTPS** on. You usually do not need to change the box.
+
+A client then uses the address on its own network, and each image is in one
+group. **Max Clients** counts for the whole NAS. For the rules, see
+[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
+
+Give the NAS one address in each network. The image data then does not go
+through a router or a firewall.
+
+A setup with several storage nodes for one NAS, one for each address, keeps
+working. Never give the NAS two addresses in the same network there. **Max
+Clients** then counts for each node, so for each address. Set it on each node to
+the number of clients that one network may image at once.
 
 ### Image size on a remote master
 
@@ -602,27 +682,40 @@ snapin again in the web UI, or run `touch` on the file.
 
 A storage node can have more than one IP address. A dual-stack node has an
 IPv4 address and an IPv6 address, for example. The **Addresses** tab of the
-node lists the extra addresses. Each row shows the **Address**, the
-**Family** (`IPv4` or `IPv6`) and an optional **Interface**. An empty list
-shows **No more addresses**.
+node lists the extra addresses in a table. Each row shows the **Address**, the
+**Family** (`IPv4` or `IPv6`) and an optional **Interface**. The buttons **Remove
+selected** and **Add address** are below the table. Only a user with full access
+(`*`) sees these buttons. Other users see the list, but cannot select rows.
 
 The **IP Address** field on the **General** tab stays the primary address.
 The extra addresses do not replace it. FOG uses an extra address when a
 multicast task asks for an IP family that the primary address does not have.
 See [[1.6/management/web/multicast#Multicast IP family|Multicast IP family]].
+On FOG 1.9 and later, image deploys and captures over NFS can use an extra
+address too. See
+[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
 
 To add an address:
 
 1. Open the storage node and select the **Addresses** tab.
-2. Enter the address in **New Address**, for example `2001:db8::10`.
-3. Enter the **Interface** if you want to record it. It is optional.
-4. Click **Add**.
+2. Click **Add address**. A dialog opens.
+3. Enter the address in **Address**, for example `2001:db8::10`.
+4. Enter the **Interface** if you want to record it. It is optional.
+5. Click **Add**.
 
-To remove addresses, select their rows and click **Remove selected**. From
-FOG 1.8.1, adding and removing need full access (`*`). Before 1.8.1 they needed
-the `storagenode.edit` permission.
+The table shows the new address without a page reload.
 
-FOG refuses these addresses. Each refusal shows a message.
+To remove addresses:
+
+1. Select their rows and click **Remove selected**.
+2. FOG asks **Remove the selected addresses from this node?** To confirm, click
+   **Remove {0} selected**, where `{0}` is the number of selected rows.
+
+From FOG 1.8.1, adding and removing need full access (`*`). Before 1.8.1 they
+needed the `storagenode.edit` permission.
+
+FOG refuses these addresses. Each refusal shows a message. The dialog stays open
+with the text that you typed.
 
 | Refused | Message |
 | --- | --- |
@@ -642,6 +735,64 @@ the same way as from its primary address. See
 [Trusted Node CIDRs](#trusted-node-cidrs-16). A server that has the address
 on one of its own interfaces also finds its own node and group by that
 address.
+
+### Image deploys and captures from an extra address
+
+>[!info] Applies to FOG 1.9 and later
+
+One storage node can serve image deploys and captures over NFS from each of its
+addresses. So a NAS with an address on each client network needs one storage
+node, and **Max Clients** counts for the whole NAS.
+
+To have a client network use an extra address:
+
+1. Add the address on the **Addresses** tab of the storage node.
+2. Add the client network as a scope on **Network → DHCP Scopes**. If FOG does
+   not manage DHCP there, add a
+   [[management/web/network#Site-only scopes|site-only scope]].
+
+For the scope to choose the node by its addresses, leave **Site storage nodes**
+and **Site nodes from storage group** of the scope empty. See
+[[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
+
+The network of a client is the scope that holds the client's address. The scope
+that a host is pinned to with **Site scope** does not count here. FOG then picks
+the address of the node:
+
+| Case | Address that FOG uses |
+|---|---|
+| The **IP Address** on the **General** tab is in the client's scope. | That address. |
+| Only extra addresses are in the client's scope. | The one that was added first. |
+| The client is in no scope, or the node has no address in the scope. | The **IP Address** on the **General** tab. |
+
+A node that is chosen another way, for example from the **Site storage nodes**
+list of a scope, uses its extra address for NFS too.
+
+A scope does not choose a node by an extra address in these cases:
+
+- **Serve images over HTTPS** is on for the node, and FOG has a certificate pin
+  for the node.
+- **Serve images over HTTPS** is on for the node, and the node is the FOG server
+  itself.
+- A storage node renders the boot menu, and the node has
+  **Serve images over HTTPS** on.
+- The image is a WIM image.
+
+A NAS has no pin. So the box does not stop the scope from choosing a NAS, except
+when a storage node renders the boot menu.
+
+On a FOG server with nginx and IPv6, a NAS with an IPv6 primary address may need
+**Serve images over HTTPS** off. For this choice, FOG can take that NAS for the
+FOG server itself. The same is true for a NAS whose name also resolves to an
+IPv6 address.
+
+HTTPS and WIM imaging still use the **IP Address** on the **General** tab.
+Multicast does not change.
+
+>[!warning]
+>A node that already has an extra address, also one that you added only for
+>multicast, now serves images from that address to the clients in the scope of
+>that address. Make sure that those clients can reach the images over NFS there.
 
 ## Trusted Node CIDRs (1.6)
 
@@ -705,8 +856,9 @@ replication only.
 
 The **Serve images over HTTPS** checkbox is on the node create and edit pages.
 When it is checked, the node may serve images for a deploy over HTTPS, with a
-read token for each deploy task, instead of NFS. The box is off by default. An
-upgrade changes nothing for a node until you check the box.
+read token for each deploy task, instead of NFS. In FOG 1.9 the box is on for a
+new node, and it was off in earlier versions. An upgrade keeps the box of a node
+as it is.
 
 ### When FOG offers HTTPS
 
@@ -782,6 +934,12 @@ things stay off for that node:
 - Firmware files for FOS. See
   [[management/web/tasks#Firmware files from storage nodes|Firmware files from storage nodes]].
 - Image deploys over HTTPS. The deploy uses NFS.
+
+>[!note] A node with an IPv6 address, from FOG 1.8.1 on
+>On a FOG server with nginx and IPv6, FOG took such a node for the server
+>itself. So the node could use HTTPS with no saved pin. Now it needs its pin,
+>like a node with an IPv4 address. If the **TLS Pin** field of the node is empty,
+>do the steps above.
 
 These messages can appear:
 
@@ -1105,6 +1263,31 @@ more CPU time. In the lab, capture did not take longer on 12 CPUs.
 >[!note]
 >Master node status also decides which node transmits a multicast session, so a site whose node is not a master cannot serve multicast locally even with the image replicated to it. If you multicast to more than one site, see [[1.6/management/web/multicast#Multicast across multiple sites|Multicast across multiple sites]].
 
+### Change the master of a storage group
+
+>[!info] Applies to FOG 1.9 and later
+
+On the **Storage Nodes** tab of the storage group, the **Master** column of the
+table marks the master of this group.
+
+>[!warning] The new master can delete files on the other nodes
+>FOG copies the images and snapins of the new master to the other nodes of the
+>group. Files that differ there are replaced, and files that the new master does
+>not have can be deleted there. Captures also go to the new master. Make sure
+>that it has all images and snapins of this group before you confirm.
+
+To choose another master:
+
+1. Tick one node of this group that is not the master.
+2. Click **Make master**.
+3. Read the question, which names the node, then confirm it.
+
+If another user moved the node out of the group while the page was open, FOG
+refuses with
+`This storage node is not in this storage group. Nothing was changed.` Load the
+page again. If a database error stops the change, FOG shows
+`Storage Group Update Failed`.
+
 ## Moving and deleting nodes (1.6)
 
 >[!info] FOG 1.6
@@ -1130,6 +1313,54 @@ multicast, and nothing will ever assign it work.
   back to choosing the best node in its group.
 
 For the full set of rules and what a refused delete looks like, see [[1.6/kb/reference/referential-integrity|Referential Integrity]].
+
+### Moving a master node
+
+>[!info] Applies to FOG 1.9 and later
+
+A node that you move on the **Storage Nodes** tab of a group arrives as a normal
+member, also when it was the master of the group that it leaves. There is one
+exception: a master that you move alone into a group with no nodes stays a
+master.
+
+>[!warning] Choose a new master for the group that the node leaves
+>If the node was the master there, replication in that group stops until you
+>choose a new master. See
+>[[1.6/management/web/storage-node#Change the master of a storage group|Change the master of a storage group]].
+
+## Information tab
+
+>[!info] Applies to FOG 1.9 and later
+
+The **Information** tab of a storage node shows what the node reports about
+itself, in two cards.
+
+The **Server Information** card has these facts. On a narrow screen, such as a
+phone, the two columns are one above the other.
+
+| Column | What it shows |
+|---|---|
+| Left | **Storage Node**, **FOG Version**, **Hostname**, **IP**, **Kernel**, **Uptime**. **Load** too, when the node reports it |
+| Right | **Processor** (one line), **Memory** and **Disk** |
+
+**Memory** and **Disk** show the used, total and free sizes. A bar shows the
+used part. Update the node if you see no bars. The disk bar changes color at
+75 percent and again at 90 percent. The memory bar does not change color,
+because high use of memory is normal. Linux keeps files in memory as cache. The
+free memory size does not include that cache, so used and free do not add up to
+the total.
+
+The **Network Interfaces** card is one table, with one row for each interface:
+**Interface**, **MAC Address**, **Received**, **Sent**, **Errors** and
+**Dropped**. Click a column heading to sort. **Received** and **Sent** sort by
+bytes, and **Errors** and **Dropped** sort by number.
+
+If the node gives no information, the tab shows one card with a message:
+
+| Message | When |
+|---|---|
+| "Server appears to be offline or unavailable!" | The node is offline, or its answer is empty. |
+| "Invalid Server Information!" | The node answers with something that FOG cannot read, such as the error page of a web server. |
 
 ## Storage Overview pages (1.6)
 

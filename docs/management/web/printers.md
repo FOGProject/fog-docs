@@ -103,7 +103,8 @@ Setting up Printers With Fog Printer Management
 
 -   To create a new printer definition click on the Printer icon on the
     system menu bar.
--   Then on the left hand menu, click on **Add New Printer**.
+-   In FOG 1.9 and later, open the printer list and click **Add**. In earlier
+    versions, on the left hand menu, click on **Add New Printer**.
 -   You can copy from an existing printer and adjust settings if this
     printer is similar to another existing one
 -   You must choose a printer type and fill in the fields for that
@@ -271,10 +272,10 @@ A printer shared through a linux CUPS setup
 1. In **Recently Deleted**, set **Object type** to **Printer**. The table shows
    the printer name, who deleted it, when it was deleted, and the time left
    before it is removed automatically.
-2. Select the printer and click **Restore**. FOG restores the original ID and
+2. Select the printer and click **Restore selected**. FOG restores the original ID and
    configuration and reconnects the host, group, and bundle assignments it can
    still restore.
-3. Read **Restore notes** if it appears. FOG lists assignments it skipped
+3. Read the notes in the message, if there are any. FOG lists assignments it skipped
    because the target was removed, is outside your sites, or already holds
    the printer. If restoring a host or group assignment would conflict with
    its current default printer, FOG restores that assignment with the default

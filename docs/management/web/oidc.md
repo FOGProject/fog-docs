@@ -617,7 +617,24 @@ exactly the case worth being able to see.
 
 Tick **Allow API** on the provider to give the accounts it provisions
 API access. It applies to accounts FOG creates; an account an
-administrator made keeps whatever API setting it already had.
+administrator made keeps whatever API setting it already had until its first
+sign-in through the provider.
+
+>[!info] Applies to FOG 1.9 with OpenID Connect plugin 1.7.0 or later
+>**Allow API** is the upper limit for each account that signs in through this
+>provider, and the start value of a new account. FOG applies it at each sign-in:
+>
+>- **Off:** the person loses API access at the next sign-in here. Until then
+>  the User API Token of the person still works. To stop it now, turn off API
+>  access of the person.
+>- **On again:** the person gets API access back at the next sign-in, if a
+>  sign-in took it.
+>- **On:** an administrator can still turn API access off for one person, and it
+>  stays off. See
+>  [[management/web/users#API access of a directory user|API access of a directory user]].
+>
+>Before, each sign-in wrote the setting of the provider over the setting of the
+>person.
 
 >[!warning] API basic auth needs the provider to be up
 >An account owned by a provider cannot authenticate with a local
