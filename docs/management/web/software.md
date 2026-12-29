@@ -670,8 +670,9 @@ Their **#** cell is empty. Set an action on one of them to link it to the
 host with that action.
 
 Use **Link software** to add entries, and **Create New Software** to make a
-new entry and link it. Nothing changes until you click **Save changes**. The
-**Unsaved changes** badge shows that an edit is waiting.
+new entry and link it. In FOG 1.9 and later, **Create New Software** is in the
+menu of the **Link software** button. Nothing changes until you click
+**Save changes**. The **Unsaved changes** badge shows that an edit is waiting.
 
 A host gets one entry for each backend and package. When two enabled entries
 name the same package, the first one in that order applies and the other one
