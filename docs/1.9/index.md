@@ -19,8 +19,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
-- In the lists **Storage Pools** of a storage node and **Deliveries** of a
-  webhook, a click anywhere on a row selects it. There is no checkbox any more.
+- In the lists **Storage Pools** of a storage node, **Deliveries** of a webhook
+  and **Software** of a host, group or bundle, a click anywhere on a row
+  selects it. There is no checkbox any more.
   In **Deliveries**, the arrow at the left of a row opens the attempts.
 - Tables that hold all their rows in the browser and can have tall rows (for
   example Integrity, Storage Pools, Installed FOS boot files and VLANs) now

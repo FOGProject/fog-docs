@@ -756,8 +756,8 @@ result you want:
   link. After the agent reports `removed` or `converged`, the row shows
   **Remove link**. Click it, then save, to drop the row.
 
-To remove several entries, select their checkboxes and click
-**Remove selected**. The same choice applies to all of them. If a group still
+To remove several entries, select their rows and click
+**Remove selected**. Before FOG 1.9, select their checkboxes instead. The same choice applies to all of them. If a group still
 grants an entry, the row stays on the host as inherited after the save.
 
 On an **Exclusive** host, **Remove** does not offer **Stop managing**. An
