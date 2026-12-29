@@ -97,11 +97,36 @@ files on the storage nodes stay.
 
 FOG refuses a deploy of a disabled image.
 
+### Choose the primary storage group
+
+>[!info] Applies to FOG 1.9 and later
+
+On the image's **Storage Groups** tab, the **Primary** column of the table marks
+the primary group. If no group is set as primary, FOG uses the lowest
+associated group. To choose another one:
+
+1. Tick one associated group that is not the primary group.
+2. Click **Make primary**.
+3. Read the question, then click **Make primary** again.
+
+>[!warning]
+>When no group has a newer copy (see [[#Newest copy]]), FOG copies this image
+>from the new primary group to the other groups and replaces their files. Make
+>sure that the new primary group has the right copy before you confirm.
+
+The checkbox of the primary group is locked while another group is associated.
+Make another group primary first, or use **Remove selected**.
+
+A request that names a group that is not associated is refused with
+`This storage group is not associated. Nothing was changed.`
+
 ### Newest copy
 
 FOG 1.8 and later. On the image's **Storage Groups** tab, a **Newest copy**
-badge under the primary group selector names the group that holds the newest
-copy of the image, when that group is not the primary group. The image's info
+badge names the group that holds the newest copy of the image, when that group
+is not the primary group. In FOG 1.8, the badge is under the primary group
+selector. In FOG 1.9 and later, it is in the **Newest Copy** card below the
+Storage Groups table. The card is hidden when there is no newer copy. The image's info
 card shows the same group as **Newest copy**. This happens after a host at a site captures the image
 to its site's master node. That group sends the image to the primary group's
 master. When the primary group holds the same copy, the badge goes away, and

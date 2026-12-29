@@ -19,6 +19,20 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- The primary storage group of an image or a snapin is a column of the Storage
+  Groups table. Tick a group and click **Make primary**. **Make primary** asks
+  first. The checkbox of the primary group is locked while another group is
+  associated: make another group primary first, or use **Remove selected**.
+  Before you confirm, make sure that the group has the right copy. FOG copies a
+  snapin from the primary group to the other groups and replaces their file. It
+  does the same with the files of an image when no group has a newer copy. A
+  request that names a group that is not associated is refused with
+  `This storage group is not associated. Nothing was changed.` See
+  [[1.6/management/web/images#Choose the primary storage group|the image steps]]
+  and
+  [[management/web/snapins#Choose the primary storage group|the snapin steps]].
+  See also
+  [[kb/troubleshooting/primary-storage-group-cannot-be-removed|removing the primary group]].
 - [[management/web/roles#Who can change a task type through the API|Changing a task type through the API]]
   needs a role that can start all task types. Other roles get a 403 error.
 - [[1.6/management/web/config#Work on the ticked files|Local boot files]]: on
