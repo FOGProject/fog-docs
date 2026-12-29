@@ -483,9 +483,9 @@ cannot open the pool after that.
 ### Waiting for the newest copy
 
 An extra storage pool of another storage node keeps the older copy of an image
-until that node confirms its files. Computers can still get the older copy from
-that node. FOG shows this on the **Integrity** tab of
-the image, and in a banner after 4 hours. See
+until that node confirms every file of the image that it has. Computers can
+still get the older copy from that node. FOG shows this on the **Integrity** tab
+of the image, and in a banner after 4 hours. See
 [[1.6/management/web/images#A storage pool that waits for the newest copy|A storage pool that waits for the newest copy]].
 
 ### Remove a pool

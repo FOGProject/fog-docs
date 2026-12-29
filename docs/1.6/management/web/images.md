@@ -1206,15 +1206,37 @@ once. See [[1.6/management/web/reports#The Image Integrity list|Report Managemen
 
 >[!info] Applies to FOG 1.9 and later
 
-Before FOG copies an image to an
+Before FOG replaces an image in an
 [[installation/server/native-storage-pools|extra storage pool]] of another
-storage node, that node must confirm its files. Until it does, the pool keeps
-the older copy.
+storage node, that node must confirm every file of the image that it has. While
+one file is not confirmed, FOG deletes nothing and copies nothing of this image
+there, also when a different file has another size. So the older copy stays
+whole. When every file is confirmed, one cycle of the replicator sends all the
+files that changed.
+
+A pool that has no file of the image yet gets the whole image at once.
+
+While FOG waits, the replicator log says
+`the copy on <node> is not confirmed: <reason>`. If the wait does not end,
+check these two causes:
+
+- **FOGImageVerify does not run on the receiving node.** The pool gets no new
+  version of an image that it already has. Start the
+  [[1.6/management/web/images#The FOGImageVerify service|FOGImageVerify service]] on that node.
+- **The sending node, or its storage account, cannot read a changed file.**
+  Correct the owner or the mode of the file. When only the storage account
+  cannot read it, the log names the file:
+  `the storage account cannot read <file> on this node`.
 
 >[!warning]
 >Computers can still get the older copy from that storage node. Do not count on
 >that node to give the newest capture until the wait is gone. To find the cause,
 >see [[#The reasons|the reasons]].
+
+>[!warning]
+>A copy that stops halfway, or an old file that the storage node does not
+>delete, can still leave the pool with files of two versions. A deploy from
+>that pool can then use both.
 
 FOG shows the wait in two places:
 
@@ -1232,7 +1254,10 @@ FOG shows the wait in two places:
 You need the `image.view` permission to see the banner. It counts and names
 only the images, storage groups and storage nodes that you may see.
 
-Both go away when the storage node confirms the files, or when the last report
+FOG also shows the wait for a copy that was marked **Verified**, when one of its
+files is now different and FOG cannot replace it yet.
+
+Both go away when FOG no longer waits, or when the last report
 of the wait is 24 hours old. The replicator renews the reason and the time of
 the last report at most once an hour, so the reason shown can be out of date.
 
