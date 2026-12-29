@@ -56,8 +56,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   of that address. A scope with no chosen storage nodes and no storage group can
   now choose such a node for image deploys and captures. It does not do so in
   every case, for example when **Serve images over HTTPS** is on and FOG has a
-  certificate pin for the node. A NAS has no pin, so you do not need to change
-  the box.
+  certificate pin for the node. A NAS has no pin, so you usually do not need
+  to change the box.
 - [[management/web/network#Work on the ticked rows|DHCP scopes, reservations and DNS records]]:
   **Edit**, **Delete**, **Enable** and **Disable** are below the table and work
   on the ticked rows. No row has its own buttons any more. These tables show a

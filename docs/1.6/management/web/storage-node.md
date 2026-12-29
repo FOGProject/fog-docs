@@ -634,9 +634,7 @@ image deploys and captures over NFS from each of these addresses:
    [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
 
 The NAS has no certificate pin, so the scope chooses it by an extra address with
-**Serve images over HTTPS** on. You do not need to change the box. For the
-exceptions, see
-[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
+**Serve images over HTTPS** on. You usually do not need to change the box.
 
 A client then uses the address on its own network, and each image is in one
 group. **Max Clients** counts for the whole NAS. For the rules, see
