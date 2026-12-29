@@ -114,14 +114,19 @@ update. After a copy, the page shows **Copied.** If the copy fails, it shows
 
 ### Installed FOS boot files
 
-The table has one row for each FOS boot file, with its **File** and **Role**.
-Three more columns compare the file with the published FOS builds.
+The table has one row for each FOS boot file. You can search, sort and filter
+it, and choose the columns that show. **Installed**, **FOS Release** and
+**Latest** sort by version, so 6.6.9 comes before 6.12.35. In ascending order,
+unknown versions come last.
 
 | Column | What it shows |
 | --- | --- |
+| **File** | The name of the file. |
+| **Role** | **FOS Kernel** or **FOS Init**. |
 | **Installed** | The version and the **Release tag** of the file on this server. |
 | **FOS Release** | The version and the release tag of the FOS Release build for the file. |
 | **Latest** | The version and the release tag of the Latest build for the file. |
+| **Backups** | The [[#Backup boot files\|backup copies]] of the file. |
 
 The **FOS Release** and **Latest** cells can show these messages instead:
 
@@ -142,14 +147,26 @@ build is newer than the installed file:
 
 ### Backup boot files
 
-An update can leave the old boot files beside the new ones, for example
-`bzImage.20260806-111046` or `bzImage.prev`. The page puts these backup files in
-a closed section named **Backup boot files**. Open it to see the **File**,
-**Role**, **Version** and **Release tag** of each backup file.
+A backup is the file from before an update. You keep it so that you can go back
+to it. An update can leave these old files beside the new ones, for example
+`bzImage.20260806-111046` or `bzImage.prev`.
 
-A file that a boot setting or a host uses is not a backup file. It stays in the
-main table. The version tab of a Storage Node also has the **Backup boot files**
-section.
+The **Backups** column lists the backups of each file, newest first, with the
+full name, the version and the release tag of each one. If the file itself is
+missing, its backup has a row of its own with the badge **Backup**.
+
+To go back to a backup, note its name. Then open **Imaging → Boot → Kernels &
+Inits**, tab **Local files**. When there is a backup, a line below the table
+links to **Kernels & Inits**.
+
+>[!warning] The next install removes a backup
+>To keep a backup, mark it with
+>[[management/server/supported-customizations#Marking a boot file to keep|Keep]]
+>before you run the next install.
+
+A file that a boot setting or a host uses is not a backup file. It stays in its
+own row. The version tab of a Storage Node still lists the backup files in a
+closed section named **Backup boot files**.
 
 ### Automatic updates
 
