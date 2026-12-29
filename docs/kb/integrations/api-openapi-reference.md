@@ -51,6 +51,9 @@ Use **Authorize** to enter your tokens before trying a call:
 
 Paste both exactly as the UI shows them. See [[kb/integrations/api-v1|API]] for the detail on why.
 
+In FOG 1.9 (Beta) and later, [[kb/integrations/api-v2|version 2]] takes an API token that starts
+with `fog_`. Make one on the **API** tab of your user account. It is shown one time.
+
 The reference follows the light/dark toggle in the header along with the rest of the UI.
 
 ## Code snippets for the call you just made
@@ -126,7 +129,9 @@ A typical install produces around 510 paths and 716 operations across some 69 cl
 The **API Documentation** page renders OpenAPI 3.0 documents. Swagger UI resolves a 3.1
 document through its JSON Schema 2020-12 resolver. That resolver re-reads the whole document each
 time you expand an operation. On a document this size, one expansion took 1798 ms against 156 ms.
-So the page stays on 3.0, and a line on the page gives the URL of the full v1 document.
+So the page stays on 3.0, for version 2 also in FOG 1.9. A link on the page gives the full v1
+document. In FOG 1.9 that link is in the closed section **About this API**, with the address of the
+full version 2 document.
 
 The unversioned routes are frozen (see [[kb/integrations/api-versioning|API Versioning]]), so
 their document stays 3.0.3. Nullable fields there are spelled `nullable: true`.
@@ -135,20 +140,34 @@ their document stays 3.0.3. Nullable fields there are spelled `nullable: true`.
 
 > [!note] FOG 1.9 (Beta) and later
 
-The page has a **Select a definition** list above the reference. It has two entries:
+The page has an **API version** list above the reference. The page starts with version 2. The list
+has three entries:
 
 | Entry | What it shows |
 |---|---|
-| **API v1** | The `/api/v1` routes. This is the default. |
-| **Unversioned (frozen)** | The frozen routes with no version prefix. |
+| **API v2 (newest)** | The `/api/v2` routes. This is the default. |
+| **API v1** | The `/api/v1` routes. |
+| **Old addresses without a version (deprecated)** | The frozen routes with no version prefix. |
 
 Switching the entry changes the document. It also changes the server that **Try it out** sends the
-call to. For **API v1** the server is `<base>/api/v1`. For **Unversioned (frozen)** it is `<base>`.
+call to:
+
+| Entry | Server |
+|---|---|
+| **API v2 (newest)** | `<base>/api/v2` |
+| **API v1** | `<base>/api/v1` |
+| **Old addresses without a version (deprecated)** | `<base>` |
+
 `<base>` is the address of your FOG server, for example `https://your-fog-server/fog`.
 
-The page shows v1 in OpenAPI 3.0 form, so an operation opens fast. This display document has no
-webhook definitions. The webhook definitions are only in the full v1 document, in OpenAPI 3.1, at
-`<base>/api/v1/system/openapi`. The page links to it. See [The v1 document](#the-v1-document).
+The page shows a short form of the v1 and v2 documents, in OpenAPI 3.0, so an operation opens fast.
+The short form has no webhook definitions. The full documents, in OpenAPI 3.1, have them. They are
+in the closed section **About this API**:
+
+| Document | Address |
+|---|---|
+| Version 1 | `<base>/api/v1/system/openapi`. See [The v1 document](#the-v1-document). |
+| Version 2 | `<base>/api/v2/openapi`. It needs an API token. |
 
 ## The v1 document
 

@@ -230,6 +230,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   has no master node that is turned on, or when a plugin hides that node from
   the user. The **General** tab shows the reason. Before, FOG showed the folder
   of any node in the group. Turn on a master node for the group.
+- The **API Documentation** page starts with version 2. Choose version 1 or the
+  old addresses in the list at the top. The introduction is in the closed
+  section **About this API**. See
+  [[kb/integrations/api-openapi-reference#Choose the API version|Choose the API version]].
 
 ## Management
 
