@@ -155,9 +155,60 @@ menu.
       grant everything, then click **Update**. You can add only a
       permission that you hold. See
       [Adding permissions to a role](#adding-permissions-to-a-role).
+      In FOG 1.9, see also
+      [The Permissions tab in FOG 1.9](#the-permissions-tab-in-fog-19).
     - **Task Types** — the task types this role may start. See
       [Task type permissions](#task-type-permissions).
     - **Users** — add or remove the user accounts that hold this role.
+
+### The Permissions tab in FOG 1.9
+
+>[!info]
+>Applies to FOG 1.9 and later.
+
+The areas are in the same groups as the main menu: Inventory, Imaging,
+Infrastructure, Agent, Reports, Administration and Plugins. **View**,
+**Create**, **Edit**, **Delete** and **Task** each have a column. A permission
+that only one or two areas have, such as **System → Export**, is in the column
+**Other**.
+
+The buttons at the top tick the boxes for you. Nothing is saved until you click
+**Update**, so you can use a button first and then change single boxes.
+
+| Button | What it ticks |
+|---|---|
+| **None** | Nothing |
+| **View only** | **View** of every area |
+| **Maintainer** | The daily work with computers and images. See the next list |
+| **All** | Every box on the page |
+
+**Maintainer** ticks:
+
+- **View**, **Create**, **Edit** and **Task** of Hosts, Groups and Images.
+- **View**, **Create** and **Edit** of Snapins, Software, Bundles, Printers,
+  Quick Registration Profiles and Hardware Models.
+- **View** and **Task** of Tasks.
+- **View** of Modules, Storage Nodes, Storage Groups, iPXE Menu, Client Settings
+  and Reports.
+
+It never ticks **Delete**. A role that starts tasks also needs its task types:
+see [The Task Types tab](#the-task-types-tab).
+
+#### All is not the same as Administrator
+
+A role holds only the permissions that you tick. When a new FOG version or a
+plugin brings a new permission, no role gets it until you tick it.
+
+**Administrator (full access)** is the exception. It also covers every area,
+permission and task type that FOG gets later, and the few actions that only a
+full administrator may use.
+
+>[!note] Roles from before FOG 1.9
+>A role that was saved with every box of an area ticked held the whole area. It
+>keeps that, and it gets new permissions of the area, until someone clicks
+>**Update** on its **Permissions** tab. From then on it holds the single
+>permissions. Its users can then not assign another role that still holds the
+>whole area. To correct that, click **Update** on that other role too.
 
 ### Adding permissions to a role
 
@@ -269,8 +320,26 @@ later.
 
 ### The Task Types tab
 
-Open **Roles**, select a role, and click the **Task Types** tab. The tab shows
-one row for each task type, with a tick box, the task type name, and its ID.
+>[!info]
+>These steps apply to FOG 1.9 and later.
+
+Open **Roles**, select a role, and click the **Task Types** tab. The table shows
+each task type, **Yes** or **No** in the column **Allowed**, and its ID.
+
+1. Select one or more task types.
+2. Click **Allow selected**. To take them away, open the menu of that button and
+   click **Do not allow selected**.
+
+FOG saves the change at once. It asks first when you take away the last task
+type, because the users of the role can then start no task.
+
+**All task types, including types added later** grants `tasktype.*`. Tick it and
+click **Update**. While it is on, the buttons below the table are off.
+
+#### In FOG 1.8 and earlier
+
+The tab shows one row for each task type, with a tick box, the task type name,
+and its ID.
 
 - Tick the task types the role may start.
 - Tick **All task types, including types added later** to grant `tasktype.*`.
