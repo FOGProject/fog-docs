@@ -15,21 +15,12 @@ tags:
 >[!info] Applies to FOG 1.9 and later
 >Native storage nodes can use additional image pools. External storage nodes keep their existing single image path.
 
-## Add and edit a pool
+## Review the storage pools
 
-Mount the filesystem on the owning node. Prepare the image folder and its
-writable `dev` directory for the FOG storage account. Open the storage node
-and choose **Storage Pools** → **Add storage pool**. Enter the full folder
-path and select **Check**. FOG reads the filesystem UUID, free space,
-ownership, and export state from the node. **Add** becomes available after
-the check passes for the entered path. A pool cannot contain another storage
-folder of the same machine or be contained by one. If FOG identifies a shared
-filesystem, verify the layout and select **Use a folder on this disk** if the
-shared disk is intentional.
-
-If the ownership or `dev` check fails, the dialog names the node's storage
-account and shows the commands for the path you entered. Run the commands on
-the owning node and check the folder again.
+Open the storage node and select **Storage Pools**. The table shows each
+pool's path, state, used and free space, image and generation counts,
+minimum free space, and the **Default** badge. The path also shows the
+recorded filesystem UUID when available.
 
 | Action | Required access |
 | --- | --- |
@@ -38,28 +29,77 @@ the owning node and check the folder again.
 | Edit minimum free space, enabled state, or default | `storagenode.edit` |
 | Add or remove a pool | Full access |
 
-The table first shows the last observed state and its time. With
-`storagenode.edit`, opening the tab or selecting **Refresh** also requests
-current state, at most once a minute. A view-only user sees the recorded state.
+Storage-node site scope applies. The table first shows the last observed
+state and its time. With `storagenode.edit`, opening the tab or selecting
+**Refresh** requests current state, at most once a minute. A view-only
+user sees the recorded state. See
+[[1.6/management/web/storage-node#Storage Pools|Storage Pools tab controls]].
+
+The overview uses example values. The screenshots show earlier FOG 1.9 layouts.
+
+![[native-storage-pools-light.png|Example storage pool overview in the light theme]]
+
+![[native-storage-pools-dark.png|Example storage pool overview in the dark theme]]
+
+[Storage Pools UI](https://github.com/FOGProject/fogproject/pull/4154) · [Image creation UI](https://github.com/FOGProject/fogproject/pull/4159)
+
+## Add a pool
+
+Mount the filesystem on the owning node. Prepare the image folder and its
+writable `dev` directory for the FOG storage account. Open the storage node
+and choose **Storage Pools** → **Add storage pool**. Enter the full folder
+path and select **Check**. FOG reads the filesystem UUID, free space,
+ownership, and export state from the node. **Add** becomes available after
+the check passes for the entered path. If FOG identifies a shared
+filesystem, verify the layout and select **Use a folder on this disk** if
+the shared disk is intentional. Use a separate, non-overlapping folder.
+
+![[native-pools-add-light.png|Add storage pool dialog after a successful folder check, light theme]]
+
+![[native-pools-add-dark.png|Add storage pool dialog after a successful folder check, dark theme]]
+
+If the ownership or `dev` check fails, the dialog names the node's storage
+account and can show a preparation command. For example, “This folder has no
+usable dev folder” means that the storage account needs to own and be able
+to write to `dev`. Run the preparation command as root on the owning node
+for a new or empty folder, then select **Check** again.
 
 A newly added pool can show **Not exported** even when its filesystem and
 `dev` folder passed the folder check. Apply the NFS export pair on the owning
 node, then refresh the tab. **Ready** confirms that FOG recognizes the active
-pair and the expected filesystem. For administrator-managed exports, check
-the live NFS options as well as the configuration file.
+pair and the expected filesystem. If the table shows **Not mounted**, restore
+the expected mount and refresh. For administrator-managed exports, check the
+live NFS options as well as the configuration file.
 
-The examples show a default pool and an additional pool with a 50 GiB
-minimum. Paths, UUIDs, counts and capacities are example values.
+### Overlapping folders
 
-![Storage Pools tab in the light theme](../../assets/img/native-storage-pools-light.png)
+FOG refuses equal or nested storage folders on the same machine, including
+folders configured on different storage-node records for that machine.
+Use a different path if **Check** reports a conflict. For example:
 
-![Storage Pools tab in the dark theme](../../assets/img/native-storage-pools-dark.png)
+> The folder /srv/pool/extra overlaps the folder /srv/pool of the storage node node1. One must not be inside the other.
 
-Select **Edit** to change **Minimum free space**, **Enabled**, or **Make this
-the default pool**. The path stays fixed after you add the pool. Changing the
-default preserves the locations of existing images. **On the node** shows
-available commands for the selected pool. Export changes are applied on the
-owning node by the installer or the administrator.
+FOG can also discover an overlap after two existing storage-node records
+are identified as the same machine. The table adds the overlap message to
+the affected row and shows **Not ready** when there is no state such as
+**Disabled**, **Unknown**, or **Not mounted** to report first. FOG omits the
+other node's name and path if you cannot see that node.
+
+## Edit a pool or change the default
+
+Select one pool row and choose **Edit selected**. Change **Minimum free
+space**, **Enabled**, or **Make this the default pool**, then select
+**Update**. The path stays fixed. Changing the default affects new
+assignments and preserves existing image locations. To clear a pool's
+default status, make a different pool the default.
+
+![[native-pools-edit-light.png|Edit storage pool dialog with the default pool option, light theme]]
+
+![[native-pools-edit-dark.png|Edit storage pool dialog with the default pool option, dark theme]]
+
+The **Commands to run on the node** card shows commands to run as root on
+the owning node. The installer or the administrator applies export changes
+there. The page shows the commands and leaves execution to the administrator.
 
 ### Minimum free space
 
@@ -76,14 +116,39 @@ deployments, deletions, and in-sync copies retain their usual behavior.
 
 ## Choose a pool for a new image
 
-See [[1.6/management/web/images#Storage pool|Choose a storage pool when creating an image]] for the field on the create form and the read-only placement on the General tab.
+Open **Images** and start a new image from **Add** or **Create New Image**.
+Choose the **Image Storage Group** first. When its master node has more
+than one pool, the **Storage pool** field offers the default and any eligible
+alternatives. The folder shown before **Image Path** follows the selection.
+Changing the group reloads its pool list and temporarily disables **Create**.
+If the list cannot be read, the form says “The storage pools could not be
+read. The image goes to the default pool.”
+
+![[native-pools-image-create-light.png|Storage pool selector on the image create form, light theme]]
+
+![[native-pools-image-create-dark.png|Storage pool selector on the image create form, dark theme]]
+
+If a selected pool is disabled before you submit the form, FOG refuses
+creation with “This storage pool is turned off.” Other storage nodes choose
+their own default pools. The image's **General** tab shows the resolved pool
+or explains why its folder is unavailable. The pool choice is fixed after
+creation. See [[1.6/management/web/images#Storage pool|Image management]].
+
+![[native-pools-image-general-light.png|Read-only storage pool on the image General tab, light theme]]
+
+![[native-pools-image-general-dark.png|Read-only storage pool on the image General tab, dark theme]]
 
 ## Remove an unused pool
 
-Select the pools and choose **Remove selected**. FOG reports each refusal with
-its pool path. A pool remains in use while an image, archived generation,
-active task, or pending delete needs it. For a queued delete, open **Task
-Management** → **Queued Path Deletions** to see its state or cancel it.
+Select the pools, choose **Remove selected**, and confirm with **Remove**.
+FOG reports each refusal with its pool path. A pool remains in use while an
+image, archived generation, active task, or pending delete needs it. For a
+queued delete, open **Task Management** → **Queued Path Deletions** to see
+its state or cancel it.
+
+![[native-pools-remove-light.png|Remove storage pools confirmation dialog, light theme]]
+
+![[native-pools-remove-dark.png|Remove storage pools confirmation dialog, dark theme]]
 
 Removing an unused pool leaves its image and archive files on disk. FOG
 cleans up partial HTTPS uploads that were interrupted. If a failed capture
@@ -231,9 +296,16 @@ the files on the sending node. A pool without a copy receives the
 whole image in one pass.
 
 An interrupted transfer can leave files from different versions on the
-destination. After the connection recovers, wait for the next replication
-pass and verify the destination copy before deploying from it.
-[Replication change](https://github.com/FOGProject/fogproject/pull/4252)
+destination. On builds with the [replication verification fix](https://github.com/FOGProject/fogproject/pull/4337),
+when global image verification is enabled, FOG marks a previously verified
+copy as **Pending** before changing its files. This also applies when
+automatic image repair (`IMAGEVERIFYREPAIR`) is off.
+The **Require Verified** deploy policy skips that copy until
+verification succeeds. The **Off** policy does not use verification status
+to decide whether the copy can deploy. After the connection recovers, wait
+for replication and confirm the destination is **Verified** for the current
+generation before deploying from it.
+[Replication comparison and retry behavior](https://github.com/FOGProject/fogproject/pull/4252)
 
 ## Replace a disk intentionally
 
