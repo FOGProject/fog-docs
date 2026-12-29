@@ -68,8 +68,13 @@ starts the capture from the beginning.
 - **Windows started in between, with Fast Startup on:** FOS cannot change the
   drive then. It says so and stops. Start Windows, run `shutdown /s /t 0`, and
   capture again.
-- **You changed the partitions yourself in between:** FOS leaves your partitions
-  as they are.
+- **You changed the partitions yourself in between, or put new data on one that was
+  moved:** FOS leaves your partitions as they are.
+- **FOS stops with `FOS cannot tell which is right`:** the power was cut while a
+  partition was moved, and there is data at its old and at its new place. FOS
+  changed nothing. The message has one command for each choice. Run the one you
+  want in a debug capture task, and capture again. In doubt, make a copy of the disk
+  first.
 - **Only a resizable capture does this.** Another image type leaves the partitions
   small.
 - **The record needs 16 KiB of empty space before the first partition.** Almost
