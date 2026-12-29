@@ -19,6 +19,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[management/web/roles#Who can change a task type through the API|Changing a task type through the API]]
+  needs a role that can start all task types. Other roles get a 403 error.
 - [[1.6/management/web/config#Work on the ticked files|Local boot files]]: on
   the **Local files** tab, **Keep**, **Set as default** and **Delete** are now
   below the table and work on the ticked rows.
