@@ -345,7 +345,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   page load.
 - A list of ids in an API request takes at most 2500 ids, on every version of
   the API. A longer list was accepted before. It now answers 422, or 400 on the
-  unversioned routes, and FOG writes nothing. See
+  unversioned routes, and FOG writes nothing. An edit of the hosts or the users
+  of an object counts only the ids that it adds. See
   [[kb/integrations/api-v2#A list of ids has a limit|the limit of a list of ids]].
 - An API upload of snapin files with more files than PHP takes in one request
   (`max_file_uploads`, 20 by default) is refused. Before, FOG stored the first

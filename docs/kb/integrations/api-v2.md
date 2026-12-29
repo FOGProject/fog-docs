@@ -177,10 +177,9 @@ longer list answers 422 `validation.invalid`, which names the field and the
 limit, and FOG writes nothing. On version 1 the answer is the same, and on the
 unversioned routes it is 400. A list in an answer has no limit.
 
-A write replaces the whole list. So the API cannot change the hosts of a group
-that has more than 2500 with this list. Leave `hostIds` out when you edit
-another field of such a group. To add or remove one host, use the web interface
-or `groupassociation` on version 1.
+When you edit the hosts or the users of an object, only the ids that you add
+count. So a group with 3000 hosts can get or lose one host: send the whole new
+list in `hostIds`. One request can add at most 2500.
 
 ## Errors
 
