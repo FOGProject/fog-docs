@@ -147,6 +147,13 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   role that has `module.view` and `module.edit` can still add and remove the
   hosts of a module. Add `service.view` and `service.edit` to the role if it
   must also change the default.
+- [[management/web/roles#All is not the same as Administrator|A role holds only the permissions that you tick]].
+  Before, a role with every box of an area ticked also got each new permission
+  of that area. After an update, look at the roles that need a new permission
+  and tick it. **Administrator (full access)** still covers everything.
+- The [[management/web/roles#The Permissions tab in FOG 1.9|Permissions tab of a role]]
+  shows the areas in groups, and has buttons that fill the boxes. The **Task
+  Types** tab is a table, and **Allow selected** saves at once.
 - The web interface no longer creates, renames, deletes, imports or exports
   client modules, because FOG works only with its own. The REST API still
   imports and exports them. A refused request can get the message "A client
