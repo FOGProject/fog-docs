@@ -19,6 +19,15 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- On the dashboard, the
+  [[management/web/dashboard#Needs attention|Needs attention]] card replaces
+  **System Overview**. The server address, load and uptime are no longer on the
+  dashboard. The load and uptime of each storage node are on its
+  [[1.6/management/web/storage-node#Information tab|Information tab]]. The three
+  messages about pending hosts, MACs and agents are now lines in the card. A
+  plugin that hooks `DASHBOARD_SYSTEM_FIELDS` gets an empty `fields` array, so a
+  plugin that changed one of the old rows finds nothing to change. Fields that a
+  plugin adds show below the lines.
 - In the lists **Storage Pools** of a storage node, **Deliveries** of a webhook
   and **Software** of a host, group or bundle, a click anywhere on a row
   selects it. There is no checkbox any more.
