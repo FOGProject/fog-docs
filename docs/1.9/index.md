@@ -55,7 +55,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   **Edit**, **Delete**, **Enable** and **Disable** are below the table and work
   on the ticked rows. No row has its own buttons any more. These tables show a
   page of rows at a time.
-- [[management/web/network#VLANs|The VLANs and DNS Names pages use the standard table]]:
+- The [[management/web/network#VLANs|VLANs]] and
+  [[management/web/network#DNS Names|DNS Names]] pages use the standard table:
   to remove a server name, you now tick it and click **Remove selected**, and
   FOG asks first. **Confirm** for a VLAN change is in a yellow line above the
   table, not in the row. These tables show a page of rows at a time. A `POST` to

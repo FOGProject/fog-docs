@@ -1193,9 +1193,9 @@ Read the warnings in the dialog before you click **Apply**:
 ### Confirm the change
 
 The FOGNetworkServices service makes the change and then waits for you. A
-yellow line shows above the table. It names the interface, for example "The new
-VLAN enp0s8.30 waits for confirmation." or "The removal of enp0s8.30 waits for
-confirmation." It also shows the time left, as "Seconds left to confirm: 90".
+yellow line shows above the table. It names the interface, for example **The new
+VLAN enp0s8.30 waits for confirmation.** or **The removal of enp0s8.30 waits for
+confirmation.** It also shows the time left, as **Seconds left to confirm: 90**.
 Click **Confirm** in that line before the time ends.
 
 If you do not confirm, the server undoes the change by itself. This protects
@@ -1320,8 +1320,8 @@ To remove a name:
 - In **Names Added Here**, tick the row of the name. You can remove one name at
   a time.
 - Click **Remove selected**.
-- The dialog shows the name and says "FOG issues the web certificate again
-  without this name." Click **Remove**.
+- The dialog shows the name and says **FOG issues the web certificate again
+  without this name.** Click **Remove**.
 
 FOG removes only a name that was added on this page. The server name, the names
 `fogserver` and `fog-server`, and the names given to the installer cannot be
