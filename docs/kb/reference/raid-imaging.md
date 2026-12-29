@@ -144,8 +144,8 @@ assembles the array it finds.
 
 ## The RAID state line
 
-Before a capture and a deploy, FOS prints one line for each RAID volume that it
-images:
+Before a capture, before a deploy and after a deploy, FOS prints one line for
+each RAID volume that it images:
 
 ```
  * RAID before deployment for /dev/md126: synchronizing (resync) 25%
@@ -160,6 +160,16 @@ images:
 
 The line stops nothing. A capture or a deploy during a synchronization works,
 but it can be slower.
+
+After a deploy, FOS also warns when a member disk is missing or failed:
+
+```
+ * WARNING: RAID array /dev/md126 is degraded after deployment (1 missing or failed members).
+```
+
+The deploy still finishes as a success, because the image is on the volume.
+Replace the failed disk, and let the volume synchronize. In a **Debug** task,
+the lines are in `/tmp/fog-raid.log` too, until the computer restarts.
 
 > [!note]
 > **FOS version.** The `mdmon` check and the state line are in FOS built after
