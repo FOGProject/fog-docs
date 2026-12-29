@@ -489,7 +489,8 @@ NAS too. A user with `storagenode.edit` sees the state:
 | State | What it means | What to do |
 |---|---|---|
 | **OK** | The folder shows its ID. | Nothing |
-| **New** | FOG gives the store an ID, or records it, in the next pass. | Nothing. When it stays for more than an hour, read the log of FOGFileDeleter. |
+| **Shared by two groups** | A storage node of another storage group uses the same folder. A delete in one group removes the images of the other. | See [[1.6/management/web/storage-node#One image store in two storage groups\|One image store in two storage groups]]. |
+| **New** | FOG gives the store an ID, or records it, in the next pass. | Nothing. A pass runs every 4 hours by default (`FILEDELETEQUEUESLEEPTIME`), and when the FOGFileDeleter service starts. When the state stays after a pass, read the log of FOGFileDeleter. |
 | **No .mntcheck file** | The disk is possibly not mounted. | Mount the disk. For a new disk, run the FOG installer on the node, or make an empty `.mntcheck` file in the folder. |
 | **ID lost** or **Another ID** | The share is possibly not mounted, or the disk is new. | Mount the share. For a new disk, click **Use as a new image store**. |
 | **Copy** | The folder looks like a copy of another image store. | When it is a store of its own, click **Use as a new image store**. |
