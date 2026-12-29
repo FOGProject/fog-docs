@@ -28,6 +28,19 @@ user, and it does not know the users who are signed in to the main server.
 The fix is on `dev-branch` (fogproject#4288). Update the main server and the
 storage node. If a log cannot be read, the page now shows the reason.
 
+The main server signs this request with the key of the node. A storage node
+that the FOG installer set up gets its key by itself. If the page shows
+`This storage node has no node key`, the node is usually a full FOG server that
+you added as a storage node. Then do this:
+
+1. On that server, run `php bin/fog-node-key.php --show` in the FOG source
+   folder. Copy the key.
+2. On the main server, open **Storage → Storage Nodes** and select the node.
+3. Paste the key in **Node API Signing Key** and save.
+
+The key of the main server is never used for a log. With it, a node could read
+the logs of the main server.
+
 ## Workaround for older versions
 
 Read the file on the storage node:
