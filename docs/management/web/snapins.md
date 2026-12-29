@@ -252,6 +252,29 @@ field picks the OS that runs it: Any, Windows, Linux or macOS. A snapin set
 to an OS with no agent on the host stays queued and never runs. See
 [[fog-agent#Snapins|The FOG Agent: Snapins]].
 
+## Choose the primary storage group
+
+>[!info] Applies to FOG 1.9 and later
+
+On the snapin's **Storage Groups** tab, the **Primary** column of the table marks
+the primary group. If no group is set as primary, FOG uses the lowest
+associated group. To choose another one:
+
+1. Tick one associated group that is not the primary group.
+2. Click **Make primary**.
+3. Read the question, then click **Make primary** again.
+
+>[!warning]
+>FOG copies this snapin from the new primary group to the other groups and
+>replaces their file. Make sure that the new primary group has the right file
+>before you confirm.
+
+The checkbox of the primary group is locked while another group is associated.
+Make another group primary first, or use **Remove selected**.
+
+A request that names a group that is not associated is refused with
+`This storage group is not associated. Nothing was changed.`
+
 ## Snapins Overview
 
 >[!info]
