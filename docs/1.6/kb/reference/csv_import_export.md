@@ -34,6 +34,16 @@ as CSV files from each object's **Import** / **Export** page — see
 [[1.6/management/web/hosts|Host Management]] for where to find the Import Hosts page in the UI.
 
 >[!info] Applies to FOG 1.9 and later
+>When your role may both export and import, the menu has one
+>**Import & Export** entry in place of the two. It opens one page, also titled
+>**Import & Export**, with the export part first and the import part below it.
+>Importing needs the create permission (`<class>.create`, for example
+>`host.create`), and importing storage nodes also needs full access. A user who
+>may use only one of the two keeps that menu entry, with its own name.
+>Bookmarks to the old pages still work: a bookmarked import page shows the
+>import part alone.
+
+>[!info] Applies to FOG 1.9 and later
 >The web interface has no import or export for modules. Use the
 >[[#Through the API|REST API]].
 
@@ -77,7 +87,9 @@ as CSV files from each object's **Import** / **Export** page — see
 ## Exporting
 
 Each object type has an **Export** page (for example *Hosts
- → Export Hosts*) with a row of buttons above the table:
+ → Export Hosts*) with a row of buttons above the table. In FOG 1.9 and
+later, a user who may also import opens **Import & Export** in the menu, and
+the export part is at the top of that page:
 
 - **CSV (All)** — the recommended way to get a complete, import-ready file. It
   exports **every** item that matches the current search, server-side, as a CSV

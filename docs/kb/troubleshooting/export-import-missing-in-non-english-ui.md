@@ -7,6 +7,7 @@ description: Why the Export and Import sub-menu entries showed only in English, 
 context_id: export-import-missing-in-non-english-ui
 tags:
     - troubleshooting
+    - 1_9-changes
     - import
     - export
     - language
@@ -16,6 +17,10 @@ tags:
 
 >[!info] FOG 1.6 and later
 >The fix is in FOG 1.7.0.
+
+>[!info] Applies to FOG 1.9 and later
+>A user who may both export and import sees one **Import & Export** entry, not
+>two separate entries. Bookmarks to the old pages still work.
 
 ## Symptom
 

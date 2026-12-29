@@ -6,6 +6,7 @@ description: index page for hosts
 context_id: hosts
 tags:
     - 1_7-changes
+    - 1_9-changes
     - in-progress
     - management
     - hosts
@@ -96,6 +97,11 @@ that export page. The `hardwareModelID` field contains the model name.
 The `otherTag1` and `otherTag2` fields contain the inventory tag values
 as plain text. You can import the file again. **Import Hosts** accepts the two
 tag columns, but it does not write the tag values to the hosts.
+
+>[!info] Applies to FOG 1.9 and later
+>When your role may both export and import hosts, the **Hosts** menu has one
+>**Import & Export** entry. It opens one page with the export part at the top
+>and the import part below it.
 
 ## Adding a new host
 
@@ -348,7 +354,9 @@ let the rules choose, leave **Automatic**. See
 1.  After the file is prepared and saved, you will need to log into the
     FOG Management Portal.
 2.  Then click on the Hosts icon .
-3.  On the left-hand menu, click on **Import Hosts**.
+3.  On the left-hand menu, click on **Import Hosts**. In FOG 1.9 and later, a
+    user who may also export clicks **Import & Export**, and uses the import
+    part below the export part.
 4.  Browse for your file, then click "**Upload CSV**".
 
 #### Create CSV From Network Scan
