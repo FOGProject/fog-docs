@@ -9,6 +9,7 @@ description: Reading FOG's certificate chain from the web UI, importing a corpor
 context_id: certificates-page
 tags:
     - 1_6-changes
+    - 1_9-changes
     - management
     - web-management
     - certificates
@@ -86,16 +87,20 @@ FOG (an ACME client, a corporate issuance process).
 
 ### The certificate chain
 
-Every certificate this server holds, in a table with the columns
-**Certificate**, **Subject**, **Expires** and **SHA-256**. You can search and
-sort the table. To download a certificate, select its row, then click
-**Download** below the table, on the right.
+Every certificate this server holds, with subject and expiry.
+
+In FOG 1.9 and later, they are in a table with the columns **Certificate**,
+**Subject**, **Expires** and **SHA-256**. You can search and sort the table. To
+download a certificate, select its row, then click **Download** below the table,
+on the right.
 
 - You can select only one row at a time.
 - **Download** is off when no row is selected, and when a search hides the
   selected row. Its tooltip then says "Select a certificate first".
 - One click on a fingerprint marks all of it, ready to copy. That click does not
   select the row.
+
+Before FOG 1.9, each row has its own **Download** link.
 
 | Row | What it is |
 |---|---|
