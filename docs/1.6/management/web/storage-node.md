@@ -451,6 +451,25 @@ The passive data ports do not change. See
 >The **Storage Pools** tab of a node lists its
 >[[installation/server/native-storage-pools|additional image storage pools]].
 
+The **Storage pools** card holds a table with the columns **Path**, **State**,
+**Space**, **Images**, **Minimum free space** and **Default**. You can search and
+sort the table. It shows its rows in pages, with a count line, and FOG saves its
+layout. **Space**, **Images** and **Minimum free space** sort by number.
+
+The buttons are below the table:
+
+| Button | What it does | Who sees it |
+|---|---|---|
+| **Edit selected** | Opens the **Edit storage pool** dialog. Select exactly one row first. | A user with `storagenode.edit` |
+| **Remove selected** | Removes the selected pools. See [[1.6/management/web/storage-node#Remove a pool\|Remove a pool]]. | A user with full access (`*`) |
+| **Add storage pool** | Opens the **Add storage pool** dialog. | A user with full access (`*`) |
+
+The row for the node's own folder has no checkbox while the folder has no pool
+record.
+
+The card **Commands to run on the node** is below the pools. Run its commands on
+the node, as root. FOG never runs them from this page.
+
 ### Not mounted
 
 When the disk of a pool is not mounted, the pool shows **Not mounted** with this
@@ -661,9 +680,10 @@ snapin again in the web UI, or run `touch` on the file.
 
 A storage node can have more than one IP address. A dual-stack node has an
 IPv4 address and an IPv6 address, for example. The **Addresses** tab of the
-node lists the extra addresses. Each row shows the **Address**, the
-**Family** (`IPv4` or `IPv6`) and an optional **Interface**. An empty list
-shows **No more addresses**.
+node lists the extra addresses in a table. Each row shows the **Address**, the
+**Family** (`IPv4` or `IPv6`) and an optional **Interface**. The buttons **Remove
+selected** and **Add address** are below the table. Only a user with full access
+(`*`) sees these buttons. Other users see the list, but cannot select rows.
 
 The **IP Address** field on the **General** tab stays the primary address.
 The extra addresses do not replace it. FOG uses an extra address when a
@@ -676,15 +696,24 @@ address too. See
 To add an address:
 
 1. Open the storage node and select the **Addresses** tab.
-2. Enter the address in **New Address**, for example `2001:db8::10`.
-3. Enter the **Interface** if you want to record it. It is optional.
-4. Click **Add**.
+2. Click **Add address**. A dialog opens.
+3. Enter the address in **Address**, for example `2001:db8::10`.
+4. Enter the **Interface** if you want to record it. It is optional.
+5. Click **Add**.
 
-To remove addresses, select their rows and click **Remove selected**. From
-FOG 1.8.1, adding and removing need full access (`*`). Before 1.8.1 they needed
-the `storagenode.edit` permission.
+The table shows the new address without a page reload.
 
-FOG refuses these addresses. Each refusal shows a message.
+To remove addresses:
+
+1. Select their rows and click **Remove selected**.
+2. FOG asks **Remove the selected addresses from this node?** To confirm, click
+   **Remove {0} selected**, where `{0}` is the number of selected rows.
+
+From FOG 1.8.1, adding and removing need full access (`*`). Before 1.8.1 they
+needed the `storagenode.edit` permission.
+
+FOG refuses these addresses. Each refusal shows a message. The dialog stays open
+with the text that you typed.
 
 | Refused | Message |
 | --- | --- |
@@ -716,9 +745,6 @@ node, and **Max Clients** counts for the whole NAS.
 To have a client network use an extra address:
 
 1. Add the address on the **Addresses** tab of the storage node.
-
-   ![[storage-node-addresses.png|The Addresses tab of a storage node. The table shows the extra address 10.0.2.5 with the family IPv4. Below it are the fields New Address and Interface, a red Remove selected button and a blue Add button]]
-
 2. Add the client network as a scope on **Network → DHCP Scopes**. If FOG does
    not manage DHCP there, add a
    [[management/web/network#Site-only scopes|site-only scope]].
