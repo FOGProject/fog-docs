@@ -10,6 +10,7 @@ aliases:
     - swagger.json
 tags:
     - 1_6-changes
+    - 1_9-changes
     - kb
     - integrations
     - api
@@ -140,23 +141,17 @@ their document stays 3.0.3. Nullable fields there are spelled `nullable: true`.
 
 > [!note] FOG 1.9 (Beta) and later
 
-The page has an **API version** list above the reference. The page starts with version 2. The list
-has three entries:
+The page has an **API version** list above the reference. It has three entries, and the page starts
+with version 2:
 
-| Entry | What it shows |
-|---|---|
-| **API v2 (newest)** | The `/api/v2` routes. This is the default. |
-| **API v1** | The `/api/v1` routes. |
-| **Old addresses without a version (deprecated)** | The frozen routes with no version prefix. |
+| Entry | What it shows | Server |
+|---|---|---|
+| **API v2 (newest)** | The `/api/v2` routes. | `<base>/api/v2` |
+| **API v1** | The `/api/v1` routes. | `<base>/api/v1` |
+| **Old addresses without a version (deprecated)** | The frozen routes with no version prefix. | `<base>` |
 
 Switching the entry changes the document. It also changes the server that **Try it out** sends the
-call to:
-
-| Entry | Server |
-|---|---|
-| **API v2 (newest)** | `<base>/api/v2` |
-| **API v1** | `<base>/api/v1` |
-| **Old addresses without a version (deprecated)** | `<base>` |
+call to.
 
 `<base>` is the address of your FOG server, for example `https://your-fog-server/fog`.
 
