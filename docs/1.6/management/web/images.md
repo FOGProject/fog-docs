@@ -1645,7 +1645,16 @@ that the restore made. A restore request has one of these states: Queued,
 Running, Placing, Done or Failed. An image with no request shows "No restore
 requests."
 
-Two buttons act on a generation:
+>[!info] Applies to FOG 1.9 and later
+>The two tables are standard tables, and no row has buttons of its own. Tick
+>rows of **Archived Generations**, then use **Delete selected**, **Restore
+>selected** or **Protect selected** below the table. See
+>[[management/web/image-archive#Buttons below the table (FOG 1.9)|Buttons below the table]].
+>If a list cannot be read, both tables show "Unable to load the generations of
+>this image."
+
+In FOG 1.8 and earlier, the buttons are in each row. These two act on a
+generation:
 
 - **Restore** shows only on an Archived row, and only for a user with the
   `image.create` permission. It makes a new, disabled image from the
