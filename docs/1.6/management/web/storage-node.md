@@ -1287,10 +1287,11 @@ phone, the two columns are one above the other.
 | Right | **Processor** (one line), **Memory** and **Disk** |
 
 **Memory** and **Disk** show the used, total and free sizes. A bar shows the
-used part. Update the node if you see no bars. The disk bar changes color at 75 percent and again at 90 percent.
-The memory bar does not change color, because high use of memory is normal.
-Linux keeps files in memory as cache. The free memory size does not include
-that cache, so used and free do not add up to the total.
+used part. Update the node if you see no bars. The disk bar changes color at
+75 percent and again at 90 percent. The memory bar does not change color,
+because high use of memory is normal. Linux keeps files in memory as cache. The
+free memory size does not include that cache, so used and free do not add up to
+the total.
 
 The **Network Interfaces** card is one table, with one row for each interface:
 **Interface**, **MAC Address**, **Received**, **Sent**, **Errors** and
