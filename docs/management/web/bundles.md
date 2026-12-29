@@ -54,12 +54,15 @@ membership. Those features read host groups only.
 ## Create a bundle
 
 1. Open **Bundles** in the main menu.
-2. Click **Create New Bundle**.
+2. In FOG 1.9 and later, **Bundles** opens the list. Click **Add**. In earlier
+   versions, click **Create New Bundle**.
 3. Enter the **Bundle Name**. The name must be unique.
 4. Enter a **Description**. The description is optional.
-5. Click **Create New Bundle** to save.
+5. Save the form.
 
-The bundle page opens. It has these tabs:
+In FOG 1.9 and later, the dialog closes and the list updates. Open the new
+bundle from the list. In earlier versions, the bundle page opens. The bundle
+page has these tabs:
 
 | Tab | What it does |
 |---|---|

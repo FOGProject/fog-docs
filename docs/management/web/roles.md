@@ -144,7 +144,8 @@ menu.
 
 ### Creating a role
 
-1. Go to **Roles → Create New Role**.
+1. In FOG 1.9 and later, click **Roles** to open the list, then click **Add**.
+   In earlier versions, go to **Roles → Create New Role**.
 2. Give the role a unique name (and optionally a description), then
    click **Create**.
 3. Open the new role and use its tabs:

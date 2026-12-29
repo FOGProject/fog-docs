@@ -41,7 +41,9 @@ The script is `utils/FOGDhcpImport/Import-FogDhcpLeases.ps1` in the
 
 The script needs an account that can import leases and do nothing else.
 
-1. Go to **Roles → Create New Role**. Name it, for example, `Lease import`.
+1. In FOG 1.9 and later, click **Roles** to open the list, then click **Add**.
+   In earlier versions, go to **Roles → Create New Role**. Name the role, for
+   example, `Lease import`.
 2. Open the role. On the **Permissions** tab, tick only the **Lease import**
    box in the **Network** row. This is the `network.leaseimport` permission.
    Click **Update**.

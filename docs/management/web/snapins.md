@@ -70,7 +70,8 @@ If that limit is lower than your file, or an upload is refused, see
 [Video Tutorial](http://freeghost.sourceforge.net/videotutorials/CreateSnapin.swf.html)
 
 1.  In the FOG Management Portal click on the Snapin Icon (Puzzle Pieces).
-2.  On the left-hand menu click on the New Snapin Button.
+2.  In FOG 1.9 and later, open the snapin list and click **Add**. In earlier
+    versions, on the left-hand menu click on the New Snapin Button.
 3.  Enter a Snapin Name and Description.
 4.  Browse to the snapin file you wish to upload.
 5.  If you want the computer to restart after the snapin is installed click on the "Reboot after install"

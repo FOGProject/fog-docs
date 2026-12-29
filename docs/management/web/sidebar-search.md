@@ -28,9 +28,12 @@ contains what you typed. Each entry shows the menu it is under. For example,
 `host` gives:
 
 - Hosts › List All Hosts
-- Hosts › Create New Host
 - Hosts › Pending Hosts
 - Reports › Host Product Keys
+
+Before FOG 1.9, the list also shows **Hosts › Create New Host**. In FOG 1.9 and
+later, the menu has no such entry. To create a host, open the host list and
+click **Add**.
 
 Select an entry to open that page. Use this when the sidebar is long or your
 screen is small. You do not have to open the menu to find a page.

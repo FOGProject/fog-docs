@@ -133,10 +133,11 @@ has a different layout, find the three files by name.
 4. Choose the **BCD store (bcd)**, **boot.sdi** and **boot.wim** files.
 5. Save the form.
 
-The **Create New WinPE Boot Media** entry in the sidebar still opens the same
-form as a page. The dialog and the page check the name and the files in the same
-way. Both show the progress of a large upload. After a create from the dialog,
-the list is read again.
+In FOG 1.9 and later, the sidebar has no **Create New WinPE Boot Media**
+entry, but a bookmark to that page (`?node=winpe&sub=add`) still works. In FOG
+1.8, the entry opens the same form as a page. The dialog and the page check the
+name and the files in the same way. Both show the progress of a large upload.
+After a create from the dialog, the list is read again.
 
 FOG refuses a set that has fewer than three files:
 `Choose all three files: the BCD store, boot.sdi and boot.wim.`
