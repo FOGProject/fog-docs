@@ -254,6 +254,35 @@ Two controls help you register the machines that the external server serves:
 The upload needs the `network.leaseimport` permission. An account with only
 this permission can upload leases and can do nothing else in the API.
 
+## Work on the ticked rows
+
+The **Reservations**, **DHCP Scopes** and **DNS Records** tables work the same
+way. Tick one or more rows, then use the buttons below the table. No row has
+buttons of its own.
+
+| Button | Rows | What it does |
+|---|---|---|
+| **Delete selected** | One or more | Lists the ticked rows and asks you to confirm. |
+| **Edit selected** | Exactly one | Opens the form for that row. |
+| **Enable selected** | One or more | Enables the ticked rows that are disabled. |
+| **Disable selected** | One or more | Disables the ticked rows that are enabled. It is in the menu of **Enable selected**. |
+
+FOG handles the rows one at a time, and a row that it refuses does not stop the
+next one:
+
+- A refused row stays in the delete dialog with its reason. Deleting again asks
+  only for the rows that are left.
+- Closing the delete dialog stops the rows that are not sent yet. It does not
+  bring back a row that is already deleted.
+- A request that gets no answer also stops the rows that are not sent yet.
+- A row that FOG refuses to enable or disable keeps its tick, so you can try
+  again.
+
+Each table shows a page of rows at a time, and you can search and sort it.
+Addresses and numbers sort by value, so `10.0.0.9` comes before `10.0.0.10`.
+After a change, only the table loads again. Your search text and page number
+stay.
+
 ## Reservations
 
 >[!info] Applies to FOG 1.7.0 and later
@@ -308,34 +337,6 @@ it cannot be the network address or an address of this server. On Kea, FOG
 writes an IPv6 reservation into the scope's own subnet. Two reservations cannot
 share a client or an address. With dnsmasq in proxy DHCP mode, nothing can be
 reserved.
-
-### Work on the ticked rows
-
-The **Reservations**, **DHCP Scopes** and **DNS Records** tables work the same
-way. Tick one or more rows, then use the buttons below the table. No row has
-buttons of its own.
-
-| Button | Rows | What it does |
-|---|---|---|
-| **Delete selected** | One or more | Lists the ticked rows and asks you to confirm. |
-| **Edit selected** | Exactly one | Opens the form for that row. |
-| **Enable selected** | One or more | Enables the ticked rows that are disabled. |
-| **Disable selected** | One or more | Disables the ticked rows that are enabled. It is in the menu of **Enable selected**. |
-
-FOG handles the rows one at a time, and a row that it refuses does not stop the
-next one:
-
-- A refused row stays in the delete dialog with its reason. Deleting again asks
-  only for the rows that are left.
-- Closing the delete dialog stops the rows that are not sent yet. It does not
-  bring back a row that is already deleted.
-- A row that FOG refuses to enable or disable keeps its tick, so you can try
-  again.
-
-Each table shows a page of rows at a time, and you can search and sort it.
-Addresses and numbers sort by value, so `10.0.0.9` comes before `10.0.0.10`.
-After a change, only the table loads again. Your search text and page number
-stay.
 
 ### Reserve a group
 
@@ -416,11 +417,12 @@ networks than the network of the FOG interface. A **scope** is one more subnet w
 address range. The page opens with the `settings.view` permission. To add,
 edit, enable, disable or delete a scope, you need `settings.edit`.
 
-The first row is the **Primary** network: the subnet of the FOG interface, from
-**Network → Settings**. You change it on that page, not here.
+When the page opens, the first row is the **Primary** network: the subnet of
+the FOG interface, from **Network → Settings**. You change it on that page, not
+here.
 
 To edit, delete, enable or disable scopes, tick their rows and use the buttons
-below the table. You cannot tick a **Primary** row, also not with Select All.
+below the table. You cannot tick a **Primary** row, and Select All skips it.
 See [[#Work on the ticked rows]].
 
 A scope is one of two kinds:
