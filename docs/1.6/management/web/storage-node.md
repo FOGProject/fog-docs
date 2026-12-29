@@ -1263,6 +1263,31 @@ more CPU time. In the lab, capture did not take longer on 12 CPUs.
 >[!note]
 >Master node status also decides which node transmits a multicast session, so a site whose node is not a master cannot serve multicast locally even with the image replicated to it. If you multicast to more than one site, see [[1.6/management/web/multicast#Multicast across multiple sites|Multicast across multiple sites]].
 
+### Change the master of a storage group
+
+>[!info] Applies to FOG 1.9 and later
+
+On the **Storage Nodes** tab of the storage group, the **Master** column of the
+table marks the master of this group.
+
+>[!warning] The new master can delete files on the other nodes
+>FOG copies the images and snapins of the new master to the other nodes of the
+>group. Files that differ there are replaced, and files that the new master does
+>not have can be deleted there. Captures also go to the new master. Make sure
+>that it has all images and snapins of this group before you confirm.
+
+To choose another master:
+
+1. Tick one node of this group that is not the master.
+2. Click **Make master**.
+3. Read the question, which names the node, then confirm it.
+
+If another user moved the node out of the group while the page was open, FOG
+refuses with
+`This storage node is not in this storage group. Nothing was changed.` Load the
+page again. If a database error stops the change, FOG shows
+`Storage Group Update Failed`.
+
 ## Moving and deleting nodes (1.6)
 
 >[!info] FOG 1.6
@@ -1288,6 +1313,20 @@ multicast, and nothing will ever assign it work.
   back to choosing the best node in its group.
 
 For the full set of rules and what a refused delete looks like, see [[1.6/kb/reference/referential-integrity|Referential Integrity]].
+
+### Moving a master node
+
+>[!info] Applies to FOG 1.9 and later
+
+A node that you move on the **Storage Nodes** tab of a group arrives as a normal
+member, also when it was the master of the group that it leaves. There is one
+exception: a master that you move alone into a group with no nodes stays a
+master.
+
+>[!warning] Choose a new master for the group that the node leaves
+>If the node was the master there, replication in that group stops until you
+>choose a new master. See
+>[[1.6/management/web/storage-node#Change the master of a storage group|Change the master of a storage group]].
 
 ## Information tab
 
