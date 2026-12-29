@@ -19,6 +19,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- The backup boot files on **Versions & Updates** are in the column **Backups**
+  of the table. The closed section is gone. See
+  [[1.6/management/web/config#Backup boot files|Backup boot files]].
 - Export and Import are one menu entry, **Import & Export**, and one page. You
   see a part only when your role lets you use it. Bookmarks to the old pages
   still work. See [[1.6/kb/reference/csv_import_export|CSV Import / Export]].
