@@ -156,7 +156,7 @@ full name, the version and the release tag of each one. If the file itself is
 missing, its backup has a row of its own with the badge **Backup**.
 
 To go back to a backup, note its name. Then open **Imaging → Boot → Kernels &
-Inits**, tab **Local files**. When there is a backup, a line below the table
+Inits**, tab [[#Local boot files|Local files]]. When there is a backup, a line below the table
 links to **Kernels & Inits**.
 
 >[!warning] The next install removes a backup
@@ -265,6 +265,66 @@ download, signing and upload paths. When installing a pair, FOG downloads both
 files before either enters installation. The version overview and channel
 selector leave FOG server updates to the administrator. The overview never
 changes a paired server.
+
+## Local boot files
+
+>[!info] Applies to FOG 1.9 and later
+
+Open **Imaging → Boot → Kernels & Inits**, then **Kernel Update** or **Initrd
+Update**, and the **Local files** tab. It lists the files in the boot directory
+on the FOG server, and says what each file is for. Both pages show the same list.
+To see the list, you need `settings.view`.
+
+You can search and sort the list, choose the columns that show, and use
+**Refresh**.
+
+| Column | What it shows |
+| --- | --- |
+| **File** | The name of the file. It also names the other files with the same contents. |
+| **Role** | **FOS Kernel**, **FOS Init**, **Boot Payload** or **Unclassified**. |
+| **Version** | The version of the file, when FOG can read it. |
+| **FOS Release** | The release tag of the file, or the reason that there is none. |
+| **Size** | The size of the file. |
+| **Modified** | When the file last changed. |
+| **In use as** | The settings that use the file as a default. Each setting has its own badge. |
+| **Keep** | **Kept** when the file is [[management/server/supported-customizations#Marking a boot file to keep\|marked to keep]]. |
+
+When FOG cannot read the boot directory, the tab shows this message in place of
+the list, with the folder in it:
+`The boot directory cannot be read. <folder> Check FOG_TFTP_PXE_KERNEL_DIR.`
+When the list does not load, the table says so. It does not show an empty
+directory.
+
+### Work on the ticked files
+
+Tick one or more files, then use the buttons below the table. With only
+`settings.view`, the list has no ticks and no buttons.
+
+| Button | What it does |
+| --- | --- |
+| **Delete selected** | Deletes the ticked files. A dialog names them first. |
+| **Keep selected** | Marks the ticked files to keep. |
+| **Stop keeping selected** | In the menu of **Keep selected**. Removes the mark from the ticked files. |
+| **Set as default** | Makes one file the default for a setting. A dialog offers only the settings that fit the role of the file. |
+
+- **Delete selected** is off when a ticked file is kept, is in use as a default,
+  or is a file that FOG ships for the boot menu. A hint says why.
+- **Set as default** needs exactly one ticked file. It is off for an
+  **Unclassified** file, and a hint says why.
+
+FOG sends the files to the server one at a time:
+
+- When FOG refuses a file, it shows the reason. That file keeps its tick, and
+  FOG continues with the other files.
+- When the server gives no answer, FOG sends no more files.
+
+After the work, the table loads again. You stay on the tab, and the page number
+and the search text stay.
+
+>[!warning] Cancel does not bring back deleted files
+>**Cancel**, Esc or a click beside the delete dialog stops the files that FOG
+>has not sent yet. The files that are already deleted stay deleted. The file
+>that FOG is deleting at that moment can still be deleted.
 
 ## iPXE settings
 

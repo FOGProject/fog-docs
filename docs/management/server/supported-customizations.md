@@ -207,8 +207,10 @@ kernel carries its old signature and the signing key may have rotated.
 
 ### Marking a boot file to keep
 
-The kernel and init update pages list what is actually on disk, with a **Keep**
-button on each row. Marking a file copies it into
+The kernel and init update pages list what is actually on disk, on the **Local
+files** tab. To mark a file in FOG 1.9 and later, tick it and click
+[[1.6/management/web/config#Work on the ticked files|Keep selected]]. In FOG 1.8
+and earlier, click **Keep** on its row. Marking a file copies it into
 `/opt/fog/customizations/kernel-backups/keep/`, and a later run puts it back if
 it has gone missing from the live tree. Unmark it and the copy is removed.
 
