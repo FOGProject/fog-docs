@@ -40,6 +40,8 @@ FOG 1.6 has a new web UI, so the dashboard looks different. It shows the same fi
 | Imaging Over the last | middle row | yes, plus more time ranges |
 | Bandwidth | bottom row | yes |
 
+From FOG 1.9, the [[#Needs attention]] card is in the top left, in place of **System Overview**.
+
 What changed:
 
 -   The main navigation is a menu on the left side. The icon bar at the top of FOG 1.5 is gone. Click ☰ at the top to collapse the menu.
@@ -112,16 +114,59 @@ sudo /opt/fog/pki/renewal-helper --zone web
 
 A certificate from Let's Encrypt or your own CA is not renewed by FOG. Renew it where it is issued. See [[1.6/kb/reference/pki-zones#leaf-renewal|Leaf renewal]].
 
+## Needs attention
+
+>[!info] Applies to FOG 1.9 and later
+
+The **Needs attention** card is the top left card on this page. It replaces the **System Overview** card. It shows one line for each kind of problem that exists now. Each line has a count and is a link to the page that shows the problem.
+
+A line shows only when its count is more than 0, and only to a user who has its permission. The counts include only what that user may see. The lines are always in the order of this table.
+
+| Line | Counts | Permission | The link opens |
+|---|---|---|---|
+| "1 task failed in the last 24 hours", or "N tasks failed in the last 24 hours" | Tasks that failed in the last 24 hours and were not done again | `task.view` | The Recent tab of **Tasks**, with **Failed** and **All Types** selected |
+| "1 storage node does not answer", or "N storage nodes do not answer" | Enabled storage nodes that do not answer | `storagenode.view` | The page of the node when the count is 1, else the list of storage nodes |
+| "1 computer has a failing or hot disk", or "N computers have a failing or hot disk" | Hosts that are not pending, with a failing or hot disk in their latest disk health report | `host.view` | The [[1.6/management/web/reports#The Disk Health list\|Disk Health report]] |
+| "1 image has a copy that failed its check or cannot be read", or "N images have a copy that failed its check or cannot be read" | Images with such a copy on an enabled storage node | `image.view` | The [[1.6/management/web/reports#The Image Integrity list\|Image Integrity report]] |
+| "1 pending host", or "N pending hosts" | Pending hosts | `host.view` | The list of pending hosts |
+| "1 pending MAC", or "N pending MACs" | Pending MAC addresses | `host.view` | The list of pending MAC addresses |
+| "1 pending agent", or "N pending agents" | Agents that wait for approval | `host.view` | The list of pending agents |
+
+When there is no line to show, the card shows "Nothing needs attention". This covers only the checks that your permissions allow.
+
+### When a failed task or a damaged copy counts
+
+-   A failed task no longer counts when the same host has a newer complete task of the same type. For a failed deploy, a newer complete deploy of any deploy type counts too. A failed task with no host counts for the full 24 hours.
+-   A copy that failed its check counts only when the check was of the current generation of the image. A failed check of an older generation does not count. A copy that cannot be read counts.
+
+### Which storage nodes do not answer
+
+An enabled storage node counts as not answering when neither its web port nor SSH answers. This includes a NAS, or other [[1.6/management/web/storage-node#External storage (no FOG software)|external storage]]. A node that is not enabled is not checked.
+
+### Refresh times
+
+-   The storage node line refreshes every five minutes. The other lines refresh every minute.
+-   A browser tab that is hidden does not ask for new counts. It asks again when you show it.
+
+### Some checks gave no answer
+
+The card shows "Some checks gave no answer." when FOG does not know the whole answer. For example, a count cannot be read, a request to the server fails, or FOG cannot read your permissions. It also shows when the check of the storage nodes takes too long: after 10 seconds, FOG starts no more node checks, so some nodes are not checked.
+
+Do not read the card as all clear while this text shows. A problem can be missing from the card, a count of storage nodes can be too low, and a line can be from an earlier check.
+
+### Fields that plugins add
+
+A plugin can add fields to this card through `DASHBOARD_SYSTEM_FIELDS`. They show below the lines.
+
 ## System overview
 
--   The **System Overview** card is the top left card on this page.
+In FOG 1.8 and earlier, the **System Overview** card is the top left card on this page. From FOG 1.9, the [[#Needs attention]] card replaces it.
 
--   The information presented in this card is
+The information presented in this card is:
 
-    > -   **Web Server**: the IP address or hostname of your web server
-    > -   **Load Average**: the system load
-    > -   **System Uptime**: how long the system has been running
-    >     without restart
+-   **Web Server**: the IP address or hostname of your web server
+-   **Load Average**: the system load
+-   **System Uptime**: how long the system has been running without restart
 
 ## Storage Group Activity
 
