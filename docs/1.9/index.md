@@ -19,6 +19,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[1.6/management/web/config#Recently Deleted|Recently Deleted]] works on
+  several items at once. **Restore selected** is on the left, beside **Delete
+  permanently**. A click on a second row adds it to the selection.
 - [[management/web/dashboard#Side menu|The sections of the side menu open and close]],
   and FOG remembers this for each user. A click on an area such as Hosts opens
   it and shows its Overview. Click the arrow to only open or close it.

@@ -420,7 +420,7 @@ task type. Use **Queue Task** for a task that needs options, for example to
 >Open **Administration → Recently Deleted** to recover a deleted host.
 
 1. Set **Object type** to **Host**.
-2. Select the host and click **Restore**.
+2. Select the host and click **Restore selected**.
 3. Read any restore notes, then open the host to verify its configuration.
 
 The host keeps its original ID, saved MAC addresses, and available
