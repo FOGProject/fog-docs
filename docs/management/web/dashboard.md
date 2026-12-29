@@ -70,7 +70,7 @@ FOG shows the most serious notice. The others wait behind the **N more** button,
 
 A plugin can also add notices of its own.
 
-FOG checks the notices when the browser loads a page, and each time you open the dashboard. On other pages, FOG can use a result that is up to 5 minutes old. So a problem that you solved can still show there for that long. A link to another page does not refresh the notices. Open the dashboard to check again. The certificate is the exception: see [[#Certificate expiry warning]]. The notice about an image with no newest copy is also an exception: FOG checks it on each page.
+FOG checks the notices when the browser loads a page, and each time you open the dashboard. On other pages, FOG can use a result that is up to 5 minutes old. So a problem that you solved can still show there for that long. A link to another page does not refresh the notices. Open the dashboard to check again. The certificate is the exception: see [[#Certificate expiry warning]]. The 5 minutes do not apply to the notice about an image with no newest copy.
 
 ### Hide a notice
 

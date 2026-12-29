@@ -1212,7 +1212,9 @@ storage node, that node must confirm its files. Until it does, the pool keeps
 the older copy.
 
 >[!warning]
->Computers can still get the older copy from that storage node.
+>Computers can still get the older copy from that storage node. Do not count on
+>that node to give the newest capture until the wait is gone. To find the cause,
+>see [[#The reasons|the reasons]].
 
 FOG shows the wait in two places:
 
@@ -1232,8 +1234,7 @@ only the images, storage groups and storage nodes that you may see.
 
 Both go away when the storage node confirms the files, or when the last report
 of the wait is 24 hours old. The replicator renews the reason and the time of
-the last report at most once an hour, so the reason shown can be up to an hour
-old.
+the last report at most once an hour, so the reason shown can be out of date.
 
 #### The reasons
 
