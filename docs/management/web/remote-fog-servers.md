@@ -599,8 +599,8 @@ Snapin first.
 
 Available in FOG 1.7.2 and later.
 
-**Pull group** copies one host group of the source, and the hosts in it, to
-this server. It copies the records only. It copies no image files: pick the
+**Pull group** copies the ticked host groups of the source, and the hosts in
+them, to this server. It copies the records only. It copies no image files: pick the
 images the hosts use as shown above.
 
 The source token also needs `group.view` and `host.view`.
@@ -767,7 +767,7 @@ After the command:
 >Both servers need FOG 1.9 or later.
 
 **Apply source export** makes the hosts and groups of the source on this server,
-and updates them each time you click it. **Pull group** copies one group once.
+and updates them each time you click it. **Pull group** copies the ticked groups once.
 Apply knows which records it made, so it can update them later. It can also
 update a host that you [[#Bind an existing host|bind]].
 
