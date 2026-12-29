@@ -266,6 +266,12 @@ The parts of the graphs are links too. Click a slice of a ring, its legend entry
 
 With the keyboard, press Tab to reach the same links. Each graph has a list of its links, which shows while one of them has the focus.
 
+### Times in the Imaging Report
+
+**Started** and **Finished** show in your time zone and your date format. See [[display-timezone|Display Timezone]] and [[date-time-format|Date and Time Format]].
+
+The CSV export of the report also holds these two times in your time zone. It used to hold them in UTC, so do not compare the times in an older CSV file directly with those in a new one.
+
 ### Unregistered machines in the Imaging Report
 
 >[!info] Applies to FOG 1.6.1 and later
