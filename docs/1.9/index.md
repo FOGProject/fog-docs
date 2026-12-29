@@ -278,16 +278,25 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   Check the free space and the permissions of the image folder on the storage
   node, then capture again.
 - A permanent delete of an image or snapin keeps its files when another image or
-  snapin on **any** storage node can use the same path. Two storage nodes can use
-  one folder on a NAS, and FOG cannot see that. While the other entry is in
+  snapin on **any** storage node can use the same path. While the other entry is in
   Recently Deleted, the files stay and the delete waits. When your storage nodes
   have separate disks, some files stay that FOG deleted before. The log of
   FOGFileDeleter names them. See
   [[kb/troubleshooting/capture-refused-image-folder-holds-another-image#The file deleter keeps a folder|The file deleter keeps a folder]].
 - An imaging engine change is also refused when an image on another storage node
   has a path around the image folder, or when such an entry is in Recently Deleted.
-- Mount a NAS at the same depth on each storage node that uses it. With different
-  depths, such as `/nas` and `/nas/images`, FOG cannot see that the folder is the same.
+- FOG gives each image store a unique ID, in the file `.fog-store-id` in the image
+  folder. With it, FOG sees that two storage nodes use one folder of a NAS, also when
+  they mount it at different depths. See
+  [[1.6/management/web/storage-node#Image stores and their IDs|Image stores and their IDs]].
+  - A save of a storage node, a move to another storage group, and a new storage pool
+    are refused when a node of another storage group uses the same folder. Storage
+    groups that share a folder already keep working, with a warning.
+  - The files of a deleted image stay for now while a storage node or its share hangs, or
+    when an image store does not show the ID that it had. See
+    [[kb/troubleshooting/image-delete-waits-store-id|A Deleted Image Waits — The Image Store Does Not Show Its ID]].
+- When you upload a snapin file again, FOG cancels a waiting delete of the same file
+  name in every storage group.
 - A deploy or a multicast is refused when no storage node can send the image,
   because its [[installation/server/native-storage-pools#Deploy from a pool|storage pool]]
   is turned off or the disk of the pool is not mounted. Before, FOG made the
@@ -352,6 +361,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - An API upload of snapin files with more files than PHP takes in one request
   (`max_file_uploads`, 20 by default) is refused. Before, FOG stored the first
   files and answered success. Send the files in more than one request.
+- On [[management/web/certificates#The certificate chain|**Certificates**]],
+  select a certificate and click **Download** below the table. The links in the
+  rows are gone.
+- [[1.6/management/web/reports#Open the rows behind a graph|A click on the legend of a ring in a report]]
+  opens the rows of that slice. It no longer hides the slice.
 
 ## Management
 
@@ -363,6 +377,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   slow ones
 - [[1.6/management/web/reports#Open the rows behind a number|Open the rows behind a number]]:
   click a number at the top of a report to see its rows
+- [[1.6/management/web/reports#Open the rows behind a graph|Open the rows behind a graph]]:
+  click a part of a report graph to see its rows
 - [[management/server/fog-share|Share a Folder with SMB or NFS]]: share a
   folder of a server or storage node, read-only or writable for named SMB
   users, with the `fog-share` command
@@ -433,6 +449,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   let **Apply source export** update a host that is already on this server
 - [[management/web/tasks#Firmware on a server with no internet|Firmware on a server with no internet]]:
   copy the firmware cache from another FOG server, and turn on offline mode
+- [[management/web/temporary-firmware-maintenance|Temporary Firmware Maintenance]]:
+  read or update the firmware of a computer that is not registered in FOG
 - [[management/web/hardware-models#Manufacturers and aliases|Manufacturers and aliases]]
   and [[management/web/hardware-models#Bundles|Bundles for a model]]
 - [[management/web/winpe-media#The WinPE submenu (FOG 1.9)|The WinPE submenu]]:
