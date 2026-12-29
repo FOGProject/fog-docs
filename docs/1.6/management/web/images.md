@@ -1199,7 +1199,7 @@ capture over NFS.
 | State | Meaning |
 |---|---|
 | Not Verified | The node has no result for the image. There is no manifest yet, or the service has not checked the node yet. |
-| Pending | A Verify Image request is open. The service has not answered yet. |
+| Pending | A Verify Image request is open, or the replicator replaced files of this copy, or is about to. The service has not answered yet. See [Repair from a verified copy](#repair-from-a-verified-copy). |
 | Pulling | A pull from a remote server or a storage node is moving the files of this copy into place. See [Pulling images from another FOG server](#pulling-images-from-another-fog-server). |
 | Verified | Every file of the node matches the manifest of the current generation. |
 | Stale | The result is Verified or Failed, but for an older generation. The image was captured again after that check. |
@@ -1441,11 +1441,40 @@ upgrade, a copy has no read time until the next hourly pass records one. While
 
 The replicator already repairs a replica. It deletes a file whose checksum
 differs from the master and copies it again. It copies only those files. The
-`IMAGEVERIFYREPAIR` setting makes that repair safe. The default is 0 (off),
-which leaves the behavior unchanged. The setting is in **FOG Configuration →
-FOG Settings**, in the **Image Verification** category.
+`IMAGEVERIFYREPAIR` setting makes that repair safe. The default is 0 (off).
+The setting is in **FOG Configuration → FOG Settings**, in the **Image
+Verification** category.
 
-With the setting on:
+#### While files are replaced
+
+This applies with `IMAGEVERIFYREPAIR` on or off, while Image Verify is on
+(`IMAGEVERIFYGLOBALENABLED`):
+
+- Before the replicator deletes or sends a file of an image on a node, the copy
+  on that node shows **Pending**. This covers a file that differs, an extra
+  file, and a file that is missing on the node.
+- Under **Require Verified**, FOG does not deploy from that node's copy until
+  Image Verify has read it again and it shows **Verified**. See
+  [[kb/troubleshooting/deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]].
+- For one full verification interval after the mark, the verification service
+  records only a **Verified** result. A copy that does not verify stays
+  **Pending**. After that, a Failed result is recorded as usual. A **Verify
+  Image** click still records the real result.
+
+With Image Verify off, the copy keeps its state while the replicator replaces
+its files.
+
+With `IMAGEVERIFYREPAIR` off, a master of a second storage group needs care: see the
+warning in [[#The API|The API]].
+
+With `IMAGEVERIFYREPAIR` off, there is no limit of attempts and FOG writes no
+`image.repair.*` audit rows. A transfer that always stops part way shows
+**Pending**, then **Failed**, then **Pending** again when the replicator next
+sends to that node.
+
+#### With `IMAGEVERIFYREPAIR` on
+
+With the setting on, FOG also does this:
 
 - An image replicates only from a master whose copy shows **Verified**. A copy
   that is Pending, Stale, Expired, Failed, Unavailable or never verified does
@@ -1454,11 +1483,6 @@ With the setting on:
 - An image with a capture in the queue or running does not replicate.
 - A storage node with a deploy of the image that is checked in or running gets
   no files until the deploy ends.
-- Before the replicator deletes a file on a node, the copy on that node shows
-  **Pending**. Under **Require Verified**, FOG does not deploy from it until it
-  verifies again.
-- While the copy is repaired, the verification service records only a
-  **Verified** result. A **Verify Image** click still records the real result.
 - After 3 attempts at the same capture, the replicator stops repairing that
   node. The log says `repair stopped after 3 attempts`. The copy then shows
   **Failed**. Check the disk of that node. A transfer that stops part way on
@@ -1797,6 +1821,15 @@ every good replica. The FOGSyncReplicator log shows "the copy on this node
 failed verification; it is not replicated until it verifies". Fix or capture
 the master copy again, then click **Verify Image**. Replication starts again when
 the master verifies.
+
+>[!warning]
+>With `IMAGEVERIFYREPAIR` off and Image Verify on, the master of a second
+>storage group can show **Pending** instead of **Failed** from the time another
+>group's master changes its files until Image Verify records a result again. The
+>rule above does not stop replication from it in that time. A damaged file there
+>can reach replicas of that group that are not **Verified**, and replicas of an
+>image at generation 0. Do not count on the rule then: check on the
+>**Integrity** tab that the master shows **Verified**.
 
 ## Pulling images from another FOG server
 

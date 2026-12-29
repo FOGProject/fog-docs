@@ -411,7 +411,9 @@ the whole file.
   **Failed** for the current capture. A damaged master would otherwise
   overwrite every good replica. The log says `the copy on this node failed
   verification; it is not replicated until it verifies`. Fix or capture the
-  master copy again, then click **Verify Image**.
+  master copy again, then click **Verify Image**. A master of a second storage
+  group can be **Pending** instead of **Failed**: see the warning in
+  [[1.6/management/web/images#The API|Image Management]].
 - The service does not replace a copy that Image Verify has verified with one
   that it has not (1.8.1.566 and later). The log says `the copy on <target>
   is verified and the copy on <source> is not; nothing is sent to <target>
