@@ -1454,11 +1454,12 @@ This applies with `IMAGEVERIFYREPAIR` on or off, while Image Verify is on
   on that node shows **Pending**. This covers a file that differs, an extra
   file, and a file that is missing on the node.
 - Under **Require Verified**, FOG does not deploy from that node's copy until
-  Image Verify has read it again and it shows **Verified**.
+  Image Verify has read it again and it shows **Verified**. See
+  [[kb/troubleshooting/deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]].
 - For one full verification interval after the mark, the verification service
-  records only a **Verified** result, and the copy stays **Pending**. After
-  that, a Failed result is recorded as usual. A **Verify Image** click still
-  records the real result.
+  records only a **Verified** result. A copy that does not verify stays
+  **Pending**. After that, a Failed result is recorded as usual. A **Verify
+  Image** click still records the real result.
 
 With Image Verify off, the copy keeps its state while the replicator replaces
 its files.
@@ -1470,7 +1471,7 @@ sends to that node.
 
 #### With `IMAGEVERIFYREPAIR` on
 
-The setting also does this:
+With the setting on, FOG also does this:
 
 - An image replicates only from a master whose copy shows **Verified**. A copy
   that is Pending, Stale, Expired, Failed, Unavailable or never verified does
@@ -1820,11 +1821,12 @@ the master verifies.
 
 >[!warning]
 >With `IMAGEVERIFYREPAIR` off and Image Verify on, the master of a second
->storage group can show **Pending** instead of **Failed** while another group's
->master sends files to it. The rule above does not stop replication from it in
->that time, so a damaged file there can reach the replicas of that group. Do
->not count on the rule then: check on the **Integrity** tab that the master
->shows **Verified**.
+>storage group can show **Pending** instead of **Failed** from the time another
+>group's master changes its files until Image Verify records a result again. The
+>rule above does not stop replication from it in that time. A damaged file there
+>can reach replicas of that group that are not **Verified**, and replicas of an
+>image at generation 0. Do not count on the rule then: check on the
+>**Integrity** tab that the master shows **Verified**.
 
 ## Pulling images from another FOG server
 

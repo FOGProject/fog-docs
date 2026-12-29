@@ -48,6 +48,10 @@ The usual reasons:
   capture yet. Their old result is **Stale**. On a `dev-branch` from after
   2026-12-28, the node that has the capture checks it within about a minute.
   An older FOG can take up to an hour.
+- The replicator is replacing files of the copy on that node, or did so and
+  the node has not verified it yet. The copy is **Pending**. Wait for the
+  transfer to end and for the node to check the image. See
+  [[1.6/management/web/images#Repair from a verified copy|Repair from a verified copy]].
 - A node's copy is **Failed** or **Unavailable**.
 - The FOGImageVerify service does not run on the node.
 - `IMAGEVERIFYVALIDDAYS` is set, and the copy is **Expired**. FOG refuses an
