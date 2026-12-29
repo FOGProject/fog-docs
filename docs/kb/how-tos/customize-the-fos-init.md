@@ -88,6 +88,40 @@ an overlay is not enough. Unpack it as root
 (`mkdir root && cd root && xz -dc ../init.xz | cpio -idm`), make the change, and pack the whole tree
 again with `find . | cpio -o -H newc | xz -9 --check=crc32 > ../init-custom.xz`.
 
+### Test the scripts of a FOS branch without a build
+
+A full FOS build is not needed to test a change to the FOS scripts. The scripts
+are in `Buildroot/board/FOG/FOS/rootfs_overlay/` of the
+[fos repository](https://github.com/FOGProject/fos), at the paths they have
+inside FOS. Copy an `init.xz` to an empty folder. In that folder, pack the scripts
+and join them to the init:
+
+```bash
+git clone https://github.com/FOGProject/fos
+cd fos
+git checkout <branch>
+mkdir ../overlay
+git -c tar.umask=0022 archive HEAD:Buildroot/board/FOG/FOS/rootfs_overlay | tar -x -C ../overlay
+cd ../overlay
+find . | cpio -o -H newc -R 0:0 | xz -9 --check=crc32 > ../overlay.cpio.xz
+cd ..
+cat init.xz overlay.cpio.xz > init-test.xz
+```
+
+`git archive` packs committed files only, so commit your change first. Then
+[serve the custom init](#step-2-serve-the-custom-init)
+to one test host. The init has no Secure Boot signature, so there is nothing to
+sign again.
+
+These changes still need [Method C](#method-c-build-the-init-from-source):
+
+- a package, a patch for a package, or the Buildroot configuration
+- the kernel, which needs a [[compile-fos-kernel|kernel build]]
+- a deleted file: the old file stays in the init
+
+The init must already have each program that the scripts of the branch need. It
+then shows `19800101` as its init version, because only a build sets the date.
+
 ## Method B: loop mount (ext2)
 
 An ext2 init is a disk image. You open it, change it, and compress it again.
