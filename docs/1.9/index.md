@@ -81,6 +81,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   the actions are below each table and work on the ticked rows.
   **Accept source copy** asks first. The snapin list shows all snapins, with no
   next page button.
+- [[management/web/image-archive#Buttons below the table (FOG 1.9)|Restore, Delete, Protect and the label of a generation]]
+  are below the table and work on the ticked rows.
 - [[management/web/hardware-models#Rule order|Hardware model rules are one ordered list]]:
   FOG tries the rules from the top and stops at the first match. The upgrade
   keeps the order. A machine that got no model because two models matched it

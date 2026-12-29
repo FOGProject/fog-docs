@@ -8,6 +8,7 @@ description: Keep older generations of an image as chunks, restore one as a new 
 context_id: image-archive
 tags:
     - 1_7-changes
+    - 1_9-changes
     - management
     - web-management
     - web-ui
@@ -149,6 +150,34 @@ The off notes show only when no generation exists.
 
 When history is off, FOG still lists the generations that it keeps.
 
+### Buttons below the table (FOG 1.9)
+
+>[!info] Applies to FOG 1.9 and later
+>Both tables of the tab are standard tables, so you can sort and search them.
+>**Size** sorts by bytes and **Created** sorts by time. The **Protected** badge
+>shows in the **State** column. No row has buttons or a label box of its own.
+>In FOG 1.8 and earlier, the buttons and the label box are in each row.
+
+Tick one or more rows of the archived generations, then use the buttons below
+the table. You cannot tick a generation that is waiting or deleting.
+
+| Button | Rows | What it does |
+|---|---|---|
+| **Delete selected** | One or more | Asks you to confirm, then deletes the ticked generations. It is off while a protected generation is ticked. |
+| **Restore selected** | Exactly one **Archived** | Asks you to confirm, then restores the generation. |
+| **Protect selected** | One or more | Protects the ticked generations that are not protected. |
+| **Unprotect selected** | One or more | Removes the protection from the ticked generations that are protected. It is in the menu of **Protect selected**. |
+| **Edit label** | Exactly one | Opens the label of the generation. It is in the menu of **Protect selected**. |
+
+A button that is off says why. You see only the buttons that your
+[[management/web/image-archive#Permissions|permissions]] allow. With `image.view`
+alone, you see both tables with no buttons and no tick boxes.
+
+FOG sends the ticked rows one at a time. A row that did not change keeps its
+tick, so you can try again. When the server gives no reason, FOG shows
+`The server gave no answer.` The tables then load again, and your search text
+and page number stay.
+
 ### Restore requests
 
 The second table lists the restores of this image. Each row shows the
@@ -159,10 +188,12 @@ The new image is a link.
 ## Restore a generation
 
 1. Open the image, and open the **Generations** tab.
-2. Click **Restore** on an **Archived** generation.
+2. Tick one **Archived** generation, and click **Restore selected** below the
+   table. In FOG 1.8 and earlier, click **Restore** in the row of the
+   generation.
 3. Read the confirmation. When FOG knows the size, it names the free space
    that the restore needs on the storage node.
-4. Confirm.
+4. Confirm. In FOG 1.9 and later, click **Restore** in the dialog.
 
 FOG makes a new image that is disabled. Its name is the old name with
 ` (generation N)` at the end. Its path is the old path with `_genN` at the
@@ -224,8 +255,18 @@ restore also fails.
 
 ## Delete a generation
 
-Click **Delete** on an **Archived** or **Broken** generation. FOG asks you to
-confirm. A deleted generation cannot be restored.
+Tick one or more **Archived** or **Broken** generations, and click
+**Delete selected** below the table. FOG asks you to confirm. Click **Delete**
+in the dialog. A deleted generation cannot be restored.
+
+In FOG 1.9 and later, the dialog names the number of each ticked generation.
+**Cancel** stops the requests that are not sent yet, and so does Esc while the
+focus is in the dialog. **Delete selected** is off while a protected generation
+is ticked, and says
+`A selected generation is protected. Remove the protection first.`
+
+In FOG 1.8 and earlier, click **Delete** in the row of the generation, and
+confirm.
 
 FOG refuses the delete when:
 
@@ -238,14 +279,21 @@ that no other generation uses.
 
 ## Protect and label a generation
 
-Use **Protect** on a generation to keep it. FOG never trims a protected
+To keep a generation, protect it: tick it, and click **Protect selected** below
+the table. In FOG 1.8 and earlier, click **Protect** in its row. FOG never trims a protected
 generation. A protected generation does not count toward the **Generations to
 keep** number. FOG never trims a **Broken** generation either, and it does not
-count toward that number. The trim takes only **Archived** generations. You cannot delete a protected generation. Click **Unprotect**
-first.
+count toward that number. The trim takes only **Archived** generations. You cannot delete a protected generation. Remove the
+protection first: tick the generation, and click **Unprotect selected** in the
+menu of **Protect selected**. In FOG 1.8 and earlier, click **Unprotect** in its
+row.
 
-Type a name in the **Label** column, and click **Save label**. A label has
-255 characters or fewer and has no control characters.
+To name a generation, tick it, and click **Edit label** in the menu of
+**Protect selected**. Type the name in the **Label** box of the dialog, and click
+**Save label**. When FOG refuses the label, the dialog stays open and keeps your
+text. In FOG 1.8 and earlier, type the name in the **Label** column, and click
+**Save label**. A label has 255 characters or fewer and has no control
+characters.
 
 You can protect or label a generation that is **Archived** or **Broken**. You
 cannot change a generation that is waiting or deleting.
@@ -257,7 +305,7 @@ Generation 1 is protected. After the next trim, FOG keeps 5 and 4, and keeps
 >[!warning] Deleting an image deletes its history
 >Deleting an image removes all its archived generations. This includes
 >protected generations. Protection guards against the trim and against the
->**Delete** button. It does not guard against deleting the image.
+>delete buttons. It does not guard against deleting the image.
 
 >[!warning] Deleting a storage node deletes its history
 >Deleting a storage node removes the archive rows of that node. This includes
@@ -275,7 +323,7 @@ The Generations tab and the routes use these permissions.
 | Protect, unprotect, or label a generation | `image.edit` |
 | Change **Generations to keep** | `image.edit` |
 
-The tab hides a button when you lack the permission. The server checks the
+The tab does not show a button when you lack the permission. The server checks the
 permission again on every request. See [[management/web/roles|Roles & Permissions]].
 
 ## What the archive costs on disk
