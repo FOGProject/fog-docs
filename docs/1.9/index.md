@@ -35,6 +35,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   [[kb/troubleshooting/primary-storage-group-cannot-be-removed|removing the primary group]].
 - [[management/web/roles#Who can change a task type through the API|Changing a task type through the API]]
   needs a role that can start all task types. Other roles get a 403 error.
+- [[management/web/roles#Who can change a task type on the Task Types page|The Task Types page]]
+  of the **tasktypeedit** plugin has the same rule. A role that can start only
+  some task types can read the page, but it cannot save, import or delete there.
 - [[1.6/management/web/config#Work on the ticked files|Local boot files]]: on
   the **Local files** tab, **Keep**, **Set as default** and **Delete** are now
   below the table and work on the ticked rows.
