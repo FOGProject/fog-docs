@@ -716,12 +716,18 @@ save. The other PCs keep the package. To undo, set the PC's row back to
 
 >[!info] Applies to FOG 1.9 and later
 
-Open the host's **Installed Software** tab, find the row for the relevant
-operating system, and select **Remove**. Choose the existing software package
-that manages that program, then confirm **Remove**. You need permission to edit
-the host and view the software catalog.
+Open the host's **Installed Software** tab. Select the rows of one or more
+programs, for the relevant operating system, and click **Remove** below the
+list. The dialog has one line for each program. In each line, choose the existing
+software package that manages that program. The dialog counts how many programs
+it can remove. Confirm with **Remove**. It sends only the lines with a package.
+You need permission to edit the host and view the software catalog.
 
-FOG sets the package to **Absent** on this host. That direct assignment takes
+FOG sends one request for each program, and then shows one message. It names each
+program that FOG refused, with the reason. The refused lines stay in the dialog,
+so you can try again. **Cancel** stops the requests that FOG has not sent yet.
+
+FOG sets each chosen package to **Absent** on this host. That direct assignment takes
 precedence over **Present** from a group or bundle. The agent uninstalls the
 package on its next software reconciliation if the package is present. If the
 agent already finds it missing, it reports `converged`. Check **Software

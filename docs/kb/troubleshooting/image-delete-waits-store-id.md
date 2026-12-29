@@ -42,7 +42,7 @@ of each folder. See
 
 - **The share or the disk is not mounted:** mount it. The next pass deletes the files.
 - **The node or the share hangs:** repair it. FOG asks again after 10 minutes.
-- **You replaced the disk:** mount the new disk, then click **Use as a new image store**. It
-  needs full access (`*`).
+- **You replaced the disk:** mount the new disk. Then select the folder on the card and click
+  **Use as a new image store** below the list. It needs full access (`*`).
 - **The log names another storage node:** switch that node on. When it is gone, delete it in FOG.
 - **An old image folder that you use no more has a `.mntcheck` file:** delete that file.

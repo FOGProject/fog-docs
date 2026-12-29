@@ -493,16 +493,22 @@ NAS too. A user with `storagenode.edit` sees the state:
 | **Shared by two groups** | A storage node of another storage group uses the same folder. A delete in one group removes the images of the other. | See [[1.6/management/web/storage-node#One image store in two storage groups\|One image store in two storage groups]]. |
 | **New** | FOG gives the store an ID, or records it, in the next pass. | Nothing. A pass runs every 4 hours by default (`FILEDELETEQUEUESLEEPTIME`), and when the FOGFileDeleter service starts. When the state stays after a pass, read the log of FOGFileDeleter. |
 | **No .mntcheck file** | The disk is possibly not mounted. | Mount the disk. For a new disk, run the FOG installer on the node, or make an empty `.mntcheck` file in the folder. |
-| **ID lost** or **Another ID** | The share is possibly not mounted, or the disk is new. | Mount the share. For a new disk, click **Use as a new image store**. |
-| **Copy** | The folder looks like a copy of another image store. | When it is a store of its own, click **Use as a new image store**. |
+| **ID lost** or **Another ID** | The share is possibly not mounted, or the disk is new. | Mount the share. For a new disk, select the folder and click **Use as a new image store**. |
+| **Copy** | The folder looks like a copy of another image store. | When it is a store of its own, select the folder and click **Use as a new image store**. |
 | **No second copy** or **No ID** | FOG cannot read or write its files in the folder. | Correct the rights of the storage account in the folder. |
 | **Not checked** | The node or the folder does not answer. | Read the text beside the state. |
 
 **Use as a new image store** tells FOG that the disk of a folder is new. It needs full
-access (`*`).
+access (`*`). Select one or more folders and click the button below the list. The dialog
+lists the folders with their states. It lists a selected folder that cannot become a new
+image store apart, and FOG does not change it. After you confirm, FOG changes the folders
+one after the other. One message names each folder that FOG refused. **Cancel** stops the
+changes that FOG has not sent yet. A user without full access cannot select a folder and
+does not get the button.
 
 >[!warning]
->Click **Use as a new image store** only when the right disk is mounted. When a share is
+>Click **Use as a new image store** only when the right disk of each selected folder is
+>mounted. When a share is
 >only off, FOG would take the empty local folder for the image store. A later delete could
 >then remove images that another storage node needs.
 

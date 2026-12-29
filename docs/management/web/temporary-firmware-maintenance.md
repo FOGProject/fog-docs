@@ -69,6 +69,11 @@ FOG removes the temporary host 24 hours after its task ends. Until then the netw
 To register or image the computer sooner, an administrator can release it at once:
 
 1. Open **Hosts** → **Overview** → **Temporary Firmware Maintenance**. The link shows when there is a temporary host.
-2. Click **Release Reservation** beside the computer, and confirm.
+2. Select one or more computers and click **Release Reservation** below the list.
+3. The dialog lists the MAC addresses of the selected computers. Confirm with **Release Reservation**.
+
+FOG releases the computers one after the other, and then shows one message. It names
+each computer that FOG refused, with the reason. **Cancel** stops the releases that
+FOG has not sent yet.
 
 You cannot release a computer whose task still runs. Cancel the task first.
