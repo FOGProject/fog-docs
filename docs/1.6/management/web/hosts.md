@@ -935,6 +935,9 @@ the selection a minute later is not affected, and nothing is scheduled.
 The same three are on a single host's own page, on the same **Queue Task**
 button, so you do not have to go back to the list to restart one machine.
 
+>[!info] Applies to FOG 1.9 and later
+>On a host's own page, the **Tasks** tab is one table with a **Category** filter. Click the name of a task to start it. **Wake-Up**, **Shut Down** and **Restart** are in the **Power** category. See [[management/web/tasks#The Tasks tab of a host and of a group|The Tasks tab]].
+
 That is now the *only* place to ask for one. A host's **Power Management**
 tab used to carry a *Create New Immediate* button beside its schedules; it
 does not any more, and the tab is schedules only. Two things that behave
