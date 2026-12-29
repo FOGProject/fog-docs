@@ -1230,6 +1230,39 @@ shows the same state for each node.
 The **Image Integrity** list in **Reports** shows these rows for every image at
 once. See [[1.6/management/web/reports#The Image Integrity list|Report Management]].
 
+### A storage pool that is turned off
+
+>[!info] Applies to FOG 1.9 and later
+
+FOG does not copy an image to a
+[[1.6/management/web/storage-node#Storage Pools|storage pool]] that is turned
+off. The row of the storage node on the **Integrity** tab says so when both of
+these are true:
+
+- The pool that is selected for the image on that node is turned off.
+- The node has no verified or expired copy of the current generation.
+
+The row shows `The storage pool <path> is turned off.`, where `<path>` is the
+path of the pool. A user who may not see the storage node reads
+`The storage pool of the image is turned off.` instead.
+
+This text takes the place of the two lines that the next section describes,
+`Waits for the newest copy since <time>: <reason>` and
+`Not copied to this storage node since <time>: <reason>`.
+
+Turn on the pool. The text goes away the next time the tab reads the list, for
+example when you click **Refresh**.
+
+The tab does not show this text in these cases:
+
+- the node is an external storage node, or is turned off;
+- the node is the master of the storage group that sends the image;
+- the image is being moved, is not enabled, or is not set to replicate.
+
+The **Background Operations** tab
+[[management/web/storage-sync#A storage pool that is turned off|shows the same wait]]
+as **Waiting to copy**.
+
 ### A storage pool that waits for the newest copy
 
 >[!info] Applies to FOG 1.9 and later
