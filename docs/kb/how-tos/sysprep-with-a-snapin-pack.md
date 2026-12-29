@@ -66,7 +66,8 @@ Zip the two files. Put them at the top of the zip, not in a subfolder.
 
 ## 2. Create the snapin
 
-In the web UI, go to **Snapins → Create New Snapin**.
+In the web UI, open the snapin list and click **Add** (FOG 1.9 and later). In
+earlier versions, go to **Snapins → Create New Snapin**.
 
 | Field | Value |
 |---|---|

@@ -100,8 +100,8 @@ Then the client is rebooted. Shut down the computer.
 
 ## Register the image at FOG
 
-Log in on the Fog Web UI and go to 'Image Management' → 'Create New
-Image':
+Log in on the Fog Web UI. In FOG 1.9 and later, open the image list and click
+**Add**. In earlier versions, go to 'Image Management' → 'Create New Image':
 
 ![[capture_image_management.png]]
 

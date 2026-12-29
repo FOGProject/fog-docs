@@ -478,7 +478,8 @@ The package is a PSAppDeployToolkit folder, zipped as a snapin pack named
 `HKLM\SOFTWARE\Acme\VPN\Version` when it finishes.
 
 1. Create the snapin "Acme VPN PSADT" as a snapin pack, and upload the zip.
-2. Go to **Software → Create New Software**.
+2. In FOG 1.9 and later, open the **Software** list and click **Add**. In
+   earlier versions, go to **Software → Create New Software**.
 3. Set **Software Name** to `Acme VPN`, **Backend** to *Snapin* and **Package**
    to `acme-vpn`.
 4. Set **Install snapin** to "Acme VPN PSADT".
@@ -627,7 +628,8 @@ set is unknown.
 
 ## Creating a software entry
 
-**Software → Create New Software**:
+In FOG 1.9 and later, open the **Software** list and click **Add**. In earlier
+versions, go to **Software → Create New Software**. The fields are:
 
 | Field | Meaning |
 |---|---|

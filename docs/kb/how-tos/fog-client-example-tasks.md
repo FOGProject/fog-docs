@@ -70,7 +70,8 @@ run the snapin on our machine.
     just download it. Go to <https://www.7-zip.org/download.html> and
     download the MSI for 64-bit windows.
 -   Go to the Fog Web UI and log in
--   Go to 'Snapin' → 'Create New Snapin':
+-   In FOG 1.9 and later, open the snapin list and click **Add**. In earlier
+    versions, go to 'Snapin' → 'Create New Snapin':
 
 Fill in the following fields:
 

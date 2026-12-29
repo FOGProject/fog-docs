@@ -19,6 +19,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- The menu has no Create New entries for hosts, images and the other items whose
+  list has an Add button. Open the list and click Add. Bookmarks to the old
+  pages still work. Plugin entries stay. A new
+  [[management/web/storage-sync#Add a custom item|Storage Sync item]] created
+  from its list now opens its page.
 - [[1.6/management/web/storage-node#Information tab|The Information tab of a storage node]]
   shows one card for the server and one table of network interfaces. Update the
   nodes to see the bars for memory and disk.

@@ -24,7 +24,9 @@ tasks from the pxe menu (i.e. deploy/capture)
 
 All accounts are created under the **Users** section of the FOG Web UI.
 
--   To create a new account click on the "New User" button on the left hand side of the page.
+-   To create a new account in FOG 1.9 and later, open the user list and click
+    **Add**. In earlier versions, click on the "New User" button on the left
+    hand side of the page.
 
     -   All accounts must have a unique username, and a password.
 

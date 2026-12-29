@@ -39,7 +39,8 @@ Select **Registration Profiles** in the sidebar. The list shows these columns:
 | Hostname Mask | The host name pattern |
 | Enabled | Whether the profile accepts registrations |
 
-Use **Create New Registration Profile** to add a profile. Select a profile in
+To add a profile in FOG 1.9 and later, click **Add** on the list. In earlier
+versions, use **Create New Registration Profile**. Select a profile in
 the list to edit it. The edit page has a **General** tab and a **Group
 Association** tab.
 
