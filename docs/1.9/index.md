@@ -19,6 +19,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- [[1.6/management/web/storage-node#Information tab|The Information tab of a storage node]]
+  shows one card for the server and one table of network interfaces. Update the
+  nodes to see the bars for memory and disk.
 - [[1.6/management/web/images#A storage pool that waits for the newest copy|An extra storage pool gets all changed files of an image together]]:
   a pool of another storage node gets them in one cycle, and only after that
   node has confirmed every file of the image that it has. Until then the older
