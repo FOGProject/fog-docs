@@ -1271,6 +1271,39 @@ multicast, and nothing will ever assign it work.
 
 For the full set of rules and what a refused delete looks like, see [[1.6/kb/reference/referential-integrity|Referential Integrity]].
 
+## Information tab
+
+>[!info] Applies to FOG 1.9 and later
+
+The **Information** tab of a storage node shows what the node reports about
+itself, in two cards.
+
+The **Server Information** card has these facts. On a narrow screen, such as a
+phone, the two columns are one above the other.
+
+| Column | What it shows |
+|---|---|
+| Left | **Storage Node**, **FOG Version**, **Hostname**, **IP**, **Kernel**, **Uptime** and **Load** |
+| Right | **Processor** (one line), **Memory** and **Disk** |
+
+**Memory** and **Disk** show the used, total and free sizes, with a bar for the
+used part. The disk bar changes color at 75 percent and again at 90 percent.
+The memory bar does not change color, because high use of memory is normal.
+Linux keeps files in memory as cache. The free memory size does not include
+that cache, so used and free do not add up to the total.
+
+The **Network Interfaces** card is one table, with one row for each interface:
+**Interface**, **MAC Address**, **Received**, **Sent**, **Errors** and
+**Dropped**. Click a column heading to sort. **Received** and **Sent** sort by
+bytes, and **Errors** and **Dropped** sort by number.
+
+If the node gives no information, the tab shows one card with a message:
+
+| Message | When |
+|---|---|
+| "Server appears to be offline or unavailable!" | The node is offline, or its answer is empty. |
+| "Invalid Server Information!" | The node answers with something that FOG cannot read, such as the error page of a web server. |
+
 ## Storage Overview pages (1.6)
 
 >[!info]

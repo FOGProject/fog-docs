@@ -165,6 +165,8 @@ A certificate from Let's Encrypt or your own CA is not renewed by FOG. Renew it 
     storage server.
 -   Select a storage node in the top right corner of the card to
     monitor its disk usage.
+-   Click the chart to open the server information of that node. It shows the
+    same as the node's [[1.6/management/web/storage-node#Information tab|Information tab]].
 -   If you get an error in this box, please see \[\[Dashboard Error:
     Permission denied\...\]\] #page doesn't exist in rst yet
 
