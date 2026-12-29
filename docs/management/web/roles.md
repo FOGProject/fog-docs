@@ -397,6 +397,19 @@ permission. A role with a list of single task types gets a 403 error, also when
 the list names every type. A token needs `tasktype.*` in its scope. A role with
 **Tasks → View** can still read the task types.
 
+### Who can change a task type on the Task Types page
+
+>[!info]
+>This applies to FOG 1.9 and later.
+
+The **tasktypeedit** plugin adds the **Task Types** page. To create, change,
+import or delete a task type there, a role needs `tasktype.*` beside the
+permission of the plugin. A role with a list of single task types can still open
+the list and read each task type, but FOG refuses to save.
+
+To let a role make changes, open it in **Roles**, click the **Task Types** tab,
+tick **All task types, including types added later**, and click **Update**.
+
 ### What the upgrade does
 
 The database upgrade gives `tasktype.*` to every role that held a task
