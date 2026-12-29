@@ -28,6 +28,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   of that address. A scope with no chosen storage nodes and no storage group can
   now choose such a node for image deploys and captures. It does not do so in
   every case, for example while **Serve images over HTTPS** is on for the node.
+- [[management/web/network#Work on the ticked rows|DHCP scopes, reservations and DNS records]]:
+  **Edit**, **Delete**, **Enable** and **Disable** are below the table and work
+  on the ticked rows. No row has its own buttons any more. These tables show a
+  page of rows at a time.
 - [[management/web/hardware-models#Rule order|Hardware model rules are one ordered list]]:
   FOG tries the rules from the top and stops at the first match. The upgrade
   keeps the order. A machine that got no model because two models matched it
