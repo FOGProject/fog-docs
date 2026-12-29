@@ -59,20 +59,23 @@ built-in item.
 A custom item copies any other folder under the storage folder, for example a
 driver store at `/images/drivers`.
 
-1. Open **Storage Sync → Create New Storage Sync Item**. You can also click
-   **Add** on the **Storage Sync** list, or **Create** on the
-   [[#Overview|Overview]].
+1. Open the **Storage Sync** list and click **Add**. You can also click
+   **Create** on the [[#Overview|Overview]]. Before FOG 1.9, you can also open
+   **Storage Sync → Create New Storage Sync Item**.
 2. Enter a **Name**.
 3. Enter a **Path**, relative to each storage node's FTP path. For example,
    enter `drivers` for `/images/drivers`.
 4. Set **Enabled** and **Replicate**, and click **Create**.
-5. If you created the item from the menu, its edit page is open. If not, open
-   the edit page. On the **Storage Groups** tab, add the groups that take part,
-   as described in [[#Choose the groups]].
+5. On the edit page of the new item, open the **Storage Groups** tab. Add the
+   groups that take part, as described in [[#Choose the groups]].
 
-When you create from the list, the dialog closes and the list updates. When you
-create on the Overview, the Overview opens the new item. If the item was not in
-the left list, the search box and the filters are cleared.
+In FOG 1.9 and later, a create from the list opens the edit page of the new
+item. Before 1.9, a create from the list closes the dialog and updates the
+list, so you open the edit page from the list. A create from the menu opens the
+edit page.
+
+When you create on the Overview, the Overview opens the new item. If the item
+was not in the left list, the search box and the filters are cleared.
 
 A new item has no storage group. In each group, the master node still copies
 the folder to the other nodes of that group.

@@ -103,7 +103,8 @@ Setting up Printers With Fog Printer Management
 
 -   To create a new printer definition click on the Printer icon on the
     system menu bar.
--   Then on the left hand menu, click on **Add New Printer**.
+-   Then on the left hand menu, click on **Add New Printer**. In FOG 1.9 and
+    later, open the printer list and click **Add**.
 -   You can copy from an existing printer and adjust settings if this
     printer is similar to another existing one
 -   You must choose a printer type and fill in the fields for that

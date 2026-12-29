@@ -188,7 +188,7 @@ Tutorial](http://freeghost.sourceforge.net/videotutorials/addimghost.html)
 
 -   Adding a new host can be done in the hosts section of FOG.
 -   Then by clicking on the "Add New Host" button on the left hand
-    menu.
+    menu. In FOG 1.9 and later, open the host list and click **Add**.
 -   At least a hostname and a MAC address must be entered in order to
     add the host to the FOG database.
 

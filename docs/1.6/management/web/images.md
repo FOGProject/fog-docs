@@ -161,7 +161,8 @@ only the hosts in your sites.
 
 -   Image objects in FOG are created in the Images section of the FOG
     management portal. To create a new image click on the "New Image"
-    button on the left hand menu. An image object requires a name and a
+    button on the left hand menu. In FOG 1.9 and later, open the image list
+    and click **Add**. An image object requires a name and a
     image file path.
 
 ### Image Name and Path
