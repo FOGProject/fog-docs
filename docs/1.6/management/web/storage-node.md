@@ -632,7 +632,9 @@ image deploys and captures over NFS from each of these addresses:
 2. Add the other addresses on the **Addresses** tab of the node.
 3. Add each client network as a scope. See
    [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
-4. Turn off **Serve images over HTTPS** on the node.
+
+The NAS has no certificate pin, so the scope chooses it by an extra address with
+**Serve images over HTTPS** on. You usually do not need to change the box.
 
 A client then uses the address on its own network, and each image is in one
 group. **Max Clients** counts for the whole NAS. For the rules, see
@@ -748,8 +750,6 @@ To have a client network use an extra address:
 2. Add the client network as a scope on **Network → DHCP Scopes**. If FOG does
    not manage DHCP there, add a
    [[management/web/network#Site-only scopes|site-only scope]].
-3. Turn off **Serve images over HTTPS** on the node. While it is on, a scope
-   does not choose the node by an extra address.
 
 For the scope to choose the node by its addresses, leave **Site storage nodes**
 and **Site nodes from storage group** of the scope empty. See
@@ -770,9 +770,21 @@ list of a scope, uses its extra address for NFS too.
 
 A scope does not choose a node by an extra address in these cases:
 
-- The node has **Serve images over HTTPS** on.
+- **Serve images over HTTPS** is on for the node, and FOG has a certificate pin
+  for the node.
+- **Serve images over HTTPS** is on for the node, and the node is the FOG server
+  itself.
+- A storage node renders the boot menu, and the node has
+  **Serve images over HTTPS** on.
 - The image is a WIM image.
-- The task is a capture, and the node accepts captures over HTTPS.
+
+A NAS has no pin. So the box does not stop the scope from choosing a NAS, except
+when a storage node renders the boot menu.
+
+On a FOG server with nginx and IPv6, a NAS with an IPv6 primary address may need
+**Serve images over HTTPS** off. For this choice, FOG can take that NAS for the
+FOG server itself. The same is true for a NAS whose name also resolves to an
+IPv6 address.
 
 HTTPS and WIM imaging still use the **IP Address** on the **General** tab.
 Multicast does not change.
