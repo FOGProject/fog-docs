@@ -25,7 +25,7 @@ user, and it does not know the users who are signed in to the main server.
 
 ## Fixed in
 
-The fix is on `dev-branch` (fogproject#4288). Update the main server and the
+The fix is in FOG 1.8.1.1299 (fogproject#4288). Update the main server and the
 storage node. If a log cannot be read, the page now shows the reason.
 
 The main server signs this request with the key of the node. A storage node
