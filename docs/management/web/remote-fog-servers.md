@@ -928,9 +928,12 @@ the others.
 |---|---|
 | The setting is empty here, and Apply never set it | It applies the value of the source. |
 | The setting still has the value that Apply set | It applies the new value of the source, also an empty one. |
+| The setting here is the same as on the source | Nothing changes now. A later change on the source applies here. |
 | Somebody set or changed the setting here | It keeps your value and reports a conflict. |
+| The host joins the domain here, and the source has another domain | It keeps your domain and reports a conflict, because the join uses an account of this server. Change the domain by hand. |
 | This server does not have the kernel or init file | It keeps your value and reports `This server has no boot file for settings.kernel. The local value stays.` |
 | This server cannot store the value, or does not know the exit type | It keeps your value and reports a conflict. |
+| The kernel arguments or the primary disk contain `&&`, `\|\|` or `;` as a separate word, or a word that starts with `#` | It keeps your value and reports a conflict. The boot menu would read the rest as a new command. |
 | The host has a queued or running task | It keeps your values until the task ends. Then apply again. |
 
 A pending host gets no settings, and the report does not say so.
