@@ -22,11 +22,35 @@ The check uses the final scan from the current deployment attempt. A firmware in
 
 ## Set or remove a minimum
 
-1. In **Inventory → Hardware Models**, select a model. Confirm that the hosts assigned to it are the ones you intend to cover.
-2. On the **General** tab, find **Firmware minimums**. Choose a **Device**. The list shows the devices that the computers of this model reported, with the newest installed version of each. FOG fills in the GUID and the version format. Enter the minimum version in that format and select **Save firmware minimum**.
+In **Inventory → Hardware Models**, select a model. Confirm that the hosts assigned to it are the ones you intend to cover. The **General** tab has a **Firmware minimums** table with the columns **Device**, **Device GUID**, **Minimum version** and **Version format**. With no entry, the table says `No firmware minimum is configured.` If FOG cannot read the minimums, the **General** tab still opens and an error message shows the reason.
 
-   The list needs the `host.view` permission and shows only devices of hosts that you can see. If a device is not in the list, enter its GUID and version format from the fwupd inventory by hand.
-3. To remove an entry, enter its GUID, select **Remove minimum for this GUID**, and save. Remove all minimums before deleting a model.
+The buttons below the table are **Remove selected**, **Edit selected** and **Add firmware minimum**. The buttons, the row selection and their dialogs are there only for a user with both `hardwaremodel.edit` and `firmware.approve`. Adding, editing and removing do not reload the page, so unsaved text in the form above the table stays.
+
+The **Device** column and the device list in the dialog need the `host.view` permission. They use only devices of hosts that you can see.
+
+### Add a minimum
+
+1. Select **Add firmware minimum**.
+2. Choose a **Device**. The list shows the devices that the computers of this model reported, with the newest installed version of each. FOG fills in the GUID and the version format. If the device is not in the list, or there is no list, enter its GUID and version format from the fwupd inventory by hand.
+3. Enter the minimum version in that format and select **Save firmware minimum**.
+
+If FOG refuses the minimum, the dialog stays open and keeps your text.
+
+### Edit a minimum
+
+1. Select one row, then select **Edit selected**.
+2. Change the minimum version or the version format, and select **Save firmware minimum**.
+
+You cannot change the GUID here, because another GUID makes a second minimum and leaves the first one as it is. To move a minimum to another GUID, add the new one and remove the old one.
+
+### Remove minimums
+
+1. Select one or more rows, then select **Remove selected**.
+2. FOG asks `Remove the selected firmware minimums? Deployments to hosts of this model no longer check these devices.` Confirm.
+
+FOG removes the rows one at a time. A row that FOG refuses to remove stays and shows the reason, and FOG still removes the other rows. **Cancel** stops the removal, and so does Esc while the focus is in the dialog. A request that is already open still finishes.
+
+Remove all minimums before deleting a model.
 
 Changing a minimum requires both `hardwaremodel.edit` and `firmware.approve` in the web interface and REST API. The audit entry records the administrator, model, device GUID, and the previous and new values.
 

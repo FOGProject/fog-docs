@@ -61,7 +61,8 @@ When you delete a model, FOG deletes its rules. The hosts that held it return to
 **Automatic**.
 
 On FOG 1.9 builds with deployment firmware verification, the **Firmware minimums**
-section on the **General** tab lets you set the installed firmware a device must have before deployment.
+table on the **General** tab sets the installed firmware a device must have before deployment.
+**Add firmware minimum**, **Edit selected** and **Remove selected** are below the table.
 See [[firmware-minimums|Firmware Minimums for Hardware Models]] for requirements,
 permissions, and deployment behavior.
 
