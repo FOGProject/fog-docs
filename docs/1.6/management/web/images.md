@@ -100,8 +100,10 @@ FOG refuses a deploy of a disabled image.
 ### Newest copy
 
 FOG 1.8 and later. On the image's **Storage Groups** tab, a **Newest copy**
-badge under the primary group selector names the group that holds the newest
-copy of the image, when that group is not the primary group. The image's info
+badge names the group that holds the newest copy of the image, when that group
+is not the primary group. In FOG 1.8, the badge is under the primary group
+selector. In FOG 1.9 and later, it is in the **Newest Copy** card below the
+Storage Groups table. The card is hidden when there is no newer copy. The image's info
 card shows the same group as **Newest copy**. This happens after a host at a site captures the image
 to its site's master node. That group sends the image to the primary group's
 master. When the primary group holds the same copy, the badge goes away, and
