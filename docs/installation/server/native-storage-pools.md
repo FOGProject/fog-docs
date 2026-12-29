@@ -48,6 +48,13 @@ node, then refresh the tab. **Ready** confirms that FOG recognizes the active
 pair and the expected filesystem. For administrator-managed exports, check
 the live NFS options as well as the configuration file.
 
+The examples show a default pool and an additional pool with a 50 GiB
+minimum. Paths, UUIDs, counts and capacities are example values.
+
+![Storage Pools tab in the light theme](../../assets/img/native-storage-pools-light.png)
+
+![Storage Pools tab in the dark theme](../../assets/img/native-storage-pools-dark.png)
+
 Select **Edit** to change **Minimum free space**, **Enabled**, or **Make this
 the default pool**. The path stays fixed after you add the pool. Changing the
 default preserves the locations of existing images. **On the node** shows
@@ -118,6 +125,11 @@ The FOG installer reads enabled pool records for the native node it is running o
 2. Use `findmnt -rn -o UUID --target` on the pool root and its `dev` directory. Both should report the recorded filesystem UUID. Use the UUID of the filesystem that backs the path, including the system filesystem when that placement is intentional.
 3. Rerun the [[install-fog-server|native FOG installer]] on that node. With export rebuilding enabled, it writes a read-only pool root, a writable `dev` export, and the node's Apache or nginx send entry. On a working legacy installation, the legacy NFS setup runs at its normal point.
 4. Verify the extra export pair with `exportfs -s` on the owning node. Use an NFSv3 client when checking the additional path.
+
+For HTTPS imaging from an additional pool on another node, check that the
+main server recognizes that node and its pool. On the owning node, confirm
+that the HTTPS web configuration includes the additional pool. A working
+NFS export and a reachable HTTPS server are separate checks.
 
 A failed pool check is reported while the installer continues its other work. If the warning says that extra exports were withdrawn, FOG has set aside its previous managed pool drop-in. Correct the mount or the configuration and run the installer again. A recorded UUID that differs or cannot be read refuses the affected write. A legacy default with no recorded UUID keeps its existing behavior until the installer records one through native registration. [Core implementation and operating procedure](https://github.com/FOGProject/fogproject/pull/3319)
 
@@ -203,6 +215,21 @@ of the pool and the node.
 
 The screen of a computer that boots does not name the pool or the storage node.
 The FOG error log on the server has the full text.
+
+### Replication to a pool on another node
+
+Before replacing files in an existing copy on an additional pool, the
+replicator waits until Image Verify has confirmed the files it needs to
+compare and the source files to copy are readable. The replicator log
+reports why a copy is still unconfirmed. Check that **FOGImageVerify**
+is running on the receiving node and that the storage account can read
+the files on the sending node. A pool without a copy receives the
+whole image in one pass.
+
+An interrupted transfer can leave files from different versions on the
+destination. After the connection recovers, wait for the next replication
+pass and verify the destination copy before deploying from it.
+[Replication change](https://github.com/FOGProject/fogproject/pull/4252)
 
 ## Replace a disk intentionally
 
