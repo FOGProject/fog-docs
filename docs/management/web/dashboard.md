@@ -8,6 +8,7 @@ aliases:
 tags:
   - 1_7-changes
   - 1_8-changes
+  - 1_9-changes
   - dashboard
   - management
   - web-management
@@ -65,10 +66,11 @@ FOG shows the most serious notice. The others wait behind the **N more** button,
 | "Host login records are kept forever" | yellow | `FOG_USERTRACKING_RETENTION_DAYS` is 0 and FOG holds login records. **Choose a window** opens that setting. | A user with the `audit.manage` permission |
 | "Stored secret key missing or wrong" | red | `stored.key` is missing, or is from another server, and FOG holds encrypted values. See [[stored-key-missing\|Stored secret key missing or wrong]]. | Every signed-in user |
 | "The HTTPS certificate expires in N days", or "The HTTPS certificate has expired" | yellow, or red when expired | See [[#Certificate expiry warning]]. | Every signed-in user |
+| "1 image has no newest copy in a storage pool", or "N images have no newest copy in a storage pool" | yellow | FOG 1.9 and later: an image has waited 4 hours or more for an extra storage pool of another storage node. **Open the image** goes to the image that has waited longest. See [[1.6/management/web/images#A storage pool that waits for the newest copy\|A storage pool that waits for the newest copy]]. | A user with the `image.view` permission, for the images, storage groups and storage nodes that the user may see |
 
 A plugin can also add notices of its own.
 
-FOG checks the notices when the browser loads a page, and each time you open the dashboard. On other pages, FOG can use a result that is up to 5 minutes old. So a problem that you solved can still show there for that long. A link to another page does not refresh the notices. Open the dashboard to check again. The certificate is the exception: see [[#Certificate expiry warning]].
+FOG checks the notices when the browser loads a page, and each time you open the dashboard. On other pages, FOG can use a result that is up to 5 minutes old. So a problem that you solved can still show there for that long. A link to another page does not refresh the notices. Open the dashboard to check again. The certificate is the exception: see [[#Certificate expiry warning]]. The 5 minutes do not apply to the notice about an image with no newest copy.
 
 ### Hide a notice
 
@@ -83,6 +85,7 @@ The notice goes away after FOG saves your choice. If FOG cannot save it, the not
 -   For FOG's own notices, when you solved the problem and it came back. FOG must see that it was solved while you use the web UI, so open the dashboard after you fix a problem.
 -   For the plugin update notice, when the list of plugins that wait for an update, or their versions, changes.
 -   For the certificate notice, when a certificate that was near its end expires, or when the server serves a certificate with a different end date that is also expired or near its end.
+-   For the notice about an image with no newest copy, when the images and storage nodes that have waited 4 hours or more change.
 -   For a notice that a plugin added, when the plugin says that the notice changed.
 
 You can also show a hidden notice again yourself. See [[management/web/users#Saved for you|Saved for you]].
