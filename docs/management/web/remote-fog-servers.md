@@ -90,7 +90,7 @@ of the read that failed, `group.view` or `host.view`.
 
 In FOG 1.9 and later, a token that is no longer valid has its own message:
 
-`The source server refused the token (HTTP 401). The token is revoked, expired or disabled. Save a new token on this server's card.`
+`The source server refused the token (HTTP 401). The token is revoked, expired or disabled, or its user is disabled. Check both on the source, or save a new token on this server's card.`
 
 See [[#Replace a saved token]].
 
@@ -167,8 +167,7 @@ needs a permission that its scope does not have.
 4. Revoke the old token on the source.
 
 FOG tests the new token first. When the source refuses it, the old token stays.
-The pin, the linked images, the linked printers and the settings of the server
-stay too.
+The pin, the linked images and the linked printers stay too.
 
 The new token also has these effects:
 
@@ -176,7 +175,7 @@ The new token also has these effects:
 |---|---|
 | **Apply on a schedule** | The schedule stops. Run **Apply source export** once, then save the schedule again |
 | A Snapin pull that waits or runs | The pull stops. Start it again |
-| **Pull all images** | The option uses the user who saved the token. See [[#The user of the option]] |
+| **Pull all images** | The option uses the user who saved the token. It turns off when that user may not create images. See [[#The user of the option]] |
 
 ## Buttons on the server card
 
@@ -765,7 +764,8 @@ Tick it and click **Unlink selected** to remove the link.
 - **The source printer changed.** Its name or its type is not the one that the
   list showed. Nothing is stored. Click **Refresh** and check the printer again.
 - **The link changed.** Another administrator changed it. Click **Refresh**.
-- **HTTP 401 from the source.** The token is revoked, expired or disabled. See
+- **HTTP 401 from the source.** The token is revoked, expired or disabled, or
+  its user is disabled. See
   [[#Replace a saved token]].
 - **HTTP 403 from the source.** Check the scope of the token and the permissions
   of its user, as in [[#What you need for source printers]]. To use another
