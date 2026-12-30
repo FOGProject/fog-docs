@@ -292,6 +292,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/installation/server/command-line-options#Unattended updates|An unattended update]]
   installs nothing when nothing is new. Before, it ran the installer every night
   and restarted the FOG services. The first run after this change still installs.
+- `updatefog.sh -y` also installs nothing when nothing is new. Before, it always
+  installed again. To repair a server, or to apply a change in `.fogsettings`,
+  run `updatefog.sh -y --force`. See
+  [[1.6/installation/server/install-fog-server#Update from a script or cron|Update from a script or cron]].
 - `updatefog.sh` that you run by hand says how many imaging tasks are active
   before it asks to continue. The update can interrupt them.
 - Only root can read `fog_update_error.log`, the full output of `updatefog.sh`.

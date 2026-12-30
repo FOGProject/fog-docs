@@ -108,6 +108,8 @@ button.
 | **Beta** | `./updatefog.sh --channel beta --fos-channel latest -y` |
 
 Run the command as root, in the `bin` folder of the FOG source on this server.
+In FOG 1.9 and later, it installs nothing when nothing is new. Add `--force` to
+install anyway.
 **Copy** only copies the text. The page does not run the command or start an
 update. After a copy, the page shows **Copied.** If the copy fails, it shows
 **Could not copy. Select and copy the value manually.**
