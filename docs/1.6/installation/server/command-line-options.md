@@ -8,6 +8,7 @@ description: Every option the FOG installer accepts, what it changes, and which 
 context_id: command-line-options
 tags:
     - 1_7-changes
+    - 1_9-changes
     - installation
     - fog-server
     - configuration
@@ -777,17 +778,10 @@ To repair a server, or to apply a change in `.fogsettings`, use both:
     ./updatefog.sh -y --force
 
 `-y` also installs without `--force` when an option or the path of the checkout
-changes what the server records:
-
-- You give `--auto-update` or `--no-auto-update`.
-- `--channel` or `--fos-channel` differs from the recorded value.
-- The checkout is not the recorded one.
-
-It also installs when the last install did not finish, or when FOG cannot check
-whether anything is new.
+changes what the server records, when the last install did not finish, or when
+FOG cannot check whether anything is new.
 [[1.6/installation/server/install-fog-server#Update from a script or cron|Update from a script or cron]]
-lists all the cases. The `--force` here belongs to `updatefog.sh`. The
-`--force` of `installfog.sh` works only with `--uninstall`.
+lists all the cases.
 
 ## Unattended updates
 
