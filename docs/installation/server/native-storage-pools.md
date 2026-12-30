@@ -264,7 +264,8 @@ NFSv4 pool alias /images/.fog-pools-<pool-id> is still busy. Unmount this pool o
 Do what the message says. If the message comes again, a client can still have
 another folder of this server mounted, and the NFS server then keeps the files
 of the pool open for it. Unmount all folders of this server on that client and
-rerun the installer after the client releases the pool. While the alias is busy,
+rerun the installer after the client releases the pool, which can take about two
+minutes. If the message comes again, wait and repeat. While the alias is busy,
 its export stays withdrawn and its protected fallback cannot serve an empty
 directory under FOG's default export options. An uninstall also stops while
 an alias is busy, before it removes image data.
