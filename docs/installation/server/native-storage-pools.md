@@ -207,6 +207,14 @@ A failed pool check is reported while the installer continues its other work. If
 
 With `STORAGE_rebuild_nfs_exports` set to anything other than `yes`, or when using the installer option `--no-exportbuild`, FOG leaves the administrator's NFS files in place. The installer lists the additional roots that need exports. Configure the read-only root and writable `dev` as a pair, retain the established NFS access rules, and use unique export IDs. Keep the existing pseudo-root for legacy NFSv4 clients. If an earlier installation generated a pool drop-in, account for it before adding manual entries for the same paths.
 
+Switching to manual export management keeps the aliases that FOG already
+manages. To retire them, first close files and unmount the pool on its clients.
+Follow the retirement steps printed by the installer: withdraw the FOG-owned
+exports and alias restoration, unmount each alias's `dev` bind before its root
+bind, and remove only the empty FOG-owned alias directories. If a normal
+unmount reports that an alias is busy, release its client mounts and retry.
+Leave independent administrator exports and their options in place.
+
 ### NFSv4 aliases
 
 Pools exported by the native installer can be mounted over NFSv4 at
@@ -218,6 +226,8 @@ existing working aliases.
 
 The installer can run while clients have a pool mounted. A pool that does not
 change keeps its alias and its export ID, and its clients keep their mounts.
+
+The empty-directory protection relies on FOG's default `all_squash` export configuration. If the main export is manually configured with `no_root_squash`, a root client can still list the protected fallback directory.
 
 #### Mount the disk of a pool by its UUID
 
@@ -237,6 +247,11 @@ waits for the disk first, 90 seconds by default.
 When the disk is back, restart the server. Or mount the disk and run the
 installer again. The pool keeps its export ID.
 
+A client that first mounted the protected fallback while the pool was absent
+may still see **Permission denied** after the pool returns. Unmount that pool
+on the client and mount it again. Existing mounts of a working pool, and access
+through an already mounted `/images` pseudo-root, recover without a remount.
+
 #### Remove or change a pool that a client uses
 
 FOG withdraws the exports at once, but it does not force the unmount. The
@@ -248,9 +263,11 @@ NFSv4 pool alias /images/.fog-pools-<pool-id> is still busy. Unmount this pool o
 
 Do what the message says. If the message comes again, a client can still have
 another folder of this server mounted, and the NFS server then keeps the files
-of the pool open for it. Unmount all folders of this server on that client, wait
-two minutes, and run the installer once more. An uninstall also stops while an
-alias is busy, before it removes image data.
+of the pool open for it. Unmount all folders of this server on that client and
+rerun the installer after the client releases the pool. While the alias is busy,
+its export stays withdrawn and its protected fallback cannot serve an empty
+directory under FOG's default export options. An uninstall also stops while
+an alias is busy, before it removes image data.
 
 ## Capture to a pool
 
