@@ -188,6 +188,32 @@ no file under a share changes for them. The FOG server serves the scripts from
 its script store. The storage groups of those two items only decide which
 groups share one set of scripts.
 
+### How a copy ends
+
+When a copy ends, the service writes one of these lines in its log. Each line
+then has ` - ` and an identifier of the copy process.
+
+| Log line | The copy |
+|---|---|
+| `Copy finished, the next check compares the files` | ended with exit code 0 |
+| `Copy failed with exit code N` | ended with exit code `N`, above 0 |
+| `Copy ended without a result` | was ended by a signal, or has no usable exit status |
+
+For a sync item or a snapin, the end of the newest copy to a node also changes
+the node's state on the [[#Overview|Overview]]:
+
+- After exit code 0, the state stays **Copy started**, with the message
+  `The copy ended. The next check compares the files.` It stays so until the
+  next check. Only a comparison of the files sets **In sync**.
+- After any other end, the state changes to **Failed** when the copy ends. The
+  message is `Copy failed with exit code N` or `Copy ended without a result`.
+  The node counts as a problem at once.
+
+If the next pass sees the end of a copy first, the service writes the log line
+only. The pass compares the files and records the state. If a pass records
+**Refused** or **Offline** while a copy still runs, the end of that copy
+replaces that state until the next pass.
+
 ## What a sync item copies
 
 > [!note]
@@ -522,16 +548,17 @@ FOG records no copy state for an image. For an image, the table shows the
 integrity state of the image on each node, with the node's storage group and
 role. See [[1.6/management/web/images#Integrity verification|Integrity verification]].
 
-The service writes a state only when it decides something for a node:
+The service writes a state when it decides something for a node, and when a
+copy of a sync item or a snapin ends. See [[#How a copy ends]].
 
 | State | Meaning |
 |---|---|
 | In sync | Every file on the node matches the master. |
-| Copy started *time* | The service started a copy. It does not wait for the copy to end. An old time means a copy that does not finish. Read the node's transfer log. |
+| Copy started *time* | The service started a copy. It does not wait for the copy to end. If the message is `The copy ended. The next check compares the files.`, the copy ended with exit code 0. Without that message, an old time means a copy that does not finish. Read the node's transfer log. |
 | Copy already running | A copy from an earlier pass is still running. |
 | Waiting for a hash check | Some files on the node are not yet confirmed by a full hash. See [How the replicator compares files](#how-the-replicator-compares-files). This is not a problem. |
 | Offline | The node does not answer. |
-| Failed | The FTP login was rejected, the node cannot be reached, a path cannot be reached, or the copy could not start. The message gives the reason. |
+| Failed | The FTP login was rejected, the node cannot be reached, a path cannot be reached, the copy could not start, or the copy ended with a failure or without a result. The message gives the reason. |
 | Refused | The replicator refused the item or the node. See [Refused sync paths](#refused-sync-paths). |
 | Not checked yet | The service has not decided anything for this node yet. |
 
@@ -548,9 +575,9 @@ narrow the list, the table and the counts. Pick a node, and the group filter
 changes to the node's group. The page address keeps the item and the
 filters, so you can share a link to the same view.
 
-The page reads the state again every 10 minutes. The service changes it only
-once each pass, so a faster refresh shows nothing new. A [Sync now](#sync-now)
-is different: while one runs for the item that you have open, the page reads
+The page reads the state again every 10 minutes. The service changes it at each
+pass and when a copy ends, so a change can take up to 10 minutes to show. A
+[Sync now](#sync-now) is different: while one runs for the item that you have open, the page reads
 again every 5 seconds.
 
 You need `syncpath.view` to open the page.
