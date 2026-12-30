@@ -175,7 +175,7 @@ The new token also has these effects:
 |---|---|
 | **Apply on a schedule** | The schedule stops. Run **Apply source export** once, then save the schedule again |
 | A Snapin pull that waits or runs | The pull stops. Start it again |
-| **Pull all images** | The option uses the user who saved the token. It turns off when that user may not create images. See [[#The user of the option]] |
+| **Pull all images** | The option uses the user who saved the token. It turns off when that user may not create images, or cannot use the storage group. See [[#The user of the option]] |
 
 ## Buttons on the server card
 
