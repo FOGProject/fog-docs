@@ -39,6 +39,9 @@ The boot file `snponly.efi` uses the network driver in the firmware of the
 computer. On some computers this driver hangs when iPXE starts the kernel. FOS
 has not started at that moment, so FOG gets no message.
 
+In FOG 1.9 and later, **Active Tasks** says so after 5 minutes: `FOS has not
+reported back`. See [[management/web/tasks#A task whose computer never reported back|A task whose computer never reported back]].
+
 The boot file `ipxe.efi` has network drivers of its own and does not use that
 driver.
 

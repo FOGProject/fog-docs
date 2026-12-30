@@ -248,6 +248,33 @@ for WIM imaging**. The message is
 `No complete WinPE media is set to "Use for WIM imaging".` See
 [[kb/troubleshooting/wim-no-media-flagged|No WinPE media is set to Use for WIM imaging]].
 
+### A task whose computer never reported back
+
+>[!info] Applies to FOG 1.9 and later
+
+When a computer boots a task from the network and FOS does not report back
+within 5 minutes, **Active Tasks** shows a second line in the **Status** column:
+
+```
+Queued
+FOG sent the boot files at 2026-12-30 10:05:12 CST. FOS has not reported back. What can cause this?
+```
+
+The link opens [[kb/troubleshooting/black-screen-after-init-xz|Black Screen After init.xz at a Network Boot]].
+The line goes away when FOS reports, or when the task ends.
+
+The line says what FOG saw, and not the cause. A computer that somebody switched
+off looks the same.
+
+FOG does not show the line for these tasks:
+
+-   A computer that is not registered. FOG cannot always tell if FOS started there.
+-   A Memory Test, and a deploy or a capture that runs in Windows PE. They do not
+    start FOS.
+-   A task whose FOS reported once, and that then stopped at a later boot.
+
+An older FOS can cause the line while its task only waits in the queue.
+
 ### Force a queued task to start
 
 >[!info] Applies to FOG 1.7.0 and later
