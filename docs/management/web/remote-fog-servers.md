@@ -86,7 +86,13 @@ For example, **Apply source export** and **Compare hosts** show:
 `The source server refused the token (HTTP 403). On the source server, the token's user needs group.view, host.view.`
 
 **Show source groups** names `group.view`. **Pull group** names the permission
-of the read that failed, `group.view` or `host.view`. The HTTP status in the message is 401 or 403.
+of the read that failed, `group.view` or `host.view`.
+
+In FOG 1.9 and later, a token that is no longer valid has its own message:
+
+`The source server refused the token (HTTP 401). The token is revoked, expired or disabled. Save a new token on this server's card.`
+
+See [[#Replace a saved token]].
 
 >[!note] A plugin that hides storage (FOG 1.9)
 >A plugin can hide storage groups or nodes from some users. The owner of the
@@ -146,6 +152,32 @@ key in `remote.key`. The page never shows the token again.
 If `remote.key` is missing, FOG refuses to save the token. Run the FOG installer
 again. It creates the key.
 
+### Replace a saved token
+
+>[!info] Applies to FOG 1.9 and later
+
+Replace the token when it was revoked, when it expired, or when a new action
+needs a permission that its scope does not have.
+
+1. On the source, create the new token. See
+   [[#Permissions on the source token]].
+2. On the puller, click the arrow beside **Edit** on the server card, then click
+   **Replace token**. You need `remoteserver.edit`.
+3. Paste the new token and click **Save token and test**.
+4. Revoke the old token on the source.
+
+FOG tests the new token first. When the source refuses it, the old token stays.
+The pin, the linked images, the linked printers and the settings of the server
+stay too.
+
+The new token also has these effects:
+
+| What uses the old token | What happens |
+|---|---|
+| **Apply on a schedule** | The schedule stops. Run **Apply source export** once, then save the schedule again |
+| A Snapin pull that waits or runs | The pull stops. Start it again |
+| **Pull all images** | The option uses the user who saved the token. See [[#The user of the option]] |
+
 ## Buttons on the server card
 
 The buttons at the bottom of a server card are in groups. To open the menu of a
@@ -154,7 +186,7 @@ button, click the arrow beside it.
 | Side | Button | Actions in its menu |
 |---|---|---|
 | Left | **Delete server** | No menu |
-| Left | **Edit** | **Test** |
+| Left | **Edit** | **Replace token** (FOG 1.9 and later), **Test** |
 | Right | **Pull firmware cache** (FOG 1.9 and later) | **Apply host Snapin assignments** (FOG 1.9 and later) |
 | Right | **Show source images** | **Show source groups**, **Show source snapins** (FOG 1.9 and later), **Show source printers** (FOG 1.9 and later) |
 
@@ -733,8 +765,11 @@ Tick it and click **Unlink selected** to remove the link.
 - **The source printer changed.** Its name or its type is not the one that the
   list showed. Nothing is stored. Click **Refresh** and check the printer again.
 - **The link changed.** Another administrator changed it. Click **Refresh**.
+- **HTTP 401 from the source.** The token is revoked, expired or disabled. See
+  [[#Replace a saved token]].
 - **HTTP 403 from the source.** Check the scope of the token and the permissions
-  of its user, as in [[#What you need for source printers]].
+  of its user, as in [[#What you need for source printers]]. To use another
+  token, see [[#Replace a saved token]].
 - **The source is too old.** Update the source server to FOG 1.9 or later.
 
 Each map and each unlink is in the audit log, with the source printer ID and the
@@ -1581,7 +1616,7 @@ value changes.
 | **The source sent duplicate settings keys.** | The source listed one setting key two times. FOG cannot tell which value is right. Fix the source. Compare again. |
 | **Enable the source, confirm its pin, and save a token first.** | The pairing is not ready. See [[#Confirm the pin\|Confirm the pin]] and [[#Save a token\|Save a token]]. |
 | **This server does not offer settings sync. Update it to use this.** | The source is older than FOG 1.9. Update the source. |
-| **Server rejected the pairing token or its permission.** | The token lacks `imagetransfer.pull`, or the source rejected it. Save a new token. |
+| **Server rejected the pairing token or its permission.** | The token lacks `imagetransfer.pull`, or the source rejected it. See [[#Replace a saved token\|Replace a saved token]]. |
 | **Server key does not match the confirmed pin.** | The source presents another TLS key. Confirm the new pin. |
 | **Compare settings again before applying.** | The comparison expired, or it belongs to another server, user or pairing. Click **Compare with this server**. |
 | **The pairing changed. Compare settings again.** | Someone edited the server card during the apply. Compare again. |
