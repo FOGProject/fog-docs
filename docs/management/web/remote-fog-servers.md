@@ -61,6 +61,7 @@ upgrade. Only a user with `*` can open the page until you grant it. See
 | [[#Host image assignments\|Apply host image assignments]] (FOG 1.9 and later) | The same as Apply the source export, and `host.edit` and `image.view` |
 | [[#Host deployment settings\|Apply host deployment settings]] (FOG 1.9 and later) | The same as Apply the source export, and `host.edit` for each host |
 | [[#Host Snapin assignments\|Apply host Snapin assignments]] (FOG 1.9 and later) | `remoteserver.edit`, `host.edit` and `snapin.view`, for hosts and Snapins in your sites |
+| [[#Host printer assignments\|Apply host printer assignments]] (FOG 1.9 and later) | `remoteserver.edit`, `host.edit` and `printer.view`, for a host in your sites and printers that you can see |
 | Bind or release a host (FOG 1.9 and later) | `remoteserver.edit` and `host.edit`, for a host in your sites |
 | [[#Map a printer of a Remote FOG server\|Map or unlink a source printer]] (FOG 1.9 and later) | `remoteserver.edit` and `printer.view` |
 | [[#Create a local printer from the list\|Create a local printer]] from the list (FOG 1.9 and later) | `remoteserver.edit`, `printer.view` and `printer.create` |
@@ -78,6 +79,7 @@ The user of the token needs these permissions on the source:
 | [[#Host image assignments\|Apply host image assignments]] (FOG 1.9 and later) | `group.view`, `host.view` and `imagetransfer.pull` |
 | [[#Host Snapin assignments\|Apply host Snapin assignments]] (FOG 1.9 and later) | `host.view` and `snapintransfer.pull`, and `snapintransfer.pull` in the scope of the token |
 | **Show source printers** (FOG 1.9 and later) | `printercatalog.export` and `printer.view`, and `printercatalog.export` in the scope of the token |
+| [[#Host printer assignments\|Apply host printer assignments]] (FOG 1.9 and later) | `host.view`, `printercatalog.export` and `printer.view`, and `printercatalog.export` in the scope of the token |
 
 When the source refuses the token for **Show source groups**, **Pull group**,
 **Apply source export** or **Compare hosts**, the message names the permission.
@@ -186,7 +188,7 @@ button, click the arrow beside it.
 |---|---|---|
 | Left | **Delete server** | No menu |
 | Left | **Edit** | **Replace token** (FOG 1.9 and later), **Test** |
-| Right | **Pull firmware cache** (FOG 1.9 and later) | **Apply host Snapin assignments** (FOG 1.9 and later) |
+| Right | **Pull firmware cache** (FOG 1.9 and later) | **Apply host Snapin assignments** (FOG 1.9 and later), **Apply host printer assignments** (FOG 1.9 and later) |
 | Right | **Show source images** | **Show source groups**, **Show source snapins** (FOG 1.9 and later), **Show source printers** (FOG 1.9 and later) |
 
 You see only the actions that you can use on that server. When you cannot use
@@ -693,7 +695,7 @@ each one to a printer on this server. FOG never links two printers because they
 have the same name.
 
 A link only records which local printer stands for a source printer. It assigns
-no printer to a host.
+no printer to a host. [[#Host printer assignments]] does that.
 
 ### What you need for source printers
 
@@ -1165,6 +1167,49 @@ the card counts them under **Snapin assignments to review**:
 
 To handle them, click **Apply host Snapin assignments** on the server card, as
 in [[#Apply the Snapins of one host]], and use the preview.
+
+### Host printer assignments
+
+**Apply host printer assignments** gives a host here the printers that the host
+has on the source. It adds printers only. It never removes one.
+
+#### What you need for printer assignments
+
+- One successful **Apply source export** from this source.
+- The host is bound to a host of the source. See [[#Bind an existing host]].
+- Each printer is linked to a local printer. See
+  [[#Map a printer of a Remote FOG server]]. FOG never matches a printer by its
+  name.
+- The source also runs FOG 1.9 with this feature.
+
+#### Apply the printers of one host
+
+1. On the server card of the source, open the menu of **Pull firmware cache**
+   and click **Apply host printer assignments**. When the card has no
+   **Pull firmware cache** button, this action is in another place: as a plain
+   button, or in the menu of **Apply host Snapin assignments**.
+2. Choose the host under **Choose a bound host**.
+3. Click **Preview assignments**. The list shows each printer that FOG would add.
+4. Click **Apply host printer assignments**.
+
+If something changed after the preview, FOG writes nothing and asks for a new
+preview.
+
+| Rule | What it means |
+|---|---|
+| Your assignments stay | FOG changes no printer that the host already has. |
+| Default printer | An added printer is never the default. The default printer of the host stays. |
+| Printer management level | It stays as it is on the host. With **No Printer Management**, the FOG Client does nothing with the added printers. |
+| Not linked | The preview lists each source printer that has no local printer, or that the source no longer shows. FOG adds nothing for it. |
+| Removed on the source | The printer stays on the host here. Remove it on the **Printers** tab of the host. |
+| Printers of a group | FOG applies only the printers that are assigned to the host itself, not the ones of a group on the source. |
+| A third server | A printer that came from a source is not sent on to another FOG server. |
+
+Each Apply that adds a printer writes one entry to the audit log.
+
+`The source shared no printer list for a bound host. Check the source token and
+printer catalog permissions.` means that no host is bound yet, or that the token
+does not have the permissions in [[#Permissions on the source token]].
 
 ### Hardware reports between servers
 

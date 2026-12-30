@@ -513,6 +513,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   image that another FOG server offers, also the images that it gets later
 - [[management/web/remote-fog-servers#Map a printer of a Remote FOG server|Map a source printer]]:
   link a printer of another FOG server to a printer on this server
+- [[management/web/remote-fog-servers#Host printer assignments|Host printer assignments]]:
+  give a host the printers that it has on another FOG server
 - [[management/web/remote-fog-servers#WIM images|Pull a WIM image]]: copy a WIM
   image from another FOG server
 - [[management/web/remote-fog-servers#Bind an existing host|Bind an existing host]]:
