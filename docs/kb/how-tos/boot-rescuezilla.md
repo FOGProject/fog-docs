@@ -188,6 +188,14 @@ FOG cannot keep the web folder when the disk is almost full. See
 6. In **Show with**, select who sees the entry.
 7. Click **Create**.
 
+The entry shows on the boot menu of the computer:
+
+![[fog-rescuezilla-262-ipxe-menu.png]]
+
+After the start, Rescuezilla shows its first window:
+
+![[fog-rescuezilla-262-live-window.png]]
+
 ## Limit who can use the entry
 
 The entry can go on a submenu, with your other tools. See
