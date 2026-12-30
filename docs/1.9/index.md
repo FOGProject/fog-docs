@@ -427,6 +427,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/management/web/images#A storage pool that waits for the newest copy|A storage pool that waits for the newest copy]]:
   the **Integrity** tab and a banner say when an extra storage pool of another
   storage node cannot get the newest copy of an image, and why
+- [[1.6/management/web/images#Where a new image goes|Automatic storage pool]]: a new
+  image can go to the pool with the most free space above its minimum
+- [[1.6/management/web/images#Move an image to another storage pool|Move an image to another storage pool]]:
+  the **Move Image** tab moves the files of an image to another pool of the same
+  storage node. FOG refuses a delete and some changes of the image until it ends
 - [[1.6/management/web/images#A copy with problems that FOG may not replace|A copy with problems that FOG may not replace]]:
   the **Integrity** tab now also says why FOG does not replace a copy in which a
   check found problems
@@ -551,3 +556,4 @@ Start at [[kb/integrations/api|the API page]]. FOG 1.9 (Beta) adds:
 - [[kb/integrations/api-v1#API settings|API settings]]: `FOG_API_REFUSE_LEGACY_AUTH` turns HTTP Basic and the token pair off
 - [[kb/integrations/api-v1#Response headers|Trace ids]]: `traceparent`, `X-Request-Id` and `FOG-Trace-Id`
 - [[kb/integrations/api-write-safety#Idempotency-Key|Retries]]: `Idempotency-Key` on more `POST` routes
+- [[kb/integrations/api-v1#Creating an image|Storage pool of a new image]]: `automaticStoragePool` on every version, and `storagePoolId` on [[kb/integrations/api-v2#The storage pool of a new image|version 2]]

@@ -471,6 +471,27 @@ selected while the folder has no pool record: change that folder on the
 The card **Commands to run on the node** is below the pools. Run its commands on
 the node, as root. FOG never runs them from this page.
 
+### How FOG chooses a pool for a new image
+
+A person who creates an image can choose
+[[1.6/management/web/images#Where a new image goes|**Automatic (most free space)**]].
+FOG then reads the pools of the master node and takes the one with the most free
+space above its minimum. The state of the pools is at most one minute old.
+
+For example, `/images` has 300 GB free and a minimum of 250 GB. `/images2` has
+200 GB free and a minimum of 20 GB. FOG chooses `/images2`, because it has 180 GB
+above its minimum, and `/images` has 50 GB.
+
+- FOG never chooses a pool that is turned off, not mounted, not ready or below its
+  minimum. It also leaves out a pool with unknown free space, and one whose folder
+  overlaps another folder of FOG.
+- When two pools have the same space above their minimum, the default pool wins.
+  Without the default pool, the oldest one wins.
+- On a storage node with one storage pool, FOG uses that pool and does not look at
+  its free space. An external storage node uses its own folder.
+- When no pool can take the image, FOG refuses the new image. It does not use the
+  default pool instead.
+
 ### Image stores and their IDs
 
 An image store is a folder that holds images: the image folder of a storage node, and
@@ -569,6 +590,20 @@ When FOG cannot look in the pool, the message is:
 
 ```
 FOG could not look for older generations of images in this storage pool. They are in the folder <pool>/.chunks/fog-<ID>, if there are any. FOG does not delete them.
+```
+
+A [[1.6/management/web/images#Move an image to another storage pool|move of an image]]
+can also leave a folder in the pool. The message then has one of these texts:
+
+```
+The folder <pool>/.chunks/fog-<ID>/move/<token>-old has the old files of an image that FOG moved. It can be incomplete. Check that the image deploys, then delete this folder by hand.
+The folder <pool>/.chunks/fog-<ID>/move/<token>-new is a copy that FOG does not use. Delete it by hand.
+```
+
+FOG refuses to remove a pool that a move uses, also when that move stopped:
+
+```
+An image move uses this storage pool. Wait until the move ends, or cancel it on the page of the image.
 ```
 
 >[!warning]

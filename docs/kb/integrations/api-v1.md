@@ -570,6 +570,31 @@ Any other Image field (for example `description`, `format`, or `compress`) may a
 
 A successful create returns the full JSON of the saved image object.
 
+**The storage pool of a new image** (FOG 1.9 and later). Send one of these
+fields, or neither for the default pool. They set the pool on the master node of
+the primary storage group:
+
+| Field | Value |
+| --- | --- |
+| `storagePoolID` | The ID of a [[#Storage pools\|storage pool]] of that node. `null` is the default pool. |
+| `automaticStoragePool` | `true` lets FOG choose the pool with the most free space above its minimum. `false` changes nothing. |
+
+No answer has `automaticStoragePool`. The answer shows the chosen pool in
+`storagePoolID`, where `null` is the default pool.
+
+| Answer | When |
+| --- | --- |
+| `400` `storage_pool.invalid` | A value has the wrong type, or the body has `true` and a `storagePoolID`. An edit answers this for `true` too, because FOG chooses only for a new image. |
+| `404` `storage_pool.not_found` | The storage node does not have the pool of `storagePoolID`. |
+| `409` `storage_pool.conflict` | The pool of `storagePoolID` cannot take the image, for example because it is turned off. Or, with `true`: no pool can take the image now, FOG cannot read the storage node, or the node or its pools changed before the save. FOG saved nothing. |
+
+After you made space, send the request with a new
+[[kb/integrations/api-write-safety#Idempotency-Key|Idempotency-Key]]. The old key
+gets the old refusal again.
+
+The rules are in
+[[1.6/management/web/storage-node#How FOG chooses a pool for a new image|How FOG chooses a pool for a new image]].
+
 #### Creating a task (deploy, capture, etc.)
 
 >[!info] Applies to FOG 1.7.2 and later
