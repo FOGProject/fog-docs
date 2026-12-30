@@ -77,8 +77,8 @@ or github issues to report the problem and get help.
 - [[log-viewer-servicemaster-wrong-time|Log Viewer Shows the Wrong Time for servicemaster.log]] — fixed on dev-branch
 - [[no-disk-intel-raid-mode|FOS Finds No Disk on an Intel Machine in RAID Mode]] — fixed in FOS kernels built after 2026-12-01
 - [[wake-up-completes-queued-snapin-task|A Wake-up Task Completes the Host's Queued Snapin Task]] — fixed in FOG 1.7.2
-- [[canceled-wipe-still-erases|A Canceled Wipe Still Erases the Disk]] — fixed in FOS Latest after 2026-12-30
-- [[task-waits-for-enter|A Task Waits for Enter Before It Restarts or Shuts Down]] — fixed in FOS Latest after 2026-12-29
+- [[canceled-wipe-still-erases|A Canceled Wipe Still Erases the Disk]] — fixed in FOS Latest 20261230-105020
+- [[task-waits-for-enter|A Task Waits for Enter Before It Restarts or Shuts Down]] — fixed in FOS Latest 20261230-091327
 - [[check-tasks-use-only-one-disk|Disk Surface Test, Test Disk or File Recovery Uses Only One Disk]] — fixed in FOS Latest 20261203-135316
 - [[sfdisk-unsupported-command-resizable-capture|Resizable Capture Fails — sfdisk Failed to Apply the Partition Table]] — fixed in FOS Latest
 - [[set-e-script-stops-at-funcs-sh|A set -e Script Stops When It Sources funcs.sh]] — fixed in the next FOS release, promoted to Latest
