@@ -215,8 +215,8 @@ address than the PXE boot.
 ### The log
 
 FOG writes each arm and each request for the secrets to `faults-web.log`. To
-read it, open the **Log Viewer** and select **Faults**. A line has this
-shape:
+read it, open the **Log Viewer** and select **FOG Errors (web pages)**. A line
+has this shape:
 
 ```
 FOG bootarm: host <name> task <id> ip <IP>: <result>
