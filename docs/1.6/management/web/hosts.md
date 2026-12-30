@@ -768,6 +768,8 @@ The **Firmware** tab of a host lists the firmware that FOS found on the host. It
 | GUIDs | The fwupd GUIDs of the device. |
 | Last seen | When FOG last stored the row. |
 
+In FOG 1.9 and later, a line above the table shows the vendor, the version and the date of the BIOS from the hardware inventory of the host. Compare the version with the website of the manufacturer. When the line says `none yet`, run a Hardware Inventory task.
+
 Each run of the Firmware Inventory task or the Firmware Update task replaces the previous list. After an update, the list shows the new versions. A host that FOG never scanned shows: "No firmware inventory yet. Run the Firmware Inventory task. It needs FOS from Latest."
 
 An older FOS sends no credential, so the server refuses its firmware inventory post, and the host's Firmware tab stops updating until FOS is updated.

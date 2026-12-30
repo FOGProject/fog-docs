@@ -608,6 +608,34 @@ serial number. This needs `FOG_HOST_IDENTIFY_SMBIOS` set to a value other than
 
 The Audit Log records each deploy that starts, and why FOG refused one.
 
+## Use the network driver of iPXE
+
+>[!info] FOG 1.9 and later
+
+Some UEFI computers stop after `init.xz` at a network boot, because the network
+driver in their firmware hangs. See
+[[black-screen-after-init-xz|Black Screen After init.xz at a Network Boot]].
+
+For such a model, open the **General** tab, check **Use the network driver of
+iPXE**, and click **Update**. The box is also on the form that creates a model.
+It needs the same permission as the other fields of the model.
+
+At the next network boot, FOG finds the model of the computer and loads
+`ipxe.efi` before the menu or the task. You do not change DHCP.
+
+- It works for registered computers. A registered computer with no model, and a
+  computer that is not registered, get the model that the
+  [[#Rules|rules]] find at the boot.
+- It works with Secure Boot on.
+- It has no effect on a legacy BIOS computer, and none when DHCP gives an
+  `ipxe` boot file already.
+- When `ipxe.efi` does not load, or has no driver for the network adapter, the
+  boot goes on with the driver of the firmware, as before.
+- It works for a menu from a storage node too, when the server and the node both
+  have FOG 1.9.
+
+Leave the box off for a model that starts FOS without a problem.
+
 ## The Hardware model column
 
 The **Host devices** table on the **Firmware** page has a **Hardware model**
