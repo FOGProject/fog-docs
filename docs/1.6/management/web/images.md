@@ -233,6 +233,8 @@ use, the form has the list **Storage pool**:
 | **Automatic (most free space)** | The pool with the most free space above its minimum. FOG chooses it when you save the image. |
 | A folder | That pool. |
 
+![[image-create-automatic-pool.png|The Create New Image form with the storage pool Automatic (most free space), below the storage group]]
+
 With **Automatic**, the form shows no folder in front of the image path. The
 message after the save names the pool:
 
@@ -1985,9 +1987,13 @@ not see the move.
 2. Choose the new pool in **Destination storage node and pool**.
 3. Click **Move current image**.
 
+![[image-move-choose-pool.png|The Move Image tab: the storage node has the image in /images, and /srv/zz3128b is chosen as the new pool]]
+
 The move runs in the background, and you can close the page. The tab shows the
 state, who started the move, and the time of the last change. The FOGFileDeleter
 service does the steps of the move, so it must run on the main server.
+
+![[image-move-running.png|The Move Image tab during a move: the state Copies the files, who started it, and the red button Cancel move]]
 
 **What you cannot do during a move:**
 
@@ -2027,9 +2033,10 @@ service does the steps of the move, so it must run on the main server.
 FOG deletes the old files only after it checked the new ones. When the files in
 one of the two pools changed, FOG keeps the old files and ends the move. It also
 keeps them when another FOG server can use the old pool. It never deletes an old
-folder that also has the snapins of a storage node. When a move ends, the tab shows no
-move. When FOG kept the old files, the [[#Audit events|audit log]] has the event
-`image.move.kept`, with the reason and the folder.
+folder that also has the snapins of a storage node. When FOG kept the
+old files, the tab shows `The last move, <time>, on storage node <node>:` with the
+reason and the folder. The text stays until the next move. The
+[[#Audit events|audit log]] has it as the event `image.move.kept`.
 
 After the move, the [[#The states|state on the Integrity tab]] can be
 **Pending** or **Not Verified**. A **Verified** copy stays **Verified** only when
@@ -2099,6 +2106,7 @@ Correct the cause. Then click **Retry**, which starts from the beginning, or
 | `The storage node could not start the copy. Check that the new storage pool is mounted.` | Mount the disk of the new pool. |
 | `The storage node could not read a file of the image. Check the disk of the old storage pool.` | Check the old disk, and that the storage account can read the files. |
 | `The storage node could not write the copy. Check the disk of the new storage pool and its free space.` | Check the new disk and make space on it. |
+| `The storage node could not read the copy again. Check the disk of the new storage pool.` | Check the new disk. |
 | `The copy was not the same as the files of the image. Check both disks.` | Check both disks before you retry. |
 | `The folder of the image also has the snapins of a storage node. FOG does not move it.` | Move the snapin folder or the SSL folder out of the image folder, and change its path on the storage node. |
 | `Something is at <folder>. FOG does not use this folder. Delete it by hand before you retry the move.` | Make sure that the image still deploys. Then delete the folder. |
