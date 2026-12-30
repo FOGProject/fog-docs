@@ -513,8 +513,8 @@ group. A file that only the group's own set holds is no longer used.
 > **This is new in FOG 1.7.0.**
 
 **Storage Sync → Overview** shows what the service did with each sync item
-and each snapin on each storage node, at its last pass. It also lists the
-images. The **Images** overview and the image's **Integrity** tab show the
+and each snapin on each storage node, at its last pass or when a copy ended
+after it. It also lists the images. The **Images** overview and the image's **Integrity** tab show the
 image copies too. In FOG 1.9, the **Background Operations** tab shows the image
 work that the services do.
 
