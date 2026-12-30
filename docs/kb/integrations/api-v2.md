@@ -170,6 +170,23 @@ there. You cannot create or delete a link there.
   because no route gives their `ETag`. FOG answers 422
   `request.if_match_refused` and deletes nothing.
 
+### A request body has a limit
+
+A request body on version 2 can have at most 8 MB (8,388,608 bytes). A larger
+body answers 413 `request.too_large`:
+
+```
+A request body can have at most 8388608 bytes.
+```
+
+This also applies to one very long value, such as a setting or a description.
+Send less.
+
+A file upload, such as [[kb/integrations/api-v2#Send snapin files|snapin files]],
+is a `multipart/form-data` form. It keeps the limits of `php.ini`, so it can be
+larger than 8 MB. A form over `post_max_size` answers 413 `request.too_large`,
+and the message names that setting.
+
 ### A list of ids has a limit
 
 A list of ids in a request, for example `hostIds`, takes at most 2500 ids. A

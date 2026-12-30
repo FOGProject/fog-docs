@@ -387,6 +387,13 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - An API upload of snapin files with more files than PHP takes in one request
   (`max_file_uploads`, 20 by default) is refused. Before, FOG stored the first
   files and answered success. Send the files in more than one request.
+- An API version 2 request with a body of more than 8 MB (8,388,608 bytes) is
+  refused with 413 `request.too_large` and the message
+  `A request body can have at most 8388608 bytes.` This also applies to one very
+  long value of a setting or a description: send less. File uploads keep the
+  limits of `php.ini`. A form over `post_max_size` answers 413 too. Version 1 and
+  the unversioned routes get no new limit. See
+  [[kb/integrations/api-v2#A request body has a limit|the limit of a request body]].
 - On [[management/web/certificates#The certificate chain|**Certificates**]],
   select a certificate and click **Download** below the table. The links in the
   rows are gone.
