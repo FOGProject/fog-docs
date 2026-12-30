@@ -2049,7 +2049,7 @@ FOG asks you to confirm, and the dialog names each folder where files can stay.
 The tab shows the folders again after the cancel, and the audit log keeps them.
 
 >[!warning] FOG never deletes these folders later
->After **Cancel move**, delete each named folder by hand, if it is there. After **Keep the old files**, first check that the image deploys, then delete the folder by hand. When the text says `This folder can be incomplete.`, FOG deleted a part of its files already.
+>After **Cancel move**, delete each named folder by hand, if it is there. After **Keep the old files**, first check that the image deploys and that no other image uses the folder. Then delete the folder by hand. When the text says `This folder can be incomplete.`, FOG deleted a part of its files already.
 
 >[!warning] Snapins in the old folder
 >When the text says that a folder `also has the snapins of a storage node. Do not delete it.`, keep the folder. Move the snapins to another folder first, and change the snapin path of that storage node.
