@@ -2053,6 +2053,8 @@ The tab shows the folders again after the cancel, and the audit log keeps them.
 
 >[!warning] Snapins in the old folder
 >When the text says that a folder `also has the snapins of a storage node. Do not delete it.`, keep the folder. Move the snapins to another folder first, and change the snapin path of that storage node.
+>
+>When the text starts with `FOG could not see whether`, FOG got no answer from the storage node, or could not look at a snapin folder. Look in the old folder on the storage node before you delete it.
 
 When the move went on after you opened the page, a click on the red button or on
 **Retry** can answer `The move has changed. Look at its state again.` FOG then
