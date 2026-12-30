@@ -527,11 +527,11 @@ The service writes a state only when it decides something for a node:
 | State | Meaning |
 |---|---|
 | In sync | Every file on the node matches the master. |
-| Copy started *time* | The service started a copy. It does not wait for the copy to end. An old time means a copy that does not finish. Read the node's transfer log. |
+| Copy started *time* | The service started a copy. When the copy ends, the row says `The copy ended. The next check compares the files.` An old time without that text means a copy that does not finish. Read the node's transfer log. |
 | Copy already running | A copy from an earlier pass is still running. |
 | Waiting for a hash check | Some files on the node are not yet confirmed by a full hash. See [How the replicator compares files](#how-the-replicator-compares-files). This is not a problem. |
 | Offline | The node does not answer. |
-| Failed | The FTP login was rejected, the node cannot be reached, a path cannot be reached, or the copy could not start. The message gives the reason. |
+| Failed | The FTP login was rejected, the node cannot be reached, a path cannot be reached, the copy could not start, or the copy ended with an error. The message gives the reason, for example `Copy failed with exit code 1`. The service copies again at its next pass. |
 | Refused | The replicator refused the item or the node. See [Refused sync paths](#refused-sync-paths). |
 | Not checked yet | The service has not decided anything for this node yet. |
 
