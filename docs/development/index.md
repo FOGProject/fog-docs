@@ -18,6 +18,7 @@ These are pages related to fog development, including guidelines on contributing
 - [[named-schema-steps|Named Schema Steps]]
 - [[storage-node-selection-hooks|Storage Node Selection Hooks]]
 - [[version-sync-automation|Version Sync Automation]]
+- [[release-flow|Release Flow — Branches and Channels]]
 - [[stable-release-workflow|Stable Release Workflow]]
 - [[fog-release|Fog Release]]
 

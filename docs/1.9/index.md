@@ -12,7 +12,9 @@ tags:
 
 # FOG 1.9 Changes
 
-FOG 1.9 is the Beta line (`working-1.9`). It is not released yet. It continues
+FOG 1.9 is not released yet. You can test it as a release candidate
+(`updatefog.sh --channel rc`) or as a Beta (`working-1.9`). See
+[[development/release-flow|Release Flow]]. It continues
 the 1.8 line, so everything in the 1.6, 1.7 and 1.8 docs applies to 1.9. This
 page gathers the pages that describe what is new in 1.9. Each page below has
 an "Applies to FOG 1.9 and later" note on the section that is new.
@@ -292,6 +294,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/installation/server/command-line-options#Unattended updates|An unattended update]]
   installs nothing when nothing is new. Before, it ran the installer every night
   and restarted the FOG services. The first run after this change still installs.
+- When you move a server to another channel with `--channel`, its automatic
+  updates move with it. Before, the next automatic update took the server back
+  to the old channel. See
+  [[1.6/installation/server/command-line-options#Unattended updates|Unattended updates]].
 - `updatefog.sh -y` also installs nothing when nothing is new. Before, it always
   installed again. To repair a server, or to apply a change in `.fogsettings`,
   run `updatefog.sh -y --force`. See

@@ -19,7 +19,8 @@ compatibility, the usual practice is to update them and let them bake on the
 is cut.
 
 The sections below cover updating each of those components and the testing that
-validates a release. See [Version Sync Automation](version-sync-automation.md)
+validates a release. See [Release Flow](release-flow.md) for the branches and how a beta becomes a
+release. See [Version Sync Automation](version-sync-automation.md)
 for how `FOG_VERSION`/`FOG_CHANNEL` itself is kept in sync separately from
 this manual release process, and [Stable Release Workflow](stable-release-workflow.md)
 for how a `dev-branch` release actually gets tagged and published to `stable`.

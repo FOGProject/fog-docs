@@ -217,7 +217,7 @@ Options:
                             tracked channel for future runs
               --git-path   Override the git checkout path this server records
               --auto-update[=channel] Opt in to unattended updates (stable,
-                            patches or beta; default the tracked channel).
+                            patches, beta or rc; default the tracked channel).
                             Forwarded to installfog.sh, which installs the
                             systemd timer
               --no-auto-update Turn unattended updates off. Forwarded likewise
@@ -273,10 +273,12 @@ The channels map to branches like this:
 
 | Channel | Branch | What it is |
 |---|---|---|
-| `stable` | `stable` | the last release: 1.8.0, then the monthly 1.8.0.N releases |
-| `patches` | `dev-branch` | the 1.8 patches line |
+| `stable` | `stable` | the last release, then a new build with its fixes each month |
+| `patches` | `dev-branch` | the fixes for the last release, before the monthly build |
 | `beta` | the newest `working-*` | a development line, when one is open |
 | `rc` | the newest `rc-*` | the current release candidate, if one is published |
+
+[[development/release-flow|Release Flow]] explains the branches.
 
 > [!note]
 > If you tested a 1.6.0 release candidate (`--channel rc`) or the 1.6 beta
