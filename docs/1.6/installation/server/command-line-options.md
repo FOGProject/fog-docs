@@ -318,7 +318,7 @@ Usage: ./installfog.sh [-h?odEUHSCKYyXTFl] [-f <filename>] [-N <databasename>]
                                         (fog-update.timer, 03:00 plus up to 1h) runs
                                         updatefog.sh --unattended from
                                         /etc/fog/update.conf. channel is stable,
-                                        patches or beta; omit it to follow the
+                                        patches, beta or rc; omit it to follow the
                                         tracked channel. Off by default, recorded in
                                         .fogsettings. Needs systemd
               --no-auto-update          Turn unattended updates off and disable the
@@ -793,8 +793,8 @@ Unattended updates are off by default. Turn them on with the installer:
 
 | Option | What it does |
 | --- | --- |
-| `--auto-update=<channel>` | Turn unattended updates on for `stable`, `patches` or `beta`. Write the `=` |
-| `--auto-update` | Turn them on for the channel this server already tracks. A server on the `rc` channel must name a channel |
+| `--auto-update=<channel>` | Turn unattended updates on for `stable`, `patches`, `beta` or `rc`. Write the `=` |
+| `--auto-update` | Turn them on for the channel this server already tracks |
 | `--no-auto-update` | Turn them off and disable the timer |
 
 The installer creates the systemd timer `fog-update.timer`. The timer starts one
@@ -818,8 +818,13 @@ time, systemd starts the missed run after the next boot. The run uses
   `packages` or `src` folder of the checkout.
 
 The setting stays on when you run the installer again without these options. To
-change the channel, pass `--auto-update=<channel>` again. Both options need
-systemd. Without it, the installer says so and changes nothing.
+change the channel, pass `--auto-update=<channel>` again. When you move the server
+to another channel with `--channel`, unattended updates move with it.
+`--auto-update` and `--no-auto-update` need systemd. Without it, the installer says so and changes nothing.
+
+On the `rc` channel, each run installs the newest release candidate. After the final
+release, the branch of the candidate is deleted. The run then ends as **Failed**
+until you move the server, for example with `updatefog.sh --channel stable`.
 
 The run works as root with no terminal and no SSH agent. A checkout with an SSH
 `origin` can fail for that reason. The installer warns you when it finds this.

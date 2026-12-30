@@ -77,11 +77,15 @@ The table lists the available FOG server version in each channel.
 | --- | --- |
 | **Stable** | The published FOG release. |
 | **Patches** | The stable release base and patch build from the development branch. |
+| **Release Candidate** | The newest release candidate (FOG 1.9 and later). |
 | **Beta** | The build on the newest numbered Beta branch. |
 
 **Update available** means FOG found a newer comparable version. Stable and
 Patches use release versions, while Beta uses Beta versions. A comparison
-across these families leaves the status blank. FOG reports **Version
+across these families leaves the status blank. A server on a release candidate
+is also compared with Stable and Patches, so it sees the final release. A server
+on another channel gets no **Update available** for a release candidate, because
+that update is one-way. FOG reports **Version
 comparison unavailable** when it cannot identify or parse a version needed
 for the comparison. **Not published** means there is no version for that
 channel. **Unavailable** means the lookup did not supply a version.
@@ -105,6 +109,7 @@ button.
 | --- | --- |
 | **Stable** | `./updatefog.sh --channel stable --fos-channel release -y` |
 | **Patches** | `./updatefog.sh --channel patches --fos-channel latest -y` |
+| **Release Candidate** | `./updatefog.sh --channel rc --fos-channel latest -y` |
 | **Beta** | `./updatefog.sh --channel beta --fos-channel latest -y` |
 
 Run the command as root, in the `bin` folder of the FOG source on this server.
