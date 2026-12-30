@@ -378,7 +378,7 @@ This tasks writes random data to the entire surface area of the disk.
 This tasks writes random data, multiple times to the entire surface of the disk.
 
 >[!warning] Cancel a wipe
->With FOS Latest after 2026-12-30, the host asks the FOG server directly before it erases. If you canceled the task in FOG by then, FOS stops and erases nothing. FOS shows a countdown of 60 seconds before that. When FOS has started to erase, a cancel in FOG no longer stops it.
+>With FOS Latest 20261230-105020 or later, the host asks the FOG server directly before it erases. If you canceled the task in FOG by then, FOS stops and erases nothing. FOS shows a countdown of 60 seconds before that. When FOS has started to erase, a cancel in FOG no longer stops it.
 >
 >An older FOS does not ask, so it erases the disk of a canceled task. With an older FOS, turn off the host. See [[canceled-wipe-still-erases|A Canceled Wipe Still Erases the Disk]].
 
@@ -386,7 +386,7 @@ This tasks writes random data, multiple times to the entire surface of the disk.
 
 This task will look for bad blocks on the hard disk and report them back to the client console.
 
-With FOS Latest after 2026-12-29, the task log gets a warning when a disk has bad blocks, or when the test of a disk stops. The task then goes on by itself. It also takes a disk of 4 TiB or more. An older FOS waits for **Enter** after each disk. See [[task-waits-for-enter|A Task Waits for Enter Before It Restarts]].
+With FOS Latest 20261230-091327 or later, the task log gets a warning when a disk has bad blocks, or when the test of a disk stops. The task then goes on by itself. It also takes a disk of 4 TiB or more. An older FOS waits for **Enter** after each disk. See [[task-waits-for-enter|A Task Waits for Enter Before It Restarts]].
 
 >[!info] Which disks Disk Surface Test, Test Disk and File Recovery use
 >From FOS Latest after December 2026, these tasks use the disks that the **Host Primary Disk** field names, in that order. When the field is empty, they use every disk in the host. An older FOS used only one disk, even on a host with several.

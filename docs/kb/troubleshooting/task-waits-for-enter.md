@@ -17,8 +17,8 @@ tags:
 
 # A Task Waits for Enter Before It Restarts or Shuts Down
 
->[!info] FOS Latest after 2026-12-29
->The fix is in FOS. A FOG server gets it when it uses the FOS init from a **Latest** release after 2026-12-29. The **Initrd Update** tab on **Imaging → Boot → Kernels & Inits** installs it (**FOG Configuration → Kernel Update** in FOG 1.8.0 and earlier).
+>[!info] FOS Latest 20261230-091327 or later
+>The fix is in FOS. A FOG server gets it when it uses the FOS init from the **Latest** release 20261230-091327 or later. The **Initrd Update** tab on **Imaging → Boot → Kernels & Inits** installs it (**FOG Configuration → Kernel Update** in FOG 1.8.0 and earlier).
 
 ## Symptom
 

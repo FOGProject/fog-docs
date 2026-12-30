@@ -15,8 +15,8 @@ tags:
 
 # A Canceled Wipe Still Erases the Disk
 
->[!info] FOS Latest after 2026-12-30, and an updated FOG server
->The fix needs both parts: the FOS init from a **Latest** release after 2026-12-30, and a FOG server from `dev-branch` or the 1.9 Beta. The **Initrd Update** tab on **Imaging → Boot → Kernels & Inits** installs the FOS init (**FOG Configuration → Kernel Update** in FOG 1.8.0 and earlier).
+>[!info] FOS Latest 20261230-105020 or later, and an updated FOG server
+>The fix needs both parts: the FOS init from the **Latest** release 20261230-105020 or later, and a FOG server from `dev-branch` or the 1.9 Beta. The **Initrd Update** tab on **Imaging → Boot → Kernels & Inits** installs the FOS init (**FOG Configuration → Kernel Update** in FOG 1.8.0 and earlier).
 
 ## Symptom
 
