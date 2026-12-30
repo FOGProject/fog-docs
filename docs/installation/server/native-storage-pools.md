@@ -118,8 +118,9 @@ deployments, deletions, and in-sync copies retain their usual behavior.
 
 Open **Images** and start a new image from **Add** or **Create New Image**.
 Choose the **Image Storage Group** first. When its master node has more
-than one pool, the **Storage pool** field offers the default and any eligible
-alternatives. The folder shown before **Image Path** follows the selection.
+than one pool, the **Storage pool** field offers the default, **Automatic (most
+free space)** and any eligible alternatives. The folder shown before **Image
+Path** follows the selection. **Automatic** shows no folder.
 Changing the group reloads its pool list and temporarily disables **Create**.
 If the list cannot be read, the form says “The storage pools could not be
 read. The image goes to the default pool.”
@@ -131,8 +132,12 @@ read. The image goes to the default pool.”
 If a selected pool is disabled before you submit the form, FOG refuses
 creation with “This storage pool is turned off.” Other storage nodes choose
 their own default pools. The image's **General** tab shows the resolved pool
-or explains why its folder is unavailable. The pool choice is fixed after
-creation. See [[1.6/management/web/images#Storage pool|Image management]].
+or explains why its folder is unavailable. See
+[[1.6/management/web/images#Where a new image goes|Where a new image goes]].
+
+To use another pool later,
+[[1.6/management/web/images#Move an image to another storage pool|move the image]].
+Archived generations stay in the old pool.
 
 ![[native-pools-image-general-light.png|Read-only storage pool on the image General tab, light theme]]
 
