@@ -589,6 +589,7 @@ A step that fails prints one reason line. The task still scans and sends the inv
 | Every update was installed | Complete | The installed updates |
 | Only updates without approval, or excluded ones, were found | Complete | The devices, with the reason |
 | Some updates were installed and others were not | Complete | A warning that names the updates that are missing |
+| An update needs a restart, and FOS cannot check it afterwards, for example because the computer has no EFI system partition | Complete | A warning that names the update |
 | An update was there and nothing was installed | **Failed** | An error with the reason, for example a BitLocker volume |
 | FOS could not find out if there is an update | **Failed** | An error with the reason |
 
