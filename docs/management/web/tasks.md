@@ -381,7 +381,7 @@ This tasks writes random data, multiple times to the entire surface of the disk.
 
 This task will look for bad blocks on the hard disk and report them back to the client console.
 
-With FOS Latest after 2026-12-29, the task log gets a warning when a disk has bad blocks, or when the test of a disk stops. The task then goes on by itself. An older FOS waits for **Enter** after each disk. See [[task-waits-for-enter|A Task Waits for Enter Before It Restarts]].
+With FOS Latest after 2026-12-29, the task log gets a warning when a disk has bad blocks, or when the test of a disk stops. The task then goes on by itself. It also takes a disk of 4 TiB or more. An older FOS waits for **Enter** after each disk. See [[task-waits-for-enter|A Task Waits for Enter Before It Restarts]].
 
 >[!info] Which disks Disk Surface Test, Test Disk and File Recovery use
 >From FOS Latest after December 2026, these tasks use the disks that the **Host Primary Disk** field names, in that order. When the field is empty, they use every disk in the host. An older FOS used only one disk, even on a host with several.
@@ -720,6 +720,12 @@ The result shows on the **Network Discovery** tab of the host. Each run replaces
 #### Permission
 
 A role grants this task as `tasktype.31`. See [[management/web/roles|Roles]].
+
+### Test Disk
+
+This task starts the TestDisk tool for each disk. The tool can find lost partitions and repair a partition table. It is a menu, so a person must be at the computer. For which disks it uses, see [[management/web/tasks#Disk Surface Test|Disk Surface Test]].
+
+A FOS from 2026-12-29 or earlier hides this menu, and the task waits without a word. See [[task-waits-for-enter|A Task Waits for Enter Before It Restarts]].
 
 ### File Recovery
 

@@ -5,6 +5,8 @@ aliases:
     - Firmware Inventory does not shut down
     - Shutdown when complete comes five minutes late
     - Disk Surface Test never ends
+    - Test Disk shows nothing and never ends
+    - must be 32-bit value
 description: Why Firmware Inventory and six other tasks waited for a key press at the end, what FOS does now, and what to do on an older FOS
 context_id: task-waits-for-enter
 tags:
@@ -47,6 +49,14 @@ waited also when nobody was at the computer.
   a warning when a disk has bad blocks, or when the test of a disk stops.
 
 The other results are on the tabs of the host, as before.
+
+Two more faults of these tasks are gone with the same FOS:
+
+- **Test Disk** hid the menu of the TestDisk tool, so the task waited for a key
+  and showed nothing. The menu is on the screen now. This task needs a person at
+  the computer.
+- **Disk Surface Test** did not test a disk of 4 TiB or more. The screen said
+  `must be 32-bit value`.
 
 ## Workaround for older versions
 
