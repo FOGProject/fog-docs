@@ -8,6 +8,7 @@ description: Every option the FOG installer accepts, what it changes, and which 
 context_id: command-line-options
 tags:
     - 1_7-changes
+    - 1_9-changes
     - installation
     - fog-server
     - configuration
@@ -762,6 +763,25 @@ both channels.
 >[!note] Applies to FOG 1.7.0 and later. Before that,
 >`updatefog.sh --channel stable --fos-channel latest` updates without
 >the option and says so. Use the **Kernel Update** tab on **Imaging → Boot → Kernels & Inits** in the web UI instead.
+
+## `updatefog.sh -y` and `--force`
+
+>[!info] Applies to FOG 1.9 and later
+
+| Option | What it does |
+| --- | --- |
+| `-y`, `--yes` | Skip the confirmation prompt and run the installer unattended. Installs nothing when FOG and FOS are current |
+| `--force` | With `-y`, install also when nothing is new. Does not imply `-y` |
+
+To repair a server, or to apply a change in `.fogsettings`, use both:
+
+    ./updatefog.sh -y --force
+
+`-y` also installs without `--force` when an option or the path of the checkout
+changes what the server records, when the last install did not finish, or when
+FOG cannot check whether anything is new.
+[[1.6/installation/server/install-fog-server#Update from a script or cron|Update from a script or cron]]
+lists all the cases.
 
 ## Unattended updates
 
