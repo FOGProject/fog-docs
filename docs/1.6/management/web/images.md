@@ -1583,8 +1583,14 @@ With the setting on, FOG also does this:
   no files until the deploy ends.
 - After 3 attempts at the same capture, the replicator stops repairing that
   node. The log says `repair stopped after 3 attempts`. The copy then shows
-  **Failed**. Check the disk of that node. A transfer that stops part way on
-  every cycle also counts: each Failed result is one attempt.
+  **Failed**. Check the disk of that node. A transfer that ends with an error
+  also counts, for example when the disk is full.
+- A transfer that a restart of the replicator interrupts does not count. FOG
+  continues the same attempt. Servers without the fix for
+  [#4439](https://github.com/FOGProject/fogproject/issues/4439) count it, so
+  three interruptions stop the repair. To start the repair again there, update
+  FOG. Then set `IMAGEVERIFYREPAIR` to 0, wait until the copy shows
+  **Verified**, and set it to 1 again.
 - When a capture finishes, the new capture on the capture node is queued for
   verification at once. It does not wait for the next scheduled pass, so the
   image starts to replicate as soon as it verifies.
