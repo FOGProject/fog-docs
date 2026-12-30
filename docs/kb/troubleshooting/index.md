@@ -213,6 +213,7 @@ or github issues to report the problem and get help.
 - [[image-path-already-in-use|The Path Requested Is Already in Use by Another Image]] — fixed on dev-branch
 - [[capture-refused-deleted-image-folder|Capture Refused — An Image in Recently Deleted Has Its Files in That Folder]]
 - [[capture-refused-storage-node-ssh|Capture Refused — The Storage Node Does Not Answer or Refuses the Sign-in over SSH]] — FOG 1.9 and later
+- [[capture-refused-no-master-node|Capture Fails After the Upload — No Master Node]] — fixed on dev-branch
 - [[capture-two-uploads|Capture Fails at the End — FOG Cannot Tell Which Upload Is the New Capture]] — fixed on dev-branch
 - [[image-size-wrong-after-canceled-capture|The Host HDD Size of an image is 0 or too small after a canceled or failed capture]] — fixed in FOG 1.9
 - [[image-path-reserved-folder|Please Choose a Different Filename/Path as This Is Reserved]]

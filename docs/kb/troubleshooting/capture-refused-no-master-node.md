@@ -1,0 +1,55 @@
+---
+title: Capture Fails After the Upload — No Master Node
+aliases:
+    - capture storage node is not an enabled master node
+    - storage group has no enabled master node
+description: Why a capture fails at the end, or is refused, when its storage group has no enabled master node
+context_id: capture-refused-no-master-node
+tags:
+    - troubleshooting
+    - images
+    - capture
+    - storage
+---
+
+# Capture Fails After the Upload — No Master Node
+
+## Symptom
+
+The computer uploads the whole image. Then **Updating Database** fails with this
+message, and the task ends with `Could not complete tasking (/bin/fog.upload)`:
+
+```
+The capture storage node is not an enabled master node
+```
+
+With the fix, FOG refuses the capture task when you create it:
+
+```
+The storage group of this capture has no enabled master node. Turn on "Storage Node Master" for one of its storage nodes, then capture again.
+```
+
+## Cause
+
+A capture goes to the master node of the storage group. A storage node that the
+installer registers is not a master node. So a new storage group with one new
+storage node has no master node until you choose one.
+
+Before the fix, FOG made the task on another node of the group, and found the
+problem only after the upload.
+
+## Fix
+
+- Open **Storage Nodes** and select the storage node that must take the captures.
+- Turn on **Storage Node Master**, and check that the storage node is enabled.
+- Click **Update**.
+- Create the capture task again.
+
+A storage group has one master node. It sends its images to the other nodes of the
+group. So choose the node that has the current images. See
+[[management/web/storage-node#Master Node Status|Master Node Status]].
+
+## Fixed in
+
+`dev-branch`, and the next stable release
+([#4429](https://github.com/FOGProject/fogproject/issues/4429)).
