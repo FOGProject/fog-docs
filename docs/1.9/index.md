@@ -448,6 +448,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[management/server/fog-share#Turn marked shares on and off in the web interface|Turn marked shares on and off]]:
   from the **Shares** tab of a storage node, with the `nodeshare.switch`
   permission
+- [[kb/how-tos/boot-rescuezilla|Boot Rescuezilla from the FOG Boot Menu]]:
+  add the Rescuezilla rescue system to the network boot menu
 - [[management/web/network#Sites with no network|Sites with no network]]: a site
   that no address chooses. Pin a host to it, or choose it at registration.
 - [[management/web/network#Pin a host to a site scope|Site scope on new hosts and in Mass edit]]
