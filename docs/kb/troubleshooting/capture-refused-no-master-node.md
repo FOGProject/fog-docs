@@ -26,8 +26,13 @@ The capture storage node is not an enabled master node
 With the fix, FOG refuses the capture task when you create it:
 
 ```
-The storage group of this capture has no enabled master node. Turn on "Storage Node Master" for one of its storage nodes, then capture again.
+The storage group of this capture has no enabled master node. Turn on "Storage Node Master" for one of its storage nodes.
 ```
+
+If the master node is turned off after you create the task, the computer shows
+this message before the upload, and waits. It starts the capture when you turn the
+same storage node on again as the master node. To use another storage node, cancel
+the task, and create it again.
 
 ## Cause
 
