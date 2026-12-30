@@ -245,6 +245,9 @@ FOG chose the storage pool <folder> on <node>, because it has the most free spac
 [[1.6/management/web/storage-node#How FOG chooses a pool for a new image|How FOG chooses a pool for a new image]]
 has the rules and an example.
 
+- **The image shows its pool.** The **General** tab names the pool on the master
+  node of the primary storage group. If FOG cannot use that pool, the tab gives
+  the reason.
 - **Automatic chooses once, when you save the image.** It never moves an image
   later. To use another pool later, see
   [[#Move an image to another storage pool|Move an image to another storage pool]].
