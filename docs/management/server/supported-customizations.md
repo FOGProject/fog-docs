@@ -143,8 +143,7 @@ its filename. A path is not accepted — only a filename.
 
 ## Folders in service/ipxe
 
-**Automatic** in FOG 1.8.1.1406 and later. An older FOG deletes these folders at
-each update.
+**Automatic.**
 
 You can put a folder with boot files into `<webroot>/service/ipxe/` and use it
 from a boot menu entry. An update saves each folder there that FOG does not
@@ -157,12 +156,25 @@ ship, and puts it back.
 
 An update cannot save a folder in these cases:
 
-- The disk has less free space than the size of the folder plus 1 GiB.
+- The disk of `/opt/fog/customizations` has less free space than the size of the
+  folder plus 1 GiB.
 - The storage account (`fogproject`) cannot read a file in the folder. Make the
   files readable with `chmod -R a+rX <folder>`.
 
-The update then goes on without the folder, and it says so. Your folder is in
-the web backup of that update, `fog_web_<version>.BACKUP`, under `service/ipxe`.
+The update then goes on, and it says so. Your folder is in the web backup of
+that update, `fog_web_<version>.BACKUP`, under `service/ipxe`.
+
+If `ipxe-folders/` still has an older saved copy of that folder, the update puts
+the older copy back and shows this line:
+
+```
+ * <folder> is an older copy. The newer one is in the web backup: <path>
+```
+
+>[!warning]
+>If an install is stopped before it ends, the next one can put a folder back with
+>only part of its files. Check your folders after it. The whole folder is in the
+>web backup of the stopped install, under `service/ipxe`.
 
 ---
 
