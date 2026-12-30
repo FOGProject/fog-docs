@@ -60,5 +60,8 @@ Two more faults of these tasks are gone with the same FOS:
 
 ## Workaround for older versions
 
-Press **Enter** at the computer. With the exception of Disk Surface Test, the
-task also goes on by itself after 5 minutes.
+Press **Enter** at the computer. Disk Surface Test needs it after each disk. The
+other tasks of the table also go on by themselves after 5 minutes.
+
+For Test Disk, update FOS. On an older FOS its menu is not on the screen. To
+leave such a task, cancel it in FOG and restart the computer.
