@@ -109,20 +109,16 @@ Do the steps on the server that the computers boot from, as `root`.
     chmod -R a+rX /var/www/fog/service/ipxe/recovery
     ```
 
-## After each FOG update, copy the two files again
+## After a FOG update
 
->[!warning]
->A FOG update deletes the web folder that you made.
+FOG 1.8.1.1406 and later keep the web folder through an update. You do nothing.
 
-Each run of the FOG installer removes the FOG web folder and builds it again.
-The installer does not put back a folder that you added under `service/ipxe`.
-This applies to a manual update and to an unattended update. The exception is
-a run with the `--oldcopy` option, which copies the old web folder back.
+An older FOG deletes the web folder at each update. The menu entry stays on the
+menu, but it cannot load its files. The share in `/srv/fog-media` is not
+changed. Do steps 8 to 10 of [[#Copy the files]] again after such an update.
 
-The menu entry stays on the menu, but it cannot load its files. The share
-folder in `/srv/fog-media` is not changed, and the share stays.
-
-After each update, do steps 8 to 10 of [[#Copy the files]].
+FOG cannot keep the web folder when the disk is almost full. See
+[[management/server/supported-customizations#Folders in service/ipxe|Folders in service/ipxe]].
 
 ## Add the NFS share
 
