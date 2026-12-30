@@ -39,8 +39,9 @@ that request and returned only the disk that imaging uses. This was so from
   Test Disk and File Recovery use the RAID array, because the partitions are
   on the array.
 
-Disk Surface Test still waits for **Enter** after each disk, so a host with
-several disks needs a key press for each one.
+With FOS Latest 20261230-091327 or later, Disk Surface Test goes on to the next disk by
+itself. An older FOS waits for **Enter** after each disk. See
+[[task-waits-for-enter|A Task Waits for Enter Before It Restarts]].
 
 ## Workaround for older versions
 

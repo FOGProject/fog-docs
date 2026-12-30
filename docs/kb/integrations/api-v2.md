@@ -170,6 +170,45 @@ there. You cannot create or delete a link there.
   because no route gives their `ETag`. FOG answers 422
   `request.if_match_refused` and deletes nothing.
 
+### The storage pool of a new image
+
+`POST /images` takes two fields for the
+[[installation/server/native-storage-pools|storage pool]] on the master node of
+the primary storage group. Send one of them, or neither for the default pool:
+
+| Field | Value |
+|---|---|
+| `storagePoolId` | The id of a storage pool of that node. `null` is the default pool. |
+| `automaticStoragePool` | `true` lets FOG choose the pool with the [[1.6/management/web/storage-node#How FOG chooses a pool for a new image\|most free space above its minimum]]. |
+
+No answer has these fields. `GET /images/{id}/pools` shows the pool of the image.
+
+- FOG answers 422 and names the field when a value has the wrong type, when the
+  pool is not one that the image can use, or when you send `true` and a pool id.
+- FOG answers 409 `storage_pool.conflict` when `automaticStoragePool` is `true`
+  and no pool can take the image, FOG cannot read the storage node, or its pools
+  changed before the save. FOG saves nothing. After you made space, send the
+  request with a new `Idempotency-Key`. The old key gets the old refusal again.
+- A `PATCH` or `PUT` refuses both fields with 422 `validation.unknown_field`. To
+  move an image that exists, use `POST /images/{id}/actions/move-to-pool`.
+
+### A request body has a limit
+
+A request body on version 2 can have at most 8 MB (8,388,608 bytes). A larger
+body answers 413 `request.too_large`:
+
+```
+A request body can have at most 8388608 bytes.
+```
+
+This also applies to one very long value, such as a setting or a description.
+Send less.
+
+A file upload, such as [[kb/integrations/api-v2#Send snapin files|snapin files]],
+is a `multipart/form-data` form. It keeps the limits of `php.ini`, so it can be
+larger than 8 MB. A form over `post_max_size` answers 413 `request.too_large`,
+and the message names that setting.
+
 ### A list of ids has a limit
 
 A list of ids in a request, for example `hostIds`, takes at most 2500 ids. A

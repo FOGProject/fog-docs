@@ -90,7 +90,9 @@ In a grouped list:
   to it and press Enter or Space.
 - Upper and lower case and accents do not make separate groups.
 - A date column has one heading for each day.
-- Rows with no value in the column are under **(empty)**.
+- Rows with no value in the column are under **(empty)**. For an exception on
+  the task lists, see
+  [[management/web/tasks#Deploys to unregistered machines|Deploys to unregistered machines]].
 - A heading shows what the cell shows. A checkbox or a text field in a heading
   is a copy that you cannot change.
 

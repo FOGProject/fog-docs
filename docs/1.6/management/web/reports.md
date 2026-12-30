@@ -266,6 +266,27 @@ The parts of the graphs are links too. Click a slice of a ring, its legend entry
 
 With the keyboard, press Tab to reach the same links. Each graph has a list of its links, which shows while one of them has the focus.
 
+### Times in reports
+
+These reports show their times in your time zone and your date format:
+
+- Audit Report
+- Client Authentication
+- Directory Membership
+- Disk Health
+- Fleet Report
+- Imaging Report
+- Printer Deployment
+- Run History
+- Snapin Report
+- Software Report
+- Storage Report
+- User Sessions
+
+See [[display-timezone|Display Timezone]] and [[date-time-format|Date and Time Format]].
+
+The CSV exports of these reports, **CSV (All)** included, also hold the times in your time zone. Older CSV files can hold UTC or an old time zone of the server, so do not compare their times directly with those in a new file.
+
 ### Unregistered machines in the Imaging Report
 
 >[!info] Applies to FOG 1.6.1 and later

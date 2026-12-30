@@ -19,6 +19,15 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- On the dashboard, the
+  [[management/web/dashboard#Needs attention|Needs attention]] card replaces
+  **System Overview**. The server address, load and uptime are no longer on the
+  dashboard. The load and uptime of each storage node are on its
+  [[1.6/management/web/storage-node#Information tab|Information tab]]. The three
+  messages about pending hosts, MACs and agents are now lines in the card. A
+  plugin that hooks `DASHBOARD_SYSTEM_FIELDS` gets an empty `fields` array, so a
+  plugin that changed one of the old rows finds nothing to change. Fields that a
+  plugin adds show below the lines.
 - In the lists **Storage Pools** of a storage node, **Deliveries** of a webhook
   and **Software** of a host, group or bundle, a click anywhere on a row
   selects it. There is no checkbox any more.
@@ -163,6 +172,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   with `The storage pool <folder> has <size> free, and its minimum is <size>.`
   A copy to that pool waits and tries again. Deploys and deletes still work. Free
   space on the disk, or lower the minimum of the pool.
+  A user who may not see the storage node reads
+  `The storage pool of this image is below its minimum free space.`
 - A storage group that is deleted for good, by hand or by age, also loses its
   scripts in `/opt/fog/fos-scripts/<group ID>/`. Copy the scripts that you want
   to keep before that. A group in
@@ -378,6 +389,13 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - An API upload of snapin files with more files than PHP takes in one request
   (`max_file_uploads`, 20 by default) is refused. Before, FOG stored the first
   files and answered success. Send the files in more than one request.
+- An API version 2 request with a body of more than 8 MB (8,388,608 bytes) is
+  refused with 413 `request.too_large` and the message
+  `A request body can have at most 8388608 bytes.` This also applies to one very
+  long value of a setting or a description: send less. File uploads keep the
+  limits of `php.ini`. A form over `post_max_size` answers 413 too. Version 1 and
+  the unversioned routes get no new limit. See
+  [[kb/integrations/api-v2#A request body has a limit|the limit of a request body]].
 - On [[management/web/certificates#The certificate chain|**Certificates**]],
   select a certificate and click **Download** below the table. The links in the
   rows are gone.
@@ -393,6 +411,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   selected, but the button does not act on it.
 - [[1.6/management/web/reports#Open the rows behind a graph|A click on the legend of a ring in a report]]
   opens the rows of that slice. It no longer hides the slice.
+- A size under 1 KiB now shows the unit `B` instead of `iB`, for example
+  `0.00 B` or `512.00 B`. This applies to the web interface and to API answers
+  that hold a formatted size, such as `inventory.memory`. A script that compares
+  the text `0.00 iB` must change. No key or type changes.
 
 ## Management
 
@@ -405,6 +427,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[1.6/management/web/images#A storage pool that waits for the newest copy|A storage pool that waits for the newest copy]]:
   the **Integrity** tab and a banner say when an extra storage pool of another
   storage node cannot get the newest copy of an image, and why
+- [[1.6/management/web/images#Where a new image goes|Automatic storage pool]]: a new
+  image can go to the pool with the most free space above its minimum
+- [[1.6/management/web/images#Move an image to another storage pool|Move an image to another storage pool]]:
+  the **Move Image** tab moves the files of an image to another pool of the same
+  storage node. FOG refuses a delete and some changes of the image until it ends
 - [[1.6/management/web/images#A copy with problems that FOG may not replace|A copy with problems that FOG may not replace]]:
   the **Integrity** tab now also says why FOG does not replace a copy in which a
   check found problems
@@ -482,6 +509,12 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[management/web/remote-fog-servers#Version information|Remote FOG Servers]]:
   the version overview, the **Fix** button, HTTPS by default for new nodes, and
   FOG Agent enrollment approval from another server
+- [[management/web/remote-fog-servers#Pull all images|Pull all images]]: add each
+  image that another FOG server offers, also the images that it gets later
+- [[management/web/remote-fog-servers#Map a printer of a Remote FOG server|Map a source printer]]:
+  link a printer of another FOG server to a printer on this server
+- [[management/web/remote-fog-servers#Host printer assignments|Host printer assignments]]:
+  give a host the printers that it has on another FOG server
 - [[management/web/remote-fog-servers#WIM images|Pull a WIM image]]: copy a WIM
   image from another FOG server
 - [[management/web/remote-fog-servers#Bind an existing host|Bind an existing host]]:
@@ -525,3 +558,4 @@ Start at [[kb/integrations/api|the API page]]. FOG 1.9 (Beta) adds:
 - [[kb/integrations/api-v1#API settings|API settings]]: `FOG_API_REFUSE_LEGACY_AUTH` turns HTTP Basic and the token pair off
 - [[kb/integrations/api-v1#Response headers|Trace ids]]: `traceparent`, `X-Request-Id` and `FOG-Trace-Id`
 - [[kb/integrations/api-write-safety#Idempotency-Key|Retries]]: `Idempotency-Key` on more `POST` routes
+- [[kb/integrations/api-v1#Creating an image|Storage pool of a new image]]: `automaticStoragePool` on every version, and `storagePoolId` on [[kb/integrations/api-v2#The storage pool of a new image|version 2]]

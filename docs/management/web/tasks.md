@@ -108,6 +108,7 @@ A task that any check refuses cancels nothing. The queued snapins stay queued.
 A machine that is not registered can pick **Deploy Image** or **Join Multicast Session** in the iPXE boot menu. FOG now creates a real task for the run. The task has no host.
 
 -   The task shows in **Active Tasks** and in the Imaging Report as `<MAC> (unregistered)`. It shows full progress. It ends *Complete* or *Failed*.
+-   When you [[management/web/list-layout#Group a list by a column|group]] the **Active Tasks**, **Recent** or **Logs** list by **Host**, machines with no host are under the heading **Unregistered hosts**. Each row still shows `<MAC> (unregistered)`. A group that also holds another row with no name stays **(empty)**.
 -   The FOG user who signed in at the boot menu is the creator of the task.
 -   The task respects the **Max Clients** limit of the storage node. At the limit, the task waits in the queue like the task of a registered host.
 -   A host that is registered but still pending is treated as unregistered for this. It images and reports.
@@ -376,9 +377,16 @@ This tasks writes random data to the entire surface area of the disk.
 
 This tasks writes random data, multiple times to the entire surface of the disk.
 
+>[!warning] Cancel a wipe
+>With FOS Latest 20261230-105020 or later, the host asks the FOG server directly before it erases. If you canceled the task in FOG by then, FOS stops and erases nothing. FOS shows a countdown of 60 seconds before that. When FOS has started to erase, a cancel in FOG no longer stops it.
+>
+>An older FOS does not ask, so it erases the disk of a canceled task. With an older FOS, turn off the host. See [[canceled-wipe-still-erases|A Canceled Wipe Still Erases the Disk]].
+
 ### Disk Surface Test
 
 This task will look for bad blocks on the hard disk and report them back to the client console.
+
+With FOS Latest 20261230-091327 or later, the task log gets a warning when a disk has bad blocks, or when the test of a disk stops. The task then goes on by itself. It also takes a disk of 4 TiB or more. An older FOS waits for **Enter** after each disk. See [[task-waits-for-enter|A Task Waits for Enter Before It Restarts]].
 
 >[!info] Which disks Disk Surface Test, Test Disk and File Recovery use
 >From FOS Latest after December 2026, these tasks use the disks that the **Host Primary Disk** field names, in that order. When the field is empty, they use every disk in the host. An older FOS used only one disk, even on a host with several.
@@ -717,6 +725,12 @@ The result shows on the **Network Discovery** tab of the host. Each run replaces
 #### Permission
 
 A role grants this task as `tasktype.31`. See [[management/web/roles|Roles]].
+
+### Test Disk
+
+This task starts the TestDisk tool for each disk. The tool can find lost partitions and repair a partition table. It is a menu, so a person must be at the computer. For which disks it uses, see [[management/web/tasks#Disk Surface Test|Disk Surface Test]].
+
+A FOS from 2026-12-29 or earlier hides this menu, and the task waits without a word. See [[task-waits-for-enter|A Task Waits for Enter Before It Restarts]].
 
 ### File Recovery
 
