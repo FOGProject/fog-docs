@@ -41,6 +41,8 @@ Reset** did the same.
   **File Recovery** too.
 - When FOS has started to erase, a cancel in FOG no longer stops it.
 - When the server does not answer, the wipe goes on.
+- A deploy, a multicast or a capture that waits at its check-in stops after one
+  minute when its task was canceled. Before, it waited without an end.
 
 ## Workaround for older versions
 
