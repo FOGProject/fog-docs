@@ -204,7 +204,7 @@ tracks, then runs `installfog.sh` **interactively**. Pass `-y` for unattended.
 Options:
 
     ./updatefog.sh --help
-    Usage: ./updatefog.sh [-h?y] [--unattended] [--auto-update[=channel]|--no-auto-update] [--channel stable|patches|beta|rc] [--fos-channel release|latest] [--branch <name>] [--git-path </path>]
+    Usage: ./updatefog.sh [-h?y] [--force] [--unattended] [--auto-update[=channel]|--no-auto-update] [--channel stable|patches|beta|rc] [--fos-channel release|latest] [--branch <name>] [--git-path </path>]
         -h -? --help       Display this info
               --channel    Update channel to track: stable, patches, beta or rc
                             defaults to whatever this server already tracks
@@ -226,11 +226,48 @@ Options:
                             no other option, skips the run while an imaging task
                             is active, and records the outcome for the web UI
         -y    --yes        Skip the confirmation prompt AND run the installer
-                            unattended (-Y). Pass it from cron and the GUI
+                            unattended (-Y). Pass it from cron and the GUI.
+                            Installs nothing when nothing is new
+              --force      With -y, install also when nothing is new. Does not
+                            imply -y
 
 >[!info] Applies to FOG 1.9 and later
 >`--auto-update`, `--no-auto-update` and `--unattended` are new. See
 >[[1.6/installation/server/command-line-options#Unattended updates|Unattended updates]].
+>`--force` is new too. See [[#Update from a script or cron]].
+
+### Update from a script or cron
+
+>[!info] Applies to FOG 1.9 and later
+
+    ./updatefog.sh -y
+
+This command installs nothing when the server already has the newest FOG and FOS
+of its channels. The FOG services then do not restart, and the exit status is 0:
+
+```
+ * This server is already up to date; nothing was installed.
+ * To install it again, for example after a change in .fogsettings, add --force.
+```
+
+To install anyway, for example to repair a server, add `--force`:
+
+    ./updatefog.sh -y --force
+
+The command installs without `--force` in these cases:
+
+- There is a newer FOG commit or FOS build.
+- The last install did not finish, or left a step for the next run.
+- FOG cannot check one of these points, for example because GitHub does not
+  answer.
+- An option changes a setting of the server: another `--channel` or
+  `--fos-channel`, `--auto-update` or `--no-auto-update`.
+- The FOG source is in another folder than at the last install.
+- You changed a file in the `bin`, `lib`, `packages` or `src` folder of the FOG
+  source.
+
+Without `-y`, `updatefog.sh` always asks and then installs, and so does
+`installfog.sh`.
 
 The channels map to branches like this:
 
