@@ -48,6 +48,10 @@ second one stops before it changes anything. The first one can be:
 There is no lock file to delete. When a run was killed, or the server restarted,
 the next run starts normally.
 
+When the automatic update is the second one, it installs nothing that night. The
+**Automatic updates** box on **FOG Configuration → Versions & Updates** shows
+**Skipped** with this reason, and the next run tries again.
+
 ## Earlier versions
 
 Earlier versions do not check this. Do not start an installation while another
