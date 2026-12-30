@@ -208,6 +208,33 @@ To turn automatic updates on, run `installfog.sh --auto-update=<channel>` as
 root on the FOG server. The channel is `stable`, `patches` or `beta`. To turn
 them off, run `installfog.sh --no-auto-update`.
 
+#### Automatic updates on a storage node
+
+You turn automatic updates on for each storage node by itself. Run the same
+command as root on that node. The update does not run while an imaging task is
+active, as on the main server.
+
+A storage node never gets ahead of its main server. It installs an update only
+when the main server runs the same version or a newer one. When the main server
+updates later in the same night, the node updates the next night. So turn
+automatic updates on for the main server too, or update it first by hand.
+
+The result of a run is on the node, in `/var/lib/fog/update-status.json`:
+
+| `result` and `detail` | Meaning |
+| --- | --- |
+| `skipped`, `the main server runs an older version` | Update the main server. The node follows the next night. |
+| `skipped`, `could not read the version of the main server` | The node could not open `service/getversion.php` on the main server. Check **FOG_WEB_HOST** and the web server there. |
+| `skipped`, `could not compare with the version of the main server` | The node could not compare the two versions. The full output of the run has the cause. |
+
+A main server that was installed from a shallow copy (`git clone --depth 1`) or
+from a source archive reports only the plain release number, for example
+`1.8.1`. A node on the **Beta** channel then waits for it. Use a full
+`git clone` on the main server. For a shallow copy, run `git fetch --unshallow`
+in its FOG checkout, then run `installfog.sh` again.
+
+An update that you start by hand on a node does not check the main server.
+
 #### Update log
 
 Open **Update log** at the bottom of the box. It shows the log of the last
