@@ -172,6 +172,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   with `The storage pool <folder> has <size> free, and its minimum is <size>.`
   A copy to that pool waits and tries again. Deploys and deletes still work. Free
   space on the disk, or lower the minimum of the pool.
+  A user who may not see the storage node reads
+  `The storage pool of this image is below its minimum free space.`
 - A storage group that is deleted for good, by hand or by age, also loses its
   scripts in `/opt/fog/fos-scripts/<group ID>/`. Copy the scripts that you want
   to keep before that. A group in
