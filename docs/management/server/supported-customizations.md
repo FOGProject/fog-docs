@@ -70,7 +70,7 @@ directions**. Each carries a `readme.txt` saying which is which.
 | Written by | **FOG** | **you** |
 | What it is | copies FOG makes of your files before it rebuilds the tree they live in, and restores from afterward | an input FOG only ever reads |
 | Conflict rule | restores by **absence** — a saved file is put back only when the rebuilt tree no longer has it | adopts by **presence** — what you put there overrides what FOG would otherwise generate |
-| Holds | `ipxe-bg/`, `ipxe-legacy/`, `kernel-backups/` | `pki/` |
+| Holds | `ipxe-bg/`, `ipxe-legacy/`, `ipxe-folders/`, `kernel-backups/` | `pki/` |
 
 Strictly the first is `$fogprogramdir/customizations`. It sits outside the web
 root, which is why what it holds survives — the installer rebuilds
@@ -105,6 +105,7 @@ update of a full server does:
 - `refind.conf`, `refind.efi`, `refind_x64.efi`, `refind_ia32.efi` and
   `refind_aa64.efi`
 - custom [kernels and inits](#kernels-and-inits-bzimage-initxz-)
+- [[#Folders in service/ipxe|folders that you put in service/ipxe]]
 
 The copies are in `/opt/fog/customizations` on the node.
 
@@ -137,6 +138,31 @@ its filename. A path is not accepted — only a filename.
 > If FOG finds your background but cannot copy it to safety, the install
 > **stops before** rebuilding the web tree, with your file still untouched.
 > That is deliberate: aborting is recoverable, proceeding is not.
+
+---
+
+## Folders in service/ipxe
+
+**Automatic** in FOG 1.8.1.1406 and later. An older FOG deletes these folders at
+each update.
+
+You can put a folder with boot files into `<webroot>/service/ipxe/` and use it
+from a boot menu entry. An update saves each folder there that FOG does not
+ship, and puts it back.
+
+| What you have there | What an update does |
+|---|---|
+| A folder, with everything in it | Saves it to `/opt/fog/customizations/ipxe-folders/`, puts it back, and then deletes the saved copy |
+| A link to a folder | Does not keep the link. Make a real folder, or make the link again after the update |
+
+An update cannot save a folder in these cases:
+
+- The disk has less free space than the size of the folder plus 1 GiB.
+- The storage account (`fogproject`) cannot read a file in the folder. Make the
+  files readable with `chmod -R a+rX <folder>`.
+
+The update then goes on without the folder, and it says so. Your folder is in
+the web backup of that update, `fog_web_<version>.BACKUP`, under `service/ipxe`.
 
 ---
 
