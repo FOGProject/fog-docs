@@ -4,6 +4,7 @@ aliases:
     - An image in Recently Deleted still has its files in the folder
     - still has its files in the folder
     - now has its files in the folder
+    - overlaps the folder of another image
     - still needs the file
     - FOG could not check whether a snapin in Recently Deleted needs the file
     - FOG could not check whether an image in Recently Deleted has its files in the folder
@@ -84,6 +85,18 @@ Another image now has its files in the folder <folder>. Change the path of this 
 ```
 
 Change the path of your image.
+
+## You restored an image, and another image uses its folder (FOG 1.9)
+
+FOG restores the image also when another image uses its folder by now. The
+message after the restore then says so:
+
+```text
+The folder <folder> overlaps the folder of another image. A capture of one of the two images can replace the files of the other, or FOG refuses the capture. Change the path of one of the two images.
+```
+
+Change the path of one of the two images before the next capture. The message
+does not name the other image, because you may not be allowed to see it.
 
 ## A remote pull waits for a shared folder
 
