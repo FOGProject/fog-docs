@@ -239,6 +239,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   **Reported** is now a date in your time zone and format. Its filter offers
   before, after and between. A saved filter on **Reported** that uses contains,
   starts with or ends with loses that rule.
+- The [[management/web/tasks#Find hosts with outdated firmware|**By host**]] table on the Firmware
+  page has new columns for the BIOS. A layout of this table that you saved before is reset once.
 - Forms hide a field while it does not apply. If a field that you expect is not
   on the page, set the field that it depends on first. Example: on a storage
   node, the option to accept uploads shows after you turn on HTTPS and set the

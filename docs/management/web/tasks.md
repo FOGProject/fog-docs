@@ -471,6 +471,7 @@ In FOG 1.9 and later, the card has two tabs, and **Update offered only** applies
     - **Updates** shows how many devices have an offered release, `No update offered`, or `No firmware report`. `No update offered` does not prove that the host is up to date, because only a Firmware Update task reports offered releases.
     - For a host with reported devices, click the list button in front of its name. A dialog **Devices of &lt;host&gt;** shows the devices of that host. Click **Close** to close it.
     - The search box also finds a host by one of its devices, for example `Thunderbolt`.
+    - **BIOS version** and **BIOS date** come from the hardware inventory of the host. Compare them with the website of the manufacturer. fwupd can report the same version as a raw number, such as `1494560853`. A host with no inventory has empty cells: run a Hardware Inventory task. **BIOS vendor** is hidden. Use **Column Visibility** to show it.
     - A host that never reported firmware is in the list. A pending host is in the list only after it reported firmware.
 - **All devices** is the table with one row for each device.
 
