@@ -1211,6 +1211,35 @@ Each Apply that adds a printer writes one entry to the audit log.
 printer catalog permissions.` means that no host is bound yet, or that the token
 does not have the permissions in [[#Permissions on the source token]].
 
+#### Printer assignments on a schedule
+
+**Scheduled Apply** can do this too. It is off until you select **Host printer
+assignments**, and it needs **Hosts, MAC addresses, and inventory**. The rules of
+the table above apply. The card counts the result:
+
+| Count | What it means | What to do |
+|---|---|---|
+| **Printer assignments added** | FOG added them in the last run. | Nothing. |
+| **Printer assignments to review** | FOG waits for a person. See the list below. | Click **Apply host printer assignments** on the server card, as in [[#Apply the printers of one host]]. |
+| **Hosts with printer assignments not shared** | The source did not share the printer list of these hosts. | Give the token the permissions in [[#Permissions on the source token]]. |
+
+These cases wait for a person:
+
+- The printer is not linked to a local printer, or the source no longer shows it.
+- The **Run as** user may not see the local printer.
+- Somebody removed the printer from the host here. FOG does not add it again by
+  itself, also when a person had assigned it.
+
+FOG knows a removed printer only when an earlier Apply of printers saw it on the
+host. If you removed a printer before you selected this option, the first run can
+add it again. Remove it once more, and it stays away.
+
+A count for review stays while the source still assigns a printer that you
+removed. To clear it, apply the printer, or remove it from the host on the source.
+
+`The source does not offer host printer assignments.` on the card means that the
+source must update to FOG 1.9 with this feature.
+
 ### Hardware reports between servers
 
 A host can belong to one server and report its hardware to another server. For
@@ -1278,7 +1307,9 @@ schedules on the main server.
    See [[#Host image assignments]]. To also apply their boot and domain settings,
    select **Apply host deployment settings**. See [[#Host deployment settings]].
    To also add Snapins, select **Host Snapin
-   assignments**. See [[#Snapin assignments on a schedule]].
+   assignments**. See [[#Snapin assignments on a schedule]]. To also add
+   printers, select **Host printer assignments**. See
+   [[#Printer assignments on a schedule]].
 5. To limit the schedule to some groups, type their IDs on the source in
    **Source group IDs**, with commas between them. The ID is the number after
    `id=` in the address of the group's page on the source. With hosts selected,
@@ -1299,7 +1330,7 @@ click on **Apply source export** never run at the same time for one source.
 
 | What happened | What FOG does | What to do |
 |---|---|---|
-| The user was disabled or deleted, or lost a permission or the site. With **Apply host image assignments**, this includes `host.edit` and `image.view`. With **Apply host deployment settings**, it includes `host.edit`. With **Host Snapin assignments**, it includes `host.edit` and `snapin.view`. | It pauses the schedule. | A user with the permissions saves the schedule again. |
+| The user was disabled or deleted, or lost a permission or the site. With **Apply host image assignments**, this includes `host.edit` and `image.view`. With **Apply host deployment settings**, it includes `host.edit`. With **Host Snapin assignments**, it includes `host.edit` and `snapin.view`. With **Host printer assignments**, it includes `host.edit` and `printer.view`. | It pauses the schedule. | A user with the permissions saves the schedule again. |
 | The pin or the server ID of the source changed, or the source refused the token | It pauses the schedule. | Correct the cause. Run **Apply source export** once, then save the schedule again. |
 | A selected group is no longer in the export of the source | It pauses the schedule. | Remove the group ID, or give the token access to the group. Then save the schedule. |
 | The source or the database did not answer | It tries again, with at most one hour between two tries. | Nothing. |
