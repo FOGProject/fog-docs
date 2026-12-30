@@ -21,6 +21,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- A [[management/web/tasks#How the task ends|Firmware Update task]] that
+  installed nothing, although an update was there, now ends as **Failed** with
+  the reason in the task log. Before, it ended as Complete. The same applies
+  when FOS could not find out if there is an update. A webhook or a script that
+  watches for failed tasks now gets these too.
 - On the dashboard, the
   [[management/web/dashboard#Needs attention|Needs attention]] card replaces
   **System Overview**. The server address, load and uptime are no longer on the

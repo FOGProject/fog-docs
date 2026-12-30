@@ -535,9 +535,11 @@ FOS cannot apply a capsule itself. FOS stages the capsule on the disk of the hos
 5. With [[1.6/management/web/config#Technician confirmation for intermediate reboots|technician confirmation]] enabled and a compatible FOS build, the client waits for Enter before it reboots. This also applies to Firmware Update [[1.6/management/web/config#After the deploy|after a deploy]] and to a capsule staged by **Update firmware first** before unicast or multicast deployment. With the setting off, the standalone Firmware Update task keeps its existing five-minute prompt, and the after-deploy update reboots without waiting. The task stays open for verification on the next PXE boot.
 6. The firmware applies the capsule at start-up. The host must then network boot (PXE) again.
 7. The host returns to the same task. FOS finds the marker and scans the host. FOS then judges each marked device: the target version is "Done", and any other version is "failed: the firmware did not apply the capsule".
-8. FOS removes the marker and completes the task.
+8. FOS sends the result to the server, removes the marker and ends the task. See [[#How the task ends|How the task ends]].
 
-The second run never stages a capsule and never reboots. A device is never staged twice. If FOS cannot write the marker, the task completes with no reboot. The device shows "staged, not checked: FOS could not write its marker". The firmware still applies the capsule at the next start.
+The second run never stages a capsule. If FOS cannot write the marker, the task ends, and the device shows "staged, not checked". The firmware still applies the capsule at the next start.
+
+When the result is not clear after the reboot, for example because the scan failed, the task stays open and FOS checks again at the next network boot. After the third check, the task ends as **Failed** with the reason. Only the task that wrote a marker uses it. Another task or a deploy removes a leftover marker and goes on.
 
 FOS skips a capsule, and prints the reason, in these cases. The other updates still install.
 
@@ -574,7 +576,26 @@ The task prints one line for each device with its name, its old version, its new
 | skipped | FOS did not try the update. The line gives the reason. |
 | staged | FOS staged a BIOS or UEFI capsule. The firmware applies it at the next start. See [[#BIOS and UEFI capsule updates\|BIOS and UEFI capsule updates]]. |
 
-A step that fails prints one reason line. The task still scans, sends the inventory, and completes.
+A step that fails prints one reason line. The task still scans and sends the inventory.
+
+#### How the task ends
+
+>[!info]
+>Applies to FOG 1.9 and later, with the FOS release that belongs to it. With an older version of one of them, the task always ends as **Complete**.
+
+| What happened | State of the task | Task log |
+|---|---|---|
+| There was nothing to update | Complete | No message |
+| Every update was installed | Complete | The installed updates |
+| Only updates without approval, or excluded ones, were found | Complete | The devices, with the reason |
+| Some updates were installed and others were not | Complete | A warning that names the updates that are missing |
+| An update needs a restart, and FOS cannot check it afterwards, for example because the computer has no EFI system partition | Complete | A warning that names the update |
+| An update was there and nothing was installed | **Failed** | An error with the reason, for example a BitLocker volume |
+| FOS could not find out if there is an update | **Failed** | An error with the reason |
+
+The API and the webhooks report the same state. To see the text of a Complete task on the **Task Logs** tab, select **All**.
+
+A computer that gets no report token from the server cannot send a result. Its task still ends as **Complete**.
 
 #### The firmware cache on the FOG server
 

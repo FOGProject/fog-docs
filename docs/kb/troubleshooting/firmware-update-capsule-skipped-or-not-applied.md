@@ -56,7 +56,14 @@ For `failed: the firmware did not apply the capsule`:
 2. Check the version of the device on the **Firmware** tab of the host.
 3. If the version is still old, the firmware did not apply the capsule. Run the task again. FOS removed the marker, so it stages the capsule once more.
 
-If FOS cannot write the marker file, the result is `staged, not checked: FOS could not write its marker`. The firmware still applies the capsule at the next start. FOS does not check the result.
+If FOS cannot write the marker file, the result starts with `staged, not checked`. The firmware still applies the capsule at the next start. FOS does not check the result. Run the task again after the restart to check it.
+
+In FOG 1.9 and later, the task ends as **Failed** when nothing was installed, and the task log has the reason. See [[management/web/tasks#How the task ends|How the task ends]]. Two more lines can show there:
+
+| Line | Fix |
+|---|---|
+| `not confirmed: ...` | FOS checked three times after the restart and got no clear result. Look at the **Firmware** tab of the host, then run the task again. |
+| `FOS could not read its note of the firmware update after the restart` | The marker file was damaged. Run the task again. |
 
 ## Older FOS
 
