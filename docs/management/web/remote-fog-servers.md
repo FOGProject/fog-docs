@@ -83,7 +83,7 @@ When the source refuses the token for **Show source groups**, **Pull group**,
 **Apply source export** or **Compare hosts**, the message names the permission.
 For example, **Apply source export** and **Compare hosts** show:
 
-`The source server refused the token (HTTP 403). On the source server, the token's user needs group.view, host.view.`
+`The source server refused the token (HTTP 403). On the source server, the token and its user need group.view, host.view.`
 
 **Show source groups** names `group.view`. **Pull group** names the permission
 of the read that failed, `group.view` or `host.view`.
@@ -173,7 +173,7 @@ The new token also has these effects:
 
 | What uses the old token | What happens |
 |---|---|
-| **Apply on a schedule** | The schedule stops. Run **Apply source export** once, then save the schedule again |
+| **Apply on a schedule** | The schedule stops, and the card shows it as paused. Run **Apply source export** once, then save the schedule again |
 | A Snapin pull that waits or runs | The pull stops. Start it again |
 | **Pull all images** | The option uses the user who saved the token. It turns off when that user may not create images, or cannot use the storage group. See [[#The user of the option]] |
 
