@@ -219,6 +219,56 @@ only the hosts in your sites.
     another image. See
     [[kb/troubleshooting/capture-refused-image-folder-holds-another-image|Capture or Image Path Refused]].
 
+### Where a new image goes
+
+>[!info] Applies to FOG 1.9 and later
+
+When the master node of the storage group has two or more
+[[installation/server/native-storage-pools|storage pools]] that a new image can
+use, the form has the list **Storage pool**:
+
+| Choice | Where the image goes |
+|---|---|
+| **Default pool (`<folder>`)** | The default pool of the master node. This is selected when the form opens. |
+| **Automatic (most free space)** | The pool with the most free space above its minimum. FOG chooses it when you save the image. |
+| A folder | That pool. |
+
+With **Automatic**, the form shows no folder in front of the image path. The
+message after the save names the pool:
+
+```
+FOG chose the storage pool <folder> on <node>, because it has the most free space above its minimum.
+```
+
+[[1.6/management/web/storage-node#How FOG chooses a pool for a new image|How FOG chooses a pool for a new image]]
+has the rules and an example.
+
+- **Automatic chooses once, when you save the image.** It never moves an image
+  later. To use another pool later, see
+  [[#Move an image to another storage pool|Move an image to another storage pool]].
+- **Automatic chooses only on the master node of the storage group.** Other
+  storage nodes use their own default pool.
+- **FOG reserves no space.** Images that you create together, before their first
+  capture, can all go to the same pool.
+- **The pool can fill up before the first capture.** If the pool is below its
+  minimum when the capture starts, FOG refuses the capture. It does not use
+  another pool. Free some space or lower the minimum. For an image with no files,
+  you can also delete the image and create it again.
+
+**When FOG cannot choose.** FOG saves no image and shows this message:
+
+```
+FOG found no storage pool on <node> that can take a new image now. Choose a storage pool yourself, or ask an administrator to look at the Storage Pools tab of the storage node.
+```
+
+FOG must be able to read the storage node. If it cannot, it refuses
+**Automatic**. Run the FOG installer on that node, or choose a pool yourself. The
+FOG error log has the reason for each pool.
+
+When the message says
+`The storage node or its storage pools changed while FOG chose a storage pool. Try again.`,
+save the image again.
+
 ### Operating System
 
 -   The **Operating System** tells FOG which OS the image contains. Select
@@ -1915,9 +1965,13 @@ other image.
 - **Check your backups.** After the move, a backup of the old pool only does not
   have the image any more. Add the new pool to the backup.
 
->[!warning] Do not move an image in these two cases
->- **Another FOG server uses the same storage pool.** This FOG server does not know the images of that server.
->- **The snapin folder of a storage node is in the folder of the image.** FOG does not look for it, and it moves with the image.
+- **Check that no snapins are in the image folder.** FOG refuses the move when the
+  folder of the image also has the snapin folder or the SSL folder of a storage
+  node in it. Move that folder to another place first, and change its path on the
+  storage node.
+
+>[!warning] Do not move an image in a pool that another FOG server uses
+>This FOG server does not know the images of that server.
 
 ### Move the image
 
@@ -1972,9 +2026,10 @@ service does the steps of the move, so it must run on the main server.
 
 FOG deletes the old files only after it checked the new ones. When the files in
 one of the two pools changed, FOG keeps the old files and ends the move. It also
-keeps them when another FOG server can use the old pool. The tab then shows no
-move. The [[#Audit events|audit log]] has the event `image.move.kept`, with the
-reason and the folder.
+keeps them when another FOG server can use the old pool. It never deletes an old
+folder that also has the snapins of a storage node. When a move ends, the tab shows no
+move. When FOG kept the old files, the [[#Audit events|audit log]] has the event
+`image.move.kept`, with the reason and the folder.
 
 After the move, the [[#The states|state on the Integrity tab]] can be
 **Pending** or **Not Verified**. A **Verified** copy stays **Verified** only when
@@ -1996,10 +2051,20 @@ The tab shows the folders again after the cancel, and the audit log keeps them.
 >[!warning] FOG never deletes these folders later
 >After **Cancel move**, delete each named folder by hand, if it is there. After **Keep the old files**, first check that the image deploys, then delete the folder by hand. When the text says `This folder can be incomplete.`, FOG deleted a part of its files already.
 
+>[!warning] Snapins in the old folder
+>When the text says that a folder `also has the snapins of a storage node. Do not delete it.`, keep the folder. Move the snapins to another folder first, and change the snapin path of that storage node.
+
+When the move went on after you opened the page, a click on the red button or on
+**Retry** can answer `The move has changed. Look at its state again.` FOG then
+changed nothing. Read the state on the tab, and click again if you still want it.
+
 While FOG works on the files, you cannot cancel. The tab says
 `FOG works on the image files now, so you cannot cancel the move. Try again in a minute.`
 
 ### When a move does not go on
+
+A user without the permission `storagenode.view` reads a shorter reason, for
+example `The storage pool cannot be used now.` The tables have the full texts.
 
 **The move waits.** The text starts with `FOG tries again in a minute.` Correct
 the cause, and the move goes on by itself.
@@ -2011,6 +2076,8 @@ the cause, and the move goes on by itself.
 | `A task, a multicast or a capture uses the image on this storage node. FOG waits until it ends.` | Wait, or cancel the task. |
 | `The address of the storage node changed during the move. Cancel the move, then start it again.` | Do what the text says. |
 | `Another image uses the folder <folder>, or FOG cannot tell whether it does.` | Read the log of FOGFileDeleter. It names the image or the storage node. Or click **Keep the old files**. |
+| `FOG does not delete the old folder, because it also has the snapins of a storage node. Move them to another folder and change the snapin path of that storage node.` | Do what the text says. The image is in its new pool and works. |
+| `The storage node gives no answer about the snapin folder <folder>, so FOG cannot tell whether it is in the folder of the image.` | Check the disk of that folder on the storage node. |
 | `The mount point <mount> is at the folder <folder>, in it or above it. FOG does not move an image there.` | Look at the mount. Unmount it when it is not needed there. |
 | `The new files are missing. The folder <folder> can be the only copy. Do not delete it.` | Do not delete the folder. Look for the new files on the storage node. If they are gone, copy the folder to the path of the image in the new pool, and keep the times of the files (`cp -a`). Do not do that when the text also says `This folder can be incomplete.` Restore a backup then. |
 
@@ -2031,6 +2098,7 @@ Correct the cause. Then click **Retry**, which starts from the beginning, or
 | `The storage node could not read a file of the image. Check the disk of the old storage pool.` | Check the old disk, and that the storage account can read the files. |
 | `The storage node could not write the copy. Check the disk of the new storage pool and its free space.` | Check the new disk and make space on it. |
 | `The copy was not the same as the files of the image. Check both disks.` | Check both disks before you retry. |
+| `The folder of the image also has the snapins of a storage node. FOG does not move it.` | Move the snapin folder or the SSL folder out of the image folder, and change its path on the storage node. |
 | `Something is at <folder>. FOG does not use this folder. Delete it by hand before you retry the move.` | Make sure that the image still deploys. Then delete the folder. |
 
 **The move does not start.** The image did not change. The message gives the reason.
@@ -2042,6 +2110,7 @@ Correct the cause. Then click **Retry**, which starts from the beginning, or
 | `The storage pool <pool> does not have enough free space for this image. The move needs <size>.` | Make space, or lower the minimum of the pool. |
 | `This storage node moves another image now. Try again when that move is done.` | Wait for the other move. |
 | `Something is at <folder> already. Look at it, then move it away by hand.` | Look at the folder in the new pool. It can be from an earlier move. |
+| `The folder of the image also has the snapins of a storage node. FOG does not move it.` | Move the snapin folder or the SSL folder out of the image folder, and change its path on the storage node. |
 | `The folder of the image has a link, a special file or a name that FOG cannot move.` | Look in the image folder. FOG moves only files and folders. It refuses a name with `%`, a backslash or a control character. |
 
 **The API.** `GET /api/v1/image/{id}/pools` shows the pools and the move, and
