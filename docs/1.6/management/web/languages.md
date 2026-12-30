@@ -69,6 +69,13 @@ agent and API calls made with a token answer in English.
 
 ## Contributing a translation
 
+The easiest way is
+[Weblate](https://hosted.weblate.org/projects/fogproject/web-interface/). You
+translate in the browser, and you need no Git. The translations go into the next
+FOG release.
+
+You can also change the file yourself.
+
 Each language is one gettext catalog. The catalog lives at
 `packages/web/management/languages/<locale>.UTF-8/LC_MESSAGES/messages.po` in
 the [fogproject repository](https://github.com/FOGProject/fogproject).
@@ -78,7 +85,8 @@ To improve a language that FOG already offers:
 1. Edit the `msgstr` entries in that language's `messages.po`. Poedit and
    similar tools read the file directly.
 2. Check the file with `msgfmt -c messages.po`.
-3. Open a pull request against `dev-branch`.
+3. Open a pull request against the newest `working-*` branch. Weblate uses the same
+   branch.
 
 The installer compiles each `messages.po` into `messages.mo`. Do not commit the
 `.mo` file.
