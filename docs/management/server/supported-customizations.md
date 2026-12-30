@@ -143,7 +143,8 @@ its filename. A path is not accepted — only a filename.
 
 ## Folders in service/ipxe
 
-**Automatic.**
+**Automatic** in FOG 1.8.1.1406 and later. An older FOG deletes these folders at
+each update.
 
 You can put a folder with boot files into `<webroot>/service/ipxe/` and use it
 from a boot menu entry. An update saves each folder there that FOG does not
@@ -173,8 +174,9 @@ the older copy back and shows this line:
 
 >[!warning]
 >If an install is stopped before it ends, the next one can put a folder back with
->only part of its files. Check your folders after it. The whole folder is in the
->web backup of the stopped install, under `service/ipxe`.
+>only part of its files. Check your folders after it. The whole folder is then
+>only in an older, dated web backup, under `service/ipxe`, not in the backup of
+>the install that put it back.
 
 ---
 
