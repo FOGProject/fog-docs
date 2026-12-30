@@ -34,7 +34,7 @@ this message before the upload, and waits. When another storage node is the mast
 node by then, the message is:
 
 ```
-This computer started with storage node <name>, which cannot take the capture now. Restart the computer, so that it uses the master node.
+This computer started with storage node <name>, which cannot take the capture now. Restart the computer. If this message comes back, cancel the task and create it again.
 ```
 
 ## Cause
@@ -53,7 +53,8 @@ problem only after the upload.
 - Click **Update**.
 - Create the capture task again. When the computer waits already, the capture starts
   if you turned on the storage node that it started with. For another storage node,
-  restart the computer.
+  restart the computer. If the message comes back, cancel the task and create it
+  again. A computer that starts from the FOS USB kit or a U-Boot file needs this.
 
 A storage group has one master node. It sends its images to the other nodes of the
 group. So choose the node that has the current images. See
