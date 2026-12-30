@@ -31,7 +31,7 @@ second one stops before it changes anything. The first one can be:
 - an installation or an update in another terminal, also one that waits for an
   answer to a question
 - the automatic update of FOG 1.9, which starts between 03:00 and 04:00 server
-  time
+  time, or after the next boot when the server was off at that time
 
 ## What to do
 
@@ -52,4 +52,9 @@ the next run starts normally.
 
 Earlier versions do not check this. Do not start an installation while another
 one runs. On a FOG 1.9 server with the automatic update, do not install by hand
-between 03:00 and 04:00.
+between 03:00 and 04:00, and not directly after a boot when the server was off at
+that time. This command shows whether the automatic update runs now:
+
+```
+systemctl status fog-update.service
+```
