@@ -378,7 +378,7 @@ This tasks writes random data to the entire surface area of the disk.
 This tasks writes random data, multiple times to the entire surface of the disk.
 
 >[!warning] Cancel a wipe
->With FOS Latest 20261230-105020 or later, the host asks the FOG server directly before it erases. If you canceled the task in FOG by then, FOS stops and erases nothing. FOS shows a countdown of 60 seconds before that. When FOS has started to erase, a cancel in FOG no longer stops it.
+>With FOS Latest 20261230-105020 or later, the host asks the FOG server directly before it erases. If you canceled the task in FOG by then, FOS stops and erases nothing. FOS shows a countdown of 60 seconds before that. When FOS has started to erase, a cancel in FOG no longer stops it. From FOS Latest 20261230-135141 on, FOS also erases nothing when the server does not answer.
 >
 >An older FOS does not ask, so it erases the disk of a canceled task. With an older FOS, turn off the host. See [[canceled-wipe-still-erases|A Canceled Wipe Still Erases the Disk]].
 
