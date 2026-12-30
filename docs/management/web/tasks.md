@@ -252,8 +252,9 @@ for WIM imaging**. The message is
 
 >[!info] Applies to FOG 1.9 and later
 
-When a computer boots a task from the network and FOS does not report back
-within 5 minutes, **Active Tasks** shows a second line in the **Status** column:
+When a computer boots a queued task from the network and FOS does not report
+back within 5 minutes, **Active Tasks** shows a second line in the **Status**
+column:
 
 ```
 Queued
@@ -265,6 +266,9 @@ The line goes away when FOS reports, or when the task ends.
 
 The line says what FOG saw, and not the cause. A computer that somebody switched
 off looks the same.
+
+If the next boot of the same task comes from another address, the line shows the
+time of the first boot.
 
 FOG does not show the line for these tasks:
 
