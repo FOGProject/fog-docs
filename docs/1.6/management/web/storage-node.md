@@ -571,6 +571,20 @@ When FOG cannot look in the pool, the message is:
 FOG could not look for older generations of images in this storage pool. They are in the folder <pool>/.chunks/fog-<ID>, if there are any. FOG does not delete them.
 ```
 
+A [[1.6/management/web/images#Move an image to another storage pool|move of an image]]
+can also leave a folder in the pool. The message then has one of these texts:
+
+```
+The folder <pool>/.chunks/fog-<ID>/move/<token>-old has the old files of an image that FOG moved. It can be incomplete. Check that the image deploys, then delete this folder by hand.
+The folder <pool>/.chunks/fog-<ID>/move/<token>-new is a copy that FOG does not use. Delete it by hand.
+```
+
+FOG refuses to remove a pool that a move uses, also when that move stopped:
+
+```
+An image move uses this storage pool. Wait until the move ends, or cancel it on the page of the image.
+```
+
 >[!warning]
 >Do not delete the `.chunks` folder itself. Other FOG servers can use it. The
 >message names only the folder of this server.

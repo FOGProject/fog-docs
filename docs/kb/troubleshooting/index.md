@@ -50,6 +50,7 @@ or github issues to report the problem and get help.
 - [[image-delete-leaves-files-on-nas|A Deleted Image Leaves Its Files on a NAS]] — fixed on dev-branch
 - [[image-delete-waits-no-mntcheck|A Deleted Image Waits in the Queue — No .mntcheck on the Node]]
 - [[image-delete-waits-store-id|A Deleted Image Waits — The Image Store Does Not Show Its ID]]
+- [[image-move-copy-stopped-three-times|Move Image Stops — The Copy Was Stopped Three Times]] — FOG 1.9 and later
 - [[second-capture-in-one-boot|A Capture Started Again in the Same Boot Ends With Old or Partial Files]] — fixed in FOS
 - [[new-storage-node-replicates-slowly|A New Storage Node Never Receives an Image]] — fixed on dev-branch
 - [[deploys-wait-behind-firmware-window|Deploys Wait Behind a Deploy That Waits for the Firmware Window]] — fixed on dev-branch
