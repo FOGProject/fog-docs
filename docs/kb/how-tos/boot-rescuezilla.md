@@ -38,8 +38,9 @@ Beta:
 | Legacy BIOS | Not confirmed |
 | Secure Boot on | Not confirmed |
 
-Without internet access, the desktop appears after about 15 minutes. The wait
-is a known fault in Ubuntu,
+Without internet access, the desktop appeared after about 15 minutes in the
+test. The time can be different on your network. The wait is a known fault in
+Ubuntu,
 [Casper bug 2173250](https://bugs.launchpad.net/ubuntu/+source/casper/+bug/2173250).
 
 ## What the client needs
@@ -54,6 +55,8 @@ FOG exports the image store to every computer. So a limit on a share inside the
 image store has no effect.
 
 Do the steps on the server that the computers boot from, as `root`.
+`/var/www/fog` is the web folder in these examples. Use the web folder of your
+server if it is a different one.
 
 ## Copy the files
 
@@ -82,7 +85,8 @@ Do the steps on the server that the computers boot from, as `root`.
    `nobody`.
 
    ```sh
-   chmod -R a+rX /srv/fog-media
+   chmod a+rx /srv/fog-media /srv/fog-media/recovery
+   chmod -R a+rX /srv/fog-media/recovery/rescuezilla-2.6.2-resolute
    ```
 
 7. Unmount the ISO file.
@@ -100,7 +104,8 @@ Do the steps on the server that the computers boot from, as `root`.
 9. Copy the kernel and the initrd to the web folder.
 
    ```sh
-   cp /srv/fog-media/recovery/rescuezilla-2.6.2-resolute/casper/{vmlinuz,initrd.lz} /var/www/fog/service/ipxe/recovery/rescuezilla-2.6.2-resolute/
+   cd /srv/fog-media/recovery/rescuezilla-2.6.2-resolute/casper
+   cp vmlinuz initrd.lz /var/www/fog/service/ipxe/recovery/rescuezilla-2.6.2-resolute/
    ```
 
 10. Let the web server read the web folder.
@@ -109,11 +114,18 @@ Do the steps on the server that the computers boot from, as `root`.
     chmod -R a+rX /var/www/fog/service/ipxe/recovery
     ```
 
+11. Open this address in a web browser. Put the address of your server in place
+    of `<server>`. The download of the file must start.
+
+    ```
+    http://<server>/fog/service/ipxe/recovery/rescuezilla-2.6.2-resolute/vmlinuz
+    ```
+
 ## After a FOG update
 
-FOG 1.8.1.1406 and later keep the web folder through an update. You do nothing.
+FOG 1.9.0 keeps the web folder through an update. You do nothing.
 
-An older FOG deletes the web folder at each update. The menu entry stays on the
+A 1.9 Beta from before December 30, 2026 deletes the web folder at each update. The menu entry stays on the
 menu, but it cannot load its files. The share in `/srv/fog-media` is not
 changed. Do steps 8 to 10 of [[#Copy the files]] again after such an update.
 
@@ -131,10 +143,29 @@ FOG cannot keep the web folder when the disk is almost full. See
    /opt/fog/bin/fog-share add nfs rescuezilla /srv/fog-media/recovery/rescuezilla-2.6.2-resolute --network 10.0.5.0/24
    ```
 
-3. If a firewall runs on the server, open the NFS ports. See
+3. Look at all NFS shares of the server.
+
+   ```sh
+   exportfs -v
+   ```
+
+   The NFS ports are the same for every share. So a computer that can reach the
+   ports can also reach the image store and the capture folder, which FOG
+   shares with every computer.
+4. If a firewall runs on the server, open the NFS ports only for the networks
+   that may reach all these shares. See
    [[management/server/fog-share#Firewall and SELinux|Firewall and SELinux]].
 
 ## Add the menu entry
+
+>[!warning] The NFS address must be a number
+>`nfsroot=` needs an IPv4 address, such as `10.0.5.10`. With a name, such as
+>`fog.example.com`, Rescuezilla stops with
+>`nfsmount: can't parse IP address`.
+>
+>`${fog-ip}` holds the value of the FOG setting **Web Host**
+>(`FOG_WEB_HOST`). If that value is a name, put the IPv4 address of the server
+>in place of `${fog-ip}` in the text below.
 
 1. In the sidebar, open **iPXE Menu**.
 2. Create a menu item.
@@ -186,7 +217,15 @@ site:
 2. Make a menu item for that site.
 3. In the `set rz-web` line, replace `${boot-url}` with the web address of
    that server.
-4. In the `set rz-nfs` line, replace `${fog-ip}` with the address of that
+4. In the `set rz-nfs` line, replace `${fog-ip}` with the IPv4 address of that
    server.
 
-`fog-share` does not copy files between servers.
+`fog-share` does not copy files between servers. A
+[[management/web/storage-sync#Add a custom item|custom sync item]] copies a
+folder between storage nodes, but only a folder inside the image store. To use
+it, put a copy of the media folder there, for example in `/images/recovery`.
+After each sync, copy the folder from there to `/srv/fog-media` on each server.
+A sync does not copy the two files of the web server.
+
+To start at a site without a connection to the FOG server, the site also needs
+its own DHCP server and its own boot menu.
