@@ -35,6 +35,7 @@ More advanced/situational guides:
 - [[unify-certificates-across-fog-servers|Unify Certificates Across FOG Servers]]
 - [[lets-encrypt-setup|Set up Let's Encrypt on a FOG server]]
 - [[firewall|Firewall Ports]]
+- [[boot-rescuezilla|Boot Rescuezilla from the FOG Boot Menu]] (FOG 1.9 and later)
 
 Secure Boot and booting without PXE:
 
