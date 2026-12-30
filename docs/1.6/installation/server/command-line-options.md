@@ -786,6 +786,8 @@ time, systemd starts the missed run after the next boot. The run uses
   installer writes that file. Do not edit it.
 - It updates to that channel, which then becomes the channel this server tracks.
 - It skips the run while an imaging task is queued or active.
+- It skips the run while another FOG installation or update is running. See
+  [[kb/troubleshooting/another-fog-installation-is-running|Another FOG Installation or Update Is Running]].
 - It installs nothing when nothing is new, so the FOG services do not restart.
   Nothing is new when the last install finished, the channel has no newer
   commit, and the FOS files are the ones that the installer would download. The
