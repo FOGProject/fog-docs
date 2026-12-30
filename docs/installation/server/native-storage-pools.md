@@ -211,10 +211,41 @@ available and FOS continues to use NFSv3. Administrator-owned NFS exports do
 not automatically get a pool alias. Switching to manual management preserves
 existing working aliases.
 
-An alias can keep a disk busy after you withdraw its exports. Check the mount
-table and retire the alias mounts before unmounting the pool. If uninstall
-stops because an alias remains mounted, resolve that mount and rerun uninstall
-before removing image data. [Alias and uninstall behavior](https://github.com/FOGProject/fogproject/pull/3914)
+The installer can run while clients have a pool mounted. A pool that does not
+change keeps its alias and its export ID, and its clients keep their mounts.
+
+#### Mount the disk of a pool by its UUID
+
+Use `UUID=` for the disk in `/etc/fstab`, not a label or a device name.
+
+- **NFSv4:** FOG checks the UUID before it publishes an alias. A pool whose disk
+  is missing, or is another disk, is refused.
+- **NFSv3:** the NFS server checks only that a disk is mounted at the path. With
+  a label or a device name, clients can read another disk there after a restart.
+
+#### A pool whose disk was missing
+
+When the server starts without the disk, clients cannot mount the pool. The
+other pools and the image folder work. NFS starts later, because the server
+waits for the disk first, 90 seconds by default.
+
+When the disk is back, restart the server. Or mount the disk and run the
+installer again. The pool keeps its export ID.
+
+#### Remove or change a pool that a client uses
+
+FOG withdraws the exports at once, but it does not force the unmount. The
+installer goes on and shows this message:
+
+```
+NFSv4 pool alias /images/.fog-pools-<pool-id> is still busy. Unmount this pool on its NFS clients, then rerun the FOG installer.
+```
+
+Do what the message says. If the message comes again, a client can still have
+another folder of this server mounted, and the NFS server then keeps the files
+of the pool open for it. Unmount all folders of this server on that client, wait
+two minutes, and run the installer once more. An uninstall also stops while an
+alias is busy, before it removes image data.
 
 ## Capture to a pool
 
