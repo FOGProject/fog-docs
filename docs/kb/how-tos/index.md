@@ -46,6 +46,7 @@ Secure Boot and booting without PXE:
 - [[local-esp-boot|Boot FOG from a machine's own EFI System Partition]]
 - [[ipv6-network-boot|Boot FOG over IPv6]]
 - [[fos-static-ip|Give FOS a static IP address]]
+- [[fos-boot-report|Make a boot report]]
 - [[import-leases-from-an-external-dhcp-server|Import leases from an external DHCP server]]
 - [[secure-boot-setup-mode-enrollment|Secure Boot: Setup Mode enrollment]]
 - [[secure-boot-mok-enrollment|Secure Boot: MOK enrollment]]
