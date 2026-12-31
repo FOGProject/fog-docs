@@ -303,7 +303,8 @@ also in `log`.
 | No host, or the mode is `off` | Message, then the local disk | Refused | Waits as **identity-conflict** with no host |
 
 A match does not count when the serial of the computer contradicts the serial of
-the host. The message on the screen is:
+the host. A pending host does not count either: an administrator must approve it
+first. The message on the screen is:
 
 ```
 FOG cannot tell which host this computer is.
