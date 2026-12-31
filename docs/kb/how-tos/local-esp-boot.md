@@ -98,6 +98,26 @@ So the stick needs no boot menu entry.
 >Its boot script is compiled in, so you cannot edit it. Use the iPXE shell
 >instead, as the next section describes.
 
+## Shutdown and debug tasks with the FOS USB stick
+
+The stick above starts iPXE. The [[kb/how-tos/fos-static-ip#On the FOS USB stick|FOS USB stick]] is a different one: it starts FOS itself. A task that you run from it follows the shutdown and debug settings of the task.
+
+### Shutdown and restart
+
+- The computer powers off or restarts as the task says, also after an error. This includes a task that is not a capture, a deploy or a firmware update.
+- A `shutdown=1` from the task type, the kernel arguments of the host or the global kernel arguments also powers the computer off, when the shutdown setting of the task is off.
+- A value that is on the kernel line of the stick wins over the value from the server.
+- A menu entry of the stick that sets `mode=` runs that entry and not the task, so the settings of the task do not apply.
+
+A deploy that starts directly after a registration also powers off or restarts as its task says, also after an error. It uses only its own shutdown setting: `shutdown=1` on the kernel line of the registration does not count.
+
+### Debug tasks
+
+A debug task opens the debug shell first. Type `fog` to start the task. If the server then refuses, no task runs, and FOS shows the text from the server.
+
+>[!warning] A debug task waits for a person
+>The task does not start until someone types `fog` at the computer. `isdebug=yes` or `mode=debug` in the global kernel arguments or in the kernel arguments of the host also opens the debug shell, so a normal deploy of such a host waits there too.
+
 ## What works in which Secure Boot state
 
 Measured on physical hardware, VMware and KVM.

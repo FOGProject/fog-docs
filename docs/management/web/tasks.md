@@ -354,7 +354,7 @@ These tasks install the keys:
 - Send - Unicast (Debug)
 - Any task that has the **Debug** check box set when you create it
 
-Normal deploy, capture, and registration tasks never install the keys. The **Debug Mode** item on the FOG boot menu does not install them either, because it has no task. A debug task on a FOS that boots from USB does not install them, because FOS reads the task from the server only after the debug prompt.
+Normal deploy, capture, and registration tasks never install the keys. The **Debug Mode** item on the FOG boot menu does not install them either, because it has no task. A debug task on a FOS that boots from USB does not install them, because FOS does not load the settings of the task before the [[kb/how-tos/local-esp-boot#Debug tasks|debug shell]] opens.
 
 The rules:
 
