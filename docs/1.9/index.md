@@ -441,6 +441,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
     - The **Shares** tab of a storage node and the version check of a remote FOG
       server report a database error. Before, they said that you have no
       permission, or that the server does not exist.
+    - A capture stops at its end, before the old image is replaced. The computer
+      shows the reason and tries again. The old image and the new files stay.
+    - A delete stops when FOG cannot save the plugin links of the item. Nothing
+      is deleted.
 - When you
   [[management/web/ad-rejoin-placement#Clear a failed or unknown operation|clear a directory review]]
   and the stored settings of the host cannot be read, **Allow Computer Account
