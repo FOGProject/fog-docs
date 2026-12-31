@@ -82,6 +82,8 @@ something that works now. An amber button is never in a menu.
 | **Secret** tab of a webhook | **Rotate secret** (amber) | |
 | **Rules** tab of a hardware model | **Remove selected**, **Apply rules now**, **Edit selected** | **Add rule** |
 | **Firmware minimums** on the **General** tab of a hardware model | **Remove selected**, **Edit selected** | **Add firmware minimum** |
+| **Active Tasks** | **Cancel Selected**, **Force start selected** (amber, because it can overload a storage node), **Shutdown After Deploy** (**Reboot After Deploy** is in its menu) | |
+| **Active Multicast Tasks** | **Cancel Selected** | **Request PIN**, **Create session** |
 | Hosts With No Model | **Apply rules now**, **Assign model to selected** | **Create rule from selected** |
 | Agent Enrollment Tokens | The red revoke button | **Create token** |
 

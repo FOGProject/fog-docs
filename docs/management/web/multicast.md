@@ -466,7 +466,7 @@ You need the `task.task` permission and the **Multi-Cast** task type. See
 [[roles|Roles & Permissions]].
 
 1. Go to **Task Management → Active Multicast Tasks**.
-2. Find the session. Click **Request PIN** in its row. A window opens.
+2. Select the session. Click **Request PIN** below the list. A window opens.
 3. Optional: set how long the PIN works. Type a number in **Lifetime** and
    choose a unit: **Minutes**, **Hours**, **Days**, **Weeks**, **Months**, or
    **Years**. Or fill in **Expires at** for an exact end time. This replaces

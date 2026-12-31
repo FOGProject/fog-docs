@@ -537,6 +537,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[management/web/registration-profiles#Shut down after the deployment|Shutdown after deployment]]:
   a registration profile can power off the computer when its deployment is
   complete
+- **Task Management** has one **Pause Reload** button, beside the tabs. It stops
+  the refresh of every tab. Before, each tab had its own.
 - Each block of commands or example text on a page has a **Copy** button
 - Group any sortable list by one of its columns; FOG remembers it for you. See
   [[management/web/list-layout#Group a list by a column|Group a list by a column]].

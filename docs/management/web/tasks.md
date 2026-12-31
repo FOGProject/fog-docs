@@ -126,7 +126,7 @@ To refuse imaging for machines that are not registered, see [[management/fos/usi
 You can change what a host does at the end of a deploy or a capture while the task runs.
 
 1. In **Active Tasks**, select one or more tasks.
-2. Click **Shutdown After Deploy** or **Reboot After Deploy**.
+2. Click **Shutdown After Deploy** or **Reboot After Deploy**. In FOG 1.9 and later, **Reboot After Deploy** is in the menu of the other button.
 
 FOG changes only the selected deploy and capture tasks that are `Queued`, `Checked In`, or `In Progress`. It leaves other tasks as they are. The message says how many tasks changed. The buttons show only for a user with the `task.task` permission. FOG refuses the change when the selection holds a task type that the user may not start, and it then changes no task.
 
@@ -291,16 +291,16 @@ time. A host above that limit waits at check-in, and FOS shows this message:
 No open slots, There are 0 before me on this node. Got in line at ...
 ```
 
-To start one waiting task now, click **Force start** on its row in **Active
-Tasks**, and confirm. The row then shows **Forced**. At its next check-in, the
+To start a waiting task now, select it in **Active Tasks**, click **Force start
+selected**, and confirm. The row then shows **Forced**. At its next check-in, the
 host starts its task even though the node has no free slot. It keeps the
 storage node that it booted with.
 
--   Force start shows on a unicast deploy, a deploy without snapins, or a
-    capture that is `Queued` or `Checked In`. It does not show on a multicast,
+-   Force start works on a unicast deploy, a deploy without snapins, or a
+    capture that is `Queued` or `Checked In`. It does not work on a multicast,
     debug, snapin, wipe or other task, or on a task that is in progress.
 -   You need the `task.task` permission, and the permission for that task type.
-    The column does not show without `task.task`.
+    The button does not show without `task.task`.
 -   A forced task goes over the node's limit, so the node serves one more
     client than **Max Clients** allows. Use it for one urgent host, not as a
     way to raise the limit. To raise the limit, change **Max Clients** on the
