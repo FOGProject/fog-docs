@@ -77,7 +77,7 @@ multicast session ends with this text:
 FOG does not check this image, because the storage group has more than one master node. Keep only one master node.
 ```
 
-The multicast session refusal that has no names does not include this text. See
+A refusal that has no names does not include this text. See
 [[deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]].
 
 An API request or an import that makes a second master node is refused with one
