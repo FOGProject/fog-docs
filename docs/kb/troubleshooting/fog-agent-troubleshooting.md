@@ -233,9 +233,12 @@ new pending host, or it failed with HTTP 500.
 - **No address is free:** the request waits as `identity-conflict` with no host.
   **Approve** refuses it with `enrollment is not bound to a host`.
 - **The computer is known only as a pending host, and only by a MAC address:**
-  a Windows agent with the directory feature waits the same way. A token does
-  not approve it. The page names the pending host. Approve that host first. The
-  next request of the agent is then tied to it, and you approve the agent.
+  a Windows agent with the directory feature waits the same way, and a token
+  does not approve it. This happens when the old FOG Client registered the
+  computer, when the pending host has no matching serial number, or when
+  `FOG_HOST_IDENTIFY_SMBIOS` is off. The page names the pending host. Approve
+  that host first. The next request of the agent is then tied to it, and you
+  approve the agent.
 - **The agent reports more than 64 addresses:** the request waits the same way.
   This can happen on a computer with many virtual network interfaces.
   It cannot be approved later. Remove interfaces that the computer does not need,
