@@ -29,15 +29,15 @@ Master nodes: <node>, <node>. This storage group has more than one master node. 
 
 FOG also warns you outside the page of the storage group. Depending on your server,
 this is a warning banner on the dashboard, or a
-[[management/web/dashboard#Notices|notice]] above every page. For one group, the
-title does not name the group. The name of the group is on a line below the
+[[management/web/dashboard#Notices|notice]] above every page. In the notice for one
+group, the title does not name the group. The name of the group is on a line below the
 title, and then comes this text:
 
 ```
 New captures do not replace older copies in this storage group, so a computer can get an old image. With Require Verified, FOG refuses to deploy a new capture. The storage group needs one master node. Its page says what to check first.
 ```
 
-For two or more groups, it has this title, then a line with the names of the
+For two or more groups, the notice has this title, then a line with the names of the
 groups, then this text:
 
 ```
