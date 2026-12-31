@@ -215,6 +215,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   when the server has no task for a computer, FOS stops after about one minute and
   shows the reason. Before, it tried again without a limit. A computer that waits
   for its turn still waits. This needs FOS `20261228-164754` or newer.
+- [[kb/troubleshooting/task-no-longer-active|FOS stops when its task is no longer active]]:
+  when a task was canceled or replaced while the computer worked on it, FOS stops and
+  shows the reason. Before, it could start, complete or end the new task. This needs the
+  first FOS release after 31 December 2026.
 - [[kb/troubleshooting/capture-could-not-read-partition-table|A capture stops without a partition table]]:
   FOS stops when it cannot read the partition table of a disk that has partitions.
   Before, the image got an empty table. This needs FOS `20261228-164754` or newer.
