@@ -27,7 +27,7 @@ you may see:
 Master nodes: <node>, <node>. This storage group has more than one master node. FOG does not know which one has the newest files. So it copies an image or a snapin only to a node that has none, and replaces nothing. Keep only one master node. First make sure that it has the newest copy of each image and snapin, because the other nodes get their files from it. The replication log names the items that differ.
 ```
 
-FOG also warns you away from the storage group page. Depending on your server,
+FOG also warns you outside the page of the storage group. Depending on your server,
 this is a warning banner on the dashboard, or a
 [[management/web/dashboard#Notices|notice]] above every page. For one group, it
 has this title and text:
