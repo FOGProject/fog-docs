@@ -34,6 +34,7 @@ or github issues to report the problem and get help.
 - [[ipxe-https-chain-permission-denied-wrong-clock|iPXE HTTPS Chain Fails with "Permission denied (0216eb8f)"]] — a wrong clock; fixed on dev-branch
 - [[ipxe-menu-needs-https-boot|iPXE Menu Says "This menu item needs HTTPS boot"]] — FOG 1.6 and later
 - [[task-does-not-start-mac|The Task Does Not Start - The Host Has No MAC Address That FOG Can Use]] — new messages on dev-branch
+- [[password-reset-always-fails|Password Reset Ends With "Failed to perform password change task"]]
 - [[debug-task-invalid-os-id-0|Debug Task Shows "Invalid OS ID (0)" and Is Marked Failed]] — fixed on dev-branch
 - [[fos-refuses-scripts-storage-node-boot|FOS Refuses Its Scripts When a Host Boots From a Storage Node]] — fixed on dev-branch
 - [[storage-node-https-unable-to-verify-first-certificate|Storage Node HTTPS Fails — Unable to Verify the First Certificate]] — fixed on dev-branch
