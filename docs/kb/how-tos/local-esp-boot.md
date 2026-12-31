@@ -109,14 +109,14 @@ The stick above starts iPXE. The [[kb/how-tos/fos-static-ip#On the FOS USB stick
 - A value that is on the kernel line of the stick wins over the value from the server.
 - A menu entry of the stick that sets `mode=` runs that entry and not the task, so the settings of the task do not apply.
 
-A deploy that starts directly after a registration also powers off or restarts as its task says, also after an error. It uses only its own shutdown setting: `shutdown=1` on the kernel line of the registration does not count.
+A deploy that starts directly after a registration also powers off or restarts as its task says, also after an error. This is so with or without the FOS USB stick. That deploy uses only its own shutdown setting: `shutdown=1` on the kernel line of the registration does not count. It does not open the debug shell.
 
 ### Debug tasks
 
 A debug task opens the debug shell first. Type `fog` to start the task. If the server then refuses, no task runs, and FOS shows the text from the server.
 
 >[!warning] A debug task waits for a person
->The task does not start until someone types `fog` at the computer. `isdebug=yes` or `mode=debug` in the global kernel arguments or in the kernel arguments of the host also opens the debug shell, so a normal deploy of such a host waits there too.
+>The task does not start until someone types `fog` at the computer. `isdebug=yes` or `mode=debug` in the global kernel arguments or in the kernel arguments of the host also opens the debug shell, so a normal deploy that you start on such a host from the stick waits there too.
 
 ## What works in which Secure Boot state
 
