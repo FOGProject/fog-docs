@@ -1362,9 +1362,10 @@ FOG shows the wait in two places:
 - **A banner above every page.** It shows when an image has waited 4 hours or
   more. See [[management/web/dashboard#Notices|Notices]]. Its title is
   `1 image has no newest copy in a storage pool`, or
-  `N images have no newest copy in a storage pool`. The text names the image
-  that has waited longest, the storage node and the reason:
-  `<image> on <node>: <reason>. Computers can still get the older copy from there.`
+  `N images have no newest copy in a storage pool`. A line below the title
+  names the image that has waited longest, as a link to its page. The text
+  gives the storage node and the reason:
+  `On storage node <node>: <reason>. Computers can still get the older copy from there.`
   **Open the image** goes to that image.
 
 You need the `image.view` permission to see the banner. It counts and names
