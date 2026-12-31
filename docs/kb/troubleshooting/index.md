@@ -65,6 +65,7 @@ or github issues to report the problem and get help.
 - [[scheduled-tasks-remain-after-group-delete|Scheduled Tasks Remain After a Group Is Deleted]] — fixed on dev-branch
 - [[hosts-deleted-but-group-was-not|Hosts Were Deleted, but the Group Was Not]]
 - [[fos-scripts-fetch-failed|FOS Stops With "The postinit scripts from the FOG server failed"]] — FOS 1.7.0 and FOG 1.7.0
+- [[time-zone-of-stored-dates-not-read|No Database Connection — The Time Zone of the Stored Dates Could Not Be Read]] — from the January 11, 2027 stable release
 - [[fos-scripts-no-tls-pin|FOS Refuses to Fetch the Scripts — Cannot Verify the TLS Certificate]] — FOS 1.7.0 and FOG 1.7.0
 - [[fos-release-missing-from-kernel-list|A Stable FOS Release Is Missing From the Kernel List]] — fixed on dev-branch
 - [[installer-main-server-node-key-not-ready|Installer Says the Main Server's Node Key Is Not Ready]] — fixed on dev-branch and working-1.9

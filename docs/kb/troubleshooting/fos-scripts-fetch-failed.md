@@ -49,8 +49,9 @@ Each message has this form, and `<reason>` is one of these lines:
 | `the FOG server's TLS key does not match fogpin= (curl exit 90)` | The key that the FOG server presents is not the key that the kernel line pins. |
 | `the listing request failed (curl exit N)` | FOS could not reach the web service of the FOG server. |
 | `the listing request answered HTTP 404, an unknown tree or storage group N` | The FOG server does not know the storage group of the task's node. |
-| `the listing request answered HTTP 503, the script set of storage group N is not imported` | The upgrade import failed for this group, and the group has no scripts in the store yet. |
+| `the listing request answered HTTP 503, the script set of storage group N is not imported` | The upgrade import failed for this group, or it never finished, and the group has no scripts in the store yet. |
 | `the listing request answered HTTP 413, the scripts are over a cap (1000 files, 16 MiB per file, 64 MiB in total)` | The set is larger than the caps. |
+| `the listing request answered HTTP 500` | The FOG server could not read its database, or its script store, so it does not know which scripts the group uses. |
 | `the listing request answered HTTP N` | The web service of the FOG server answered with another error. |
 | `the listing did not parse` | The answer was not a script listing. A proxy in front of the FOG server can cause this. |
 | `the listing names a folder that is not the postinit scripts folder` | The answer is for the other tree. |
@@ -73,6 +74,15 @@ These other lines can also show. They are not in the `The ... scripts` form:
   installer again on the FOG server. The old copy on the share is not changed,
   so the import loses nothing. The list of groups that wait is in
   `/opt/fog/fos-scripts/.import-pending`.
+  From the January 11, 2027 stable release, FOS also stops here when the import
+  never finished. Before, the task ran without any scripts.
+  During the first update from a version without the script store, FOS stops here
+  until the installer has imported the scripts of the group. Start no imaging
+  task while that installer runs.
+- **HTTP 500.** Start the task again. If it repeats, check that the database of
+  the FOG server runs, and read the error log of its web server. The log also
+  says when the web server has no right to read `/opt/fog/fos-scripts/`. Before the
+  January 11, 2027 stable release, the task ran with the wrong scripts.
 - **HTTP 404.** The storage group of the node does not exist on the FOG
   server. Check **Storage Management** and the storage group of the node. Then
   update the FOG server to FOG 1.7.0 or later.
