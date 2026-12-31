@@ -453,6 +453,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   registered, and it does not run the task of that host. A repaired computer with
   a new mainboard and no usable serial number is also not registered then. See
   [[kb/reference/host-identity#Many computers on one network adapter|Many computers on one network adapter]].
+  A start of FOS from a USB stick follows the same rules in the modes `enforce` and
+  `register`. FOS stops, with the reason, when the computer is not the owner of its
+  adapter and FOG does not know it.
   In the mode `register`, a new computer on two shared adapters is now refused
   when one of the two hosts has no stored serial. Run an inventory on that host.
 - When FOG cannot read its database for a moment, some pages now say so. Before,

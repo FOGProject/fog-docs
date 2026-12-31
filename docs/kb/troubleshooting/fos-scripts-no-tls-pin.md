@@ -84,6 +84,9 @@ Use one of these:
   `fogpin=`.
 - Give the web server a certificate from a certificate authority that the init
   trusts.
+- When the computer starts FOS from a USB stick, no boot menu sends `fogpin=`. Add
+  the `fogpin=` of the FOG server to the kernel line of the stick. A network boot of
+  any host shows the value in `/proc/cmdline` of a debug task.
 - Build a custom init that trusts your certificate authority. See
   [[kb/how-tos/customize-the-fos-init|Customize the FOS init]].
 
