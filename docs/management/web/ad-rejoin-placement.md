@@ -311,6 +311,9 @@ What a clear does:
   FOG also cannot read the task types, that clear fails and changes nothing.
 - It clears the server's record only. The agent can still hold its own
   record of the operation.
+- If FOG cannot read the stored settings of the host, it removes them and turns
+  **Allow Computer Account Creation** off. The audit log says so. Turn it on
+  again if FOG may create the account.
 
 If the operation changed after the tab loaded, the clear fails with
 `rejoin_review_changed`. Reload the tab and check again.

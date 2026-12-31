@@ -432,6 +432,28 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   `0.00 B` or `512.00 B`. This applies to the web interface and to API answers
   that hold a formatted size, such as `inventory.memory`. A script that compares
   the text `0.00 iB` must change. No key or type changes.
+- When FOG cannot read its database for a moment, some pages now say so. Before,
+  they saved a wrong result or showed a wrong reason:
+    - The **Task Types** tab of a role shows a warning and has no save buttons.
+      The role keeps its task types. Before, a save could remove them.
+    - An OAuth client with full access is not created, and an API token that
+      names single task types is not created. Try again.
+    - The **Shares** tab of a storage node and the version check of a remote FOG
+      server report a database error. Before, they said that you have no
+      permission, or that the server does not exist.
+    - A capture stops at its end, before the old image is replaced. The computer
+      shows the reason and tries again. The old image and the new files stay.
+    - A delete stops when FOG cannot save the plugin links of the item. Nothing
+      is deleted.
+- When you
+  [[management/web/ad-rejoin-placement#Clear a failed or unknown operation|clear a directory review]]
+  and the stored settings of the host cannot be read, **Allow Computer Account
+  Creation** is off afterward. The audit log says so. Turn it on again if FOG may
+  create the account. Before, it was on.
+- In [[1.6/management/web/config#Recently Deleted|Recently Deleted]], a deleted
+  user, user group, host or host group whose saved copy cannot be read is shown
+  only to a user with no site limit. Only such a user can permanently
+  delete it. Before, nobody could permanently delete such a host.
 
 ## Management
 
