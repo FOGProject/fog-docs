@@ -321,13 +321,28 @@ To solve it:
 4. Start the computer again. The FOG Agent asks again by itself. An
    administrator then approves its request on the **Hosts** page.
 
-Two cases are different:
+**A new computer on shared adapters.** A computer can be new and use two adapters
+that FOG knows as additional MACs of two hosts. The firmware then names no host.
 
-- **Agent:** when the serials prove that every tied host is another computer, the
-  shared adapters do not count. The agent uses the host that the firmware names.
-- **Mode `register`:** a computer whose serial contradicts every tied host can
-  still register as a new host, if the tied hosts have the MACs only as
-  additional MACs.
+| Case | Network boot | Registration |
+|---|---|---|
+| The first MAC that the computer sends belongs to no host | Menu of an unregistered computer | New host, with the free MACs only |
+| Another MAC is free, but not the first one | Menu of an unregistered computer | Refused. The computer can be one of the two hosts with a new network card |
+| Mode `register`, and the serial contradicts **every** tied host | Menu of an unregistered computer | New host, with the free MACs or with a generated MAC |
+
+In mode `register`, each tied host must have a stored serial. Without it, FOG
+refuses the registration. Then run an inventory on that host, or delete the MAC
+of the shared adapter from it, and register again.
+
+The FOG Agent does not have these rules. It waits for an administrator, also when
+one of its MACs is free. A token does not approve such a request.
+
+**An agent on shared adapters.** When the serials prove that every tied host is
+another computer, the shared adapters do not count. The agent uses the host that
+the firmware names.
+
+**A new network card.** In the modes `enforce` and `register`, a registration
+also adds a new, free MAC to the host that the firmware names.
 
 ## Reading the log
 

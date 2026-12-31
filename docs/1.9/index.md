@@ -439,6 +439,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   registration is refused, and the FOG Agent waits as **identity-conflict** for
   an administrator. Before, the network boot and the agent got an error, or FOG
   took the computer for an unregistered one.
+  In the mode `register`, a new computer on two shared adapters is now refused
+  when one of the two hosts has no stored serial. Run an inventory on that host.
 
 ## Management
 
