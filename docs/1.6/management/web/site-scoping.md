@@ -171,6 +171,11 @@ addresses, and no host outside your sites has one. A user with no site limit
 sees all requests, and handles the ones that match no host. Before, each user who
 could open **Pending Agents** saw them, and could deny them.
 
+**Pending Agents** shows the oldest 10,000 requests. From that release, the page
+says so when more requests wait. Deny the ones that you do not know to see the
+rest. When a request holds much more data about the computer than an agent
+sends, the list shows a part of that data. An approval uses all of it.
+
 Approve, deny and delete act only on rows that you can see. **Approve all
 matching**, on **Pending MACs**, is in the menu of **Approve selected**. It
 approves the rows in your list that match the filter, and needs no ticked row. If one row in a request is outside your sites,
