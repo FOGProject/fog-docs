@@ -116,6 +116,7 @@ or github issues to report the problem and get help.
 - [[oidc-issuer-trailing-slash|OIDC Sign-in Fails — Configuration for a Different Issuer]] — FOG 1.6 and later
 - [[quick-registration-duplicate-host-names|Two hosts get the same name with Quick Registration]] — fixed in FOG 1.7.0
 - [[quick-registration-mac-conflict-and-missing-macs|Quick Registration Reports a MAC Conflict, or Leaves Out the Secondary MACs]] — fixed in FOG 1.7.0
+- [[registration-stops-mac-of-another-host|Registration Stops Because Another Host Has the MAC Address]] — from the January 11, 2027 stable release
 - [[memtest-kernel-not-recognized|FOG_MEMTEST_KERNEL Shows "This name is not a recognized file in the boot directory"]] — FOG 1.6 and later
 - [[stock-menu-entry-stays-on-top|Run Memtest86+ (or another stock entry) stays on the top boot menu instead of in Tools, Imaging or Secure Boot Enrollment]]
 - [[storage-node-not-registered|Storage Node Not in Storage Management After Install]] — fixed in FOG 1.7.0
