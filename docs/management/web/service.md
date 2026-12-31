@@ -163,25 +163,20 @@ FOG Service Configuration -> Auto Log Out
 
 To enable the module globally, place a check in the box next to **Auto Log Out Enabled?**. The time to auto log off can changed globally via **Default log out time:** The minimum recommended value for this setting is 4 minutes.
 
+>[!info] Removed in FOG 1.9
+>FOG 1.9 removes the background image setting.
+
 The background image for the auto log off module can be modified via:
 
 Other Information -> FOG Settings
 
-The settings can be changed by modifying the value for **FOG_SERVICE_AUTOLOGOFF_BGIMAGE**. This settings will accept a jpg file that is local to the client computer like:
+The settings can be changed by modifying the value for **FOG_CLIENT_AUTOLOGOFF_BGIMAGE**. This settings will accept a jpg file that is local to the client computer like:
 
 c:\images\image.jpg
 
 This setting will also accept files located on a web server such as:
 
 [http://www.somedomain.com/image.jpg](http://www.somedomain.com/image.jpg)
-
-Provided with FOG is a simple php script that will display a random images that is located on the FOG server. To use this option set **FOG_SERVICE_AUTOLOGOFF_BGIMAGE** to
-
-[http://x.x.x.x/fog/public/randomimage.php](http://x.x.x.x/fog/public/randomimage.php)
-
-Then simply put the images you would like to use in the following directory on the fog server:
-
-/var/www/html/fog/public/imagepool
 
 Images used for the auto log off module must be in jpg format, and must be 300px by 300px.
 

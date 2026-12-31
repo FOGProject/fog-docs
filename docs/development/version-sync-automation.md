@@ -85,7 +85,7 @@ channel label is the title-case form of the update channel a server tracks:
 |---|---|---|
 | `stable` | `stable` | Stable |
 | `dev-branch` | `patches` | Patches |
-| `working-1.6` | `beta` | Beta |
+| `working-*` | `beta` | Beta |
 | `rc-*` / `feature-*` | *(none — not a track anyone follows)* | Release Candidate / Feature |
 
 `lib/common/functions.sh` owns the update-track half and `fog-version.sh`
@@ -170,7 +170,7 @@ bot commit on the base branch, so each merge now moves the base by exactly
 
 [`FOGProject/fog-workflows`'s `update-lang-fix-psr-and-sync-version.yml`](https://github.com/FOGProject/fog-workflows/blob/main/.github/workflows/update-lang-fix-psr-and-sync-version.yml)
 still runs daily and corrects gettext translations and PSR2 formatting on
-`working-1.6`, `dev-branch`, `rc-*`, and `feature-*` — the gap the local
+`working-*`, `dev-branch`, `rc-*`, and `feature-*` — the gap the local
 pre-commit hook can't close, since it never runs for a PR merged through
 GitHub's web UI, and doesn't run at all for a direct push or a merged fork
 PR.
@@ -186,11 +186,10 @@ Neither has a branch listed anywhere for this — a branch flips itself the
 moment its own port of GH-1513 lands, with no workflow edit needed.
 
 **The sweep also publishes the version badges.** It writes
-`badges/dev-branch.json` and `badges/working-1.6.json` in fog-workflows.
-The fogproject README shows them through shields.io, and
-`stable-releases.yml` reads them: the release tag comes from
-`dev-branch.json`, and the release notes name the Beta version from
-`working-1.6.json`.
+`badges/dev-branch.json` and `badges/beta.json` (the newest `working-*`
+branch) in fog-workflows. The fogproject README shows them through
+shields.io, and `stable-releases.yml` takes the release tag from
+`dev-branch.json`.
 
 - On a branch that stamps its version, the badge takes the version that
   the sweep just computed.

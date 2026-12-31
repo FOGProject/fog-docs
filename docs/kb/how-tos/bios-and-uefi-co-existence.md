@@ -251,8 +251,7 @@ boot options.
 
 ## Using ProxyDHCP (dnsmasq)
 
-Related article: [ProxyDHCP with
-dnsmasq](https://wiki.fogproject.org/wiki/index.php?title=ProxyDHCP_with_dnsmasq)
+Related article: [[installation/network-setup/proxy-dhcp|ProxyDHCP with dnsmasq]]
 
 There are powerful matching rules in dnsmasq\'s configuration syntax.
 Here is an example of how this could be used to distingush between BIOS

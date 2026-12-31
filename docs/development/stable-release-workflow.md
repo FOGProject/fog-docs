@@ -22,9 +22,9 @@ happens once a release is actually cut.
 
 ## The flow
 
-1. **`create-release-pull-request`** reads `FOG_VERSION` straight out of
-   `dev-branch`'s `system.class.php` and compares it to the tag name of the
-   latest published GitHub release. If they match, there's nothing new to
+1. **`create-release-pull-request`** reads the `dev-branch` version from
+   `badges/dev-branch.json` in fog-workflows and compares it to the tag name
+   of the latest published GitHub release. If they match, there's nothing new to
    release — the run stops here (**`no-release-needed`** posts a "nothing to
    release" note to Discord and exits). If they differ, it opens a
    `dev-branch → stable` PR titled `Stable Release PR For {version} -
