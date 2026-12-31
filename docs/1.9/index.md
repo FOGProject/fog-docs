@@ -436,7 +436,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   they saved a wrong result or showed a wrong reason:
     - The **Task Types** tab of a role shows a warning and has no save buttons.
       The role keeps its task types. Before, a save could remove them.
-    - An OAuth client with full access is not created. Try again.
+    - An OAuth client with full access is not created, and an API token that
+      names single task types is not created. Try again.
     - The **Shares** tab of a storage node and the version check of a remote FOG
       server report a database error. Before, they said that you have no
       permission, or that the server does not exist.
@@ -447,8 +448,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   create the account. Before, it was on.
 - In [[1.6/management/web/config#Recently Deleted|Recently Deleted]], a deleted
   user, user group, host or host group whose saved copy cannot be read is shown
-  only to a user with no site limit. Only such a user can permanently delete the
-  user or the user group.
+  only to a user with no site limit. Only such a user can permanently
+  delete it. Before, nobody could permanently delete such a host.
 
 ## Management
 
