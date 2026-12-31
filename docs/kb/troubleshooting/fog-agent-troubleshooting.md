@@ -239,6 +239,9 @@ new pending host, or it failed with HTTP 500.
   `FOG_HOST_IDENTIFY_SMBIOS` is off. The page names the pending host. Approve
   that host first. The next request of the agent is then tied to it, and you
   approve the agent.
+  After the update to that release, look at your old pending hosts once, and
+  delete the ones that you do not know. Before, a network boot could change the
+  serial number of a pending host.
 - **The agent reports more than 64 addresses:** the request waits the same way.
   This can happen on a computer with many virtual network interfaces.
   It cannot be approved later. Remove interfaces that the computer does not need,
