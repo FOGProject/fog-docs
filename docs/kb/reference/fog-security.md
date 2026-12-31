@@ -42,7 +42,7 @@ You get the following out of the box — no configuration required:
     as root load FOG's code from a folder that only root can change, not from
     the web folder. See [[service-code-folder|Where the FOG services load their code]].
 -   **API tokens.** The REST API is gated by a server-wide API token plus
-    per-user tokens — see [[kb/integrations/api-v1|the API page]].
+    per-user tokens — see [the API page](https://docs.fogproject.org/en/latest/kb/integrations/api-v1/).
 -   **Report token.** FOS reports firmware, disk health, network discovery,
     performance test, Secure Boot and inventory data to the server. The
     server stores a report only when it carries the report token of the
@@ -129,6 +129,6 @@ them up.
 -   [PKI & Secure Boot Glossary](https://docs.fogproject.org/en/latest/kb/reference/pki-glossary/)
 -   [[external-ca-lets-encrypt|Using an external CA / Let's Encrypt]]
 -   [Secure Boot signing](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-signing/)
--   [[kb/integrations/api-v1|FOG API]]
+-   [FOG API](https://docs.fogproject.org/en/latest/kb/integrations/api-v1/)
 -   [Firewall configuration (FOG forums)](https://forums.fogproject.org/topic/6162/firewall-configuration)
 -   [SELinux policy discussion (FOG forums)](https://forums.fogproject.org/topic/6154/selinux-policy)

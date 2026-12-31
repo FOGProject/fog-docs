@@ -131,7 +131,7 @@ The optional **Template** drop-down on the create form is a convenience only: pi
 >[!tip] Keep a snapin package in desired state
 >A snapin runs once. To keep a custom package present, with a detection rule
 >and a revision, use a Software entry with the Snapin backend. See
->[[management/web/software#Snapin (a custom package)|Snapin (a custom package)]].
+>[Snapin (a custom package)](https://docs.fogproject.org/en/latest/management/web/software/#snapin-a-custom-package).
 
 ## Return Codes
 
@@ -215,14 +215,14 @@ On Linux and macOS, the exit status keeps only the low 8 bits (0 to 255). Map
 a code that the program can return.
 
 The `reboot_rerun` class is for snapins only. The return-code table of a
-[[software|Software]] entry ignores it.
+[Software](https://docs.fogproject.org/en/latest/management/web/software/) entry ignores it.
 
 An older agent does not know the class. It runs the task again at its next
 check-in and does not reboot. It does this until the snapin's limit fails the
 task. The legacy FOG Client also does not reboot for this class.
 
 If a snapin that reboots in the middle of an install does not run again, see
-[[kb/troubleshooting/fog-agent-troubleshooting|the FOG Agent troubleshooting page]].
+[the FOG Agent troubleshooting page](https://docs.fogproject.org/en/latest/kb/troubleshooting/fog-agent-troubleshooting/).
 
 ## Linking the Snapin to Hosts
 
@@ -233,24 +233,24 @@ In order for a snapin to be deployed it must be linked with a host. To do this p
 3.  Scroll down to the snapin section.
 4.  Select the snapin you just created from the drop-down box and click the "Add Snapin" button.
 
-On a host that runs the FOG Agent with [[software|Software Management]], the
+On a host that runs the FOG Agent with [Software Management](https://docs.fogproject.org/en/latest/management/web/software/), the
 agent runs the host's software before its snapins. A software entry marked
 **Stop snapins if this fails** holds the snapins until that entry installs.
 **Abort snapin sequence on failure**, on the snapin task, stops the rest of
 the queue after one snapin fails. A snapin marked **Run before software**
 runs before the host's software instead of after. See
-[[software#Software runs before snapins|Software runs before snapins]] and
-[[software#Snapins that must run before software|Snapins that must run before software]].
+[Software runs before snapins](https://docs.fogproject.org/en/latest/management/web/software/#software-runs-before-snapins) and
+[Snapins that must run before software](https://docs.fogproject.org/en/latest/management/web/software/#snapins-that-must-run-before-software).
 
 On such a host, the snapins also wait while a rename or domain join waits for
 its restart. On a PC where a user stays logged in, no snapin runs until that
 restart. See
-[[software#Software waits for a rename or a domain join|Software waits for a rename or a domain join]].
+[Software waits for a rename or a domain join](https://docs.fogproject.org/en/latest/management/web/software/#software-waits-for-a-rename-or-a-domain-join).
 
 On a dual-boot host with the FOG Agent in each OS, the snapin's **Run on**
 field picks the OS that runs it: Any, Windows, Linux or macOS. A snapin set
 to an OS with no agent on the host stays queued and never runs. See
-[[fog-agent#Snapins|The FOG Agent: Snapins]].
+[The FOG Agent: Snapins](https://docs.fogproject.org/en/latest/management/web/fog-agent/#snapins).
 
 ## Choose the primary storage group
 

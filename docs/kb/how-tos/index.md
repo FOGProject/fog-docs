@@ -4,6 +4,7 @@ aliases:
     - How To Guides
     - 1.5/kb/how-tos/index
     - how-tos-home-1-5
+    - How-Tos (1.5)
 description: index page for How To Guides
 context_id: how-to-guides-home
 tags:
@@ -42,10 +43,10 @@ More advanced/situational guides:
 Secure Boot and booting without PXE:
 
 - [[secure-boot-netboot|Moving to Secure Boot]] — start here: the DHCP boot file, then enrolling
-- [[local-esp-boot|Boot FOG from a machine's own EFI System Partition]]
+- [Boot FOG from a machine's own EFI System Partition](https://docs.fogproject.org/en/latest/kb/how-tos/local-esp-boot/)
 - [Boot FOG over IPv6](https://docs.fogproject.org/en/latest/kb/how-tos/ipv6-network-boot/)
 - [[fos-static-ip|Give FOS a static IP address]]
 - [Import leases from an external DHCP server](https://docs.fogproject.org/en/latest/kb/how-tos/import-leases-from-an-external-dhcp-server/)
-- [[secure-boot-setup-mode-enrollment|Secure Boot: Setup Mode enrollment]]
+- [Secure Boot: Setup Mode enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-setup-mode-enrollment/)
 - [[secure-boot-mok-enrollment|Secure Boot: MOK enrollment]]
 - [[secure-boot-signing|Secure Boot: signing FOS with your own key]]

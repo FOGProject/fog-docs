@@ -60,8 +60,8 @@ with nothing that can open it:
 
 The same thing happens on the *same* machine when the TPM is cleared, or when
 a firmware change alters the PCRs. Enrolling Secure Boot keys changes PCR 7,
-which is why [[local-esp-boot|the ESP boot page]] and
-[[secure-boot-setup-mode-enrollment|Setup Mode enrollment]] tell you to
+which is why [the ESP boot page](https://docs.fogproject.org/en/latest/kb/how-tos/local-esp-boot/) and
+[Setup Mode enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-setup-mode-enrollment/) tell you to
 suspend BitLocker first.
 
 ## What FOG does, and does not do
@@ -193,7 +193,7 @@ What to know about such a capture:
   [When the partition keeps its full size](#when-the-partition-keeps-its-full-size).
 - **It applies to the Single Disk and Multiple Partition image types.** For a
   WIM image, BitLocker must be off. See
-  [[wim-capture-bitlocker|WIM Capture Finds a BitLocker Signature]].
+  [WIM Capture Finds a BitLocker Signature](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-capture-bitlocker/).
 
 FOS prints this line for each such partition:
 

@@ -24,7 +24,7 @@ Note: Most of the things here about the FOG Client service apply to the legacy 
 >**Client Settings** and **Modules** are one page, **Agent/Client Settings**, in
 >the sidebar under **Agent**. It has the settings and the hosts of each client
 >module. The module switches apply to the
->[[fog-agent|FOG Agent]] and to the legacy FOG Client.
+>[FOG Agent](https://docs.fogproject.org/en/latest/management/web/fog-agent/) and to the legacy FOG Client.
 
 The top of the page says "Download the FOG client and its utilities on the
 client page." Select **Open the client page** to get them.
@@ -58,7 +58,7 @@ default is in the number, but it is not ticked.
   off stays off.
 - A group or the default can still turn the module on for a host that you
   removed. See
-  [[kb/reference/group-shared-state#Modules: the third state|Modules: the third state]].
+  [Modules: the third state](https://docs.fogproject.org/en/latest/kb/reference/group-shared-state/#modules-the-third-state).
 
 If one of the hosts in a request is outside your sites, FOG refuses the whole
 request with a 404 and changes nothing.
@@ -73,7 +73,7 @@ request with a 404 and changes nothing.
 | `module.edit` | Adding and removing hosts, together with `module.view` |
 
 A user with `module.view` and without `service.view` has the same sidebar entry.
-See [[roles|Roles & Permissions]].
+See [Roles & Permissions](https://docs.fogproject.org/en/latest/management/web/roles/).
 
 ### Modules are a fixed list
 

@@ -85,4 +85,4 @@ while a pending delivery is selected.
 | Open the edit page, update, test, rotate the secret, redeliver | `webhook.edit` |
 | Delete selected | `webhook.delete` |
 
-See [[roles|Roles & Permissions]] for how to give a role a permission.
+See [Roles & Permissions](https://docs.fogproject.org/en/latest/management/web/roles/) for how to give a role a permission.

@@ -35,7 +35,7 @@ Before you upgrade, turn on the plugin and the plugin system
 
 What the upgrade does:
 
-- It makes one [[management/web/network#Sites with no network|site with no network]] from each location.
+- It makes one [site with no network](https://docs.fogproject.org/en/latest/management/web/network/#sites-with-no-network) from each location.
 - It pins the hosts of the location to the site. It replaces a pin that a host
   already has.
 - It gives the site the storage node of the location. With no storage node, it
@@ -75,7 +75,7 @@ A site differs from a location:
 
 The Location plugin sends a host to the storage node of its site. You put each host in a location by hand, and the location names a storage group or a storage node.
 
-In FOG 1.8, a [[management/web/network#DHCP Scopes|network scope]] does the same job by address. A client whose address is in a scope uses the site storage nodes of that scope. You do not set anything on the host.
+In FOG 1.8, a [network scope](https://docs.fogproject.org/en/latest/management/web/network/#dhcp-scopes) does the same job by address. A client whose address is in a scope uses the site storage nodes of that scope. You do not set anything on the host.
 
 >[!info] Location form
 >With fog-plugins v1.6.46 or later, the location form shows and requires
@@ -88,18 +88,18 @@ Set each of these on **Network** > **DHCP Scopes**, on the scope of the site:
 
 | Location did | A scope does it with | Docs |
 |---|---|---|
-| Deploy an image from the site's node | The scope's site storage nodes (FOG 1.7 and later) | [[management/web/network#Storage nodes for a scope\|Storage nodes for a scope]] |
+| Deploy an image from the site's node | The scope's site storage nodes (FOG 1.7 and later) | [Storage nodes for a scope](https://docs.fogproject.org/en/latest/management/web/network/#storage-nodes-for-a-scope) |
 | Multicast from the site's node | A child session on the site node (FOG 1.8) | [Multicast](https://docs.fogproject.org/en/latest/management/web/multicast/) |
-| Kernel and init from the site's node (**Kernels/Inits from location**) | **Serve boot files from site nodes** (FOG 1.8) | [[management/web/network#Boot files from site nodes\|Boot files from site nodes]] |
-| Snapins from the site's node | The scope's site storage nodes (FOG 1.8) | [[management/web/network#Snapins from site nodes\|Snapins from site nodes]] |
-| Use the least-loaded node of a storage group | **Site nodes from storage group** on the scope (FOG 1.8) | [[management/web/network#Storage nodes for a scope\|Storage nodes for a scope]] |
-| Capture to the master node of the site | The host's site master takes the capture when it is the master node of one of the image's storage groups (FOG 1.8) | [[management/web/network#Where a capture goes\|Where a capture goes]] |
+| Kernel and init from the site's node (**Kernels/Inits from location**) | **Serve boot files from site nodes** (FOG 1.8) | [Boot files from site nodes](https://docs.fogproject.org/en/latest/management/web/network/#boot-files-from-site-nodes) |
+| Snapins from the site's node | The scope's site storage nodes (FOG 1.8) | [Snapins from site nodes](https://docs.fogproject.org/en/latest/management/web/network/#snapins-from-site-nodes) |
+| Use the least-loaded node of a storage group | **Site nodes from storage group** on the scope (FOG 1.8) | [Storage nodes for a scope](https://docs.fogproject.org/en/latest/management/web/network/#storage-nodes-for-a-scope) |
+| Capture to the master node of the site | The host's site master takes the capture when it is the master node of one of the image's storage groups (FOG 1.8) | [Where a capture goes](https://docs.fogproject.org/en/latest/management/web/network/#where-a-capture-goes) |
 
-A scope does not need FOG to run DHCP for the site. A [[management/web/network#Site-only scopes|site-only scope]] only names the subnet and its nodes.
+A scope does not need FOG to run DHCP for the site. A [site-only scope](https://docs.fogproject.org/en/latest/management/web/network/#site-only-scopes) only names the subnet and its nodes.
 
 ## What Location still does
 
-**A host whose site is not its address.** From FOG 1.8, pin the host on its **General** tab with **Site scope**. See [[management/web/network#Pin a host to a site scope|Pin a host to a site scope]]. A host in a location still uses the location, even when it has a pin or its address is in a scope.
+**A host whose site is not its address.** From FOG 1.8, pin the host on its **General** tab with **Site scope**. See [Pin a host to a site scope](https://docs.fogproject.org/en/latest/management/web/network/#pin-a-host-to-a-site-scope). A host in a location still uses the location, even when it has a pin or its address is in a scope.
 
 Remove each host from its location, and the scope decides for it. The migration helper moves each host to its new scope, or pins it to its site when no new scope covers it. See [[#What Move hosts does]].
 
@@ -108,7 +108,7 @@ These Location features have no scope equivalent:
 | Feature | What happens without Location |
 |---|---|
 | The pin of a host to a site | **Site scope** on the host (FOG 1.8). Take the host out of its location after you set it. |
-| **Storage Node Protocol** on a location | A scope follows the scheme of the boot. See [[management/web/network#HTTPS\|HTTPS]]. |
+| **Storage Node Protocol** on a location | A scope follows the scheme of the boot. See [HTTPS](https://docs.fogproject.org/en/latest/management/web/network/#https). |
 | The Location report | No scope report lists the hosts by site. |
 
 ## VPN clients

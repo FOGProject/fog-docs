@@ -32,7 +32,7 @@ its speed does not change with distance or interference.
 - See [[kb/reference/hardware#usb-to-ethernet-adapters|USB-to-Ethernet adapters]]
   for the boot file and the supported chipsets.
 - If you move one adapter between computers, they all show FOG the same MAC
-  address. Read [[host-identity|Host Identity]] before you register them.
+  address. Read [Host Identity](https://docs.fogproject.org/en/latest/kb/reference/host-identity/) before you register them.
 
 ## Why Wi-Fi is not in FOG
 

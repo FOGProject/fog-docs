@@ -26,7 +26,7 @@ that gave a command is named next to it.
 ## What the partclone rate tells you
 
 The partclone screen shows a rate while a task runs. It is the first number to check. See
-[[imaging-speed-shows-no-unit|Imaging Speed Shows a Number With No Unit]] for the unit.
+[Imaging Speed Shows a Number With No Unit](https://docs.fogproject.org/en/latest/kb/troubleshooting/imaging-speed-shows-no-unit/) for the unit.
 
 The rate is one combined score. It includes these parts:
 

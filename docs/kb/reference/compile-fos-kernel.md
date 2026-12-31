@@ -86,7 +86,7 @@ grep CONFIG_IWLWIFI kernelsourcex64/.config
 
 Do not overwrite `bzImage`. A FOG update replaces it, but it keeps a file with
 any other name. See
-[[supported-customizations#kernels-and-inits-bzimage-initxz-|Supported customizations]].
+[Supported customizations](https://docs.fogproject.org/en/latest/management/server/supported-customizations/#kernels-and-inits-bzimage-initxz-).
 
 If your clients use Secure Boot, the kernel needs a signature that they trust.
 See [[secure-boot-signing|Secure Boot: signing FOS with your own key]].

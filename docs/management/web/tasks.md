@@ -63,7 +63,7 @@ The **Tasks** tab of a host and of a group is one table with the columns **Task*
 - **Start a task:** click its name. This opens the task form. On a host, **Shut Down** and **Restart** have no form: one click sends the action.
 - **Read a description:** a row shows the first sentence, or only the start of a long one. When there is more, click the arrow button after the text to open the whole description below the row. Click it again to close it.
 
-**Wake-Up** is in the **Power** category. On a host, **Shut Down** and **Restart** are there too. The tab shows only the task types that your role can start. The role check does not apply to **Shut Down** and **Restart**, because they are not task types. See [[management/web/roles|Roles]].
+**Wake-Up** is in the **Power** category. On a host, **Shut Down** and **Restart** are there too. The tab shows only the task types that your role can start. The role check does not apply to **Shut Down** and **Restart**, because they are not task types. See [Roles](https://docs.fogproject.org/en/latest/management/web/roles/).
 
 ## General Tasks
 
@@ -84,7 +84,7 @@ See [Multicast Sessions](multicast.md) for how sessions are created and joined, 
 ### Queued snapins, Deploy and Capture
 
 >[!info] FOG 1.6 and later
->This behavior applies to FOG 1.6 and later. It is in FOG 1.6.1 and later. Older versions behave differently. See [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]].
+>This behavior applies to FOG 1.6 and later. It is in FOG 1.6.1 and later. Older versions behave differently. See [Capture Refused — Host Has Queued Snapins](https://docs.fogproject.org/en/latest/kb/troubleshooting/snapin-queued-capture-refused/).
 
 A Deploy erases the disk. A snapin that was queued for the old install cannot be right for the new one. So every Deploy cancels the leftover snapins of the host. This applies to a Deploy on a host, a Deploy on a group, and a multicast Deploy. It also applies to Deploy - Debug and Deploy - Without Snapins.
 
@@ -238,15 +238,15 @@ answers with HTTP 400 and the same message. The messages are:
 
 | Message | Entry |
 |---|---|
-| `WIM images do not support multicast.` | [[kb/troubleshooting/wim-no-multicast\|WIM images do not support multicast]] |
-| `WIM images support only deploy and capture tasks.` | [[kb/troubleshooting/wim-only-deploy-and-capture\|WIM images support only deploy and capture tasks]] |
-| `A WIM task needs a registered host.` | [[kb/troubleshooting/wim-needs-registered-host\|A WIM task needs a registered host]] |
-| `WIM tasks do not support firmware-first deploys.` | [[kb/troubleshooting/wim-no-firmware-first\|WIM tasks do not support firmware-first deploys]] |
+| `WIM images do not support multicast.` | [WIM images do not support multicast](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-no-multicast/) |
+| `WIM images support only deploy and capture tasks.` | [WIM images support only deploy and capture tasks](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-only-deploy-and-capture/) |
+| `A WIM task needs a registered host.` | [A WIM task needs a registered host](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-needs-registered-host/) |
+| `WIM tasks do not support firmware-first deploys.` | [WIM tasks do not support firmware-first deploys](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-no-firmware-first/) |
 
 FOG also refuses a new WIM task when no complete WinPE media is set to **Use
 for WIM imaging**. The message is
 `No complete WinPE media is set to "Use for WIM imaging".` See
-[[kb/troubleshooting/wim-no-media-flagged|No WinPE media is set to Use for WIM imaging]].
+[No WinPE media is set to Use for WIM imaging](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-no-media-flagged/).
 
 ### A task whose computer never reported back
 
@@ -621,7 +621,7 @@ This feature is off by default. A default install changes nothing. Every host do
 To use it, do these steps:
 
 - Go to **FOG Configuration → FOG Settings**. Open the category **Firmware**. Turn on `FOG_FIRMWARECACHE_NODES`.
-- Make sure the network scope of the host names the node. Use **Site storage nodes** on the scope, or give the node an **IP Address** (**General** tab) inside the scope. An extra address on the **Addresses** tab does not count for firmware files. See [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
+- Make sure the network scope of the host names the node. Use **Site storage nodes** on the scope, or give the node an **IP Address** (**General** tab) inside the scope. An extra address on the **Addresses** tab does not count for firmware files. See [Storage nodes for a scope](https://docs.fogproject.org/en/latest/management/web/network/#storage-nodes-for-a-scope).
 - On the node, check **Serve images over HTTPS**. See [Serve images over HTTPS](https://docs.fogproject.org/en/latest/management/web/storage-node/#serve-images-over-https-16).
 
 The setting applies to the same tasks as the cache on the FOG server: Firmware Update, Deploy with **Update firmware first**, and Secure Boot dbx Update.
@@ -702,7 +702,7 @@ To see what a host has before you update it, run the Firmware Inventory task. Se
 
 #### Permission
 
-A role grants this task as `tasktype.30`. See [[management/web/roles|Roles]].
+A role grants this task as `tasktype.30`. See [Roles](https://docs.fogproject.org/en/latest/management/web/roles/).
 
 #### Update firmware first on a deploy
 
@@ -757,7 +757,7 @@ The task prints each refusal as a line that starts with `refused:`. The task als
 
 #### Permission
 
-A role grants this task as `tasktype.32`. This permission is separate from `tasktype.30` of Firmware Update. A role with only `tasktype.30` cannot start this task. The task shows under **Advanced** tasks only for a role that has `tasktype.32`. See [[management/web/roles|Roles]].
+A role grants this task as `tasktype.32`. This permission is separate from `tasktype.30` of Firmware Update. A role with only `tasktype.30` cannot start this task. The task shows under **Advanced** tasks only for a role that has `tasktype.32`. See [Roles](https://docs.fogproject.org/en/latest/management/web/roles/).
 
 ### Network Discovery
 
@@ -777,7 +777,7 @@ The result shows on the **Network Discovery** tab of the host. Each run replaces
 
 #### Permission
 
-A role grants this task as `tasktype.31`. See [[management/web/roles|Roles]].
+A role grants this task as `tasktype.31`. See [Roles](https://docs.fogproject.org/en/latest/management/web/roles/).
 
 ### Test Disk
 
@@ -954,6 +954,6 @@ FOG cron schedules now follow the rules of standard cron. Some saved schedules r
 To keep the old days for a `*/2` day-of-month schedule, write the even days as a step from 2: `2-30/2`. To keep the old months for `*/3`, write `3-12/3`.
 
 >[!info] FOG 1.6 and later
->The behavior in this section is in FOG 1.6.1 and later. See [[cron-schedule-runs-at-the-wrong-time|Cron Schedule Runs at the Wrong Time]] for the symptoms on earlier versions.
+>The behavior in this section is in FOG 1.6.1 and later. See [Cron Schedule Runs at the Wrong Time](https://docs.fogproject.org/en/latest/kb/troubleshooting/cron-schedule-runs-at-the-wrong-time/) for the symptoms on earlier versions.
 
 For more information on cron, see [https://en.wikipedia.org/wiki/Cron](https://en.wikipedia.org/wiki/Cron).

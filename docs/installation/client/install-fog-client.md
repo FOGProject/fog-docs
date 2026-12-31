@@ -16,7 +16,7 @@ tags:
 # Install the FOG client
 
 >[!info] FOG 1.6 has a new agent
->On a FOG 1.6 server, install the [[install-fog-agent|FOG Agent]] instead.
+>On a FOG 1.6 server, install the [FOG Agent](https://docs.fogproject.org/en/latest/installation/client/install-fog-agent/) instead.
 >The client on this page is the legacy client; it keeps working against 1.6
 >during a migration, but new capabilities land only in the agent.
 

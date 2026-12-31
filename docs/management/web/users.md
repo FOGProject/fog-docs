@@ -118,7 +118,7 @@ FOG accounts can be modified from within the users section.
 >- To delete a user, you need `user.delete`, and every permission and every
 >  site of that user.
 >- To take a role or a user group off a user, you need everything that the role
->  or the user group gives. See [[management/web/roles|Roles]].
+>  or the user group gives. See [Roles](https://docs.fogproject.org/en/latest/management/web/roles/).
 >
 >A user with full access (`*`) meets this for any user. You can still delete a
 >user with no role.
@@ -288,7 +288,7 @@ Password tab appears on the next page load, and you can set a password.
 >  word for an account that carries the source stamp — that restriction is
 >  what stops a plugin authenticating a local account — so removing the
 >  stamp removes the LDAP login too.
->- **[[oidc|OpenID Connect]]** sign-in is **unaffected**. It never goes
+>- **[OpenID Connect](https://docs.fogproject.org/en/latest/management/web/oidc/)** sign-in is **unaffected**. It never goes
 >  through FOG's password check at all.
 >
 >Either way, an account with no auth source and no password set cannot
@@ -297,7 +297,7 @@ Password tab appears on the next page load, and you can set a password.
 There is no way to go the other direction from this page. Handing an
 account *to* a directory takes its local password away, which is how an
 install locks itself out, and that is not something a general-details form
-should do as a side effect. See [[local-login|The Local Login Page]].
+should do as a side effect. See [The Local Login Page](https://docs.fogproject.org/en/latest/management/web/local-login/).
 
 ### API access of a directory user
 
@@ -344,7 +344,7 @@ No client can set it.
 
 An OAuth client lets a script or an integration get a short-lived API token
 with a client ID and a secret. The API page describes the token request. See
-[[kb/integrations/api-v1#OAuth 2.0 client credentials|API]].
+[API](https://docs.fogproject.org/en/latest/kb/integrations/api-v1/#oauth-20-client-credentials).
 
 A client is bound to one **API-only** user. A user who is not API-only cannot
 have a client. A client of a user who stops being API-only stops working.

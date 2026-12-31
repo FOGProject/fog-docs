@@ -23,7 +23,7 @@ It applies to the image types **Single Disk - Resizable** and **Multiple Partiti
 Image - Single Disk**. For **All Disks**, see
 [[all-disks-which-disk|FOS Cannot Tell Which Disk Is for Which Disk of the Image]].
 For a WIM image, see
-[[wim-deploy-disk-too-small|WIM Deploy Finds the Disk Too Small for the Image]].
+[WIM Deploy Finds the Disk Too Small for the Image](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-deploy-disk-too-small/).
 
 ## The deploy stops
 

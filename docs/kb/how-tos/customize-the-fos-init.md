@@ -204,7 +204,7 @@ more.
 
 Give your file its own name. Do not overwrite `init.xz`. A FOG or FOS update
 replaces `init.xz`, but it keeps a file with any other name. See
-[[supported-customizations#kernels-and-inits-bzimage-initxz-|Supported customizations]].
+[Supported customizations](https://docs.fogproject.org/en/latest/management/server/supported-customizations/#kernels-and-inits-bzimage-initxz-).
 
 ## /tmp size on an initramfs init
 

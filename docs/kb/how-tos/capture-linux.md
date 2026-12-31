@@ -698,7 +698,7 @@ clones share these items until you change them:
 |---|---|---|
 | Machine ID (`/etc/machine-id`) | Computers that use systemd-networkd can ask the DHCP server for the same IP address | You |
 | SSH host keys (`/etc/ssh/ssh_host_*`) | One clone can pose as another | You |
-| Host name | All clones have the name of the source computer | The FOG agent, if it is installed and the **Hostname Changer** module is on. FOS changes the name on Windows only. See [[fog-agent\|FOG Agent]] |
+| Host name | All clones have the name of the source computer | The FOG agent, if it is installed and the **Hostname Changer** module is on. FOS changes the name on Windows only. See [FOG Agent](https://docs.fogproject.org/en/latest/management/web/fog-agent/) |
 | UUIDs of file systems and swap | Nothing. `/etc/fstab` needs them | Leave them. Do not put two clones of one disk in the same computer |
 
 You can reset the machine ID before the capture, on the source computer. Every

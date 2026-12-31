@@ -57,4 +57,4 @@ server to the Patches channel.
 ## See also
 
 - [[pull-group-adds-existing-local-host|Pull Group Adds an Existing Local Host to the Pulled Group]]
-- [[import-does-nothing-for-a-non-csv-file|Import Does Nothing for a File That Is Not CSV or JSON]]
+- [Import Does Nothing for a File That Is Not CSV or JSON](https://docs.fogproject.org/en/latest/kb/troubleshooting/import-does-nothing-for-a-non-csv-file/)

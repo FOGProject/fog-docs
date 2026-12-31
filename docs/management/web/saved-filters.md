@@ -82,7 +82,7 @@ you can still save filters for yourself.
 **Share with everyone** makes a filter appear in every user's picker on that
 list. It is a separate permission (`savedfilter.create`) precisely because it
 changes what other people see, so the option is only shown to an account whose
-role grants it. See [[roles|Roles & Permissions]].
+role grants it. See [Roles & Permissions](https://docs.fogproject.org/en/latest/management/web/roles/).
 
 A global filter has no owner, so it stays where it is if the person who created
 it is later deleted.

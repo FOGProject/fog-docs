@@ -22,12 +22,12 @@ tags:
 >still applies there.
 
 >[!tip] Prefer Software on 1.6 with the FOG Agent
->If your hosts run the [[install-fog-agent|FOG Agent]], assign packages
->through [[software|Software Management]] instead. It uses the same
+>If your hosts run the [FOG Agent](https://docs.fogproject.org/en/latest/installation/client/install-fog-agent/), assign packages
+>through [Software Management](https://docs.fogproject.org/en/latest/management/web/software/) instead. It uses the same
 >Chocolatey, but knows what is installed, corrects drift, and reports the
 >installed version per host. The templates below run once and cannot. For a
 >custom package, use the Snapin backend of Software. See
->[[management/web/software#Snapin (a custom package)|Snapin (a custom package)]].
+>[Snapin (a custom package)](https://docs.fogproject.org/en/latest/management/web/software/#snapin-a-custom-package).
 
 [Chocolatey](https://chocolatey.org/) is a package manager for Windows. If
 your hosts already have it, you can let it do the fetching and installing and

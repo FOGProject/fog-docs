@@ -38,4 +38,4 @@ would replace the first. Earlier versions allowed the second task.
 - Let it finish, or cancel it.
 - Then create the new capture task.
 
-See [[management/web/network#Where a capture goes|Where a capture goes]].
+See [Where a capture goes](https://docs.fogproject.org/en/latest/management/web/network/#where-a-capture-goes).

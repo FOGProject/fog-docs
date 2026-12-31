@@ -11,12 +11,12 @@ tags:
 These are pages related to fog development, including guidelines on contributing to fog and releasing new versions.
 
 - [[plugin-development|Building a FOG Plugin — Start to Finish]]
-- [[naming-a-class|Naming a Class — new and getClass]]
+- [Naming a Class — new and getClass](https://docs.fogproject.org/en/latest/development/naming-a-class/)
 - [[install-script-architecture|Install Script Architecture]]
 - [[fos-release-workflows|FOS Release Workflows]]
-- [[plugin-schema-migrations|Plugin Schema Migrations]]
+- [Plugin Schema Migrations](https://docs.fogproject.org/en/latest/development/plugin-schema-migrations/)
 - [[named-schema-steps|Named Schema Steps]]
-- [[storage-node-selection-hooks|Storage Node Selection Hooks]]
+- [Storage Node Selection Hooks](https://docs.fogproject.org/en/latest/development/storage-node-selection-hooks/)
 - [[version-sync-automation|Version Sync Automation]]
 - [[release-flow|Release Flow — Branches and Channels]]
 - [[stable-release-workflow|Stable Release Workflow]]

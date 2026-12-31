@@ -257,7 +257,7 @@ domain join.
 
 >[!note] The FOG Agent is the safer choice
 >This method writes the join password into the image's `unattend.xml` as
->plain text. The [[fog-agent|FOG Agent]] joins the domain without writing the
+>plain text. The [FOG Agent](https://docs.fogproject.org/en/latest/management/web/fog-agent/) joins the domain without writing the
 >password to disk, and it gets the password only while the host still needs
 >to join. The [[install-fog-client|FOG Client]] also joins without writing the
 >password to disk, but the FOG Agent replaces it. Use this script only on

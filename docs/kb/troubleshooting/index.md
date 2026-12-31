@@ -4,6 +4,7 @@ aliases:
     - Troubleshooting
     - 1.5/kb/troubleshooting/index
     - troubleshooting-home-1-5
+    - Troubleshooting (1.5)
 description: index page for Troubleshooting articles
 context_id: troubleshooting-home
 tags:
@@ -18,7 +19,7 @@ issues. If you have an issue not listed here use forums.fogproject.org
 or github issues to report the problem and get help.
 
 - [[troubleshoot-tftp|Troubleshooting TFTP]]
-- [[fog-agent-troubleshooting|Troubleshooting the FOG Agent]] — FOG 1.6 and later
+- [Troubleshooting the FOG Agent](https://docs.fogproject.org/en/latest/kb/troubleshooting/fog-agent-troubleshooting/) — FOG 1.6 and later
 - [FOG Agent Host Shows Offline While the Agent Checks In](https://docs.fogproject.org/en/latest/kb/troubleshooting/fog-agent-host-shows-offline/) — fixed in FOG 1.7.0
 - [[troubleshoot-ftp|Troubleshooting FTP]]
 - [[sector-size-mismatch|Deploy Refused — Sector Size Mismatch]]
@@ -73,11 +74,11 @@ or github issues to report the problem and get help.
 - [[fos-scripts-fetch-failed|FOS Stops With "The postinit scripts from the FOG server failed"]] — FOS 1.7.0 and FOG 1.7.0
 - [[time-zone-of-stored-dates-not-read|No Database Connection — The Time Zone of the Stored Dates Could Not Be Read]] — from the January 11, 2027 stable release
 - [[fos-scripts-no-tls-pin|FOS Refuses to Fetch the Scripts — Cannot Verify the TLS Certificate]] — FOS 1.7.0 and FOG 1.7.0
-- [[fos-release-missing-from-kernel-list|A Stable FOS Release Is Missing From the Kernel List]] — fixed on dev-branch
-- [[installer-main-server-node-key-not-ready|Installer Says the Main Server's Node Key Is Not Ready]] — fixed on dev-branch and working-1.9
-- [[storage-node-cert-refused-name-not-permitted|Storage Node Web Certificate Refused — The FOG Web CA Does Not Permit the Name]] — FOG 1.6.0 and later
+- [A Stable FOS Release Is Missing From the Kernel List](https://docs.fogproject.org/en/latest/kb/troubleshooting/fos-release-missing-from-kernel-list/) — fixed on dev-branch
+- [Installer Says the Main Server's Node Key Is Not Ready](https://docs.fogproject.org/en/latest/kb/troubleshooting/installer-main-server-node-key-not-ready/) — fixed on dev-branch and working-1.9
+- [Storage Node Web Certificate Refused — The FOG Web CA Does Not Permit the Name](https://docs.fogproject.org/en/latest/kb/troubleshooting/storage-node-cert-refused-name-not-permitted/) — FOG 1.6.0 and later
 - [Replication Cannot Run as the Storage Account](https://docs.fogproject.org/en/latest/kb/troubleshooting/replication-cannot-run-as-storage-account/)
-- [[macos-web-certificate-not-standards-compliant|Safari Rejects the FOG Web Certificate — Not Standards Compliant]] — fixed in FOG 1.7.0
+- [Safari Rejects the FOG Web Certificate — Not Standards Compliant](https://docs.fogproject.org/en/latest/kb/troubleshooting/macos-web-certificate-not-standards-compliant/) — fixed in FOG 1.7.0
 - [[log-viewer-no-transfer-logs|Log Viewer Lists No Transfer Log]] — fixed in FOG 1.7.0
 - [[log-viewer-no-fog-errors|Log Viewer Lists No Database Errors of FOG]] — fixed on dev-branch
 - [[image-size-wrong-folder|Image Size on Server Is 0 or Belongs to Another Image]] — fixed on dev-branch
@@ -96,9 +97,9 @@ or github issues to report the problem and get help.
 - [Switching the DHCP Engine Leaves the Old Engine Running](https://docs.fogproject.org/en/latest/kb/troubleshooting/dhcp-engine-switch-keeps-old-engine/) — fixed in FOG 1.7.0
 - [Legacy BIOS iPXE Client Fails with "params: command not found"](https://docs.fogproject.org/en/latest/kb/troubleshooting/bios-ipxe-gets-default-ipxe-params-not-found/) — fixed in FOG 1.7.0
 - [[snapin-page-500-node-offline|Snapins Page Answers 500 When a Storage Node Is Offline]]
-- [[storage-node-edit-field-is-required|Storage Node Cannot Be Renamed Because of "Field is required"]] — fixed on `dev-branch`, FOG 1.8
-- [[storage-node-interface-card-does-not-open|Interface Card of a Storage Node Does Not Open]] — fixed on `dev-branch`, FOG 1.8
-- [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]] — FOG 1.6 and later
+- [Storage Node Cannot Be Renamed Because of "Field is required"](https://docs.fogproject.org/en/latest/kb/troubleshooting/storage-node-edit-field-is-required/) — fixed on `dev-branch`, FOG 1.8
+- [Interface Card of a Storage Node Does Not Open](https://docs.fogproject.org/en/latest/kb/troubleshooting/storage-node-interface-card-does-not-open/) — fixed on `dev-branch`, FOG 1.8
+- [Capture Refused — Host Has Queued Snapins](https://docs.fogproject.org/en/latest/kb/troubleshooting/snapin-queued-capture-refused/) — FOG 1.6 and later
 - [[database-schema-update|Database Schema Updates]]
 - [[schema-update-shows-completed-after-an-error|Schema Update Page Shows Completed After an Error]] — fixed in FOG 1.8.0
 - [[updatefog-channel-switch-pathspec|updatefog.sh Cannot Check Out the Branch of Another Channel]] — fixed on dev-branch
@@ -111,43 +112,43 @@ or github issues to report the problem and get help.
 - [Cached WinGet Install Fails with 0x8A150004](https://docs.fogproject.org/en/latest/kb/troubleshooting/winget-cached-install-fails-0x8a150004/) — fixed in FOG 1.7.0
 - [WinGet Cache Empties After a Database Read Error](https://docs.fogproject.org/en/latest/kb/troubleshooting/winget-cache-empties-after-database-read-error/) — fixed in FOG 1.8.0
 - [A Failed Install Leaves No Status Row](https://docs.fogproject.org/en/latest/kb/troubleshooting/failed-install-leaves-no-status-row/) — fixed in FOG 1.7.0
-- [[cron-schedule-runs-at-the-wrong-time|Cron Schedule Runs at the Wrong Time]] — FOG 1.6 and later
-- [[secure-boot-dhcp-ipv6-router-advertisement|Secure Boot Client Stops on the Wrong NIC or Waits for DHCP]] — FOG 1.6 and later
+- [Cron Schedule Runs at the Wrong Time](https://docs.fogproject.org/en/latest/kb/troubleshooting/cron-schedule-runs-at-the-wrong-time/) — FOG 1.6 and later
+- [Secure Boot Client Stops on the Wrong NIC or Waits for DHCP](https://docs.fogproject.org/en/latest/kb/troubleshooting/secure-boot-dhcp-ipv6-router-advertisement/) — FOG 1.6 and later
 - [[ipv4-storage-network-unreachable|Client That Booted Over IPv6 Cannot Mount IPv4 Storage — Network is unreachable]] — fixed in FOS Latest from 2026-12-14
-- [[ipv6-storage-by-name-network-unreachable|IPv6 Client Cannot Mount Storage by Name — Network is unreachable]] — FOG 1.6 and later
-- [[ipv6-ipxe-cannot-reach-boot-php|IPv6-Only Client Stops After default.ipxe — Network unreachable]] — FOG 1.6 and later
+- [IPv6 Client Cannot Mount Storage by Name — Network is unreachable](https://docs.fogproject.org/en/latest/kb/troubleshooting/ipv6-storage-by-name-network-unreachable/) — FOG 1.6 and later
+- [IPv6-Only Client Stops After default.ipxe — Network unreachable](https://docs.fogproject.org/en/latest/kb/troubleshooting/ipv6-ipxe-cannot-reach-boot-php/) — FOG 1.6 and later
 - [[ipv6-pxe-menu-loads-over-ipv4|UEFI IPv6 PXE boot loads the FOG menu over IPv4]] — fixed in FOG 1.7.0
-- [[service-could-not-open-input-file|Service Fails with "Could not open input file"]] — FOG 1.6 and later
-- [[certificate-helper-not-installed|FOG Installed Under a Restrictive umask]] — FOG 1.6 and later
+- [Service Fails with "Could not open input file"](https://docs.fogproject.org/en/latest/kb/troubleshooting/service-could-not-open-input-file/) — FOG 1.6 and later
+- [FOG Installed Under a Restrictive umask](https://docs.fogproject.org/en/latest/kb/troubleshooting/certificate-helper-not-installed/) — FOG 1.6 and later
 - [Host Key Refused — Could not get this host's key](https://docs.fogproject.org/en/latest/kb/troubleshooting/hostgetkey-refused-invalid-tasking/) — FOG 1.6 and later
-- [[oidc-issuer-trailing-slash|OIDC Sign-in Fails — Configuration for a Different Issuer]] — FOG 1.6 and later
+- [OIDC Sign-in Fails — Configuration for a Different Issuer](https://docs.fogproject.org/en/latest/kb/troubleshooting/oidc-issuer-trailing-slash/) — FOG 1.6 and later
 - [[quick-registration-duplicate-host-names|Two hosts get the same name with Quick Registration]] — fixed in FOG 1.7.0
 - [[quick-registration-mac-conflict-and-missing-macs|Quick Registration Reports a MAC Conflict, or Leaves Out the Secondary MACs]] — fixed in FOG 1.7.0
 - [[registration-stops-mac-of-another-host|Registration Stops Because Another Host Has the MAC Address]] — from the January 11, 2027 stable release
-- [[memtest-kernel-not-recognized|FOG_MEMTEST_KERNEL Shows "This name is not a recognized file in the boot directory"]] — FOG 1.6 and later
+- [FOG_MEMTEST_KERNEL Shows "This name is not a recognized file in the boot directory"](https://docs.fogproject.org/en/latest/kb/troubleshooting/memtest-kernel-not-recognized/) — FOG 1.6 and later
 - [[stock-menu-entry-stays-on-top|Run Memtest86+ (or another stock entry) stays on the top boot menu instead of in Tools, Imaging or Secure Boot Enrollment]]
-- [[storage-node-not-registered|Storage Node Not in Storage Management After Install]] — fixed in FOG 1.7.0
-- [[storage-node-wol-class-fogcore-not-found|Wake-on-LAN Fails Through a Storage Node — Class "FOGCore" not found]] — fixed in FOG 1.7.0
+- [Storage Node Not in Storage Management After Install](https://docs.fogproject.org/en/latest/kb/troubleshooting/storage-node-not-registered/) — fixed in FOG 1.7.0
+- [Wake-on-LAN Fails Through a Storage Node — Class "FOGCore" not found](https://docs.fogproject.org/en/latest/kb/troubleshooting/storage-node-wol-class-fogcore-not-found/) — fixed in FOG 1.7.0
 - [Upgrading MariaDB — Illegal mix of collations](https://docs.fogproject.org/en/latest/kb/troubleshooting/mariadb-upgrade-collation-mix/) — FOG 1.6 and later
-- [[installer-checking-package-php-pecl-zip-failed|Installer Stops at "Checking package: php-pecl-zip ... Failed!"]] — FOG 1.6 and later
+- [Installer Stops at "Checking package: php-pecl-zip ... Failed!"](https://docs.fogproject.org/en/latest/kb/troubleshooting/installer-checking-package-php-pecl-zip-failed/) — FOG 1.6 and later
 - [[alpine-storage-node-ssh-key-skipped|Alpine Storage Node — SSH Key Skipped or No Certificate]] — fixed on dev-branch
-- [[alpine-install-fails-token-get-all|Alpine Install Fails With "Call to undefined function FOG\Items\token_get_all()"]] — fixed in FOG 1.7.0
-- [[ipxe-rebuild-missing-build-tools|iPXE Rebuild Fails: "could not find isolinux.bin" or "aarch64-linux-gnu-gcc: command not found"]] — fixed in FOG 1.7.0
-- [[installer-remi-gpg-key-import-read-failed|Installer Stops at "Adjusting repository ... Failed!" — RPM-GPG-KEY-remi: import read failed]] — fixed in FOG 1.7.0
-- [[installer-genrsa-cannot-open-webleaf-key|Installer Stops at "genrsa: Can't open .webLeaf.key for writing, No such file or directory"]] — fixed in FOG 1.7.0
+- [Alpine Install Fails With "Call to undefined function FOG\Items\token_get_all()"](https://docs.fogproject.org/en/latest/kb/troubleshooting/alpine-install-fails-token-get-all/) — fixed in FOG 1.7.0
+- [iPXE Rebuild Fails: "could not find isolinux.bin" or "aarch64-linux-gnu-gcc: command not found"](https://docs.fogproject.org/en/latest/kb/troubleshooting/ipxe-rebuild-missing-build-tools/) — fixed in FOG 1.7.0
+- [Installer Stops at "Adjusting repository ... Failed!" — RPM-GPG-KEY-remi: import read failed](https://docs.fogproject.org/en/latest/kb/troubleshooting/installer-remi-gpg-key-import-read-failed/) — fixed in FOG 1.7.0
+- [Installer Stops at "genrsa: Can't open .webLeaf.key for writing, No such file or directory"](https://docs.fogproject.org/en/latest/kb/troubleshooting/installer-genrsa-cannot-open-webleaf-key/) — fixed in FOG 1.7.0
 - [[installer-moving-node-record-failed|Installer Shows "Moving this node's record ... Failed" on a First Install]] — fixed after FOG 1.8.1.362
-- [[import-does-nothing-for-a-non-csv-file|Import Does Nothing for a File That Is Not CSV or JSON]] — fixed in FOG 1.7.0
+- [Import Does Nothing for a File That Is Not CSV or JSON](https://docs.fogproject.org/en/latest/kb/troubleshooting/import-does-nothing-for-a-non-csv-file/) — fixed in FOG 1.7.0
 - [Export and Import Menu Entries Missing When the UI Language Is Not English](https://docs.fogproject.org/en/latest/kb/troubleshooting/export-import-missing-in-non-english-ui/) — fixed in FOG 1.7.0
-- [[network-pages-dhcp-engine-unknown|Network Pages Show "FOG does not know the DHCP engine of this server."]] — fixed in FOG 1.7.0
-- [[sudo-requiretty-blocks-web-helpers|Kernel Signing Fails — sudo: sorry, you must have a tty to run sudo]] — fixed in FOG 1.7.0
-- [[schema-step-applied-from-different-code|Installer Shows "WARNING: schema step N in this database was applied from different code"]] — FOG 1.7.0 and later
+- [Network Pages Show "FOG does not know the DHCP engine of this server."](https://docs.fogproject.org/en/latest/kb/troubleshooting/network-pages-dhcp-engine-unknown/) — fixed in FOG 1.7.0
+- [Kernel Signing Fails — sudo: sorry, you must have a tty to run sudo](https://docs.fogproject.org/en/latest/kb/troubleshooting/sudo-requiretty-blocks-web-helpers/) — fixed in FOG 1.7.0
+- [Installer Shows "WARNING: schema step N in this database was applied from different code"](https://docs.fogproject.org/en/latest/kb/troubleshooting/schema-step-applied-from-different-code/) — FOG 1.7.0 and later
 - [[slow-imaging-performance|Slow Imaging — How to Measure Where the Time Goes]] — the Performance Test task is FOG 1.6 and later
-- [[imaging-speed-shows-no-unit|Imaging Speed Shows a Number With No Unit, Such as "13.11/min"]] — fixed in FOG 1.7.0
-- [[export-cell-starts-with-apostrophe|An Exported Cell Starts With an Apostrophe]] — FOG 1.7.0 and later
-- [[export-software-page-shows-no-table|Export Software Page Shows No Table and No Export Buttons]] — fixed on `dev-branch`, FOG 1.8
+- [Imaging Speed Shows a Number With No Unit, Such as "13.11/min"](https://docs.fogproject.org/en/latest/kb/troubleshooting/imaging-speed-shows-no-unit/) — fixed in FOG 1.7.0
+- [An Exported Cell Starts With an Apostrophe](https://docs.fogproject.org/en/latest/kb/troubleshooting/export-cell-starts-with-apostrophe/) — FOG 1.7.0 and later
+- [Export Software Page Shows No Table and No Export Buttons](https://docs.fogproject.org/en/latest/kb/troubleshooting/export-software-page-shows-no-table/) — fixed on `dev-branch`, FOG 1.8
 - [[plugin-lists-and-exports-show-no-rows|Task State, Task Type or Directory Export Page Shows No Rows]] — fixed in plugin release `v1.6.43`
 - [A Save Reports Success, but the Change Does Not Stick](https://docs.fogproject.org/en/latest/kb/troubleshooting/save-succeeds-but-change-does-not-stick/) — fault log line in FOG 1.7.0 and later
-- [[task-history-shows-in-progress-after-failure|Task History Shows In-Progress for a Task That Failed]] — fixed in FOG 1.7.0
+- [Task History Shows In-Progress for a Task That Failed](https://docs.fogproject.org/en/latest/kb/troubleshooting/task-history-shows-in-progress-after-failure/) — fixed in FOG 1.7.0
 - [[windows-11-bios-san-device-hang|Windows 11 Hangs at Booting from SAN Device 0x80 on a BIOS Host]] — fixed on dev-branch
 - [[grub-ignores-enter-usb-keyboard|GRUB Ignores the Enter Key of a USB Keyboard on a BIOS Host]] — fixed on dev-branch
 - [[task-completed-webhook-not-sent|No task.completed Webhook for a Task That Completed]] — fixed on dev-branch
@@ -158,8 +159,8 @@ or github issues to report the problem and get help.
 - [nginx Install Fails "Checking web server serves FOG…Failed!" on Debian](https://docs.fogproject.org/en/latest/kb/troubleshooting/nginx-install-fails-web-check-debian-hosts/) — fixed in FOG 1.7.0
 - [Install From a Shallow Clone Downloads the Release-Tag FOS, Not Latest](https://docs.fogproject.org/en/latest/kb/troubleshooting/shallow-clone-install-downloads-release-fos/) — fixed in FOG 1.7.0
 - [nginx Install Also Installs Apache](https://docs.fogproject.org/en/latest/kb/troubleshooting/nginx-install-also-installs-apache/) — fixed in FOG 1.7.0
-- [[primary-storage-group-cannot-be-removed|Primary Storage Group Cannot Be Removed — The Removed Storage Group Comes Back]] — fixed in FOG 1.7.0
-- [[host-edit-saves-then-host-is-not-valid|A Host Change Saves, Then Shows "Host is not valid!"]] — fixed in FOG 1.7.0
+- [Primary Storage Group Cannot Be Removed — The Removed Storage Group Comes Back](https://docs.fogproject.org/en/latest/kb/troubleshooting/primary-storage-group-cannot-be-removed/) — fixed in FOG 1.7.0
+- [A Host Change Saves, Then Shows "Host is not valid!"](https://docs.fogproject.org/en/latest/kb/troubleshooting/host-edit-saves-then-host-is-not-valid/) — fixed in FOG 1.7.0
 - [Secure Boot dbx Update Refused](https://docs.fogproject.org/en/latest/kb/troubleshooting/secure-boot-dbx-update-refused/) — FOG 1.7 and later
 - [Firmware Page Still Offers a Release That Is Installed](https://docs.fogproject.org/en/latest/kb/troubleshooting/firmware-installed-release-still-offered/) — fixed on dev-branch
 - [Firmware Update Skips a Capsule or the Capsule Is Not Applied](https://docs.fogproject.org/en/latest/kb/troubleshooting/firmware-update-capsule-skipped-or-not-applied/) — FOG 1.7 and later
@@ -174,8 +175,8 @@ or github issues to report the problem and get help.
 - [[site-catch-all-box-does-not-stay-ticked|The Catch-All Site Box Does Not Stay Ticked]] — fixed in FOG 1.7.2
 - [[wrong-final-block-length-error|A Page or Client Request Shows "wrong final block length"]] — fixed in FOG 1.7.2
 - [[stored-ad-password-or-key-sent-wrong|The Legacy FOG Client or FOS Gets the Wrong AD Password or Product Key]] — fixed in FOG 1.7.2
-- [[storage-node-create-unable-to-connect|Storage Node Add Says "Unable to connect using ip, user, and/or password provided!"]] — fixed in FOG 1.7.2
-- [[import-hidden-from-site-limited-user|Imported Host or Group Is Not Visible to a Site-Limited User]] — fixed in FOG 1.7.2
+- [Storage Node Add Says "Unable to connect using ip, user, and/or password provided!"](https://docs.fogproject.org/en/latest/kb/troubleshooting/storage-node-create-unable-to-connect/) — fixed in FOG 1.7.2
+- [Imported Host or Group Is Not Visible to a Site-Limited User](https://docs.fogproject.org/en/latest/kb/troubleshooting/import-hidden-from-site-limited-user/) — fixed in FOG 1.7.2
 - [[pull-group-adds-existing-local-host|Pull Group Adds an Existing Local Host to the Pulled Group]] — fixed after FOG 1.8.1.30
 - [Captured Field Empty After Remote Image Sync](https://docs.fogproject.org/en/latest/kb/troubleshooting/remote-image-captured-field-empty/) — FOG 1.8 and later
 - [[import-logs-database-save-failed-insertid-0|Host Import Logs "Database save failed ... insertId=0"]] — fixed in FOG 1.7.2
@@ -185,22 +186,22 @@ or github issues to report the problem and get help.
 - [Deleting an Image Is Refused When Hosts Outside Your Sites Use It](https://docs.fogproject.org/en/latest/kb/troubleshooting/image-delete-refused-hosts-outside-sites/) — fixed on dev-branch
 - [[multicast-session-does-not-end|A Multicast Session Does Not End, or Ends With the Wrong State]] — fixed on dev-branch
 - [[multicast-join-gets-another-image|A Host That Joins a Multicast Session by Name Gets Another Image]] — fixed on dev-branch
-- [[wim-no-multicast|WIM Images Do Not Support Multicast]] — FOG 1.9 and later
-- [[wim-only-deploy-and-capture|WIM Images Support Only Deploy and Capture Tasks]] — FOG 1.9 and later
-- [[wim-needs-registered-host|A WIM Task Needs a Registered Host]] — FOG 1.9 and later
-- [[wim-no-disk-choice-at-client|WIM Tasks Do Not Support Choosing the Target Disk at the Client]] — FOG 1.9
-- [[wim-no-firmware-first|WIM Tasks Do Not Support Firmware-First Deploys]] — FOG 1.9 and later
-- [[wim-no-media-flagged|No WinPE Media Is Set to Use for WIM Imaging]] — FOG 1.9 and later
-- [[wim-needs-https-web-address|WIM Imaging Needs an https Web Address With a TLS Pin]] — FOG 1.9 and later
-- [[wim-needs-x86-64-client|WIM Imaging Needs an x86_64 Client]] — FOG 1.9 and later
-- [[wim-node-needs-serve-https|WIM Imaging Needs Serve Images Over HTTPS on the Storage Node]] — FOG 1.9 and later
-- [[wim-node-needs-accept-captures-https|WIM Capture Needs Accept Captures Over HTTPS on the Storage Node]] — FOG 1.9 and later
-- [[wim-node-ftp-path-not-image-path|WIM Capture Needs the FTP Path to Be the Image Path]] — FOG 1.9 and later
-- [[wim-node-needs-tls-pin|WIM Imaging Needs a TLS Pin for the Storage Node]] — FOG 1.9 and later
-- [[wim-deploy-no-verified-copy|WIM Deploy Needs a Verified Copy of the Image on the Storage Node]] — FOG 1.9 and later
+- [WIM Images Do Not Support Multicast](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-no-multicast/) — FOG 1.9 and later
+- [WIM Images Support Only Deploy and Capture Tasks](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-only-deploy-and-capture/) — FOG 1.9 and later
+- [A WIM Task Needs a Registered Host](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-needs-registered-host/) — FOG 1.9 and later
+- [WIM Tasks Do Not Support Choosing the Target Disk at the Client](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-no-disk-choice-at-client/) — FOG 1.9
+- [WIM Tasks Do Not Support Firmware-First Deploys](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-no-firmware-first/) — FOG 1.9 and later
+- [No WinPE Media Is Set to Use for WIM Imaging](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-no-media-flagged/) — FOG 1.9 and later
+- [WIM Imaging Needs an https Web Address With a TLS Pin](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-needs-https-web-address/) — FOG 1.9 and later
+- [WIM Imaging Needs an x86_64 Client](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-needs-x86-64-client/) — FOG 1.9 and later
+- [WIM Imaging Needs Serve Images Over HTTPS on the Storage Node](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-node-needs-serve-https/) — FOG 1.9 and later
+- [WIM Capture Needs Accept Captures Over HTTPS on the Storage Node](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-node-needs-accept-captures-https/) — FOG 1.9 and later
+- [WIM Capture Needs the FTP Path to Be the Image Path](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-node-ftp-path-not-image-path/) — FOG 1.9 and later
+- [WIM Imaging Needs a TLS Pin for the Storage Node](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-node-needs-tls-pin/) — FOG 1.9 and later
+- [WIM Deploy Needs a Verified Copy of the Image on the Storage Node](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-deploy-no-verified-copy/) — FOG 1.9 and later
 - [Hardware of a Host Is Old on One Server](https://docs.fogproject.org/en/latest/kb/troubleshooting/remote-hardware-old-on-one-server/) — FOG 1.9 and later
-- [[wim-node-needs-ip-address|WIM Imaging Needs an IP Address for the Storage Node]] — FOG 1.9 and later
-- [[wim-no-usable-storage-node|WIM Imaging Found No Usable Storage Node]] — FOG 1.9 and later
+- [WIM Imaging Needs an IP Address for the Storage Node](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-node-needs-ip-address/) — FOG 1.9 and later
+- [WIM Imaging Found No Usable Storage Node](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-no-usable-storage-node/) — FOG 1.9 and later
 - [[capture-refused-bitlocker-encrypting|Capture Stops — Windows Is Still Encrypting or Decrypting It, and Other BitLocker Messages]] — FOS Latest
 - [[capture-failed-do-not-turn-off|A Capture Failed — Do Not Turn Off the PC Yet]]
 - [[capture-could-not-read-partition-table|Capture Stops — Could Not Read the Partition Table]] — FOS Latest
@@ -213,18 +214,18 @@ or github issues to report the problem and get help.
 - [[lvm-debug-task-loses-volumes|A Debug Capture Stores Only One LVM Volume]] — fixed in FOS 20261227-182651
 - [[deploy-disk-too-small|Deploy Stops — The Disk Is Too Small for the Image]] — FOS Latest
 - [[vista-does-not-start-after-capture|A Windows Vista PC Does Not Start After a Capture]] — fixed in FOS Latest
-- [[wim-capture-bitlocker|WIM Capture Finds a BitLocker Signature]] — FOG 1.9 and later
-- [[wim-capture-hibernated|WIM Capture Finds Windows Hibernated or Shut Down With Fast Startup]] — FOG 1.9 and later
-- [[wim-deploy-disk-too-small|WIM Deploy Finds the Disk Too Small for the Image]] — FOG 1.9 and later
-- [[wim-deploy-linux-primary-disk|WIM Deploy Refuses a Linux Host Primary Disk]] — FOG 1.9 and later
-- [[wim-media-no-storage-cmdlets|WIM Task Stops, the WinPE Media Has No PowerShell Storage Cmdlets]] — FOG 1.9 and later
-- [[wim-capture-cloud-only-files|WIM Capture Finds Files That Are Only in the Cloud]] — FOG 1.9 and later
-- [[wim-capture-not-enough-free-space|WIM Capture Needs More Free Space on the Windows Volume]] — FOG 1.9 and later
-- [[wim-import-refuses-esd-split-incomplete|WIM Import Refuses an ESD, Split or Incomplete File]] — FOG 1.9 and later
+- [WIM Capture Finds a BitLocker Signature](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-capture-bitlocker/) — FOG 1.9 and later
+- [WIM Capture Finds Windows Hibernated or Shut Down With Fast Startup](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-capture-hibernated/) — FOG 1.9 and later
+- [WIM Deploy Finds the Disk Too Small for the Image](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-deploy-disk-too-small/) — FOG 1.9 and later
+- [WIM Deploy Refuses a Linux Host Primary Disk](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-deploy-linux-primary-disk/) — FOG 1.9 and later
+- [WIM Task Stops, the WinPE Media Has No PowerShell Storage Cmdlets](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-media-no-storage-cmdlets/) — FOG 1.9 and later
+- [WIM Capture Finds Files That Are Only in the Cloud](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-capture-cloud-only-files/) — FOG 1.9 and later
+- [WIM Capture Needs More Free Space on the Windows Volume](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-capture-not-enough-free-space/) — FOG 1.9 and later
+- [WIM Import Refuses an ESD, Split or Incomplete File](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-import-refuses-esd-split-incomplete/) — FOG 1.9 and later
 - [[list-keeps-old-row-count|A List Keeps the Old Row Count]] — fixed on dev-branch
 - [[list-opens-empty-rows-gone|A List Opens Empty, With "Showing 212 to 180 of 180 Entries"]] — fixed on dev-branch
 - [[menu-item-sends-no-platform|A Custom Menu Item Sends No Computer Fields or Platform]] — fixed on dev-branch
-- [[deleted-menu-item-may-already-be-gone|Deleted Menu Items — "Nothing Was Deleted" or "The Database Refused the Write"]] — fixed in FOG 1.9.0
+- [Deleted Menu Items — "Nothing Was Deleted" or "The Database Refused the Write"](https://docs.fogproject.org/en/latest/kb/troubleshooting/deleted-menu-item-may-already-be-gone/) — fixed in FOG 1.9.0
 - [[replication-image-inside-image-folder|Replication of an Image Changes the Files of an Image Inside Its Folder]] — fixed on dev-branch
 - [[capture-refused-image-folder-holds-another-image|Capture or Image Path Refused — One Image Folder Is Inside Another]] — fixed on dev-branch
 - [[image-path-already-in-use|The Path Requested Is Already in Use by Another Image]] — fixed on dev-branch

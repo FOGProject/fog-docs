@@ -33,7 +33,7 @@ server saved these files first. A node did not.
 Update the storage node with an installer that has this fix. It saves the files
 in `/opt/fog/customizations` on the node before it rebuilds the web folder, and
 puts them back afterward. See
-[[management/server/supported-customizations#storage-nodes|Supported customizations]].
+[Supported customizations](https://docs.fogproject.org/en/latest/management/server/supported-customizations/#storage-nodes).
 
 The fix does not bring back files that an earlier update removed. Use the
 workaround for those.
@@ -44,7 +44,7 @@ This also works for a node that still has an older installer.
 
 1. In the backup folder on the node, open `fog_web_<version>.BACKUP`.
    `<version>` is the version that the update installed. For where the backup folder is, see
-   [[management/server/supported-customizations#What is NOT automatically preserved|Supported customizations]].
+   [Supported customizations](https://docs.fogproject.org/en/latest/management/server/supported-customizations/#what-is-not-automatically-preserved).
 2. Copy the files you lost from its `service/ipxe/` folder back to
    `<webroot>/service/ipxe/`.
 

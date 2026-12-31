@@ -96,4 +96,4 @@ Three tests check the file and every step:
 | `tests/schema-named-runner-db.test.php` | Pending, done and unknown IDs, the ledger, and the run order |
 | `tests/schema-named-self-guard-db.test.php` | Each step runs with only what it requires, and a second run changes nothing |
 
-Plugins do not use this file. See [[plugin-schema-migrations|Plugin Schema Migrations]].
+Plugins do not use this file. See [Plugin Schema Migrations](https://docs.fogproject.org/en/latest/development/plugin-schema-migrations/).

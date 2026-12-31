@@ -3,6 +3,7 @@ title: Installation
 aliases:
     - 1.5/installation/index
     - installation-home-1-5
+    - Installation (1.5)
 description: index page for installation
 context_id: installation-home
 tags:

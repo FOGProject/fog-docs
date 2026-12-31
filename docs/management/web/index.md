@@ -4,6 +4,7 @@ aliases:
     - Web Management
     - 1.5/management/web/index
     - web-management-home-1-5
+    - Web Management (1.5)
 description: index page for Web Management
 context_id: web-management-home
 tags:
@@ -32,11 +33,11 @@ Documentation related to how to use the web management ui.
 **Access & Security**
 
 - [[users|User Management]]
-- [[roles|Roles & Permissions]]
-- [[oidc|OpenID Connect Sign-in]]
-- [[local-login|The Local Login Page]]
+- [Roles & Permissions](https://docs.fogproject.org/en/latest/management/web/roles/)
+- [OpenID Connect Sign-in](https://docs.fogproject.org/en/latest/management/web/oidc/)
+- [The Local Login Page](https://docs.fogproject.org/en/latest/management/web/local-login/)
 - [[ad-integration|Active Directory Integration]]
-- [[ad-rejoin-placement|AD Rejoin and OU Placement]] — FOG 1.6.0.N and later
+- [AD Rejoin and OU Placement](https://docs.fogproject.org/en/latest/management/web/ad-rejoin-placement/) — FOG 1.6.0.N and later
 - [[ldap|LDAP Authentication]]
 - [[site-scoping|Site Scoping]]
 - [Audit Log](https://docs.fogproject.org/en/latest/management/web/audit-log/)
@@ -50,9 +51,9 @@ Documentation related to how to use the web management ui.
 - [[storage-node|Storage Node Management]]
 - [Remote FOG Servers](https://docs.fogproject.org/en/latest/management/web/remote-fog-servers/) — FOG 1.7.2 and later
 - [[snapins|Snapin Management]]
-- [[software|Software Management]] — FOG 1.6 and later
+- [Software Management](https://docs.fogproject.org/en/latest/management/web/software/) — FOG 1.6 and later
 - [[printers|Printer Management]]
-- [[bundles|Bundles]] — FOG 1.6 and later
+- [Bundles](https://docs.fogproject.org/en/latest/management/web/bundles/) — FOG 1.6 and later
 - [Quick Registration Profiles](https://docs.fogproject.org/en/latest/management/web/registration-profiles/) — FOG 1.6 and later
 - [Hardware Models](https://docs.fogproject.org/en/latest/management/web/hardware-models/) — FOG 1.8 and later
 - [WinPE Boot Media](https://docs.fogproject.org/en/latest/management/web/winpe-media/) — FOG 1.8 and later
@@ -67,11 +68,11 @@ Documentation related to how to use the web management ui.
 **System**
 
 - [[dashboard|Dashboard]]
-- [[fog-agent|The FOG Agent]] — FOG 1.6 and later
-- [[agent-self-update|Agent Self-Update]] — FOG 1.6 and later
+- [The FOG Agent](https://docs.fogproject.org/en/latest/management/web/fog-agent/) — FOG 1.6 and later
+- [Agent Self-Update](https://docs.fogproject.org/en/latest/management/web/agent-self-update/) — FOG 1.6 and later
 - [[service|Fog Service (aka Client) Management]] — Agent/Client Settings and the legacy client
 - [[config|Fog Configuration]]
-- [[network|Network]] — FOG 1.7.0 and later
-- [[certificates|The Certificates Page]] — FOG 1.6 and later
+- [Network](https://docs.fogproject.org/en/latest/management/web/network/) — FOG 1.7.0 and later
+- [The Certificates Page](https://docs.fogproject.org/en/latest/management/web/certificates/) — FOG 1.6 and later
 - [[plugins|Plugins]]
 - [[languages|Interface Languages]]

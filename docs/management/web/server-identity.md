@@ -70,7 +70,7 @@ upgrade.
   sign-in. That is why they are off.
 - Your own background picture stays. The color does nothing then, and the server
   text is a line under the host line. See
-  [[management/server/supported-customizations#iPXE boot menu background|iPXE boot menu background]].
+  [iPXE boot menu background](https://docs.fogproject.org/en/latest/management/server/supported-customizations/#ipxe-boot-menu-background).
 - A computer that starts from a storage node shows the host name and the IP
   address of that node.
 - The text line can hold only plain English letters, digits and signs. FOG leaves

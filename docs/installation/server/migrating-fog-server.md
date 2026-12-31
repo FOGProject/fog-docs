@@ -579,7 +579,7 @@ Once images, the database, and certificate trust are migrated:
 -   [[kb/reference/bringing-your-own-ca|Bringing your own CA]]
 -   [[external-ca-lets-encrypt|External CA & Let's Encrypt certificates]]
 -   [[kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key]]
--   [[secure-boot-setup-mode-enrollment|Secure Boot: Setup Mode enrollment]]
+-   [Secure Boot: Setup Mode enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-setup-mode-enrollment/)
 -   [[fog-security|FOG Security]]
 -   [[troubleshoot-ftp|Troubleshooting FTP]]
 -   [[installation/network-setup/dhcp-server-settings|DHCP Server Settings (1.5)]]

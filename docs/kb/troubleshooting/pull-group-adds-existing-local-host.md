@@ -47,4 +47,4 @@ Or update the server to the Patches channel.
 ## See also
 
 - [Remote FOG Servers](https://docs.fogproject.org/en/latest/management/web/remote-fog-servers/)
-- [[import-hidden-from-site-limited-user|Imported Host or Group Is Not Visible to a Site-Limited User]]
+- [Imported Host or Group Is Not Visible to a Site-Limited User](https://docs.fogproject.org/en/latest/kb/troubleshooting/import-hidden-from-site-limited-user/)

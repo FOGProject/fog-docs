@@ -156,15 +156,6 @@ plugins:
   - source: "@quartz-community/explorer"
     enabled: true
     options:
-      # Keep the 1.5/1.6 version trees out of the sidebar. Their pages are
-      # reached through the version chooser that sits at each forked topic's
-      # normal place in the tree, through the pinned version pills (1.6 and
-      # later; 1.5 has none)
-      # above it, and through search. Showing the trees here as well listed
-      # every forked page three times -- once as its chooser and once inside
-      # each version tree -- which is more nav, not less, and buries the topic
-      # tree the choosers exist to restore.
-      #
       # Supplying filterFn REPLACES the plugin default, so the "tags" exclusion
       # has to be repeated here or the tag tree comes back.
       #
@@ -173,13 +164,10 @@ plugins:
       filterFn: |
         (node) => {
           if (node.slugSegment === "tags") return false
-          if (node.slugSegments.length === 1) {
-            if (node.slugSegment === "1.5" || node.slugSegment === "1.6" || node.slugSegment === "1.7" || node.slugSegment === "1.8" || node.slugSegment === "1.9") return false
-          }
           return true
         }
       # Order top-level folders (installation, management, kb, development,
-      # then the 1.5/1.6 version trees); alphabetical otherwise. Also applies
+      # in that order); alphabetical otherwise. Also applies
       # an explicit per-directory order for sections where plain alphabetical
       # sort contradicts the docs' own recommended reading order or buries
       # beginner content behind advanced/legacy pages.
@@ -187,10 +175,9 @@ plugins:
       # MUST stay in sync with prev-next-nav's TOP_ORDER / EXPLICIT_ORDER
       # (quartz/local-plugins/prev-next-nav/dist/components/index.js) -- the
       # sortFn is a string inside YAML, so the two cannot share a module.
-      # See VERSIONING.md for the check that compares them.
       sortFn: |
         (a, b) => {
-          const topOrder = ["installation", "management", "kb", "development", "1.5", "1.6", "1.7", "1.8", "1.9"]
+          const topOrder = ["installation", "management", "kb", "development"]
           const rank = (n) => {
             const idx = topOrder.indexOf(n.slugSegment)
             return idx === -1 ? topOrder.length : idx

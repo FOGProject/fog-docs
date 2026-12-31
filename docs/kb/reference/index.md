@@ -4,6 +4,7 @@ aliases:
     - Reference
     - 1.5/kb/reference/index
     - reference-home-1-5
+    - Reference (1.5)
 description: index page for Reference articles
 context_id: reference-home
 tags:
@@ -21,8 +22,6 @@ Reference material i.e. information on settings files, command line options, etc
 - [[service-code-folder|Where the FOG Services Load Their Code]]
 
 **Certificates, Secure Boot & data formats**
-
-These all differ between FOG 1.5 and 1.6; each page links to both versions.
 
 - [[pki-zones|FOG PKI Infrastructure]]
 - [[netboot-transport-and-pki|Netboot Transport and PKI]]
@@ -47,10 +46,10 @@ These all differ between FOG 1.5 and 1.6; each page links to both versions.
 
 **1.6-only features**
 
-- [[group-shared-state|Group Shared State]]
+- [Group Shared State](https://docs.fogproject.org/en/latest/kb/reference/group-shared-state/)
 - [Image Transfer Between FOG Servers](https://docs.fogproject.org/en/latest/kb/reference/image-transfer-between-fog-servers/)
-- [[host-identity|Host Identity]]
-- [[fog-agent-reference|FOG Agent Reference]]
+- [Host Identity](https://docs.fogproject.org/en/latest/kb/reference/host-identity/)
+- [FOG Agent Reference](https://docs.fogproject.org/en/latest/kb/reference/fog-agent-reference/)
 - [[SFTP|SFTP]]
 
 **Building FOS components**

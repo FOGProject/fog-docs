@@ -109,6 +109,6 @@ FOS prints the same details line after a failed DHCP attempt.
 
 ## Related
 
-- [[local-esp-boot|Boot FOG from a machine's own EFI System Partition]]
+- [Boot FOG from a machine's own EFI System Partition](https://docs.fogproject.org/en/latest/kb/how-tos/local-esp-boot/)
 - [Boot FOG over IPv6](https://docs.fogproject.org/en/latest/kb/how-tos/ipv6-network-boot/)
 - [[customize-the-fos-init|Customize the FOS init]]

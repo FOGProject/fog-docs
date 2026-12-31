@@ -11,9 +11,8 @@ import { resolveRelative } from "@quartz-community/utils"
 //
 // TOP_ORDER / EXPLICIT_ORDER MUST stay in sync with the Explorer plugin's
 // sortFn in quartz.config.yaml. The sortFn is a string inside YAML, so the two
-// cannot share a module -- the duplication is structural. See VERSIONING.md
-// for the check that compares them.
-const TOP_ORDER = ["installation", "management", "kb", "development", "1.5", "1.6", "1.7", "1.8", "1.9"]
+// cannot share a module -- the duplication is structural.
+const TOP_ORDER = ["installation", "management", "kb", "development"]
 const EXPLICIT_ORDER = {
   "installation/network-setup": ["dhcp-server-settings", "proxy-dhcp", "secure-boot-netboot"],
   "installation/server": [
@@ -148,16 +147,6 @@ function flatten(node, out) {
   for (const child of children) flatten(child, out)
 }
 
-// Mirrors the Explorer's filterFn in quartz.config.yaml. The 1.5/1.6 trees are
-// not in the sidebar, so Previous/Next must not walk into them either --
-// otherwise "Next" from the last Development page steps into a tree the reader
-// cannot see in the nav. Pages inside those trees get no Previous/Next of their
-// own, which is right: they are reached deliberately from a chooser, not by
-// reading the site in order.
-const VERSION_TREES = ["1.5", "1.6", "1.7", "1.8", "1.9"]
-const inVersionTree = (slug) =>
-  VERSION_TREES.some((v) => slug === v || slug.startsWith(v + "/"))
-
 // allFiles carries Quartz's generated 404 page, which is not in the content
 // index and must never be a Previous/Next target. It only surfaced once the
 // version trees stopped being the last thing in reading order, at which point
@@ -170,8 +159,7 @@ function buildOrderedList(allFiles) {
       f.slug &&
       !f.unlisted &&
       !NOT_A_DESTINATION.has(f.slug) &&
-      !f.slug.startsWith("tags/") &&
-      !inVersionTree(f.slug),
+      !f.slug.startsWith("tags/"),
   )
   const root = new TrieNode([])
   for (const file of visible) root.insert(file.slug.split("/"), file)

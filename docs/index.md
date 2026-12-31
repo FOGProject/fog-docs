@@ -6,6 +6,8 @@ aliases:
     - home
     - Fog Docs Home Page
     - fog-1-5-differences-home
+    - FOG 1.5 Differences
+    - 1.5 Docs
 tags:
     - home
     - index

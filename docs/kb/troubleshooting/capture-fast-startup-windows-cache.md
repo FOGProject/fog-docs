@@ -103,4 +103,4 @@ Update FOS to Latest, or shut Windows down fully:
 For a BitLocker partition the message is different. See
 [[capture-refused-bitlocker-encrypting|Capture Stops at a BitLocker Partition]].
 For a WIM image, see
-[[wim-capture-hibernated|WIM Capture Finds Windows Hibernated]].
+[WIM Capture Finds Windows Hibernated](https://docs.fogproject.org/en/latest/kb/troubleshooting/wim-capture-hibernated/).

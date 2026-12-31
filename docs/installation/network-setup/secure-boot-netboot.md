@@ -270,7 +270,7 @@ Where to go for more:
 - [MOK enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/) — the route above (Route B) in
   full, plus Route A, a stock Ubuntu/Debian live USB, which is the fallback when
   `Enroll key from disk` hangs on stubborn firmware.
-- [[secure-boot-setup-mode-enrollment|Setup Mode enrollment]] — Route C, the
+- [Setup Mode enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-setup-mode-enrollment/) — Route C, the
   only route with **nobody at the console**, if your firmware can be put into
   Setup Mode. This is the one that scales.
 - [Secure Boot signing](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-signing/) — the concepts: why FOG cannot
@@ -324,6 +324,6 @@ how to verify a signature end to end — is in
 - [Proxy DHCP with dnsmasq](https://docs.fogproject.org/en/latest/installation/network-setup/proxy-dhcp/) — the complete dnsmasq configuration
 - [Secure Boot signing](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-signing/) — start here for the concepts
 - [MOK enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/) — Routes A and B, in full
-- [[secure-boot-setup-mode-enrollment|Setup Mode enrollment]] — the unattended route
+- [Setup Mode enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-setup-mode-enrollment/) — the unattended route
 - [Secure Boot technical details](https://docs.fogproject.org/en/latest/kb/reference/secure-boot-technical-details/)
 - [PKI & Secure Boot Glossary](https://docs.fogproject.org/en/latest/kb/reference/pki-glossary/)

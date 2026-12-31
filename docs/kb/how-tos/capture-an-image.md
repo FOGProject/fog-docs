@@ -54,7 +54,7 @@ have done the following:
     [[tpm-bitlocker-windows-hello|TPM, BitLocker and Windows Hello after imaging]]
 -   On FOG 1.6, install the FOG Agent instead of the FOG client. Leave
     its service running through Sysprep. See
-    [[install-fog-agent#Capturing an image with the agent installed|Capturing an image with the agent installed]]
+    [Capturing an image with the agent installed](https://docs.fogproject.org/en/latest/installation/client/install-fog-agent/#capturing-an-image-with-the-agent-installed)
 -   Sysprep the machine and shut it down. To run Sysprep from the FOG web
     UI, see [Sysprep a reference machine with a snapin pack](https://docs.fogproject.org/en/latest/kb/how-tos/sysprep-with-a-snapin-pack/).
 

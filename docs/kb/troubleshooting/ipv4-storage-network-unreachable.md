@@ -52,4 +52,4 @@ When you report this failure, include the `Network state:` section of the error 
 ## Related
 
 - [[ipv4-boot-ipv6-storage-network-unreachable|Client that booted over IPv4 cannot mount IPv6 storage — Network is unreachable]]
-- [[ipv6-storage-by-name-network-unreachable|IPv6 Client Cannot Mount Storage by Name — Network is unreachable]]
+- [IPv6 Client Cannot Mount Storage by Name — Network is unreachable](https://docs.fogproject.org/en/latest/kb/troubleshooting/ipv6-storage-by-name-network-unreachable/)

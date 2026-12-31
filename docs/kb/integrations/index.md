@@ -6,6 +6,7 @@ aliases:
     - integrations-home-1-6
     - 1.5/kb/integrations/index
     - integrations-home-1-5
+    - Integrations (1.5)
 description: index page for Integrations
 context_id: integrations-home
 tags:
@@ -18,7 +19,7 @@ tags:
 This sections contains articles related to known integrations with fog, especially with the API.
 
 - [[kb/integrations/api|The REST API]]: start here
-- [[kb/integrations/api-v1|API Version 1]]
+- [API Version 1](https://docs.fogproject.org/en/latest/kb/integrations/api-v1/)
 - [API Version 2](https://docs.fogproject.org/en/latest/kb/integrations/api-v2/): FOG 1.9 (Beta) and later
 - [Move from API Version 1 to Version 2](https://docs.fogproject.org/en/latest/kb/integrations/api-v1-to-v2/)
 - [API Versioning](https://docs.fogproject.org/en/latest/kb/integrations/api-versioning/)
@@ -27,5 +28,5 @@ This sections contains articles related to known integrations with fog, especial
 - [[kb/integrations/api-expansion-and-pagination|API Pagination, Expansion & Plugin Items]]
 - [Webhooks](https://docs.fogproject.org/en/latest/kb/integrations/webhooks/)
 - [Prometheus Metrics](https://docs.fogproject.org/en/latest/kb/integrations/prometheus-metrics/)
-- [[kb/integrations/api-openapi-reference|API Documentation Page & OpenAPI Spec]]
+- [API Documentation Page & OpenAPI Spec](https://docs.fogproject.org/en/latest/kb/integrations/api-openapi-reference/)
 - [[external-ca-lets-encrypt|External CA & Let's Encrypt Certificates]]
