@@ -297,6 +297,23 @@ Before you begin:
 You need FOS `20261231-144138` or newer. See also
 [[task-does-not-start-mac|The Task Does Not Start]].
 
+#### A start from a USB stick
+
+A computer that starts FOS from a USB stick does not use the boot menu. From FOG
+`dev-branch` of 1 January 2027 with a FOS release from the same date or later, the
+same rules apply there in the modes `enforce` and `register`. FOS sends the hardware
+values when it asks for its key and its settings:
+
+- The hardware names a host, and the computer has a MAC address of that host: it
+  gets the settings and the task of that host.
+- The computer is not the owner of the adapter, and FOG does not know it: FOS stops
+  and shows the reason. The disk is not changed. Register the computer from the
+  network boot menu first.
+- FOG knows the computer only by a MAC address that it does not have now: FOS stops.
+  Start it from the network, or connect the adapter of that host.
+
+In the modes `off` and `log`, the MAC address decides, as before.
+
 #### A repaired computer is not registered
 
 A new mainboard brings a new UUID. When the computer has no usable serial number
