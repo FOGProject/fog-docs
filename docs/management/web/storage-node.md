@@ -1371,8 +1371,8 @@ A storage group can have only one enabled master node.
 
 | Where | What happens |
 |---|---|
-| The page of a storage node | When you turn on **Storage Node Master** and save, the old master node becomes a normal node. |
-| The page of the storage group | When you choose another master node, the old one becomes a normal node. |
+| The page of a storage node | When you turn on **Storage Node Master** and save, the old master node becomes a normal node. The page names it. A save that changes only other fields does not change the master. |
+| The page of the storage group | When you choose another master node, the old one becomes a normal node. A disabled node is refused: enable it first. |
 | Moving nodes into a group | The moved nodes arrive as normal nodes when the group already has a node, or when you move two or more nodes together. The page names each one that was a master node. Only one node that moves alone into an empty group stays a master node. (Before FOG 1.9: when the group already has a master node.) |
 | The API | A request that makes a second enabled master node is refused with 409 `request.conflict`. It names the other node, if you may see it. Clear the master flag of that node first, then send the request again. |
 | An import | The row that makes a second master node is refused with the same message. The other rows are imported. |

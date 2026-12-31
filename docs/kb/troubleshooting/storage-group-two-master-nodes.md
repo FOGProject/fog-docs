@@ -108,10 +108,11 @@ master nodes. It is the same for images, snapins and sync items.
 >that it does not have can be deleted on the other nodes. Back up a copy first if
 >you are not sure.
 
->[!warning] Update makes a node the only master
->If you click **Update** on the **General** tab of a node while **Storage Node
->Master** is on, that node becomes the only master node of its group. Do not do
->this on the node with the older files.
+>[!warning] A FOG server updated before 1 January 2027 can choose the master silently
+>There, a click on **Update** on the **General** tab of one master node makes it the
+>only master node of its group, also when you change another field. Do not do this
+>on the node with the older files. Later versions change the master only when you
+>choose it, and the page names the node that is no longer a master node.
 
 The next check of the master node that you keep records the files of each new
 capture. To start the check at once, open the image and click **Verify Image**.

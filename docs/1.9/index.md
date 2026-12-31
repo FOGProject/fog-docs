@@ -499,6 +499,12 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   not check a new capture, so **Require Verified** refuses its deploy. The page of
   the storage group shows a warning. See
   [[kb/troubleshooting/storage-group-two-master-nodes|how to keep the right one]].
+- A save on the page of a storage node changes the master of its group only when
+  that save makes the node an enabled master node. The page then names the old one.
+  Before, a save of any field on one of two master nodes made it the only master,
+  with no message. A node that is not enabled does not take the master flag from
+  another node. It does when you enable it on its page. You cannot choose a
+  disabled node as the master of a storage group: enable it first.
 - A hook in `src/Hooks` or an event in `src/Events` of FOG with
   `$active = true` now runs. Before, FOG skipped it with no message. The examples
   that come with FOG stay off. A normal update replaces the web folder, so a file
