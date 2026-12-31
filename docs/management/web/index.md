@@ -4,6 +4,7 @@ aliases:
     - Web Management
     - 1.6/management/web/index
     - web-management-home-1-6
+    - Web Management (1.6)
 description: index page for Web Management
 context_id: web-management-home
 tags:

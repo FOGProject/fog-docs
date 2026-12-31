@@ -35,6 +35,7 @@ const makeRepo = (opts = {}) => {
     hidden = ["1.6", "1.7"],
     versionTrees = ["1.6", "1.7"],
     listed = ["1.6", "1.7"],
+    sections = ["1.6", "1.7"],
     link = "[[management/web/plugins|Plugins]]",
   } = opts
 
@@ -48,6 +49,7 @@ const makeRepo = (opts = {}) => {
     "quartz/quartz.config.yaml",
     [
       "plugins:",
+      `          sections: ${JSON.stringify(sections)}`,
       "  - source: explorer",
       "    options:",
       "      filterFn: |",
@@ -112,6 +114,24 @@ test("fails when the sidebar shows a release folder", () => {
   const { code, out } = run(root)
   assert.equal(code, 1)
   assert.match(out, /the sidebar shows docs\/1\.7\//)
+  cleanup(root)
+})
+
+test("fails when the pill or the order does not list a release", () => {
+  const root = makeRepo({ sections: ["1.6"], topOrder: TOP_ORDER.slice(0, -1) })
+  const { code, out } = run(root)
+  assert.equal(code, 1)
+  assert.match(out, /pill does not list "1\.7"/)
+  assert.match(out, /topOrder does not list "1\.7"/)
+  cleanup(root)
+})
+
+test("fails when a page loses its old 1.6 alias", () => {
+  const root = makeRepo()
+  write(root, "scripts/moved-1.6.json", '["1.6/management/web/plugins"]')
+  assert.match(run(root).out, /no page has the alias 1\.6\/management\/web\/plugins/)
+  write(root, "docs/management/web/plugins.md", "---\ntitle: P\naliases:\n    - 1.6/management/web/plugins\n---\n")
+  assert.equal(run(root).code, 0)
   cleanup(root)
 })
 

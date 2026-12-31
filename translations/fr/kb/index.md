@@ -3,6 +3,7 @@ title: Base de connaissances
 aliases:
     - 1.6/kb/index
     - kb-home-1-6
+    - Knowledge Base (1.6)
 description: page d'index de la base de connaissances
 context_id: kb-home
 tags:

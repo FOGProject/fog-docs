@@ -4,6 +4,7 @@ aliases:
     - FOS (Fog Operating System) Management
     - 1.6/management/fos/index
     - fos-home-1-6
+    - FOS (1.6)
 description: index page for FOS (Fog Operating System) Management
 context_id: fos-home
 tags:

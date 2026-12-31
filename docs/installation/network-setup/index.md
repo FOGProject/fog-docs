@@ -4,6 +4,7 @@ aliases:
     - Network Setup
     - 1.6/installation/network-setup/index
     - network-setup-home-1-6
+    - Network Setup (1.6)
 description: index page for installation\network-setup
 context_id: network-setup-home
 tags:

@@ -4,6 +4,7 @@ aliases:
     - Reference
     - 1.6/kb/reference/index
     - reference-home-1-6
+    - Reference (1.6)
 description: index page for Reference articles
 context_id: reference-home
 tags:

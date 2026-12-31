@@ -53,32 +53,12 @@
       "sourceHash": "2ab51a2efed9e3cdb0c7b1747a727578c4e05368013cf81c04a44a927fb7779f",
       "translatedAt": "2026-08-15T18:06:32.588Z"
     },
-    "installation/network-setup/dhcp-server-settings.md": {
-      "sourceHash": "c91390815d8c513d603fcfa32b6e2723468c524ba44a34222a2a549d562920e6",
-      "translatedAt": "2026-08-15T18:06:32.589Z"
-    },
     "installation/network-setup/index.md": {
       "sourceHash": "2c674ad250fa1fd4fdc8f3a33e8be407b1dfdd9319603d3a5854cf7e640dcebe",
       "translatedAt": "2026-08-15T18:06:32.589Z"
     },
-    "installation/network-setup/proxy-dhcp.md": {
-      "sourceHash": "5ac8d68ccc1039f1bb6ca79daedf1068f68bd480ccc53b5670475517facd8bf9",
-      "translatedAt": "2026-08-15T18:06:32.589Z"
-    },
-    "installation/server/command-line-options.md": {
-      "sourceHash": "82a47faa3fef6a868463f35d3fa54ff7ba97d4ba7710651231a16533b87530de",
-      "translatedAt": "2026-08-15T18:06:32.589Z"
-    },
     "installation/server/index.md": {
       "sourceHash": "0fa451a34480401b51ef692130d4e9c54145ed351204332b7f953ce427580fdf",
-      "translatedAt": "2026-08-15T18:06:32.589Z"
-    },
-    "installation/server/install-fog-server.md": {
-      "sourceHash": "11f4d0c29690c601a3e19ff994fc56e914ea41a802e6345c312c3bd5d7e9f639",
-      "translatedAt": "2026-08-15T18:06:32.589Z"
-    },
-    "installation/server/migrating-fog-server.md": {
-      "sourceHash": "7d8a8f10af86d75d40162d10886cdfddaf659ca5b59e4deb313959325208af85",
       "translatedAt": "2026-08-15T18:06:32.589Z"
     },
     "installation/server/requirements.md": {
@@ -161,10 +141,6 @@
       "sourceHash": "0b7b4e064bd7c7dbd74b4a7de8f8c5532ccd3b2209c16ba9996adf76d81314e5",
       "translatedAt": "2026-08-15T18:06:32.590Z"
     },
-    "kb/how-tos/secure-boot-mok-enrollment.md": {
-      "sourceHash": "6538047b6e808cbcbb99c9839a7d041ce7cc7597199b642dcdc1dd156c091a70",
-      "translatedAt": "2026-08-15T18:06:32.590Z"
-    },
     "kb/how-tos/secure-boot-setup-mode-enrollment.md": {
       "sourceHash": "5d42c4648c59d61d393ee6b24134e908a0ec39ca7bfe83a1e297b349fd6f8917",
       "translatedAt": "2026-08-15T18:06:32.590Z"
@@ -205,10 +181,6 @@
       "sourceHash": "41d1d649250fd3574c2db250ad261fc586f645f27055a4664b1c72e5c073b781",
       "translatedAt": "2026-08-15T18:06:32.591Z"
     },
-    "kb/reference/csv_import_export.md": {
-      "sourceHash": "980a6c159e90f7ce60e00138e04b3c31758c8f6d020d0cb8be195a411c7bc108",
-      "translatedAt": "2026-08-15T18:06:32.591Z"
-    },
     "kb/reference/fog-client-installation-options.md": {
       "sourceHash": "f8a7dbdb6e8fc325c3dda92d63aea3f1067b95ad02dcfecb6818bd660872a5a1",
       "translatedAt": "2026-08-15T18:06:32.591Z"
@@ -241,14 +213,6 @@
       "sourceHash": "b673bb7b73cb81c3ed366ff08e0ed19df5624d755a64ef94f95638dc153ef9bb",
       "translatedAt": "2026-08-15T18:06:32.591Z"
     },
-    "kb/reference/pki-glossary.md": {
-      "sourceHash": "dba49a9fb208be2d2dac66192e5923b8b9b70b9edf83cc1ea3134c0b5f4d318f",
-      "translatedAt": "2026-08-15T18:06:32.591Z"
-    },
-    "kb/reference/pki-zones.md": {
-      "sourceHash": "343d4d84e40b4687ba9b67fe103016d4134dcaede19e2a3108677eaa9215beaf",
-      "translatedAt": "2026-08-15T18:06:32.591Z"
-    },
     "kb/reference/sector-size-imaging.md": {
       "sourceHash": "df165c11a9ca11be84e5dcf4dd12fc20aaed5ede8edae4514540ffc0dcf471d2",
       "translatedAt": "2026-08-15T18:06:32.591Z"
@@ -263,10 +227,6 @@
     },
     "kb/reference/vi.md": {
       "sourceHash": "c3bb1bc7881bbae4b25e244ed3d788792e0ed97d089dd41f9b7be1468ad66c8d",
-      "translatedAt": "2026-08-15T18:06:32.592Z"
-    },
-    "kb/troubleshooting/database-schema-update.md": {
-      "sourceHash": "d82fe63e9c5e4b9d030266b7511abac11b8d8c3d723fb7c5afc5d2cc31d2f4a1",
       "translatedAt": "2026-08-15T18:06:32.592Z"
     },
     "kb/troubleshooting/index.md": {
@@ -293,10 +253,6 @@
       "sourceHash": "9296d9de7a3b85a9a62c1eb570f5a5021ff894bba9d325414d33850c451ba57e",
       "translatedAt": "2026-08-15T18:06:32.592Z"
     },
-    "management/fos/using-fog-boot-menu.md": {
-      "sourceHash": "11ecab55ec06a9ddde1998d72f3294ec6acd0d420e057a4a8aa11de3675e19e0",
-      "translatedAt": "2026-08-15T18:06:32.592Z"
-    },
     "management/index.md": {
       "sourceHash": "b6c7c105785c36d7cd23792d8fde58c29812c1eb45f568de47558b84fc45ae90",
       "translatedAt": "2026-08-15T18:06:32.592Z"
@@ -305,56 +261,20 @@
       "sourceHash": "8284259db455ac56bcd52ed8e2ce51e439261b952c8ebe29e8f23b3a0124f4db",
       "translatedAt": "2026-08-15T18:06:32.592Z"
     },
-    "management/server/install-fogsettings.md": {
-      "sourceHash": "90c69ab237a2d4beb2686b4fed3b7f38ce8e9a98f2312d175b01b7685230b05b",
-      "translatedAt": "2026-08-15T18:06:32.592Z"
-    },
     "management/web/ad-integration.md": {
       "sourceHash": "bbccca81795d9ff7967b9043657ec589e9a3f8b980c6948d725d8c09e7f8d203",
-      "translatedAt": "2026-08-15T18:06:32.592Z"
-    },
-    "management/web/config.md": {
-      "sourceHash": "c69e1662c06c158c121838542a037c32e70dd119bae8a31d0c32809aab9c9f26",
       "translatedAt": "2026-08-15T18:06:32.592Z"
     },
     "management/web/dashboard.md": {
       "sourceHash": "bf3f899e44dc37eefdf88aad11b9b3ff10e51b5c9550d0f894e2d250159ceb2c",
       "translatedAt": "2026-08-15T18:06:32.592Z"
     },
-    "management/web/groups.md": {
-      "sourceHash": "56740d9a40da7e76451befbc06534fbf9eb900b9818669a0c1fca02b1dcc8aba",
-      "translatedAt": "2026-08-15T18:06:32.592Z"
-    },
-    "management/web/hosts.md": {
-      "sourceHash": "ab97c93967512b6aac6191c550bbaa52a5b61be357070f4e56d46e2c654bbdbb",
-      "translatedAt": "2026-08-15T18:06:32.592Z"
-    },
-    "management/web/images.md": {
-      "sourceHash": "333f274813617fcdb4573399da4f4691b5b7dcf159418e731fd87ef0e2d2f933",
-      "translatedAt": "2026-08-15T18:06:32.592Z"
-    },
     "management/web/index.md": {
       "sourceHash": "ac994872a4ff4d2e988bbd46b0f762b0dd0ca79e945801ed181243e15daa1d9c",
       "translatedAt": "2026-08-15T18:06:32.592Z"
     },
-    "management/web/ldap.md": {
-      "sourceHash": "064ecc3b2909e372c8fcace7bb7450ca0d4ddfbff11b7c2acb6087bc32368679",
-      "translatedAt": "2026-08-15T18:06:32.592Z"
-    },
-    "management/web/multicast.md": {
-      "sourceHash": "3d8d247d9346c6b76f3a2537c83f7169d0ff42634fa6c41eb1866c59ed33624a",
-      "translatedAt": "2026-08-15T18:06:32.592Z"
-    },
-    "management/web/plugins.md": {
-      "sourceHash": "ebdfd6b2175adcdd71622c1ffd083041a95c8bc7fc4b5173d8cfe4d722abc6a5",
-      "translatedAt": "2026-08-15T18:06:32.593Z"
-    },
     "management/web/printers.md": {
       "sourceHash": "9d48c6144e5eb25c477ad3d1c64de0ae4b07a18e3b9d2eb053980a4d09ee20f3",
-      "translatedAt": "2026-08-15T18:06:32.593Z"
-    },
-    "management/web/reports.md": {
-      "sourceHash": "37a5000eeea14537cf538d0a784fda0d86e6600a66d8cdc90d4be631c564d2b3",
       "translatedAt": "2026-08-15T18:06:32.593Z"
     },
     "management/web/roles.md": {
@@ -365,16 +285,8 @@
       "sourceHash": "527da615e88326b38e6ad1bd9862e95ed6ccbdab301e7dd094e44499d82bbd74",
       "translatedAt": "2026-08-15T18:06:32.593Z"
     },
-    "management/web/site-scoping.md": {
-      "sourceHash": "dac283107df85d2a010a50f95c2f08228b311d4a6e5d6c8668c14471757b1bdc",
-      "translatedAt": "2026-08-15T18:06:32.593Z"
-    },
     "management/web/snapins.md": {
       "sourceHash": "387b882c587e3a7f3739d596fc9dbcdf7b01919ce13bb855f2642a9f998ef981",
-      "translatedAt": "2026-08-15T18:06:32.593Z"
-    },
-    "management/web/storage-node.md": {
-      "sourceHash": "75a0290ee760db2c194a14cf7785bf8161beda8370a47becfa985dd968f052d3",
       "translatedAt": "2026-08-15T18:06:32.593Z"
     },
     "management/web/tasks.md": {

@@ -4,6 +4,7 @@ aliases:
     - Troubleshooting
     - 1.6/kb/troubleshooting/index
     - troubleshooting-home-1-6
+    - Troubleshooting (1.6)
 description: page d'index des articles de dépannage
 context_id: troubleshooting-home
 tags:

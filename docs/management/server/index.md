@@ -4,6 +4,7 @@ aliases:
     - FOG Linux Server Management
     - 1.6/management/server/index
     - server-management-home-1-6
+    - Server Management (1.6)
 description: index page for FOG Linux Server Management
 context_id: server-management-home
 tags:

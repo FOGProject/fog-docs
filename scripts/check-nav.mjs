@@ -12,6 +12,8 @@
 //   3. A page inside a release folder. docs/1.9/ holds only its index.md. A
 //      page there is not in the sidebar, so a reader never finds it.
 //   4. A link to a page in the old docs/1.5/ or docs/1.6/ trees.
+//   5. A page that lost its old "1.6/..." alias. Released FOG servers link to
+//      those addresses. moved-1.6.json lists them.
 //
 // Usage:
 //   node scripts/check-nav.mjs           # report, exit 1 on any failure
@@ -126,6 +128,13 @@ if (!existsSync(cfgPath) || !existsSync(pnnPath)) {
       return null
     }
   }
+  const pill = cfg.match(/^ *sections: (\[.*\])$/m)
+  const sections = pill ? JSON.parse(pill[1]) : []
+  for (const v of RELEASES) {
+    if (!sections.includes(v)) note("release-pages", `the What's new pill does not list "${v}" (sections)`)
+    if (cfgTop && !cfgTop.includes(v)) note("release-pages", `topOrder does not list "${v}"`)
+  }
+
   const explorerFilter = blockScalar("filterFn")
   const pnnTrees = literalAfter(pnn, "const VERSION_TREES = ")
 
@@ -208,11 +217,26 @@ for (const file of walk(DOCS)) {
   }
 }
 
+// ---- 5. the old 1.6 addresses --------------------------------------------
+
+const movedPath = "scripts/moved-1.6.json"
+if (existsSync(movedPath)) {
+  const aliases = new Set()
+  for (const file of walk(DOCS)) {
+    const front = read(file).match(/^---\r?\n([\s\S]*?)\r?\n---/)
+    for (const m of (front ? front[1] : "").matchAll(/^\s+- (.+)$/gm)) aliases.add(m[1].trim())
+  }
+  for (const old of JSON.parse(read(movedPath))) {
+    if (!aliases.has(old)) note("old-addresses", `no page has the alias ${old}`)
+  }
+}
+
 // ---- report --------------------------------------------------------------
 
 const LABEL = {
   "nav-tables": "Nav-order tables disagree (Explorer sortFn vs prev-next-nav)",
   "release-pages": "Release page problems",
+  "old-addresses": "Old addresses that no longer resolve",
   "old-links": "Links into the old 1.5 and 1.6 trees",
 }
 
