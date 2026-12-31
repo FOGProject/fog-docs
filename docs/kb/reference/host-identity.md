@@ -322,6 +322,28 @@ To solve it:
 4. Start the computer again. The FOG Agent asks again by itself. An
    administrator then approves its request on the **Hosts** page.
 
+**Select the host for an agent.** From FOG 1.9, an administrator can also approve
+the request of the FOG Agent without a change to the MAC addresses:
+
+1. Open **Hosts**, then **Pending Agents**. The row says "No host is chosen yet".
+2. Select the row, and click **Select host**.
+3. Compare the values. The dialog shows for each host which MAC addresses and
+   hardware values match, and which ones differ. A value that only one side has
+   shows as "Not known".
+4. Select the host, and click **Approve for this host**.
+
+FOG works out the hosts when the dialog opens, and again when you approve. If they
+changed in between, open **Select host** again. The audit log records who selected
+the host, and which hosts fitted.
+
+An administrator of some sites sees a request only when all the hosts that fit are in
+these sites. For the other requests, ask an administrator who can see all sites.
+
+A Windows agent that can join computers to a directory cannot be approved this way
+while the tie lasts. Correct the MAC addresses. The agent then asks again.
+
+The boot menu and the registration still need the correct MAC addresses.
+
 **A new computer on shared adapters.** A computer can be new and use two adapters
 that FOG knows as additional MACs of two hosts. The firmware then names no host.
 
