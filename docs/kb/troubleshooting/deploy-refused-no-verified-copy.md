@@ -4,7 +4,7 @@ aliases:
     - no verified copy on any node
     - policy Require Verified
     - Deploy Refused No Verified Copy
-description: Why FOG refuses a deploy with "has no verified copy" or "is not verified" when the deploy policy is Require Verified
+description: Why FOG refuses a deploy or a multicast session with "has no verified copy" or "is not verified" when the deploy policy is Require Verified
 context_id: deploy-refused-no-verified-copy
 tags:
     - troubleshooting
@@ -17,17 +17,22 @@ tags:
 
 ## Symptom
 
-FOG refuses a deploy. The message is one of these:
+FOG refuses a deploy or a multicast session. The message is one of these:
 
 ```
 Image <image> has no verified copy on any node in storage group <group> (policy Require Verified)
 Image <image> has no verified copy on any storage node (policy Require Verified)
 Image <image> on node <node> is not verified (<state>); the deploy is refused (policy Require Verified)
 Image <image> on master node <node> is not verified (<state>); the multicast session is refused (policy Require Verified)
+The image is not verified on the master node of the storage group; the multicast session is refused (policy Require Verified)
 ```
 
 The message shows when you create the task, on the client's screen at boot,
-or in the multicast log.
+or in the multicast log. The two multicast session messages also show on the
+**Multicast Image** page when you create a named session, and in the API when
+you create or edit one. There, a user who may not see the image or the node
+gets the second one, which has no names. See
+[[management/web/multicast#Creating a session|Creating a session]].
 
 ## Cause
 
@@ -55,6 +60,7 @@ The usual reasons:
 - The storage group has more than one master node, so FOG does not check a new
   capture. The message then also says
   `FOG does not check this image, because the storage group has more than one master node. Keep only one master node.`
+  The multicast session message without names does not add this text.
   See [[storage-group-two-master-nodes|A Storage Group Has More Than One Master Node]].
 - A node's copy is **Failed** or **Unavailable**.
 - The FOGImageVerify service does not run on the node.
