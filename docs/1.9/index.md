@@ -498,6 +498,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[management/web/hardware-models#Use the network driver of iPXE|Use the network driver of iPXE]]:
   a hardware model can load `ipxe.efi` from the boot menu, for computers that
   stop after `init.xz`. No DHCP change
+- [[management/web/registration-profiles#Shut down after the deployment|Shutdown after deployment]]:
+  a registration profile can power off the computer when its deployment is
+  complete
 - Each block of commands or example text on a page has a **Copy** button
 - Group any sortable list by one of its columns; FOG remembers it for you. See
   [[management/web/list-layout#Group a list by a column|Group a list by a column]].
