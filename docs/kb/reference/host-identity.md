@@ -345,6 +345,23 @@ the firmware names.
 **A new network card.** In the modes `enforce` and `register`, a registration
 also adds a new, free MAC to the host that the firmware names.
 
+### Which host gets the inventory
+
+From FOG 1.9, the inventory goes to the host that the registration and the boot
+menu name:
+
+- One host has the MAC: that host gets the inventory. In `register` mode, the
+  serial can show that the MAC is on a shared adapter. Then the host that the
+  firmware names gets it.
+- The MACs fit two hosts equally: see
+  [[#When the MACs fit two hosts equally]].
+- No host has the MAC: in the modes `enforce` and `register`, the host that the
+  firmware names gets it.
+
+FOG accepts an inventory for a host that was just registered or replaced, or with
+the token of a task of that same host. FOG refuses any other one, and FOS shows the
+reason.
+
 ## Reading the log
 
 Every line is written with PHP's `error_log()` and is prefixed
