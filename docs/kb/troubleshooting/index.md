@@ -85,6 +85,7 @@ or github issues to report the problem and get help.
 - [[log-viewer-no-fog-errors|Log Viewer Lists No Database Errors of FOG]] — fixed on dev-branch
 - [[image-size-wrong-folder|Image Size on Server Is 0 or Belongs to Another Image]] — fixed on dev-branch
 - [[storage-group-wrong-master-node|API Lists the Wrong Master Node of a Storage Group]] — fixed on dev-branch
+- [[storage-group-two-master-nodes|A Storage Group Has More Than One Master Node]] — fixed on dev-branch
 - [[log-viewer-other-node-unauthorized|Log Viewer Shows No Log of Another Storage Node]] — fixed in FOG 1.8.1.1299
 - [[log-viewer-servicemaster-wrong-time|Log Viewer Shows the Wrong Time for servicemaster.log]] — fixed on dev-branch
 - [[no-disk-intel-raid-mode|FOS Finds No Disk on an Intel Machine in RAID Mode]] — fixed in FOS kernels built after 2026-12-01

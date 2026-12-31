@@ -1365,6 +1365,25 @@ more CPU time. In the lab, capture did not take longer on 12 CPUs.
 >[!note]
 >Master node status also decides which node transmits a multicast session, so a site whose node is not a master cannot serve multicast locally even with the image replicated to it. If you multicast to more than one site, see [[management/web/multicast#Multicast across multiple sites|Multicast across multiple sites]].
 
+### One master node for each storage group
+
+A storage group can have only one enabled master node.
+
+| Where | What happens |
+|---|---|
+| The page of a storage node | When you turn on **Storage Node Master** and save, the old master node becomes a normal node. |
+| The page of the storage group | When you choose another master node, the old one becomes a normal node. |
+| Moving nodes into a group that has a master node | The moved nodes arrive as normal nodes. The page names each one that was a master node. |
+| The API | A request that makes a second enabled master node is refused with 409 `request.conflict`. It names the other node, if you may see it. Clear the master flag of that node first, then send the request again. |
+| An import | The row that makes a second master node is refused with the same message. The other rows are imported. |
+
+A master node that is not enabled does not count.
+
+A server that already has two master nodes in a group keeps them. The page of the
+storage group then shows a warning. FOG copies an image or a snapin only to a node
+that has none, and replaces nothing, until you keep one master node. See
+[[kb/troubleshooting/storage-group-two-master-nodes|A Storage Group Has More Than One Master Node]].
+
 ### Change the master of a storage group
 
 >[!info] Applies to FOG 1.9 and later
