@@ -1467,6 +1467,10 @@ Under **Require Verified**:
 - A refused client keeps its place as queued and retries. It starts when a
   verified copy is in place. It does not hold a place in the node's queue
   while it waits.
+- While a storage group has more than one master node, FOG does not check a new
+  capture. A deploy of that image is refused. Keep one master node and wait for
+  the next check, or click **Verify Image**. See
+  [[kb/troubleshooting/storage-group-two-master-nodes|A Storage Group Has More Than One Master Node]].
 - A capture is never checked.
 - An archived multicast is not checked against the current copy (FOG 1.9 and
   later). FOG checks each rebuilt file against the capture manifest of the

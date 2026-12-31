@@ -1,0 +1,154 @@
+---
+title: A Storage Group Has More Than One Master Node
+aliases:
+    - This storage group has more than one master node
+    - FOG does not know which copy is current
+description: Why FOG warns about two master nodes in one storage group, what it stops copying, and how to keep the right one
+context_id: storage-group-two-master-nodes
+tags:
+    - troubleshooting
+    - storage
+    - replication
+    - images
+    - snapins
+---
+
+# A Storage Group Has More Than One Master Node
+
+## Symptom
+
+You see one or more of these messages. Before the fix, there is no message: the
+two master nodes replace each other's images and snapins.
+
+The page of the storage group shows this warning. It names only the nodes that
+you may see:
+
+```
+Master nodes: <node>, <node>. This storage group has more than one master node. FOG does not know which one has the newest files. So it copies an image or a snapin only to a node that has none, and replaces nothing. Keep only one master node. First make sure that it has the newest copy of each image and snapin, because the other nodes get their files from it. The replication log names the items that differ.
+```
+
+The replication log (`fogsyncreplicator.log`) has these lines:
+
+```
+<item>: not copied to <nodes>. A storage group has more than one master node (<nodes>), and FOG does not know which copy is current. Nothing is replaced. Keep only the master node that has the current copy.
+<image>: a storage group has more than one master node, so the primary group does not become the source again
+```
+
+On the **Overview** of [[management/web/storage-sync|Storage Sync]], a snapin or
+a sync item is **Refused** on a node, with this message:
+
+```
+A storage group has more than one master node, and FOG does not know which copy is current. Nothing is replaced. Keep only the master node that has the current copy.
+```
+
+The **Integrity** tab of an image shows this message:
+
+```
+Not checked: the storage group has more than one master node. Keep only the one that has the newest copy.
+```
+
+Under the deploy policy **Require Verified**, the refusal of a deploy or a
+multicast session ends with this text:
+
+```
+FOG does not check this image, because the storage group has more than one master node. Keep only one master node.
+```
+
+An API request or an import that makes a second master node is refused with one
+of these messages. The second one is for a user who may not see the other node:
+
+```
+Storage node <node> is the master node of this storage group, and a storage group can have only one. Turn off "Storage Node Master" for that node first.
+Another storage node is the master node of this storage group, and a storage group can have only one.
+```
+
+## Cause
+
+The master node sends its images and snapins to the other nodes of the group. So
+a storage group can have only one enabled master node. Before the fix, an API
+request, an import, or a move of a node into the group could make a second one.
+
+The fix refuses a new second master node. It does not choose between two master
+nodes that you already have, because it cannot know which one has the newest
+files.
+
+## What FOG does while there are two
+
+This applies when the group that sends or the group that receives has two enabled
+master nodes. It is the same for images, snapins and sync items.
+
+- A node that does not have an item gets it. All master nodes that have the item
+  must hold the same copy, and each master node must answer.
+- FOG does not replace a copy that differs, and it deletes nothing.
+- A new capture, or a new file of a snapin, does not replace older copies.
+- A copy that stops in the middle stays incomplete until you keep one master node.
+  A restart of the replicator service stops a copy too. The log names the node.
+- FOG does not check a new capture of an image. An earlier check record stays in
+  use.
+- While `IMAGEVERIFYREPAIR` is on, FOG sends an image only from a verified copy.
+  Then a new capture also does not go to a node that has no copy.
+
+## Fix
+
+1. Open the storage group and read the names in the warning.
+2. Read the lines `not copied to` in the replication log. They name the items
+   that differ.
+3. Find the master node that has the newest images and snapins. Compare the dates
+   and sizes of the files of each item in the log on both nodes. This node is the
+   one to keep.
+4. If the other master node has the newest copy of an item, copy the files of that
+   item to the node that you keep.
+5. Open the **other** master node under **Storage Nodes**. Clear **Storage Node
+   Master** and click **Update**. It becomes a normal node.
+6. Open the storage group again. The warning is gone.
+
+>[!warning] The master node that you keep replaces the other copies
+>After step 5, its images and snapins replace each copy that differs, in its own
+>group and in the other groups of the item. This includes incomplete copies. Files
+>that it does not have can be deleted on the other nodes. Back up a copy first if
+>you are not sure.
+
+>[!warning] Update makes a node the only master
+>If you click **Update** on the **General** tab of a node while **Storage Node
+>Master** is on, that node becomes the only master node of its group. Do not do
+>this on the node with the older files.
+
+The next check of the master node that you keep records the files of each new
+capture. To start the check at once, open the image and click **Verify Image**.
+Copies that differ become **Failed**, and replication replaces them.
+
+### The kept master node shows Failed
+
+The check record can come from the older copy, if FOG made it before the update.
+Then the node with the right files shows **Failed**. The replication log can have
+this line:
+
+```
+<image>: the copy on <node> is verified and the copy on <node> is not; nothing is sent to <node> until Image Verify has checked the copy on <node>
+```
+
+**Verify Image** does not change the recorded files. If you know that the node has
+the right files, deploy the image to a computer and capture it again. Do this
+after you leave one master node. Until then, FOG does not replace the copies that
+show **Verified**, and no file is lost.
+
+## Limits
+
+- A master node that is not enabled does not count. FOG refuses an API request
+  that enables it while the group has another master node.
+- Two requests at the same moment can still make two master nodes. The warning
+  then shows on the page of the storage group.
+
+## Workaround for older versions
+
+Keep one master node in each storage group. Do steps 3 to 5 before the next
+replication, because the two master nodes replace each other's files. If you need
+time to compare, turn off replication of the item first.
+
+## Fixed in
+
+`dev-branch`, and the next stable release
+([#4582](https://github.com/FOGProject/fogproject/issues/4582)).
+
+See also
+[[1.6/management/web/storage-node#One master node for each storage group|One master node for each storage group]].

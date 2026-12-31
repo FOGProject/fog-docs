@@ -470,6 +470,17 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   these. The number on the Dashboard leaves them out too.
 - When an approval or a refusal of a pending agent cannot be stored, FOG now
   says so and the agent stays in the list. Before, the page could report success.
+- A storage group can have only one enabled master node. An API request or an
+  import that makes a second one is refused. The API answers 409
+  `request.conflict`. Clear the master flag of the old master node first. The web
+  pages still change the master in one step. See
+  [[1.6/management/web/storage-node#One master node for each storage group|One master node for each storage group]].
+- If a storage group already has two master nodes, FOG no longer lets them replace
+  each other's files. Until you keep one, a node that has no copy still gets one,
+  but a new capture or a new snapin file does not replace older copies. FOG does
+  not check a new capture, so **Require Verified** refuses its deploy. The page of
+  the storage group shows a warning. See
+  [[kb/troubleshooting/storage-group-two-master-nodes|how to keep the right one]].
 
 ## Management
 

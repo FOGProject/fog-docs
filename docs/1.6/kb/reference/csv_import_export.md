@@ -496,6 +496,8 @@ Associations: `groups`, `snapins`, `printers`, `modules`, `location`¹, `site`²
 
 An export leaves `pass` and `key` empty. From FOG 1.8, the import refuses a row
 with no `pass`: every imported node is new, and a new node needs its password.
+It also refuses a row that gives a storage group a second enabled master node. See
+[[1.6/management/web/storage-node#One master node for each storage group|One master node for each storage group]].
 See *[A note on sensitive / special fields](#a-note-on-sensitive--special-fields)*.
 
 ---
