@@ -21,7 +21,7 @@ tags:
 
 ## Symptom
 
-You see one of two things.
+You see one of three things.
 
 On a FOS that you boot from USB, FOS prints this message. After it, the task settings are missing:
 
@@ -32,6 +32,21 @@ On a FOS that you boot from USB, FOS prints this message. After it, the task set
 The server answer to the host-key request is `Invalid Tasking`.
 
 After a Full Registration with **deploy image now** (FOS 1.6.1 or later), the host registers. It then reboots and deploys on the next PXE boot. It does not deploy in the same boot.
+
+After a registration, when the server refuses the key, FOS shows this screen. The `...` line stands for the address of the computer:
+
+```
+ * No task starts in this boot. The FOG server answered: Invalid Tasking
+ * This is normal when FOG has no task for this computer.
+ * If FOG has a task for it, the boot menu starts it at the next network boot.
+ * To start a task in the same boot, FOG_HOSTKEY_ALLOWED_SOURCES in the FOG settings must be empty or include the address of this computer.
+...
+ * This computer restarts now.
+```
+
+The screen stays for 10 seconds. The last line says `powers off` in place of `restarts` when the computer powers off.
+
+This screen is normal for a quick registration without a deploy. If you asked for a deploy, see [[#Cause 2: the reboot is by design|Cause 2]].
 
 ## Cause 1: the server refuses the key request (FOG 1.6.0)
 
