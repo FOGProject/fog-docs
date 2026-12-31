@@ -468,7 +468,6 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   user, user group, host or host group whose saved copy cannot be read is shown
   only to a user with no site limit. Only such a user can permanently
   delete it. Before, nobody could permanently delete such a host.
-<<<<<<< HEAD
 - A task starts from the network only when the host has a MAC address that FOG can
   use. If not, the task stays in the queue and the screen says what to do. FOS and
   WinPE also stop when the FOG server does not confirm that the task is for this
@@ -478,7 +477,6 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   waited without an end.
 - A `mac=` that you add to the kernel arguments no longer changes which host a task
   is for.
-=======
 - An administrator who is limited to some sites no longer sees a pending agent
   whose MAC addresses fit two hosts when one of the two hosts is in another
   site. The same is true for a pending agent that fits no host at all, when FOG
@@ -486,7 +484,6 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   these. The number on the Dashboard leaves them out too.
 - When an approval or a refusal of a pending agent cannot be stored, FOG now
   says so and the agent stays in the list. Before, the page could report success.
->>>>>>> origin/master
 
 ## Management
 
