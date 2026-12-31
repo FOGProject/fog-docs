@@ -212,8 +212,6 @@ The information presented in this card is:
     monitor its disk usage.
 -   Click the chart to open the server information of that node. It shows the
     same as the node's [[management/web/storage-node#Information tab|Information tab]].
--   If you get an error in this box, please see \[\[Dashboard Error:
-    Permission denied\...\]\] #page doesn't exist in rst yet
 
 ## Active Tasks
 

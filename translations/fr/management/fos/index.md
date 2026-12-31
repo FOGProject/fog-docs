@@ -3,6 +3,7 @@ title: Gestion de FOS (Fog Operating System)
 aliases:
     - FOS (Fog Operating System) Management
     - 1.6/management/fos/index
+    - fos-home-1-6
 description: page d'index de la gestion de FOS (Fog Operating System)
 context_id: fos-home
 tags:

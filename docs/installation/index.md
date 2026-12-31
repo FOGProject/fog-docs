@@ -2,6 +2,7 @@
 title: Installation
 aliases:
     - 1.6/installation/index
+    - installation-home-1-6
 description: index page for installation
 context_id: installation-home
 tags:

@@ -3,6 +3,7 @@ title: Server Install
 aliases:
     - Server Install
     - 1.6/installation/server/index
+    - server-installation-home-1-6
 description: index page for installation\server
 context_id: server-installation-home
 tags:

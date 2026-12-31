@@ -3,6 +3,7 @@ title: Gestion du serveur Linux FOG
 aliases:
     - FOG Linux Server Management
     - 1.6/management/server/index
+    - server-management-home-1-6
 description: page d'index de la gestion du serveur Linux FOG
 context_id: server-management-home
 tags:

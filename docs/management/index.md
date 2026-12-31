@@ -2,6 +2,7 @@
 title: Management
 aliases:
     - 1.6/management/index
+    - management-home-1-6
 description: index page for Management
 context_id: management-home
 tags:

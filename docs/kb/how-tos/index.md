@@ -3,6 +3,7 @@ title: How To Guides
 aliases:
     - How To Guides
     - 1.6/kb/how-tos/index
+    - how-tos-home-1-6
 description: index page for How To Guides
 context_id: how-to-guides-home
 tags:

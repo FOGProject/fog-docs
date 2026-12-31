@@ -3,6 +3,7 @@ title: Troubleshooting
 aliases:
     - Troubleshooting
     - 1.6/kb/troubleshooting/index
+    - troubleshooting-home-1-6
 description: index page for Troubleshooting articles
 context_id: troubleshooting-home
 tags:

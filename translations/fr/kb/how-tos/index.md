@@ -3,6 +3,7 @@ title: Guides pratiques
 aliases:
     - How To Guides
     - 1.6/kb/how-tos/index
+    - how-tos-home-1-6
 description: page d'index des guides pratiques
 context_id: how-to-guides-home
 tags:
