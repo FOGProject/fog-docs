@@ -255,7 +255,7 @@ version 1 route, and the same site limits apply.
 | `POST /agent-tokens` | `host.create` | `POST /agent/token` | 201, with `token` |
 | `DELETE /agent-tokens/{id}` | `host.delete` | `DELETE /agent/token/{id}` | 204 |
 | `GET /agent-enrollments` | `host.view` | `GET /agent/enrollments` | The pending requests |
-| `POST /agent-enrollments/{id}/actions/approve` and `/deny` | `host.edit` | `POST /agent/enrollment/{id}/{action}` | 200 |
+| `POST /agent-enrollments/{id}/actions/approve` and `/deny` | `host.edit` | `POST /agent/enrollment/{id}/{action}` | 200. The approval accepts an optional `hostId`: the host for a request with no host, see [[kb/reference/host-identity#When the MACs fit two hosts equally\|Host Identity]] |
 | `POST /hosts/{id}/actions/remove-agent-seat` | `host.edit` | `POST /host/{id}/seat/remove` | 204 |
 
 A token with a list of scopes also needs the agent scope by name:
