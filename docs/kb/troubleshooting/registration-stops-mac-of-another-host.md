@@ -19,15 +19,17 @@ tags:
 
 ## Symptom
 
-FOS shows one of these messages during a registration:
+FOS shows this message during a registration:
 
 ```text
 Registration stopped: another host has the MAC address of this computer.
-FOG could not check which hosts have these MAC addresses. Please try again.
 ```
 
 The old FOG Client tries again later, and the **Create Host** page answers
 `The value of mac is already in use`. An import marks the row as failed.
+
+When the database does not answer, an import, an edit or the API says
+`FOG could not check which hosts have these MAC addresses. Please try again.`
 
 ## Cause
 
@@ -47,11 +49,19 @@ The other host then lost it.
   and in the list of pending hosts. If that host is this computer, it is
   registered already. If the address is on the wrong host, delete it there, and
   register again.
-- **FOG could not check:** register again. If the message comes back, check the
+- **FOG could not check:** try again. If the message comes back, check the
   database server.
 
-FOG makes no host in these cases, so you have nothing to clean up. You can still
-move an address to another host on the **MAC/WOL** tab.
+FOG makes no host in these cases, so you have nothing to clean up. There is one
+exception. When another request already uses the new host, FOG keeps it, and FOS
+adds this line:
+
+```text
+The new host stays, because another request uses it. Check it in the host list.
+```
+
+Then open that host and check its MAC addresses. The error log of the web server
+says why FOG kept it.
 
 ## Related
 
