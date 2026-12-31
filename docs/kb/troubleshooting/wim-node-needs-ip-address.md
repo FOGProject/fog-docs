@@ -35,4 +35,4 @@ node by IP address.
 - Open the storage node. Enter its IP address in the address field, and save.
 - Boot the host again.
 
-See [[1.6/management/web/storage-node#Addresses (1.6)|Addresses]].
+See [[management/web/storage-node#Addresses (1.6)|Addresses]].

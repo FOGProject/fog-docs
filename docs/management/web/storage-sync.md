@@ -424,7 +424,7 @@ the whole file.
 - The checksums come from each node's hash cache. The **FOGImageVerify**
   service on each node fills its own cache. It hashes the image files, the
   snapin files, and the files of the sync items. See
-  [[1.6/management/web/images#Integrity verification|Integrity verification]].
+  [[management/web/images#Integrity verification|Integrity verification]].
 - After the service copies an image file again, the target node checks that
   image within about a minute. It does not wait for its next full pass. A
   snapin or a sync file is checked on the next full pass.
@@ -439,7 +439,7 @@ the whole file.
   verification; it is not replicated until it verifies`. Fix or capture the
   master copy again, then click **Verify Image**. A master of a second storage
   group can be **Pending** instead of **Failed**: see the warning in
-  [[1.6/management/web/images#The API|Image Management]].
+  [[management/web/images#The API|Image Management]].
 - The service does not replace a copy that Image Verify has verified with one
   that it has not (1.8.1.566 and later). The log says `the copy on <target>
   is verified and the copy on <source> is not; nothing is sent to <target>
@@ -546,7 +546,7 @@ tile is a button only when you hold the view permission for storage nodes.
 
 FOG records no copy state for an image. For an image, the table shows the
 integrity state of the image on each node, with the node's storage group and
-role. See [[1.6/management/web/images#Integrity verification|Integrity verification]].
+role. See [[management/web/images#Integrity verification|Integrity verification]].
 
 The service writes a state when it decides something for a node, and when a
 copy of a sync item or a snapin ends. See [[#How a copy ends]].
@@ -713,7 +713,7 @@ tab.
 
 The statuses are **Not Verified**, **Pending**, **Verified**, **Failed**,
 **Unavailable**, **Stale**, **Expired**, and **Pull recorded, activity
-unconfirmed**. See [[1.6/management/web/images#Integrity verification|Integrity verification]]
+unconfirmed**. See [[management/web/images#Integrity verification|Integrity verification]]
 for what each one means.
 
 #### Chunk Index Generation rows
@@ -793,7 +793,7 @@ A disabled pool is shown as a configuration fact.
 
 A row shows **Waiting to copy** when both of these are true:
 
-- The [[1.6/management/web/storage-node#Storage Pools|storage pool]] that is
+- The [[management/web/storage-node#Storage Pools|storage pool]] that is
   selected for the image on the target node is turned off.
 - The target node has no verified or expired copy of the current generation.
 
@@ -804,7 +804,7 @@ node, or for an image that is being moved, does not get this reason.
 
 FOG reads this from the settings each time it reads the rows. So the reason
 goes away at the next read after you turn on the pool. The **Integrity** tab of
-the image [[1.6/management/web/images#A storage pool that is turned off|says the same]].
+the image [[management/web/images#A storage pool that is turned off|says the same]].
 
 #### Filters, limit and refresh
 

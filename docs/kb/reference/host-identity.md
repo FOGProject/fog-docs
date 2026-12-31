@@ -263,6 +263,10 @@ The decision runs once, on the iPXE boot path, before the menu is drawn.
 - Firmware names a **different** host than the MAC found → `log` logs it and
   the MAC's host is kept; `enforce` switches to the firmware's host.
 
+The host still needs a MAC address for a task. When it has none that FOG can use, the
+task does not start, and the screen says what to do. See
+[[task-does-not-start-mac|The Task Does Not Start]].
+
 ### What happens at registration
 
 Full registration asks the firmware too, and the rule here is deliberately
@@ -366,6 +370,23 @@ the firmware names.
 
 **A new network card.** In the modes `enforce` and `register`, a registration
 also adds a new, free MAC to the host that the firmware names.
+
+### Which host gets the inventory
+
+From FOG 1.9, the inventory goes to the host that the registration and the boot
+menu name:
+
+- One host has the MAC: that host gets the inventory. In `register` mode, the
+  serial can show that the MAC is on a shared adapter. Then the host that the
+  firmware names gets it.
+- The MACs fit two hosts equally: see
+  [[#When the MACs fit two hosts equally]].
+- No host has the MAC: in the modes `enforce` and `register`, the host that the
+  firmware names gets it.
+
+FOG accepts an inventory for a host that was just registered or replaced, or with
+the token of a task of that same host. FOG refuses any other one, and FOS shows the
+reason.
 
 ## Reading the log
 

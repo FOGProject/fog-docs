@@ -35,4 +35,4 @@ DN. For example, a mapping `admins` also matched the group `fog-admins`.
 
 If the person had API tokens, enable them again on the account.
 
-See [[1.6/management/web/ldap#The group name must match exactly|The group name must match exactly]].
+See [[management/web/ldap#The group name must match exactly|The group name must match exactly]].

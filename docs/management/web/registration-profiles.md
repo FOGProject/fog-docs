@@ -26,7 +26,7 @@ image and one set of groups. Every iPXE menu item shares them. With profiles,
 each lab or room gets its own set. An iPXE menu item picks the profile.
 
 For the global settings, see
-[[1.6/management/web/hosts#Method 2 Adding a new host via Quick Registration|Host Management]].
+[[management/web/hosts#Method 2 Adding a new host via Quick Registration|Host Management]].
 
 ## Where to find it
 
@@ -52,12 +52,13 @@ Association** tab.
 | Slug | The name that the boot option uses. It holds lower case letters, digits and hyphens. It starts with a letter or a digit. It has 64 characters at most. Each slug is unique. |
 | Description | A free text note. |
 | Hostname Mask | The host name pattern. Each `*` is one digit of the host number, padded with zeros. `LAB-A-***` names the first host `LAB-A-001`. The mask needs at least one `*`. |
-| Next Number | The number that the next registration receives. See [[#The counter|The counter]]. |
+| Next Number | The number that the next registration receives. See [[#The counter\|The counter]]. |
 | Image | The image that new hosts receive. It is optional. The image must exist. |
 | Collect BIOS Product Key | Stores the BIOS product key of each new host. |
 | Deploy after registration | Starts imaging the host after it registers. |
-| Enabled | A disabled profile refuses registrations. See [[#Unknown or disabled profiles|Unknown or disabled profiles]]. |
-| Manage iPXE menu entry | On by default. FOG keeps one iPXE menu entry for the profile. See [[#The menu entry|The menu entry]]. |
+| Shutdown after deployment | FOG 1.9 and later. Off by default. It shows only when **Deploy after registration** is on. See [[#Shut down after the deployment\|Shut down after the deployment]]. |
+| Enabled | A disabled profile refuses registrations. See [[#Unknown or disabled profiles\|Unknown or disabled profiles]]. |
+| Manage iPXE menu entry | On by default. FOG keeps one iPXE menu entry for the profile. See [[#The menu entry\|The menu entry]]. |
 | Boot options | Shown on the edit page only. It is the line for the iPXE menu entry. FOG puts it in the entry when **Manage iPXE menu entry** is on. |
 
 On the **Group Association** tab, select the groups that new hosts join. Each
@@ -65,6 +66,29 @@ group must exist.
 
 FOG refuses to save a profile with a bad slug, a duplicate slug, a mask with no
 `*`, or an image or group that does not exist. The message names the problem.
+
+## Shut down after the deployment
+
+>[!info] Applies to FOG 1.9 and later
+
+Turn on **Shutdown after deployment** to power off each computer when its image
+is on it. Use it, for example, when several laptops share one USB network
+adapter.
+
+![[registration-profile-shutdown.png|The General tab of a registration profile. Deploy after registration is on, and Shutdown after deployment is on below it]]
+
+- It applies only to the deployment that the profile starts. The host and its
+  later tasks do not change.
+- The computer powers off after the post-download script and the hostname change
+  are done and the server has recorded the task as complete.
+- Do not call `shutdown` in a post-download script. The script runs before the
+  hostname change and before the task is complete.
+- Snapins of the host run when Windows starts the next time.
+
+>[!warning] A computer that is off is not always done
+>A failed deployment can power off the computer too. When a computer is off,
+>check its task in FOG before you use the computer. FOS shows the error for one
+>minute and sends it to the server.
 
 ## Permissions
 

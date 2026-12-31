@@ -33,7 +33,7 @@ Storage-node site scope applies. The table first shows the last observed
 state and its time. With `storagenode.edit`, opening the tab or selecting
 **Refresh** requests current state, at most once a minute. A view-only
 user sees the recorded state. See
-[[1.6/management/web/storage-node#Storage Pools|Storage Pools tab controls]].
+[[management/web/storage-node#Storage Pools|Storage Pools tab controls]].
 
 The overview uses example values. The screenshots show earlier FOG 1.9 layouts.
 
@@ -133,10 +133,10 @@ If a selected pool is disabled before you submit the form, FOG refuses
 creation with “This storage pool is turned off.” Other storage nodes choose
 their own default pools. The image's **General** tab shows the resolved pool
 or explains why its folder is unavailable. See
-[[1.6/management/web/images#Where a new image goes|Where a new image goes]].
+[[management/web/images#Where a new image goes|Where a new image goes]].
 
 To use another pool later,
-[[1.6/management/web/images#Move an image to another storage pool|move the image]].
+[[management/web/images#Move an image to another storage pool|move the image]].
 Archived generations stay in the old pool.
 
 ![[native-pools-image-general-light.png|Read-only storage pool on the image General tab, light theme]]
@@ -291,7 +291,7 @@ deploy or multicast task.
 
 You cannot delete a storage node or remove a pool while a capture writes to it. Wait for the capture to end, or cancel the task.
 
-Older generations of images can stay on the disk of a pool that you remove. See [[1.6/management/web/storage-node#Remove a pool|Remove a pool]].
+Older generations of images can stay on the disk of a pool that you remove. See [[management/web/storage-node#Remove a pool|Remove a pool]].
 
 If FOG refuses a capture because of SSH, see [[kb/troubleshooting/capture-refused-storage-node-ssh|Capture Refused — The Storage Node Does Not Answer or Refuses the Sign-in over SSH]].
 

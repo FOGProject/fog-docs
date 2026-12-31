@@ -264,7 +264,7 @@ existing image-transfer API. If it lacks the newer version operation, the
 overview reports **Server API does not provide version information**. A
 missing token, pin mismatch, or unreachable server has its own status. Local
 version information remains available independently of a peer's response.
-See [[1.6/management/web/config#FOG Version Information|FOG Version Information]].
+See [[management/web/config#FOG Version Information|FOG Version Information]].
 
 ## Fix a check from the Test line
 
@@ -369,7 +369,7 @@ table shows the generation, the **Size**, **Ready to pull**, **Local copy** and
 
 FOG creates a local image. The image is disabled and has **Allow remote pull** off.
 In FOG 1.9 and later, at the pick, a Partclone or WIM image takes
-[[1.6/management/web/images#Turn off Fast Startup|Turn off Fast Startup]] from
+[[management/web/images#Turn off Fast Startup|Turn off Fast Startup]] from
 the source. A later pull does not change it. You can change it on this server.
 The next pull pass fetches the files. When the first pull finishes, FOG enables
 the image if it was enabled on the source. FOG also adds the image to the storage

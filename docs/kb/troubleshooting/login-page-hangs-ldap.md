@@ -27,7 +27,7 @@ set no time limit for that answer.
 
 fog-plugins v1.6.47 or later. FOG waits 10 seconds to connect and 60 seconds for
 each answer. See
-[[1.6/management/web/ldap#Time limits|Time limits]].
+[[management/web/ldap#Time limits|Time limits]].
 
 ## Workaround
 

@@ -78,15 +78,20 @@ Simply referencing either event name also auto-registers it under
 
 ---
 
-## Example: override the optimal node from a plugin
+## Example: override the optimal node
 
 ```php
+<?php
+namespace FOG\Hooks;
+
+use FOG\Base\Hook;
+use FOG\Items\StorageNode;
+
 class MyStorageHook extends Hook
 {
     public $name = 'MyStorageHook';
     public $description = 'Pick a storage node my own way';
     public $active = true;
-    public $node = 'mystorageplugin';
 
     public function __construct()
     {
@@ -99,11 +104,9 @@ class MyStorageHook extends Hook
 
     public function pickNode($arguments)
     {
-        /** @var StorageGroup $StorageGroup */
-        $StorageGroup = $arguments['StorageGroup'];
-
-        // ...your selection logic, e.g. by subnet, weighting, etc...
-        $chosen = new \FOG\Items\StorageNode($someNodeId);
+        // Your own selection, e.g. by subnet or by weight. 3 is the ID of
+        // a storage node on this server.
+        $chosen = new StorageNode(3);
 
         if ($chosen->isValid()) {
             $arguments['StorageNode'] = $chosen;   // override FOG's choice
@@ -112,8 +115,34 @@ class MyStorageHook extends Hook
 }
 ```
 
-Register the hook the usual way: a file whose name is the class name, in
-core's `src/Hooks/` or in a plugin's own `src/Hooks/`.
+The name of the file is the name of the class: `MyStorageHook.php`. The folder
+decides the namespace, and what turns the hook on:
+
+| Where | File | Namespace | What turns it on |
+|---|---|---|---|
+| Your own plugin | `/opt/fog/plugins/mystorageplugin/src/Hooks/MyStorageHook.php` | `FOG\Plugins\Mystorageplugin\Hooks` | Install and activate the plugin |
+| The web folder of FOG | `<webroot>/src/Hooks/MyStorageHook.php` | `FOG\Hooks` | `public $active = true;` in the class |
+
+Use a plugin for a hook that you want to keep. The installer replaces the web
+folder at each update, and your file goes with it. See
+[[development/plugin-development|Plugin Development]] for the other files of a
+plugin.
+
+FOG can need up to five minutes to find a new file, because it keeps the list of
+its files for that time. No restart is necessary.
+
+>[!warning]
+>Do not leave out the `namespace` line or the `use` lines. Without them, PHP
+>stops with `Class "Hook" not found`. In a plugin, every page of FOG then fails
+>until you correct or remove the file. In the web folder, the same happens on
+>versions without the fix below. With the fix, FOG skips the hook and logs it.
+
+>[!note]
+>A hook in the web folder runs only with the fix of
+>[fogproject#4614](https://github.com/FOGProject/fogproject/issues/4614). See
+>[[kb/troubleshooting/core-hook-does-not-run|A hook that is set to active does not run]].
+>The services that run as root do not load a hook that you put in the web
+>folder. See [[service-code-folder|Where the FOG services load their code]].
 
 The `MASTER_STORAGE_NODE` event works identically — just register on that name
 instead.

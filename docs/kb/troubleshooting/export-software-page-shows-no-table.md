@@ -54,4 +54,4 @@ add `&format=json` to the end of the address.
 
 ## See also
 
-- [[1.6/kb/reference/csv_import_export|CSV Import / Export]]
+- [[kb/reference/csv_import_export|CSV Import / Export]]

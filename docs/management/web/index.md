@@ -2,6 +2,9 @@
 title: Web Management
 aliases:
     - Web Management
+    - 1.6/management/web/index
+    - web-management-home-1-6
+    - Web Management (1.6)
 description: index page for Web Management
 context_id: web-management-home
 tags:
@@ -35,17 +38,17 @@ Documentation related to how to use the web management ui.
 - [[local-login|The Local Login Page]]
 - [[ad-integration|Active Directory Integration]]
 - [[ad-rejoin-placement|AD Rejoin and OU Placement]] — FOG 1.6.0.N and later
-- [[ldap|LDAP Authentication]] — differs between FOG 1.5 and 1.6
-- [[site-scoping|Site Scoping]] — differs between FOG 1.5 and 1.6
+- [[ldap|LDAP Authentication]]
+- [[site-scoping|Site Scoping]]
 - [[audit-log|Audit Log]]
 - [[webhooks|Webhooks]] — FOG 1.9 and later
 
 **Imaging Objects**
 
-- [[hosts|Host Management]] — differs between FOG 1.5 and 1.6
-- [[groups|Group Management]] — differs between FOG 1.5 and 1.6
-- [[images|Image Management]] — differs between FOG 1.5 and 1.6
-- [[storage-node|Storage Node Management]] — differs between FOG 1.5 and 1.6
+- [[hosts|Host Management]]
+- [[groups|Group Management]]
+- [[images|Image Management]]
+- [[storage-node|Storage Node Management]]
 - [[remote-fog-servers|Remote FOG Servers]] — FOG 1.7.2 and later
 - [[snapins|Snapin Management]]
 - [[software|Software Management]] — FOG 1.6 and later
@@ -59,8 +62,8 @@ Documentation related to how to use the web management ui.
 **Operations**
 
 - [[tasks|Task Management]]
-- [[multicast|Multicast Sessions]] — differs between FOG 1.5 and 1.6
-- [[reports|Report Management]] — differs between FOG 1.5 and 1.6
+- [[multicast|Multicast Sessions]]
+- [[reports|Report Management]]
 
 **System**
 
@@ -68,8 +71,8 @@ Documentation related to how to use the web management ui.
 - [[fog-agent|The FOG Agent]] — FOG 1.6 and later
 - [[agent-self-update|Agent Self-Update]] — FOG 1.6 and later
 - [[service|Fog Service (aka Client) Management]] — Agent/Client Settings and the legacy client
-- [[config|Fog Configuration]] — differs between FOG 1.5 and 1.6
+- [[config|Fog Configuration]]
 - [[network|Network]] — FOG 1.7.0 and later
 - [[certificates|The Certificates Page]] — FOG 1.6 and later
-- [[plugins|Plugins]] — differs between FOG 1.5 and 1.6
-- [[languages|Interface Languages]] — differs between FOG 1.5 and 1.6
+- [[plugins|Plugins]]
+- [[languages|Interface Languages]]

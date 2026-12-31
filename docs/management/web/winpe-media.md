@@ -554,7 +554,7 @@ FOG does not test them with each payload.
   signing, a Secure Boot client refuses `wimboot`. FOG's WinPE boot tests ran
   with Secure Boot off, so test one Secure Boot client before you rely on it.
   See
-  [[1.6/kb/how-tos/secure-boot-signing|Secure Boot - signing FOS with your own key (1.6)]].
+  [[kb/how-tos/secure-boot-signing|Secure Boot - signing FOS with your own key (1.6)]].
 - **Old Windows media and the dbx.** Windows PE has its own boot manager
   inside the image, and the firmware checks it against Microsoft's keys. A
   client whose `dbx` list revokes old Windows boot managers can refuse media

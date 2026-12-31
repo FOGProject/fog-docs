@@ -3,6 +3,8 @@ title: Apporter votre propre autorité de certification
 aliases:
     - Bringing Your Own CA
     - Bring Your Own CA
+    - 1.6/kb/reference/bringing-your-own-ca
+    - bringing-your-own-ca-versions
 description: Comment remplacer, zone par zone, les certificats Web ou Secure Boot de FOG par une autorité de certification ou une clé que vous fournissez
 context_id: bringing-your-own-ca
 tags:
