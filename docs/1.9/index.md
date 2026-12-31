@@ -505,6 +505,8 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   with no message. A node that is not enabled does not take the master flag from
   another node. It does when you enable it on its page. You cannot choose a
   disabled node as the master of a storage group: enable it first.
+  When a plugin hides the present master node from a user, that user cannot replace
+  or clear it.
 - A hook in `src/Hooks` or an event in `src/Events` of FOG with
   `$active = true` now runs. Before, FOG skipped it with no message. The examples
   that come with FOG stay off. A normal update replaces the web folder, so a file
