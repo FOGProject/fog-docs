@@ -463,6 +463,13 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   user, user group, host or host group whose saved copy cannot be read is shown
   only to a user with no site limit. Only such a user can permanently
   delete it. Before, nobody could permanently delete such a host.
+- An administrator who is limited to some sites no longer sees a pending agent
+  whose MAC addresses fit two hosts when one of the two hosts is in another
+  site. The same is true for a pending agent that fits no host at all, when FOG
+  does not know its MAC addresses. An administrator with no site limit decides
+  these. The number on the Dashboard leaves them out too.
+- When an approval or a refusal of a pending agent cannot be stored, FOG now
+  says so and the agent stays in the list. Before, the page could report success.
 
 ## Management
 
