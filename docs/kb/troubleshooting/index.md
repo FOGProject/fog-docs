@@ -214,6 +214,7 @@ or github issues to report the problem and get help.
 - [[list-keeps-old-row-count|A List Keeps the Old Row Count]] — fixed on dev-branch
 - [[list-opens-empty-rows-gone|A List Opens Empty, With "Showing 212 to 180 of 180 Entries"]] — fixed on dev-branch
 - [[menu-item-sends-no-platform|A Custom Menu Item Sends No Computer Fields or Platform]] — fixed on dev-branch
+- [[deleted-menu-item-may-already-be-gone|Deleted Menu Items — "Nothing Was Deleted" or "The Database Refused the Write"]] — fixed in FOG 1.9.0
 - [[replication-image-inside-image-folder|Replication of an Image Changes the Files of an Image Inside Its Folder]] — fixed on dev-branch
 - [[capture-refused-image-folder-holds-another-image|Capture or Image Path Refused — One Image Folder Is Inside Another]] — fixed on dev-branch
 - [[image-path-already-in-use|The Path Requested Is Already in Use by Another Image]] — fixed on dev-branch

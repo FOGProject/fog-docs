@@ -144,6 +144,10 @@ each. Two are worth pausing on:
   fails with `enrollment_identity_unresolved`. FOG 1.7.0 ignores that value. On an older
   server, set `FOG_HOST_IDENTIFY_SMBIOS` to `off`. FOG then matches these
   machines by MAC address.
+  From the January 11, 2027 stable release, there is one more cause: every MAC
+  address of the computer already belongs to another host, for example to a
+  docking station or to a pending host. See
+  [[kb/troubleshooting/fog-agent-troubleshooting#A new agent waits as identity-conflict with no host|the steps]].
 - `seat-removed`: an admin removed this agent's seat on the host page. A
   token does not approve it. Approve it on Pending Agents to let this key
   back in, or deny it. See
@@ -217,6 +221,37 @@ the warning: that is the reason. To remove the warning, add the name of the
 server to its `/etc/hosts`. The server now leaves the warning out and shows
 only the reason (FOGProject/fogproject#4085). If the warning is the only output,
 the error still shows it.
+
+### A new agent waits as identity-conflict with no host
+
+An agent cannot take a MAC address that another host has. This applies from the
+January 11, 2027 stable release. Before, the request moved the address to the
+new pending host, or it failed with HTTP 500.
+
+- **Some addresses are free:** FOG makes the pending host with the free
+  addresses only. The other hosts keep theirs.
+- **No address is free:** the request waits as `identity-conflict` with no host.
+  **Approve** refuses it with `enrollment is not bound to a host`.
+- **The agent reports more than 64 addresses:** the request waits the same way.
+  This can happen on a computer with many virtual network interfaces.
+  It cannot be approved later. Remove interfaces that the computer does not need,
+  deny the request, and enroll again with a new key. See
+  [[kb/troubleshooting/fog-agent-troubleshooting#Starting over on one machine|Starting over on one machine]].
+
+The error log of the web server names the addresses. To solve it:
+
+1. Find the host that has the address. Search for the address on the **Hosts**
+   page and in the list of pending hosts.
+2. If it is a pending host for the same computer, approve that host. If the
+   address is on the wrong host, for example from a shared dock, delete the
+   address there.
+3. Wait until the agent asks again, up to five minutes. The request then shows
+   the host under **Host in FOG**.
+4. Check that it is the right host, then approve the request. An enrollment
+   token does not approve it, also when you already approved the pending host.
+
+If FOG answers `This request names another host now. Load the page again and
+check it.`, the request changed after the page was loaded.
 
 ## It was enrolled and stopped checking in
 
