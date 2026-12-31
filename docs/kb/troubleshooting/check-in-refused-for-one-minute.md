@@ -34,6 +34,9 @@ is at the end of the message. Common causes:
 - Someone deleted the host.
 - The task that started from the boot menu has ended.
 
+A newer FOS and a newer server often show another text for the same cause. See
+[[task-no-longer-active|This Task Is No Longer Active in FOG]].
+
 ## Fix
 
 1. Read the reason at the end of the message.
