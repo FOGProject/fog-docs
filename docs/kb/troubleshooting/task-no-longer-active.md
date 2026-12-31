@@ -14,9 +14,9 @@ tags:
 
 # FOS Stops — This Task Is No Longer Active in FOG
 
->[!info] New on dev-branch and in the next FOS release
+>[!info] New on dev-branch and in FOS 20261231-144138
 >You need both parts: a FOG server from `dev-branch` or the 1.9 Beta, updated after
->31 December 2026, and the first FOS release after that date. See
+>31 December 2026, and FOS `20261231-144138` or newer. See
 >[[#Which side needs the update]].
 
 ## Symptom

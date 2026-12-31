@@ -13,8 +13,8 @@ tags:
 
 # USB Boot — The FOG Server Gave No Task Settings for This Computer
 
->[!info] New in the next FOS release
->This text comes with the first FOS release after 31 December 2026. Before, FOS went on
+>[!info] New in FOS 20261231-144138
+>This text comes with FOS `20261231-144138`. Before, FOS went on
 >without settings and stopped later with another error.
 
 ## Symptom
