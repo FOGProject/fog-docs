@@ -41,8 +41,8 @@ Patina has [a fix](https://github.com/OpenDevicePartnership/patina/issues/1761),
 computer needs a firmware update that contains it.
 
 FOG's iPXE files now have the debug information in another place, which this firmware
-accepts. This was tested on the public Patina firmware in a virtual machine. It is not
-yet confirmed on a Surface.
+accepts. A user confirmed on a Surface Pro for Business 13in, 12th Edition that it now
+starts from a USB stick and over PXE, with Secure Boot off.
 
 ## What to do
 
