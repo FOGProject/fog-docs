@@ -111,8 +111,7 @@ A release with this change (FOG 1.8.1.30 and later) does it as follows:
 >After the switch, only the Linux root user signs in as `root@localhost`. A
 >backup script or a web tool that signed in as root with no password gets
 >`Access denied`. What changed, why, and the fixes:
->[[kb/troubleshooting/db-root-access-denied-after-update|Access Denied for
->root@localhost After a FOG Update]].
+>[[kb/troubleshooting/db-root-access-denied-after-update|Access Denied for root@localhost After a FOG Update]].
 
 #### Add socket sign-in yourself
 

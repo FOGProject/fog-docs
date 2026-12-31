@@ -408,7 +408,7 @@ you asked for. FOG takes at most 100 marked shares from one machine. It refuses
 a longer list as a whole.
 
 One machine can have more than one storage node record. Records with the same
-[[1.6/management/web/storage-node#The report key of a node|report key]] or the
+[[management/web/storage-node#The report key of a node|report key]] or the
 same address are one machine, also records that are disabled. The shares are on
 the page of one record of the machine. Another record with the same report key
 has a **Shares** tab that says so and links to that page. If the FOG server

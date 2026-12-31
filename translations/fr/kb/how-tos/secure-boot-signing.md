@@ -2,6 +2,8 @@
 title: Secure Boot - signer FOS avec votre propre clé
 aliases:
     - Secure Boot - signing FOS with your own key
+    - 1.6/kb/how-tos/secure-boot-signing
+    - secure-boot-signing-versions
 description: Comment FOG signe les noyaux FOS pour l'UEFI Secure Boot, et où aller pour enrôler un client, apporter votre propre certificat ou creuser les mécanismes
 context_id: secure-boot-signing
 tags:

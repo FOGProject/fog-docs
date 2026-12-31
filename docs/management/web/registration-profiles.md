@@ -26,7 +26,7 @@ image and one set of groups. Every iPXE menu item shares them. With profiles,
 each lab or room gets its own set. An iPXE menu item picks the profile.
 
 For the global settings, see
-[[1.6/management/web/hosts#Method 2 Adding a new host via Quick Registration|Host Management]].
+[[management/web/hosts#Method 2 Adding a new host via Quick Registration|Host Management]].
 
 ## Where to find it
 

@@ -97,7 +97,7 @@ is newer than this table. If a newer PHP gives you an error, post it on the
 the last lines of the PHP-FPM error log.
 
 The installer checks the minimum version before it changes anything. See
-[[1.6/installation/server/command-line-options#php-version-check|PHP version check]].
+[[installation/server/command-line-options#php-version-check|PHP version check]].
 
 ## Hardware Requirements
 

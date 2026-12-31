@@ -5,6 +5,7 @@ context_id: group-shared-state
 aliases:
     - Group Shared State
     - Group State
+    - Group Resolution
 tags:
     - 1_6-changes
     - groups

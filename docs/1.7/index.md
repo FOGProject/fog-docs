@@ -20,30 +20,30 @@ feature that is new. For the full list of changes, read the
 
 ## Installation
 
-- [[1.6/installation/server/command-line-options|Fog installer command line options]]
+- [[installation/server/command-line-options|Fog installer command line options]]
 
 ## Management
 
 - [[management/web/roles|Roles & Permissions]]
-- [[1.6/management/web/site-scoping|Site Scoping]]
-- [[1.6/management/web/groups|Group Management]]
-- [[1.6/management/web/hosts|Host Management]]
-- [[1.6/management/web/images|Image Management]]
+- [[management/web/site-scoping|Site Scoping]]
+- [[management/web/groups|Group Management]]
+- [[management/web/hosts|Host Management]]
+- [[management/web/images|Image Management]]
 - [[management/web/image-archive|Image Archive]]
-- [[1.6/management/web/storage-node|Storage Node Management]]
+- [[management/web/storage-node|Storage Node Management]]
 - [[management/web/storage-sync|Storage Sync]]
 - [[management/web/post-download-scripts-editor|Post-download Scripts Editor]]
 - [[management/web/fos-secrets|FOS Secrets]]
 - [[management/web/snapins|Snapin Management]]
 - [[management/web/tasks|Task Management]]
-- [[1.6/management/web/multicast|Multicast Sessions]]
-- [[1.6/management/web/reports|Report Management]]
+- [[management/web/multicast|Multicast Sessions]]
+- [[management/web/reports|Report Management]]
 - [[management/web/dashboard|Dashboard]]
-- [[1.6/management/web/config|Fog Configuration]]
+- [[management/web/config|Fog Configuration]]
 - [[management/web/network|Network]]
 - [[management/web/registration-profiles|Quick Registration Profiles]]
 - [[management/web/software|Software Management]]
-- [[1.6/management/fos/using-fog-boot-menu|Using the FOG Boot Menu]]
+- [[management/fos/using-fog-boot-menu|Using the FOG Boot Menu]]
 
 ## API
 
@@ -59,7 +59,7 @@ Start at [[kb/integrations/api|the API page]]. The 1.7 line added:
 
 ## Knowledge Base
 
-- [[1.6/kb/reference/csv_import_export|CSV Import / Export]]
+- [[kb/reference/csv_import_export|CSV Import / Export]]
 - [[kb/reference/disk-health-check|Disk Health Check Before Deploy]]
 - [[kb/reference/https-deploy|HTTPS Image Deploy]]
 - [[kb/customization/ipxe|Customizing FOG iPXE Settings]]

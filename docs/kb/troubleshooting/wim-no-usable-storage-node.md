@@ -40,4 +40,4 @@ FOG finds no storage node that can serve the task. One of these is true:
 - Start the task again, so that FOG assigns a node.
 - Boot the host again.
 
-See [[1.6/management/web/storage-node#WIM imaging needs HTTPS|WIM imaging needs HTTPS]].
+See [[management/web/storage-node#WIM imaging needs HTTPS|WIM imaging needs HTTPS]].

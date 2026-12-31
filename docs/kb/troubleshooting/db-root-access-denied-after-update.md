@@ -75,8 +75,7 @@ The installer does not change:
   lets in anyone on the network who can reach the database port.
 - **Updates finish on their own.** Some update steps need database root, for
   example the storage node lockdown in
-  [[kb/troubleshooting/fogstorage-grants-incomplete|fogstorage Grants
-  Incomplete]]. The installer runs as Linux root, so with socket sign-in it
+  [[kb/troubleshooting/fogstorage-grants-incomplete|fogstorage Grants Incomplete]]. The installer runs as Linux root, so with socket sign-in it
   gets database root on every run, and no password is stored anywhere.
 - **It is the MariaDB default.** MariaDB 10.4 and later install
   `root@localhost` with socket sign-in on Debian, Ubuntu and Fedora.

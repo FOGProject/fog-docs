@@ -2,6 +2,8 @@
 title: Compiler les binaires iPXE
 aliases:
     - Compile iPXE binaries
+    - Build iPXE
+    - buildipxe.sh
 description: page d'index de compile_ipxe_binaries
 context_id: compile_ipxe_binaries
 tags:

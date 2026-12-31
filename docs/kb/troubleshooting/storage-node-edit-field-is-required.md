@@ -54,4 +54,4 @@ If the paths of the node are different, use the paths of the node.
 
 ## See also
 
-- [[1.6/management/web/storage-node|Storage Node Management]]
+- [[management/web/storage-node|Storage Node Management]]

@@ -58,7 +58,7 @@ problem only after the upload.
 
 A storage group has one master node. It sends its images to the other nodes of the
 group. So choose the node that has the current images. See
-[[1.6/management/web/storage-node#Master Node Status|Master Node Status]].
+[[management/web/storage-node#Master Node Status|Master Node Status]].
 
 ## Fixed in
 

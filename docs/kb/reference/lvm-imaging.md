@@ -265,7 +265,7 @@ Image was captured with a newer LVM format (LVMFORMAT 3), update FOS
 
 ## See also
 
-- [[1.6/management/web/images|Image Management]] — image types and their constraints
+- [[management/web/images|Image Management]] — image types and their constraints
 - [[capture-linux|Capture and Deploy a Linux Computer]]
 - [[capture-an-image|Capture an Image]]
 - [[deploy-an-image|Deploy an Image]]

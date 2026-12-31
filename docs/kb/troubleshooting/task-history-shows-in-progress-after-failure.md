@@ -47,5 +47,5 @@ sent.
 
 ## See also
 
-- [[1.6/management/web/hosts|Hosts]]
+- [[management/web/hosts|Hosts]]
 - [[management/web/tasks|Tasks]]

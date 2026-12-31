@@ -2,6 +2,9 @@
 title: Network Setup
 aliases:
     - Network Setup
+    - 1.6/installation/network-setup/index
+    - network-setup-home-1-6
+    - Network Setup (1.6)
 description: index page for installation\network-setup
 context_id: network-setup-home
 tags:
@@ -15,8 +18,8 @@ tags:
 
 These are articles related to network configuration required at install.
 
-- [[dhcp-server-settings|DHCP Server Settings]] — differs between FOG 1.5 and 1.6
-- [[proxy-dhcp|Proxy DHCP with dnsmasq]] — differs between FOG 1.5 and 1.6
+- [[dhcp-server-settings|DHCP Server Settings]]
+- [[proxy-dhcp|Proxy DHCP with dnsmasq]]
 - [[secure-boot-netboot|Moving to Secure Boot]] — the two changes that let clients netboot with UEFI Secure Boot on
 
 See also [[network-and-firewall-requirements|Network and firewall requirements]] for the

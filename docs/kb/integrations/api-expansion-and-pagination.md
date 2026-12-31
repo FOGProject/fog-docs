@@ -22,7 +22,7 @@ tags:
 >[!info] FOG 1.6 and later
 >This page describes FOG 1.6 and later. FOG 1.5 has no equivalent to any of the
 >capabilities on this page — see the
->[[1.5/kb/integrations/api-expansion-and-pagination|1.5 version]] of this
+>[1.5 version](https://docs.fogproject.org/en/1.5/kb/integrations/api-expansion-and-pagination/) of this
 >page.
 
 ## What your FOG version has

@@ -67,5 +67,5 @@ systemctl restart FOGMulticastManager
 
 ## Related
 
-- [[1.6/management/web/multicast#Multicast over IPv6|Multicast over IPv6]]
+- [[management/web/multicast#Multicast over IPv6|Multicast over IPv6]]
 - [[ipv6-network-boot|IPv6 network boot]]

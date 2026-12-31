@@ -54,4 +54,4 @@ There is no workaround in FOG. The installer always signs the old shape. Use a b
 
 ## See also
 
-- [[1.6/kb/reference/pki-zones#leaf-renewal|Leaf renewal]]
+- [[kb/reference/pki-zones#leaf-renewal|Leaf renewal]]

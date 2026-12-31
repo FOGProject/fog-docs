@@ -82,7 +82,7 @@ or export a module in the web interface. A request to do one of these changes
 nothing. It gets an error status, such as a 404 with the message "A client
 module cannot be created, changed, deleted, imported or exported here." The REST
 API still
-[[1.6/kb/reference/csv_import_export#Through the API|imports and exports modules]].
+[[kb/reference/csv_import_export#Through the API|imports and exports modules]].
 
 For plugin authors: the `MODULE_ADD*` and `MODULE_GENERAL_FIELDS` events no
 longer fire. The module edit page is gone, so `TABDATA_HOOK`,

@@ -18,7 +18,7 @@ current FOG terminology.
 ## Build a Custom Kernel with Asix USB NIC Drivers
 
 Start by following the instructions for [Build FOG Core
-Kernel](Build_FOG_Core_Kernel "wikilink").
+Kernel](https://wiki.fogproject.org/wiki/index.php?title=Build_FOG_Core_Kernel).
 
 This entry was written based on creating a 3.1.5 kernel using Ubuntu
 11.10 as the compiling system. The kernel generated from these
@@ -41,7 +41,7 @@ from the driver source folder\... the Makefile and Readme are not
 needed. Thus the a\*\...)
 
 (NOTE2: Based on the [Build FOG Core
-Kernel](Build_FOG_Core_Kernel "wikilink") page,
+Kernel](https://wiki.fogproject.org/wiki/index.php?title=Build_FOG_Core_Kernel) page,
 (kernel-source-tree-root) is located in \~/Desktop/linux-3.1.5)
 
 ### make xconfig and modify it for w500
@@ -58,7 +58,7 @@ Kernel](Build_FOG_Core_Kernel "wikilink") page,
 
 `Save and exit`
 
-`Continue instructions on `[`Build FOG Core Kernel`](Build_FOG_Core_Kernel "wikilink")` by issuing the make command and copying your kernel to FOG's tftpboot location listed on that page.`
+`Continue instructions on `[`Build FOG Core Kernel`](https://wiki.fogproject.org/wiki/index.php?title=Build_FOG_Core_Kernel)` by issuing the make command and copying your kernel to FOG's tftpboot location listed on that page.`
 
 ### Create tftpd-map and alter configuration if using a separate DHCP server
 
