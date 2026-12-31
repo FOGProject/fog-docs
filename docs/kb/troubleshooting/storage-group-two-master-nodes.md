@@ -27,7 +27,10 @@ you may see:
 Master nodes: <node>, <node>. This storage group has more than one master node. FOG does not know which one has the newest files. So it copies an image or a snapin only to a node that has none, and replaces nothing. Keep only one master node. First make sure that it has the newest copy of each image and snapin, because the other nodes get their files from it. The replication log names the items that differ.
 ```
 
-The dashboard shows a warning banner. For one group, it has this title and text:
+FOG also warns you outside the page of the storage group. Depending on your server,
+this is a warning banner on the dashboard, or a
+[[management/web/dashboard#Notices|notice]] above every page. For one group, it
+has this title and text:
 
 ```
 Storage group <name> has more than one master node
@@ -41,7 +44,9 @@ For two or more groups, it has this title and text:
 Storage groups: <names>. New captures do not replace older copies in these storage groups, so a computer can get an old image. With Require Verified, FOG refuses to deploy a new capture. Each storage group needs one master node. The page of each one says what to check first.
 ```
 
-The text names up to five groups. With more, the list of names ends with `and <number> more`. The banner shows to users who may open the page of a storage group (`storagegroup.view`), and it covers only the groups that they may see. If you close it, it is there again the next time the dashboard loads.
+The text names up to five groups. With more, the list of names ends with `and <number> more`. The banner or notice shows to users who may open the page of a storage group (`storagegroup.view`), and it covers only the groups that they may see.
+
+The notice has a link: **Open the storage group** for one group, or **Open Storage Groups** for more. If you close the banner, it is there again the next time the dashboard loads. If you close the notice, you can [[management/web/dashboard#Hide a notice|hide it]] for a week or permanently.
 
 The replication log (`fogsyncreplicator.log`) has these lines:
 
