@@ -448,6 +448,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   registration is refused, and the FOG Agent waits as **identity-conflict** for
   an administrator. Before, the network boot and the agent got an error, or FOG
   took the computer for an unregistered one.
+  In the mode `register`, a computer with no usable serial number and another UUID
+  is no longer taken for the host that owns its network adapter. It is not
+  registered, and it does not run the task of that host. A repaired computer with
+  a new mainboard and no usable serial number is also not registered then. See
+  [[kb/reference/host-identity#Many computers on one network adapter|Many computers on one network adapter]].
   In the mode `register`, a new computer on two shared adapters is now refused
   when one of the two hosts has no stored serial. Run an inventory on that host.
 - When FOG cannot read its database for a moment, some pages now say so. Before,

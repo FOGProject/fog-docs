@@ -121,9 +121,10 @@ FOG 1.6 fills the gap at boot:
   `dmidecode` is the authority for those. Where the stored value and what
   iPXE reported disagree, the stored one is kept and the pair is written to
   the log (see [[kb/reference/host-identity#Reading the log|Reading the log]]).
-- The system UUID keeps its long-standing rule: a well-formed UUID that
-  differs from the stored one replaces it, which is how a motherboard swap is
-  absorbed. A malformed or absent UUID leaves the stored value alone.
+- A different system UUID replaces the stored one only when a serial number that
+  both sides know is the same. That is a mainboard swap that kept the serial.
+  Without such a serial, the next inventory from FOS brings the new UUID. A
+  malformed or absent UUID leaves the stored value alone.
 - The memory fingerprint follows the UUID rule: a changed fingerprint
   replaces the stored one, which is how a memory upgrade is absorbed. A
   machine with no usable memory serial leaves the stored value alone.
@@ -241,7 +242,7 @@ the firmware one.
 | `off` | Off - MAC address only | The SMBIOS values are ignored. FOG behaves exactly as 1.5 did. |
 | `log` **(default)** | Log - MAC decides, log disagreements | The MAC's answer stands. Every time the firmware would have answered differently, one line goes to the web server error log naming both. |
 | `enforce` | Enforce - firmware identity wins | A unique firmware match wins over the MAC at boot, and attaches an unknown MAC to a firmware-identified host at registration. Every override is still logged. |
-| `register` | Register - enforce, and a machine on another host's MAC registers as new | As `enforce`. Also, a computer on the MAC of another host, whose serial proves that it is not that host, is treated as an unregistered computer. |
+| `register` | Register - enforce, and a machine on another host's MAC registers as new | As `enforce`. Also, a computer on the MAC of another host, whose hardware shows that it is not that host, is treated as an unregistered computer. See [[#Many computers on one network adapter]]. |
 
 A missing or unrecognised setting is treated as `off`, so an install whose
 schema has not been updated yet behaves exactly as it did before the setting
@@ -266,6 +267,49 @@ The decision runs once, on the iPXE boot path, before the menu is drawn.
 The host still needs a MAC address for a task. When it has none that FOG can use, the
 task does not start, and the screen says what to do. See
 [[task-does-not-start-mac|The Task Does Not Start]].
+
+### Many computers on one network adapter
+
+Use the mode `register` when you move a USB adapter or a dock from computer to
+computer. The adapter belongs to the first host that you registered with it. For
+each other computer, FOG compares the stored hardware of that host with the
+hardware of the computer:
+
+| The computer reports | What FOG does |
+|---|---|
+| A serial number that differs from the one of the host | Another computer. It is not registered in the menu, and it can register as its own host. |
+| No usable serial number to compare, and another UUID | The same. (Before FOG `dev-branch` of 1 January 2027: it was taken for the owner of the adapter.) |
+| No usable serial number and no usable UUID | FOG has no proof. The computer is taken for the owner of the adapter, and it runs the task of that host. |
+| The UUID or serial number of a host that FOG knows | It starts as that host, on every adapter. |
+
+A new host on a shared adapter gets a generated MAC address. The adapter stays with
+its first host.
+
+Before you begin:
+
+1. Check the serial number of each model. On Windows:
+   `Get-CimInstance Win32_BIOS | Select SerialNumber`.
+2. Run an inventory on the host that owns the adapter, if it has none.
+3. If `FOG_HOSTKEY_ALLOWED_SOURCES` is not empty, add the network of the computers.
+4. Keep a computer with no usable serial number and no usable UUID away from a
+   shared adapter.
+
+You need FOS `20261231-144138` or newer. See also
+[[task-does-not-start-mac|The Task Does Not Start]].
+
+#### A repaired computer is not registered
+
+A new mainboard brings a new UUID. When the computer has no usable serial number
+and keeps its network adapter, the mode `register` takes it for another computer.
+To connect it to its host again:
+
+1. Set `FOG_HOST_IDENTIFY_SMBIOS` to **Enforce**.
+2. Create a **Hardware Inventory** task on the host, and start the computer from
+   the network.
+3. Set the setting back to **Register**.
+
+Do this when no other computer uses that adapter. In the mode **Enforce**, another
+computer on it is taken for the same host.
 
 ### What happens at registration
 
