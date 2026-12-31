@@ -43,6 +43,40 @@ approved additional one.
 
 A memory test still starts, because it needs no MAC address.
 
+## FOS says that this task does not run
+
+FOS checks that the task is for this computer before it changes a disk. If it cannot confirm
+that, it shows `This task does not run, and nothing was changed on this computer.` and one of
+these reasons. The task stays in the queue.
+
+| Message | What to do |
+|---|---|
+| `The kernel line has no hostname= of the FOG server.` | Give the host a primary MAC address in FOG. |
+| `The kernel line has more than one hostname=.` | Remove `hostname=` from the kernel arguments of the host and from `FOG_KERNEL_ARGS` in the FOG Settings. |
+| `No network card of this computer has a MAC address of the host ...` | Give the host a primary MAC address in FOG. |
+| `FOG has another task for the host ... now.` | Start the computer again. The boot menu starts the new task. |
+| `The FOG server gave no task settings for the host ...` | Check the task and the MAC addresses of the host in FOG. |
+| `The FOG server did not answer.` | Check the network and the FOG server. FOS tries for some minutes first. |
+
+Then start the computer from the network again.
+
+If you add `mac=` to the kernel arguments yourself, it no longer changes which host the task is
+for. When a message tells you to remove `mac=`, remove it from the kernel arguments of the host
+and from `FOG_KERNEL_ARGS`.
+
+These messages come with the FOS release after 31 December 2026.
+
+## WinPE stops before it changes the disk
+
+This part is for WIM images in FOG 1.9. The boot menu tells WinPE which host and which task it
+is for.
+
+| Message | What to do |
+|---|---|
+| `The FOG server did not say which host this task is for, so no task was started and the disk was not changed.` | Start the computer from the network again. This can occur when the FOG server gets an update during the start. |
+| `The server did not confirm the task that this computer started with; the disk was not changed.` | The task was replaced. Start the computer from the network again. |
+| `This task is no longer active; nothing was written to a disk.` | The task was canceled. Create a new one if you need it. |
+
 ## After a registration
 
 A computer that registers and gets its image in the same boot follows the same rule. When FOG
