@@ -432,6 +432,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   `0.00 B` or `512.00 B`. This applies to the web interface and to API answers
   that hold a formatted size, such as `inventory.memory`. A script that compares
   the text `0.00 iB` must change. No key or type changes.
+- A network boot no longer changes the usable stored UUID of a host when no serial
+  number agrees. So a computer that boots with a shared adapter does not change
+  the host that owns the adapter. A computer with no usable serial number keeps
+  its old UUID after a mainboard change until its next inventory from FOS. The
+  boot also stores no placeholder, such as "To be filled by O.E.M.".
 - When the MAC addresses of a computer
   [[kb/reference/host-identity#When the MACs fit two hosts equally|fit two hosts equally]],
   FOG now asks the firmware identity, also in the default mode `log`. If that
