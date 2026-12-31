@@ -237,6 +237,7 @@ or github issues to report the problem and get help.
 - [[deploy-image-returns-to-menu-eight-ports|Deploy Image Returns to the Menu — Eight or More Network Ports]] — fixed on dev-branch
 - [[check-in-refused-for-one-minute|FOS Stops — The Server Refused the Check-In for One Minute]] — FOS Latest
 - [[task-no-longer-active|FOS Stops — This Task Is No Longer Active in FOG]] — new on dev-branch and in the next FOS release
+- [[usb-boot-no-task-settings|USB Boot — The FOG Server Gave No Task Settings for This Computer]] — new in the next FOS release
 - [[deploy-image-waits-in-line-filtered-mac|Deploy Image Waits "In line" Forever — Filtered Network Address]] — fixed on dev-branch
 - [[slack-notifications-do-not-arrive|Slack Notifications Do Not Arrive]] — fixed in fog-plugins v1.6.46
 - [[location-storage-group-does-not-follow-node|Location Storage Group Does Not Follow the Storage Node]] — fixed in fog-plugins v1.6.46
