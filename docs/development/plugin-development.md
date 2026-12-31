@@ -15,7 +15,7 @@ tags:
 # Building a FOG Plugin — Start to Finish
 
 This guide walks you from an empty directory to a working, installable FOG
-plugin on the **working-1.6** framework. It uses a complete, runnable example
+plugin on the **FOG 1.6 and later** framework. It uses a complete, runnable example
 plugin — **`helloworld`** — which lives in
 [`FOGProject/fog-plugins`](https://github.com/FOGProject/fog-plugins) and
 lands at `packages/web/lib/plugins/helloworld/` once the plugins are fetched.
@@ -27,7 +27,7 @@ Copy that directory, rename it, and you have a head start.
 > pins — which the installer does for you. Run it by hand if you just want the
 > tree.
 
-> **Scope:** this targets the working-1.6 plugin framework (the `formFields` /
+> **Scope:** this targets the FOG 1.6 plugin framework (the `formFields` /
 > `makeInput` page helpers, the `addPost`/`editPost` JSON pattern, and the
 > non-destructive `schema()` migration contract). The 1.5.x line renders pages
 > differently (raw HTML strings, `*page.class.php` file names) and lacks the
@@ -53,7 +53,7 @@ The installer's `configureHttpd()` does `rm -rf` on the web root before laying
 the new one down, so a plugin installed into `lib/plugins/` is deleted by the
 next `installfog.sh` run without warning. `FOG_PLUGIN_DIR` sits outside the web
 root precisely so that cannot happen. See
-[ADR 0009](https://github.com/FOGProject/fogproject/blob/working-1.6/docs/adr/0009-plugins-become-installable-artifacts.md).
+[ADR 0009](https://github.com/FOGProject/fogproject/blob/stable/docs/adr/0009-plugins-become-installable-artifacts.md).
 
 Bundling is not a route third parties take. `lib/plugins/` is filled from a
 pinned `fog-plugins` release, so putting a plugin there means opening a PR
@@ -387,7 +387,7 @@ outside a hook — has no owner and always runs.
 
 > Before 1.6.0 a hook whose file path contained the string `plugins` was
 > force-activated regardless of its flag, so `$active` was decorative for every
-> plugin hook. See [ADR 0017](https://github.com/FOGProject/fogproject/blob/working-1.6/docs/adr/0017-hook-dispatch-contract.md).
+> plugin hook. See [ADR 0017](https://github.com/FOGProject/fogproject/blob/stable/docs/adr/0017-hook-dispatch-contract.md).
 
 The example ships three hooks:
 
@@ -656,7 +656,7 @@ redundant name for the same class.
 
 This replaced the old `class/ pages/ hooks/ …` layout, and it is not
 backwards compatible — that was decided deliberately (see
-[ADR 0035](https://github.com/FOGProject/fogproject/blob/working-1.6/docs/adr/0035-a-plugin-is-laid-out-like-core.md)). One consistent way to
+[ADR 0035](https://github.com/FOGProject/fogproject/blob/stable/docs/adr/0035-a-plugin-is-laid-out-like-core.md)). One consistent way to
 write FOG code was judged worth breaking third-party plugins written against
 the old shape.
 
@@ -1091,7 +1091,7 @@ you will get an answer you did not expect. Query your tables directly, as the
 example above does.
 
 Full reasoning, including why the events kept their `API_` prefix now that they
-fire for page routes too: [ADR 0006](https://github.com/FOGProject/fogproject/blob/working-1.6/docs/adr/0006-site-object-scope-boundary.md).
+fire for page routes too: [ADR 0006](https://github.com/FOGProject/fogproject/blob/stable/docs/adr/0006-site-object-scope-boundary.md).
 
 ---
 

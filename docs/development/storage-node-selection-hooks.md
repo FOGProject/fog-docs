@@ -155,4 +155,4 @@ Because the hooks live inside `StorageGroup` itself, *every* caller of these
 two methods is covered, including paths that don't fire the surrounding
 `*_NEW_SETTINGS` events — e.g. host tasking, the boot menu and the task queue.
 
-See [`packages/web/src/Items/StorageGroup.php`](https://github.com/FOGProject/fogproject/blob/working-1.6/packages/web/src/Items/StorageGroup.php).
+See [`packages/web/src/Items/StorageGroup.php`](https://github.com/FOGProject/fogproject/blob/stable/packages/web/src/Items/StorageGroup.php).

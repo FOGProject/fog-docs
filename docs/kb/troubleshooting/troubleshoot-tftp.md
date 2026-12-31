@@ -246,7 +246,7 @@ Start -> Control Panel -> View by "Small icons" -> Windows Firewall -> Turn Wind
 
 ### Configuring firewall on Linux
 
-To set the firewall for Linux to only allow what is necessary, please see the [FOG security](https://wiki.fogproject.org/wiki/index.php?title=FOG_security "FOG security") article.
+To set the firewall for Linux to only allow what is necessary, please see the [[kb/how-tos/firewall|firewall configuration]] article.
 
   
 It's necessary to disable the Windows firewall when using windows for testing. The below image demonstrates disabling the firewall which allows TFTP traffic to pass.
@@ -295,9 +295,9 @@ See [IPXE](https://wiki.fogproject.org/wiki/index.php?title=IPXE "IPXE") for n
 
 **Articles related to ISC-DHCP**
 
-[BIOS and UEFI Co-Existence](https://wiki.fogproject.org/wiki/index.php?title=BIOS_and_UEFI_Co-Existence "BIOS and UEFI Co-Existence")
+[[kb/how-tos/bios-and-uefi-co-existence|BIOS and UEFI Co-Existence]]
 
-[ProxyDHCP with dnsmasq](https://wiki.fogproject.org/wiki/index.php?title=ProxyDHCP_with_dnsmasq "ProxyDHCP with dnsmasq")
+[[installation/network-setup/proxy-dhcp|ProxyDHCP with dnsmasq]]
 
 [FOG on a MAC](https://wiki.fogproject.org/wiki/index.php?title=FOG_on_a_MAC "FOG on a MAC")
 
@@ -313,7 +313,7 @@ See [IPXE](https://wiki.fogproject.org/wiki/index.php?title=IPXE "IPXE") for n
 
 -   Not required unless you have an unmodifiable DHCP server/
 
-[Using_FOG_with_an_unmodifiable_DHCP_server/_Using_FOG_with_no_DHCP_server](https://wiki.fogproject.org/wiki/index.php?title=Using_FOG_with_an_unmodifiable_DHCP_server/_Using_FOG_with_no_DHCP_server "Using FOG with an unmodifiable DHCP server/ Using FOG with no DHCP server")
+[[installation/network-setup/proxy-dhcp|Using FOG with an unmodifiable DHCP server or no DHCP server]]
 
 ## Non-Linux DHCP
 

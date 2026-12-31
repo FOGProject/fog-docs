@@ -33,7 +33,7 @@ debug output. This page covers how FOG does it and how to do it yourself.
 
 FOG's iPXE is its own repository, **[FOGProject/fog-ipxe](https://github.com/FOGProject/fog-ipxe)**,
 pinned to an exact release tag by `FOG_IPXE_VERSION` in
-`packages/web/lib/fog/system.class.php`. The installer clones it to
+`packages/web/src/Base/System.php`. The installer clones it to
 `/opt/fog/ipxe` and checks out that tag.
 
 It is not a fork that tracks upstream loosely. It is upstream iPXE at a fixed
