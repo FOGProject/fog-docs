@@ -158,7 +158,7 @@ const inVersionTree = (slug) =>
 // index and must never be a Previous/Next target. It only surfaced once the
 // version trees stopped being the last thing in reading order, at which point
 // "Next" on the final Development page read "Not Found".
-const NOT_A_DESTINATION = new Set(["404", "tags"])
+const NOT_A_DESTINATION = new Set(["404", "tags", "whats-new"])
 
 function buildOrderedList(allFiles) {
   const visible = allFiles.filter(

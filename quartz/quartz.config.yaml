@@ -161,8 +161,8 @@ plugins:
   - source: "@quartz-community/explorer"
     enabled: true
     options:
-      # Keep the release pages (docs/1.6/index.md and later) out of the sidebar.
-      # They are reached through the "What's new" page.
+      # Keep the "What's new" page and the release pages (docs/1.6/index.md and
+      # later) out of the sidebar. The "What's new" pill opens them.
       #
       # Supplying filterFn REPLACES the plugin default, so the "tags" exclusion
       # has to be repeated here or the tag tree comes back.
@@ -173,6 +173,7 @@ plugins:
         (node) => {
           if (node.slugSegment === "tags") return false
           if (node.slugSegments.length === 1) {
+            if (node.slugSegment === "whats-new") return false
             if (node.slugSegment === "1.6" || node.slugSegment === "1.7" || node.slugSegment === "1.8" || node.slugSegment === "1.9") return false
           }
           return true
