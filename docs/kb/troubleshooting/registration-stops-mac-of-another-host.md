@@ -53,11 +53,11 @@ The other host then lost it.
   database server.
 
 FOG makes no host in these cases, so you have nothing to clean up. There is one
-exception. When another request already uses the new host, FOG keeps it, and FOS
-adds this line:
+exception. When another request already uses the new host, or FOG cannot remove
+it, FOG keeps it, and FOS adds this line:
 
 ```text
-The new host stays, because another request uses it. Check it in the host list.
+The new host stays, because FOG could not remove it safely. Check it in the host list.
 ```
 
 Then open that host and check its MAC addresses. The error log of the web server
