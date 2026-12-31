@@ -3,6 +3,8 @@ title: Gestion des nœuds de stockage
 description: La page d'accueil de la documentation FOG, avec la navigation vers les différentes sections
 aliases:
     - Storage Node Management
+    - 1.6/management/web/storage-node
+    - storage-node-versions
 context_id: storage-node
 tags:
     - storage

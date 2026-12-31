@@ -5,6 +5,8 @@ context_id: referential-integrity
 aliases:
     - Referential Integrity
     - Foreign Keys
+    - 1.6/kb/reference/referential-integrity
+    - referential-integrity-versions
 tags:
     - 1_6-changes
     - database
@@ -18,7 +20,7 @@ tags:
 
 >[!info] FOG 1.6
 >This page describes FOG 1.6. See the
->[[1.5/kb/reference/referential-integrity|1.5 version]] of this page for FOG
+>[1.5 version](https://docs.fogproject.org/en/1.5/kb/reference/referential-integrity/) of this page for FOG
 >1.5, which has no database-level enforcement at all — cleanup after a delete
 >is PHP's job, and nothing stops an orphaned reference.
 
@@ -26,7 +28,7 @@ Up to and including FOG 1.5, nothing in the database itself recorded that one
 record pointed at another; cleaning up after a delete was the job of the PHP
 that ran the delete, and a path that forgot a dependent table left rows behind
 pointing at something that no longer existed. See the
-[[1.5/kb/reference/referential-integrity|1.5 version]] of this page for what
+[1.5 version](https://docs.fogproject.org/en/1.5/kb/reference/referential-integrity/) of this page for what
 that means in practice on that version.
 
 FOG 1.6 declares those relationships in the database. The rules below are
@@ -92,7 +94,7 @@ and a running multicast session on the group ends with it.
 >[!warning]
 >Before 1.6 this delete was allowed and silently orphaned whatever was
 >pointing at the group — see the
->[[1.5/kb/reference/referential-integrity|1.5 version]] of this page. On one
+>[1.5 version](https://docs.fogproject.org/en/1.5/kb/reference/referential-integrity/) of this page. On one
 >real installation, deleting a single storage group left three storage nodes
 >belonging to nothing.
 

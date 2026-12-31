@@ -6,6 +6,8 @@ aliases:
     - .fogsettings
     - The .fogsettings file
     - Fog Server install settings
+    - 1.6/management/server/install-fogsettings
+    - install-fogsettings-versions
 tags:
     - install
     - settings

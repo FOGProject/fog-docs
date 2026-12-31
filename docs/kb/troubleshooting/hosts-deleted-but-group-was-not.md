@@ -48,7 +48,7 @@ then the database refused to delete the group.
 - **To finish the delete:** correct the database fault that the message or the
   FOG error log names. Then delete the group again.
 - **To get the hosts back:** restore them from
-  [[1.6/management/web/config#Recently Deleted|Recently Deleted]].
+  [[management/web/config#Recently Deleted|Recently Deleted]].
 
 ## A restore says that the database could not be read
 

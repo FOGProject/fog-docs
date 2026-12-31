@@ -2,6 +2,8 @@
 title: Gestion des rapports
 aliases:
     - Report Management
+    - 1.6/management/web/reports
+    - reports-versions
 description: page d'index des rapports
 context_id: reports
 tags:

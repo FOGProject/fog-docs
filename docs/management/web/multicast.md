@@ -4,6 +4,8 @@ aliases:
     - Multicast
     - Multicast Sessions
     - Multicast Deploy
+    - 1.6/management/web/multicast
+    - multicast-versions
 description: How FOG multicast sessions work, how clients join them, how to configure concurrent sessions, and how to run multicast across multiple sites
 context_id: multicast
 tags:
@@ -249,7 +251,7 @@ Each of these forms has an **Image generation** field:
 - **A group:** open the group and start a **Multi-Cast** task. The list shows
   the generations of the image that you select in the form.
 - **A named session:** create a session (see
-  [[1.6/management/web/multicast#Creating a session|Creating a session]]). The
+  [[management/web/multicast#Creating a session|Creating a session]]). The
   list shows the generations of the session image that you select.
 
 The task or the session must start now. You cannot schedule an archived
@@ -280,7 +282,7 @@ If no node qualifies, FOG refuses the task or the session.
 >A site node sends an archived generation only if it holds the generation. If
 >it does not, another node sends the stream. The stream must then reach the
 >hosts across the link between the sites. See
->[[1.6/management/web/multicast#Multicast across multiple sites|Multicast across multiple sites]].
+>[[management/web/multicast#Multicast across multiple sites|Multicast across multiple sites]].
 
 ### How the session behaves
 
@@ -328,7 +330,7 @@ The cancel includes the hosts with no site.
 
 A user who is limited to sites but has no site cannot create a session. FOG shows
 `Your account has no site, so it cannot make a multicast session.` Give the user a
-site first. See [[1.6/management/web/site-scoping|Site scoping]].
+site first. See [[management/web/site-scoping|Site scoping]].
 
 You cannot change the site of a session. When you delete a site, its sessions
 become sessions for all sites.
@@ -446,7 +448,7 @@ A group task cannot join an archived session by name. FOG refuses a group task
 that names an archived session of an image that the task deploys.
 
 For a machine with no host record, see
-[[1.6/management/fos/using-fog-boot-menu#When FOG refuses a multicast join|When FOG refuses a multicast join]].
+[[management/fos/using-fog-boot-menu#When FOG refuses a multicast join|When FOG refuses a multicast join]].
 
 ## Join by PIN
 
@@ -482,7 +484,7 @@ A month and a year follow the calendar. FOG disables a unit that is longer than
 **Request PIN**. With both fields empty, it shows **Default lifetime: 1 hour**.
 The window shows an error and sends nothing when **Expires at** is not later
 than now, when the lifetime is under 1 minute, or when it is over the maximum.
-See [[1.6/management/web/images#PIN lifetime|PIN lifetime]] for the messages.
+See [[management/web/images#PIN lifetime|PIN lifetime]] for the messages.
 
 FOG shows the PIN one time. FOG stores only a SHA-256 hash of it, so FOG cannot
 show it again. Request a new PIN if you lose it.
@@ -527,7 +529,7 @@ shows `This host is not in a site this account manages.`
 
 The refusal does not count as a wrong PIN. The PIN stays usable on other hosts.
 FOG does not refuse a pending or unregistered host for its site. See
-[[1.6/management/fos/using-fog-boot-menu#Site scope of the console login|Site scope of the console login]].
+[[management/fos/using-fog-boot-menu#Site scope of the console login|Site scope of the console login]].
 
 ### When a PIN stops working
 
@@ -568,7 +570,7 @@ address, and the whole server.
 | 50 wrong PINs on the whole server in 5 minutes | PIN entry is paused for every client for 5 minutes |
 
 A wrong PIN for **Deploy Image by PIN** counts in the same budget. See
-[[1.6/management/web/images#Deploy Image by PIN|Deploy Image by PIN]].
+[[management/web/images#Deploy Image by PIN|Deploy Image by PIN]].
 
 A locked client gets the lockout message, even when it sends the right PIN. The
 lockout affects PIN entry only. The join by username and password is not
@@ -733,7 +735,7 @@ The table shows five more columns after **Previous rate**:
 | VLAN | The PVID, then the VLAN list in brackets, for example `30 (30,40)`. |
 | Last network discovery | When the Network Discovery task last reported for the host. |
 
-FOG shows the adapter of the host's primary MAC address only. The session images through that adapter. A second adapter on another switch does not show here. To see every adapter, open the [[1.6/management/web/hosts#Network Discovery tab|Network Discovery tab]] of the host.
+FOG shows the adapter of the host's primary MAC address only. The session images through that adapter. A second adapter on another switch does not show here. To see every adapter, open the [[management/web/hosts#Network Discovery tab|Network Discovery tab]] of the host.
 
 **Not discovered** means that FOG has no Network Discovery row for the host's primary MAC address. The task never ran on the host, or it ran before the primary MAC address changed. A task whose host was deleted also shows **Not discovered**. To fill the columns, run the Network Discovery task on the host. See [[management/web/tasks#Network Discovery|Task Management]].
 
@@ -965,7 +967,7 @@ is being created. Try again." and creates nothing. The API answers `503`.
 >where the host was, so only that group's master ever transmitted, and the
 >Location plugin was not consulted when tasking. Rearranging storage groups on
 >an older release will not help. This is still current behavior on FOG 1.5 —
->see the [[1.5/management/web/multicast#Multicast across multiple sites|1.5 version]]
+>see the [1.5 version](https://docs.fogproject.org/en/1.5/management/web/multicast/#multicast-across-multiple-sites)
 >of this page. Keep multicast within the site holding the master and use
 >unicast elsewhere until you upgrade.
 
@@ -988,7 +990,7 @@ For IPv4 or IPv6, FOG picks the address of the node in this order:
 - The primary address, if it is an address of that family.
 - A host name primary address, resolved in that family.
 - The first extra address of that family from the **Addresses** tab. See
-  [[1.6/management/web/storage-node#Addresses (1.6)|Storage Node Management]].
+  [[management/web/storage-node#Addresses (1.6)|Storage Node Management]].
 
 FOG never uses an address of the other family.
 
@@ -1019,7 +1021,7 @@ family. A deploy with another family starts a new session.
 >[!info] Applies to FOG 1.7 and later
 >This section applies to FOG 1.7 and later. It needs a FOS release that includes IPv6 multicast (FOGProject/fos#210).
 
-FOG runs an IPv6 multicast session when the IP Address of the storage node is an IPv6 literal, for example `fd00:f06:0:1::1`. A node that you enter by host name stays IPv4. To send a session in IPv6 from a node with an IPv4 primary address, add an IPv6 address on its **Addresses** tab and choose **IPv6** in [[1.6/management/web/multicast#Multicast IP family|Multicast IP family]]. Upper case, lower case, and brackets are all accepted. FOG compares the canonical form of the address.
+FOG runs an IPv6 multicast session when the IP Address of the storage node is an IPv6 literal, for example `fd00:f06:0:1::1`. A node that you enter by host name stays IPv4. To send a session in IPv6 from a node with an IPv4 primary address, add an IPv6 address on its **Addresses** tab and choose **IPv6** in [[management/web/multicast#Multicast IP family|Multicast IP family]]. Upper case, lower case, and brackets are all accepted. FOG compares the canonical form of the address.
 
 The session works the same way as an IPv4 session. It waits for the hosts in the task, as set by the session waiting time and the maximum wait. It drops a host that stops answering. It starts on the same signals. There is no new setting.
 
@@ -1063,7 +1065,7 @@ To turn it on, tick `FOG_MULTICAST_BUDGET_ADMISSION` under **FOG Configuration
 **The budget.** The budget of a node is its **Imaging Bandwidth Budget
 (Mbit/s)** field on the storage node page. When the field is 0, the default,
 the budget is the link speed the node reports. Set a lower value to leave room
-for other traffic. See [[1.6/management/web/storage-node#Imaging Bandwidth Budget (1.6)|Imaging Bandwidth Budget]].
+for other traffic. See [[management/web/storage-node#Imaging Bandwidth Budget (1.6)|Imaging Bandwidth Budget]].
 
 **The demand of a session.** FOG predicts the rate of a session from the
 imaging history of its hosts. The session rate is the rate of its slowest

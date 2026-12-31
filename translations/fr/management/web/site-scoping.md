@@ -6,6 +6,8 @@ aliases:
     - Site Plugin
     - Object Scoping
     - Multi-Site
+    - 1.6/management/web/site-scoping
+    - site-scoping-versions
 description: Comment le greffon Site restreint l'accès d'un utilisateur aux seules machines, aux seuls utilisateurs et aux seuls groupes appartenant à son site
 context_id: site-scoping
 tags:

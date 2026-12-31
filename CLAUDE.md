@@ -31,19 +31,19 @@ remains the single source of truth for content — nothing is copied or
 symlinked into `quartz/content/`.
 
 The tests in this repo (`node --test "scripts/*.test.mjs"`) cover the
-translation pipeline's helpers, the anchor checker, and the version-split
-checker. There are no linters. Beyond the tests, validation is three commands:
+translation pipeline's helpers, the anchor checker, the navigation checker
+and the redirects to the 1.5 docs. There are no linters. Beyond the tests, validation is three commands:
 
 ```bash
 cd quartz && npm run docs:build        # broken wikilinks, duplicate context_ids
 node scripts/check-anchors.mjs         # broken #fragments (needs the build)
-node scripts/check-version-split.mjs   # the 1.5/1.6 split invariants
+node scripts/check-nav.mjs             # the navigation and the release pages
 node scripts/show-nav.mjs <folder>...  # the Explorer sidebar order
 ```
 
 The build catches structural problems only. Broken anchors, line-wrapped
-wikilinks, unescaped table pipes, a page silently missing from the nav, and
-every 1.5/1.6 split invariant are all **silent** — the page renders and
+wikilinks, unescaped table pipes, and a page
+silently missing from the nav are all **silent** — the page renders and
 misdirects the reader. That is what the scripts are for; see
 [VERSIONING.md](VERSIONING.md) for the remaining manual checks.
 
@@ -155,49 +155,23 @@ node scripts/rtd-build.mjs --language fr -o /tmp/fr-site
 - The old RST/Sphinx source has been fully removed; Markdown/Quartz is the
   only current format (full history is still in git if ever needed).
 
-## Version-split pages (FOG 1.5 / 1.6)
+## FOG versions
 
-The site documents both FOG lines at once. `docs/1.5/` and `docs/1.6/` hold
-only the pages where the two genuinely diverge; the other ~90 pages are shared
-and live at their normal topic path. **[VERSIONING.md](VERSIONING.md) is the
-authoritative runbook** — how to fork a page, and how to undo the whole split
-when 1.5 is deprecated. Read it before adding or changing a versioned page.
+The site describes FOG 1.6 and later, with one page for each topic. FOG 1.5 has its
+own frozen copy on the `1.5` branch, published at `/en/1.5/`.
+**[VERSIONING.md](VERSIONING.md) has the rules.** Read it before you add a feature of a
+new release. The short form:
 
-The rules that must not be broken:
-
-- **A page is forked only where 1.5 and 1.6 genuinely differ.** The default is
-  one shared page. Forking a page that does not need it doubles the maintenance
-  and gives the reader a pointless decision.
-- **A forked topic is three files, never two**: `docs/1.5/<path>.md`,
-  `docs/1.6/<path>.md`, and an unversioned **chooser** at `docs/<path>.md` that
-  says what differs and links both. The chooser is not optional — the Explorer
-  builds the sidebar from folder structure alone, so without it the topic
-  vanishes from the nav entirely and nothing warns.
-- **The 1.6 page owns the unsuffixed `context_id`, `title` and `aliases`**, so
-  `/{context_id}` permalinks always resolve to the newest docs. 1.5 takes
-  `-1.5` on the `context_id` and `(1.5)` on the title/aliases. The chooser takes
-  `<basename>-versions` and **declares no `aliases` at all**.
-- **Every chooser carries the `version-chooser` tag.** That tag is the
-  inventory the teardown runbook works from.
-- **A 1.6-only feature is not forked and gets no chooser.** It lives at the
-  unversioned path with an "applies to FOG 1.6 and later" callout.
-- **Inside a version tree, links to forked pages must carry that same version**
-  — including a page linking its own headings. An unversioned link there
-  resolves to the chooser and silently drops the `#anchor`. From outside the
-  trees, an unversioned link is correct: it lands on the chooser.
-- **The version trees are hidden from the sidebar** by the Explorer's
-  `filterFn`, so each forked topic appears in the nav exactly once — as its
-  chooser, in its own section. The 1.5/1.6 pages are reached through the
-  chooser, the pinned pills, and search. Supplying a `filterFn` replaces the
-  plugin default, so the `tags` exclusion must be repeated in it, and
-  `prev-next-nav` must exclude the same trees.
+- **Never fork a page for a FOG version.** A newer feature gets an
+  `>[!info] Applies to FOG 1.9 and later` callout.
+- `docs/1.6/`, `docs/1.7/` and so on hold only `index.md`, the list of what changed in
+  that release. `docs/whats-new.md` links to each. One pill opens it.
 - **Reading order is encoded twice and both copies must be edited together**:
   `quartz.config.yaml`'s Explorer `sortFn` and `prev-next-nav`'s
-  `TOP_ORDER`/`EXPLICIT_ORDER`. The `sortFn` is a string inside YAML, so they
-  cannot share a module — the duplication is structural.
+  `TOP_ORDER`/`EXPLICIT_ORDER`.
+- Do not remove a `1.6/...` alias: released FOG servers link to those addresses.
 
-`node scripts/check-version-split.mjs` enforces all of the above and needs no
-build. Run it after touching anything in this area.
+`node scripts/check-nav.mjs` enforces this and needs no build.
 
 ## Quartz build details
 

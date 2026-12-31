@@ -2,6 +2,8 @@
 title: Host Management
 aliases:
     - Host Management
+    - 1.6/management/web/hosts
+    - hosts-versions
 description: index page for hosts
 context_id: hosts
 tags:
@@ -34,7 +36,7 @@ Hosts](http://freeghost.sourceforge.net/videotutorials/hostinfo.html)
 -   **Offline Hosts**: up to 25 offline hosts, most recently seen first. A line below the table gives the number of offline hosts that are not listed. Click **Refresh** on the card to update it now.
 -   **Agent Versions**: every host with an enrolled agent, one row each, with its version and update state. The headline gives how many agents run the target version, for example "4 of 6 agents on 0.1.40". Click a host name to open that host. Click a version to open the host list filtered to it. Click **refused** or **cannot** to open the hosts in that update state. Search, sort, and page the table like any host list. The table loads when you open the page and does not update every 30 seconds. Click **Refresh** on the card to reload the table and the headline.
 
-**Disk issues** counts the hosts whose latest disk health report has a failing or hot disk. See [[disk-health-check#Where the result shows|Where the result shows]] and [[1.6/management/web/reports|Report Management]].
+**Disk issues** counts the hosts whose latest disk health report has a failing or hot disk. See [[disk-health-check#Where the result shows|Where the result shows]] and [[management/web/reports|Report Management]].
 
 Online and offline come from the `FOGPingHosts` service, as the **Ping Status** column does (see [[#Host Status]]). A host that the service has not tested yet counts in **Hosts** only. When *FOG\_HOST\_LOOKUP* is off, **Online** and **Offline** show "—".
 
@@ -105,7 +107,7 @@ tag columns, but it does not write the tag values to the hosts.
 
 ## Adding a new host
 
-[[1.6/management/web/storage-node#Adding a Storage Node|Adding a Storage Node]]
+[[management/web/storage-node#Adding a Storage Node|Adding a Storage Node]]
 
 ### Method 1: Adding a new host via Full registration
 
@@ -138,7 +140,7 @@ tag columns, but it does not write the tag values to the hosts.
     wired only), serial number(if available in BIOS), Make/Model, and
     other Hardware information with the FOG server.
 
--   For more information on these commands please see: [[1.6/management/fos/using-fog-boot-menu#Perform Full Registration and Inventory|Perform Full Registration and Inventory]]
+-   For more information on these commands please see: [[management/fos/using-fog-boot-menu#Perform Full Registration and Inventory|Perform Full Registration and Inventory]]
 
 ### Method 2: Adding a new host via Quick Registration
 
@@ -340,14 +342,14 @@ let the rules choose, leave **Automatic**. See
 >[!note]
 >The CSV format changed significantly in FOG 1.6 (headered **or**
 >positional columns, an `associations` column for groups/snapins/printers,
->and name-resolved foreign keys). See [[1.6/kb/reference/csv_import_export|CSV Import / Export]]
+>and name-resolved foreign keys). See [[kb/reference/csv_import_export|CSV Import / Export]]
 >for the full, current column layout and format rules — the safest workflow
 >is **Export → edit → Import**, so you always start from a file FOG already
 >considers valid.
 >
 >On FOG 1.5, the CSV format is strictly positional with no header row and no
 >`associations` column — see the
->[[1.5/management/web/hosts|1.5 version]] of this page for that layout.
+>[1.5 version](https://docs.fogproject.org/en/1.5/management/web/hosts/) of this page for that layout.
 
 #### Importing the File
 
@@ -412,7 +414,7 @@ its menu: click the arrow. Each action stays off until the selection fits it:
 **Multi-Cast** opens the **Queue Task** form, because one session needs one
 image. An action shows only for a user who may task hosts and may start that
 task type. Use **Queue Task** for a task that needs options, for example to
-[[1.6/management/web/images#Deploy an archived generation|deploy an archived generation]].
+[[management/web/images#Deploy an archived generation|deploy an archived generation]].
 
 ### Recover a deleted host
 
@@ -439,7 +441,7 @@ Viewing entries requires `host.view`. **Restore** requires `host.create` and
 **Delete permanently** requires `host.delete`. Your current site access
 applies to the archived host. FOG records these actions in the audit log.
 The shared retention window also applies to hosts. See
-[[1.6/management/web/config#Recently Deleted|Recently Deleted]].
+[[management/web/config#Recently Deleted|Recently Deleted]].
 
 ### General
 
@@ -589,7 +591,7 @@ and the hardware data change.
 
 The account that signs in needs `host.edit` on a host in its sites. FOG refuses
 a host with an active task. See
-[[1.6/management/fos/using-fog-boot-menu#Replace Existing Host|Replace Existing Host]]
+[[management/fos/using-fog-boot-menu#Replace Existing Host|Replace Existing Host]]
 for the steps, what FOG resets, and the refusals.
 
 ### Host Status
@@ -606,7 +608,7 @@ service could reach the machine the last time it ran.
 >
 >The port and the timeout are settings in 1.6: **FOG Configuration** →
 >**FOG Settings** → **Ping Host Settings**. See
->[[1.6/kb/reference/ping-hosts-service|The Ping Hosts Service]] for how to choose them.
+>[[kb/reference/ping-hosts-service|The Ping Hosts Service]] for how to choose them.
 
 -   Hosts are looked up by **name**, so you need an internal DNS server tied in
     with your DHCP server, so that when a DHCP address is handed out the DNS
@@ -673,7 +675,7 @@ where the two disagree:
 | old | old | the machine has genuinely been off since the later of the two |
 
 The second row is the one worth acting on. Full detail, including how to pick a
-port for a mixed fleet: [[1.6/kb/reference/ping-hosts-service|The Ping Hosts Service]].
+port for a mixed fleet: [[kb/reference/ping-hosts-service|The Ping Hosts Service]].
 
 ### Secure Boot state
 
@@ -748,7 +750,7 @@ To start a check without an image task, use the Disk Diagnostics task. See [[man
 
 ### Performance tab
 
-The **Performance** tab of a host is under the **History** menu. It is read only. It has one row for each run of the Performance Test task, newest first. The columns are Date, Disk, Disk MB/s, Network MB/s, Decompress MB/s, Ratio, Format, Limited by, Kernel and Init. A rate of `not measured` means that FOS skipped the stage. **Limited by** names the slowest stage. In FOG 1.9 and later, the link **Compare with this model** opens the [[1.6/management/web/reports#The Performance Report|Performance Report]] for the model of the host. See [[slow-imaging-performance|Slow Imaging — How to Measure Where the Time Goes]].
+The **Performance** tab of a host is under the **History** menu. It is read only. It has one row for each run of the Performance Test task, newest first. The columns are Date, Disk, Disk MB/s, Network MB/s, Decompress MB/s, Ratio, Format, Limited by, Kernel and Init. A rate of `not measured` means that FOS skipped the stage. **Limited by** names the slowest stage. In FOG 1.9 and later, the link **Compare with this model** opens the [[management/web/reports#The Performance Report|Performance Report]] for the model of the host. See [[slow-imaging-performance|Slow Imaging — How to Measure Where the Time Goes]].
 
 ### Firmware tab
 
@@ -818,7 +820,7 @@ opens as *Edit selected hosts*. To edit every host in a group, open the group
 and use **Mass edit** on its **Host Associations** tab instead. It opens the
 same form over the group's current members, so you do not have to filter and
 select them here. See
-[[1.6/management/web/groups#Settings that are no longer on the group page|Group Management]].
+[[management/web/groups#Settings that are no longer on the group page|Group Management]].
 
 This is where the settings that used to be pushed from a group page now live —
 image, kernel, kernel arguments, primary disk, init, product key, BIOS and EFI
@@ -885,7 +887,7 @@ rather than picking one of them to show you.
 >can be repeated. Those group-page controls are **gone** in 1.6. The group
 >page has a **Mass edit** button instead, which opens this same form over the
 >group's members. See
->[[1.6/management/web/groups#Settings that are no longer on the group page|Group Management]]
+>[[management/web/groups#Settings that are no longer on the group page|Group Management]]
 >for the complete map of where each one went.
 >
 >**Power Management** used to be the exception here, and is not any more. A
@@ -950,7 +952,7 @@ with the other tasks.
 >These three are one-offs — nothing is written down and nothing repeats.
 >"Every weeknight at 22:00" is a power schedule: set it on the host's own
 >**Power Management** tab, or grant it from a group so every member gets it. See
->[[1.6/management/web/groups#What a group gives its members|Group Management]].
+>[[management/web/groups#What a group gives its members|Group Management]].
 
 >[!info] FOG 1.6
 >Shutting down or restarting a *selection* could not be asked for before —
@@ -983,4 +985,4 @@ only works on groups that already exist.
 >to its members rather than copying them, so adding forty machines to a group
 >is all it takes for those machines to receive what the group holds — there is
 >no second step and no button to press afterwards. Removing a host takes them away again. See
->[[1.6/management/web/groups|Group Management]].
+>[[management/web/groups|Group Management]].

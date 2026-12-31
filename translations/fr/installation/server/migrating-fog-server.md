@@ -5,6 +5,8 @@ aliases:
     - Migrating FOG Server
     - FOG Server Migration
     - Moving FOG To A New Server
+    - 1.6/installation/server/migrating-fog-server
+    - migrating-fog-server-versions
 context_id: migrating-fog-server
 tags:
     - install

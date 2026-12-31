@@ -2,6 +2,8 @@
 title: Secure Boot - MOK enrollment (Routes A and B)
 aliases:
     - Secure Boot - MOK enrollment
+    - 1.6/kb/how-tos/secure-boot-mok-enrollment
+    - secure-boot-mok-enrollment-versions
 description: Enroll FOG's Secure Boot certificate on a client via MokManager, from a live USB or straight from the FOG boot menu
 context_id: secure-boot-mok-enrollment
 tags:
@@ -16,7 +18,7 @@ tags:
 >Routes A and B below work identically on 1.5 — the Secure Boot config page,
 >the enrollment kit and the boot menu entry are all present there too. Only
 >the Setup Mode alternative referenced below is 1.6-only. See the
->[[1.5/kb/how-tos/secure-boot-mok-enrollment|1.5 version]] of this page.
+>[1.5 version](https://docs.fogproject.org/en/1.5/kb/how-tos/secure-boot-mok-enrollment/) of this page.
 
 # Secure Boot: MOK enrollment
 
@@ -27,7 +29,7 @@ security property, not a limitation. If your firmware can be put into
 [[secure-boot-setup-mode-enrollment|Setup Mode enrollment]] (FOG 1.6). For
 the concepts behind any of this (why signing is needed, the CA/leaf split,
 what "MOK" actually refers to), start at
-[[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]].
+[[kb/how-tos/secure-boot-signing|Secure Boot signing]].
 
 Repeat per machine. **You do not need to turn Secure Boot off to do this**,
 and you should not: both routes below work with it left on.
@@ -37,7 +39,7 @@ The FOG web UI has a Secure Boot page at **Imaging → Boot → Secure Boot** (*
 The **This server** card shows:
 
 - whether the server signs its FOS kernels, and whether automatic enrollment is ready
-- your certificate's fingerprint, SHA-256 and SHA-1, each with a **Copy** button (see [[1.6/kb/reference/pki-glossary#fingerprint-aka-thumbprint|fingerprint]]). The USB script shows the SHA-256. The blue MOK Manager screen shows the SHA-1 under **View key**.
+- your certificate's fingerprint, SHA-256 and SHA-1, each with a **Copy** button (see [[kb/reference/pki-glossary#fingerprint-aka-thumbprint|fingerprint]]). The USB script shows the SHA-256. The blue MOK Manager screen shows the SHA-1 under **View key**.
 - **Downloads:** the enrollment kit
 
 | File | What it is |
@@ -58,7 +60,7 @@ The **Enroll a computer** card gives the steps, under one of two headings:
 >screen does not open after the **Enroll Secure Boot** task. `snponly.efi` in
 >the TFTP root is signed only by this server, so a computer that does not have
 >this server's certificate in `db` refuses it with Secure Boot on. A MOK is not
->enough. See [[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]].
+>enough. See [[kb/reference/secure-boot-trust-stores|The two trust stores]].
 >For arm64, and for HTTPS netboot with a private CA, see **DHCP boot files for
 >Secure Boot** on the Secure Boot page.
 
@@ -138,7 +140,7 @@ in `Enroll key from disk` without you carrying anything to the machine.
 >Nor can you point DHCP straight at `mmx64.efi` to get the same effect. It is
 >signed by iPXE, not Microsoft, so the firmware — which checks the first binary
 >against `db` alone (see
->[[1.6/kb/how-tos/secure-boot-signing#the-chain-you-are-building|the chain]]) — will refuse to
+>[[kb/how-tos/secure-boot-signing#the-chain-you-are-building|the chain]]) — will refuse to
 >launch it. It boots here only because iPXE loads it
 >*through shim's verification protocol*, and shim trusts iPXE's certificate.
 
@@ -312,9 +314,9 @@ on throughout.
 
 ## See also
 
-- [[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]] — `db` vs `MokList`, and which one your boot path consults
-- [[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]] — start here for the concepts
+- [[kb/reference/secure-boot-trust-stores|The two trust stores]] — `db` vs `MokList`, and which one your boot path consults
+- [[kb/how-tos/secure-boot-signing|Secure Boot signing]] — start here for the concepts
 - [[secure-boot-setup-mode-enrollment|Setup Mode enrollment]] — the unattended, FOG 1.6-only alternative
-- [[1.6/kb/reference/secure-boot-technical-details|Secure Boot technical details]]
-- [[1.6/kb/reference/pki-zones|FOG's Certificate Zones]]
-- [[1.6/kb/reference/pki-glossary|PKI & Secure Boot Glossary]]
+- [[kb/reference/secure-boot-technical-details|Secure Boot technical details]]
+- [[kb/reference/pki-zones|FOG's Certificate Zones]]
+- [[kb/reference/pki-glossary|PKI & Secure Boot Glossary]]

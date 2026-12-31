@@ -36,7 +36,7 @@ the node does not finish.
 From FOG 1.8, a storage node sends its archive and restore results to the FOG
 server, signed with the node's own report key. The FOG server makes the
 change only for a key that it has enrolled and approved. See
-[[1.6/management/web/storage-node#The report key of a node|The report key of a node]].
+[[management/web/storage-node#The report key of a node|The report key of a node]].
 
 | Line | Cause |
 |---|---|
@@ -53,7 +53,7 @@ change only for a key that it has enrolled and approved. See
   installer prints "The master accepted this node's report key." when the
   enrollment works.
 - For **no pin for the main server**, check the conditions in
-  [[1.6/management/web/storage-node#The report key of a node|The report key of a node]].
+  [[management/web/storage-node#The report key of a node|The report key of a node]].
   The FOG server must serve HTTPS (an `http-only` install sends nothing), its
   **FOG_WEB_HOST** setting must be its IP address, and an enabled storage node
   record at that address must hold the server's TLS pin.

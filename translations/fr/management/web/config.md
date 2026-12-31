@@ -3,6 +3,8 @@ title: Configuration FOG
 aliases:
     - Fog Configuration
     - Fog Config
+    - 1.6/management/web/config
+    - config-versions
 description: Documentation sur les paramètres de configuration de l'interface web
 context_id: config
 tags:

@@ -3,6 +3,8 @@ title: Greffons
 aliases:
     - Plugins
     - Plugin Management
+    - 1.6/management/web/plugins
+    - plugins-versions
 description: Activer le système de greffons, quels sont les greffons fournis, et comment installer un greffon tiers
 context_id: plugins
 tags:

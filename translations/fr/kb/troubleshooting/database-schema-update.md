@@ -3,6 +3,8 @@ title: Mises à jour du schéma de base de données
 aliases:
     - Database Schema Updates
     - Schema Updater
+    - 1.6/kb/troubleshooting/database-schema-update
+    - database-schema-update-versions
 description: Qui est autorisé à exécuter l'installeur/module de mise à jour du schéma de base de données de FOG, et que faire lorsqu'il ne s'exécute pas
 context_id: database-schema-update
 tags:

@@ -37,9 +37,9 @@ The entries show only on a computer that is not registered. The technician signs
 
 - FOG must use HTTPS.
 - The computer starts in UEFI mode on an x64 processor, with Secure Boot on.
-- The computer trusts the key of your FOG server. See [[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]].
+- The computer trusts the key of your FOG server. See [[kb/how-tos/secure-boot-signing|Secure Boot signing]].
 - The disk has one EFI system partition and no BitLocker volume.
-- The release is approved. See [[1.6/management/web/config#Firmware approval|Firmware approval]].
+- The release is approved. See [[management/web/config#Firmware approval|Firmware approval]].
 
 FOS installs a BIOS update by a one-time start entry of the firmware. Some models do not keep to a one-time start. FOS updates such a model only when its BIOS version was tested, and refuses the others.
 

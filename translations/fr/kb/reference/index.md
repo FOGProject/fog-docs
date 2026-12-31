@@ -2,6 +2,7 @@
 title: Référence
 aliases:
     - Reference
+    - 1.6/kb/reference/index
 description: page d'index des articles de référence
 context_id: reference-home
 tags:

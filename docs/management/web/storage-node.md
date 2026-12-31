@@ -3,6 +3,8 @@ title: Storage Node Management
 description: Storage groups, storage nodes and the master node, including the referential-integrity checks that run when you delete one
 aliases:
     - Storage Node Management
+    - 1.6/management/web/storage-node
+    - storage-node-versions
 context_id: storage-node
 tags:
     - 1_7-changes
@@ -63,7 +65,7 @@ share. A script that runs a file from a share reopens the hole. See
     7. Then you will be prompted for a username (typically fogstorage) 
     8. and a password that is located on the FOG server, that will allow the storage node to access the main FOG server's database. This information is located in the FOG management portal for convenience (on the main for server). It can be accessed via **Other Information** -> **FOG settings** -> section **FOG Storage Nodes**. 
     9. You will then be prompted to confirm your installation settings, if they are correct press **Y** end hit **Enter**. 
-    10. When installation completes, the install will produce a username and password that will be needed to add the storage node to the FOG management portal. Username is "fog", password is in /opt/fog/.fogsettings (see also [[1.6/management/server/install-fogsettings|.fogsettings]] )
+    10. When installation completes, the install will produce a username and password that will be needed to add the storage node to the FOG management portal. Username is "fog", password is in /opt/fog/.fogsettings (see also [[management/server/install-fogsettings|.fogsettings]] )
 
 >[!info] The installer registers the node
 >The storage node installer adds the node to the main server for you. When the node is new to the main server and the server has more than one storage group, the installer asks which group the node joins. The default answer is the group with the lowest ID. On a new server, that is the **default** group. With one group, the installer asks nothing. A node that the main server already has keeps its group, and the installer does not ask.
@@ -82,7 +84,7 @@ share. A script that runs a file from a share reopens the hole. See
     5. Enter any description you wish 
     6. Enter the IP address of the storage node you are adding. This must be the IP address of the node, DO NOT use a hostname here or the node will not function correctly. Each node needs its own address. If another node already uses it, FOG refuses the save with `Storage node <name> already uses this address.` (the API answers 409). The storage node installer adds the node for you, so check the node list before you add it by hand.
     7. Enter the maximum number of unicast clients you would like this node to handle at one time. The value that we recommend is 10. 
-    8. Is Master Node is a very dangerous settings, but for right now leave it unchecked, for more details please see: [[1.6/management/web/storage-node#Master Node Status|Master Node Status]] 
+    8. Is Master Node is a very dangerous settings, but for right now leave it unchecked, for more details please see: [[management/web/storage-node#Master Node Status|Master Node Status]] 
     9. Next, select the storage group you would like this member to be a part of, in our example we will pick **Default**
     10. Next, specify the image location on the storage node, typically **/images/**, your image location should always end with a **/**. 
     11. Next, you will want to check the box, to enable the node.
@@ -461,7 +463,7 @@ The buttons are below the table:
 | Button | What it does | Who sees it |
 |---|---|---|
 | **Edit selected** | Opens the **Edit storage pool** dialog. Select exactly one row first. | A user with `storagenode.edit` |
-| **Remove selected** | Removes the selected pools. See [[1.6/management/web/storage-node#Remove a pool\|Remove a pool]]. | A user with full access (`*`) |
+| **Remove selected** | Removes the selected pools. See [[management/web/storage-node#Remove a pool\|Remove a pool]]. | A user with full access (`*`) |
 | **Add storage pool** | Opens the **Add storage pool** dialog. | A user with full access (`*`) |
 
 Click anywhere on a row to select it. The row for the node's own folder cannot be
@@ -474,7 +476,7 @@ the node, as root. FOG never runs them from this page.
 ### How FOG chooses a pool for a new image
 
 A person who creates an image can choose
-[[1.6/management/web/images#Where a new image goes|**Automatic (most free space)**]].
+[[management/web/images#Where a new image goes|**Automatic (most free space)**]].
 FOG then reads the pools of the master node and takes the one with the most free
 space above its minimum. The state of the pools is at most one minute old.
 
@@ -511,7 +513,7 @@ NAS too. A user with `storagenode.edit` sees the state:
 | State | What it means | What to do |
 |---|---|---|
 | **OK** | The folder shows its ID. | Nothing |
-| **Shared by two groups** | A storage node of another storage group uses the same folder. A delete in one group removes the images of the other. | See [[1.6/management/web/storage-node#One image store in two storage groups\|One image store in two storage groups]]. |
+| **Shared by two groups** | A storage node of another storage group uses the same folder. A delete in one group removes the images of the other. | See [[management/web/storage-node#One image store in two storage groups\|One image store in two storage groups]]. |
 | **New** | FOG gives the store an ID, or records it, in the next pass. | Nothing. A pass runs every 4 hours by default (`FILEDELETEQUEUESLEEPTIME`), and when the FOGFileDeleter service starts. When the state stays after a pass, read the log of FOGFileDeleter. |
 | **No .mntcheck file** | The disk is possibly not mounted. | Mount the disk. For a new disk, run the FOG installer on the node, or make an empty `.mntcheck` file in the folder. |
 | **ID lost** or **Another ID** | The share is possibly not mounted, or the disk is new. | Mount the share. For a new disk, select the folder and click **Use as a new image store**. |
@@ -570,7 +572,7 @@ An extra storage pool of another storage node keeps the older copy of an image
 until that node confirms every file of the image that it has. Computers can
 still get the older copy from that node. FOG shows this on the **Integrity** tab
 of the image, and in a banner after 4 hours. See
-[[1.6/management/web/images#A storage pool that waits for the newest copy|A storage pool that waits for the newest copy]].
+[[management/web/images#A storage pool that waits for the newest copy|A storage pool that waits for the newest copy]].
 
 ### Remove a pool
 
@@ -592,7 +594,7 @@ When FOG cannot look in the pool, the message is:
 FOG could not look for older generations of images in this storage pool. They are in the folder <pool>/.chunks/fog-<ID>, if there are any. FOG does not delete them.
 ```
 
-A [[1.6/management/web/images#Move an image to another storage pool|move of an image]]
+A [[management/web/images#Move an image to another storage pool|move of an image]]
 can also leave a folder in the pool. The message then has one of these texts:
 
 ```
@@ -614,7 +616,7 @@ An image move uses this storage pool. Wait until the move ends, or cancel it on 
 
 >[!info] FOG 1.5
 >1.5.10.2482 and later have the same key and the same steps. See
->[[1.5/management/web/storage-node#A node that is its own FOG server|the 1.5 page]].
+>[the 1.5 page](https://docs.fogproject.org/en/1.5/management/web/storage-node/#a-node-that-is-its-own-fog-server).
 
 FOG servers sign the requests they send to each other with a shared key,
 `FOG_NODE_API_KEY`. A true storage node, installed with mode **S**, reads the
@@ -736,7 +738,7 @@ The NAS has no certificate pin, so the scope chooses it by an extra address with
 
 A client then uses the address on its own network, and each image is in one
 group. **Max Clients** counts for the whole NAS. For the rules, see
-[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
+[[management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
 
 Give the NAS one address in each network. The image data then does not go
 through a router or a firewall.
@@ -744,7 +746,7 @@ through a router or a firewall.
 A setup with several storage nodes for one NAS, one for each address, keeps
 working. Put these nodes in one storage group: FOG refuses a new node when a node of
 another group uses the same folder. See
-[[1.6/management/web/storage-node#One image store in two storage groups|One image store in two storage groups]]. Never give the NAS two addresses in the same network there. **Max
+[[management/web/storage-node#One image store in two storage groups|One image store in two storage groups]]. Never give the NAS two addresses in the same network there. **Max
 Clients** then counts for each node, so for each address. Set it on each node to
 the number of clients that one network may image at once.
 
@@ -790,10 +792,10 @@ selected** and **Add address** are below the table. Only a user with full access
 The **IP Address** field on the **General** tab stays the primary address.
 The extra addresses do not replace it. FOG uses an extra address when a
 multicast task asks for an IP family that the primary address does not have.
-See [[1.6/management/web/multicast#Multicast IP family|Multicast IP family]].
+See [[management/web/multicast#Multicast IP family|Multicast IP family]].
 On FOG 1.9 and later, image deploys and captures over NFS can use an extra
 address too. See
-[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
+[[management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
 
 To add an address:
 
@@ -935,8 +937,8 @@ Bandwidth** on the node create and edit pages. It sets how much bandwidth
 multicast sessions may use on this node. FOG uses it only when
 `FOG_MULTICAST_BUDGET_ADMISSION` is on. It also holds unicast deploys when
 `FOG_UNICAST_BUDGET_ADMISSION` is on. See
-[[1.6/management/web/multicast#Bandwidth budget per node|Bandwidth budget per node]]
-and [[1.6/management/web/multicast#Unicast deploys|Unicast deploys]].
+[[management/web/multicast#Bandwidth budget per node|Bandwidth budget per node]]
+and [[management/web/multicast#Unicast deploys|Unicast deploys]].
 
 - 0, the default, uses the link speed the node reports.
 - Set a lower value to leave room for other traffic, such as replication or
@@ -969,7 +971,7 @@ The server offers HTTPS for a deploy only when all of these are true:
   certificate from the main server, as it does at install.
 - The current version of the image is verified on that node. See the
   **Integrity** tab in
-  [[1.6/management/web/images#Integrity verification|Integrity verification]].
+  [[management/web/images#Integrity verification|Integrity verification]].
 
 If one of these is not true, the deploy uses NFS, as before. FOG shows no
 error.
@@ -1202,7 +1204,7 @@ A node pulls an image over HTTPS only when all of these are true:
 - The image is enabled, has replication on, and is in the node's group.
 - The current version of the image is verified on the master. See the
   **Integrity** tab in
-  [[1.6/management/web/images#Integrity verification|Integrity verification]].
+  [[management/web/images#Integrity verification|Integrity verification]].
 
 If one of these is not true, the master pushes the image to the node with FTP,
 as before.
@@ -1361,7 +1363,7 @@ more CPU time. In the lab, capture did not take longer on 12 CPUs.
 >You **can** have many storage nodes in a storage group. You **can** have one master storage node in a storage group. You **can not** have more than one master storage node in a storage group. You **must have** one master storage node for replication to take place to other nodes in the group. **If** a master storage node is set, all captures **first** go to the master storage node of the storage group the image is assigned to; and are **then** replicated to other storage nodes.
 
 >[!note]
->Master node status also decides which node transmits a multicast session, so a site whose node is not a master cannot serve multicast locally even with the image replicated to it. If you multicast to more than one site, see [[1.6/management/web/multicast#Multicast across multiple sites|Multicast across multiple sites]].
+>Master node status also decides which node transmits a multicast session, so a site whose node is not a master cannot serve multicast locally even with the image replicated to it. If you multicast to more than one site, see [[management/web/multicast#Multicast across multiple sites|Multicast across multiple sites]].
 
 ### Change the master of a storage group
 
@@ -1393,7 +1395,7 @@ page again. If a database error stops the change, FOG shows
 >[!info] FOG 1.6
 >1.5 has none of this referential-integrity checking — deleting a group or a
 >node there is unconditional and silently orphans anything pointing at it.
->See the [[1.5/management/web/storage-node|1.5 version]] of this page.
+>See the [1.5 version](https://docs.fogproject.org/en/1.5/management/web/storage-node/) of this page.
 
 A storage node **must** belong to a storage group. A group with no nodes is
 fine; a node in no group is not — it is invisible to replication and to
@@ -1412,7 +1414,7 @@ multicast, and nothing will ever assign it work.
   node, and a location (FOG 1.8 and earlier) that named that specific node falls
   back to choosing the best node in its group.
 
-For the full set of rules and what a refused delete looks like, see [[1.6/kb/reference/referential-integrity|Referential Integrity]].
+For the full set of rules and what a refused delete looks like, see [[kb/reference/referential-integrity|Referential Integrity]].
 
 ### Moving a master node
 
@@ -1426,7 +1428,7 @@ master.
 >[!warning] Choose a new master for the group that the node leaves
 >If the node was the master there, replication in that group stops until you
 >choose a new master. See
->[[1.6/management/web/storage-node#Change the master of a storage group|Change the master of a storage group]].
+>[[management/web/storage-node#Change the master of a storage group|Change the master of a storage group]].
 
 ## Information tab
 
@@ -1538,7 +1540,7 @@ time you select the node. **FOG Version** can show two other values:
 A user with view access to storage nodes or storage groups sees the integrity
 states and counts. The user does not see the failure details. Those are on the
 **Integrity** tab of the image. See
-[[1.6/management/web/images#Integrity verification|Integrity verification]].
+[[management/web/images#Integrity verification|Integrity verification]].
 
 ### Archive status on the overview pages
 
@@ -1554,7 +1556,7 @@ On **Storage Groups** → **Overview**, the line is under the integrity
 summary in the **Nodes** table. On **Storage Nodes** → **Overview**, the line
 is in the header of the **Images in the Storage Group** card. A node with no
 archive rows shows no line. See
-[[1.6/management/web/images#Generations tab|Generations tab]] for the states.
+[[management/web/images#Generations tab|Generations tab]] for the states.
 
 ### Imaging runs before the upgrade
 
@@ -1620,7 +1622,7 @@ A default install meets all of them.
 | The **FOG_WEB_HOST** setting is an IP address, not a host name. | Yes. The installer writes the server's IP address. |
 | The FOG server holds its own TLS pin in its node record. | Yes. The first replicator pass writes it. |
 | The node reaches the FOG server from its own address, with no NAT. | Depends on your network. |
-| The node enrolled its report key, and you approved it if it is pending. | Yes for a new node. See [[1.6/management/web/storage-node#The report key of a node\|The report key of a node]]. |
+| The node enrolled its report key, and you approved it if it is pending. | Yes for a new node. See [[management/web/storage-node#The report key of a node\|The report key of a node]]. |
 | The web server of the node can read the node key. | Yes. The installer sets `/etc/fog/pki/node/identity.key` to 0640 and its folder to 0750. The group is the group of the web user. |
 | Clients at a site can reach the web server of the FOG server. | Yes. FOS already needs this, because its `web=` names the FOG server. |
 | The installer manages the database. | Yes, unless you use `DB_external`. |

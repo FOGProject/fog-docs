@@ -8,6 +8,7 @@ aliases:
     - ClamAV
     - Anti-Virus
     - Antivirus
+    - 1.6/kb/reference/virus-scan-removed
 description: "FOG 1.6 removes the ClamAV virus scan task types and the virus table. Why it went, what the upgrade deletes, and what to do instead"
 context_id: virus-scan-removed
 tags:
@@ -23,7 +24,7 @@ tags:
 >FOG 1.5 offers two virus-scan task types and a Virus History view. **FOG 1.6
 >removes both**, and the database upgrade drops the table behind them. This
 >page explains what went and why. On 1.5 the feature is unchanged — see
->[[1.5/management/web/reports|Report Management (1.5)]].
+>[Report Management (1.5)](https://docs.fogproject.org/en/1.5/management/web/reports/).
 
 If you have upgraded to 1.6 and the **Virus Scan** and **Virus Scan -
 Quarantine** entries are missing from a host's or group's task list, they were
@@ -121,7 +122,7 @@ FOG's part in this is deployment and scheduling, which it is good at:
   package for you; otherwise a normal snapin running the vendor's silent
   installer does the job.
 - **Grant it to a group** so every member gets it, including hosts you add
-  later — see [[1.6/management/web/groups|Group Management]].
+  later — see [[management/web/groups|Group Management]].
 - **Let the antivirus schedule its own scans.** Every product worth deploying
   has scheduling built in, and it will run against a live system rather than
   against a disk that is not booted.
@@ -143,5 +144,5 @@ asked to scan.
 - [[tasks|Task Management]] — the task types that remain
 - [[snapins|Snapin Management]] and
   [[chocolatey-snapins|Install software with Chocolatey snapins]]
-- [[1.6/management/web/groups|Group Management]] — granting a snapin to every
+- [[management/web/groups|Group Management]] — granting a snapin to every
   member of a group

@@ -3,6 +3,8 @@ title: Fog Configuration
 aliases:
     - Fog Configuration
     - Fog Config
+    - 1.6/management/web/config
+    - config-versions
 description: Documentation on the configuration settings in the web ui
 context_id: config
 tags:
@@ -448,14 +450,14 @@ session or for an image. It shows the scope (**Multicast session** or
 it was created and expires, its state, and its mode. The **Mode** column shows
 **Unattended** or **Interactive** for an image PIN. It is blank for a session
 PIN. An unattended PIN skips the image confirmation. See
-[[1.6/management/web/images#Unattended deploy|Unattended deploy]]. You can
+[[management/web/images#Unattended deploy|Unattended deploy]]. You can
 revoke PINs here. The page
 needs the `task.task` permission. A user with the `bootpin.reveal` permission
 can also select one active image PIN and click **Reveal PIN**, below the list
 on the left, to show it again. See
-[[1.6/management/web/images#Show a PIN again|Show a PIN again]]. See
-[[1.6/management/web/multicast#Join by PIN|Join by PIN]] and
-[[1.6/management/web/images#Deploy Image by PIN|Deploy Image by PIN]].
+[[management/web/images#Show a PIN again|Show a PIN again]]. See
+[[management/web/multicast#Join by PIN|Join by PIN]] and
+[[management/web/images#Deploy Image by PIN|Deploy Image by PIN]].
 The **Created** and **Expires** times show in your display time zone. The length
 of a PIN and its default lifetime are set by `FOG_BOOT_PIN_LENGTH` and
 `FOG_BOOT_PIN_MINUTES` under **FOG Settings → Multicast Settings**. The person
@@ -468,7 +470,7 @@ who requests a PIN can give it a different lifetime, up to
 >**Administration → Recently Deleted** keeps a copy of each item that you
 >delete. You can restore the item from its copy, or delete the copy
 >permanently. FOG 1.8 and earlier keep a copy of iPXE menu items only. See
->[[1.6/management/web/config#Deleted Menu Items|Deleted Menu Items]].
+>[[management/web/config#Deleted Menu Items|Deleted Menu Items]].
 
 FOG makes the copy when you delete the item from its page, from a list, or
 through the API. The copy holds the item and the rows that belong to it.
@@ -482,7 +484,7 @@ restore and permanent delete writes an audit entry.
 
 | Type | The copy also holds |
 | --- | --- |
-| Host | Its MAC addresses and its assignments. See [[1.6/management/web/hosts#Recover a deleted host\|Recover a deleted host]] |
+| Host | Its MAC addresses and its assignments. See [[management/web/hosts#Recover a deleted host\|Recover a deleted host]] |
 | Printer | Its host, group and bundle assignments. See [[management/web/printers#Recover a deleted printer\|Recover a deleted printer]] |
 | iPXE menu item | Its password and its network restrictions |
 | Bundle | Its items, and its host, group and hardware model assignments |
@@ -648,7 +650,7 @@ when FOG removes the files. See the next section.
 ### Users, user groups, roles and sites
 
 A restore of these types needs `*`. See
-[[1.6/management/web/config#Who can restore and delete permanently|Who can restore and delete permanently]].
+[[management/web/config#Who can restore and delete permanently|Who can restore and delete permanently]].
 
 - A restored user comes back turned off, with no password and no API token.
   Set a new password, then turn on **Enabled** on the **General** tab. A user
@@ -660,7 +662,7 @@ A restore of these types needs `*`. See
   them. Create them again if the user needs them.
 - The user's sign-in IDs come back, so the same person can sign in through the
   directory again after you turn the user on. See
-  [[1.6/management/web/config#Sign-in IDs|Sign-in IDs]].
+  [[management/web/config#Sign-in IDs|Sign-in IDs]].
 - The user's webhook endpoints are not restored either, because each holds a
   signing secret. The restore notes count them.
 - Plugin grants of a user (LDAP and OIDC role grants) are not restored. The
@@ -717,7 +719,7 @@ types the same way.
 - A restore needs the create permission of the plugin's page. An OIDC provider,
   an LDAP server, and a copy that holds a role or user group mapping or a sign-in
   ID need `*`. See
-  [[1.6/management/web/config#Who can restore and delete permanently|Who can restore and delete permanently]].
+  [[management/web/config#Who can restore and delete permanently|Who can restore and delete permanently]].
 - An LDAP server comes back with its bind password exactly as it was stored.
   You do not have to enter it again.
 - A mapping to a role or a user group that no longer exists is not restored.
@@ -890,7 +892,7 @@ An older FOS sends no credential, so the server refuses its firmware inventory p
 
 >[!info] Applies to FOG 1.7 and later
 
-Two settings in the **Firmware** category hold a Firmware Update task, a Secure Boot dbx Update task, or a Deploy task with **Update firmware first**, before it starts. A Deploy task that does not update firmware first is never held. With [[1.6/management/web/config#Firmware updates before or after every deploy|FOG_FIRMWARE_WITH_DEPLOY]] on `before`, only a deploy with **Wait for the firmware update window** is held. Both are off by default. A Firmware Inventory task is never held.
+Two settings in the **Firmware** category hold a Firmware Update task, a Secure Boot dbx Update task, or a Deploy task with **Update firmware first**, before it starts. A Deploy task that does not update firmware first is never held. With [[management/web/config#Firmware updates before or after every deploy|FOG_FIRMWARE_WITH_DEPLOY]] on `before`, only a deploy with **Wait for the firmware update window** is held. Both are off by default. A Firmware Inventory task is never held.
 
 | Setting | Value | Effect |
 |---|---|---|
@@ -977,7 +979,7 @@ With `after`, the deploy finishes first and the firmware cannot delay or break i
 >[!info] FOG 1.6
 >This setting does not exist on FOG 1.5, which renders management tables with
 >an older, different JavaScript table library and has no scroll-mode toggle.
->See the [[1.5/management/web/config|1.5 version]] of this page.
+>See the [1.5 version](https://docs.fogproject.org/en/1.5/management/web/config/) of this page.
 
 The management list and export tables (Hosts, Images, Snapins, and so on) can
 page through records in one of two ways, controlled by a single install-wide
@@ -1292,7 +1294,7 @@ slovene
 
 >[!info] FOG 1.6
 >1.5 has no settings cache at all — every setting read hits the database
->directly, every time. See the [[1.5/management/web/config|1.5 version]] of
+>directly, every time. See the [1.5 version](https://docs.fogproject.org/en/1.5/management/web/config/) of
 >this page.
 
 FOG reads its global settings constantly — on every page load, and inside the
@@ -1403,7 +1405,7 @@ You can update the client kernel from the FOG web UI. Do these steps:
 
     > [!tip]
     > If you set a different name, you can set a host to use it in the
-    > [[1.6/management/web/hosts#Kernel|Kernel]] field.
+    > [[management/web/hosts#Kernel|Kernel]] field.
 
 -   Keep **Also download the matching initrd from this release** selected
     to update the initrd too. FOG uses the initrd from the same release and

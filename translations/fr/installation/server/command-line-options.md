@@ -2,6 +2,8 @@
 title: Options de ligne de commande de l'installeur FOG
 aliases:
     - Fog installer command line options
+    - 1.6/installation/server/command-line-options
+    - command-line-options-versions
 description: Options de ligne de commande de l'installeur FOG
 context_id: command-line-options
 tags:

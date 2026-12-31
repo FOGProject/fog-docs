@@ -1,5 +1,7 @@
 ---
 title: Base de connaissances
+aliases:
+    - 1.6/kb/index
 description: page d'index de la base de connaissances
 context_id: kb-home
 tags:

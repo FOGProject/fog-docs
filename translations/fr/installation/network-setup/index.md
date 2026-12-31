@@ -2,6 +2,7 @@
 title: Configuration réseau
 aliases:
     - Network Setup
+    - 1.6/installation/network-setup/index
 description: page d'index de installation\network-setup
 context_id: network-setup-home
 tags:

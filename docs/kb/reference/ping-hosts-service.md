@@ -4,6 +4,8 @@ aliases:
     - Ping Hosts
     - FOGPingHosts
     - Host Reachability
+    - 1.6/kb/reference/ping-hosts-service
+    - ping-hosts-service-versions
 description: How FOG decides whether a host is up, what the Last Ping and Last Check-In fields mean, and what changed in 1.6
 context_id: ping-hosts-service
 tags:
@@ -17,12 +19,12 @@ tags:
 
 >[!info] FOG 1.6
 >This page describes FOG 1.6. See the
->[[1.5/kb/reference/ping-hosts-service|1.5 version]] of this page for FOG 1.5,
+>[1.5 version](https://docs.fogproject.org/en/1.5/kb/reference/ping-hosts-service/) of this page for FOG 1.5,
 >which never sent a real ICMP ping and had no configurable port or timeout.
 
 `FOGPingHosts` is the background service that answers one question for every
 host in your database: *can the server reach it right now?* Its verdict is what
-the **Ping Status** column on [[1.6/management/web/hosts|Host Management]] shows, and since 1.6 it
+the **Ping Status** column on [[management/web/hosts|Host Management]] shows, and since 1.6 it
 also stamps the **Last Successful Ping** field on each host.
 
 This page explains what that verdict actually measures — which is not what most
@@ -33,7 +35,7 @@ people assume — and what changed in 1.6.
 >connection to a fixed port (445) with a fixed 2-second timeout, and neither
 >was configurable. Since 1.6 it sends a real echo request first and falls back
 >to the TCP check; see [[#It sends a real ping now]]. Full detail on the old
->behavior: [[1.5/kb/reference/ping-hosts-service|the 1.5 version of this page]].
+>behavior: [the 1.5 version of this page](https://docs.fogproject.org/en/1.5/kb/reference/ping-hosts-service/).
 
 ## What changed in 1.6
 
@@ -189,7 +191,7 @@ column is shown or not.
 >[!note] Older advice about this setting no longer applies
 >Long-standing documentation said to untick `FOG_HOST_LOOKUP` on fleets over
 >about 250 hosts to stop the host list being slow. On 1.5 that setting did
->nothing — see [[1.5/kb/reference/ping-hosts-service|the 1.5 version of this page]].
+>nothing — see [the 1.5 version of this page](https://docs.fogproject.org/en/1.5/kb/reference/ping-hosts-service/).
 >In 1.6 it does have an effect again: it controls whether the Ping
 >Status column is **shown**. Turn it off if the column is noise on your
 >fleet, not for speed.
@@ -299,6 +301,6 @@ a storage node from pinging your whole fleet.
 
 ## Related
 
-- [[1.6/management/web/hosts|Host Management]]
+- [[management/web/hosts|Host Management]]
 - [[fog-client-installation-options|FOG Client installation options]]
 - [[network-and-firewall-requirements|Network and firewall requirements]]

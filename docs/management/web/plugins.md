@@ -3,6 +3,8 @@ title: Plugins
 aliases:
     - Plugins
     - Plugin Management
+    - 1.6/management/web/plugins
+    - plugins-versions
 description: Turning the plugin system on, what the bundled plugins are, and how to install a third-party plugin
 context_id: plugins
 tags:
@@ -25,7 +27,7 @@ plugins written by other people.
 >[!info] FOG 1.6
 >This page describes FOG 1.6. The plugin system exists on 1.5.x too, but the
 >screens and what you can do with them are different enough that 1.5 has its
->own page: [[1.5/management/web/plugins|1.5 version]]. Enabling it is the
+>own page: [1.5 version](https://docs.fogproject.org/en/1.5/management/web/plugins/). Enabling it is the
 >same on both.
 
 ## Turning the plugin system on
@@ -41,7 +43,7 @@ Plugins are off until you enable them.
 Reload the UI and a **Plugins** entry appears in the main menu, taking you to
 **Plugin Management** — a single list of every plugin FOG can see. (On 1.5
 this is a gear wheel leading to a three-page workflow instead — see the
-[[1.5/management/web/plugins|1.5 version]] of this page.)
+[1.5 version](https://docs.fogproject.org/en/1.5/management/web/plugins/) of this page.)
 
 ## The Plugin Management list
 
@@ -283,7 +285,7 @@ change.
 
 ## The bundled plugins
 
-This is the 1.6 set. See the [[1.5/management/web/plugins|1.5 version]] of
+This is the 1.6 set. See the [1.5 version](https://docs.fogproject.org/en/1.5/management/web/plugins/) of
 this page for how it differs on the older line.
 
 | Plugin | What it does |
@@ -291,7 +293,7 @@ this page for how it differs on the older line.
 | **capone** | Match a machine's DMI value against a key you define and deploy the associated image, without registering the host first. FOG 1.8 and earlier. See [[#Capone is retired in FOG 1.9\|Capone is retired in FOG 1.9]] |
 | **directorygroups** | Keep a list of Active Directory domains, browse their OUs, and group hosts by OU. Replaces **ou**. See [[directory-groups\|Directory Groups]] |
 | **helloworld** | A skeleton example plugin — the reference for people writing their own |
-| **ldap** | Authenticate FOG users against an LDAP or Active Directory server. Needs your distribution's `php-ldap` package. See [[1.6/management/web/ldap\|LDAP Authentication]] |
+| **ldap** | Authenticate FOG users against an LDAP or Active Directory server. Needs your distribution's `php-ldap` package. See [[management/web/ldap\|LDAP Authentication]] |
 | **location** | Point hosts at the storage node local to their site, for sites with more than one place to fetch an image from. FOG 1.8 and earlier. See [[#Location and OU are retired in FOG 1.9\|Location and OU are retired in FOG 1.9]] |
 | **ntfy** | Notifications via ntfy.sh or your own ntfy server |
 | **oidc** | Sign in to FOG with an OpenID Connect identity provider (Entra ID, Keycloak, Okta, ...). See [[oidc\|OpenID Connect Sign-in]] |
@@ -416,7 +418,7 @@ Full Host Registration does not ask for an OU. Set the OU on the host, or use
 >retires the plugin's row, and 1.6 refuses to install or activate the plugin
 >again — including a copy kept in the external plugin root, which the upgrade
 >does not touch. See
->[[1.6/management/web/groups#persistentgroups is retired|Group Management]].
+>[[management/web/groups#persistentgroups is retired|Group Management]].
 
 >[!warning] If you ran persistentgroups: it copied Active Directory join passwords between hosts
 >The plugin's trigger copied a fixed list of columns from a group's template
@@ -445,14 +447,14 @@ Full Host Registration does not ask for an OU. Set the OU on the host, or use
 >[!note] Site is gone too, and for the same reason
 >Sites and per-site host visibility moved into 1.6 core, so there is no
 >longer a Site plugin to activate — the feature is simply there. See
->[[1.6/management/web/site-scoping|Site Scoping]].
+>[[management/web/site-scoping|Site Scoping]].
 
 >[!info] Looking for FOG 1.5's plugin screens?
 >1.5's plugin system is the same idea with a different, older interface — a
 >three-page activate/install/installed workflow instead of one list, no
 >upload, no version/compatibility manifest, and a different bundled plugin
 >set (it still has `accesscontrol` and `site`, since 1.6's roles and core
->Sites replace them). See the [[1.5/management/web/plugins|1.5 version]] of
+>Sites replace them). See the [1.5 version](https://docs.fogproject.org/en/1.5/management/web/plugins/) of
 >this page.
 
 ### Subnet lists of a subnet group

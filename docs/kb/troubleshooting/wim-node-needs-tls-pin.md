@@ -38,4 +38,4 @@ serves no key.
 - Save the node so that FOG reads its TLS key again.
 - Boot the host again.
 
-See [[1.6/management/web/storage-node#The TLS pin of a node|The TLS pin of a node]].
+See [[management/web/storage-node#The TLS pin of a node|The TLS pin of a node]].

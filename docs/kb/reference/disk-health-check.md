@@ -45,7 +45,7 @@ never blocks. For a multiple-disk image, FOS checks every disk.
 FOS now records the SMART health of each disk it checks on every deploy and
 every capture. This happens whatever value FOG_DISK_HEALTH_CHECK has. The
 server stores the record, and the host's
-[[1.6/management/web/hosts#Disk Health tab|Disk Health tab]] shows it.
+[[management/web/hosts#Disk Health tab|Disk Health tab]] shows it.
 
 With Off, FOS still never warns and never blocks. The only change you see is
 on the screen. A deploy now prints `Checking disk health (/dev/…)` for each
@@ -134,7 +134,7 @@ The stored disk health shows in these places:
 - The **Disk Health** tab of the host, under **History Items**, lists every row.
 - **Hosts** → **Overview** has a **Disk issues** tile. It opens the **Disk Health** report.
 - **Groups** → **Overview** has a **Disk issues** tile and a **Disk health** column for the members of the group.
-- **Reports** → **Disk Health** lists each host that has a failing or hot disk. See [[1.6/management/web/reports|Report Management]].
+- **Reports** → **Disk Health** lists each host that has a failing or hot disk. See [[management/web/reports|Report Management]].
 
 The current disk health of a host is the worst result of its most recent report. The result order, worst first, is Failing, Passed (hot), Unknown, Passed. A disk that you remove drops out of the result at the next report of the host. Older reports do not count.
 
@@ -144,7 +144,7 @@ A host that fails the check in a multicast session leaves the session. The
 other hosts do not wait for it. If the transfer has not started, the session
 then waits only for the hosts that are left. To deploy the failed host again
 after you replace its disk, use
-[[1.6/management/web/multicast#Retry incomplete hosts|Retry incomplete hosts]].
+[[management/web/multicast#Retry incomplete hosts|Retry incomplete hosts]].
 
 This applies to any host that fails before the transfer starts, not only to a
 failed disk check.

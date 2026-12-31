@@ -35,7 +35,7 @@ Two services must run on the client network.
 
 You have two choices for DHCPv6.
 
-- Use FOG's own server. Pass `--dhcp6-range START,END` to the installer. See [[1.6/installation/server/command-line-options|Fog installer command line options]].
+- Use FOG's own server. Pass `--dhcp6-range START,END` to the installer. See [[installation/server/command-line-options|Fog installer command line options]].
 - With `--dhcp-engine dnsmasq`, pass `--dhcp6-stateless` instead for DHCPv6 with no address pool. Clients take their address from SLAAC and get the boot file URL from FOG. Many UEFI firmwares ask DHCPv6 for an address before they boot, so test your clients before you rely on it.
 - Use the DHCPv6 server of your site. Configure it to send option 59.
 
@@ -72,7 +72,7 @@ With `--dhcp-engine dnsmasq` and `--dhcp6-ra`, you choose how clients get an IPv
 - It needs `--dhcp6-ra`, because it only changes the router advertisement that FOG sends.
 - It does not work with `--dhcp6-stateless`. Stateless mode already uses SLAAC.
 
-The installer refuses a `--dhcp6-slaac` that cannot work. A saved setting that can no longer work is dropped, and the installer prints a note. To go back to stateful DHCPv6 only, run the installer with `--no-dhcp6-slaac`. See [[1.6/installation/server/command-line-options|Fog installer command line options]].
+The installer refuses a `--dhcp6-slaac` that cannot work. A saved setting that can no longer work is dropped, and the installer prints a note. To go back to stateful DHCPv6 only, run the installer with `--no-dhcp6-slaac`. See [[installation/server/command-line-options|Fog installer command line options]].
 
 ### DHCPv6 addresses for network boot clients only
 
@@ -186,7 +186,7 @@ By default, an upgrade leaves the Web CA alone. The IPv6 addresses that the CA d
 
 Boot by DNS name works without those addresses. This is the recommended way. See [[#Name the FOG server in DNS]].
 
-Only a client that reaches FOG by a literal IPv6 address needs the addresses in the certificate. To add them, run the installer once with `--reissue-web-ca`. See [[1.6/installation/server/command-line-options|Fog installer command line options]].
+Only a client that reaches FOG by a literal IPv6 address needs the addresses in the certificate. To add them, run the installer once with `--reissue-web-ca`. See [[installation/server/command-line-options|Fog installer command line options]].
 
 The installer re-issues the Web CA. It keeps the same root and the same key. The installer keeps the old certificate as `.fogWebCA.pem.<timestamp>`. The installer does not save the option. Add it to each run that must re-issue the CA.
 
@@ -250,9 +250,9 @@ FOS mounts the image share over NFS on IPv6 when the storage node address is IPv
 
 ## Multicast
 
-Multicast over IPv6 works when the storage node IP Address is an IPv6 literal. See [[1.6/management/web/multicast#Multicast over IPv6|Multicast over IPv6]].
+Multicast over IPv6 works when the storage node IP Address is an IPv6 literal. See [[management/web/multicast#Multicast over IPv6|Multicast over IPv6]].
 
-A dual-stack storage node keeps its IPv4 IP Address and lists its IPv6 address on the Addresses tab. Then set the IP family of the multicast task to IPv6. See [[1.6/management/web/multicast#Multicast IP family|Multicast IP family]].
+A dual-stack storage node keeps its IPv4 IP Address and lists its IPv6 address on the Addresses tab. Then set the IP family of the multicast task to IPv6. See [[management/web/multicast#Multicast IP family|Multicast IP family]].
 
 ## Legacy BIOS clients
 

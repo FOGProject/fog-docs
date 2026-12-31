@@ -3,6 +3,8 @@ title: Bringing Your Own CA
 aliases:
     - Bringing Your Own CA
     - Bring Your Own CA
+    - 1.6/kb/reference/bringing-your-own-ca
+    - bringing-your-own-ca-versions
 description: How to replace FOG's own Web or Secure Boot certificates with a CA or key you supply, per zone
 context_id: bringing-your-own-ca
 tags:
@@ -17,15 +19,15 @@ tags:
 >The Web zone options on this page (`--web-ca-*`) work the same on FOG 1.5.
 >The Secure Boot zone is where the lines diverge: 1.6's `--secureboot-ca-cert`
 >(a genuine CA replacement) has no 1.5 equivalent — 1.5 can only take a flat
->leaf. See the [[1.5/kb/reference/bringing-your-own-ca|1.5 version]] of this
+>leaf. See the [1.5 version](https://docs.fogproject.org/en/1.5/kb/reference/bringing-your-own-ca/) of this
 >page for what that means in practice.
 
 # Bringing your own CA
 
 FOG generates its own certificates by default, but each zone described in
-[[1.6/kb/reference/pki-zones|FOG's Certificate Zones]] can be replaced independently with a
+[[kb/reference/pki-zones|FOG's Certificate Zones]] can be replaced independently with a
 CA or key you already run. This page is the reference for doing that; see
-[[1.6/kb/reference/pki-glossary|the PKI glossary]] if a term here is unfamiliar.
+[[kb/reference/pki-glossary|the PKI glossary]] if a term here is unfamiliar.
 
 >[!info] Version support
 >`--secureboot-ca-cert` is a FOG 1.6 addition; on earlier releases only
@@ -69,7 +71,7 @@ replacement, the same shape as FOG's own auto-generated pair. Without it,
 and the thing you enroll — the flat model, same as before the CA/leaf split
 existed for FOG's own key. Rotating a flat key later means re-enrolling
 every machine — see
-[[1.6/kb/how-tos/secure-boot-signing#rotating-or-removing-a-key|Rotating or removing a key]].
+[[kb/how-tos/secure-boot-signing#rotating-or-removing-a-key|Rotating or removing a key]].
 
 ### Generating a leaf yourself
 
@@ -155,7 +157,7 @@ with any leaf issued under it afterward: reissue or rotate the leaf and no
 machine needs to be touched again — the same benefit FOG's own auto-generated
 key already gets automatically. Without `--secureboot-ca-cert`, doing this
 with your own CA means signing and publishing by hand: follow
-[[1.6/kb/reference/secure-boot-technical-details#signing-the-fos-kernels|signing the FOS kernels]]
+[[kb/reference/secure-boot-technical-details#signing-the-fos-kernels|signing the FOS kernels]]
 with `--addcert` added to the `sbsign` call, and enroll the CA's
 certificate rather than a leaf.
 
@@ -170,7 +172,7 @@ just becomes permanent once done.
 Nor does any of this extend to HTTPS. Kernel/shim trust and iPXE's TLS root
 store are two unrelated mechanisms — enrolling a CA here changes nothing
 about which HTTPS servers a Secure Boot client will fetch from. See
-[[1.6/kb/reference/pki-zones#https-and-netboot|HTTPS and netboot]].
+[[kb/reference/pki-zones#https-and-netboot|HTTPS and netboot]].
 
 >[!warning] Generate a fresh key — do not reuse the MOK you already have
 >If this machine has ever built a DKMS module, it already has a MOK, and it is
@@ -198,7 +200,7 @@ certificate every fog-client has already pinned, so replacing it means
 re-deploying trust to every registered machine by some other means (GPO,
 client reinstall) — there's no built-in path for it, because there's no way
 to do it without touching every endpoint. See
-[[1.6/kb/reference/pki-glossary#client-communication-keypair|Client Communication keypair]].
+[[kb/reference/pki-glossary#client-communication-keypair|Client Communication keypair]].
 
 ## `pathlen:0` CAs
 
@@ -209,9 +211,9 @@ Boot on its self-signed key. Nothing is silently broken.
 
 ## See also
 
-- [[1.6/kb/reference/pki-zones|FOG's Certificate Zones]]
-- [[1.6/kb/reference/pki-glossary|PKI & Secure Boot Glossary]]
+- [[kb/reference/pki-zones|FOG's Certificate Zones]]
+- [[kb/reference/pki-glossary|PKI & Secure Boot Glossary]]
 - [[external-ca-lets-encrypt|External CA & Let's Encrypt certificates]]
-- [[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]]
+- [[kb/how-tos/secure-boot-signing|Secure Boot signing]]
 - [[unify-certificates-across-fog-servers|Unifying certificates across several FOG servers]] — applying the Web zone options across a fleet
-- [[1.6/kb/reference/netboot-transport-and-pki|Netboot transport and PKI]] — which zone each install mode uses, and why replacing the CA changes what iPXE must trust
+- [[kb/reference/netboot-transport-and-pki|Netboot transport and PKI]] — which zone each install mode uses, and why replacing the CA changes what iPXE must trust

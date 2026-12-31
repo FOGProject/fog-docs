@@ -7,6 +7,8 @@ aliases:
     - Object Scoping
     - Multi-Site
     - Site Grants
+    - 1.6/management/web/site-scoping
+    - site-scoping-versions
 description: How sites narrow a user's access to only the hosts, users and groups that belong to their site
 context_id: site-scoping
 tags:
@@ -47,7 +49,7 @@ grant access a role does not already allow.
 >1.6 they are part of FOG itself: the **Sites** section is always in the
 >main menu, and there is nothing to enable. Upgrading carries your existing
 >sites and their members across. See the
->[[1.5/management/web/site-scoping|1.5 version]] of this page for how the
+>[1.5 version](https://docs.fogproject.org/en/1.5/management/web/site-scoping/) of this page for how the
 >plugin worked.
 
 ## Creating sites

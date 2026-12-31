@@ -4,6 +4,8 @@ aliases:
     - Database Schema Updates
     - Schema Updater
     - "BLOB, TEXT, GEOMETRY or JSON column can't have a default value"
+    - 1.6/kb/troubleshooting/database-schema-update
+    - database-schema-update-versions
 description: Who is allowed to run the FOG database schema installer/updater, and what to do when it will not run
 context_id: database-schema-update
 tags:
@@ -17,7 +19,7 @@ tags:
 
 >[!info] FOG 1.6
 >This page describes FOG 1.6. See the
->[[1.5/kb/troubleshooting/database-schema-update|1.5 version]] of this page
+>[1.5 version](https://docs.fogproject.org/en/1.5/kb/troubleshooting/database-schema-update/) of this page
 >for FOG 1.5, which has no roles system — authorization is a plain
 >administrator account-type flag instead — and keeps its config file at a
 >different path (`lib/fog/config.class.php`, not `commons/config.class.php`).
@@ -100,7 +102,7 @@ a full-access role is an administrator here too.
 >them. On a server still running an older schema there are no roles to
 >check yet, so FOG falls back to the old account type — the same
 >administrator-account-type check 1.5 uses on its own, see the
->[[1.5/kb/troubleshooting/database-schema-update|1.5 version]] of this
+>[1.5 version](https://docs.fogproject.org/en/1.5/kb/troubleshooting/database-schema-update/) of this
 >page — meaning your existing administrator can log in and apply the update
 >exactly as before. Once that update finishes, roles are in place and the
 >fallback is gone for good.

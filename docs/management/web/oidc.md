@@ -38,7 +38,7 @@ that speaks OpenID Connect — instead of a password stored in FOG.
 >and does not exist on 1.5. Its manifest refuses to activate on anything
 >older.
 
-It differs from [[1.6/management/web/ldap|LDAP Authentication]] in one way that matters
+It differs from [[management/web/ldap|LDAP Authentication]] in one way that matters
 before anything else: **nothing types a password into FOG**. The browser
 is redirected to your provider, the person signs in there, and comes
 back carrying a signed token. FOG never sees the credential, so there is
@@ -357,7 +357,7 @@ password.
 If it happened already, do one of these:
 
 - In FOG 1.9 and later, restore the provider from
-  [[1.6/management/web/config#Recently Deleted|Recently Deleted]].
+  [[management/web/config#Recently Deleted|Recently Deleted]].
 - Tick **Return To Local Login** on the account and set a new password.
 - Delete the account. The next sign-in makes a new one, if **Create Users On First
   Login** is on.

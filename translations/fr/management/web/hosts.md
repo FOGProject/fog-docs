@@ -2,6 +2,8 @@
 title: Gestion des machines
 aliases:
     - Host Management
+    - 1.6/management/web/hosts
+    - hosts-versions
 description: page d'index des machines
 context_id: hosts
 tags:

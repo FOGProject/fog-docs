@@ -2,6 +2,8 @@
 title: "Secure Boot : détails techniques"
 aliases:
     - Secure Boot Technical Details
+    - 1.6/kb/reference/secure-boot-technical-details
+    - secure-boot-technical-details-versions
 description: Détails techniques plus poussés sur la chaîne Secure Boot de FOG -- servir le shim signé, signer les noyaux FOS, et signer vos propres compilations de FOS
 context_id: secure-boot-technical-details
 tags:

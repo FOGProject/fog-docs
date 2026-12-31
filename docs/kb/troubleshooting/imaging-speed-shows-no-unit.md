@@ -52,4 +52,4 @@ for example `Rate: 13.11GB/min`.
 
 ## See also
 
-- [[1.6/management/web/multicast|Multicast]]
+- [[management/web/multicast|Multicast]]

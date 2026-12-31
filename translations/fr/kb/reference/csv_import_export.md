@@ -6,6 +6,8 @@ aliases:
     - CSV Import / Export
     - Import CSV
     - Export CSV
+    - 1.6/kb/reference/csv_import_export
+    - csv_import_export-versions
 tags:
     - 1_6-changes
     - import

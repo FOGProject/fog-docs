@@ -4,6 +4,8 @@ aliases:
     - Group Management
     - Fog Group Management
     - Group Grants
+    - 1.6/management/web/groups
+    - groups-versions
 description: "How FOG 1.6 groups work: a group owns its snapins, printers, modules and power schedules and applies them to every member, including hosts added later"
 context_id: groups
 tags:
@@ -23,7 +25,7 @@ tags:
 >1.5 a group owned nothing: pressing a button on the group page wrote rows
 >onto whichever hosts were members at that instant. In 1.6 a group owns its
 >snapins, printers, client modules and power schedules, and every member gets
->them — including hosts you add tomorrow. See the [[1.5/management/web/groups|1.5 version]] of this page for
+>them — including hosts you add tomorrow. See the [1.5 version](https://docs.fogproject.org/en/1.5/management/web/groups/) of this page for
 >the old behavior.
 
 A **group** is a label you put on hosts. A host can be in as many groups as
@@ -270,7 +272,7 @@ there is no second step, and no button to press afterwards.
   used to be on this card is in the table above. *Split slow hosts
   automatically* is off by default. When it is on, a multicast deploy of the
   group puts the slow hosts in a session of their own without asking. See
-  [[1.6/management/web/multicast#Split slow hosts automatically|Split slow hosts automatically]].
+  [[management/web/multicast#Split slow hosts automatically|Split slow hosts automatically]].
 - **Overview** (button on the card at the top) — opens **Groups** →
   **Overview** with this group selected. See [[#Groups Overview]].
 - **Tasks** — deploy, capture, multicast, wake, and the rest, run across every
@@ -406,7 +408,7 @@ show this badge.
 A site-limited user sees only that warning, never a count. A count would tell
 them about hosts they cannot see. On such a group, FOG refuses that user a new
 schedule or a new grant. See
-[[1.6/management/web/site-scoping#Schedules and group settings on a mixed group|Schedules and group settings on a mixed group]].
+[[management/web/site-scoping#Schedules and group settings on a mixed group|Schedules and group settings on a mixed group]].
 FOG does not stop a group from holding hosts from several sites.
 
 The buttons below the card act on every member:
@@ -439,7 +441,7 @@ such as a deploy, a capture, a Wake Up, or an Inventory.
 
 The **Agent Versions** card counts the members that run the FOG agent, by
 version, as on **Hosts** → **Overview** (see
-[[1.6/management/web/hosts#Hosts Overview|Hosts Overview]]). This card is in FOG 1.7.0 and later.
+[[management/web/hosts#Hosts Overview|Hosts Overview]]). This card is in FOG 1.7.0 and later.
 
 To set **Expected Hosts**, open the **General** tab and type the number of
 hosts the group should hold, such as the seats in a classroom. 0 means not set.
@@ -628,7 +630,7 @@ created it was gone.
 One thing you may need to do. The trigger copied `hostADPass` — the Active
 Directory join password — from the template host onto hosts that joined the
 group. If you are rotating a join account, read the warning on
-[[1.6/management/web/plugins#The bundled plugins|the Plugins page]]
+[[management/web/plugins#The bundled plugins|the Plugins page]]
 before you assume the old credential is gone.
 
 If you had it installed, check afterward that
@@ -640,7 +642,7 @@ replace, because they also apply to hosts that were already members.
 
 - [[group-shared-state|Group Shared State]] — the detail behind resolution
   order and precedence.
-- [[1.6/management/web/hosts|Host Management]] — the Hosts list, mass edit and
+- [[management/web/hosts|Host Management]] — the Hosts list, mass edit and
   bulk group membership.
 - [[management/web/snapins|Snapin Management]] and
   [[management/web/printers|Printer Management]] — creating the things a group

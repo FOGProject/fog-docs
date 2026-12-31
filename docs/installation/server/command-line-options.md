@@ -4,6 +4,8 @@ aliases:
     - Fog installer command line options
     - installfog.sh options
     - Installer flags
+    - 1.6/installation/server/command-line-options
+    - command-line-options-versions
 description: Every option the FOG installer accepts, what it changes, and which ones are remembered in .fogsettings
 context_id: command-line-options
 tags:
@@ -23,11 +25,11 @@ tags:
 >list — no `--install-mode`, no `--netboot-proto`, no `--boot-delay`, no
 >`--uefi-bootfile`, and
 >`-S`/`--force-https` still carries its pre-1.6 meaning. See the
->[[1.5/installation/server/command-line-options|1.5 version]] of this page.
+>[1.5 version](https://docs.fogproject.org/en/1.5/installation/server/command-line-options/) of this page.
 
 The FOG installer takes a lot of options. Most installs need none of them —
 the defaults are chosen for the common case, and anything you do pass is
-recorded in [[1.6/management/server/install-fogsettings|the .fogsettings file]] so an upgrade keeps
+recorded in [[management/server/install-fogsettings|the .fogsettings file]] so an upgrade keeps
 it without you passing it again.
 
 >[!note] Options beat the stored value
@@ -40,7 +42,7 @@ it without you passing it again.
 
 `--install-mode` sets four settings at once, and is the easiest way to pick a
 combination that works. Full reasoning in
-[[1.6/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]].
+[[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]].
 
 | Mode | `WEB_url_proto` | `BOOT_url_proto` | `PKI_web_cert_publicly_trusted` | `BOOT_rebuild_ipxe_with_my_ca` |
 |---|---|---|---|---|
@@ -62,7 +64,7 @@ passed something else, and on an upgrade you keep what you already had.
 
 >[!note] The mode is asked once and remembered
 >Your choice is stored as `FOG_install_mode` in
->[[1.6/management/server/install-fogsettings|.fogsettings]], so `--install-mode` only needs giving to
+>[[management/server/install-fogsettings|.fogsettings]], so `--install-mode` only needs giving to
 >*change* it — an upgrade keeps the mode you picked, and the four-mode menu is
 >not shown again.
 >
@@ -89,10 +91,10 @@ them can be given on its own.
 | `-S`, `--force-https`, `--https-redirect` | Redirect HTTP to HTTPS, **and send HSTS**. All three spellings are the same option |
 | `--no-force-https`, `--no-https-redirect` | Serve both HTTP and HTTPS without redirecting. This is the default |
 | `--boot-delay <0-120>` | Seconds a client waits before its first DHCP attempt, for switches slow to come out of STP or port power-save. `0` writes no delay. Any non-zero value gives BIOS clients exactly ten seconds, because that is the only pre-built BIOS binary |
-| `--uefi-bootfile <snponly\|ipxe>` | The UEFI loader that FOG's DHCP config hands out. `snponly` (the default) uses the firmware's own NIC driver. `ipxe` uses iPXE's built-in drivers. Use `ipxe` when clients load iPXE but never get a link, or hang at the handoff to the FOS kernel. The signed chain and the per-architecture names do not change: 64-bit UEFI gets `secureboot/ipxe-shimx64.efi` instead of `secureboot/snponly-shimx64.efi`. Remembered in `.fogsettings`. See [[1.6/installation/network-setup/dhcp-server-settings\|DHCP server settings]] |
+| `--uefi-bootfile <snponly\|ipxe>` | The UEFI loader that FOG's DHCP config hands out. `snponly` (the default) uses the firmware's own NIC driver. `ipxe` uses iPXE's built-in drivers. Use `ipxe` when clients load iPXE but never get a link, or hang at the handoff to the FOS kernel. The signed chain and the per-architecture names do not change: 64-bit UEFI gets `secureboot/ipxe-shimx64.efi` instead of `secureboot/snponly-shimx64.efi`. Remembered in `.fogsettings`. See [[installation/network-setup/dhcp-server-settings\|DHCP server settings]] |
 | `--ipxe-ntp <SERVER>` | An NTP server that iPXE sets its clock from before it loads the menu over HTTPS. An IPv4 address or a host name. iPXE uses DHCP option 42 first, and this server when DHCP sends no option 42 or that server does not answer. Use it when you cannot add option 42 to your DHCP server, for example with ProxyDHCP. Without this option and without `-y`, the installer asks for the server one time. `--ipxe-ntp no` or an empty value clears it. Remembered as `BOOT_ipxe_ntp_server` in `.fogsettings`. See [[kb/troubleshooting/ipxe-https-chain-permission-denied-wrong-clock\|the wrong-clock troubleshooting entry]] |
 | `--dhcp6-range <START,END>` | Writes the Kea DHCPv6 configuration, `/etc/kea/kea-dhcp6.conf`, for IPv6 network boot. The server needs an IPv6 address in the same /64 as the range. The installer remembers the range as `DHCP6_range_start` and `DHCP6_range_end` in `.fogsettings`. It opens 547/udp in the firewall. The configuration sends no DNS servers. Without this option, the installer writes no DHCPv6 file. FOG sends router advertisements only with `--dhcp6-ra`. With `--dhcp-engine dnsmasq`, FOG's `fog-dnsmasq` service serves the range from `/etc/fog/dnsmasq.conf` instead, and Kea DHCPv6 is not installed. That applies to FOG 1.7.0 and later. See [[kb/how-tos/ipv6-network-boot\|Boot FOG over IPv6]] |
-| `--dhcp-engine <isc\|kea\|dnsmasq>` | The DHCP server that FOG sets up when it hosts DHCP. Without this option, the installer picks Kea or ISC for you, keeps the engine of an existing install, and never picks dnsmasq. With `dnsmasq`, FOG runs its own `fog-dnsmasq` service from `/etc/fog/dnsmasq.conf`. It does not change the system `dnsmasq` service or `/etc/dnsmasq.d`, so a dnsmasq that you run for DNS keeps working. FOG's dnsmasq serves no TFTP, and DNS only with `--dnsmasq-dns`. `isc` is refused on Alpine, which has no ISC package. Remembered as `DHCP_engine` in `.fogsettings`. A new interactive install asks for the engine, and the default is still Kea or ISC. If a switch stops a running DHCP server and the new engine then does not start, the installer starts the old server again and says so (FOG 1.7.0 and later). After a dnsmasq start, it warns about any other DHCP server running on the FOG server. FOG 1.7.0 and later. See [[1.6/installation/network-setup/proxy-dhcp\|Proxy DHCP with dnsmasq]] |
+| `--dhcp-engine <isc\|kea\|dnsmasq>` | The DHCP server that FOG sets up when it hosts DHCP. Without this option, the installer picks Kea or ISC for you, keeps the engine of an existing install, and never picks dnsmasq. With `dnsmasq`, FOG runs its own `fog-dnsmasq` service from `/etc/fog/dnsmasq.conf`. It does not change the system `dnsmasq` service or `/etc/dnsmasq.d`, so a dnsmasq that you run for DNS keeps working. FOG's dnsmasq serves no TFTP, and DNS only with `--dnsmasq-dns`. `isc` is refused on Alpine, which has no ISC package. Remembered as `DHCP_engine` in `.fogsettings`. A new interactive install asks for the engine, and the default is still Kea or ISC. If a switch stops a running DHCP server and the new engine then does not start, the installer starts the old server again and says so (FOG 1.7.0 and later). After a dnsmasq start, it warns about any other DHCP server running on the FOG server. FOG 1.7.0 and later. See [[installation/network-setup/proxy-dhcp\|Proxy DHCP with dnsmasq]] |
 | `--dhcp-proxy` | Needs `--dhcp-engine dnsmasq`. FOG answers PXE clients only (proxyDHCP) and hands out no addresses. Your existing DHCP server keeps doing that. The installer does not ask for a router or DNS server. It opens 4011/udp as well as 67/udp. Remembered as `DHCP_proxy` in `.fogsettings` |
 | `--no-dhcp-proxy` | Turns proxyDHCP off. FOG then stops hosting DHCP, unless the same run also gives `-s` and `-e` for a full DHCP pool |
 | `--dnsmasq-dns` | Needs `--dhcp-engine dnsmasq` and FOG DHCP. `fog-dnsmasq` also serves DNS on FOG's network interface, with an A record (and an AAAA record when the server has IPv6) for the FOG server name. DHCP clients then get the FOG server as their DNS server. FOG forwards every other name, including reverse lookups, to the DNS servers saved for clients (the installer's DNS question and `--dhcp6-dns`), so clients still reach your site DNS, such as Active Directory. With no DNS server saved, as in proxy mode, the FOG server's own resolvers answer. It never listens on loopback, so the system resolver keeps working. The installer refuses while another DNS server holds port 53 on FOG's interface or on a wildcard address. It opens 53/udp and 53/tcp. Remembered as `DHCP_dnsmasq_dns` in `.fogsettings`. FOG 1.7.0 and later |
@@ -381,8 +383,8 @@ On a storage node, `--uninstall` skips the database backup, and `--purge-db` and
 >`--no-ca-trust` and `--no-sb-name-constraints` are gone, along with the
 >settings behind them. Both were opt-outs that put the safe answer behind a flag
 >nobody passes until something has already broken — see
->[[1.6/installation/server/command-line-options#Certificate options|Certificate options]] and
->[[1.6/installation/server/command-line-options#Name constraints|Name constraints]]. Passing either is
+>[[installation/server/command-line-options#Certificate options|Certificate options]] and
+>[[installation/server/command-line-options#Name constraints|Name constraints]]. Passing either is
 >now an unrecognized option.
 
 ## Server address options
@@ -430,7 +432,7 @@ than one. The address must already be on the server, or the installer stops.
 The installer does not ask for confirmation, because the option is your answer.
 
 `--update-dhcp-subnet` is for a server that is also the DHCP server. See
-[[1.6/installation/network-setup/dhcp-server-settings#When the FOG server's address changes|DHCP when the address changes]].
+[[installation/network-setup/dhcp-server-settings#When the FOG server's address changes|DHCP when the address changes]].
 
 Step-by-step instructions are in
 [[change-fog-server-ip-address|Change FOG Server IP Address]].
@@ -571,7 +573,7 @@ your files. Two consequences:
   holds the files, so the web user must be able to enter that folder. A folder
   under `/opt/fog` works. A folder under a home directory usually does not.
 
-See [[1.6/kb/reference/pki-zones|FOG's Certificate Zones]] for the zone layout.
+See [[kb/reference/pki-zones|FOG's Certificate Zones]] for the zone layout.
 
 ### Name constraints
 
@@ -596,7 +598,7 @@ cannot issue for the whole internet.
 
 >[!note] The Secure Boot zone gets no constraints at all
 >`--no-sb-name-constraints` is gone because there is nothing left to turn off.
->See [[1.6/installation/server/command-line-options#Secure Boot options|Secure Boot options]].
+>See [[installation/server/command-line-options#Secure Boot options|Secure Boot options]].
 
 ### The local trust store
 
@@ -619,7 +621,7 @@ caused them.
 >`https://<your-fog-server>/fog/management/other/ca.cert.der`.
 
 For the per-zone mechanism in full see
-[[1.6/kb/reference/bringing-your-own-ca|Bringing your own CA]]. To point **several** FOG servers
+[[kb/reference/bringing-your-own-ca|Bringing your own CA]]. To point **several** FOG servers
 at a single CA so one import covers all of them, see
 [[unify-certificates-across-fog-servers|Unifying certificates across several FOG servers]].
 
@@ -680,15 +682,15 @@ hand back a key and a `sudoers` rule you deliberately declined.
 >[!tip] Migrating this server?
 >Copy `/opt/fog/pki/` forward, or already-enrolled clients need enrolling a
 >second time for no reason — see
->[[1.6/installation/server/migrating-fog-server#migrating-the-secure-boot-signing-material|Migrating the Secure Boot signing material]].
+>[[installation/server/migrating-fog-server#migrating-the-secure-boot-signing-material|Migrating the Secure Boot signing material]].
 
 The material lives under `/opt/fog/pki/secureboot/`: the enrolled authority in
 `ca/` and the signing certificate in `leaf/sign.{key,pem}`, private keys `0600`
 inside a directory owned by root. Nothing there is copied into the web root and
 the web server cannot read it — see
-[[1.6/kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key]] for the
+[[kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key]] for the
 full procedure and for what to do on each client, and
-[[1.6/kb/reference/pki-zones|FOG PKI Infrastructure]] for the layout.
+[[kb/reference/pki-zones|FOG PKI Infrastructure]] for the layout.
 
 ## PHP version check
 
@@ -780,7 +782,7 @@ To repair a server, or to apply a change in `.fogsettings`, use both:
 `-y` also installs without `--force` when an option or the path of the checkout
 changes what the server records, when the last install did not finish, or when
 FOG cannot check whether anything is new.
-[[1.6/installation/server/install-fog-server#Update from a script or cron|Update from a script or cron]]
+[[installation/server/install-fog-server#Update from a script or cron|Update from a script or cron]]
 lists all the cases.
 
 ## Unattended updates
@@ -829,12 +831,12 @@ until you move the server, for example with `updatefog.sh --channel stable`.
 The run works as root with no terminal and no SSH agent. A checkout with an SSH
 `origin` can fail for that reason. The installer warns you when it finds this.
 
-[[1.6/management/web/config#Automatic updates|Automatic updates]] describes
+[[management/web/config#Automatic updates|Automatic updates]] describes
 where the web UI shows the status and the log of the last run.
 
 ## See also
 
-- [[1.6/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]] — what the install modes mean
-- [[1.6/management/server/install-fogsettings|The .fogsettings file]] — where these options are remembered
-- [[1.6/installation/server/install-fog-server|Installing the FOG server]]
-- [[1.6/installation/network-setup/dhcp-server-settings|DHCP server settings]] — where `--boot-delay` shows up on the client
+- [[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]] — what the install modes mean
+- [[management/server/install-fogsettings|The .fogsettings file]] — where these options are remembered
+- [[installation/server/install-fog-server|Installing the FOG server]]
+- [[installation/network-setup/dhcp-server-settings|DHCP server settings]] — where `--boot-delay` shows up on the client

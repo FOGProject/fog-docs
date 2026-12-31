@@ -34,7 +34,7 @@ curl https://fog.example.com/fog/system/info
 
 | FOG version | What the API offers | Read |
 |---|---|---|
-| 1.5 | Unversioned routes. The token pair or HTTP Basic. No paging | [[1.5/kb/integrations/api\|API (1.5)]] |
+| 1.5 | Unversioned routes. The token pair or HTTP Basic. No paging | [API (1.5)](https://docs.fogproject.org/en/1.5/kb/integrations/api/) |
 | 1.6.0 to 1.7.0 | Also Bearer API tokens, paging, `?expand` and the OpenAPI document | [[kb/integrations/api-v1\|API Version 1]] |
 | 1.7.1 | Also `/api/v1`, problem documents, ETags, `Idempotency-Key` and rate limits | [[kb/integrations/api-versioning\|API Versioning]] |
 | 1.7.2 | Also token scopes and expiry, OAuth 2.0, webhooks, sorting and cursor paging. Bearer tokens on `/api/v1` need HTTPS | [[kb/integrations/webhooks\|Webhooks]] |

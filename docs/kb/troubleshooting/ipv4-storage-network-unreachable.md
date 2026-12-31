@@ -47,7 +47,7 @@ Use one of these:
 
 ## Report the failure
 
-When you report this failure, include the `Network state:` section of the error report. On the multicast session page, click the `Failed` state of the host to read the report. See [[1.6/management/web/multicast#Read the failure report of a host|Read the failure report of a host]].
+When you report this failure, include the `Network state:` section of the error report. On the multicast session page, click the `Failed` state of the host to read the report. See [[management/web/multicast#Read the failure report of a host|Read the failure report of a host]].
 
 ## Related
 

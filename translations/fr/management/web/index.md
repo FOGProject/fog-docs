@@ -2,6 +2,7 @@
 title: Gestion web
 aliases:
     - Web Management
+    - 1.6/management/web/index
 description: page d'index de la gestion web
 context_id: web-management-home
 tags:

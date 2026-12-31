@@ -5,6 +5,8 @@ aliases:
     - LDAP Plugin
     - Active Directory Login
     - Directory Authentication
+    - 1.6/management/web/ldap
+    - ldap-versions
 description: Comment le greffon LDAP authentifie les utilisateurs auprès d'un annuaire et quel rôle chacun reçoit
 context_id: ldap
 tags:

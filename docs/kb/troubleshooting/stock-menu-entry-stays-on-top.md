@@ -69,7 +69,7 @@ saved it on its edit page. Drag it back to the top menu again.
 
 Drag the entry into its submenu on the **Order Boot Menu** page, then save the
 order. See
-[[1.6/management/fos/using-fog-boot-menu#The Order Boot Menu page|The Order Boot Menu page]].
+[[management/fos/using-fog-boot-menu#The Order Boot Menu page|The Order Boot Menu page]].
 
 An entry in a submenu is subject to that submenu's menu password and network
 scope. Check them before you move the entry.

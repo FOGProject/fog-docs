@@ -8,6 +8,8 @@ aliases:
     - Using FOG with an unmodifiable DHCP server
     - Proxy DHCP
     - installation/network-setup/legacy-proxy-dhcp
+    - 1.6/installation/network-setup/proxy-dhcp
+    - proxy-dhcp-versions
 tags:
     - pxe
     - ipxe
@@ -30,7 +32,7 @@ tags:
 >differs on 1.5 is how the UEFI boot script reaches the client for FOG's own
 >(non-Secure-Boot) builds, and that Secure Boot is unavailable once HTTPS is
 >turned on. See the
->[[1.5/installation/network-setup/proxy-dhcp|1.5 version]] of this page for
+>[1.5 version](https://docs.fogproject.org/en/1.5/installation/network-setup/proxy-dhcp/) of this page for
 >that detail.
 
 | Client type | DHCP arch | Boot file |
@@ -52,7 +54,7 @@ or off — see [Secure Boot and proxyDHCP](#secure-boot-and-proxydhcp) for why, 
 plain column names FOG's own builds. The 64-bit and ARM64 ones are signed only
 by this server, so under Secure Boot a client needs this server's certificate
 in `db` to load them. A MOK is not enough; see
-[[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]].
+[[kb/reference/secure-boot-trust-stores|The two trust stores]].
 
 ## Let the installer set it up
 
@@ -76,7 +78,7 @@ The installer then does these things:
 
 FOG's dnsmasq serves no DNS and no TFTP. FOG's own TFTP server sends the boot files. Your existing DHCP server keeps handing out addresses.
 
-To let `fog-dnsmasq` serve DNS too, add `--dnsmasq-dns`. In proxy mode your DHCP server still names the DNS server for clients. The installer refuses while another DNS server, such as a system dnsmasq on a wildcard address, holds port 53 on FOG's interface. See [[1.6/installation/server/command-line-options|the installer command line options]].
+To let `fog-dnsmasq` serve DNS too, add `--dnsmasq-dns`. In proxy mode your DHCP server still names the DNS server for clients. The installer refuses while another DNS server, such as a system dnsmasq on a wildcard address, holds port 53 on FOG's interface. See [[installation/server/command-line-options|the installer command line options]].
 
 Add `--dhcp6-range START,END` to serve DHCPv6 from `fog-dnsmasq` as well. The proxy applies to IPv4 only: FOG hands out IPv6 addresses from that range. See [[kb/how-tos/ipv6-network-boot|Boot FOG over IPv6]].
 
@@ -84,7 +86,7 @@ The installer saves both choices in `.fogsettings`, so every upgrade keeps them.
 
 The installer writes `/etc/fog/dnsmasq.conf` again on every run, so an edit there is lost. For a setting that the installer does not cover, put a `.conf` file in `/etc/fog/dnsmasq.d/` (FOG 1.7.0 and later). The installer never changes the files there. See [[kb/how-tos/ipv6-network-boot#Add your own dnsmasq settings|Add your own dnsmasq settings]]. On older builds, use the manual setup below instead.
 
-To stop proxyDHCP, run the installer with `--no-dhcp-proxy`. See [[1.6/installation/server/command-line-options|the installer command line options]].
+To stop proxyDHCP, run the installer with `--no-dhcp-proxy`. See [[installation/server/command-line-options|the installer command line options]].
 
 ## dnsmasq's Roles in FOG
 
@@ -251,14 +253,14 @@ dnsmasq's only job is to get the client to TFTP-download the boot binary
 mode. Every UEFI binary FOG ships is built **without** its boot script compiled
 in, so iPXE fetches `autoexec.ipxe` from the TFTP root and runs that; the BIOS
 builds carry their script internally and ignore the file — see
-[[1.6/installation/network-setup/dhcp-server-settings#How UEFI clients get their boot script|How UEFI clients get their boot script]].
+[[installation/network-setup/dhcp-server-settings#How UEFI clients get their boot script|How UEFI clients get their boot script]].
 (On FOG 1.5 this is only true of the `secureboot/` chain — FOG's own plain
 UEFI builds have the script compiled in there too, same as BIOS. See
-[[1.5/installation/network-setup/dhcp-server-settings#How UEFI clients get their boot script (1.5)|the 1.5 version of that section]].)
+[the 1.5 version of that section](https://docs.fogproject.org/en/1.5/installation/network-setup/dhcp-server-settings/#how-uefi-clients-get-their-boot-script-15).)
 Either way the script chainloads `tftp://<fog_server_IP>/default.ipxe`, which in
 turn chainloads your FOG server's boot script over HTTP or HTTPS. Which of those
 two it is depends on `BOOT_url_proto`, not on how you reach the web interface —
-see [[1.6/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]].
+see [[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]].
 
 ### iPXE asks your router for default.ipxe
 
@@ -295,7 +297,7 @@ dnsmasq config is usually fine and the problem is downstream:
 > The HTTP→HTTPS redirect is off by default as well, and the installer only
 > recompiles the iPXE binaries if you chose `--install-mode embed-ca` or passed
 > `--rebuild-ipxe-with-my-ca`. See
-> [[1.6/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]] for which combination
+> [[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]] for which combination
 > you want.
 >
 > If netboot *is* on HTTPS, make sure dnsmasq's `tftp-root` points at the FOG
@@ -344,7 +346,7 @@ is a superset: it covers the Secure Boot machines and costs the others nothing.
 ### The optimal configuration
 
 **It is the configuration already given above** — see
-[[1.6/installation/network-setup/proxy-dhcp#dns-masq-ltsp-settings|Dns Masq LTSP settings]]. That block points
+[[installation/network-setup/proxy-dhcp#dns-masq-ltsp-settings|Dns Masq LTSP settings]]. That block points
 every 64-bit UEFI and ARM64 client at the signed chain and leaves BIOS and
 32-bit UEFI on their unsigned binaries, which is the whole of it. There is no
 separate "Secure Boot config" to switch to.
@@ -399,7 +401,7 @@ reason: an option that cannot succeed should not be offered.
 > the Secure Boot binaries in **every** install mode, HTTPS included. This is a
 > 1.6-only improvement — on FOG 1.5 they still are mutually exclusive, because
 > 1.5 has no way to separate the web UI's protocol from a local iPXE rebuild.
-> See [[1.5/installation/network-setup/proxy-dhcp#secure-boot-and-proxydhcp|the 1.5 version of this section]].
+> See [the 1.5 version of this section](https://docs.fogproject.org/en/1.5/installation/network-setup/proxy-dhcp/#secure-boot-and-proxydhcp).
 >
 > An HTTPS *web interface* has no bearing on netboot at all — netboot has its own
 > protocol setting. And HTTPS *netboot* only needs a rebuilt iPXE when your
@@ -409,7 +411,7 @@ reason: an option that cannot succeed should not be offered.
 > this server's own Secure Boot key. The shim in `secureboot-local/` loads it
 > once that key is enrolled. With no shim in front, the certificate must be in
 > `db`.
-> See [[1.6/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]].
+> See [[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]].
 
 > [!important] The boot file is only half of Secure Boot
 > Getting a signed iPXE to load is the part dnsmasq controls. The FOS kernel FOG
@@ -418,7 +420,7 @@ reason: an option that cannot succeed should not be offered.
 > signed iPXE and then a failure one step later.
 >
 > [[secure-boot-netboot|Moving to Secure Boot]] walks both halves in order;
-> [[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]] is the concepts behind them.
+> [[kb/how-tos/secure-boot-signing|Secure Boot signing]] is the concepts behind them.
 
 ## Advanced dnsmasq techniques
 

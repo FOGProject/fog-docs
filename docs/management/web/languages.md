@@ -5,6 +5,8 @@ aliases:
     - Languages
     - Translations
     - FOG_DEFAULT_LOCALE
+    - 1.6/management/web/languages
+    - interface-languages-versions
 description: which languages the FOG 1.6 web interface offers, how each user sets their own, and how to contribute a translation
 context_id: interface-languages
 tags:
@@ -18,7 +20,7 @@ tags:
 >[!info] This page describes FOG 1.6.
 >On 1.6 each user sets their own language in **Preferences**, and the login
 >page has no language list. See the
->[[1.5/management/web/languages|1.5 version]] of this page for FOG 1.5.
+>[1.5 version](https://docs.fogproject.org/en/1.5/management/web/languages/) of this page for FOG 1.5.
 
 The FOG web interface can show its text in several languages. Each user sets
 their own language in **Preferences**. The login page, and every user who sets

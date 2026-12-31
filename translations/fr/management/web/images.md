@@ -2,6 +2,8 @@
 title: Gestion des images
 aliases:
     - Image Management
+    - 1.6/management/web/images
+    - images-versions
 description: page d'index des images
 context_id: images
 tags:

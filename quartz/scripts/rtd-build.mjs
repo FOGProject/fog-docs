@@ -43,6 +43,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import YAML from "yaml"
+import { writeStubs } from "./moved-to-1.5.mjs"
 
 const quartzDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const repoRoot = path.resolve(quartzDir, "..")
@@ -224,3 +225,6 @@ try {
 // promotes leaf pages to directories with an index.html so those links resolve.
 // Language-agnostic -- see the script's own header for the full story.
 run(process.execPath, [path.join(quartzDir, "scripts", "rtd-fix-links.mjs"), outDir])
+
+// Old addresses of the FOG 1.5 pages. After the fix-up, which would rewrite them.
+writeStubs(outDir)

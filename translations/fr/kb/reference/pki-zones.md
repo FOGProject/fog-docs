@@ -5,6 +5,8 @@ aliases:
     - FOG's Certificate Zones
     - PKI Zones
     - Certificate Zones
+    - 1.6/kb/reference/pki-zones
+    - pki-zones-versions
 description: Comment FOG sépare ses certificats en zones indépendantes, ce qui change sur les terminaux, et comment apporter votre propre CA pour chacune d'elles
 context_id: pki-zones
 tags:

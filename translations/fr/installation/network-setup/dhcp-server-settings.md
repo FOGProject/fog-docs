@@ -6,6 +6,8 @@ aliases:
     - DHCP Server Settings
     - Configuring DHCP Options 66 and 67
     - Other DHCP server than Fog
+    - 1.6/installation/network-setup/dhcp-server-settings
+    - dhcp-server-settings-versions
 tags:
     - pxe
     - ipxe

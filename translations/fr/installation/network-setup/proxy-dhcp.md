@@ -8,6 +8,8 @@ aliases:
     - Using FOG with an unmodifiable DHCP server
     - Proxy DHCP
     - installation/network-setup/legacy-proxy-dhcp
+    - 1.6/installation/network-setup/proxy-dhcp
+    - proxy-dhcp-versions
 tags:
     - pxe
     - ipxe

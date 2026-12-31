@@ -5,6 +5,8 @@ aliases:
     - LDAP Plugin
     - Active Directory Login
     - Directory Authentication
+    - 1.6/management/web/ldap
+    - ldap-versions
 description: How the LDAP plugin authenticates users against a directory and which role each one receives
 context_id: ldap
 tags:
@@ -33,7 +35,7 @@ server — instead of a password stored in FOG.
 >1.5 — where a directory login gets one of two fixed tiers instead of
 >per-group role mappings, and nested groups is a single AD-only checkbox
 >instead of a choice of strategies. See the
->[[1.5/management/web/ldap|1.5 version]] of this page for FOG 1.5.
+>[1.5 version](https://docs.fogproject.org/en/1.5/management/web/ldap/) of this page for FOG 1.5.
 
 You do not create these users by hand. The first time someone signs in
 successfully, FOG creates a matching user account for them
@@ -328,7 +330,7 @@ Directory groups you have not mapped grant nothing.
 >[!info] Looking for FOG 1.5's group model?
 >1.5 has one **admin group** and one **user group** per server instead of
 >per-group mappings — see the
->[[1.5/management/web/ldap#What a directory user gets|1.5 version]] of this
+>[1.5 version](https://docs.fogproject.org/en/1.5/management/web/ldap/#what-a-directory-user-gets) of this
 >page.
 
 One setting in **LDAP → Global Options** covers the case where there are
@@ -523,7 +525,7 @@ limit.
 >1.5 has a single **nested group** checkbox — `LDAP_MATCHING_RULE_IN_CHAIN`
 >only, Active Directory only, and unreachable on most pre-February-2026
 >installs. See the
->[[1.5/management/web/ldap#Nested groups|1.5 version]] of this page.
+>[1.5 version](https://docs.fogproject.org/en/1.5/management/web/ldap/#nested-groups) of this page.
 
 >[!note] posixGroup / memberUid groups cannot nest
 >If your groups record membership with `memberUid` rather than

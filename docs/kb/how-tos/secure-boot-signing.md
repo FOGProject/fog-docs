@@ -2,6 +2,8 @@
 title: Secure Boot - signing FOS with your own key
 aliases:
     - Secure Boot - signing FOS with your own key
+    - 1.6/kb/how-tos/secure-boot-signing
+    - secure-boot-signing-versions
 description: How FOG signs FOS kernels for UEFI Secure Boot, and where to go to enroll a client, bring your own certificate, or dig into the mechanics
 context_id: secure-boot-signing
 tags:
@@ -17,7 +19,7 @@ tags:
 >1.5 — with two differences: 1.5 has no `--secureboot-ca-cert` (an
 >admin-supplied key is always a flat leaf there), and HTTPS and Secure Boot
 >cannot be combined on 1.5 at all. See the
->[[1.5/kb/how-tos/secure-boot-signing|1.5 version]] of this page.
+>[1.5 version](https://docs.fogproject.org/en/1.5/kb/how-tos/secure-boot-signing/) of this page.
 
 # Secure Boot: signing FOS with your own key
 
@@ -40,8 +42,8 @@ tags:
 >That split means rotating the signing key — see [Rotating or removing a
 >key](#rotating-or-removing-a-key) — normally doesn't require re-enrolling
 >anything. For the full picture of how this fits alongside FOG's other
->certificates, see [[1.6/kb/reference/pki-zones|FOG's Certificate Zones]] and
->[[1.6/kb/reference/pki-glossary|the PKI glossary]]. If you're recovering from a much
+>certificates, see [[kb/reference/pki-zones|FOG's Certificate Zones]] and
+>[[kb/reference/pki-glossary|the PKI glossary]]. If you're recovering from a much
 >earlier build that predates this split, see
 >[the old flat MOK](#the-old-flat-mok) below.
 >
@@ -98,7 +100,7 @@ signed with this server's own Secure Boot key, and shim will load one once that
 key has been enrolled as a MOK on the machine — which is the physical visit
 this guide is about. With no shim in front of the file, a MOK is not enough:
 the firmware needs this server's certificate in `db` (see
-[[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]]). So the choice is not "signed shim or custom binary"; it is
+[[kb/reference/secure-boot-trust-stores|The two trust stores]]). So the choice is not "signed shim or custom binary"; it is
 whether you need a custom binary badly enough to enrol a key before the machine
 can netboot. Most sites do not, which is why the section below matters.
 
@@ -116,7 +118,7 @@ and still get FOG's boot behavior — which is the approach FOG takes.
 The alternative the firmware already provides is **MOK** (Machine Owner Key):
 a per-machine list of extra certificates that *you*, as the physical owner of
 the machine, choose to trust. That is what
-[[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] uses.
+[[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] uses.
 
 >[!info] Why enrollment usually cannot be automated
 >MOK enrollment requires a human at the physical console pressing keys. That
@@ -138,7 +140,7 @@ the machine, choose to trust. That is what
 >For HTTPS netboot with FOG's own or your internal CA under Secure Boot, a MOK
 >also works when the server has the `secureboot-local/` chain. Without that
 >chain, the certificate must be in `db`; see
->[[1.6/kb/reference/pki-zones#https-and-netboot|HTTPS and netboot]].
+>[[kb/reference/pki-zones#https-and-netboot|HTTPS and netboot]].
 
 ---
 
@@ -152,7 +154,7 @@ Less than most people expect.
 | shim (`snponly-shimx64.efi` / `ipxe-shimx64.efi`) | **No — Microsoft already signed it** | Published by the iPXE project |
 | FOS kernel (`bzImage`, `bzImage32`) | **Yes — this is your job** | The firmware refuses to load an unsigned kernel |
 | FOS init (`init.xz`, `init_32.xz`) | **No** | See below |
-| Custom-built iPXE with your CA embedded (`TRUST=`) | **Optional — only if you bypass shim entirely** | Lets you sign your own rebuilt iPXE (e.g. for HTTPS netboot with an internal CA) with your own key. With no shim in front, the certificate must be in `db` ([[1.6/kb/reference/secure-boot-trust-stores\|the two trust stores]]). Behind the shim in `secureboot-local/`, a MOK is enough |
+| Custom-built iPXE with your CA embedded (`TRUST=`) | **Optional — only if you bypass shim entirely** | Lets you sign your own rebuilt iPXE (e.g. for HTTPS netboot with an internal CA) with your own key. With no shim in front, the certificate must be in `db` ([[kb/reference/secure-boot-trust-stores\|the two trust stores]]). Behind the shim in `secureboot-local/`, a MOK is enough |
 | Your images, snapins, scripts | **No** | They are never executed by firmware |
 
 ### The initrd is not verified — by anyone
@@ -201,7 +203,7 @@ directory it was itself loaded from; named `ipxe-shimx64.efi`, it loads
 `ipxe.efi`. Whichever you pick, the second-stage file has to be sitting beside
 it under exactly that name. Serving the signed chain and signing the kernels
 is covered in
-[[1.6/kb/reference/secure-boot-technical-details|Secure Boot technical details]].
+[[kb/reference/secure-boot-technical-details|Secure Boot technical details]].
 
 ---
 
@@ -222,7 +224,7 @@ flowchart TD
 - **[[secure-boot-setup-mode-enrollment|Setup Mode enrollment]]** (FOG 1.6) —
   the only route that doesn't end with a human pressing keys on every
   machine, if your firmware supports it.
-- **[[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]]** — Routes A and B, both
+- **[[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]]** — Routes A and B, both
   requiring a person at the console once per machine, working on any FOG
   release. Neither requires turning Secure Boot off.
 
@@ -232,11 +234,11 @@ flowchart TD
 
 >[!tip] Planning to migrate this server soon? Do that first
 >If a server migration (moving FOG to new hardware, per
->[[1.6/installation/server/migrating-fog-server|Migrating FOG Server]]) is already on your roadmap,
+>[[installation/server/migrating-fog-server|Migrating FOG Server]]) is already on your roadmap,
 >do it **before** setting up Secure Boot here, not after. Migrating an
 >already-enrolled Secure Boot setup is a viable, well-understood path — copy
 >the `pki/secureboot/` directory forward, per
->[[1.6/installation/server/migrating-fog-server#migrating-the-secure-boot-signing-material|that guide's Secure Boot section]]
+>[[installation/server/migrating-fog-server#migrating-the-secure-boot-signing-material|that guide's Secure Boot section]]
 >— but it is still one more thing to get right, and
 >getting it wrong means every already-enrolled client needs re-enrolling a
 >second time for no reason. Enrolling once, on the server you intend to keep,
@@ -270,7 +272,7 @@ Every install stages them at `/tftpboot/secureboot/`:
 Two complete chains, so you can switch between them with nothing but a DHCP
 change. `snponly` is the default and the right first choice; `ipxe` is the
 fallback for firmware whose own network stack does not work — see
-[[1.6/kb/reference/secure-boot-technical-details|Secure Boot technical details]] for which to
+[[kb/reference/secure-boot-technical-details|Secure Boot technical details]] for which to
 use and how to serve it.
 
 >[!info] Version note
@@ -295,7 +297,7 @@ presence changes nothing for your existing clients.
 >Earlier releases also skipped this directory on any HTTPS install, on the
 >reasoning that Secure Boot and HTTPS could not coexist. They can, and FOG 1.6
 >stages it in **every** install mode. See
->[[1.6/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]].
+>[[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]].
 
 You can confirm you have a signed binary — a signed one has a non-empty
 certificate table, an unsigned one does not:
@@ -391,7 +393,7 @@ full stop.
 ### Bringing your own key
 
 Want to sign with a key you already control instead of FOG's auto-generated
-one? See [[1.6/kb/reference/bringing-your-own-ca|Bringing your own CA]] — it covers generating
+one? See [[kb/reference/bringing-your-own-ca|Bringing your own CA]] — it covers generating
 a leaf, the flat-vs-CA distinction, and getting the CA/leaf split by hand
 without FOG 1.6's `--secureboot-ca-cert`.
 
@@ -437,7 +439,7 @@ any client**:
 
 This re-issues the leaf from the Secure Boot CA and re-signs the kernels.
 Nothing is re-enrolled in firmware, because what's enrolled is the CA, not
-this leaf — see [[1.6/kb/reference/pki-zones#secure-boot|Secure Boot]]. This is the case to
+this leaf — see [[kb/reference/pki-zones#secure-boot|Secure Boot]]. This is the case to
 reach for on a normal schedule; the two cases below are the disruptive ones.
 
 ### Switching to a key you supply
@@ -455,7 +457,7 @@ cd /path/to/fogproject/bin
 That one run re-signs the FOS kernels with your key and republishes the
 enrollment kit — `MOK.der` and the fingerprint on the **Secure Boot** page —
 from your certificate, in the same pass. Remember this switches you to the
-**flat model** (see [[1.6/kb/reference/bringing-your-own-ca|Bringing your own CA]]) unless
+**flat model** (see [[kb/reference/bringing-your-own-ca|Bringing your own CA]]) unless
 you also pass FOG 1.6's `--secureboot-ca-cert`, so every already-enrolled
 client needs re-enrolling — see the danger box below. The paths are recorded
 in `.fogsettings`, so every later upgrade keeps using them without the flags
@@ -490,7 +492,7 @@ That produces a new CA and leaf and re-signs the kernels with the new leaf.
 >step or something to do mid-troubleshooting.
 
 To remove trust for a certificate from a single MOK-enrolled machine, see
-[[1.6/kb/how-tos/secure-boot-mok-enrollment#withdrawing-a-key-from-one-machine|Withdrawing a key from one machine]].
+[[kb/how-tos/secure-boot-mok-enrollment#withdrawing-a-key-from-one-machine|Withdrawing a key from one machine]].
 
 ### If the private key is compromised
 
@@ -528,7 +530,7 @@ would put a root password; see [The signing key](#the-signing-key).
   together than you'd expect.** A web certificate from a **public CA** (e.g.
   Let's Encrypt) on an FQDN gets you HTTPS netboot with no rebuild and no
   loss of the signed Secure Boot shim — see
-  [[1.6/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]] for why. With FOG's
+  [[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]] for why. With FOG's
   own or your internal CA, a `TRUST=`-rebuilt iPXE is needed, and that binary
   is signed by this server rather than by iPXE — so it costs you a MOK
   enrolment *before* the machine can netboot, not the signed shim itself.
@@ -579,7 +581,7 @@ would put a root password; see [The signing key](#the-signing-key).
 ## Still unverified
 
 If you've found a firmware where Route B's `Enroll key from disk` behaves
-differently than described in [[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]],
+differently than described in [[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]],
 or tested [[secure-boot-setup-mode-enrollment|Setup Mode]]
 against real firmware, please confirm it — good or bad — with a pull request
 against the relevant page (an inline GitHub edit is fine) or a post on the
@@ -587,13 +589,13 @@ against the relevant page (an inline GitHub edit is fine) or a post on the
 
 ## See also
 
-- [[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]] — `db` vs `MokList`, and which one your boot path consults
-- [[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] — Routes A and B
+- [[kb/reference/secure-boot-trust-stores|The two trust stores]] — `db` vs `MokList`, and which one your boot path consults
+- [[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] — Routes A and B
 - [[secure-boot-setup-mode-enrollment|Setup Mode enrollment]] — Route C, FOG 1.6
-- [[1.6/kb/reference/secure-boot-technical-details|Secure Boot technical details]] — serving the signed chain, signing kernels, signing your own FOS builds
-- [[1.6/kb/reference/bringing-your-own-ca|Bringing your own CA]]
-- [[1.6/kb/reference/pki-zones|FOG's Certificate Zones]]
-- [[1.6/kb/reference/pki-glossary|PKI & Secure Boot Glossary]]
+- [[kb/reference/secure-boot-technical-details|Secure Boot technical details]] — serving the signed chain, signing kernels, signing your own FOS builds
+- [[kb/reference/bringing-your-own-ca|Bringing your own CA]]
+- [[kb/reference/pki-zones|FOG's Certificate Zones]]
+- [[kb/reference/pki-glossary|PKI & Secure Boot Glossary]]
 - [[external-ca-lets-encrypt|External CA & Let's Encrypt certificates]]
 - [BIOS and UEFI co-existence](bios-and-uefi-co-existence.md)
 - [UEFI boot entries](uefi-boot-entries.md)

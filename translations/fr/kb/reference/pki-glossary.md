@@ -3,6 +3,8 @@ title: Glossaire PKI et Secure Boot
 aliases:
     - PKI & Secure Boot Glossary
     - Certificate Glossary
+    - 1.6/kb/reference/pki-glossary
+    - pki-glossary-versions
 description: Définitions en langage clair de la terminologie des certificats et du Secure Boot dans FOG
 context_id: pki-glossary
 tags:

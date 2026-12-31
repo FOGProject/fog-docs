@@ -148,14 +148,11 @@ plugins:
           target: kb/index
         - text: Development
           target: development/index
-        # No FOG 1.5 pill: 1.5 is headed for EOL. Its pages stay reachable
-        # through each forked topic's version chooser and through search.
-        - text: FOG 1.6
-          target: 1.6/index
-        - text: FOG 1.7
-          target: 1.7/index
-        - text: FOG 1.8
-          target: 1.8/index
+        # One pill for all releases, so a new release adds a line to that page
+        # and not a pill. The FOG 1.5 docs are their own Read the Docs version.
+        - text: What's new
+          target: whats-new
+          sections: ["1.6", "1.7", "1.8", "1.9"]
         - text: Tags
           target: tags/index
     layout:
@@ -164,14 +161,8 @@ plugins:
   - source: "@quartz-community/explorer"
     enabled: true
     options:
-      # Keep the 1.5/1.6 version trees out of the sidebar. Their pages are
-      # reached through the version chooser that sits at each forked topic's
-      # normal place in the tree, through the pinned version pills (1.6 and
-      # later; 1.5 has none)
-      # above it, and through search. Showing the trees here as well listed
-      # every forked page three times -- once as its chooser and once inside
-      # each version tree -- which is more nav, not less, and buries the topic
-      # tree the choosers exist to restore.
+      # Keep the release pages (docs/1.6/index.md and later) out of the sidebar.
+      # They are reached through the "What's new" page.
       #
       # Supplying filterFn REPLACES the plugin default, so the "tags" exclusion
       # has to be repeated here or the tag tree comes back.
@@ -182,12 +173,12 @@ plugins:
         (node) => {
           if (node.slugSegment === "tags") return false
           if (node.slugSegments.length === 1) {
-            if (node.slugSegment === "1.5" || node.slugSegment === "1.6" || node.slugSegment === "1.7" || node.slugSegment === "1.8" || node.slugSegment === "1.9") return false
+            if (node.slugSegment === "1.6" || node.slugSegment === "1.7" || node.slugSegment === "1.8" || node.slugSegment === "1.9") return false
           }
           return true
         }
       # Order top-level folders (installation, management, kb, development,
-      # then the 1.5/1.6 version trees); alphabetical otherwise. Also applies
+      # then the release pages); alphabetical otherwise. Also applies
       # an explicit per-directory order for sections where plain alphabetical
       # sort contradicts the docs' own recommended reading order or buries
       # beginner content behind advanced/legacy pages.
@@ -195,10 +186,10 @@ plugins:
       # MUST stay in sync with prev-next-nav's TOP_ORDER / EXPLICIT_ORDER
       # (quartz/local-plugins/prev-next-nav/dist/components/index.js) -- the
       # sortFn is a string inside YAML, so the two cannot share a module.
-      # See VERSIONING.md for the check that compares them.
+      # scripts/check-nav.mjs compares them.
       sortFn: |
         (a, b) => {
-          const topOrder = ["installation", "management", "kb", "development", "1.5", "1.6", "1.7", "1.8", "1.9"]
+          const topOrder = ["installation", "management", "kb", "development", "1.6", "1.7", "1.8", "1.9"]
           const rank = (n) => {
             const idx = topOrder.indexOf(n.slugSegment)
             return idx === -1 ? topOrder.length : idx
@@ -214,10 +205,6 @@ plugins:
             "management/fos": ["using-fog-boot-menu"],
             "management/server": ["install-fogsettings", "supported-customizations", "fog-share"],
             "management/web": ["users", "roles", "oidc", "local-login", "ad-integration", "ldap", "site-scoping", "audit-log", "groups", "hosts", "images", "storage-node", "snapins", "printers", "tasks", "multicast", "reports", "dashboard", "service", "config", "network", "certificates", "plugins", "fog-agent", "agent-self-update", "agent-wake-relay"],
-            "1.5/management/web": ["plugins", "ldap", "site-scoping", "hosts", "groups", "reports", "storage-node", "config", "images", "multicast", "languages"],
-            "1.5/kb/reference": ["pki-zones", "netboot-transport-and-pki", "pki-glossary", "bringing-your-own-ca", "secure-boot-trust-stores", "secure-boot-technical-details", "csv_import_export", "ping-hosts-service", "referential-integrity"],
-            "1.6/management/web": ["plugins", "ldap", "site-scoping", "hosts", "groups", "reports", "storage-node", "config", "images", "multicast", "languages"],
-            "1.6/kb/reference": ["pki-zones", "netboot-transport-and-pki", "pki-glossary", "bringing-your-own-ca", "secure-boot-trust-stores", "secure-boot-technical-details", "csv_import_export", "ping-hosts-service", "referential-integrity"],
           }
 
           if (!a.isFolder && !b.isFolder) {

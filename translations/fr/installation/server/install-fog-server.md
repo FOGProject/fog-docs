@@ -5,6 +5,8 @@ context_id: install-fog-server
 aliases:
     - Install FOG Server
     - FOG Server Installation
+    - 1.6/installation/server/install-fog-server
+    - install-fog-server-versions
 tags:
     - install
     - fogserver

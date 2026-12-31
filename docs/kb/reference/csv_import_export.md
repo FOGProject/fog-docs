@@ -6,6 +6,8 @@ aliases:
     - CSV Import / Export
     - Import CSV
     - Export CSV
+    - 1.6/kb/reference/csv_import_export
+    - csv_import_export-versions
 tags:
     - 1_9-changes
     - 1_6-changes
@@ -24,14 +26,14 @@ tags:
 >[!info] FOG 1.6
 >This page describes FOG 1.6. CSV import/export itself isn't new — FOG 1.5
 >has had it for a long time — but 1.6 reworks the format significantly. See
->the [[1.5/kb/reference/csv_import_export|1.5 version]] of this page for
+>the [1.5 version](https://docs.fogproject.org/en/1.5/kb/reference/csv_import_export/) of this page for
 >what 1.5 does: raw, positional columns with no header row, no associations
 >column, and no foreign-key name resolution.
 
 FOG can mass-import and export most management objects (hosts, images,
 snapins, groups, printers, users, modules, storage groups and storage nodes)
 as CSV files from each object's **Import** / **Export** page — see
-[[1.6/management/web/hosts|Host Management]] for where to find the Import Hosts page in the UI.
+[[management/web/hosts|Host Management]] for where to find the Import Hosts page in the UI.
 
 >[!info] Applies to FOG 1.9 and later
 >When your role may both export and import, the menu has one

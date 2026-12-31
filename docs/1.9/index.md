@@ -30,7 +30,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   [[management/web/dashboard#Needs attention|Needs attention]] card replaces
   **System Overview**. The server address, load and uptime are no longer on the
   dashboard. The load and uptime of each storage node are on its
-  [[1.6/management/web/storage-node#Information tab|Information tab]]. The three
+  [[management/web/storage-node#Information tab|Information tab]]. The three
   messages about pending hosts, MACs and agents are now lines in the card. A
   plugin that hooks `DASHBOARD_SYSTEM_FIELDS` gets an empty `fields` array, so a
   plugin that changed one of the old rows finds nothing to change. Fields that a
@@ -51,7 +51,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[management/web/tasks#Find hosts with outdated firmware|Firmware → By host]],
   the lists on the **Overview** pages and
   [[management/web/network#Reservations|Network → Reservations]] now follow
-  [[1.6/management/web/config#Table display mode (infinite scroll vs. paging)|FOG_TABLE_SCROLL_MODE]].
+  [[management/web/config#Table display mode (infinite scroll vs. paging)|FOG_TABLE_SCROLL_MODE]].
   With `infinite`, they have no pages. With `paged`, they have pages.
 - The status scripts of the web UI ask for more. `status/kernelvers.php` with a
   `url` and `status/logtoview.php` need the `settings.view` permission, which
@@ -71,9 +71,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   `This storage node is not in this storage group. Nothing was changed.` It
   shows when another user moved the node while the page was open. Load the page
   again. See
-  [[1.6/management/web/storage-node#Change the master of a storage group|the master node steps]]
+  [[management/web/storage-node#Change the master of a storage group|the master node steps]]
   and
-  [[1.6/management/web/storage-node#Moving a master node|moving a master node]].
+  [[management/web/storage-node#Moving a master node|moving a master node]].
 - The primary storage group of an image or a snapin is a column of the Storage
   Groups table. Tick a group and click **Make primary**. **Make primary** asks
   first. The checkbox of the primary group is locked while another group is
@@ -83,7 +83,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   does the same with the files of an image when no group has a newer copy. A
   request that names a group that is not associated is refused with
   `This storage group is not associated. Nothing was changed.` See
-  [[1.6/management/web/images#Choose the primary storage group|the image steps]]
+  [[management/web/images#Choose the primary storage group|the image steps]]
   and
   [[management/web/snapins#Choose the primary storage group|the snapin steps]].
   See also
@@ -93,10 +93,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[management/web/roles#Who can change a task type on the Task Types page|The Task Types page]]
   of the **tasktypeedit** plugin has the same rule. A role that can start only
   some task types can read the page, but it cannot save, import or delete there.
-- [[1.6/management/web/config#Work on the ticked files|Local boot files]]: on
+- [[management/web/config#Work on the ticked files|Local boot files]]: on
   the **Local files** tab, **Keep**, **Set as default** and **Delete** are now
   below the table and work on the ticked rows.
-- [[1.6/management/web/config#Recently Deleted|Recently Deleted]] works on
+- [[management/web/config#Recently Deleted|Recently Deleted]] works on
   several items at once. **Restore selected** is on the left, beside **Delete
   permanently**. A click on a second row adds it to the selection.
 - [[management/web/dashboard#Side menu|The sections of the side menu open and close]],
@@ -112,10 +112,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   pages still work. Plugin entries stay. A new
   [[management/web/storage-sync#Add a custom item|Storage Sync item]] created
   from its list now opens its page.
-- [[1.6/management/web/storage-node#Information tab|The Information tab of a storage node]]
+- [[management/web/storage-node#Information tab|The Information tab of a storage node]]
   shows one card for the server and one table of network interfaces. Update the
   nodes to see the bars for memory and disk.
-- [[1.6/management/web/images#A storage pool that waits for the newest copy|An extra storage pool gets all changed files of an image together]]:
+- [[management/web/images#A storage pool that waits for the newest copy|An extra storage pool gets all changed files of an image together]]:
   a pool of another storage node gets them in one cycle, and only after that
   node has confirmed every file of the image that it has. Until then the older
   copy stays whole, and the replicator log says
@@ -130,15 +130,15 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - The **Secure Boot** page shows the state of the server and the steps first. The
   background is in closed sections below. The page now says that a file without
   a shim needs the certificate of the server in `db`. The MOK list is not
-  enough. See [[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] and
-  [[1.6/kb/reference/secure-boot-trust-stores|the two trust stores]].
+  enough. See [[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] and
+  [[kb/reference/secure-boot-trust-stores|the two trust stores]].
 - The backup boot files on **Versions & Updates** are in the column **Backups**
   of the table. The closed section is gone. See
-  [[1.6/management/web/config#Backup boot files|Backup boot files]].
+  [[management/web/config#Backup boot files|Backup boot files]].
 - Export and Import are one menu entry, **Import & Export**, and one page. You
   see a part only when your role lets you use it. Bookmarks to the old pages
-  still work. See [[1.6/kb/reference/csv_import_export|CSV Import / Export]].
-- [[1.6/management/web/storage-node#Image deploys and captures from an extra address|A node serves images from its extra addresses]]:
+  still work. See [[kb/reference/csv_import_export|CSV Import / Export]].
+- [[management/web/storage-node#Image deploys and captures from an extra address|A node serves images from its extra addresses]]:
   a node with an extra address, also one that you added only for multicast, now
   serves images over NFS from that address to the clients in the network scope
   of that address. A scope with no chosen storage nodes and no storage group can
@@ -169,7 +169,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[management/web/firmware-minimums#Set, edit or remove a minimum|The firmware minimums of a hardware model are a table]]:
   **Add firmware minimum**, **Edit selected** and **Remove selected** are below
   it. They replace the form and its checkbox **Remove minimum for this GUID**.
-- [[1.6/installation/server/install-fog-server#Install backups|Install backups]]:
+- [[installation/server/install-fog-server#Install backups|Install backups]]:
   a successful install keeps only the 3 most recent web copies and the 3 most
   recent database dumps, and removes the older ones. Copy a backup to another
   folder to keep it longer.
@@ -184,10 +184,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - A storage group that is deleted for good, by hand or by age, also loses its
   scripts in `/opt/fog/fos-scripts/<group ID>/`. Copy the scripts that you want
   to keep before that. A group in
-  [[1.6/management/web/config#Recently Deleted|Recently Deleted]] keeps its
+  [[management/web/config#Recently Deleted|Recently Deleted]] keeps its
   scripts. When FOG cannot remove the folder, the group is still deleted, and
   the FOG error log names the folder.
-- [[1.6/management/web/storage-node#Remove a pool|When you remove a storage pool]],
+- [[management/web/storage-node#Remove a pool|When you remove a storage pool]],
   the message names the `.chunks/fog-<ID>` folder of older image generations
   when it is there. FOG does not delete it.
 - [[kb/troubleshooting/image-size-wrong-after-canceled-capture|A capture that does not finish keeps the stored size of the image]]:
@@ -195,10 +195,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   capture could leave the image with no size, or with only a part of it.
 - [[kb/troubleshooting/capture-refused-storage-node-ssh|A capture that FOG refuses because of SSH]]
   now says whether the storage node does not answer or FOG cannot sign in.
-- [[1.6/management/web/storage-node#The key that can only read|A key that can only read]]:
+- [[management/web/storage-node#The key that can only read|A key that can only read]]:
   the installer adds one line to `~/.ssh/authorized_keys` of the storage user on
   the master and on each node. The key starts one script and nothing else.
-- [[1.6/management/web/config#Images and snapins with their files|Held file deletes]]:
+- [[management/web/config#Images and snapins with their files|Held file deletes]]:
   when you delete an image or a snapin and select the box that removes its
   files, the files stay on the storage nodes. FOG removes them when you delete
   the item permanently from Recently Deleted, or when its copy is older than
@@ -206,7 +206,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   later than in FOG 1.8.
 - [[kb/integrations/api-versioning#The unversioned routes are frozen|API versioning]]:
   every answer on the unversioned API prefix carries a `Deprecation` header
-- [[1.6/management/web/images#Old files of a failed capture (FOG 1.9)|Files of a failed capture]]:
+- [[management/web/images#Old files of a failed capture (FOG 1.9)|Files of a failed capture]]:
   the files of a capture over HTTPS that failed are deleted after 7 days. Before,
   they stayed until you deleted them. The 7 days count from the last change in
   the folder, not from the upgrade. So older files go right after the upgrade.
@@ -222,24 +222,24 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   while a snapin in Recently Deleted holds the file, also when the saved copy of
   that snapin is damaged. Delete that snapin permanently, or use another file
   name.
-- [[1.6/management/web/storage-node#The SSH host key check|FOG checks the SSH host key of a storage node]]:
+- [[management/web/storage-node#The SSH host key check|FOG checks the SSH host key of a storage node]]:
   when another server answers at the address of a node, or when you replaced or
   reset the server, FOG does not sign in. A user with full access accepts the new
   key on the page of the node.
-- [[1.6/management/web/storage-node#The report key of a node|A new report key of a node]]
+- [[management/web/storage-node#The report key of a node|A new report key of a node]]
   needs full access to approve when the node has reported its SSH host keys.
   Before, `storagenode.edit` was enough.
-- [[1.6/management/web/config#Recently Deleted|Recently Deleted]] reports
+- [[management/web/config#Recently Deleted|Recently Deleted]] reports
   conflicting unique values when you restore plugin records.
 - [[management/web/location#Move from the Location plugin|The Location plugin is retired]]:
   a site with no network replaces a location. Turn on the plugin and the plugin
   system before you upgrade.
-- [[1.6/management/web/plugins#Move from the OU plugin|The OU plugin is retired]]:
+- [[management/web/plugins#Move from the OU plugin|The OU plugin is retired]]:
   the **Organizational Unit** of the host replaces it. Check
   `FOG_DIRECTORY_PLACEMENT_ENABLED` before you upgrade.
-- [[1.6/management/web/multicast#Which session a name joins|Multicast join by name]]:
+- [[management/web/multicast#Which session a name joins|Multicast join by name]]:
   a join by name matches the image of the host, and `%` is no longer a wildcard.
-  A [[1.6/management/fos/using-fog-boot-menu#When FOG refuses a multicast join|refused join]]
+  A [[management/fos/using-fog-boot-menu#When FOG refuses a multicast join|refused join]]
   shows its reason on the boot menu.
 - [[management/web/tasks#Find hosts with outdated firmware|The list of firmware by device]]
   is now the **All devices** tab of the Firmware page. **By host** opens first.
@@ -253,13 +253,13 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   node, the option to accept uploads shows after you turn on HTTPS and set the
   certificate pin. A field that becomes necessary is marked as required. With
   fog-plugins v1.6.46 or later, the plugin forms do this too:
-  [[1.6/management/web/ldap#The server form|LDAP]],
+  [[management/web/ldap#The server form|LDAP]],
   [[management/web/oidc#Signing out|OpenID Connect]] and
-  [[1.6/management/web/directory-groups#Directory Domains|Directory Domains]].
+  [[management/web/directory-groups#Directory Domains|Directory Domains]].
 - [[management/web/wim-imaging#Change the path of a WIM image|A new path on a WIM image]]:
   the image deploys again only after FOG verifies it in the new folder. FOG
   refuses the new path while the image has an active task.
-- [[1.6/management/web/plugins#Capone is retired in FOG 1.9|The Capone plugin is retired]]:
+- [[management/web/plugins#Capone is retired in FOG 1.9|The Capone plugin is retired]]:
   Deploy by Hardware Model replaces it. The upgrade converts the Capone rules only
   when the plugin is active, so turn it on before you upgrade.
 - [[kb/integrations/api-write-safety#Retry rules|A repeated API request]] with an
@@ -296,21 +296,21 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   the plugin hides, and the Log Viewer page skips a hidden storage node. A
   server with no such plugin sees no change. See
   [[development/plugin-development|Plugin development]].
-- [[1.6/installation/server/command-line-options#Unattended updates|An unattended update]]
+- [[installation/server/command-line-options#Unattended updates|An unattended update]]
   installs nothing when nothing is new. Before, it ran the installer every night
   and restarted the FOG services. The first run after this change still installs.
 - When you move a server to another channel with `--channel`, its automatic
   updates move with it. Before, the next automatic update took the server back
   to the old channel. See
-  [[1.6/installation/server/command-line-options#Unattended updates|Unattended updates]].
+  [[installation/server/command-line-options#Unattended updates|Unattended updates]].
 - `updatefog.sh -y` also installs nothing when nothing is new. Before, it always
   installed again. To repair a server, or to apply a change in `.fogsettings`,
   run `updatefog.sh -y --force`. See
-  [[1.6/installation/server/install-fog-server#Update from a script or cron|Update from a script or cron]].
+  [[installation/server/install-fog-server#Update from a script or cron|Update from a script or cron]].
 - `updatefog.sh` that you run by hand says how many imaging tasks are active
   before it asks to continue. The update can interrupt them.
 - Only root can read `fog_update_error.log`, the full output of `updatefog.sh`.
-  See [[1.6/management/web/config#Automatic updates|the update log]].
+  See [[management/web/config#Automatic updates|the update log]].
 - [[kb/troubleshooting/capture-refused-deleted-image-folder#A snapin upload is refused (FOG 1.9)|A snapin upload is refused]]
   when it would replace a file that a snapin in Recently Deleted needs.
 - With FOS Latest, a capture stops when FOS cannot save the partition
@@ -329,7 +329,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - FOG gives each image store a unique ID, in the file `.fog-store-id` in the image
   folder. With it, FOG sees that two storage nodes use one folder of a NAS, also when
   they mount it at different depths. See
-  [[1.6/management/web/storage-node#Image stores and their IDs|Image stores and their IDs]].
+  [[management/web/storage-node#Image stores and their IDs|Image stores and their IDs]].
   - A save of a storage node, a move to another storage group, and a new storage pool
     are refused when a node of another storage group uses the same folder. Storage
     groups that share a folder already keep working, with a warning.
@@ -390,7 +390,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - On the [[management/web/software#Assigning it|Software tab]] of a host, a group
   and a bundle, **Create New Software** is in the menu of the **Link software**
   button.
-- [[1.6/management/web/images#See the results|The Integrity tab of an image]] is
+- [[management/web/images#See the results|The Integrity tab of an image]] is
   a standard table. **Refresh** shows the result of **Verify Image** with no
   page load.
 - A list of ids in an API request takes at most 2500 ids, on every version of
@@ -421,12 +421,12 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   [[management/web/temporary-firmware-maintenance#Release a temporary host|**Release Reservation**]]
   in Temporary Firmware Maintenance, the two buttons of the
   [[management/server/fog-share#Turn on and Turn off|**Shares** tab]] of a storage node,
-  [[1.6/management/web/storage-node#Image stores and their IDs|**Use as a new image store**]]
+  [[management/web/storage-node#Image stores and their IDs|**Use as a new image store**]]
   on the **Image stores** card, and
   [[management/web/software#Remove a program from Installed Software|**Remove**]]
   on the **Installed Software** tab of a host. A row that a search hides stays
   selected, but the button does not act on it.
-- [[1.6/management/web/reports#Open the rows behind a graph|A click on the legend of a ring in a report]]
+- [[management/web/reports#Open the rows behind a graph|A click on the legend of a ring in a report]]
   opens the rows of that slice. It no longer hides the slice.
 - A size under 1 KiB now shows the unit `B` instead of `iB`, for example
   `0.00 B` or `512.00 B`. This applies to the web interface and to API answers
@@ -459,7 +459,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   and the stored settings of the host cannot be read, **Allow Computer Account
   Creation** is off afterward. The audit log says so. Turn it on again if FOG may
   create the account. Before, it was on.
-- In [[1.6/management/web/config#Recently Deleted|Recently Deleted]], a deleted
+- In [[management/web/config#Recently Deleted|Recently Deleted]], a deleted
   user, user group, host or host group whose saved copy cannot be read is shown
   only to a user with no site limit. Only such a user can permanently
   delete it. Before, nobody could permanently delete such a host.
@@ -479,26 +479,26 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - Each block of commands or example text on a page has a **Copy** button
 - Group any sortable list by one of its columns; FOG remembers it for you. See
   [[management/web/list-layout#Group a list by a column|Group a list by a column]].
-- [[1.6/management/web/images#A storage pool that is turned off|A storage pool that is turned off]]:
+- [[management/web/images#A storage pool that is turned off|A storage pool that is turned off]]:
   the **Integrity** tab and **Background Operations** say when a copy of an
   image waits because its storage pool is turned off
-- [[1.6/management/web/images#A storage pool that waits for the newest copy|A storage pool that waits for the newest copy]]:
+- [[management/web/images#A storage pool that waits for the newest copy|A storage pool that waits for the newest copy]]:
   the **Integrity** tab and a banner say when an extra storage pool of another
   storage node cannot get the newest copy of an image, and why
-- [[1.6/management/web/images#Where a new image goes|Automatic storage pool]]: a new
+- [[management/web/images#Where a new image goes|Automatic storage pool]]: a new
   image can go to the pool with the most free space above its minimum
-- [[1.6/management/web/images#Move an image to another storage pool|Move an image to another storage pool]]:
+- [[management/web/images#Move an image to another storage pool|Move an image to another storage pool]]:
   the **Move Image** tab moves the files of an image to another pool of the same
   storage node. FOG refuses a delete and some changes of the image until it ends
-- [[1.6/management/web/images#A copy with problems that FOG may not replace|A copy with problems that FOG may not replace]]:
+- [[management/web/images#A copy with problems that FOG may not replace|A copy with problems that FOG may not replace]]:
   the **Integrity** tab now also says why FOG does not replace a copy in which a
   check found problems
-- [[1.6/management/web/reports#The Performance Report|The Performance Report]]:
+- [[management/web/reports#The Performance Report|The Performance Report]]:
   compare the Performance Test results of computers of one model, and find the
   slow ones
-- [[1.6/management/web/reports#Open the rows behind a number|Open the rows behind a number]]:
+- [[management/web/reports#Open the rows behind a number|Open the rows behind a number]]:
   click a number at the top of a report to see its rows
-- [[1.6/management/web/reports#Open the rows behind a graph|Open the rows behind a graph]]:
+- [[management/web/reports#Open the rows behind a graph|Open the rows behind a graph]]:
   click a part of a report graph to see its rows
 - [[management/server/fog-share|Share a Folder with SMB or NFS]]: share a
   folder of a server or storage node, read-only or writable for named SMB
@@ -511,50 +511,50 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[management/web/network#Sites with no network|Sites with no network]]: a site
   that no address chooses. Pin a host to it, or choose it at registration.
 - [[management/web/network#Pin a host to a site scope|Site scope on new hosts and in Mass edit]]
-- [[1.6/management/web/config#Recently Deleted|Recently Deleted]]: restore a
+- [[management/web/config#Recently Deleted|Recently Deleted]]: restore a
   deleted item of almost every type, or delete its copy permanently. A restored
   user comes back turned off, with its
-  [[1.6/management/web/config#Sign-in IDs|sign-in IDs]]
-- [[1.6/management/web/images#Remove dead UEFI boot entries|Remove dead UEFI boot entries]]:
+  [[management/web/config#Sign-in IDs|sign-in IDs]]
+- [[management/web/images#Remove dead UEFI boot entries|Remove dead UEFI boot entries]]:
   an image option that removes dead UEFI boot entries after a deploy
-- [[1.6/management/web/images#Turn off Fast Startup|Turn off Fast Startup]]:
+- [[management/web/images#Turn off Fast Startup|Turn off Fast Startup]]:
   an image option for both imaging engines that turns off Fast Startup in the
   deployed Windows
 - [[management/web/users#Disabling an account|Disabling an account]]: turn
   a user account off without deleting it
 - [[management/web/users#Change several users at once (1.9)|Change several users at once]]:
   enable or disable the selected users, or turn their API access on or off
-- [[1.6/management/web/hosts#Quick tasks on the host list|Quick tasks on the host list]]:
+- [[management/web/hosts#Quick tasks on the host list|Quick tasks on the host list]]:
   start a deploy, a capture or a multicast on the selected hosts
-- [[1.6/management/web/multicast#Creating a session|Multicast from the image pages]]:
+- [[management/web/multicast#Creating a session|Multicast from the image pages]]:
   start a named session from the image list, the image edit page or **Active
   Multicast Tasks**
-- [[1.6/management/web/images#Turn Enabled and Replicate on or off|Enabled and Replicate from the list]]:
+- [[management/web/images#Turn Enabled and Replicate on or off|Enabled and Replicate from the list]]:
   change the two settings of several images or snapins at once, or from the
   Overview page. See also
   [[management/web/snapins#Turn Enabled and Replicate on or off|snapins]]
-- [[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]]:
+- [[management/web/images#Deploy an archived generation|Deploy an archived generation]]:
   deploy an older capture of an image and keep the current image
-- [[1.6/management/fos/using-fog-boot-menu#Deploy an archived generation from the boot menu|Choose an archived image at the boot menu]]:
+- [[management/fos/using-fog-boot-menu#Deploy an archived generation from the boot menu|Choose an archived image at the boot menu]]:
   off until you turn on `FOG_PXE_ARCHIVE_DEPLOY`
 - [[management/web/tasks#Which image a deploy used|Which image a deploy used]]:
   the task log and the audit log name the generation of each deploy
-- [[1.6/management/web/multicast#Multicast an archived generation|Multicast an archived generation]]:
+- [[management/web/multicast#Multicast an archived generation|Multicast an archived generation]]:
   send an older capture of an image to many machines at once
-- [[1.6/management/fos/using-fog-boot-menu#Replace Existing Host|Replace Existing Host]]:
+- [[management/fos/using-fog-boot-menu#Replace Existing Host|Replace Existing Host]]:
   keep a host when its computer gets new hardware
-- [[1.6/management/web/config#FOG Version Information|FOG Version Information]]:
+- [[management/web/config#FOG Version Information|FOG Version Information]]:
   the version overview and the FOS channel selector
-- [[1.6/management/web/config#Automatic updates|Automatic updates]]: the version
+- [[management/web/config#Automatic updates|Automatic updates]]: the version
   information page shows the status and the log of unattended updates. See
-  [[1.6/installation/server/command-line-options#Unattended updates|how to turn them on]]
-- [[1.6/management/web/config#Capture auto-repair|Capture auto-repair]],
-  [[1.6/management/web/config#Other Tag labels|Other Tag labels]] and
-  [[1.6/management/web/config#Organization logo|Organization logo]]: new
+  [[installation/server/command-line-options#Unattended updates|how to turn them on]]
+- [[management/web/config#Capture auto-repair|Capture auto-repair]],
+  [[management/web/config#Other Tag labels|Other Tag labels]] and
+  [[management/web/config#Organization logo|Organization logo]]: new
   settings
-- [[1.6/management/web/hosts#Hardware model and asset tag columns|Hardware model and asset tag columns]]:
+- [[management/web/hosts#Hardware model and asset tag columns|Hardware model and asset tag columns]]:
   find a computer by its asset number on the host and task lists
-- [[1.6/management/web/storage-node#External storage (no FOG software)|External storage]]:
+- [[management/web/storage-node#External storage (no FOG software)|External storage]]:
   a storage node that runs no FOG software, for example a NAS
 - [[management/web/storage-sync#Background Operations|Background Operations]]:
   the background work that FOG services do on images
@@ -591,7 +591,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[management/web/wim-imaging|WIM Imaging Through WinPE]]: capture and deploy
   a Windows computer as a WIM file. See also
   [[management/web/winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]]
-  and [[1.6/management/web/images#Imaging Engine|Imaging Engine]]
+  and [[management/web/images#Imaging Engine|Imaging Engine]]
 - [[management/web/wim-imaging#Import an existing WIM file|Import an existing WIM file]]:
   choose an edition of an `install.wim` and deploy it without a capture
 - [[management/web/wim-imaging#Several images from one WIM file|Several images from one WIM file]]:
@@ -599,7 +599,7 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Security
 
-- [[1.6/management/web/ldap#A server with more than one address|Kerberos sign-in on other addresses]]:
+- [[management/web/ldap#A server with more than one address|Kerberos sign-in on other addresses]]:
   let a person sign in with Kerberos when they open FOG under another name
 - [[kb/reference/stored-secrets|Stored secrets and stored.key]]: FOG encrypts
   the stored passwords with a key on the server

@@ -50,7 +50,7 @@ FOG could not connect to the SSH server of the node.
 1. Check that the node is on and that the FOG server can reach it over the
    network.
 2. Check that the SSH server runs on the node.
-3. Check the [[1.6/management/web/storage-node#The SSH port|SSH port]] that FOG
+3. Check the [[management/web/storage-node#The SSH port|SSH port]] that FOG
    uses for the node.
 4. Start the capture again.
 
@@ -71,8 +71,8 @@ The node refused the sign-in, or the SSH host key of the node changed.
 ### Fix
 
 1. Check the storage account of the node: its user name and password. See
-   [[1.6/management/web/storage-node#SSH access to storage nodes (1.6)|SSH access to storage nodes]].
+   [[management/web/storage-node#SSH access to storage nodes (1.6)|SSH access to storage nodes]].
 2. Look at the **SSH Host Key** row on the edit page of the node. If the key
-   changed, follow [[1.6/management/web/storage-node#The SSH host key check|The SSH host key check]].
+   changed, follow [[management/web/storage-node#The SSH host key check|The SSH host key check]].
    Accept a new key only after you compare it on the node itself.
 3. Start the capture again.

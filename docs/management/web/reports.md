@@ -3,6 +3,8 @@ title: Report Management
 aliases:
     - Report Management
     - Reports
+    - 1.6/management/web/reports
+    - reports-versions
 description: What the FOG reports answer, how the date window works, how to export a full result set, and how to add reports of your own
 context_id: reports
 tags:
@@ -32,7 +34,7 @@ each one is a page of its own in the left-hand list.
 >[!info] FOG 1.6
 >This page describes FOG 1.6. FOG 1.5 has no Reports/Lists split, no date
 >window, and no CSV (All) — a single flat, alphabetical menu instead. See
->the [[1.5/management/web/reports|1.5 version]] of this page.
+>the [1.5 version](https://docs.fogproject.org/en/1.5/management/web/reports/) of this page.
 
 FOG 1.6 splits that list into two groups, because there are genuinely two
 different kinds of screen behind it:
@@ -152,7 +154,7 @@ opening each image.
 
 **CSV (All)** exports the whole list. The list needs the `image.view`
 permission, the same as the **Integrity** tab. For the states and the
-verification service, see [[1.6/management/web/images#Integrity verification|Image Management]].
+verification service, see [[management/web/images#Integrity verification|Image Management]].
 
 ### The Directory Membership Join column
 
@@ -462,7 +464,7 @@ The upload route is off by default and takes both
 `bin/fog-plugin-uploads.sh enable` to turn on. It stages the archive
 somewhere FOG does not execute it and shows you the manifest, the file
 list and a SHA-256 before anything is installed.
-See [[1.6/management/web/plugins#Installing a plugin from an archive|Installing a plugin from an archive]]
+See [[management/web/plugins#Installing a plugin from an archive|Installing a plugin from an archive]]
 for the whole sequence.
 
 The report appears in the left-hand menu as soon as the plugin is

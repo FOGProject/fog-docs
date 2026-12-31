@@ -127,7 +127,7 @@ agent binary. That is why the server may hand over the bytes or nominate a
 mirror at all: the transport is bandwidth and privacy, not a trust decision.
 
 Where the FOG certificate authorities sit relative to each other is on
-[[1.6/kb/reference/pki-zones|FOG PKI Infrastructure]].
+[[kb/reference/pki-zones|FOG PKI Infrastructure]].
 
 ## Credential profiles
 

@@ -4,6 +4,8 @@ aliases:
     - Multicast
     - Multicast Sessions
     - Multicast Deploy
+    - 1.6/management/web/multicast
+    - multicast-versions
 description: Fonctionnement des sessions multicast de FOG, façon dont les clients les rejoignent, configuration des sessions simultanées et mise en œuvre du multicast sur plusieurs sites
 context_id: multicast
 tags:

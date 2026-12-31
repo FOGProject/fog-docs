@@ -4,6 +4,7 @@ aliases:
     - Directory Groups
     - Directory Domains
     - Directory Groups plugin
+    - 1.6/management/web/directory-groups
 description: Connect FOG to one or more Active Directory domains, browse their OUs, and group hosts by OU
 context_id: directory-groups
 tags:
@@ -32,7 +33,7 @@ domain. Directory Groups supports many.
 ## Turning it on
 
 Directory Groups is a bundled plugin. Turn the plugin system on first. See
-[[1.6/management/web/plugins|Plugins]].
+[[management/web/plugins|Plugins]].
 
 1. Go to **Plugins**.
 2. Tick **directorygroups** in the list.
@@ -228,7 +229,7 @@ The **ou** plugin stays installed. Uninstall it when you are ready.
 
 >[!info] Applies to FOG 1.9 and later
 >FOG 1.9 removes the **ou** plugin and keeps its `ou` and `ouAssoc` tables. See
->[[1.6/management/web/plugins#Move from the OU plugin|Move from the OU plugin]].
+>[[management/web/plugins#Move from the OU plugin|Move from the OU plugin]].
 >When you install Directory Groups, FOG imports the old OUs. It links a host only
 >if the **Organizational Unit** of the host is still that OU. A host with another
 >value, or an empty value, keeps it and stays unlinked.

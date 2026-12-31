@@ -2,6 +2,8 @@
 title: Image Management
 aliases:
     - Image Management
+    - 1.6/management/web/images
+    - images-versions
 description: index page for images
 context_id: images
 tags:
@@ -242,7 +244,7 @@ message after the save names the pool:
 FOG chose the storage pool <folder> on <node>, because it has the most free space above its minimum.
 ```
 
-[[1.6/management/web/storage-node#How FOG chooses a pool for a new image|How FOG chooses a pool for a new image]]
+[[management/web/storage-node#How FOG chooses a pool for a new image|How FOG chooses a pool for a new image]]
 has the rules and an example.
 
 - **The image shows its pool.** The **General** tab names the pool on the master
@@ -438,7 +440,7 @@ has two choices.
 When you choose **WIM (WinPE)**, the add form hides these fields, because they
 do not apply: **Image Type**, **Image Partition**, **Image Manager**,
 **Compression** and
-[[1.6/management/web/images#Remove dead UEFI boot entries|Remove dead UEFI boot entries]].
+[[management/web/images#Remove dead UEFI boot entries|Remove dead UEFI boot entries]].
 
 It shows **WIM Compression** instead. This field sets how much WinPE compresses
 the image at the next capture:
@@ -1088,7 +1090,7 @@ is outside the sites of the account that requested the PIN. The boot menu shows
 This applies to an image PIN used at the menu and to an unattended image PIN.
 The refusal does not count as a wrong PIN. The PIN stays usable on other hosts.
 FOG does not refuse a pending or unregistered host for its site. See
-[[1.6/management/fos/using-fog-boot-menu#Site scope of the console login|Site scope of the console login]].
+[[management/fos/using-fog-boot-menu#Site scope of the console login|Site scope of the console login]].
 
 ### When a PIN stops working
 
@@ -1125,7 +1127,7 @@ The two kinds of PIN share one budget:
 | 50 wrong PINs on the whole server in 5 minutes | PIN entry is paused for every client for 5 minutes |
 
 A PIN that is right but refused does not count as a wrong PIN. See
-[[1.6/management/web/multicast#Lockout|Lockout]] for more.
+[[management/web/multicast#Lockout|Lockout]] for more.
 
 ### Show a PIN again
 
@@ -1171,7 +1173,7 @@ Those PINs still work at the boot menu.
 
 Go to **Imaging → Boot → Boot PINs**. Select the PINs. Click **Revoke
 selected**, then confirm. See
-[[1.6/management/web/config#Boot PINs|Boot PINs]]. You can also revoke with the
+[[management/web/config#Boot PINs|Boot PINs]]. You can also revoke with the
 API. See [[kb/integrations/api-v1#Boot PINs|Boot PINs in the API page]].
 
 ## Integrity verification
@@ -1283,14 +1285,14 @@ list again. If FOG cannot read the list, the table says
 shows the same state for each node.
 
 The **Image Integrity** list in **Reports** shows these rows for every image at
-once. See [[1.6/management/web/reports#The Image Integrity list|Report Management]].
+once. See [[management/web/reports#The Image Integrity list|Report Management]].
 
 ### A storage pool that is turned off
 
 >[!info] Applies to FOG 1.9 and later
 
 FOG does not copy an image to a
-[[1.6/management/web/storage-node#Storage Pools|storage pool]] that is turned
+[[management/web/storage-node#Storage Pools|storage pool]] that is turned
 off. The row of the storage node on the **Integrity** tab says so when both of
 these are true:
 
@@ -1336,7 +1338,7 @@ check these two causes:
 
 - **FOGImageVerify does not run on the receiving node.** The pool gets no new
   version of an image that it already has. Start the
-  [[1.6/management/web/images#The FOGImageVerify service|FOGImageVerify service]] on that node.
+  [[management/web/images#The FOGImageVerify service|FOGImageVerify service]] on that node.
 - **The sending node, or its storage account, cannot read a changed file.**
   Correct the owner or the mode of the file. When only the storage account
   cannot read it, the log names the file:
@@ -1398,7 +1400,7 @@ also true in the banner, where the reason follows the name of the target node.
 
 | Reason | What it means |
 |---|---|
-| `the target has no TLS pin` | The target has no valid [[1.6/management/web/storage-node#The TLS pin of a node\|TLS pin]]. |
+| `the target has no TLS pin` | The target has no valid [[management/web/storage-node#The TLS pin of a node\|TLS pin]]. |
 | `this node is not registered by an IP address` | The address of the sending node is not an IP address. |
 | `the name of a file has a character that cannot be sent` | FOG cannot ask the target about a file with that name. |
 | `this server has no node key` | The sending server cannot sign its request. |
@@ -1611,7 +1613,7 @@ capture the image again, or replace the master files by hand. Then click
 The chunk index lists the chunks of each stored image file. A node that pulls
 images over HTTPS uses the indexes to download only the chunks it does not
 have. See
-[[1.6/management/web/storage-node#Chunk replication|Chunk replication]].
+[[management/web/storage-node#Chunk replication|Chunk replication]].
 The index changes nothing about capture, deploy or multicast. It also changes
 nothing about the image size or the verify manifest.
 
@@ -1665,7 +1667,7 @@ The FOGImageVerify log (`fogimageverify.log`) shows the progress:
 To turn the index off, clear the setting. FOG keeps the `.idx` files that
 exist. It does not read them yet, so you can delete the `.chunks/index` folder.
 Do not delete the `.chunks` folder itself. It also holds the
-[[1.6/management/web/images#Image archive|image archive]], and other FOG servers can use it.
+[[management/web/images#Image archive|image archive]], and other FOG servers can use it.
 
 ### Image archive
 
@@ -1849,11 +1851,11 @@ them. For that one, the deploy uses the present settings of the image.
   **Image generation** shows only when all the selected hosts have the same
   image. If FOG refuses one host, it names that host and starts no task.
 - **Multicast:** pick the generation on a host, a group or a named session. See
-  [[1.6/management/web/multicast#Multicast an archived generation|Multicast an archived generation]].
+  [[management/web/multicast#Multicast an archived generation|Multicast an archived generation]].
 - **The API:** send `generation` when you start the task. See
   [[kb/integrations/api-v1#Deploy an archived generation|the API page]].
 - **The boot menu:** when `FOG_PXE_ARCHIVE_DEPLOY` is on. See
-  [[1.6/management/fos/using-fog-boot-menu#Deploy an archived generation from the boot menu|Deploy an archived generation from the boot menu]].
+  [[management/fos/using-fog-boot-menu#Deploy an archived generation from the boot menu|Deploy an archived generation from the boot menu]].
 
 **Current** is the default, and it deploys the image as before. The list shows
 only the generations in the state Archived.
@@ -1966,7 +1968,7 @@ other image.
   program there.
 - **Mount the disk of each pool, on each storage node.** Two storage node
   records can use one shared disk. If that disk was not mounted when FOG first
-  read the [[1.6/management/web/storage-node#Image stores and their IDs|store ID]]
+  read the [[management/web/storage-node#Image stores and their IDs|store ID]]
   of a record, FOG has the ID of the wrong folder.
 - **Check the free space of the new pool.** It needs the size of the files, plus
   1 GiB or 5% of that size, the larger one. The minimum free space of the pool
@@ -2020,7 +2022,7 @@ service does the steps of the move, so it must run on the main server.
   image is in its new pool.
 - An image has one move at a time, also when it is on several storage nodes.
 - FOG does not move images on an
-  [[1.6/management/web/storage-node#External storage (no FOG software)|external storage node]].
+  [[management/web/storage-node#External storage (no FOG software)|external storage node]].
 - A move does not go to another storage node.
 - [[management/web/image-archive|Archived generations]] stay in the old pool. FOG
   refuses to remove a pool that has archived generations.
@@ -2180,7 +2182,7 @@ shows the state **Pulling**. The API reports that state as **Not Verified**.
 >so every deletion path (not just the model's own delete method) is
 >guaranteed to run it, and clearing a task's image reference rather than
 >canceling the task outright. See the
->[[1.5/management/web/images|1.5 version]] of this page.
+>[1.5 version](https://docs.fogproject.org/en/1.5/management/web/images/) of this page.
 
 Deleting an image definition no longer leaves anything pointing at it:
 
@@ -2204,7 +2206,7 @@ runs: cancel its task if you do not want it. Deploys are not affected.
 
 >[!note]
 >This removes the image *definition* from the FOG database. It does not
->delete the image files on the storage node — see [[1.6/kb/reference/referential-integrity|Referential Integrity]] for the full set of delete rules.
+>delete the image files on the storage node — see [[kb/reference/referential-integrity|Referential Integrity]] for the full set of delete rules.
 
 >[!note] Two images that use one folder
 >When you delete an image with its files, FOG 1.8.1 keeps the folder while

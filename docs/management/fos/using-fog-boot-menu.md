@@ -3,6 +3,8 @@ title: Using the FOG Boot Menu
 aliases:
     - Client Side Tasks
     - Using the FOG Boot Menu
+    - 1.6/management/fos/using-fog-boot-menu
+    - using-fog-boot-menu-versions
 description: Client Side Tasks triggered from the fog pxe boot menu usage, was called Client Side Tasks before
 context_id: using-fog-boot-menu
 tags:
@@ -161,7 +163,7 @@ These rules apply:
 >     form.
 >
 > -   Image IDs can be found in the management console, in the
->     [[1.6/management/web/images| Image Management]] section.
+>     [[management/web/images| Image Management]] section.
 >
 > -   
 >
@@ -227,7 +229,7 @@ one. **Esc** leaves the field empty.
 Registration with `regfields=group,image` does not deploy an image. To image
 the whole classroom with one multicast stream, register every computer into the
 same group with the same image. Then open the group in
-[[1.6/management/web/groups|Group Management]] and start a **Multicast** task.
+[[management/web/groups|Group Management]] and start a **Multicast** task.
 All hosts in the group must have the same image.
 
 ### Deploy Image and Join Multicast Session
@@ -305,7 +307,7 @@ there is none, the deploy starts as before, with the current image. See
 >This section needs FOG 1.7.0 or later (FOGProject/fogproject#2641).
 
 > -   **Deploy Image**, **Join Multicast Session** and the
->     [[1.6/management/fos/using-fog-boot-menu#Firmware Inventory and Firmware Update|Firmware entries]]
+>     [[management/fos/using-fog-boot-menu#Firmware Inventory and Firmware Update|Firmware entries]]
 >     ask for a FOG username and password. The console login applies the
 >     site scope of the signed-in account. The web UI does the same.
 >
@@ -317,8 +319,8 @@ there is none, the deploy starts as before, with the current image. See
 > -   FOG creates no task when it refuses a request.
 >
 > -   A boot PIN checks the site of the host in the same way. See
->     [[1.6/management/web/images#Site of the host|Boot PIN for an image]] and
->     [[1.6/management/web/multicast#Site of the host|Boot PIN for a session]].
+>     [[management/web/images#Site of the host|Boot PIN for an image]] and
+>     [[management/web/multicast#Site of the host|Boot PIN for a session]].
 
 The menu can show these messages to the technician:
 
@@ -348,7 +350,7 @@ to limit who can use it.
 The boot menu shows the reason, then returns to the menu. A refused join shows
 for 15 seconds. The message for no permission to join sessions shows for 3
 seconds. See
-[[1.6/management/web/multicast#Which session a name joins|Which session a name joins]]
+[[management/web/multicast#Which session a name joins|Which session a name joins]]
 for how FOG picks the session.
 
 | Message | Meaning |
@@ -393,7 +395,7 @@ Directory settings, site and history. Only the hardware changes.
 **Who can do it.** The FOG account that you sign in with needs the `host.edit`
 permission. The host must be in a site that the account manages. An account
 with no site restriction can pick any host. See
-[[1.6/management/fos/using-fog-boot-menu#Site scope of the console login|Site scope of the console login]].
+[[management/fos/using-fog-boot-menu#Site scope of the console login|Site scope of the console login]].
 
 **Steps.**
 
@@ -452,7 +454,7 @@ one change row for each field. The old MAC addresses, firmware identity and
 hardware model are in it. A refusal writes a denied entry.
 
 For the host side of this task, see
-[[1.6/management/web/hosts#Replacing a host's hardware|Replacing a host's hardware]].
+[[management/web/hosts#Replacing a host's hardware|Replacing a host's hardware]].
 
 ### Update Product Key
 
@@ -488,7 +490,7 @@ The menu can show these messages to the technician:
 >     Secure Boot can be on or off when you enroll. The
 >     menu entry itself originated in FOG 1.6.0 and has since been ported to
 >     the 1.5.x line too, so it is available on either version — see the
->     [[1.5/management/fos/using-fog-boot-menu#Enroll Secure Boot Key|1.5 version of this page]]
+>     [1.5 version of this page](https://docs.fogproject.org/en/1.5/management/fos/using-fog-boot-menu/#enroll-secure-boot-key)
 >     for what differs there.
 >
 > -   This command enrolls FOG's signing certificate on the client, which is
@@ -524,7 +526,7 @@ The menu can show these messages to the technician:
 >
 > -   The full procedure, including what to do if you would rather sign
 >     with your own key, is in
->     [[1.6/kb/how-tos/secure-boot-signing| Secure Boot: signing FOS with your own key]].
+>     [[kb/how-tos/secure-boot-signing| Secure Boot: signing FOS with your own key]].
 
 ### Firmware Inventory and Firmware Update
 
@@ -548,7 +550,7 @@ The menu can show these messages to the technician:
 >
 > -   Firmware Update installs only approved updates. It also waits for the
 >     firmware window and the concurrency limit. See
->     [[1.6/management/web/config#Firmware update window and limit|Firmware update window and limit]]
+>     [[management/web/config#Firmware update window and limit|Firmware update window and limit]]
 >     and [[management/web/tasks#Firmware Update|Firmware Update]].
 >
 > -   The Secure Boot dbx Update task is not on the menu. Start it from the web UI.
@@ -563,7 +565,7 @@ The menu can show these messages to the technician:
 | `Invalid login!` | The username or the password is wrong. FOG creates no task. |
 | `That account may not start Firmware Update tasks.` | The account lacks `tasktype.30`. FOG creates no task. |
 | `That account may not start Firmware Inventory tasks.` | The account lacks `tasktype.29`. FOG creates no task. |
-| `This host is not in a site this account manages.` | The host is not in a site the account manages. See [[1.6/management/fos/using-fog-boot-menu#Site scope of the console login\|Site scope of the console login]]. FOG creates no task. |
+| `This host is not in a site this account manages.` | The host is not in a site the account manages. See [[management/fos/using-fog-boot-menu#Site scope of the console login\|Site scope of the console login]]. FOG creates no task. |
 
 ## Setting the order of the menu items
 

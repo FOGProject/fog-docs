@@ -3,6 +3,8 @@ title: Gestion des groupes
 aliases:
     - Group Management
     - Fog Group Management
+    - 1.6/management/web/groups
+    - groups-versions
 description: page d'index des groupes
 context_id: groups
 tags:

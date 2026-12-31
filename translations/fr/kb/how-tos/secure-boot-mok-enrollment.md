@@ -2,6 +2,8 @@
 title: Secure Boot - enrôlement MOK (voies A et B)
 aliases:
     - Secure Boot - MOK enrollment
+    - 1.6/kb/how-tos/secure-boot-mok-enrollment
+    - secure-boot-mok-enrollment-versions
 description: Enrôler le certificat Secure Boot de FOG sur un client via MokManager, depuis une clé USB live ou directement depuis le menu de démarrage FOG
 context_id: secure-boot-mok-enrollment
 tags:

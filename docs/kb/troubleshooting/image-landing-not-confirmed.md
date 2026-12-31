@@ -2,6 +2,7 @@
 title: Image Capture Never Confirmed Landing
 aliases:
     - Image Capture Never Confirmed Landing
+    - 1.6/kb/troubleshooting/image-landing-not-confirmed
 description: The image replicator warns that a capture into a group never confirmed landing, and the image is not copied to the other groups
 context_id: image-landing-not-confirmed
 tags:
@@ -54,5 +55,4 @@ user with the `image.edit` permission.
 
 To capture the image again also settles it.
 
-See [[1.6/management/web/images#When the landing is not confirmed|Images:
-When the landing is not confirmed]].
+See [[management/web/images#When the landing is not confirmed|Images: When the landing is not confirmed]].

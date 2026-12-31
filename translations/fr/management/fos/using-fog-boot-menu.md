@@ -3,6 +3,8 @@ title: Utiliser le menu de démarrage FOG
 aliases:
     - Client Side Tasks
     - Using the FOG Boot Menu
+    - 1.6/management/fos/using-fog-boot-menu
+    - using-fog-boot-menu-versions
 description: Utilisation des tâches côté client déclenchées depuis le menu de démarrage PXE de FOG, auparavant appelées « Client Side Tasks »
 context_id: using-fog-boot-menu
 tags:

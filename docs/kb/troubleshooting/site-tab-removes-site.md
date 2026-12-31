@@ -2,6 +2,7 @@
 title: Site Tab Save Removes Every Site
 aliases:
     - Site Tab Save Removes Every Site
+    - 1.6/kb/troubleshooting/site-tab-removes-site
 description: A Site tab save that answers "The selected site no longer exists" left the host, user or group in no site
 context_id: site-tab-removes-site
 tags:
