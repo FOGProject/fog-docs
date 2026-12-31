@@ -52,13 +52,13 @@ Association** tab.
 | Slug | The name that the boot option uses. It holds lower case letters, digits and hyphens. It starts with a letter or a digit. It has 64 characters at most. Each slug is unique. |
 | Description | A free text note. |
 | Hostname Mask | The host name pattern. Each `*` is one digit of the host number, padded with zeros. `LAB-A-***` names the first host `LAB-A-001`. The mask needs at least one `*`. |
-| Next Number | The number that the next registration receives. See [[#The counter|The counter]]. |
+| Next Number | The number that the next registration receives. See [[#The counter\|The counter]]. |
 | Image | The image that new hosts receive. It is optional. The image must exist. |
 | Collect BIOS Product Key | Stores the BIOS product key of each new host. |
 | Deploy after registration | Starts imaging the host after it registers. |
 | Shutdown after deployment | FOG 1.9 and later. Off by default. It shows only when **Deploy after registration** is on. See [[#Shut down after the deployment\|Shut down after the deployment]]. |
-| Enabled | A disabled profile refuses registrations. See [[#Unknown or disabled profiles|Unknown or disabled profiles]]. |
-| Manage iPXE menu entry | On by default. FOG keeps one iPXE menu entry for the profile. See [[#The menu entry|The menu entry]]. |
+| Enabled | A disabled profile refuses registrations. See [[#Unknown or disabled profiles\|Unknown or disabled profiles]]. |
+| Manage iPXE menu entry | On by default. FOG keeps one iPXE menu entry for the profile. See [[#The menu entry\|The menu entry]]. |
 | Boot options | Shown on the edit page only. It is the line for the iPXE menu entry. FOG puts it in the entry when **Manage iPXE menu entry** is on. |
 
 On the **Group Association** tab, select the groups that new hosts join. Each
@@ -74,6 +74,8 @@ FOG refuses to save a profile with a bad slug, a duplicate slug, a mask with no
 Turn on **Shutdown after deployment** to power off each computer when its image
 is on it. Use it, for example, when several laptops share one USB network
 adapter.
+
+![[registration-profile-shutdown.png|The General tab of a registration profile. Deploy after registration is on, and Shutdown after deployment is on below it]]
 
 - It applies only to the deployment that the profile starts. The host and its
   later tasks do not change.
