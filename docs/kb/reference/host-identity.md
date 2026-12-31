@@ -336,8 +336,8 @@ FOG works out the hosts when the dialog opens, and again when you approve. If th
 changed in between, open **Select host** again. The audit log records who selected
 the host, and which hosts fitted.
 
-The dialog shows only the hosts in your sites. If the right host is not there, do
-not select another one: ask an administrator who can see all sites.
+An administrator of some sites sees a request only when all the hosts that fit are in
+these sites. For the other requests, ask an administrator who can see all sites.
 
 A Windows agent that can join computers to a directory cannot be approved this way
 while the tie lasts. Correct the MAC addresses. The agent then asks again.
