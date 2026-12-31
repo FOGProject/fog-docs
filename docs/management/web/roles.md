@@ -57,7 +57,7 @@ clearest example is **Plugins**, which has **View**, **Edit** and **Install**:
 They are separate on purpose. Switching on code an administrator already chose
 to put on the server, and adding new code to it, are different authorities —
 so a role that manages plugins does not thereby get to add one. See
-[[1.6/management/web/plugins#Installing a plugin from an archive|Plugins]].
+[[management/web/plugins#Installing a plugin from an archive|Plugins]].
 
 **System** works the same way. Its only action is **Export**, and it controls
 the whole-database dump on **FOG Configuration → Database Backup & Restore** (**Configuration Save** in FOG 1.8.0 and earlier). That is
@@ -96,7 +96,7 @@ and FOG refuses the request.
 `bootpin.reveal` lets a user show an active image boot PIN again, from
 **Imaging → Boot → Boot PINs**. A full-access role has it. No other role
 gets it by default. Each reveal is recorded in the audit log. See
-[[1.6/management/web/images#Show a PIN again|Show a PIN again]].
+[[management/web/images#Show a PIN again|Show a PIN again]].
 
 **Users** also has an **Export** action. It does not control the user export
 itself: **Users → View** is enough to download the user list, because that

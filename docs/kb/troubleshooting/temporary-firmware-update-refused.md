@@ -62,7 +62,7 @@ Find the text that follows `skipped:` or `failed:`. Correct the cause, and start
 | Text | Fix |
 |---|---|
 | `native NVRAM maintenance requires x64 UEFI and enforcing Secure Boot` | Turn on UEFI mode and Secure Boot in the BIOS setup. |
-| `the FOG signing anchor is absent from firmware db and MOK` | Enroll the key of the FOG server. See [[1.6/kb/how-tos/secure-boot-signing\|Secure Boot signing]]. |
+| `the FOG signing anchor is absent from firmware db and MOK` | Enroll the key of the FOG server. See [[kb/how-tos/secure-boot-signing\|Secure Boot signing]]. |
 | `BootNext has not been tested for this device; changing BootOrder remains prohibited` | FOS does not update this model or BIOS version. Use the tool of the manufacturer. |
 | `a one-time start (BootNext) is already set, and its update can still wait. Restart this computer once and try again` | Restart the computer once, and try again. |
 | `this computer has no boot order (the EFI variable BootOrder is missing or not readable). Set a boot order in the BIOS setup and try again` | Set a boot order in the BIOS setup. |

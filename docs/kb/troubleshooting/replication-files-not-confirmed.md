@@ -67,7 +67,7 @@ The target node has no current checksum when:
 - In the vsftpd configuration of the target node, set `use_localtime=NO`. This
   is the FOG default. Restart vsftpd.
 - Wait for the next pass, or click **Verify Image** on the image. See
-  [[1.6/management/web/images#Integrity verification|Integrity verification]].
+  [[management/web/images#Integrity verification|Integrity verification]].
 
 The line clears on the next replication pass after the node has hashed the
 files.

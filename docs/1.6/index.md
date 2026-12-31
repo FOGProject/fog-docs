@@ -1,6 +1,7 @@
 ---
-title: FOG 1.6 Differences
+title: FOG 1.6 Changes
 aliases:
+    - FOG 1.6 Changes
     - FOG 1.6 Differences
     - 1.6 Docs
 description: The pages where FOG 1.6 behaves differently from 1.5, gathered in one place
@@ -10,45 +11,35 @@ tags:
     - home
 ---
 
-# FOG 1.6 Differences
+# FOG 1.6 Changes
 
-Most of this documentation applies to **both** FOG 1.5 and 1.6 without
-changes — the web UI, the imaging workflow, snapins, printers, and most of
-the knowledge base work the same way on either version. This section exists
-only for the places where they genuinely don't: a feature that's core in 1.6
-but a separate plugin on 1.5, a config file that changed shape, an installer
-flag that means something different.
-
-If you're running 1.6 and a page you need isn't listed here, the main docs
-apply to you as written — [[index|start there]].
-
->[!info] Which version am I on?
->Check **FOG Configuration → FOG Settings → General → FOG_VERSION** in the
->web UI, or the version string printed at the top of `installfog.sh`.
+FOG 1.6.0 was released on 2026-11-02. This page gathers the pages that describe what
+is different from FOG 1.5. For the FOG 1.5 docs, go to
+[docs.fogproject.org/en/1.5](https://docs.fogproject.org/en/1.5/).
 
 ## Installation
 
-- [[1.6/installation/server/install-fog-server|Install Fog Server]]
-- [[1.6/installation/server/command-line-options|Fog installer command line options]]
-- [[1.6/installation/server/migrating-fog-server|Migrating FOG Server]]
-- [[1.6/installation/network-setup/dhcp-server-settings|DHCP Server Settings]]
-- [[1.6/installation/network-setup/proxy-dhcp|ProxyDHCP]]
+- [[installation/server/install-fog-server|Install Fog Server]]
+- [[installation/server/command-line-options|Fog installer command line options]]
+- [[installation/server/migrating-fog-server|Migrating FOG Server]]
+- [[installation/network-setup/dhcp-server-settings|DHCP Server Settings]]
+- [[installation/network-setup/proxy-dhcp|ProxyDHCP]]
 
 ## Management
 
-- [[1.6/management/web/plugins|Plugins]]
-- [[1.6/management/web/ldap|LDAP Authentication]]
-- [[1.6/management/web/site-scoping|Site Scoping]]
-- [[1.6/management/web/hosts|Host Management]]
-- [[1.6/management/web/groups|Group Management]]
-- [[1.6/management/web/reports|Report Management]]
-- [[1.6/management/web/storage-node|Storage Node Management]]
-- [[1.6/management/web/config|Fog Configuration]]
-- [[1.6/management/web/images|Image Management]]
-- [[1.6/management/web/multicast|Multicast Sessions]]
-- [[1.6/management/web/languages|Interface Languages]]
-- [[1.6/management/server/install-fogsettings|.fogsettings]]
-- [[1.6/management/fos/using-fog-boot-menu|Using the FOG Boot Menu]]
+- [[management/web/plugins|Plugins]]
+- [[management/web/ldap|LDAP Authentication]]
+- [[management/web/site-scoping|Site Scoping]]
+- [[management/web/hosts|Host Management]]
+- [[management/web/groups|Group Management]]
+- [[management/web/reports|Report Management]]
+- [[management/web/storage-node|Storage Node Management]]
+- [[management/web/config|Fog Configuration]]
+- [[management/web/images|Image Management]]
+- [[management/web/multicast|Multicast Sessions]]
+- [[management/web/languages|Interface Languages]]
+- [[management/server/install-fogsettings|.fogsettings]]
+- [[management/fos/using-fog-boot-menu|Using the FOG Boot Menu]]
 
 ## API
 
@@ -60,26 +51,25 @@ Start at [[kb/integrations/api|the API page]]. FOG 1.6 added:
 
 ## Knowledge Base
 
-- [[1.6/kb/reference/ping-hosts-service|The Ping Hosts Service]]
-- [[1.6/kb/reference/pki-zones|FOG PKI Infrastructure]]
-- [[1.6/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]]
-- [[1.6/kb/reference/csv_import_export|CSV Import / Export]]
-- [[1.6/kb/reference/referential-integrity|Referential Integrity]]
-- [[1.6/kb/reference/virus-scan-removed|The virus scan is gone in 1.6]]
-- [[1.6/kb/reference/bringing-your-own-ca|Bringing Your Own CA]]
-- [[1.6/kb/reference/secure-boot-trust-stores|Secure Boot: The Two Trust Stores]]
-- [[1.6/kb/reference/secure-boot-technical-details|Secure Boot Technical Details]]
-- [[1.6/kb/reference/pki-glossary|PKI Glossary]]
-- [[1.6/kb/how-tos/secure-boot-mok-enrollment|Secure Boot: MOK Enrollment]]
-- [[1.6/kb/how-tos/secure-boot-signing|Secure Boot Signing]]
-- [[1.6/kb/troubleshooting/database-schema-update|Database Schema Update]]
-- [[1.6/kb/troubleshooting/primary-mac-address-issues|Primary MAC Address Issues]]
+- [[kb/reference/ping-hosts-service|The Ping Hosts Service]]
+- [[kb/reference/pki-zones|FOG PKI Infrastructure]]
+- [[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]]
+- [[kb/reference/csv_import_export|CSV Import / Export]]
+- [[kb/reference/referential-integrity|Referential Integrity]]
+- [[kb/reference/virus-scan-removed|The virus scan is gone in 1.6]]
+- [[kb/reference/bringing-your-own-ca|Bringing Your Own CA]]
+- [[kb/reference/secure-boot-trust-stores|Secure Boot: The Two Trust Stores]]
+- [[kb/reference/secure-boot-technical-details|Secure Boot Technical Details]]
+- [[kb/reference/pki-glossary|PKI Glossary]]
+- [[kb/how-tos/secure-boot-mok-enrollment|Secure Boot: MOK Enrollment]]
+- [[kb/how-tos/secure-boot-signing|Secure Boot Signing]]
+- [[kb/troubleshooting/database-schema-update|Database Schema Update]]
+- [[kb/troubleshooting/primary-mac-address-issues|Primary MAC Address Issues]]
 
 ## Features with no 1.5 equivalent at all
 
-A handful of pages describe things that don't exist on 1.5 in any form, so
-there's no 1.5 counterpart to fork from and these stay in the unversioned
-docs tree rather than moving here: [[oidc|OpenID Connect Sign-in]],
+These pages describe things that FOG 1.5 does not have in any form:
+[[oidc|OpenID Connect Sign-in]],
 [[local-login|The Local Login Page]], [[local-esp-boot|Local ESP Boot]],
 [[secure-boot-setup-mode-enrollment|Secure Boot: Setup Mode Enrollment]],
 [[api-openapi-reference|OpenAPI Reference]],
@@ -88,4 +78,4 @@ docs tree rather than moving here: [[oidc|OpenID Connect Sign-in]],
 [[storage-node-selection-hooks|Storage Node Selection Hooks]],
 [[plugin-schema-migrations|Plugin Schema Migrations]], and
 [[roles|Roles & Permissions]] (1.5's equivalent is the accesscontrol plugin,
-covered in [[1.5/management/web/plugins|the 1.5 Plugins page]]).
+covered in [the 1.5 Plugins page](https://docs.fogproject.org/en/1.5/management/web/plugins/)).

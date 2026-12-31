@@ -280,7 +280,7 @@ by one. `task.*` is the one prefix that an event list accepts.
 ## Which events a webhook receives
 
 A webhook receives an event only for a task on a host in a site its owner
-can read. See [[1.6/management/web/site-scoping|Site Scoping]]. A hostless task
+can read. See [[management/web/site-scoping|Site Scoping]]. A hostless task
 has no site, so its events go only to an owner with no site limit. FOG
 checks the owner again when it sends, so a role change stops the next send.
 

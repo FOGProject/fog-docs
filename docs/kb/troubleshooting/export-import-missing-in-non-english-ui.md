@@ -59,4 +59,4 @@ menu, and switch back.
 
 ## See also
 
-- [[1.6/kb/reference/csv_import_export|CSV Import / Export]]
+- [[kb/reference/csv_import_export|CSV Import / Export]]

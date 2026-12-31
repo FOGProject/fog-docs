@@ -179,7 +179,7 @@ the primary storage group. Send one of them, or neither for the default pool:
 | Field | Value |
 |---|---|
 | `storagePoolId` | The id of a storage pool of that node. `null` is the default pool. |
-| `automaticStoragePool` | `true` lets FOG choose the pool with the [[1.6/management/web/storage-node#How FOG chooses a pool for a new image\|most free space above its minimum]]. |
+| `automaticStoragePool` | `true` lets FOG choose the pool with the [[management/web/storage-node#How FOG chooses a pool for a new image\|most free space above its minimum]]. |
 
 No answer has these fields. `GET /images/{id}/pools` shows the pool of the image.
 

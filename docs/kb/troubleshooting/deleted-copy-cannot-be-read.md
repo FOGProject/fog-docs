@@ -44,7 +44,7 @@ An entry without a name shows the same text on the main server.
 
 ## Cause
 
-[[1.6/management/web/config#Recently Deleted|Recently Deleted]] keeps a copy of
+[[management/web/config#Recently Deleted|Recently Deleted]] keeps a copy of
 each deleted item. The copy of this entry is damaged, so FOG does not know which
 files the entry still needs. FOG then deletes nothing that the entry could need.
 The files stay, and the disk can fill.

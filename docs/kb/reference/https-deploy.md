@@ -22,7 +22,7 @@ tags:
 >This page describes a feature introduced in FOG 1.7.0.
 
 **Storage Management → Storage Node → Serve images over HTTPS.** The box is off
-by default. See [[1.6/management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]]
+by default. See [[management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]]
 for the node setting, the TLS pin and the read token.
 
 ## What the switch does
@@ -116,7 +116,7 @@ A storage node can also pull its group's images from the group's master over
 HTTPS. The master then does not push those images with FTP. Check **Pull
 images over HTTPS** on the node. The master must have **Serve images over
 HTTPS** checked. See
-[[1.6/management/web/storage-node#Pull images over HTTPS (1.6)|Pull images over HTTPS]]
+[[management/web/storage-node#Pull images over HTTPS (1.6)|Pull images over HTTPS]]
 for the setting and the full list of conditions.
 
 The node pulls an image only when the master holds a verified copy of the

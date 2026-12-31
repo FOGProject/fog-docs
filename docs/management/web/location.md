@@ -89,7 +89,7 @@ Set each of these on **Network** > **DHCP Scopes**, on the scope of the site:
 | Location did | A scope does it with | Docs |
 |---|---|---|
 | Deploy an image from the site's node | The scope's site storage nodes (FOG 1.7 and later) | [[management/web/network#Storage nodes for a scope\|Storage nodes for a scope]] |
-| Multicast from the site's node | A child session on the site node (FOG 1.8) | [[1.6/management/web/multicast\|Multicast]] |
+| Multicast from the site's node | A child session on the site node (FOG 1.8) | [[management/web/multicast\|Multicast]] |
 | Kernel and init from the site's node (**Kernels/Inits from location**) | **Serve boot files from site nodes** (FOG 1.8) | [[management/web/network#Boot files from site nodes\|Boot files from site nodes]] |
 | Snapins from the site's node | The scope's site storage nodes (FOG 1.8) | [[management/web/network#Snapins from site nodes\|Snapins from site nodes]] |
 | Use the least-loaded node of a storage group | **Site nodes from storage group** on the scope (FOG 1.8) | [[management/web/network#Storage nodes for a scope\|Storage nodes for a scope]] |

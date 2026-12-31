@@ -2,6 +2,9 @@
 title: Reference
 aliases:
     - Reference
+    - 1.6/kb/reference/index
+    - reference-home-1-6
+    - Reference (1.6)
 description: index page for Reference articles
 context_id: reference-home
 tags:
@@ -19,8 +22,6 @@ Reference material i.e. information on settings files, command line options, etc
 - [[service-code-folder|Where the FOG Services Load Their Code]]
 
 **Certificates, Secure Boot & data formats**
-
-These all differ between FOG 1.5 and 1.6; each page links to both versions.
 
 - [[pki-zones|FOG PKI Infrastructure]]
 - [[netboot-transport-and-pki|Netboot Transport and PKI]]

@@ -1,4 +1,4 @@
-# Checks a docs pull request: the Quartz build, the anchor and version-split
+# Checks a docs pull request: the Quartz build, the anchor and navigation
 # checkers, and the script tests. These are the validation commands that
 # CLAUDE.md lists. The build is the first step because check-anchors.mjs reads
 # the built site in quartz/public.
@@ -38,8 +38,8 @@ jobs:
       - name: Check anchors
         run: node scripts/check-anchors.mjs
 
-      - name: Check the 1.5/1.6 split
-        run: node scripts/check-version-split.mjs
+      - name: Check the navigation
+        run: node scripts/check-nav.mjs
 
       - name: Script tests
         run: node --test "scripts/*.test.mjs"

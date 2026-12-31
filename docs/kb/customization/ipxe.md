@@ -14,7 +14,7 @@ tags:
 
 # Customizing FOG iPXE Settings
 
-See [[1.6/management/fos/using-fog-boot-menu|Using the FOG Boot Menu]] for the built-in commands
+See [[management/fos/using-fog-boot-menu|Using the FOG Boot Menu]] for the built-in commands
 available at the boot prompt without any customization — this page covers
 adding your own custom entries and background on top of that.
 
@@ -66,7 +66,7 @@ holds only empty submenus is hidden too.
 
 The stock menu uses submenus: **Registration**, **Imaging**, **Secure Boot
 Enrollment** and **Tools**. See
-[[1.6/management/fos/using-fog-boot-menu#Menu layout|Menu layout]].
+[[management/fos/using-fog-boot-menu#Menu layout|Menu layout]].
 
 To flatten the menu, move the items out of a submenu, then delete it:
 
@@ -130,7 +130,7 @@ save. A move or a rename can break a `goto` in an item you did not touch.
 The warning then names that item.
 
 To move items into and out of submenus, use the **Order Boot Menu** page.
-See [[1.6/management/fos/using-fog-boot-menu#The Order Boot Menu page|The Order Boot Menu page]].
+See [[management/fos/using-fog-boot-menu#The Order Boot Menu page|The Order Boot Menu page]].
 
 To copy an item, open it and click **Clone**. FOG saves a copy of the
 stored item with a new name, for example `fog.memtest_copy`, and opens the
@@ -425,7 +425,7 @@ Only a user who may edit menu passwords sees this warning and this box.
 **iPXE Management → Export iPXE Menu Items** lists every menu item. Use it
 to keep a backup before a large change, or to copy the menu to another FOG
 server. **CSV (All)** and **JSON (All)** download every item that matches
-the search. [[1.6/kb/reference/csv_import_export#json-files|JSON files]]
+the search. [[kb/reference/csv_import_export#json-files|JSON files]]
 describes the JSON shape.
 
 >[!info] Applies to FOG 1.9 and later

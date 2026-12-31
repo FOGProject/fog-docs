@@ -44,4 +44,4 @@ ip -s link show eth0.10
 
 ## See also
 
-- [[1.6/management/web/storage-node|Storage Node Management]]
+- [[management/web/storage-node|Storage Node Management]]

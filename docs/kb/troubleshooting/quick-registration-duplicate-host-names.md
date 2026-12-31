@@ -51,4 +51,4 @@ To find the duplicates:
 
 ## Related
 
-- [[1.6/management/web/hosts|Host Management]]
+- [[management/web/hosts|Host Management]]

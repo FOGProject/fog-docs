@@ -133,7 +133,7 @@ imaging use:
 >installer removes that file now.) A server updated only by a web-tree copy does
 >not have the file yet. Run `installfog.sh` or `updatefog.sh` once, and the
 >DHCP, DNS and RA rows show the real value. See
->[[1.6/management/server/install-fogsettings#`DHCP_` — FOG acting as a DHCP server|the DHCP settings]].
+>[[management/server/install-fogsettings#`DHCP_` — FOG acting as a DHCP server|the DHCP settings]].
 
 ## DHCP Leases
 
@@ -525,7 +525,7 @@ The **site storage nodes** of a scope are one of these:
 >pin for it or it is the FOG server itself. A NAS has no pin, so the list names
 >it with the box on. For all the cases where a scope does not choose a node by
 >an extra address, see
->[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
+>[[management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
 
 Choose the nodes when they are on another network than the clients, for
 example a server VLAN.
@@ -652,7 +652,7 @@ The **Boot files** column of the scope list shows the state:
 
 A client that booted over HTTP loads the files from the node over HTTP. A client that booted over HTTPS uses a node only when both of these are true:
 
-- The node has **Serve images over HTTPS** on. See [[1.6/management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]].
+- The node has **Serve images over HTTPS** on. See [[management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]].
 - The node has a certificate that FOG issued, and the main server proved the files over HTTPS with the node's pin.
 
 Otherwise the client loads from the main server over HTTPS. FOG never moves a client from HTTPS to HTTP. HTTPS to a node over IPv6 is off, so an IPv6 client uses a node over HTTP only.
@@ -1106,7 +1106,7 @@ Two examples follow the table, with this server's address and boot files:
 - **ISC dhcpd example**: a `next-server` line and the `class` blocks that the
   installer writes when FOG serves DHCP.
 - **dnsmasq ProxyDHCP example**: the configuration from
-  [[1.6/installation/network-setup/proxy-dhcp|ProxyDHCP with dnsmasq]], for a
+  [[installation/network-setup/proxy-dhcp|ProxyDHCP with dnsmasq]], for a
   network where you cannot change the DHCP server.
 
 Every site uses the same values. Clients load the boot file from the main
@@ -1119,7 +1119,7 @@ The card leaves out the examples in two cases, and shows one line that says
 why: the installer recorded no address for this server, or it recorded no
 boot file names.
 
-[[1.6/installation/network-setup/dhcp-server-settings|DHCP server settings]]
+[[installation/network-setup/dhcp-server-settings|DHCP server settings]]
 shows how to set the options on Windows DHCP and other servers.
 
 ## PXE Health

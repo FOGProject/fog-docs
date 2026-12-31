@@ -68,7 +68,7 @@ FOG shows the most serious notice. The others wait behind the **N more** button,
 | "Host login records are kept forever" | yellow | `FOG_USERTRACKING_RETENTION_DAYS` is 0 and FOG holds login records. **Choose a window** opens that setting. | A user with the `audit.manage` permission |
 | "Stored secret key missing or wrong" | red | `stored.key` is missing, or is from another server, and FOG holds encrypted values. See [[stored-key-missing\|Stored secret key missing or wrong]]. | Every signed-in user |
 | "The HTTPS certificate expires in N days", or "The HTTPS certificate has expired" | yellow, or red when expired | See [[#Certificate expiry warning]]. | Every signed-in user |
-| "1 image has no newest copy in a storage pool", or "N images have no newest copy in a storage pool" | yellow | FOG 1.9 and later: an image has waited 4 hours or more for an extra storage pool of another storage node. **Open the image** goes to the image that has waited longest. See [[1.6/management/web/images#A storage pool that waits for the newest copy\|A storage pool that waits for the newest copy]]. | A user with the `image.view` permission, for the images, storage groups and storage nodes that the user may see |
+| "1 image has no newest copy in a storage pool", or "N images have no newest copy in a storage pool" | yellow | FOG 1.9 and later: an image has waited 4 hours or more for an extra storage pool of another storage node. **Open the image** goes to the image that has waited longest. See [[management/web/images#A storage pool that waits for the newest copy\|A storage pool that waits for the newest copy]]. | A user with the `image.view` permission, for the images, storage groups and storage nodes that the user may see |
 
 A plugin can also add notices of its own.
 
@@ -112,7 +112,7 @@ A daily job renews a certificate that FOG issued, in its last 30 days. If you se
 sudo /opt/fog/pki/renewal-helper --zone web
 ```
 
-A certificate from Let's Encrypt or your own CA is not renewed by FOG. Renew it where it is issued. See [[1.6/kb/reference/pki-zones#leaf-renewal|Leaf renewal]].
+A certificate from Let's Encrypt or your own CA is not renewed by FOG. Renew it where it is issued. See [[kb/reference/pki-zones#leaf-renewal|Leaf renewal]].
 
 ## Needs attention
 
@@ -126,8 +126,8 @@ A line shows only when its count is more than 0, and only to a user who has its 
 |---|---|---|---|
 | "1 task failed in the last 24 hours", or "N tasks failed in the last 24 hours" | Tasks that failed in the last 24 hours and were not done again | `task.view` | The Recent tab of **Tasks**, with **Failed** and **All Types** selected |
 | "1 storage node does not answer", or "N storage nodes do not answer" | Enabled storage nodes that do not answer | `storagenode.view` | The page of the node when the count is 1, else the list of storage nodes |
-| "1 computer has a failing or hot disk", or "N computers have a failing or hot disk" | Hosts that are not pending, with a failing or hot disk in their latest disk health report | `host.view` | The [[1.6/management/web/reports#The Disk Health list\|Disk Health report]] |
-| "1 image has a copy that failed its check or cannot be read", or "N images have a copy that failed its check or cannot be read" | Images with such a copy on an enabled storage node | `image.view` | The [[1.6/management/web/reports#The Image Integrity list\|Image Integrity report]] |
+| "1 computer has a failing or hot disk", or "N computers have a failing or hot disk" | Hosts that are not pending, with a failing or hot disk in their latest disk health report | `host.view` | The [[management/web/reports#The Disk Health list\|Disk Health report]] |
+| "1 image has a copy that failed its check or cannot be read", or "N images have a copy that failed its check or cannot be read" | Images with such a copy on an enabled storage node | `image.view` | The [[management/web/reports#The Image Integrity list\|Image Integrity report]] |
 | "1 pending host", or "N pending hosts" | Pending hosts | `host.view` | The list of pending hosts |
 | "1 pending MAC", or "N pending MACs" | Pending MAC addresses | `host.view` | The list of pending MAC addresses |
 | "1 pending agent", or "N pending agents" | Agents that wait for approval | `host.view` | The list of pending agents |
@@ -141,7 +141,7 @@ When there is no line to show and every check gave an answer, the card shows "No
 
 ### Which storage nodes do not answer
 
-An enabled storage node counts as not answering when neither its web port nor SSH answers. This includes a NAS, or other [[1.6/management/web/storage-node#External storage (no FOG software)|external storage]]. A node that is not enabled is not checked.
+An enabled storage node counts as not answering when neither its web port nor SSH answers. This includes a NAS, or other [[management/web/storage-node#External storage (no FOG software)|external storage]]. A node that is not enabled is not checked.
 
 ### Refresh times
 
@@ -211,9 +211,7 @@ The information presented in this card is:
 -   Select a storage node in the top right corner of the card to
     monitor its disk usage.
 -   Click the chart to open the server information of that node. It shows the
-    same as the node's [[1.6/management/web/storage-node#Information tab|Information tab]].
--   If you get an error in this box, please see \[\[Dashboard Error:
-    Permission denied\...\]\] #page doesn't exist in rst yet
+    same as the node's [[management/web/storage-node#Information tab|Information tab]].
 
 ## Active Tasks
 
@@ -259,7 +257,7 @@ type, the status and the progress.
 
 ## Agent Versions
 
-From FOG 1.7.0, the **Agent Versions** card is on **Hosts** → **Overview**, not on the dashboard. See [[1.6/management/web/hosts#Hosts Overview|Hosts Overview]].
+From FOG 1.7.0, the **Agent Versions** card is on **Hosts** → **Overview**, not on the dashboard. See [[management/web/hosts#Hosts Overview|Hosts Overview]].
 
 ## Side menu
 
@@ -320,8 +318,8 @@ Menu Logo | Name | Description
 ![[dashboard-ico.png]] | **Home/Dashboard** | This is the home screen of the FOG management portal.
  ![[users-ico.png]] | **[User Management](users.md)** |  Individual administrators of the FOG resources.
 ![[hosts-ico.png]] | **[hosts](hosts.md)** |  This section houses the hosts, which are the pcs to be imaged or to extract images from.
-![[groups.ico.png]] | **[[1.6/management/web/groups\| Group Management]]** | This section houses groups, which are similar PCs that need tasks done en-masse. On FOG 1.6 a group also **owns** the snapins and printers it hands to its members.
-![[images-ico.png]] | **[[1.6/management/web/images\| Image Management]]** | This section allows you to manage the image files stored on the FOG server.
+![[groups.ico.png]] | **[[management/web/groups\| Group Management]]** | This section houses groups, which are similar PCs that need tasks done en-masse. On FOG 1.6 a group also **owns** the snapins and printers it hands to its members.
+![[images-ico.png]] | **[[management/web/images\| Image Management]]** | This section allows you to manage the image files stored on the FOG server.
 ![[Storage-ico.png]] | **[storage-node](storage-node.md)** | This section allows you to add/remove storage nodes from the FOG system.
 ![[snapin-ico.png]] | **[Snapin Management](snapins.md)** | This section provides ways to automate various post-imaging tasks such as silently installing programs
 ![[printer-ico.png]] | **[printers](printers.md)** | This section allows for management of printers, allowing you create printer objects that can later be assigned to hosts or groups.

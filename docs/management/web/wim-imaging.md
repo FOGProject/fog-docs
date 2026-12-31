@@ -31,7 +31,7 @@ An older FOS never sends `engine=wim`, so the server never gives it a WIM task.
 ## What you need
 
 - A WinPE media with the PowerShell packages. See [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]]. A WIM task needs a complete WinPE media that is set to **Use for WIM imaging**. FOG refuses a new WIM task without one.
-- A storage node with HTTPS settings. See [[1.6/management/web/storage-node#WIM imaging needs HTTPS|WIM imaging needs HTTPS]].
+- A storage node with HTTPS settings. See [[management/web/storage-node#WIM imaging needs HTTPS|WIM imaging needs HTTPS]].
 - An https web address and a TLS pin for the FOG server.
 - A computer that boots in UEFI or in BIOS mode. It is an x86_64 computer.
 - A registered host, for a capture. A deploy also works for an unregistered or
@@ -45,7 +45,7 @@ Do these steps once.
 1. Build the WinPE media with the steps in [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]].
 2. Upload the files as a WinPE media. Edit the media, check **Use for WIM imaging** and save it. The media must show **Ready**.
 3. Open the storage node. Give the node an IP address and a TLS pin. Make the FTP path equal the image path. Check **Serve images over HTTPS** and **Accept captures over HTTPS**. You can also turn on these two settings later with [[#Turn on for WIM imaging|Turn on for WIM imaging]], on the **WinPE Boot Media** Overview or on the edit page of a WinPE media or a WIM image.
-4. Open the image list and click **Add**. Set **Imaging Engine** to **WIM (WinPE)**. Enter a name and a path, choose the **Operating System** and save. See [[1.6/management/web/images#Imaging Engine|Imaging Engine]].
+4. Open the image list and click **Add**. Set **Imaging Engine** to **WIM (WinPE)**. Enter a name and a path, choose the **Operating System** and save. See [[management/web/images#Imaging Engine|Imaging Engine]].
 5. Register the host. A computer that only deploys from the boot menu can stay unregistered. See [[#What you need|What you need]]. If a registered host has more than one disk, set its **Host Primary Disk** to the serial or the WWN of the target disk. As an alternative, [[#Choose the target disk at the computer|choose the target disk at the computer]].
 
 ## Check that WIM imaging is ready
@@ -197,7 +197,7 @@ A deploy applies that index, and it uses the applied size for its disk check.
 
 You can deploy the image after the **FOGImageVerify** service verifies it on
 the storage node. The service does this at its next
-[[1.6/management/web/images#The FOGImageVerify service|full pass]]. Check the **Integrity** tab. If `image.wim` changes before
+[[management/web/images#The FOGImageVerify service|full pass]]. Check the **Integrity** tab. If `image.wim` changes before
 that, the image stays not verified. Import the file again.
 
 If the web server cannot read the file, the import gives read access to the
@@ -266,7 +266,7 @@ verification, FOG refuses and answers:
 `FOG has not verified the imported file yet. Try again in a few minutes.`
 
 The verification is part of a
-[[1.6/management/web/images#The FOGImageVerify service|full pass]]. Check the
+[[management/web/images#The FOGImageVerify service|full pass]]. Check the
 **Integrity** tab, and try again after the verification. If
 `image.wim` is not the imported file, the answer is different:
 
@@ -310,7 +310,7 @@ controls which images a user sees, the user needs both images:
 - the image that holds the file.
 
 Without both, FOG refuses the deploy. The user also cannot give the edition
-image to a host. [[1.6/management/web/site-scoping|Site scoping]] alone does
+image to a host. [[management/web/site-scoping|Site scoping]] alone does
 not limit images.
 
 A user who cannot see the image that holds the file sees
@@ -383,12 +383,12 @@ name of the image that holds the file:
 
 If you deleted the image that holds the file and its edition images in one
 delete, restore that image first. Use
-[[1.6/management/web/config#Recently Deleted|Recently Deleted]]. Then restore
+[[management/web/config#Recently Deleted|Recently Deleted]]. Then restore
 the edition images.
 
 ### Windows product keys
 
-With the [[1.6/management/web/plugins|Windows Key plugin]], a deploy of an
+With the [[management/web/plugins|Windows Key plugin]], a deploy of an
 edition image gives the host the key of that edition image. FOG does not use
 the key of the image that holds the file. Associate one key with each edition
 image: open the key, click **Associations**, then **Images**. When an image has no
@@ -402,13 +402,13 @@ An image can change from **Partclone** to **WIM (WinPE)**, or back. Use the
 settings of the old engine, such as **WIM Compression** and the recovery
 partition option. **Turn off Fast Startup** keeps its value. For an image that
 has data, FOG first
-[[1.6/management/web/images#Change the engine of an image that has data|deletes its files]].
+[[management/web/images#Change the engine of an image that has data|deletes its files]].
 You cannot restore the deleted files.
 
 FOG first checks every enabled storage node. It does not check a disabled node
 that it does not deploy from. Delete the old files on such a node before you
 enable it again. See
-[[1.6/management/web/images#Change the imaging engine|Change the imaging engine]]
+[[management/web/images#Change the imaging engine|Change the imaging engine]]
 for the steps, the `.mntcheck` file and the other limits.
 
 After a change to **WIM (WinPE)**, capture the image or
@@ -591,7 +591,7 @@ that creates an image. An
 that holds the file.
 
 A Partclone image has the same option. For that image, see
-[[1.6/management/web/images#Turn off Fast Startup|Turn off Fast Startup]] on the
+[[management/web/images#Turn off Fast Startup|Turn off Fast Startup]] on the
 Images page.
 
 With the option on:
