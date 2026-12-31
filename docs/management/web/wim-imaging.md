@@ -624,8 +624,15 @@ no setting for this. The **Task Reboot** module must be on for the host.
 The storage node is chosen when WinPE asks for its task, by the same rules as
 in the boot menu. This includes the site of the host.
 
+**Shared network adapters:** the server tells the agent the MAC address of its own
+host, so WinPE starts only the task of that host. This needs FOG 1.9 and a FOG Agent
+newer than v0.1.57. With an older agent, WinPE asks with the address of the
+network adapter, which can belong to another host.
+
 **The host uses the network boot instead** when one of these is true:
 
+- The host has no MAC address that FOG can use. The boot screen then says why, see
+  [[task-does-not-start-mac|The Task Does Not Start]].
 - BitLocker protects or encrypts the Windows volume.
 - The volume does not have free space for twice the size of `boot.wim` plus
   2 GiB.

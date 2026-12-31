@@ -77,6 +77,9 @@ is for.
 | `The server did not confirm the task that this computer started with; the disk was not changed.` | The task was replaced. Start the computer from the network again. |
 | `This task is no longer active; nothing was written to a disk.` | The task was canceled. Create a new one if you need it. |
 
+When the FOG Agent started WinPE from the local disk, you do nothing. The computer
+returns to Windows, and the agent tries the network boot once.
+
 ## After a registration
 
 A computer that registers and gets its image in the same boot follows the same rule. When FOG
