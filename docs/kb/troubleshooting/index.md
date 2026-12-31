@@ -64,6 +64,7 @@ or github issues to report the problem and get help.
 - [[deploys-wait-behind-firmware-window|Deploys Wait Behind a Deploy That Waits for the Firmware Window]] — fixed on dev-branch
 - [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.7.0
 - [[deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]] — FOG 1.7.0 and later
+- [[core-hook-does-not-run|A Hook in the Web Folder Is Set to Active but Does Not Run]] — fixed on dev-branch
 - [[plugin-list-could-not-be-read|The List of Plugins Could Not Be Read From the Database]]
 - [[edit-page-another-user-changed|Save Refused — Another User Changed It Since You Opened This Page]] — FOG 1.7.1 and later
 - [[list-details-cut-off-on-a-phone|The Details of a List Row Are Cut Off on a Phone]] — fixed on dev-branch

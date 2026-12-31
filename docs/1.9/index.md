@@ -484,6 +484,14 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   these. The number on the Dashboard leaves them out too.
 - When an approval or a refusal of a pending agent cannot be stored, FOG now
   says so and the agent stays in the list. Before, the page could report success.
+- A hook in `src/Hooks` or an event in `src/Events` of FOG with
+  `$active = true` now runs. Before, FOG skipped it with no message. The examples
+  that come with FOG stay off. A normal update replaces the web folder, so a file
+  that you changed or added only there is gone. A file of your own can start to
+  run after the update in two cases: it is also in `packages/web/src` of the FOG
+  source folder, or the installer copies the old web folder back (`--oldcopy`).
+  Before the update, look for such a file, and remove it if you do not want it.
+  See [[kb/troubleshooting/core-hook-does-not-run|A hook that is set to active does not run]].
 
 ## Management
 
