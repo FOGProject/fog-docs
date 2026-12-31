@@ -64,7 +64,7 @@ If you add `mac=` to the kernel arguments yourself, it no longer changes which h
 for. When a message tells you to remove `mac=`, remove it from the kernel arguments of the host
 and from `FOG_KERNEL_ARGS`.
 
-These messages come with the FOS release after 31 December 2026.
+These messages need a FOS release newer than `20261230-222816`.
 
 ## WinPE stops before it changes the disk
 
