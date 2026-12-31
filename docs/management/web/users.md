@@ -470,4 +470,4 @@ After **Reset**, **Reset all table layouts** or **Reset all preferences**, the p
 Starting with FOG 1.6, each user account has a **Roles** tab where you
 can assign one or more roles to limit what the account can see and do.
 A user with no role has no access at all, so every account needs at
-least one. See [Roles & Permissions](roles.md) for details.
+least one. See [Roles & Permissions](https://docs.fogproject.org/en/latest/management/web/roles/) for details.
