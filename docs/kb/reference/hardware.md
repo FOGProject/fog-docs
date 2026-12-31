@@ -69,6 +69,7 @@ Microsoft Surface and similar tablets are a recurring source of PXE and boot
 quirks (firmware boot settings, USB NIC, secure boot). Search the forums for your
 exact model — for example:
 
+-   [[surface-restarts-after-nbp-download|New Intel Surface restarts after "NBP file downloaded successfully"]]
 -   [Surface 3 imaging](https://forums.fogproject.org/topic/6227/surface-3-fails-to-image)
 
 ### Battery and AC power status
