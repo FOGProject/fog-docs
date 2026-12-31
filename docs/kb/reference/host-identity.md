@@ -232,7 +232,7 @@ firmware under Enforce. That is not a supported state to run in - see
 it demonstrates that the MAC is the *default* identity, not a prerequisite for
 the firmware one.
 
-## The three modes
+## The modes
 
 > FOG Configuration → FOG Settings → General Settings → FOG_HOST_IDENTIFY_SMBIOS
 
@@ -241,6 +241,7 @@ the firmware one.
 | `off` | Off - MAC address only | The SMBIOS values are ignored. FOG behaves exactly as 1.5 did. |
 | `log` **(default)** | Log - MAC decides, log disagreements | The MAC's answer stands. Every time the firmware would have answered differently, one line goes to the web server error log naming both. |
 | `enforce` | Enforce - firmware identity wins | A unique firmware match wins over the MAC at boot, and attaches an unknown MAC to a firmware-identified host at registration. Every override is still logged. |
+| `register` | Register - enforce, and a machine on another host's MAC registers as new | As `enforce`. Also, a computer on the MAC of another host, whose serial proves that it is not that host, is treated as an unregistered computer. |
 
 A missing or unrecognised setting is treated as `off`, so an install whose
 schema has not been updated yet behaves exactly as it did before the setting
@@ -286,6 +287,64 @@ The practical effect of the Enforce row: **a machine whose NIC was replaced
 keeps its host record** instead of becoming a duplicate that someone later has
 to merge by hand.
 
+### When the MACs fit two hosts equally
+
+A computer can report the MAC addresses of two hosts, for example its own
+network card and a docking station that is registered as another host. When both
+hosts have the same number of matching MACs, the MACs give no answer. This is a
+**tie**. From FOG 1.9, the firmware settles a tie in every mode except `off`,
+also in `log`.
+
+| The firmware names | Network boot | Registration | FOG Agent enrollment |
+|---|---|---|---|
+| One of the tied hosts | Boots as that host | "Already registered as" that host | Uses that host |
+| A host outside the tie, mode `log` | Message, then the local disk | Refused | Waits as **identity-conflict** with no host |
+| A host outside the tie, mode `enforce` or `register` | Boots as that host | "Already registered as" that host | Waits as **identity-conflict** with no host |
+| No host, or the mode is `off` | Message, then the local disk | Refused | Waits as **identity-conflict** with no host |
+
+A match does not count when the serial of the computer contradicts the serial of
+the host. A pending host does not count either: an administrator must approve it
+first. The message on the screen is:
+
+```
+FOG cannot tell which host this computer is.
+Its MAC addresses belong to more than one host.
+An administrator must correct the MAC addresses.
+The error log of the FOG server names the hosts.
+```
+
+To solve it:
+
+1. Find the line with `tied between` in the
+   [[kb/reference/host-identity#Reading the log|error log]]. It names the hosts.
+2. Open the host that does not own the network card or the dock.
+3. On its **MAC Addresses** tab, delete that MAC address.
+4. Start the computer again. The FOG Agent asks again by itself. An
+   administrator then approves its request on the **Hosts** page.
+
+**A new computer on shared adapters.** A computer can be new and use two adapters
+that FOG knows as additional MACs of two hosts. The firmware then names no host.
+
+| Case | Network boot | Registration |
+|---|---|---|
+| The first MAC that the computer sends belongs to no host | Menu of an unregistered computer | New host, with the free MACs only |
+| Another MAC is free, but not the first one | Menu of an unregistered computer | Refused. The computer can be one of the two hosts with a new network card |
+| Mode `register`, and the serial contradicts **every** tied host | Menu of an unregistered computer | New host, with the free MACs or with a generated MAC |
+
+In mode `register`, each tied host must have a stored serial. Without it, FOG
+refuses the registration. Then run an inventory on that host, or delete the MAC
+of the shared adapter from it, and register again.
+
+The FOG Agent does not have these rules. It waits for an administrator, also when
+one of its MACs is free. A token does not approve such a request.
+
+**An agent on shared adapters.** When the serials prove that every tied host is
+another computer, the shared adapters do not count. The agent uses the host that
+the firmware names.
+
+**A new network card.** In the modes `enforce` and `register`, a registration
+also adds a new, free MAC to the host that the firmware names.
+
 ## Reading the log
 
 Every line is written with PHP's `error_log()` and is prefixed
@@ -304,7 +363,7 @@ If neither holds them, check the `error_log` directive in `php.ini`.
 grep 'FOG host identity' /var/log/php-fpm/www-error.log
 ```
 
-There are three line shapes.
+There are four line shapes.
 
 **A boot-time disagreement.** The mode is in the parentheses and the verdict is
 the last clause:
@@ -315,6 +374,13 @@ FOG host identity (log): MAC resolved no host; SMBIOS resolved "lab-desk-04" (id
 
 ```
 FOG host identity (enforce): MAC resolved "old-name" (id 12); SMBIOS resolved "lab-desk-04" (id 264) on sysuuid=5c1a17de-0000-4000-8000-000000000198; SMBIOS wins
+```
+
+**A MAC tie** (from FOG 1.9), at a boot, a registration or an agent enrollment.
+It names every tied host:
+
+```
+FOG host identity (boot, log): MAC 00:00:00:00:00:01,00:00:00:00:00:02 tied between "lab-desk-04" (id 264), "dock-7" (id 301); SMBIOS resolved no host; no decision, an administrator must correct the MACs
 ```
 
 **A registration disagreement**, which additionally names the MACs presented:

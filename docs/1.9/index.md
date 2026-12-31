@@ -432,6 +432,15 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   `0.00 B` or `512.00 B`. This applies to the web interface and to API answers
   that hold a formatted size, such as `inventory.memory`. A script that compares
   the text `0.00 iB` must change. No key or type changes.
+- When the MAC addresses of a computer
+  [[kb/reference/host-identity#When the MACs fit two hosts equally|fit two hosts equally]],
+  FOG now asks the firmware identity, also in the default mode `log`. If that
+  gives no answer, a network boot shows a message and starts the local disk,
+  registration is refused, and the FOG Agent waits as **identity-conflict** for
+  an administrator. Before, the network boot and the agent got an error, or FOG
+  took the computer for an unregistered one.
+  In the mode `register`, a new computer on two shared adapters is now refused
+  when one of the two hosts has no stored serial. Run an inventory on that host.
 - When FOG cannot read its database for a moment, some pages now say so. Before,
   they saved a wrong result or showed a wrong reason:
     - The **Task Types** tab of a role shows a warning and has no save buttons.
