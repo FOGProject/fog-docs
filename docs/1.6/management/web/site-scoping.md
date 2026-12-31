@@ -162,8 +162,19 @@ site limit is not refused. See
 The **Pending Hosts**, **Pending MACs** and **Pending Agents** pages, the
 pending totals on the dashboard, the task log list, the user login activity
 and the Pending MACs report show only the rows of hosts in your sites. A row
-that has no host, such as an agent that asks to enroll for the first time,
-shows to every user who can open the page.
+that has no host, such as the login of an unknown computer, shows to every user
+who can open the page.
+
+From the January 11, 2027 stable release, an agent request with no host is the
+exception. You see it only when a host in your sites has one of its MAC
+addresses, and no host outside your sites has one. A user with no site limit
+sees all requests, and handles the ones that match no host. Before, each user who
+could open **Pending Agents** saw them, and could deny them.
+
+**Pending Agents** shows the oldest 10,000 requests. From that release, the page
+says so when more requests wait. Deny the ones that you do not know to see the
+rest. When a request holds much more data about the computer than an agent
+sends, the list shows a part of that data. An approval uses all of it.
 
 Approve, deny and delete act only on rows that you can see. **Approve all
 matching**, on **Pending MACs**, is in the menu of **Approve selected**. It
