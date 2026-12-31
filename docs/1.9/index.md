@@ -463,6 +463,15 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   user, user group, host or host group whose saved copy cannot be read is shown
   only to a user with no site limit. Only such a user can permanently
   delete it. Before, nobody could permanently delete such a host.
+- A task starts from the network only when the host has a MAC address that FOG can
+  use. If not, the task stays in the queue and the screen says what to do. FOS and
+  WinPE also stop when the FOG server does not confirm that the task is for this
+  computer. The disk is not changed. See
+  [[task-does-not-start-mac|The Task Does Not Start]].
+- WinPE that starts from the network stops when its task was canceled. Before, it
+  waited without an end.
+- A `mac=` that you add to the kernel arguments no longer changes which host a task
+  is for.
 
 ## Management
 
