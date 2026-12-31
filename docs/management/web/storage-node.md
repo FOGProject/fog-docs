@@ -1403,6 +1403,9 @@ To choose another master:
 2. Click **Make master**.
 3. Read the question, which names the node, then confirm it.
 
+If your sites or a plugin hide the present master from you, FOG refuses the
+change. An administrator who can see all nodes of the group must do it.
+
 If another user moved the node out of the group while the page was open, FOG
 refuses with
 `This storage node is not in this storage group. Nothing was changed.` Load the

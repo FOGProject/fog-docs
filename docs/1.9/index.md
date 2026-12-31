@@ -501,6 +501,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   `request.conflict`. Clear the master flag of the old master node first. The web
   pages still change the master in one step. See
   [[management/web/storage-node#One master node for each storage group|One master node for each storage group]].
+- FOG no longer chooses a master node by itself when you save another setting of a
+  storage node or a storage group. A disabled node cannot become the master.
+- You can replace or clear the master of a storage group only when you may see the
+  present master. If your sites or a plugin hide it from you, FOG refuses the
+  change. Ask an administrator who can see all nodes of the group.
 - If a storage group already has two master nodes, FOG no longer lets them replace
   each other's files. Until you keep one, a node that has no copy still gets one,
   but a new capture or a new snapin file does not replace older copies. FOG does
