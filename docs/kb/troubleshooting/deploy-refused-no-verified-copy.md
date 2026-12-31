@@ -4,7 +4,7 @@ aliases:
     - no verified copy on any node
     - policy Require Verified
     - Deploy Refused No Verified Copy
-description: Why FOG refuses a deploy with "has no verified copy" or "is not verified" when the deploy policy is Require Verified
+description: Why FOG refuses a deploy or a multicast session with "has no verified copy" or "is not verified" when the deploy policy is Require Verified
 context_id: deploy-refused-no-verified-copy
 tags:
     - troubleshooting
@@ -28,10 +28,11 @@ The image is not verified on the master node of the storage group; the multicast
 ```
 
 The message shows when you create the task, on the client's screen at boot,
-or in the multicast log. The multicast session message also shows on the
+or in the multicast log. The two multicast session messages also show on the
 **Multicast Image** page when you create a named session, and in the API when
 you create or edit one. There, a user who may not see the image or the node
-gets the last message, which has no names.
+gets the second one, which has no names. See
+[[management/web/multicast#Creating a session|Creating a session]].
 
 ## Cause
 

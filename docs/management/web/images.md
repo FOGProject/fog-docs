@@ -1466,7 +1466,8 @@ Under **Require Verified**:
   edit that changes its image or storage group is refused in the same way. An
   edit that changes neither is not checked, so you can still cancel a waiting
   session. When a site node sends a session that the API creates or edits, FOG
-  checks the copy on that node.
+  checks the copy on that node. See
+  [[management/web/multicast#Creating a session|Creating a session]].
 - The server checks when the task is created and again when the client boots
   and checks in. At creation, FOG refuses the task only when no storage group
   of the image has a verified copy. A verified copy in another group can serve
