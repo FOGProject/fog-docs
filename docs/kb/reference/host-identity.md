@@ -263,6 +263,10 @@ The decision runs once, on the iPXE boot path, before the menu is drawn.
 - Firmware names a **different** host than the MAC found → `log` logs it and
   the MAC's host is kept; `enforce` switches to the firmware's host.
 
+The host still needs a MAC address for a task. When it has none that FOG can use, the
+task does not start, and the screen says what to do. See
+[[task-does-not-start-mac|The Task Does Not Start]].
+
 ### What happens at registration
 
 Full registration asks the firmware too, and the rule here is deliberately
