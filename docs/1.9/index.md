@@ -537,6 +537,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - [[management/web/registration-profiles#Shut down after the deployment|Shutdown after deployment]]:
   a registration profile can power off the computer when its deployment is
   complete
+- **Active Tasks** shows the elapsed time and the time left, the size that is copied,
+  and the speed in columns of their own. Before, they were in the **Progress**
+  column. A narrow window folds them into the details of the row.
 - **Task Management** has one **Pause Reload** button, beside the tabs. It stops
   the refresh of every tab. Before, each tab had its own.
 - Each block of commands or example text on a page has a **Copy** button
