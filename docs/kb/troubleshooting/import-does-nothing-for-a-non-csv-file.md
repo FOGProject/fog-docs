@@ -51,4 +51,4 @@ program, use **Save As** and pick CSV.
 
 ## See also
 
-- [[1.6/kb/reference/csv_import_export|CSV Import / Export]]
+- [CSV Import / Export](https://docs.fogproject.org/en/latest/kb/reference/csv_import_export/)

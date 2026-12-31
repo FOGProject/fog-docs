@@ -46,7 +46,7 @@ offers a small enrollment kit.
 >[!note] If `/tftpboot/secureboot/` is missing
 >The download is deliberately non-fatal, so a failed fetch is skipped with a
 >warning rather than aborting the install. Re-run the installer. See
->[[1.6/kb/how-tos/secure-boot-signing#before-you-start|Before you start]] for what the directory should contain.
+>[Before you start](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-signing/#before-you-start) for what the directory should contain.
 
 ## Step 1 — Point DHCP at the signed chain
 
@@ -73,7 +73,7 @@ server.
 >
 >So this is not a conditional. The signed chain is a **superset** — it covers
 >the Secure Boot machines and costs the others nothing. The full reasoning is in
->[[1.6/installation/network-setup/proxy-dhcp#secure-boot-and-proxydhcp|Secure Boot and proxyDHCP]].
+>[Secure Boot and proxyDHCP](https://docs.fogproject.org/en/latest/installation/network-setup/proxy-dhcp/#secure-boot-and-proxydhcp).
 
 ### Windows Server DHCP
 
@@ -173,7 +173,7 @@ class "UEFI-ARM64" {
 
 When FOG hosts DHCP itself it writes these classes for you. If you run a
 dedicated ISC server, the `/etc/dhcp/dhcpd.conf` FOG generates is the easiest
-reference to copy from — see [[1.6/installation/network-setup/dhcp-server-settings|DHCP Server Settings]].
+reference to copy from — see [DHCP Server Settings](https://docs.fogproject.org/en/latest/installation/network-setup/dhcp-server-settings/).
 
 ### Kea
 
@@ -191,7 +191,7 @@ reference to copy from — see [[1.6/installation/network-setup/dhcp-server-sett
 ```
 
 A complete `kea-dhcp4.conf`, including the BIOS and 32-bit classes, is in
-[[1.6/installation/network-setup/dhcp-server-settings#dedicated-linux-dhcp-server-kea|DHCP Server Settings]].
+[DHCP Server Settings](https://docs.fogproject.org/en/latest/installation/network-setup/dhcp-server-settings/#dedicated-linux-dhcp-server-kea).
 Validate with `sudo -u _kea kea-dhcp4 -t /etc/kea/kea-dhcp4.conf` before restarting. On Debian and Ubuntu, AppArmor blocks root, so the check fails with "Unable to open file" if you run it as root. On Red Hat family systems, run it as root without `sudo -u _kea`.
 
 ### dnsmasq / proxyDHCP
@@ -213,7 +213,7 @@ pxe-service=ARM64_EFI, "Boot to FOG", secureboot/arm64-efi/snponly-shimaa64.efi,
 >of the two. Change both and keep them in agreement.
 
 The complete file, with the architecture tags and the trailing-server-IP gotcha,
-is at [[1.6/installation/network-setup/proxy-dhcp#the-optimal-configuration|The optimal configuration]].
+is at [The optimal configuration](https://docs.fogproject.org/en/latest/installation/network-setup/proxy-dhcp/#the-optimal-configuration).
 
 ### Confirming it took
 
@@ -260,20 +260,20 @@ The quickest route needs no USB stick and no live image:
 >You can also schedule the task **Enroll Secure Boot** for a host or a group.
 >The computer starts FOS, which makes the enrollment request and shows a
 >one-time password. Someone still has to confirm it at the console. See
->[[1.6/kb/how-tos/secure-boot-mok-enrollment#route-b--from-the-fog-boot-menu-no-operating-system-and-no-usb-stick|Route B]].
+>[Route B](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/#route-b--from-the-fog-boot-menu-no-operating-system-and-no-usb-stick).
 
 Enrollment does **not** require Secure Boot to be currently enabled, so you can
 stage a whole fleet while it is still off and switch enforcement on afterward.
 
 Where to go for more:
 
-- [[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] — the route above (Route B) in
+- [MOK enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/) — the route above (Route B) in
   full, plus Route A, a stock Ubuntu/Debian live USB, which is the fallback when
   `Enroll key from disk` hangs on stubborn firmware.
 - [[secure-boot-setup-mode-enrollment|Setup Mode enrollment]] — Route C, the
   only route with **nobody at the console**, if your firmware can be put into
   Setup Mode. This is the one that scales.
-- [[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]] — the concepts: why FOG cannot
+- [Secure Boot signing](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-signing/) — the concepts: why FOG cannot
   ship signed kernels, the CA/leaf split, bringing your own key, and rotation.
 
 ## Step 3 — Turn Secure Boot on in firmware
@@ -297,12 +297,12 @@ turn on at the next start. If it does not, turn it on in the firmware.
   embed your CA without voiding the signature. A publicly-issued certificate on
   an FQDN needs no rebuild and keeps the signed shim. With a private CA, use
   the `secureboot-local/` chain when the server has it (see
-  [[1.6/installation/network-setup/dhcp-server-settings#https-netboot-with-your-own-ca---rebuild-ipxe-with-my-ca|HTTPS netboot with your own CA]]).
+  [HTTPS netboot with your own CA](https://docs.fogproject.org/en/latest/installation/network-setup/dhcp-server-settings/#https-netboot-with-your-own-ca---rebuild-ipxe-with-my-ca)).
   Without that chain, `snponly.efi` in the TFTP root works only with this
   server's certificate in `db`; a MOK is not enough (see
-  [[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]]). See
-  [[1.6/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI]] and
-  [[1.6/kb/reference/pki-zones#https-and-netboot|HTTPS and netboot]].
+  [The two trust stores](https://docs.fogproject.org/en/latest/kb/reference/secure-boot-trust-stores/)). See
+  [Netboot Transport and PKI](https://docs.fogproject.org/en/latest/kb/reference/netboot-transport-and-pki/) and
+  [HTTPS and netboot](https://docs.fogproject.org/en/latest/kb/reference/pki-zones/#https-and-netboot).
 
 ## If something goes wrong
 
@@ -312,18 +312,18 @@ turn on at the next start. If it does not, turn it on in the firmware.
 | Shim loads, iPXE starts, then no link or no DHCP; or the client hangs at the handoff to the FOS kernel | The firmware's own UEFI SNP driver | Change the DHCP boot file to `secureboot/ipxe-shimx64.efi` (arm64: `secureboot/arm64-efi/ipxe-shimaa64.efi`). DHCP-only change, nothing renamed server-side. If FOG runs your DHCP server, re-run the installer with `--uefi-bootfile ipxe` instead, because the installer rewrites a hand-edited config on the next upgrade. In FOG 1.9 and later you can set it for one hardware model without DHCP: see [[black-screen-after-init-xz\|Black Screen After init.xz]] |
 | Signed iPXE loads, then the kernel is refused | Certificate not enrolled on that machine | Step 2 |
 | `secureboot/...` not found over TFTP | The binaries were never staged | Re-run the installer; see the note at the top of this page |
-| Boot worked before this change, fails now | The old name was FOG's own build, which has no shim in front, so it loaded under Secure Boot only with this server's certificate in `db` ([[1.6/kb/reference/secure-boot-trust-stores\|the two trust stores]]); the `secureboot/` chain starts from Microsoft's signature instead | Nothing to undo — this is the chain that needs *no* enrollment to load. If it still fails, the failure is at the kernel, which is Step 2 |
+| Boot worked before this change, fails now | The old name was FOG's own build, which has no shim in front, so it loaded under Secure Boot only with this server's certificate in `db` ([the two trust stores](https://docs.fogproject.org/en/latest/kb/reference/secure-boot-trust-stores/)); the `secureboot/` chain starts from Microsoft's signature instead | Nothing to undo — this is the chain that needs *no* enrollment to load. If it still fails, the failure is at the kernel, which is Step 2 |
 
 Deeper detail — how `autoexec.ipxe` is resolved, how the kernels are signed, and
 how to verify a signature end to end — is in
-[[1.6/kb/reference/secure-boot-technical-details|Secure Boot technical details]].
+[Secure Boot technical details](https://docs.fogproject.org/en/latest/kb/reference/secure-boot-technical-details/).
 
 ## See also
 
-- [[1.6/installation/network-setup/dhcp-server-settings|DHCP Server Settings]] — options 66 and 67 in full, with per-server examples
-- [[1.6/installation/network-setup/proxy-dhcp|Proxy DHCP with dnsmasq]] — the complete dnsmasq configuration
-- [[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]] — start here for the concepts
-- [[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] — Routes A and B, in full
+- [DHCP Server Settings](https://docs.fogproject.org/en/latest/installation/network-setup/dhcp-server-settings/) — options 66 and 67 in full, with per-server examples
+- [Proxy DHCP with dnsmasq](https://docs.fogproject.org/en/latest/installation/network-setup/proxy-dhcp/) — the complete dnsmasq configuration
+- [Secure Boot signing](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-signing/) — start here for the concepts
+- [MOK enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/) — Routes A and B, in full
 - [[secure-boot-setup-mode-enrollment|Setup Mode enrollment]] — the unattended route
-- [[1.6/kb/reference/secure-boot-technical-details|Secure Boot technical details]]
-- [[1.6/kb/reference/pki-glossary|PKI & Secure Boot Glossary]]
+- [Secure Boot technical details](https://docs.fogproject.org/en/latest/kb/reference/secure-boot-technical-details/)
+- [PKI & Secure Boot Glossary](https://docs.fogproject.org/en/latest/kb/reference/pki-glossary/)

@@ -82,30 +82,6 @@ const EXPLICIT_ORDER = {
     "agent-self-update",
     "agent-wake-relay",
   ],
-  "1.5/management/web": ["plugins", "ldap", "site-scoping", "hosts", "groups", "reports", "storage-node", "config", "images", "multicast", "languages"],
-  "1.5/kb/reference": [
-    "pki-zones",
-    "netboot-transport-and-pki",
-    "pki-glossary",
-    "bringing-your-own-ca",
-    "secure-boot-trust-stores",
-    "secure-boot-technical-details",
-    "csv_import_export",
-    "ping-hosts-service",
-    "referential-integrity",
-  ],
-  "1.6/management/web": ["plugins", "ldap", "site-scoping", "hosts", "groups", "reports", "storage-node", "config", "images", "multicast", "languages"],
-  "1.6/kb/reference": [
-    "pki-zones",
-    "netboot-transport-and-pki",
-    "pki-glossary",
-    "bringing-your-own-ca",
-    "secure-boot-trust-stores",
-    "secure-boot-technical-details",
-    "csv_import_export",
-    "ping-hosts-service",
-    "referential-integrity",
-  ],
 }
 
 class TrieNode {

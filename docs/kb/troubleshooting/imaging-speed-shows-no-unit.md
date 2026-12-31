@@ -52,4 +52,4 @@ for example `Rate: 13.11GB/min`.
 
 ## See also
 
-- [[1.6/management/web/multicast|Multicast]]
+- [Multicast](https://docs.fogproject.org/en/latest/management/web/multicast/)

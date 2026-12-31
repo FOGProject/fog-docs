@@ -82,7 +82,7 @@ or export a module in the web interface. A request to do one of these changes
 nothing. It gets an error status, such as a 404 with the message "A client
 module cannot be created, changed, deleted, imported or exported here." The REST
 API still
-[[1.6/kb/reference/csv_import_export#Through the API|imports and exports modules]].
+[imports and exports modules](https://docs.fogproject.org/en/latest/kb/reference/csv_import_export/#through-the-api).
 
 For plugin authors: the `MODULE_ADD*` and `MODULE_GENERAL_FIELDS` events no
 longer fire. The module edit page is gone, so `TABDATA_HOOK`,
@@ -199,7 +199,7 @@ Allows you to set the path to the netdom.exe file. In some cases the file does n
 
 As of version 0.29, this module will only add additional mac address to a host that is already registered, and add them to the pending mac address table, where they need to be approved in the FOG UI.
 
-From FOG 1.8, a machine whose name matches an existing host, and that shares no MAC address with that host, also gets its MAC addresses added as pending MAC addresses of that host. This applies when the host is still pending too. Before 1.8, a pending host took the machine's MAC address as a primary MAC address. See [[kb/troubleshooting/fog-client-mac-in-pending-macs|A FOG Client's MAC Address Is in Another Host's Pending MACs]].
+From FOG 1.8, a machine whose name matches an existing host, and that shares no MAC address with that host, also gets its MAC addresses added as pending MAC addresses of that host. This applies when the host is still pending too. Before 1.8, a pending host took the machine's MAC address as a primary MAC address. See [A FOG Client's MAC Address Is in Another Host's Pending MACs](https://docs.fogproject.org/en/latest/kb/troubleshooting/fog-client-mac-in-pending-macs/).
 
 ### Task Reboot
 

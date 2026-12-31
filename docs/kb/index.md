@@ -1,5 +1,8 @@
 ---
 title: Knowledge Base
+aliases:
+    - 1.5/kb/index
+    - kb-home-1-5
 description: index page for kb
 context_id: kb-home
 tags:

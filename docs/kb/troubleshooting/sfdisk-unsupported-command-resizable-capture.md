@@ -66,7 +66,7 @@ To grow the file system back on an older FOS:
 For a disk that is not a Chromebook, capture with a non-resizable image type:
 **Multiple Partition Image - Single Disk (Not Resizable)**. This type does not
 shrink the partitions and does not rewrite the partition table. See
-[[1.6/management/web/images|Image Management]] for the image types.
+[Image Management](https://docs.fogproject.org/en/latest/management/web/images/) for the image types.
 
 >[!warning] Chromebooks: use the raw image type
 >For a ChromeOS or ChromeOS Flex disk, capture with **Raw Image (Sector by

@@ -21,7 +21,7 @@ recreating UEFI boot entries, renaming partitions, writing host-specific config,
 and so on.
 
 > [!warning] Secrets need FOG_HOSTKEY_ALLOWED_SOURCES
-> A script reads a password from a [[fos-secrets|FOS secret]], not from the
+> A script reads a password from a [FOS secret](https://docs.fogproject.org/en/latest/management/web/fos-secrets/), not from the
 > script text. FOS gets no secret until **FOG Settings →
 > FOG_HOSTKEY_ALLOWED_SOURCES** lists your imaging networks. The setting is
 > empty on a new install. Until you set it, each `$FOGSECRET_` variable is
@@ -104,10 +104,10 @@ To add your own script:
 ## Edit the scripts from the web UI
 
 On FOG 1.6 and later, the **Post-download Scripts** menu edits these files in
-the script store. [[management/web/storage-sync|Storage Sync]] does not copy
+the script store. [Storage Sync](https://docs.fogproject.org/en/latest/management/web/storage-sync/) does not copy
 them. A storage group that uses the central copy reads the set of the central
 group. See
-[[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
+[Post-download Scripts Editor](https://docs.fogproject.org/en/latest/management/web/post-download-scripts-editor/).
 
 > [!note]
 > This applies to FOG 1.6 and later.
@@ -117,7 +117,7 @@ delete and restore records a version. The **History** button opens a card that
 lists the versions and compares one with the editor. **Restore this version**
 writes it back. FOG keeps the newest 50 versions of each script in each
 storage group. See
-[[management/web/post-download-scripts-editor#Script history|Script history]].
+[Script history](https://docs.fogproject.org/en/latest/management/web/post-download-scripts-editor/#script-history).
 
 > [!warning]
 > The history keeps a full copy of every version in the FOG database and in
@@ -159,13 +159,13 @@ JOIN_PW="$FOGSECRET_DOMAIN_JOIN_PW" ./join-domain.sh
 ```
 
 A script gets secrets only from the FOG server, only over HTTPS, and only on a
-boot that has a task. See [[management/web/fos-secrets|FOS Secrets]].
+boot that has a task. See [FOS Secrets](https://docs.fogproject.org/en/latest/management/web/fos-secrets/).
 
 > [!warning] Remove passwords from the old copies on the share
 > The upgrade left the scripts that FOS ran before in the old folders on the
 > share. Anyone with access to the share can read them. FOS no longer runs
 > them, but they stay on the disk. Move each password out of those scripts
-> into a [[management/web/fos-secrets|FOS secret]]. Then delete the old
+> into a [FOS secret](https://docs.fogproject.org/en/latest/management/web/fos-secrets/). Then delete the old
 > copies by hand from `/images/postdownloadscripts` and
 > `/images/dev/postinitscripts` on each storage node. FOG never deletes
 > them for you.
@@ -199,7 +199,7 @@ the deployed OS, mount the partition yourself (for example
 >`service/hostinfo.php` at the start of the task. The values are the same as
 >the values on the kernel command line. If the request fails, FOS uses the
 >kernel command line, as before. See
->[[kb/troubleshooting/hostgetkey-refused-invalid-tasking#Could not read the task settings from the server|Could not read the task settings from the server]].
+>[Could not read the task settings from the server](https://docs.fogproject.org/en/latest/kb/troubleshooting/hostgetkey-refused-invalid-tasking/#could-not-read-the-task-settings-from-the-server).
 
 > [!tip]
 > The exact set of variables can differ between FOS versions. To see everything

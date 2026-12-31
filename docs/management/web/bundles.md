@@ -106,7 +106,7 @@ link on the host or the group.
 
 You grant a bundle from a group, from a host, or from a hardware model. A
 model grants a bundle to every host of the model. See
-[[management/web/hardware-models#Bundles|Hardware Models]]. The steps below
+[Hardware Models](https://docs.fogproject.org/en/latest/management/web/hardware-models/#bundles). The steps below
 are for a group or a host.
 
 1. Open the group or the host.
@@ -218,7 +218,7 @@ general, see [[site-scoping|Site Scoping]].
 
 ## See also
 
-- [[1.6/management/web/groups|Group Management]] — what a group grants to its
+- [Group Management](https://docs.fogproject.org/en/latest/management/web/groups/) — what a group grants to its
   members.
 - [[software|Software Management]], [[snapins|Snapin Management]] and
   [[printers|Printer Management]] — create the items that a bundle holds.

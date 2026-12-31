@@ -49,4 +49,4 @@ Deploy the Raw image with a unicast task, or update the server to FOG 1.7.0.
 
 ## Related
 
-- [[1.6/management/web/multicast|Multicast]]
+- [Multicast](https://docs.fogproject.org/en/latest/management/web/multicast/)

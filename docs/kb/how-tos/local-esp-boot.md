@@ -132,7 +132,7 @@ Boot a shim from `secureboot-upstream\` or `secureboot-fog\`. When it cannot ver
 the next stage it launches MokManager: choose *Enroll key from disk* and select
 `MOK.der` from that same folder. Reboot.
 
-See [[1.6/kb/how-tos/secure-boot-mok-enrollment|Secure Boot: MOK enrollment]] for the full
+See [Secure Boot: MOK enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/) for the full
 walkthrough.
 
 ### As the `db` certificate, for booting with no shim
@@ -357,7 +357,7 @@ The shell works on every iPXE binary, legacy BIOS ones included.
 
 To boot every machine on the network without a stick and without a change to your
 DHCP server, run proxyDHCP on the FOG server. See
-[[1.6/installation/network-setup/proxy-dhcp|ProxyDHCP with dnsmasq]].
+[ProxyDHCP with dnsmasq](https://docs.fogproject.org/en/latest/installation/network-setup/proxy-dhcp/).
 
 ## Custom CA versus Secure Boot
 
@@ -374,7 +374,7 @@ with your own CA; otherwise the plain folders are fine.
 
 ## See also
 
-- [[1.6/kb/how-tos/secure-boot-mok-enrollment|Secure Boot: MOK enrollment]] — the attended shim route
+- [Secure Boot: MOK enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/) — the attended shim route
 - [[secure-boot-setup-mode-enrollment|Secure Boot: Setup Mode enrollment]] — FOG's unattended `db`/KEK/PK task
-- [[1.6/kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key]]
+- [Secure Boot: signing FOS with your own key](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-signing/)
 - [[uefi-boot-entries|UEFI boot entries]]

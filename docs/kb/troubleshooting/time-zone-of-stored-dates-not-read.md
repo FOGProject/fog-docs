@@ -46,4 +46,4 @@ GRANT SELECT ON fog.* TO 'youraccount'@'yourhost';
 
 ## Related
 
-- [[kb/troubleshooting/node-database-not-found|Storage Node Log Shows "The node database was not found"]]
+- [Storage Node Log Shows "The node database was not found"](https://docs.fogproject.org/en/latest/kb/troubleshooting/node-database-not-found/)

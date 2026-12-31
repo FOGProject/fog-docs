@@ -54,4 +54,4 @@ If the paths of the node are different, use the paths of the node.
 
 ## See also
 
-- [[1.6/management/web/storage-node|Storage Node Management]]
+- [Storage Node Management](https://docs.fogproject.org/en/latest/management/web/storage-node/)

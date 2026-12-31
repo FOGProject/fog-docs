@@ -24,7 +24,7 @@ tags:
 |---|---|
 | 1.6.0 and later | The API Documentation page and the OpenAPI 3.0.3 document |
 | 1.7.2 | Also the OpenAPI 3.1.0 document for `/api/v1` |
-| 1.9 (Beta) | Also the [[kb/integrations/api-v2\|version 2]] document at `/api/v2/openapi` |
+| 1.9 (Beta) | Also the [version 2](https://docs.fogproject.org/en/latest/kb/integrations/api-v2/) document at `/api/v2/openapi` |
 
 FOG 1.6 describes its own REST API. The server generates an
 [OpenAPI 3.0.3](https://spec.openapis.org/oas/v3.0.3) document from its live routing and model
@@ -52,7 +52,7 @@ Use **Authorize** to enter your tokens before trying a call:
 
 Paste both exactly as the UI shows them. See [[kb/integrations/api-v1|API]] for the detail on why.
 
-In FOG 1.9 (Beta) and later, [[kb/integrations/api-v2|version 2]] takes an API token that starts
+In FOG 1.9 (Beta) and later, [version 2](https://docs.fogproject.org/en/latest/kb/integrations/api-v2/) takes an API token that starts
 with `fog_`. Make one on the **API** tab of your user account. It is shown one time.
 
 The reference follows the light/dark toggle in the header along with the rest of the UI.
@@ -138,7 +138,7 @@ So the page stays on 3.0, for version 2 also in FOG 1.9. A link on the page give
 document. In FOG 1.9 that link is in the closed section **About this API**, with the address of the
 full version 2 document.
 
-The unversioned routes are frozen (see [[kb/integrations/api-versioning|API Versioning]]), so
+The unversioned routes are frozen (see [API Versioning](https://docs.fogproject.org/en/latest/kb/integrations/api-versioning/)), so
 their document stays 3.0.3. Nullable fields there are spelled `nullable: true`.
 
 ### Choose the API version
@@ -302,7 +302,7 @@ either spelling. The document uses the property name and records the column as `
 FOG tells a caller that it uses something that is deprecated. It does this with the `Deprecation`
 header (RFC 9745) and a `Link` header. The `Link` header points to the replacement or to an
 explanation. FOG sends no `Sunset` header, because no removal date is decided. See
-[[kb/integrations/api-versioning#How FOG announces a deprecation|API Versioning]].
+[API Versioning](https://docs.fogproject.org/en/latest/kb/integrations/api-versioning/#how-fog-announces-a-deprecation).
 
 ### Legacy credentials
 
@@ -334,7 +334,7 @@ The refusal does not check the credential. It does not count as a failed sign-in
 
 Some operations have more than one path. The old spellings still work. Each one now answers with `Deprecation` and a `Link` header that
 names the canonical path. The table of canonical paths and deprecated spellings is in
-[[kb/integrations/api-versioning#Duplicate paths|API Versioning]].
+[API Versioning](https://docs.fogproject.org/en/latest/kb/integrations/api-versioning/#duplicate-paths).
 
 The OpenAPI document shows one path for each operation. Each canonical operation lists its
 deprecated spellings in `x-fog-deprecated-aliases`. The one alias that is a path of its own,
@@ -375,7 +375,7 @@ refused for it.
 
 Before FOG 1.9, the `Idempotency-Key` header worked on create and task requests. It now works on
 these POST routes as well, on both prefixes. See
-[[kb/integrations/api-write-safety#Idempotency-Key|API Write Safety]] for the rules.
+[API Write Safety](https://docs.fogproject.org/en/latest/kb/integrations/api-write-safety/#idempotency-key) for the rules.
 
 | Route | What it does |
 |---|---|
@@ -445,7 +445,7 @@ An endpoint owner receives an event only if the owner holds `webhook.view` and t
 permission for the class. A site-limited owner receives an event for an object in its sites. A
 site-limited owner receives `*.deleted` when the object was in its sites at the moment of the
 delete. Images and snapins are not site-scoped, so a site-limited owner always qualifies for them.
-See [[kb/integrations/webhooks|Webhooks]].
+See [Webhooks](https://docs.fogproject.org/en/latest/kb/integrations/webhooks/).
 
 FOG sends these events on a best-effort basis, after the change is saved. A crash between the save
 and the event can lose an event.

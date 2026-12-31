@@ -1,12 +1,15 @@
 ---
 title: "Proxy DHCP with dnsmasq (1.5)"
 description: Configuration of a proxy dhcp service like dnsmasq to use FOG 1.5 as a pxeboot server
-context_id: "proxy-dhcp-1.5"
+context_id: proxy-dhcp
 aliases:
     - "Proxy DHCP with dnsmasq (1.5)"
     - "Proxy DHCP using DNSMasq (1.5)"
     - "Using FOG with an unmodifiable DHCP server (1.5)"
     - "Proxy DHCP (1.5)"
+    - 1.5/installation/network-setup/proxy-dhcp
+    - proxy-dhcp-versions
+    - proxy-dhcp-1.5
 tags:
     - pxe
     - ipxe
@@ -24,7 +27,7 @@ tags:
 # Proxy DHCP with dnsmasq (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/installation/network-setup/proxy-dhcp|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/installation/network-setup/proxy-dhcp/) of this page for FOG 1.6.
 
 >[!important] 1.5's boot file names match 1.6's
 >FOG 1.5's iPXE binaries come from the same release packaging as 1.6's, so
@@ -206,7 +209,7 @@ fetches a plain-text `autoexec.ipxe` over TFTP and runs that; FOG's own
 **plain, unsigned** UEFI builds (`snponly.efi`, `i386-efi/snponly.efi`,
 `arm64-efi/snponly.efi`) have that script **compiled in** on 1.5, and never
 read `autoexec.ipxe` at all — see
-[[1.5/installation/network-setup/dhcp-server-settings#How UEFI clients get their boot script (1.5)|How UEFI clients get their boot script (1.5)]]
+[[installation/network-setup/dhcp-server-settings#How UEFI clients get their boot script (1.5)|How UEFI clients get their boot script (1.5)]]
 for the full detail. Either way the script chainloads
 `tftp://<fog_server_IP>/default.ipxe`, which in turn chainloads your FOG
 server's boot script over HTTP or HTTPS.
@@ -219,7 +222,7 @@ dnsmasq config is usually fine and the problem is downstream:
 > netboot protocol, and whether iPXE gets rebuilt — turning on HTTPS
 > (`-S`/`--force-https`, or answering yes to the installer's HTTPS prompt)
 > switches all three at once, including a 10–25 minute local iPXE rebuild.
-> See [[1.5/installation/server/command-line-options#HTTPS and the -S flag|HTTPS and the -S flag (1.5)]].
+> See [[installation/server/command-line-options#HTTPS and the -S flag|HTTPS and the -S flag (1.5)]].
 >
 > If netboot *is* on HTTPS, make sure dnsmasq's `tftp-root` points at the FOG
 > server's own `/tftpboot` (or that the files are copied from it), not an older
@@ -274,7 +277,7 @@ covers the Secure Boot machines and costs the others nothing.
 >point at there. If this server is on HTTPS, use FOG's own unsigned builds
 >(`snponly.efi`, `i386-efi/snponly.efi`, `arm64-efi/snponly.efi`) for the
 >`dhcp-boot`/`pxe-service` lines instead of the `secureboot/` ones above. This
->is a difference from 1.6, where Secure Boot and HTTPS can be combined; see [[1.6/installation/network-setup/proxy-dhcp#secure-boot-and-proxydhcp|the 1.6 version of this section]].
+>is a difference from 1.6, where Secure Boot and HTTPS can be combined; see [the 1.6 version of this section](https://docs.fogproject.org/en/latest/installation/network-setup/proxy-dhcp/#secure-boot-and-proxydhcp).
 
 ### The optimal configuration
 
@@ -333,8 +336,8 @@ machines must have Secure Boot **disabled** to network boot.
 > setup step. A correct DHCP configuration with an untrusted kernel gets you a
 > signed iPXE and then a failure one step later.
 >
-> [[1.5/kb/how-tos/secure-boot-signing|Secure Boot signing]] covers the concepts;
-> [[1.5/installation/server/command-line-options#Secure Boot options|Secure Boot options (1.5)]] covers the installer side.
+> [[kb/how-tos/secure-boot-signing|Secure Boot signing]] covers the concepts;
+> [[installation/server/command-line-options#Secure Boot options|Secure Boot options (1.5)]] covers the installer side.
 
 ## Advanced dnsmasq techniques
 

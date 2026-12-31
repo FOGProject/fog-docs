@@ -52,7 +52,7 @@ data.
 | System entries | `/etc/fog`, the `/var/log/fog` symlink, `/etc/cron.d/fog_reporting`, `/etc/nfs.conf.d/fog-nfs.conf` |
 | Web server | FOG's own virtual host (`fog.conf` or `001-fog.conf`) |
 | TFTP | The contents of the TFTP root — PXE binaries and boot menus |
-| NFS exports | `/etc/exports.d/fog.exports`. Also `/etc/exports.d/fog-pools.exports` and `/etc/exports.d/fog-pools.exports.inactive`, the exports of [[native-storage-pools\|additional image storage pools]], but only when the installer wrote them. A file of that name that you manage by hand stays |
+| NFS exports | `/etc/exports.d/fog.exports`. Also `/etc/exports.d/fog-pools.exports` and `/etc/exports.d/fog-pools.exports.inactive`, the exports of [additional image storage pools](https://docs.fogproject.org/en/latest/installation/server/native-storage-pools/), but only when the installer wrote them. A file of that name that you manage by hand stays |
 
 After FOG's export files are removed, the uninstaller runs `exportfs -ra`, so a
 running NFS server stops those exports right away, including the main image
@@ -92,7 +92,7 @@ distributions) the web server config. It moves the existing file aside as
 >to `/etc/exports.d/fog.exports`, and uninstall removes that file. Uninstall
 >does not restore the `/etc/exports.fog-migrate.<timestamp>` backup. That
 >backup is not a pre-FOG original. See
->[[1.6/installation/server/command-line-options#NFS exports|NFS exports]].
+>[NFS exports](https://docs.fogproject.org/en/latest/installation/server/command-line-options/#nfs-exports).
 
 On uninstall these are restored from the **oldest** such backup, which is the
 genuine pre-FOG original — newer ones are just FOG's own earlier versions. The

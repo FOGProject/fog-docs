@@ -14,7 +14,7 @@ tags:
 
 # Customizing FOG iPXE Settings
 
-See [[1.6/management/fos/using-fog-boot-menu|Using the FOG Boot Menu]] for the built-in commands
+See [Using the FOG Boot Menu](https://docs.fogproject.org/en/latest/management/fos/using-fog-boot-menu/) for the built-in commands
 available at the boot prompt without any customization — this page covers
 adding your own custom entries and background on top of that.
 
@@ -66,7 +66,7 @@ holds only empty submenus is hidden too.
 
 The stock menu uses submenus: **Registration**, **Imaging**, **Secure Boot
 Enrollment** and **Tools**. See
-[[1.6/management/fos/using-fog-boot-menu#Menu layout|Menu layout]].
+[Menu layout](https://docs.fogproject.org/en/latest/management/fos/using-fog-boot-menu/#menu-layout).
 
 To flatten the menu, move the items out of a submenu, then delete it:
 
@@ -130,7 +130,7 @@ save. A move or a rename can break a `goto` in an item you did not touch.
 The warning then names that item.
 
 To move items into and out of submenus, use the **Order Boot Menu** page.
-See [[1.6/management/fos/using-fog-boot-menu#The Order Boot Menu page|The Order Boot Menu page]].
+See [The Order Boot Menu page](https://docs.fogproject.org/en/latest/management/fos/using-fog-boot-menu/#the-order-boot-menu-page).
 
 To copy an item, open it and click **Clone**. FOG saves a copy of the
 stored item with a new name, for example `fog.memtest_copy`, and opens the
@@ -187,7 +187,7 @@ chain -ar ${boot-url}/service/ipxe/boot.php
 ```
 
 `${boot-url}` keeps the protocol the menu came over. See
-[[ipxe-menu-needs-https-boot|iPXE Menu Says "This menu item needs HTTPS boot"]].
+[iPXE Menu Says "This menu item needs HTTPS boot"](https://docs.fogproject.org/en/latest/kb/troubleshooting/ipxe-menu-needs-https-boot/).
 
 ### Built-in items
 
@@ -263,7 +263,7 @@ The default choice of the menu does not change. If the default item is not
 shown to a client, the countdown boots from the hard disk (`fog.local`).
 
 The **Networks** of the menu item of a
-[[management/web/registration-profiles#A profile for each network|registration profile]]
+[registration profile](https://docs.fogproject.org/en/latest/management/web/registration-profiles/#a-profile-for-each-network)
 come from the profile. The field is read-only on that item.
 
 **Clone** copies the networks with the item, so the copy is limited too. Set
@@ -425,7 +425,7 @@ Only a user who may edit menu passwords sees this warning and this box.
 **iPXE Management → Export iPXE Menu Items** lists every menu item. Use it
 to keep a backup before a large change, or to copy the menu to another FOG
 server. **CSV (All)** and **JSON (All)** download every item that matches
-the search. [[1.6/kb/reference/csv_import_export#json-files|JSON files]]
+the search. [JSON files](https://docs.fogproject.org/en/latest/kb/reference/csv_import_export/#json-files)
 describes the JSON shape.
 
 >[!info] Applies to FOG 1.9 and later
@@ -493,7 +493,7 @@ very high due to PHP FPM.
 
 >[!info] FOG 1.8 and later
 >FOG 1.8 ships `wimboot` and can store the three files for you. Use
->[[management/web/winpe-media|WinPE Boot Media]] and choose the media on the
+>[WinPE Boot Media](https://docs.fogproject.org/en/latest/management/web/winpe-media/) and choose the media on the
 >menu item. The same page shows how to boot other kernels, initrds and ISOs
 >from a custom item. The steps below are the manual way, for FOG 1.7 and
 >earlier.

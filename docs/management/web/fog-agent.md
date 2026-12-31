@@ -185,7 +185,7 @@ These places on a host's page belong to the agent:
 - **General → Last Agent Check-In.** When the agent last polled. It sits
   beside Last Client Check-In and Last Successful Ping, and the same "ping
   recent, check-in old" reading described on
-  [[1.6/management/web/hosts#when-was-this-host-last-seen|Host Management]]
+  [Host Management](https://docs.fogproject.org/en/latest/management/web/hosts/#when-was-this-host-last-seen)
   applies: a machine that answers pings but has not checked in has an agent
   that is stopped, broken, or not installed. On a dual-boot host this field,
   and **Agent Version** in the host list, show the OS that checked in last.
@@ -265,7 +265,7 @@ For a WIM task on Windows, the agent first tries to start WinPE from the local
 disk, without PXE. It downloads the WinPE media, checks each file, and restarts
 the computer into WinPE once through Windows Boot Manager. When this is not
 possible, the agent arms the network boot as described above. See
-[[wim-imaging#Start WinPE without a network boot|Start WinPE without a network boot]]
+[Start WinPE without a network boot](https://docs.fogproject.org/en/latest/management/web/wim-imaging/#start-winpe-without-a-network-boot)
 for the conditions.
 
 The log has one line for each step:
@@ -487,7 +487,7 @@ All of these must be true before the agent uses a node:
 - The agent is v0.1.49 or later.
 - The storage node has **Serve images over HTTPS** on, and it has a **TLS
   Pin**. These are the node settings that FOS uses to pull images over HTTPS.
-  See [[1.6/management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]].
+  See [Serve images over HTTPS](https://docs.fogproject.org/en/latest/management/web/storage-node/#serve-images-over-https-16).
 - A scope under **DHCP Scopes** covers the address of the host. It lists the
   node in **Site storage nodes**, or the **IP Address** of the node is inside
   the scope. An extra address on the **Addresses** tab does not count. See

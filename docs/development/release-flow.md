@@ -93,7 +93,7 @@ number.
 | To test new features while they are built | `beta`, on a test server |
 
 See
-[[1.6/installation/server/install-fog-server#Update from a script or cron|Update from a script or cron]]
+[Update from a script or cron](https://docs.fogproject.org/en/latest/installation/server/install-fog-server/#update-from-a-script-or-cron)
 for the update command. An update to a newer release changes the database, and there
 is no way back without a backup.
 

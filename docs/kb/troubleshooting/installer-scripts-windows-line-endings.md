@@ -70,4 +70,4 @@ its installer again.
 ## Related
 
 - [[storage-node-cert-refused-name-not-permitted|Storage Node Web Certificate Refused — The FOG Web CA Does Not Permit the Name]]
-- [[storage-node-certificate-name-refused|Storage Node Certificate Refused — Name Outside the Web CA]]
+- [Storage Node Certificate Refused — Name Outside the Web CA](https://docs.fogproject.org/en/latest/kb/troubleshooting/storage-node-certificate-name-refused/)

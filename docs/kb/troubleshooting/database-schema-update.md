@@ -2,8 +2,11 @@
 title: "Database Schema Updates (1.5)"
 aliases:
     - "Database Schema Updates (1.5)"
+    - 1.5/kb/troubleshooting/database-schema-update
+    - database-schema-update-versions
+    - database-schema-update-1.5
 description: Who is allowed to run the FOG 1.5 database schema installer/updater, and what to do when it will not run
-context_id: "database-schema-update-1.5"
+context_id: database-schema-update
 tags:
     - troubleshooting
     - installation
@@ -14,7 +17,7 @@ tags:
 # Database Schema Updates (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/kb/troubleshooting/database-schema-update|1.6 version]] of this
+>See the [1.6 version](https://docs.fogproject.org/en/latest/kb/troubleshooting/database-schema-update/) of this
 >page for FOG 1.6.
 
 Every FOG release ships with a schema version. When the schema version in
@@ -92,7 +95,7 @@ works normally too.
 >[!note] Compare with 1.6
 >1.6 replaces this flag with a full roles system, and the schema update
 >itself is what creates those roles on an upgrade — see the
->[[1.6/kb/troubleshooting/database-schema-update|1.6 version]] of this page. On
+>[1.6 version](https://docs.fogproject.org/en/latest/kb/troubleshooting/database-schema-update/) of this page. On
 >this version there is nothing to migrate: the account-type check has always
 >been how authorization works here.
 

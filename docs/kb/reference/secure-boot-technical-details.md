@@ -2,8 +2,11 @@
 title: Secure Boot Technical Details (1.5)
 aliases:
     - Secure Boot Technical Details (1.5)
+    - 1.5/kb/reference/secure-boot-technical-details
+    - secure-boot-technical-details-versions
+    - secure-boot-technical-details-1.5
 description: Deeper technical detail on FOG 1.5's Secure Boot chain -- serving the signed shim, signing FOS kernels, and signing your own FOS builds
-context_id: secure-boot-technical-details-1.5
+context_id: secure-boot-technical-details
 tags:
     - reference
     - secure-boot
@@ -14,16 +17,16 @@ tags:
 ---
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/kb/reference/secure-boot-technical-details|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/kb/reference/secure-boot-technical-details/) of this page for FOG 1.6.
 
 # Secure Boot: technical details (1.5)
 
 This page covers the mechanics behind Secure Boot signing on FOG 1.5: how the
 signed shim chain is served, how FOS kernels actually get signed, and how to
 sign your own FOS builds. For the concepts, start at
-[[1.5/kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]]. For
+[[kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]]. For
 enrolling a certificate on a client, see
-[[1.5/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]] — the only
+[[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]] — the only
 enrollment route on this line.
 
 >[!danger] None of this is staged at all if `httpproto` is `https`
@@ -32,7 +35,7 @@ enrollment route on this line.
 >upstream's binaries can't carry the locally-rebuilt iPXE that HTTPS on 1.5
 >always requires. Everything on this page assumes `httpproto=http` (the
 >default). See
->[[1.5/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]].
+>[[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]].
 
 ## Serve the signed chain
 
@@ -141,7 +144,7 @@ side in one directory and DHCP alone decides which runs.
 This is the part that is genuinely yours to sign, and **the installer has
 already done it** — there is no step here unless you supplied your own key,
 in which case
-[[1.5/kb/how-tos/secure-boot-signing#bringing-your-own-key|bringing your own key (1.5)]]
+[[kb/how-tos/secure-boot-signing#bringing-your-own-key|bringing your own key (1.5)]]
 covers passing it.
 
 Every install and upgrade re-signs the kernels (when Secure Boot is staged at
@@ -232,16 +235,16 @@ is not being accepted. In order of likelihood:
 | Symptom | Cause |
 | --- | --- |
 | `Security Policy Violation` | Certificate not enrolled on *this* machine, or the leaf was signed under a different CA than what's enrolled |
-| `Security Policy Violation`, but the certificate *is* listed by `mokutil --list-enrolled` | The key carries the Module-signing only OID — see [[1.5/kb/how-tos/secure-boot-signing#bringing-your-own-key\|Bringing your own key (1.5)]] |
-| Fails on every machine, including enrolled ones | Shim is not in the boot chain — see [[1.5/kb/how-tos/secure-boot-signing#the-chain-you-are-building\|the chain (1.5)]] |
+| `Security Policy Violation`, but the certificate *is* listed by `mokutil --list-enrolled` | The key carries the Module-signing only OID — see [[kb/how-tos/secure-boot-signing#bringing-your-own-key\|Bringing your own key (1.5)]] |
+| Fails on every machine, including enrolled ones | Shim is not in the boot chain — see [[kb/how-tos/secure-boot-signing#the-chain-you-are-building\|the chain (1.5)]] |
 | Worked yesterday, fails today | Something replaced the kernels without re-signing them, or `httpproto` was switched to `https`, which stops staging the Secure Boot chain — check with `sbverify` and re-run the installer |
-| Every machine stops working after a change | Either the CA was regenerated, or you switched to a different admin-supplied flat key. Enrollment is per-CA (or per-flat-key), so all clients need re-enrolling — see [[1.5/kb/how-tos/secure-boot-signing#rotating-or-removing-a-key\|Rotating or removing a key (1.5)]] |
+| Every machine stops working after a change | Either the CA was regenerated, or you switched to a different admin-supplied flat key. Enrollment is per-CA (or per-flat-key), so all clients need re-enrolling — see [[kb/how-tos/secure-boot-signing#rotating-or-removing-a-key\|Rotating or removing a key (1.5)]] |
 | Complains about format, not signature | Kernel lacks `CONFIG_EFI_STUB` |
 
 ## See also
 
-- [[1.5/kb/reference/secure-boot-trust-stores|The two trust stores (1.5)]] — `db` vs `MokList`, and which one your boot path consults
-- [[1.5/kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]]
-- [[1.5/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]]
-- [[1.5/kb/reference/pki-zones|FOG's Certificate Zones (1.5)]]
-- [[1.5/kb/reference/netboot-transport-and-pki|Netboot transport and PKI (1.5)]] — why HTTPS and Secure Boot can't be combined on this line
+- [[kb/reference/secure-boot-trust-stores|The two trust stores (1.5)]] — `db` vs `MokList`, and which one your boot path consults
+- [[kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]]
+- [[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]]
+- [[kb/reference/pki-zones|FOG's Certificate Zones (1.5)]]
+- [[kb/reference/netboot-transport-and-pki|Netboot transport and PKI (1.5)]] — why HTTPS and Secure Boot can't be combined on this line

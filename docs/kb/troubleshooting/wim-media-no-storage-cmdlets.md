@@ -36,7 +36,7 @@ the script cannot find the disk.
 
 - Add `WinPE-StorageWMI.cab` and `WinPE-StorageWMI_en-us.cab` to the image with
   `Dism /Add-Package`. See
-  [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]].
+  [Build a media for WIM imaging](https://docs.fogproject.org/en/latest/management/web/winpe-media/#build-a-media-for-wim-imaging).
 - Upload the new files as the WinPE media.
 - Check that the media shows **Ready** and has **Use for WIM imaging** checked.
 - Boot the host again.

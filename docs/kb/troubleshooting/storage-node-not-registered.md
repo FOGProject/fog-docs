@@ -40,4 +40,4 @@ Update the main server to a FOG version that has the fix, then run the storage n
 
 ## Workaround on earlier versions
 
-Add the node by hand. See [[1.6/management/web/storage-node#Adding the Node to the Management Portal|Adding the Node to the Management Portal]].
+Add the node by hand. See [Adding the Node to the Management Portal](https://docs.fogproject.org/en/latest/management/web/storage-node/#adding-the-node-to-the-management-portal).

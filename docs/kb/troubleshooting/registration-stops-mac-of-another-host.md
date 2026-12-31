@@ -65,4 +65,4 @@ says why FOG kept it.
 
 ## Related
 
-- [[kb/troubleshooting/name-already-used-at-registration|Registration Stops Because the Name Is Already Used]]
+- [Registration Stops Because the Name Is Already Used](https://docs.fogproject.org/en/latest/kb/troubleshooting/name-already-used-at-registration/)

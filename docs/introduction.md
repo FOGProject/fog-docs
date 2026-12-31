@@ -49,7 +49,7 @@ imaging/cloning and network management solution.
 -   Track user access on computers, automatic log off and shutdown on
     idle timeouts
 -   Anti-Virus — *FOG 1.5 only;*
-    *[[1.6/kb/reference/virus-scan-removed|removed in 1.6]]*
+    *[removed in 1.6](https://docs.fogproject.org/en/latest/kb/reference/virus-scan-removed/)*
 -   Disk wiping
 -   Restore deleted files
 -   Bad blocks scan

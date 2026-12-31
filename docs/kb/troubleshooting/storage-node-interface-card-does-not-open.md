@@ -44,4 +44,4 @@ ip -s link show eth0.10
 
 ## See also
 
-- [[1.6/management/web/storage-node|Storage Node Management]]
+- [Storage Node Management](https://docs.fogproject.org/en/latest/management/web/storage-node/)

@@ -20,7 +20,7 @@ node, not inside the init. So you can change how FOS behaves without building
 a custom init, and a FOG or FOS update never overwrites your change.
 
 > [!warning] Secrets need FOG_HOSTKEY_ALLOWED_SOURCES
-> A script reads a password from a [[fos-secrets|FOS secret]], not from the
+> A script reads a password from a [FOS secret](https://docs.fogproject.org/en/latest/management/web/fos-secrets/), not from the
 > script text. FOS gets no secret until **FOG Settings →
 > FOG_HOSTKEY_ALLOWED_SOURCES** lists your imaging networks. The setting is
 > empty on a new install. Until you set it, each `$FOGSECRET_` variable is
@@ -43,10 +43,10 @@ a custom init, and a FOG or FOS update never overwrites your change.
 > [!note]
 > On FOG 1.6 and later, the **Post-download Scripts** menu also edits the
 > post-init scripts. The editor saves them in the script store. See
-> [[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
-> [[management/web/storage-sync|Storage Sync]] does not copy them. The editor
+> [Post-download Scripts Editor](https://docs.fogproject.org/en/latest/management/web/post-download-scripts-editor/).
+> [Storage Sync](https://docs.fogproject.org/en/latest/management/web/storage-sync/) does not copy them. The editor
 > also keeps the earlier versions of each script. See
-> [[management/web/post-download-scripts-editor#Script history|Script history]].
+> [Script history](https://docs.fogproject.org/en/latest/management/web/post-download-scripts-editor/#script-history).
 > The history keeps a full copy of every version, so keep credentials out of
 > these scripts.
 
@@ -114,7 +114,7 @@ unchanged init.
 
 1. Open **Post-download Scripts** in the web UI, and select the **Post-init**
    tab. Pick the storage group. Add a script, for example `myscript.sh`. See
-   [[management/web/post-download-scripts-editor|Post-download Scripts Editor]].
+   [Post-download Scripts Editor](https://docs.fogproject.org/en/latest/management/web/post-download-scripts-editor/).
    The editor takes top-level files only. To add a helper file in a
    sub-folder, copy it as root into
    `/opt/fog/fos-scripts/<id>/postinit/` on the FOG server.
@@ -129,7 +129,7 @@ unchanged init.
 You do not set the file mode. FOS makes every file it fetches executable.
 
 There is one script set for each storage group. FOS reads the set of the
-group that the task's storage node belongs to. [[management/web/storage-sync|Storage Sync]]
+group that the task's storage node belongs to. [Storage Sync](https://docs.fogproject.org/en/latest/management/web/storage-sync/)
 decides which groups share one set. A group that uses the central copy reads
 the set of the central group. Storage nodes hold no copy.
 
@@ -166,13 +166,13 @@ JOIN_PW="$FOGSECRET_DOMAIN_JOIN_PW" ./join-domain.sh
 
 A script gets secrets only from the FOG server, only over HTTPS, and only on a
 boot that has a task. A boot with no task, such as a registration, gets none.
-See [[management/web/fos-secrets|FOS Secrets]].
+See [FOS Secrets](https://docs.fogproject.org/en/latest/management/web/fos-secrets/).
 
 > [!warning] Remove passwords from the old copies on the share
 > The upgrade left the scripts that FOS ran before in the old folders on the
 > share. Anyone with access to the share can read them. FOS no longer runs
 > them, but they stay on the disk. Move each password out of those scripts
-> into a [[management/web/fos-secrets|FOS secret]]. Then delete the old
+> into a [FOS secret](https://docs.fogproject.org/en/latest/management/web/fos-secrets/). Then delete the old
 > copies by hand from `/images/postdownloadscripts` and
 > `/images/dev/postinitscripts` on each storage node. FOG never deletes
 > them for you.

@@ -18,7 +18,7 @@ tags:
 
 >[!info] FOG 1.6
 >This page is a FOG 1.6 addition. On earlier releases, use
->[[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] instead — it needs a human at
+>[MOK enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/) instead — it needs a human at
 >the console, but works everywhere.
 
 >[!tip] Your firmware probably calls it "Custom"
@@ -33,7 +33,7 @@ tags:
 Many firmwares support **Setup Mode** — a state that lets you write
 certificates directly into UEFI's own trust database (`PK`, `KEK`, `db`),
 bypassing shim and MokManager entirely. This is Route C:
-[[1.6/kb/how-tos/secure-boot-mok-enrollment|Routes A and B]] both end at a human pressing
+[Routes A and B](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/) both end at a human pressing
 keys, because MOK enrollment is
 *designed* to require one. Route C sidesteps that by not using MOK at all: if
 the platform is in Setup Mode, the running OS can write the real Secure Boot
@@ -63,7 +63,7 @@ databases directly, and FOS does it unattended.
 >menu instead.
 
 For the concepts behind any of this (why signing is needed, the CA/leaf
-split), start at [[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]].
+split), start at [Secure Boot signing](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-signing/).
 
 ## Running it
 
@@ -84,7 +84,7 @@ The steps are in the **Enroll a computer** card, under **The computer is in Setu
 >A computer with Secure Boot off still has its platform key and refuses the new
 >keys. The task then only makes a request, and someone must confirm it at the
 >computer. That is the other heading on the page, **The computer is not in Setup
->Mode**: see [[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]].
+>Mode**: see [MOK enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/).
 
 FOS reads the firmware state at boot and decides by itself, so scheduling the
 task against a mixed fleet is safe. The computers that are not in Setup Mode
@@ -109,7 +109,7 @@ booting anything, exactly as it was found.
 `db.auth` embeds the **Secure Boot CA** — the intermediate, not the signing
 leaf — alongside Microsoft's own certificates, which is what keeps leaf
 rotation safe for Setup-Mode-enrolled clients too, the same as MOK
-enrollment. See [[1.6/kb/reference/pki-zones#secure-boot|Secure Boot]] for why that split
+enrollment. See [Secure Boot](https://docs.fogproject.org/en/latest/kb/reference/pki-zones/#secure-boot) for why that split
 matters.
 
 Success is confirmed by `SetupMode` flipping 1 → 0 — the firmware accepting the
@@ -187,7 +187,7 @@ under **FOG Boot Settings**.
 With a compatible FOS build, press **Enter** at the confirmation prompt
 to reboot. Leave the prompt unanswered to keep waiting. The setting also
 applies to standalone FOS enrollment and to reboots required by firmware
-tasks. See [[1.6/management/web/config#Technician confirmation for intermediate reboots|Technician confirmation for intermediate reboots]]
+tasks. See [Technician confirmation for intermediate reboots](https://docs.fogproject.org/en/latest/management/web/config/#technician-confirmation-for-intermediate-reboots)
 for the scope, older FOS behavior, and the effect on unattended tasks.
 
 After restart, enable Secure Boot in firmware if the platform requires it
@@ -261,7 +261,7 @@ predates a name-constraints extension that the Secure Boot CA briefly carried
 and no longer does: FOG 1.6 took constraints off this zone entirely, precisely
 because a critical extension firmware mishandles costs a trip to every machine.
 There is no flag to re-enable them — `--no-sb-name-constraints` was removed with
-the setting behind it. See [[1.6/kb/reference/pki-zones#name-constraints|Name constraints]].
+the setting behind it. See [Name constraints](https://docs.fogproject.org/en/latest/kb/reference/pki-zones/#name-constraints).
 
 >[!note] Validation status
 >Route C has been validated end to end in VirtualBox: Setup Mode → task
@@ -351,10 +351,10 @@ Full context, and what `db` enrolment unlocks beyond one machine, is in
 
 ## See also
 
-- [[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]] — `db` vs `MokList`, and which one your boot path consults
-- [[1.6/kb/how-tos/secure-boot-signing|Secure Boot signing]] — start here for the concepts
-- [[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]] — the human-at-the-console alternative, works on any release
+- [The two trust stores](https://docs.fogproject.org/en/latest/kb/reference/secure-boot-trust-stores/) — `db` vs `MokList`, and which one your boot path consults
+- [Secure Boot signing](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-signing/) — start here for the concepts
+- [MOK enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/) — the human-at-the-console alternative, works on any release
 - [[local-esp-boot|Boot FOG from a machine's own ESP]] — where `db` enrolment removes the shim entirely
-- [[1.6/kb/reference/secure-boot-technical-details|Secure Boot technical details]]
-- [[1.6/kb/reference/pki-zones|FOG's Certificate Zones]]
-- [[1.6/kb/reference/pki-glossary|PKI & Secure Boot Glossary]]
+- [Secure Boot technical details](https://docs.fogproject.org/en/latest/kb/reference/secure-boot-technical-details/)
+- [FOG's Certificate Zones](https://docs.fogproject.org/en/latest/kb/reference/pki-zones/)
+- [PKI & Secure Boot Glossary](https://docs.fogproject.org/en/latest/kb/reference/pki-glossary/)

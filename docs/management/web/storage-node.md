@@ -3,7 +3,10 @@ title: "Storage Node Management (1.5)"
 description: Storage groups, storage nodes, and the master node on FOG 1.5, including the pre-1.6 lack of referential-integrity checks on delete
 aliases:
     - "Storage Node Management (1.5)"
-context_id: "storage-node-1.5"
+    - 1.5/management/web/storage-node
+    - storage-node-versions
+    - storage-node-1.5
+context_id: storage-node
 tags:
     - storage
     - storage-node
@@ -19,7 +22,7 @@ tags:
 # Storage Node Management (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/management/web/storage-node|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/management/web/storage-node/) of this page for FOG 1.6.
 
 - The Storage Manager introduces the concept of **Storage Groups**. A storage
   group is a group of NFS servers that share images and share the load of
@@ -71,7 +74,7 @@ of a storage node uses the same installer as a normal FOG server.
 10. When installation completes, note the username and password produced
     for adding the storage node to the management portal — username is
     `fog`, password is in `/opt/fog/.fogsettings` (see also
-    [[1.5/management/server/install-fogsettings|.fogsettings]]).
+    [[management/server/install-fogsettings|.fogsettings]]).
 
 ### Adding the Node to the Management Portal
 
@@ -173,7 +176,7 @@ the node that distributes image files to every other node in the group.
 >so a site whose node is not a master cannot serve multicast locally even
 >with the image replicated to it. Cross-site multicast cannot be made to
 >work by configuration alone on this line — see
->[[1.5/management/web/multicast|Multicast Sessions]].
+>[[management/web/multicast|Multicast Sessions]].
 
 ## Moving and deleting nodes
 

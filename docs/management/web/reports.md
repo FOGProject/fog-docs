@@ -3,8 +3,11 @@ title: "Report Management (1.5)"
 aliases:
     - "Report Management (1.5)"
     - "Reports (1.5)"
+    - 1.5/management/web/reports
+    - reports-versions
+    - reports-1.5
 description: The single flat list of reports on FOG 1.5, none of which carry a date window
-context_id: "reports-1.5"
+context_id: reports
 tags:
     - reports
     - management
@@ -16,7 +19,7 @@ tags:
 # Report Management (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/management/web/reports|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/management/web/reports/) of this page for FOG 1.6.
 
 ## Overview
 
@@ -76,5 +79,5 @@ current line.
 
 If you are starting a new report from scratch, consider writing it against
 the current line's shape instead — see
-[[1.6/management/web/reports#Writing a report|Report Management]] — since the
+[Report Management](https://docs.fogproject.org/en/latest/management/web/reports/#writing-a-report) — since the
 newer API is where ongoing report development happens.

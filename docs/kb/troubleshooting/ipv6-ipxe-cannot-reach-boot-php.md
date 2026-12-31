@@ -36,7 +36,7 @@ Run the installer again. When the server has an IPv6 address, `default.ipxe` pic
 - After a PXE boot over IPv4, it chains to the IPv4 address.
 - If the first address fails, it tries the other family.
 
-A server with no IPv6 address gets the same file as before. See [[kb/how-tos/ipv6-network-boot#How default.ipxe picks the family|How default.ipxe picks the family]].
+A server with no IPv6 address gets the same file as before. See [How default.ipxe picks the family](https://docs.fogproject.org/en/latest/kb/how-tos/ipv6-network-boot/#how-defaultipxe-picks-the-family).
 
 After `default.ipxe`, the boot menu uses `FOG_WEB_HOST` for the next steps. On an IPv6-only segment, set `FOG_WEB_HOST` to a name with an AAAA record, or to the IPv6 address.
 
@@ -50,4 +50,4 @@ isset ${ip} && chain http://192.168.0.1/fog/service/ipxe/boot.php##params || cha
 
 Keep it on one line. iPXE does not continue `||` on the next line. The installer rewrites this file on each run, so the edit is lost on the next install.
 
-See also [[kb/how-tos/ipv6-network-boot|Boot FOG over IPv6]].
+See also [Boot FOG over IPv6](https://docs.fogproject.org/en/latest/kb/how-tos/ipv6-network-boot/).

@@ -2,6 +2,8 @@
 title: Reference
 aliases:
     - Reference
+    - 1.5/kb/reference/index
+    - reference-home-1-5
 description: index page for Reference articles
 context_id: reference-home
 tags:
@@ -31,11 +33,11 @@ These all differ between FOG 1.5 and 1.6; each page links to both versions.
 - [[csv_import_export|CSV Import / Export]]
 - [[ping-hosts-service|The Ping Hosts Service]]
 - [[referential-integrity|Referential Integrity]]
-- [[stored-secrets|Stored Secrets and stored.key]]
+- [Stored Secrets and stored.key](https://docs.fogproject.org/en/latest/kb/reference/stored-secrets/)
 
 **Imaging internals**
 
-- [[https-deploy|HTTPS Image Deploy]]
+- [HTTPS Image Deploy](https://docs.fogproject.org/en/latest/kb/reference/https-deploy/)
 - [[lvm-imaging|LVM and Imaging]]
 - [[raid-imaging|RAID and Imaging]]
 - [[wifi-imaging|Imaging over Wi-Fi]]
@@ -46,7 +48,7 @@ These all differ between FOG 1.5 and 1.6; each page links to both versions.
 **1.6-only features**
 
 - [[group-shared-state|Group Shared State]]
-- [[image-transfer-between-fog-servers|Image Transfer Between FOG Servers]]
+- [Image Transfer Between FOG Servers](https://docs.fogproject.org/en/latest/kb/reference/image-transfer-between-fog-servers/)
 - [[host-identity|Host Identity]]
 - [[fog-agent-reference|FOG Agent Reference]]
 - [[SFTP|SFTP]]

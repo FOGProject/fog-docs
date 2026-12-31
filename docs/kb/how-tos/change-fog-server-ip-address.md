@@ -38,12 +38,12 @@ installer finds the new address itself. Otherwise, use
 -   If this FOG server is also your DHCP server and the new address is on
     another subnet, the installer asks whether to change the DHCP settings.
     See
-    [[1.6/installation/network-setup/dhcp-server-settings#When the FOG server's address changes|DHCP when the address changes]].
+    [DHCP when the address changes](https://docs.fogproject.org/en/latest/installation/network-setup/dhcp-server-settings/#when-the-fog-servers-address-changes).
 
 The installer then updates, by itself:
 
 -   `NET_fog_server_ip` and `NET_interface` in
-    [[1.6/management/server/install-fogsettings|.fogsettings]],
+    [.fogsettings](https://docs.fogproject.org/en/latest/management/server/install-fogsettings/),
 -   this server's record in **Storage Management**, with its ID, group,
     master flag, credentials and paths unchanged,
 -   `FOG_TFTP_HOST` and `FOG_WEB_HOST`, each only when it still holds the
@@ -66,7 +66,7 @@ earlier warning names, then run the installer again.
 You still update these yourself:
 
 -   Your network's DHCP options 66 and 67, if another DHCP server serves PXE
-    clients. See [[1.6/installation/network-setup/dhcp-server-settings|DHCP Server Settings]].
+    clients. See [DHCP Server Settings](https://docs.fogproject.org/en/latest/installation/network-setup/dhcp-server-settings/).
 -   Any other FOG server that points at this one. For example, a storage
     node's database host (`DB_host`) is the master's address.
 -   Your NFS exports and Apache configuration, if you edited them by hand.
@@ -80,7 +80,7 @@ but it does not change DHCP unless you also add `--update-dhcp-subnet`.
 -   Follow appropriate steps for your Linux distribution to change the
     OS's IP address.
 -   Update the ipaddress= field (and other fields if necessary) inside
-    the /opt/fog/.fogsettings file [[1.6/management/server/install-fogsettings|.fogsettings]]
+    the /opt/fog/.fogsettings file [.fogsettings](https://docs.fogproject.org/en/latest/management/server/install-fogsettings/)
 -   Rerun the installer, you'll need to use **\--recreate-CA** and
     **\--recreate-keys keys** as the installer provides a certificate
     with a Common Name based on the ip which will be shipped in the iPxe

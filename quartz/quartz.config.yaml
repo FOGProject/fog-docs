@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Fog Project Documentation (FOG Docs)
+  pageTitle: FOG 1.5 Documentation (FOG Docs)
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
@@ -148,14 +148,6 @@ plugins:
           target: kb/index
         - text: Development
           target: development/index
-        # No FOG 1.5 pill: 1.5 is headed for EOL. Its pages stay reachable
-        # through each forked topic's version chooser and through search.
-        - text: FOG 1.6
-          target: 1.6/index
-        - text: FOG 1.7
-          target: 1.7/index
-        - text: FOG 1.8
-          target: 1.8/index
         - text: Tags
           target: tags/index
     layout:
@@ -214,10 +206,6 @@ plugins:
             "management/fos": ["using-fog-boot-menu"],
             "management/server": ["install-fogsettings", "supported-customizations", "fog-share"],
             "management/web": ["users", "roles", "oidc", "local-login", "ad-integration", "ldap", "site-scoping", "audit-log", "groups", "hosts", "images", "storage-node", "snapins", "printers", "tasks", "multicast", "reports", "dashboard", "service", "config", "network", "certificates", "plugins", "fog-agent", "agent-self-update", "agent-wake-relay"],
-            "1.5/management/web": ["plugins", "ldap", "site-scoping", "hosts", "groups", "reports", "storage-node", "config", "images", "multicast", "languages"],
-            "1.5/kb/reference": ["pki-zones", "netboot-transport-and-pki", "pki-glossary", "bringing-your-own-ca", "secure-boot-trust-stores", "secure-boot-technical-details", "csv_import_export", "ping-hosts-service", "referential-integrity"],
-            "1.6/management/web": ["plugins", "ldap", "site-scoping", "hosts", "groups", "reports", "storage-node", "config", "images", "multicast", "languages"],
-            "1.6/kb/reference": ["pki-zones", "netboot-transport-and-pki", "pki-glossary", "bringing-your-own-ca", "secure-boot-trust-stores", "secure-boot-technical-details", "csv_import_export", "ping-hosts-service", "referential-integrity"],
           }
 
           if (!a.isFolder && !b.isFolder) {
@@ -417,7 +405,7 @@ plugins:
     enabled: true
     options:
       repoUrl: https://github.com/FOGProject/fog-docs
-      branch: master
+      branch: "1.5"
       contentDir: docs
     layout:
       position: beforeBody

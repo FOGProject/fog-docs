@@ -54,4 +54,4 @@ To restore the generation:
 2. In Edit Image, change the image path to the new folder.
 3. Restore the generation again.
 
-See [[management/web/image-archive|Image Archive]].
+See [Image Archive](https://docs.fogproject.org/en/latest/management/web/image-archive/).

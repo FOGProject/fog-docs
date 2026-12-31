@@ -680,7 +680,7 @@ name the same package, the first one in that order applies and the other one
 is not sent. So an Absent entry assigned to a host overrides a Present entry
 for the same package from one of its groups. Builds before this rule sent
 both entries; see
-[[software-installs-and-uninstalls-repeatedly|Software Installs and Uninstalls on Every Check]].
+[Software Installs and Uninstalls on Every Check](https://docs.fogproject.org/en/latest/kb/troubleshooting/software-installs-and-uninstalls-repeatedly/).
 
 To give the same list of entries to many groups or hosts, put the entries in
 a bundle and grant the bundle. See [[bundles|Bundles]].

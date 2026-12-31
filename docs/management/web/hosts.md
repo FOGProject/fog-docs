@@ -2,8 +2,11 @@
 title: "Host Management (1.5)"
 aliases:
     - "Host Management (1.5)"
+    - 1.5/management/web/hosts
+    - hosts-versions
+    - hosts-1.5
 description: Adding and managing hosts on FOG 1.5, including the pre-1.6 positional CSV import/export format
-context_id: "hosts-1.5"
+context_id: hosts
 tags:
     - management
     - hosts
@@ -13,7 +16,7 @@ tags:
 # Host Management (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/management/web/hosts|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/management/web/hosts/) of this page for FOG 1.6.
 
 ## Hosts
 

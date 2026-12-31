@@ -45,10 +45,10 @@ grants for the storage account. Storage nodes need no update for this.
 >FOG server, signed with its own report key (fogproject#2974). The 1.8
 >installer removes these five grants from the `fogstorage` account. Do not add
 >them on 1.8. If archives do not update on 1.8, see
->[[kb/troubleshooting/archive-results-not-sent-report-key|Storage Node Log Shows "The archive results are not sent"]].
+>[Storage Node Log Shows "The archive results are not sent"](https://docs.fogproject.org/en/latest/kb/troubleshooting/archive-results-not-sent-report-key/).
 
 If the installer prints `Incomplete`, see
-[[kb/troubleshooting/fogstorage-grants-incomplete|Installer Shows "Granting access to fogstorage database user ... Incomplete"]].
+[Installer Shows "Granting access to fogstorage database user ... Incomplete"](https://docs.fogproject.org/en/latest/kb/troubleshooting/fogstorage-grants-incomplete/).
 
 ## Workaround for older versions, and for an external database
 

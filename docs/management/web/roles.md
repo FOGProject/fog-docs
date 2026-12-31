@@ -41,9 +41,9 @@ Each permission is an **area** plus an **action**:
   Printers, Tasks, Users, Roles, Storage Nodes, Storage Groups, Client
   Settings, FOG Settings, Reports, Plugins, System, and so on. In FOG 1.8
   and later, Hardware Models (`hardwaremodel`) is an area too. No role holds
-  it after an upgrade. See [[hardware-models#Permissions|Hardware Models]].
+  it after an upgrade. See [Hardware Models](https://docs.fogproject.org/en/latest/management/web/hardware-models/#permissions).
   WinPE Boot Media (`winpe`) is a 1.8 area too, and no role holds it after an
-  upgrade either. See [[winpe-media#Permissions|WinPE Boot Media]].
+  upgrade either. See [WinPE Boot Media](https://docs.fogproject.org/en/latest/management/web/winpe-media/#permissions).
 - **Actions** are what can be done there: **View**, **Create**,
   **Edit**, **Delete**, and **Task** (starting imaging/snapin tasks).
 
@@ -57,7 +57,7 @@ clearest example is **Plugins**, which has **View**, **Edit** and **Install**:
 They are separate on purpose. Switching on code an administrator already chose
 to put on the server, and adding new code to it, are different authorities —
 so a role that manages plugins does not thereby get to add one. See
-[[1.6/management/web/plugins#Installing a plugin from an archive|Plugins]].
+[Plugins](https://docs.fogproject.org/en/latest/management/web/plugins/#installing-a-plugin-from-an-archive).
 
 **System** works the same way. Its only action is **Export**, and it controls
 the whole-database dump on **FOG Configuration → Database Backup & Restore** (**Configuration Save** in FOG 1.8.0 and earlier). That is
@@ -96,7 +96,7 @@ and FOG refuses the request.
 `bootpin.reveal` lets a user show an active image boot PIN again, from
 **Imaging → Boot → Boot PINs**. A full-access role has it. No other role
 gets it by default. Each reveal is recorded in the audit log. See
-[[1.6/management/web/images#Show a PIN again|Show a PIN again]].
+[Show a PIN again](https://docs.fogproject.org/en/latest/management/web/images/#show-a-pin-again).
 
 **Users** also has an **Export** action. It does not control the user export
 itself: **Users → View** is enough to download the user list, because that

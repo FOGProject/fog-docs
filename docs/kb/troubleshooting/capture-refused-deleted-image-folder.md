@@ -23,7 +23,7 @@ tags:
 # Capture Refused — An Image in Recently Deleted Has Its Files in That Folder
 
 An image in
-[[1.6/management/web/config#Recently Deleted|Recently Deleted]] keeps its files
+[Recently Deleted](https://docs.fogproject.org/en/latest/management/web/config/#recently-deleted) keeps its files
 for a restore. FOG does not let another image write over them.
 
 For a refused snapin upload, see
@@ -60,8 +60,8 @@ new image at `lab/win11`, because its own files do not move.
 |---|---|
 | You create a capture task, from the web page, the REST API or a schedule | The task is refused with error 400. |
 | A capture ends | Nothing moves, and the task stays open. The client repeats the capture. |
-| You restore an [[image-archive\|archived generation]] as a new image | The restore is refused with error 409. |
-| You pick an image on a [[remote-fog-servers\|remote FOG server]] | The pick is refused with error 409. |
+| You restore an [archived generation](https://docs.fogproject.org/en/latest/management/web/image-archive/) as a new image | The restore is refused with error 409. |
+| You pick an image on a [remote FOG server](https://docs.fogproject.org/en/latest/management/web/remote-fog-servers/) | The pick is refused with error 409. |
 | FOG copies the image to another storage node (FOG 1.9) | That node gets nothing and shows the reason. See [[#A storage node does not get the image (FOG 1.9)\|below]]. |
 | A linked image is pulled again | The pull waits, and the link shows the reason. The reason names no image. |
 

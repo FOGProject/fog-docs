@@ -53,6 +53,6 @@ If you do not need the maker's keys, you need no fix.
 If you need them, use a route that does not replace the keys:
 
 1. In the firmware setup, restore the factory Secure Boot keys.
-2. Add FOG's certificate to `db` from the firmware menu, or use [[1.6/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment]].
+2. Add FOG's certificate to `db` from the firmware menu, or use [MOK enrollment](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/).
 
 See [[secure-boot-setup-mode-enrollment|Secure Boot: Setup Mode enrollment]].

@@ -50,13 +50,13 @@ driver.
 You can set this for one hardware model. You do not change DHCP.
 
 1. Go to **Hardware Models** and open the model of the computer. If it has no
-   model yet, make one with a [[management/web/hardware-models#Rules|rule]].
+   model yet, make one with a [rule](https://docs.fogproject.org/en/latest/management/web/hardware-models/#rules).
 2. On the **General** tab, check **Use the network driver of iPXE**.
 3. Click **Update**.
 4. Boot the computer from the network again.
 
 The screen shows `Loading ipxe.efi for this hardware model...` before the menu.
-See [[management/web/hardware-models#Use the network driver of iPXE|Use the network driver of iPXE]].
+See [Use the network driver of iPXE](https://docs.fogproject.org/en/latest/management/web/hardware-models/#use-the-network-driver-of-ipxe).
 
 ## Fix with DHCP, in every version
 

@@ -47,7 +47,7 @@ Run the installer again. The installer changes these files:
 
 If a DHCP server of your site also sends a boot file name to iPXE, give iPXE `default.ipxe` there too. See the workaround below.
 
-See [[kb/how-tos/ipv6-network-boot#How default.ipxe picks the family|How default.ipxe picks the family]].
+See [How default.ipxe picks the family](https://docs.fogproject.org/en/latest/kb/how-tos/ipv6-network-boot/#how-defaultipxe-picks-the-family).
 
 ## Workaround for an external DHCPv4 server
 
@@ -85,4 +85,4 @@ dhcp-boot=tag:fog-ipxe,default.ipxe,,192.168.0.1
 
 Use the address of the FOG server in place of `192.168.0.1`. Add `tag:!fog-ipxe,` to each of your other `dhcp-boot` lines. If your dnsmasq is a proxy with `pxe-service` lines, add `tag:!fog-ipxe,` to each `pxe-service` line too.
 
-See also [[kb/how-tos/ipv6-network-boot|Boot FOG over IPv6]].
+See also [Boot FOG over IPv6](https://docs.fogproject.org/en/latest/kb/how-tos/ipv6-network-boot/).

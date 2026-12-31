@@ -4,8 +4,11 @@ aliases:
     - "Fog installer command line options (1.5)"
     - "installfog.sh options (1.5)"
     - "Installer flags (1.5)"
+    - 1.5/installation/server/command-line-options
+    - command-line-options-versions
+    - command-line-options-1.5
 description: Every option the FOG 1.5 installer accepts and what it changes
-context_id: "command-line-options-1.5"
+context_id: command-line-options
 tags:
     - installation
     - fog-server
@@ -18,7 +21,7 @@ tags:
 # Fog installer command line options (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/installation/server/command-line-options|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/installation/server/command-line-options/) of this page for FOG 1.6.
 
 The FOG 1.5 installer takes a much shorter list of options than 1.6's. There's
 no `--install-mode`, no `--netboot-proto`, no `--boot-delay`, and `-S`/
@@ -26,7 +29,7 @@ no `--install-mode`, no `--netboot-proto`, no `--boot-delay`, and `-S`/
 netboot protocol, and whether iPXE gets recompiled all switch together,
 rather than being controlled separately. Most installs still need none of
 these — the defaults are chosen for the common case, and anything you do pass
-is recorded in [[1.5/management/server/install-fogsettings|the .fogsettings file]] so an upgrade
+is recorded in [[management/server/install-fogsettings|the .fogsettings file]] so an upgrade
 keeps it without you passing it again.
 
 ## The full option list
@@ -106,7 +109,7 @@ Usage: ./installfog.sh [-h?dEUuHSCKYXTFA] [-f <filename>] [-N <databasename>]
 >switch-delay handling at all (no `--boot-delay`, and nothing corresponding
 >to `10secdelay/`); and its `--uninstall` has no dry-run/force/purge flags —
 >all of those arrived with 1.6. See
->[[1.6/installation/server/command-line-options#The full option list|the 1.6 version of this page]]
+>[the 1.6 version of this page](https://docs.fogproject.org/en/latest/installation/server/command-line-options/#the-full-option-list)
 >for what they do there.
 
 ## HTTPS and the -S flag
@@ -125,7 +128,7 @@ There's no way to pick just one of these on 1.5 — no `--install-mode`, no
 `--netboot-proto`, no `--rebuild-ipxe-with-my-ca`, no `--public-web-cert`. If
 you want HTTPS for the web UI without touching netboot, or without paying for
 a local iPXE rebuild, that's a 1.6-only capability; see
-[[1.6/installation/server/command-line-options#The four install modes|the 1.6 version of this page]].
+[the 1.6 version of this page](https://docs.fogproject.org/en/latest/installation/server/command-line-options/#the-four-install-modes).
 
 >[!warning] HTTPS and the signed Secure Boot chain are mutually exclusive on 1.5
 >The Secure Boot chain (`secureboot/snponly-shimx64.efi` and friends) is a
@@ -155,7 +158,7 @@ is the only spelling.
 >what makes this safe to do on a running fleet without re-registering a
 >single machine.
 
-For the per-zone mechanism in full see [[1.5/kb/reference/bringing-your-own-ca|Bringing your own CA]].
+For the per-zone mechanism in full see [[kb/reference/bringing-your-own-ca|Bringing your own CA]].
 
 ### Name constraints
 
@@ -247,13 +250,13 @@ you decline it.
 The material lives under `/opt/fog/pki/secureboot/`: the enrolled authority
 in `ca/` and the signing certificate in `leaf/sign.{key,pem}`, private keys
 `0600` inside a directory owned by root. See
-[[1.5/kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key]] for the
+[[kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key]] for the
 full procedure and for what to do on each client, and
-[[1.5/kb/reference/pki-zones|FOG PKI Infrastructure]] for the layout.
+[[kb/reference/pki-zones|FOG PKI Infrastructure]] for the layout.
 
 ## See also
 
-- [[1.5/installation/server/install-fog-server|Install FOG Server (1.5)]]
-- [[1.5/management/server/install-fogsettings|The .fogsettings file]] — where these options are remembered
-- [[1.5/installation/network-setup/dhcp-server-settings|DHCP server settings (1.5)]]
-- [[1.6/installation/server/command-line-options|The 1.6 version of this page]] — the fuller option set, including `--install-mode`, `--netboot-proto`, `--boot-delay` and the `--purge-*` uninstall flags
+- [[installation/server/install-fog-server|Install FOG Server (1.5)]]
+- [[management/server/install-fogsettings|The .fogsettings file]] — where these options are remembered
+- [[installation/network-setup/dhcp-server-settings|DHCP server settings (1.5)]]
+- [The 1.6 version of this page](https://docs.fogproject.org/en/latest/installation/server/command-line-options/) — the fuller option set, including `--install-mode`, `--netboot-proto`, `--boot-delay` and the `--purge-*` uninstall flags

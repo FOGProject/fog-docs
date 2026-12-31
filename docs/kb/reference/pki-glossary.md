@@ -2,8 +2,11 @@
 title: PKI & Secure Boot Glossary (1.5)
 aliases:
     - PKI & Secure Boot Glossary (1.5)
+    - 1.5/kb/reference/pki-glossary
+    - pki-glossary-versions
+    - pki-glossary-1.5
 description: Plain-language definitions for FOG 1.5's certificate and Secure Boot terminology
-context_id: pki-glossary-1.5
+context_id: pki-glossary
 tags:
     - reference
     - security
@@ -14,13 +17,13 @@ tags:
 ---
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/kb/reference/pki-glossary|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/kb/reference/pki-glossary/) of this page for FOG 1.6.
 
 # PKI &amp; Secure Boot glossary (1.5)
 
 Short definitions for terms used across
-[[1.5/kb/reference/pki-zones|FOG's Certificate Zones (1.5)]],
-[[1.5/kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]], and this
+[[kb/reference/pki-zones|FOG's Certificate Zones (1.5)]],
+[[kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]], and this
 page's neighbors. If a term you hit in one of those pages isn't here, treat
 that as a gap in this page, not in your understanding.
 
@@ -29,7 +32,7 @@ that as a gap in this page, not in your understanding.
 One of FOG's independent certificate hierarchies — Web TLS, Client
 Communication, or Secure Boot — each isolating key material by how
 expensive it is to change. Present on 1.5 the same as on 1.6. See
-[[1.5/kb/reference/pki-zones|FOG's Certificate Zones (1.5)]].
+[[kb/reference/pki-zones|FOG's Certificate Zones (1.5)]].
 
 ### Root CA
 
@@ -48,7 +51,7 @@ impersonate anything outside it.
 
 The certificate the web server (Apache/nginx) actually presents to
 browsers. Rotatable on its own — see
-[[1.5/kb/reference/pki-zones#leaf-renewal|Leaf renewal (1.5)]] — without
+[[kb/reference/pki-zones#leaf-renewal|Leaf renewal (1.5)]] — without
 touching the Web CA.
 
 ### Secure Boot CA
@@ -80,7 +83,7 @@ below for the 1.6-only alternative.
 The UEFI variable the **firmware** checks every image against, governed by
 `PK`/`KEK` above it. Distinct from `MokList` below, and the distinction
 decides whether a given boot path can see your certificate at all — see
-[[1.5/kb/reference/secure-boot-trust-stores|The two trust stores (1.5)]].
+[[kb/reference/secure-boot-trust-stores|The two trust stores (1.5)]].
 
 ### `MokList`
 
@@ -106,7 +109,7 @@ re-enrolled since, or a deliberate `--secure-boot-key`/`--secure-boot-cert`
 supply — 1.5 has no `--secureboot-ca-cert` equivalent, so **every**
 admin-supplied Secure Boot key on this line is flat, unlike 1.6 where a
 supplied CA is possible. See
-[[1.5/kb/how-tos/secure-boot-signing#the-old-flat-mok|the note in the Secure Boot guide (1.5)]]
+[[kb/how-tos/secure-boot-signing#the-old-flat-mok|the note in the Secure Boot guide (1.5)]]
 if you're recovering from a pre-split server.
 
 ### Client Communication keypair
@@ -115,7 +118,7 @@ if you're recovering from a pre-split server.
 root, used only for `FOGBase::certDecrypt()` — the encryption on
 fog-client's check-in handshake — never for TLS. Not replaceable by
 bringing your own CA; see
-[[1.5/kb/reference/pki-zones#bringing-your-own-ca|Bringing your own CA (1.5)]].
+[[kb/reference/pki-zones#bringing-your-own-ca|Bringing your own CA (1.5)]].
 
 ### Fingerprint (aka thumbprint)
 
@@ -133,7 +136,7 @@ The web leaf when it's sourced from an external ACME client (e.g.
 `.fogsettings` to tell FOG about it explicitly — FOG doesn't detect this
 automatically the way 1.6 does (1.6 infers it from the canonical certificate
 path resolving outside its own web zone directory). See
-[[1.5/kb/reference/pki-zones#certificate-paths|Certificate paths (1.5)]].
+[[kb/reference/pki-zones#certificate-paths|Certificate paths (1.5)]].
 
 ### Pinning (fog-client)
 

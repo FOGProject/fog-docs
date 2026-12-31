@@ -38,7 +38,7 @@ target disk at the computer.
 
 Update the FOG server. Then create the task again. Choose the option only when
 a person is at the computer. See
-[[management/web/wim-imaging#Choose the target disk at the computer|Choose the target disk at the computer]].
+[Choose the target disk at the computer](https://docs.fogproject.org/en/latest/management/web/wim-imaging/#choose-the-target-disk-at-the-computer).
 
 To deploy without the update:
 

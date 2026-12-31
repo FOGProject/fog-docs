@@ -2,8 +2,11 @@
 title: "Plugins (1.5)"
 aliases:
     - "Plugins (1.5)"
+    - 1.5/management/web/plugins
+    - plugins-versions
+    - plugins-1.5
 description: Turning the plugin system on, the bundled 1.5.x plugin set, and how the three-page activate/install/installed workflow works, on FOG 1.5
-context_id: "plugins-1.5"
+context_id: plugins
 tags:
     - management
     - web-management
@@ -14,7 +17,7 @@ tags:
 # Plugins (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/management/web/plugins|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/management/web/plugins/) of this page for FOG 1.6.
 
 Plugins add functionality that some FOG sites want and others do not — LDAP
 and Active Directory login, Slack notifications, Windows product keys.
@@ -86,11 +89,11 @@ than as a bulk action on a shared list.
 | **example** | A skeleton example plugin — the reference for people writing their own |
 | **fileintegrity** | Records checksums, modification dates and locations for files on storage nodes |
 | **hoststatus** | Adds a live power/OS status entry to the host edit page. Needs TCP 445 open on the client |
-| **ldap** | Authenticate FOG users against an LDAP or Active Directory server. Needs your distribution's `php-ldap` package. See [[1.5/management/web/ldap\|LDAP Authentication]] |
+| **ldap** | Authenticate FOG users against an LDAP or Active Directory server. Needs your distribution's `php-ldap` package. See [[management/web/ldap\|LDAP Authentication]] |
 | **location** | Point hosts at the storage node local to their site, for sites with more than one place to fetch an image from |
 | **persistentgroups** | When a host joins a group, copy image, AD, printer, snapin and location settings onto it from a template host named after that group |
 | **pushbullet** | Pushbullet notifications |
-| **site** | Restrict what a user can see to their own site. See [[1.5/management/web/site-scoping\|Site Scoping]] |
+| **site** | Restrict what a user can see to their own site. See [[management/web/site-scoping\|Site Scoping]] |
 | **slack** | Slack notifications |
 | **subnetgroup** | Assign hosts to groups automatically based on their IP subnet |
 | **taskstateedit** | Create and edit FOG's task states |

@@ -209,5 +209,5 @@ first:
 
 ## See also
 
-- [[1.6/management/web/images|Image Management]]
+- [Image Management](https://docs.fogproject.org/en/latest/management/web/images/)
 - [[capture-linux|Capture and Deploy a Linux Computer]]

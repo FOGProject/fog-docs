@@ -2,8 +2,11 @@
 title: Secure Boot - the two trust stores (1.5)
 aliases:
     - Secure Boot - the two trust stores (1.5)
+    - 1.5/kb/reference/secure-boot-trust-stores
+    - secure-boot-trust-stores-versions
+    - secure-boot-trust-stores-1.5
 description: What db and MokList are, why only one of them applies to any given boot, and how FOG 1.5's own enrollment fits into both
-context_id: secure-boot-trust-stores-1.5
+context_id: secure-boot-trust-stores
 tags:
     - reference
     - secure-boot
@@ -13,7 +16,7 @@ tags:
 ---
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/kb/reference/secure-boot-trust-stores|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/kb/reference/secure-boot-trust-stores/) of this page for FOG 1.6.
 
 # Secure Boot: the two trust stores (1.5)
 
@@ -25,10 +28,10 @@ next stage.
 
 This page is the mental model — it's UEFI/shim behavior, not anything FOG
 1.5 does differently from 1.6. For what to actually run, see
-[[1.5/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]] — the only
+[[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]] — the only
 enrollment route on this line, there is no Setup Mode alternative on 1.5. For
 the concepts behind signing, see
-[[1.5/kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]].
+[[kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]].
 
 ---
 
@@ -75,7 +78,7 @@ iPXE load a MOK-signed FOS kernel.
 | Human at the console | **yes, once per machine** |
 | Requires | any machine that can boot a shim |
 | FOG publishes | `service/secureboot/MOK.der` |
-| Guide | [[1.5/kb/how-tos/secure-boot-mok-enrollment\|MOK enrollment (1.5)]] |
+| Guide | [[kb/how-tos/secure-boot-mok-enrollment\|MOK enrollment (1.5)]] |
 
 `db` itself is still worth knowing about even though 1.5 has no built-in way
 to enroll into it: a certificate in `db` works *whether or not* a shim is in
@@ -109,7 +112,7 @@ This is the trap, and it is silent from end to end:
 >the two.
 
 Serving the signed chain is covered in
-[[1.5/kb/reference/secure-boot-technical-details#serve-the-signed-chain|Secure Boot technical details (1.5)]].
+[[kb/reference/secure-boot-technical-details#serve-the-signed-chain|Secure Boot technical details (1.5)]].
 
 ---
 
@@ -152,7 +155,7 @@ Reading that in order:
 The PXE menu item fetches `MOK.der` over the network with `imgfetch`, straight
 into iPXE's memory, where MokManager's *Enroll key from disk* browser can see
 it. Details in
-[[1.5/kb/how-tos/secure-boot-mok-enrollment#route-b--from-the-fog-boot-menu-no-operating-system-and-no-usb-stick|Route B (1.5)]].
+[[kb/how-tos/secure-boot-mok-enrollment#route-b--from-the-fog-boot-menu-no-operating-system-and-no-usb-stick|Route B (1.5)]].
 
 ---
 
@@ -173,7 +176,7 @@ it. Details in
   `ca/.fogSBCA.key` can mint a new signer your fleet will boot, indefinitely,
   without touching a single client. Back up `pki/secureboot/` the way you
   would a root password, and consider taking the CA key offline — see
-  [[1.5/kb/reference/pki-zones|FOG's Certificate Zones (1.5)]].
+  [[kb/reference/pki-zones|FOG's Certificate Zones (1.5)]].
 
 ### What the CA/leaf split actually buys
 
@@ -184,14 +187,14 @@ it. Details in
 
 That is the whole reason the enrolled certificate is the CA rather than the
 signer — see
-[[1.5/kb/reference/pki-glossary#mok-cert-vs-signing-cert|MOK cert vs. signing cert (1.5)]]
+[[kb/reference/pki-glossary#mok-cert-vs-signing-cert|MOK cert vs. signing cert (1.5)]]
 and
-[[1.5/kb/how-tos/secure-boot-signing#rotating-or-removing-a-key|Rotating or removing a key (1.5)]].
+[[kb/how-tos/secure-boot-signing#rotating-or-removing-a-key|Rotating or removing a key (1.5)]].
 
 If you brought your own Secure Boot key via `--secure-boot-key`/
 `--secure-boot-cert` with no CA above it (the only option 1.5 offers for a
 supplied key — see
-[[1.5/kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]]), you do
+[[kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]]), you do
 not get this: that flat leaf is both anchor and signer, so rotating it means
 re-enrolling every machine, the same as rotating the CA above.
 
@@ -216,8 +219,8 @@ re-enrolling every machine, the same as rotating the CA above.
 
 ## See also
 
-- [[1.5/kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]] — the concepts, and the signing key
-- [[1.5/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]] — Routes A and B
-- [[1.5/kb/reference/secure-boot-technical-details|Secure Boot technical details (1.5)]] — serving the chain
-- [[1.5/kb/reference/pki-zones|FOG's Certificate Zones (1.5)]]
-- [[1.5/kb/reference/pki-glossary|PKI & Secure Boot Glossary (1.5)]]
+- [[kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]] — the concepts, and the signing key
+- [[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]] — Routes A and B
+- [[kb/reference/secure-boot-technical-details|Secure Boot technical details (1.5)]] — serving the chain
+- [[kb/reference/pki-zones|FOG's Certificate Zones (1.5)]]
+- [[kb/reference/pki-glossary|PKI & Secure Boot Glossary (1.5)]]

@@ -41,7 +41,7 @@ clean, and an image of it deploys a Windows that resumes from old state.
 - To keep the setting off, turn off Fast Startup in Windows. The script
   warns in its log when the source has Fast Startup on. It does not check this
   for an image with
-  [[management/web/wim-imaging#Turn off Fast Startup|Turn off Fast Startup]] on.
+  [Turn off Fast Startup](https://docs.fogproject.org/en/latest/management/web/wim-imaging/#turn-off-fast-startup) on.
   That option changes only the deployed Windows, so the source computer still
   needs a full shutdown.
 

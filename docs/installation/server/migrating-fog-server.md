@@ -5,7 +5,10 @@ aliases:
     - "Migrating FOG Server (1.5)"
     - "FOG Server Migration (1.5)"
     - "Moving FOG To A New Server (1.5)"
-context_id: "migrating-fog-server-1.5"
+    - 1.5/installation/server/migrating-fog-server
+    - migrating-fog-server-versions
+    - migrating-fog-server-1.5
+context_id: migrating-fog-server
 tags:
     - install
     - migrating
@@ -28,7 +31,7 @@ tags:
 # Overview
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/installation/server/migrating-fog-server|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/installation/server/migrating-fog-server/) of this page for FOG 1.6.
 
 This article explains how to move a FOG 1.5 server's settings, database, and
 images from an old box to a new one. This is safer and more predictable than
@@ -83,7 +86,7 @@ version on the new box than the old one is running. If instead you want to
 move to **FOG 1.6** on the new server, that's a version upgrade rather than a
 same-version migration — most of this page (images, database, certificate
 authority) still applies, but follow
-[[1.6/installation/server/migrating-fog-server|the 1.6 version of this page]]
+[the 1.6 version of this page](https://docs.fogproject.org/en/latest/installation/server/migrating-fog-server/)
 for the parts that differ (Secure Boot flags, the newer installer's
 `--web-ca-*` alias, etc.).
 
@@ -100,7 +103,7 @@ Set a static IP or a DHCP reservation for the server (this can be a
 temporary staging address per the decision above), and create a DNS record
 for it once the address is settled.
 
-To install FOG itself, follow [[1.5/installation/server/install-fog-server|Install FOG Server (1.5)]] — check [[requirements|System Requirements]] first.
+To install FOG itself, follow [[installation/server/install-fog-server|Install FOG Server (1.5)]] — check [[requirements|System Requirements]] first.
 Installing FOG here is no different than any other fresh install; nothing
 about it changes because you're migrating.
 
@@ -147,7 +150,7 @@ images — all of that lives in the database.
 **Recommended: let the installer produce the backup.** FOG's installer
 automatically backs up the database every time it runs an update, dropping a
 timestamped dump in `$backupPath/fogDBbackups/` (`$backupPath` defaults to
-`/home/`, and is recorded in [[1.5/management/server/install-fogsettings|.fogsettings]]). On the
+`/home/`, and is recorded in [[management/server/install-fogsettings|.fogsettings]]). On the
 **old** server, re-run the installer (or just answer through an update) to
 produce a fresh dump, then copy the resulting `fog_sql_*.sql` file to the
 **new** server (over the same NFS mount used for images, or with `scp`), and
@@ -176,7 +179,7 @@ installation is actually secured (no root password, a different host, etc.).
 > Because this import brings the old server's IP address and generated
 > passwords with it, the new server's web interface login will be whatever
 > the old server's was. If you don't know it, see
-> [[1.5/management/server/install-fogsettings|.fogsettings]] for where FOG stores it, or reset it
+> [[management/server/install-fogsettings|.fogsettings]] for where FOG stores it, or reset it
 > from a shell on the new server.
 
 # Migrating the certificate authority
@@ -185,7 +188,7 @@ FOG generates its own certificate authority at install time, and three
 different things depend on it: the web server's HTTPS certificate, the iPXE
 binaries (which are compiled to trust that CA), and the **fog-client**, which
 pins the CA and validates the server against it before acting on any task.
-See [[1.5/kb/reference/pki-zones|FOG PKI Infrastructure]] for the full model and
+See [[kb/reference/pki-zones|FOG PKI Infrastructure]] for the full model and
 [[external-ca-lets-encrypt|External CA & Let's Encrypt certificates]] for the
 fog-client pinning specifically.
 
@@ -255,7 +258,7 @@ installed with, and the CA private keys are deliberately root-only.
 
 Once the material is in place, a normal installer run leaves it alone: FOG
 only generates a CA when one isn't already there, or when you explicitly pass
-`-C`/`--recreate-CA` (see [[1.5/installation/server/command-line-options|Fog installer command line options (1.5)]]). Every existing client keeps trusting the server with no
+`-C`/`--recreate-CA` (see [[installation/server/command-line-options|Fog installer command line options (1.5)]]). Every existing client keeps trusting the server with no
 client-side change at all.
 
 >[!warning] Post-PKI: copying only `snapins/ssl` leaves a server that can't issue anything
@@ -285,7 +288,7 @@ client-side change at all.
 If you'd rather run your own CA going forward — for example to integrate with
 your organization's PKI — supply it at install time with
 `--web-ca-cert`/`--web-ca-key`/`--web-ca-root` instead of using FOG's
-generated one; see [[1.5/kb/reference/bringing-your-own-ca|Bringing your own CA]]. That
+generated one; see [[kb/reference/bringing-your-own-ca|Bringing your own CA]]. That
 replaces the **web** certificate only and deliberately leaves fog-client's
 pinned CA alone, which is what makes it safe to do on a live fleet.
 
@@ -349,7 +352,7 @@ cd /path/to/fogproject/bin
 >1.6 also lets you bring your own Secure Boot **intermediate** — the
 >certificate enrolled in firmware — separately from the signing leaf. 1.5's
 >installer only takes the key/certificate pair above; there's no separate
->intermediate flag. See [[1.5/installation/server/command-line-options#Secure Boot options|Secure Boot options (1.5)]] for the full option set.
+>intermediate flag. See [[installation/server/command-line-options#Secure Boot options|Secure Boot options (1.5)]] for the full option set.
 
 After either path, confirm the fingerprint on the new server's **Secure Boot**
 page matches what the old server showed, before decommissioning it — that
@@ -512,7 +515,7 @@ EOF
 > own environment before running it: `-Y` auto-accepts the installer's
 > *guessed* defaults (network interface, DHCP, HTTPS, hostname), which is
 > usually fine but worth confirming against the prompts documented in
-> [[1.5/installation/server/install-fog-server#Installer Prompts|Install FOG Server (1.5)]]; the `mysqldump`/`mysql` steps assume interactive,
+> [[installation/server/install-fog-server#Installer Prompts|Install FOG Server (1.5)]]; the `mysqldump`/`mysql` steps assume interactive,
 > password-based MySQL auth and will need adjusting if your servers use
 > passwordless/socket auth or an external database; and `-B fog` faithfully
 > drops and recreates every table FOG installed by default on the new server,
@@ -540,9 +543,9 @@ If you have an existing dedicated DHCP server (rather than letting FOG serve
 DHCP itself), point it at the new server:
 
 -   Update DHCP option 66 to the new server's IP or DNS name — see
-    [[1.5/installation/network-setup/dhcp-server-settings|DHCP Server Settings (1.5)]] for the current configuration examples (ISC DHCP, Windows Server).
+    [[installation/network-setup/dhcp-server-settings|DHCP Server Settings (1.5)]] for the current configuration examples (ISC DHCP, Windows Server).
 -   If you don't control the DHCP server, or it can't set options 66/67,
-    use [[1.5/installation/network-setup/proxy-dhcp|Proxy DHCP with dnsmasq (1.5)]] instead.
+    use [[installation/network-setup/proxy-dhcp|Proxy DHCP with dnsmasq (1.5)]] instead.
 -   If you support both legacy BIOS and UEFI clients, see
     [[bios-and-uefi-co-existence|BIOS and UEFI Co-Existence]].
 
@@ -565,20 +568,20 @@ Once images, the database, and certificate trust are migrated:
 
 # Related articles
 
--   [[1.5/installation/server/install-fog-server|Install FOG Server (1.5)]]
+-   [[installation/server/install-fog-server|Install FOG Server (1.5)]]
 -   [[requirements|System Requirements]]
--   [[1.5/installation/server/command-line-options|Fog installer command line options (1.5)]]
+-   [[installation/server/command-line-options|Fog installer command line options (1.5)]]
 -   [[change-fog-server-ip-address|Change FOG Server IP Address]]
--   [[1.5/management/server/install-fogsettings|The .fogsettings file]]
--   [[1.5/management/web/storage-node|Storage Node Management]]
+-   [[management/server/install-fogsettings|The .fogsettings file]]
+-   [[management/web/storage-node|Storage Node Management]]
 -   [[snapins|Snapin Management]]
--   [[1.5/kb/reference/pki-zones|FOG PKI Infrastructure]]
--   [[1.5/kb/reference/bringing-your-own-ca|Bringing your own CA]]
+-   [[kb/reference/pki-zones|FOG PKI Infrastructure]]
+-   [[kb/reference/bringing-your-own-ca|Bringing your own CA]]
 -   [[external-ca-lets-encrypt|External CA & Let's Encrypt certificates]]
--   [[1.5/kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key]]
+-   [[kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key]]
 -   [[secure-boot-setup-mode-enrollment|Secure Boot: Setup Mode enrollment]]
 -   [[fog-security|FOG Security]]
 -   [[troubleshoot-ftp|Troubleshooting FTP]]
--   [[1.5/installation/network-setup/dhcp-server-settings|DHCP Server Settings (1.5)]]
--   [[1.5/installation/network-setup/proxy-dhcp|Proxy DHCP with dnsmasq (1.5)]]
+-   [[installation/network-setup/dhcp-server-settings|DHCP Server Settings (1.5)]]
+-   [[installation/network-setup/proxy-dhcp|Proxy DHCP with dnsmasq (1.5)]]
 -   [[bios-and-uefi-co-existence|BIOS and UEFI Co-Existence]]

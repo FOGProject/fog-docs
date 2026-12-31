@@ -36,4 +36,4 @@ The storage node has **Accept captures over HTTPS** turned off. WinPE uploads
 - Check that **Serve images over HTTPS** is on, and that the node has a TLS pin.
 - Boot the host again.
 
-See [[1.6/management/web/storage-node#Accept captures over HTTPS|Accept captures over HTTPS]].
+See [Accept captures over HTTPS](https://docs.fogproject.org/en/latest/management/web/storage-node/#accept-captures-over-https).

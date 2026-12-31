@@ -66,7 +66,7 @@ The node gets no certificate, so it has no TLS pin. FOS pins the web
 certificate key of a node. Without a pin, the node serves no HTTPS image
 deploys, agent snapins or firmware files. Deploys use NFS, as before, and FOG
 shows no error. See
-[[1.6/management/web/storage-node#The TLS pin|The TLS pin]].
+[The TLS pin](https://docs.fogproject.org/en/latest/management/web/storage-node/#the-tls-pin).
 
 ## Fix
 
@@ -102,12 +102,12 @@ the Secure Boot CA. You can repeat it. `--reissue-web-ca` re-issues the Web CA
 with the same root and key, so the new constraints take effect. After that,
 run the installer on the storage node again, or start `fog-cert-renew.service`
 there. See
-[[1.6/installation/server/command-line-options|Fog installer command line options]].
+[Fog installer command line options](https://docs.fogproject.org/en/latest/installation/server/command-line-options/).
 
 This changes the names that the Web CA permits for every certificate that it
 issues. Use the rename when one node is the only problem.
 
 ## See also
 
-- [[1.6/management/web/storage-node#The TLS pin|The TLS pin]]
-- [[1.6/installation/server/command-line-options|Fog installer command line options]]
+- [The TLS pin](https://docs.fogproject.org/en/latest/management/web/storage-node/#the-tls-pin)
+- [Fog installer command line options](https://docs.fogproject.org/en/latest/installation/server/command-line-options/)

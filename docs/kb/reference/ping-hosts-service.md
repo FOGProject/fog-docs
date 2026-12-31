@@ -2,8 +2,11 @@
 title: "The Ping Hosts Service (1.5)"
 aliases:
     - "The Ping Hosts Service (1.5)"
+    - 1.5/kb/reference/ping-hosts-service
+    - ping-hosts-service-versions
+    - ping-hosts-service-1.5
 description: How FOG 1.5's ping host service decides whether a host is reachable — a TCP-only check, not an ICMP ping — and what the Ping Status column shows
-context_id: "ping-hosts-service-1.5"
+context_id: ping-hosts-service
 tags:
     - reference
     - hosts
@@ -14,11 +17,11 @@ tags:
 # The Ping Hosts Service (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/kb/reference/ping-hosts-service|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/kb/reference/ping-hosts-service/) of this page for FOG 1.6.
 
 `FOGPingHosts` is the background service that answers one question for every
 host in your database: *can the server reach it right now?* Its verdict is
-what the **Ping Status** column on [[1.5/management/web/hosts|Host Management]]
+what the **Ping Status** column on [[management/web/hosts|Host Management]]
 shows.
 
 >[!warning] Despite the name, it never sends an ICMP echo request
@@ -63,7 +66,7 @@ for either, and no way to change them without editing `ping.class.php`.
   off for a month" and "this host went off ten minutes ago" look identical,
   because nothing records *when* a host was last seen reachable. (1.6 adds a
   Last Successful Ping / Last Client Check-In pair for exactly this reason —
-  see the [[1.6/kb/reference/ping-hosts-service|1.6 version]] of this page.)
+  see the [1.6 version](https://docs.fogproject.org/en/latest/kb/reference/ping-hosts-service/) of this page.)
 
 ## Settings reference
 
@@ -119,6 +122,6 @@ that stops a storage node from pinging your whole fleet.
 
 ## Related
 
-- [[1.5/management/web/hosts|Host Management]]
+- [[management/web/hosts|Host Management]]
 - [[fog-client-installation-options|FOG Client installation options]]
 - [[network-and-firewall-requirements|Network and firewall requirements]]

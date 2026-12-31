@@ -3,8 +3,11 @@ title: "Multicast Sessions (1.5)"
 aliases:
     - "Multicast (1.5)"
     - "Multicast Sessions (1.5)"
+    - 1.5/management/web/multicast
+    - multicast-versions
+    - multicast-1.5
 description: How FOG multicast sessions work on FOG 1.5, and why cross-site multicast cannot be made to work by configuration alone on this line
-context_id: "multicast-1.5"
+context_id: multicast
 tags:
     - management
     - web-management
@@ -17,7 +20,7 @@ tags:
 # Multicast Sessions (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/management/web/multicast|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/management/web/multicast/) of this page for FOG 1.6.
 
 ## Overview
 
@@ -186,5 +189,5 @@ missing the image file.
 
 ## See also
 
-- [[1.5/management/web/images|Image Management]]
-- [[1.5/management/web/storage-node|Storage Node Management]]
+- [[management/web/images|Image Management]]
+- [[management/web/storage-node|Storage Node Management]]

@@ -51,5 +51,5 @@ For the missing MAC addresses, add them to each host by hand:
 
 ## Related
 
-- [[1.6/management/web/hosts|Host Management]]
+- [Host Management](https://docs.fogproject.org/en/latest/management/web/hosts/)
 - [[quick-registration-duplicate-host-names|Two hosts get the same name with Quick Registration]]

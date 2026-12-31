@@ -2,8 +2,11 @@
 title: "Image Management (1.5)"
 aliases:
     - "Image Management (1.5)"
+    - 1.5/management/web/images
+    - images-versions
+    - images-1.5
 description: Creating and managing image objects on FOG 1.5, including what deleting an image actually cleans up on this line
-context_id: "images-1.5"
+context_id: images
 tags:
     - management
     - web-management
@@ -15,7 +18,7 @@ tags:
 # Image Management (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/management/web/images|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/management/web/images/) of this page for FOG 1.6.
 
 Image objects in FOG are the representation of the physical files that
 contain the disk or partition images saved on the FOG server.

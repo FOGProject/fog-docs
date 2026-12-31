@@ -38,4 +38,4 @@ WIM capture both need the setting.
   [[kb/troubleshooting/wim-node-needs-tls-pin|WIM imaging needs a TLS pin for the node]].
 - Boot the host again.
 
-See [[1.6/management/web/storage-node#WIM imaging needs HTTPS|WIM imaging needs HTTPS]].
+See [WIM imaging needs HTTPS](https://docs.fogproject.org/en/latest/management/web/storage-node/#wim-imaging-needs-https).

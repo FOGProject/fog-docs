@@ -2,6 +2,8 @@
 title: How To Guides
 aliases:
     - How To Guides
+    - 1.5/kb/how-tos/index
+    - how-tos-home-1-5
 description: index page for How To Guides
 context_id: how-to-guides-home
 tags:
@@ -35,15 +37,15 @@ More advanced/situational guides:
 - [[unify-certificates-across-fog-servers|Unify Certificates Across FOG Servers]]
 - [[lets-encrypt-setup|Set up Let's Encrypt on a FOG server]]
 - [[firewall|Firewall Ports]]
-- [[boot-rescuezilla|Boot Rescuezilla from the FOG Boot Menu]] (FOG 1.9 and later)
+- [Boot Rescuezilla from the FOG Boot Menu](https://docs.fogproject.org/en/latest/kb/how-tos/boot-rescuezilla/) (FOG 1.9 and later)
 
 Secure Boot and booting without PXE:
 
 - [[secure-boot-netboot|Moving to Secure Boot]] — start here: the DHCP boot file, then enrolling
 - [[local-esp-boot|Boot FOG from a machine's own EFI System Partition]]
-- [[ipv6-network-boot|Boot FOG over IPv6]]
+- [Boot FOG over IPv6](https://docs.fogproject.org/en/latest/kb/how-tos/ipv6-network-boot/)
 - [[fos-static-ip|Give FOS a static IP address]]
-- [[import-leases-from-an-external-dhcp-server|Import leases from an external DHCP server]]
+- [Import leases from an external DHCP server](https://docs.fogproject.org/en/latest/kb/how-tos/import-leases-from-an-external-dhcp-server/)
 - [[secure-boot-setup-mode-enrollment|Secure Boot: Setup Mode enrollment]]
-- [[secure-boot-mok-enrollment|Secure Boot: MOK enrollment]] — differs between FOG 1.5 and 1.6
-- [[secure-boot-signing|Secure Boot: signing FOS with your own key]] — differs between FOG 1.5 and 1.6
+- [[secure-boot-mok-enrollment|Secure Boot: MOK enrollment]]
+- [[secure-boot-signing|Secure Boot: signing FOS with your own key]]

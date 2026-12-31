@@ -3,8 +3,11 @@ title: "Fog Configuration (1.5)"
 aliases:
     - "Fog Configuration (1.5)"
     - "Fog Config (1.5)"
+    - 1.5/management/web/config
+    - config-versions
+    - config-1.5
 description: FOG Settings on FOG 1.5 — multicast settings, boot image keymap, and the FOG client kernel, with no settings cache and no table scroll-mode toggle
-context_id: "config-1.5"
+context_id: config
 tags:
     - management
     - web-management
@@ -16,7 +19,7 @@ tags:
 # Fog Configuration (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/management/web/config|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/management/web/config/) of this page for FOG 1.6.
 
 ## Multicast Settings
 
@@ -30,7 +33,7 @@ transmitting.
 single port still works and behaves as a pool of one.
 
 These are documented in full on the
-[[1.5/management/web/multicast|Multicast Sessions]] page.
+[[management/web/multicast|Multicast Sessions]] page.
 
 ## Table rendering: no scroll-mode setting
 
@@ -53,7 +56,7 @@ image. To change the key map, go to:
 > Other Settings → FOG Settings → General Settings → FOG_KEYMAP
 
 If left blank it defaults to **us**. See the
-[[1.6/management/web/config#Boot Image Key Map|current line's page]] for the
+[current line's page](https://docs.fogproject.org/en/latest/management/web/config/#boot-image-key-map) for the
 full list of supported keymap values — the list itself has not changed.
 
 ## No settings cache
@@ -93,5 +96,5 @@ faster but may not include as many drivers.
    leave the name as **bzImage**.
    >[!tip]
    >If you set it to a different name, you can set a host to use it in the
-   >[[1.5/management/web/hosts#Optional fields|host's Kernel field]].
+   >[[management/web/hosts#Optional fields|host's Kernel field]].
 7. Click **Next**.

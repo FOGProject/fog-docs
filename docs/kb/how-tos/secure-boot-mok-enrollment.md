@@ -2,8 +2,11 @@
 title: Secure Boot - MOK enrollment (Routes A and B) (1.5)
 aliases:
     - Secure Boot - MOK enrollment (1.5)
+    - 1.5/kb/how-tos/secure-boot-mok-enrollment
+    - secure-boot-mok-enrollment-versions
+    - secure-boot-mok-enrollment-1.5
 description: Enroll FOG 1.5's Secure Boot certificate on a client via MokManager, from a live USB or straight from the FOG boot menu
-context_id: secure-boot-mok-enrollment-1.5
+context_id: secure-boot-mok-enrollment
 tags:
     - how-to
     - secure-boot
@@ -14,7 +17,7 @@ tags:
 ---
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/kb/how-tos/secure-boot-mok-enrollment|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-mok-enrollment/) of this page for FOG 1.6.
 
 # Secure Boot: MOK enrollment (1.5)
 
@@ -28,14 +31,14 @@ security property, not a limitation.
 >below, is the only automated route this line has. For the concepts behind
 >any of this (why signing is needed, the CA/leaf split, what "MOK" actually
 >refers to), start at
->[[1.5/kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]].
+>[[kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]].
 
 Repeat per machine. **You do not need to turn Secure Boot off to do this**,
 and you should not: both routes below work with it left on.
 
 The FOG web UI has a **FOG Configuration → Secure Boot** page. It shows your
 certificate's fingerprint (SHA-256, and SHA-1 for MokManager's own "view key"
-screen — see [[1.5/kb/reference/pki-glossary#fingerprint-aka-thumbprint|fingerprint (1.5)]]), offers a
+screen — see [[kb/reference/pki-glossary#fingerprint-aka-thumbprint|fingerprint (1.5)]]), offers a
 small **enrollment kit**, and links back to this guide for the full per-client
 steps below:
 
@@ -113,7 +116,7 @@ in `Enroll key from disk` without you carrying anything to the machine.
 >Nor can you point DHCP straight at `mmx64.efi` to get the same effect. It is
 >signed by iPXE, not Microsoft, so the firmware — which checks the first binary
 >against `db` alone (see
->[[1.5/kb/how-tos/secure-boot-signing#the-chain-you-are-building|the chain (1.5)]]) — will refuse to
+>[[kb/how-tos/secure-boot-signing#the-chain-you-are-building|the chain (1.5)]]) — will refuse to
 >launch it. It boots here only because iPXE loads it
 >*through shim's verification protocol*, and shim trusts iPXE's certificate.
 
@@ -230,8 +233,8 @@ then reboot and confirm in MokManager, exactly as for enrollment.
 
 ## See also
 
-- [[1.5/kb/reference/secure-boot-trust-stores|The two trust stores (1.5)]] — `db` vs `MokList`, and which one your boot path consults
-- [[1.5/kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]] — start here for the concepts
-- [[1.5/kb/reference/secure-boot-technical-details|Secure Boot technical details (1.5)]]
-- [[1.5/kb/reference/pki-zones|FOG's Certificate Zones (1.5)]]
-- [[1.5/kb/reference/pki-glossary|PKI & Secure Boot Glossary (1.5)]]
+- [[kb/reference/secure-boot-trust-stores|The two trust stores (1.5)]] — `db` vs `MokList`, and which one your boot path consults
+- [[kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]] — start here for the concepts
+- [[kb/reference/secure-boot-technical-details|Secure Boot technical details (1.5)]]
+- [[kb/reference/pki-zones|FOG's Certificate Zones (1.5)]]
+- [[kb/reference/pki-glossary|PKI & Secure Boot Glossary (1.5)]]

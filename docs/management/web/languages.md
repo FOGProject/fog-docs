@@ -2,8 +2,11 @@
 title: "Interface Languages (1.5)"
 aliases:
     - "Interface Languages (1.5)"
+    - 1.5/management/web/languages
+    - interface-languages-versions
+    - interface-languages-1.5
 description: FOG 1.5 offers eight interface languages, chosen per session from a list on the login page
-context_id: "interface-languages-1.5"
+context_id: interface-languages
 tags:
     - management
     - web-management
@@ -14,7 +17,7 @@ tags:
 # Interface Languages (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/management/web/languages|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/management/web/languages/) of this page for FOG 1.6.
 
 The FOG 1.5 web interface can show its text in eight languages. Each user picks
 a language on the login page. The language stays for that session only.
@@ -46,4 +49,4 @@ FOG 1.5 has no per-user language. FOG 1.6 adds one, in **Preferences**.
 ## Contributing a translation
 
 FOG 1.5 is no longer maintained, so translations go to FOG 1.6. See
-[[1.6/management/web/languages#Contributing a translation|Contributing a translation]].
+[Contributing a translation](https://docs.fogproject.org/en/latest/management/web/languages/#contributing-a-translation).

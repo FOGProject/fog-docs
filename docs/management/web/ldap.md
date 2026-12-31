@@ -2,8 +2,11 @@
 title: "LDAP Authentication (1.5)"
 aliases:
     - "LDAP Authentication (1.5)"
+    - 1.5/management/web/ldap
+    - ldap-versions
+    - ldap-1.5
 description: How the LDAP plugin authenticates users against a directory on FOG 1.5, including its two-tier admin/user group model and single nested-group checkbox
-context_id: "ldap-1.5"
+context_id: ldap
 tags:
     - management
     - users
@@ -17,7 +20,7 @@ tags:
 # LDAP Authentication (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/management/web/ldap|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/management/web/ldap/) of this page for FOG 1.6.
 
 ## Overview
 
@@ -134,7 +137,7 @@ Two things have to be true, and only the first one is obvious:
 
 Directory users are subject to whatever access model your FOG install
 has — on 1.5 that is either the built-in administrator/mobile split, or
-the [[1.5/management/web/plugins|Access Control plugin]] if you have it
+the [[management/web/plugins|Access Control plugin]] if you have it
 active. The LDAP plugin's own job is narrower and simpler than on the
 current line: **one admin group and one user group, per server**.
 
@@ -215,6 +218,6 @@ on to the next configured server.
 
 If you later move to FOG 1.6, your admin/user group lists convert
 automatically into per-group role mappings — see the current line's
-[[1.6/management/web/ldap|LDAP Authentication]] page for what that looks
+[LDAP Authentication](https://docs.fogproject.org/en/latest/management/web/ldap/) page for what that looks
 like and what the two settings that carry the old lists forward are for.
 Nobody's access changes as a result of that conversion.

@@ -2,8 +2,11 @@
 title: "Referential Integrity (1.5)"
 aliases:
     - "Referential Integrity (1.5)"
+    - 1.5/kb/reference/referential-integrity
+    - referential-integrity-versions
+    - referential-integrity-1.5
 description: FOG 1.5 has no database-level foreign key enforcement — cleanup after a delete is PHP's job, and what that means for you
-context_id: "referential-integrity-1.5"
+context_id: referential-integrity
 tags:
     - database
     - storage
@@ -16,7 +19,7 @@ tags:
 # Referential Integrity (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/kb/reference/referential-integrity|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/kb/reference/referential-integrity/) of this page for FOG 1.6.
 
 FOG 1.5's database does not record that one row points at another. There is no
 foreign key enforcement in the schema at all — nothing stops you deleting an
@@ -60,7 +63,7 @@ to stop it and nothing to warn about it afterward.
 >[!note]
 >FOG 1.6 declares these relationships in the database itself, so MariaDB
 >enforces cascades, reference-clearing, and outright refusals on every delete
->— see the [[1.6/kb/reference/referential-integrity|1.6 version]] of this page.
+>— see the [1.6 version](https://docs.fogproject.org/en/latest/kb/reference/referential-integrity/) of this page.
 >The reasoning behind that change, and the full classification of every
 >relationship, are in the `fogproject` repository's
 >`docs/adr/0031-referential-integrity-is-declared-in-the-database.md`.

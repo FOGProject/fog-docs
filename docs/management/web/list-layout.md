@@ -83,7 +83,7 @@ Discard them?**
 In a grouped list:
 
 - The list has pages, also when your lists otherwise scroll. See
-  [[1.6/management/web/config#Table display mode (infinite scroll vs. paging)|Table display mode]].
+  [Table display mode](https://docs.fogproject.org/en/latest/management/web/config/#table-display-mode-infinite-scroll-vs-paging).
 - The list always sorts by the grouped column first. A click on another heading
   sorts the rows inside each group.
 - To turn the groups around, click the heading of the grouped column, or move

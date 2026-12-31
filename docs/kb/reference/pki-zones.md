@@ -2,8 +2,11 @@
 title: FOG PKI Infrastructure (1.5)
 aliases:
     - FOG PKI Infrastructure (1.5)
+    - 1.5/kb/reference/pki-zones
+    - pki-zones-versions
+    - pki-zones-1.5
 description: How FOG 1.5 separates its certificates into independent zones, what changes on the endpoints, and how to bring your own CA for each one
-context_id: pki-zones-1.5
+context_id: pki-zones
 tags:
     - reference
     - security
@@ -15,7 +18,7 @@ tags:
 ---
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/kb/reference/pki-zones|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/kb/reference/pki-zones/) of this page for FOG 1.6.
 
 # FOG PKI infrastructure (1.5)
 
@@ -23,7 +26,7 @@ FOG uses certificates for three unrelated jobs. This page describes how
 they're kept separate on the 1.5 line, what that buys you, and how to replace
 any of them with your own CA. For the Secure Boot signing workflow
 specifically, see
-[[1.5/kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key (1.5)]].
+[[kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key (1.5)]].
 This page is the reference the other 1.5 PKI/Secure Boot pages link back to.
 
 >[!info] Availability
@@ -120,7 +123,7 @@ key/cert material into this tree in place — nothing is re-issued.
 | `ca.cert.der` | **unchanged** — no client re-pins |
 | `.srvprivate.key` | **unchanged** — client authentication is unaffected |
 | the web certificate | **new**, issued by the Web CA, on its own keypair |
-| the Secure Boot MOK | **new** — see [[1.5/kb/how-tos/secure-boot-signing\|the Secure Boot guide]], this one needs action |
+| the Secure Boot MOK | **new** — see [[kb/how-tos/secure-boot-signing\|the Secure Boot guide]], this one needs action |
 
 The only endpoint-visible change on an upgrade into this layout is Secure
 Boot.
@@ -251,7 +254,7 @@ flags and their own gotchas. **The Client Communication zone is not
 replaceable this way, deliberately** — it's anchored at the certificate
 every fog-client has already pinned. Full detail, commands, and what "flat
 leaf" means here: see
-[[1.5/kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]].
+[[kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]].
 
 **If your CA carries `pathlen:0`** — an ordinary thing for an enterprise to
 issue — it can't anchor an intermediate. The installer detects this, says
@@ -292,7 +295,7 @@ Unlike 1.6, FOG 1.5 has no way to put the web UI on HTTPS while keeping
 netboot on HTTP, and no way to get HTTPS netboot without a local iPXE
 rebuild — one setting, `httpproto`, decides all of it at once, and turning
 it on **disables Secure Boot staging entirely**. Full detail:
-[[1.5/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]].
+[[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]].
 
 ## Secure Boot
 
@@ -303,15 +306,15 @@ signs the FOS kernels. `sbsign --addcert` embeds the intermediate in the
 signature so shim can chain the leaf back to what was enrolled.
 
 The point is rotation. Under a flat model (no intermediate at all — see
-[[1.5/kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]]) the
+[[kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]]) the
 enrolled certificate *is* the signer, so replacing a signing key means a
 physical MokManager trip to every machine. Enrolling the issuer instead
 means leaves can be rotated or reissued while the fleet keeps booting.
 
 Start at
-[[1.5/kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key (1.5)]]
+[[kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key (1.5)]]
 for the concepts and rotating/removing a key; enrollment itself is covered
-in [[1.5/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]] — MOK
+in [[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]] — MOK
 is the only enrollment route on this line; there is no Setup Mode
 (`db`/`KEK`/`PK`) enrollment on 1.5.
 
@@ -322,18 +325,18 @@ Everything above is shared with 1.6. What 1.6 adds, rather than changes:
 | Addition | What it means on 1.5 instead |
 |---|---|
 | Storage node certificate issuance | Each node self-signs its own CA — see [Storage nodes](#storage-nodes) |
-| Setup Mode (`db`/`KEK`/`PK`) enrollment | MOK enrollment only — see [[1.5/kb/how-tos/secure-boot-mok-enrollment\|MOK enrollment (1.5)]] |
-| Per-zone bring-your-own-CA for Secure Boot (`--secureboot-ca-cert`) | Only a flat leaf swap (`--secure-boot-key`/`--secure-boot-cert`) — see [[1.5/kb/reference/bringing-your-own-ca\|Bringing your own CA (1.5)]] |
+| Setup Mode (`db`/`KEK`/`PK`) enrollment | MOK enrollment only — see [[kb/how-tos/secure-boot-mok-enrollment\|MOK enrollment (1.5)]] |
+| Per-zone bring-your-own-CA for Secure Boot (`--secureboot-ca-cert`) | Only a flat leaf swap (`--secure-boot-key`/`--secure-boot-cert`) — see [[kb/reference/bringing-your-own-ca\|Bringing your own CA (1.5)]] |
 | Canonical-path symlink indirection for certificates | Point `.fogsettings` at your files directly with `acmeLeaf=yes` — see [Certificate paths](#certificate-paths) |
 | Secure Boot CA name constraints removed | 1.5 keeps them by default; opt out per server with `--no-sb-name-constraints` — see [Name constraints](#name-constraints) |
-| `WEB_`/`BOOT_` protocol split, install modes, HTTPS netboot without a rebuild | One `httpproto` setting; HTTPS always rebuilds iPXE and always disables Secure Boot staging — see [[1.5/kb/reference/netboot-transport-and-pki\|Netboot Transport and PKI (1.5)]] |
+| `WEB_`/`BOOT_` protocol split, install modes, HTTPS netboot without a rebuild | One `httpproto` setting; HTTPS always rebuilds iPXE and always disables Secure Boot staging — see [[kb/reference/netboot-transport-and-pki\|Netboot Transport and PKI (1.5)]] |
 
 ## See also
 
-- [[1.5/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]]
-- [[1.5/kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]]
-- [[1.5/kb/reference/secure-boot-trust-stores|Secure Boot: the two trust stores (1.5)]]
-- [[1.5/kb/reference/secure-boot-technical-details|Secure Boot technical details (1.5)]]
-- [[1.5/kb/reference/pki-glossary|PKI Glossary (1.5)]]
-- [[1.5/kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key (1.5)]]
-- [[1.5/kb/how-tos/secure-boot-mok-enrollment|Secure Boot MOK Enrollment (1.5)]]
+- [[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]]
+- [[kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]]
+- [[kb/reference/secure-boot-trust-stores|Secure Boot: the two trust stores (1.5)]]
+- [[kb/reference/secure-boot-technical-details|Secure Boot technical details (1.5)]]
+- [[kb/reference/pki-glossary|PKI Glossary (1.5)]]
+- [[kb/how-tos/secure-boot-signing|Secure Boot: signing FOS with your own key (1.5)]]
+- [[kb/how-tos/secure-boot-mok-enrollment|Secure Boot MOK Enrollment (1.5)]]

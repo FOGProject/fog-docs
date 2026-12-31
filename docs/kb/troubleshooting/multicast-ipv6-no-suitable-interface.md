@@ -67,5 +67,5 @@ systemctl restart FOGMulticastManager
 
 ## Related
 
-- [[1.6/management/web/multicast#Multicast over IPv6|Multicast over IPv6]]
-- [[ipv6-network-boot|IPv6 network boot]]
+- [Multicast over IPv6](https://docs.fogproject.org/en/latest/management/web/multicast/#multicast-over-ipv6)
+- [IPv6 network boot](https://docs.fogproject.org/en/latest/kb/how-tos/ipv6-network-boot/)

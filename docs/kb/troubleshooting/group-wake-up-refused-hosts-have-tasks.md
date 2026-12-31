@@ -36,4 +36,4 @@ Update the FOG server to `dev-branch`, or to the next stable release.
 
 Until you update, wake each host from its own page with **Wake-Up**.
 
-A deploy or a capture is still refused when every host already has a task. See [[1.6/management/web/groups#Members that already have a task|Members that already have a task]].
+A deploy or a capture is still refused when every host already has a task. See [Members that already have a task](https://docs.fogproject.org/en/latest/management/web/groups/#members-that-already-have-a-task).

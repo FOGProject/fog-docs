@@ -39,6 +39,6 @@ is **Incomplete** until the replace ends.
 - Check that the media shows **Ready**. If it is **Incomplete**, upload the
   missing files.
 - If you have no such media, build one. See
-  [[winpe-media#Build a media for WIM imaging|Build a media for WIM imaging]].
+  [Build a media for WIM imaging](https://docs.fogproject.org/en/latest/management/web/winpe-media/#build-a-media-for-wim-imaging).
 - Create the task or the boot PIN again. If a task already waits, boot the host
   again.

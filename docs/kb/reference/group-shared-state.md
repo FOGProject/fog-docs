@@ -20,9 +20,9 @@ tags:
 >[!info] FOG 1.6
 >This page describes FOG 1.6, where a group **owns** its snapins, printers and
 >modules. On FOG 1.5 a group owned nothing at all and every group action wrote
->onto its members — see [[1.5/management/web/groups|Group Management (1.5)]].
+>onto its members — see [[management/web/groups|Group Management (1.5)]].
 
-[[1.6/management/web/groups|Group Management]] is the page to start on. This
+[Group Management](https://docs.fogproject.org/en/latest/management/web/groups/) is the page to start on. This
 one is the detail behind it: exactly how FOG decides what a host gets, and
 what the group page's remaining push-to-all controls do.
 

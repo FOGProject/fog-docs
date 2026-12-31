@@ -55,7 +55,7 @@ skipped it.
 ## Fix
 
 1. Update to FOS 20261227-182651 or later. See
-   [[1.6/management/web/config#FOG Version Information|FOG Version Information]].
+   [FOG Version Information](https://docs.fogproject.org/en/latest/management/web/config/#fog-version-information).
 2. Capture the image again if a volume file is missing.
 3. Deploy again to each computer that got its image in a debug task, or from an
    incomplete image.

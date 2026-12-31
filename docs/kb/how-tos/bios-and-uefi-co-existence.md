@@ -47,12 +47,12 @@ work with these various architecture types. They are located in the
 > serving FOG's own build instead, use `snponly.efi` in its place — but note it
 > is signed only with *this server's* key, so a Secure Boot client needs that
 > certificate in `db` before it will load. A MOK is not enough; see
-> [[1.6/kb/reference/secure-boot-trust-stores|The two trust stores]]. Only 32-bit UEFI has no option at
+> [The two trust stores](https://docs.fogproject.org/en/latest/kb/reference/secure-boot-trust-stores/). Only 32-bit UEFI has no option at
 > all: there is no Microsoft-signed 32-bit shim.
 >
 > ARM64 clients (arch `00011`, added after RFC 4578's table above) take
 > `secureboot/arm64-efi/snponly-shimaa64.efi`. None of the historical examples
-> below cover them; see [[1.6/installation/network-setup/dhcp-server-settings|DHCP Server Settings]] for a
+> below cover them; see [DHCP Server Settings](https://docs.fogproject.org/en/latest/installation/network-setup/dhcp-server-settings/) for a
 > current per-architecture reference.
 
 ## Using Linux DHCP
@@ -252,7 +252,7 @@ boot options.
 ## Using ProxyDHCP (dnsmasq)
 
 Related article: [ProxyDHCP with
-dnsmasq](ProxyDHCP_with_dnsmasq "wikilink")
+dnsmasq](https://wiki.fogproject.org/wiki/index.php?title=ProxyDHCP_with_dnsmasq)
 
 There are powerful matching rules in dnsmasq\'s configuration syntax.
 Here is an example of how this could be used to distingush between BIOS
@@ -468,7 +468,7 @@ ISC dhcpd, dnsmasq, and Windows DHCP do).
 
 If you must use macOS for DHCP in a mixed BIOS/UEFI environment, run a proxyDHCP
 helper such as dnsmasq alongside it to supply the boot file — see
-[[1.6/installation/network-setup/proxy-dhcp|Proxy DHCP with dnsmasq]]. Otherwise, use one of the other DHCP
+[Proxy DHCP with dnsmasq](https://docs.fogproject.org/en/latest/installation/network-setup/proxy-dhcp/). Otherwise, use one of the other DHCP
 servers covered on this page.
 
 ## Building custom DHCP Classes for co-existence with FOG

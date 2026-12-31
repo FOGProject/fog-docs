@@ -2,8 +2,11 @@
 title: "Primary Mac Address Issues (1.5)"
 aliases:
     - "Primary Mac Address Issues (1.5)"
+    - 1.5/kb/troubleshooting/primary-mac-address-issues
+    - primary-mac-address-issues-versions
+    - primary-mac-address-issues-1.5
 description: Fixing a missing or pending primary MAC address on a FOG 1.5 host, via the API or directly in the database
-context_id: "primary-mac-address-issues-1.5"
+context_id: primary-mac-address-issues
 tags:
     - primary-mac
     - primary-key
@@ -13,7 +16,7 @@ tags:
 # Primary Mac Address Issues (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/kb/troubleshooting/primary-mac-address-issues|1.6 version]] of
+>See the [1.6 version](https://docs.fogproject.org/en/latest/kb/troubleshooting/primary-mac-address-issues/) of
 >this page for FOG 1.6.
 
 For each Host in FOG, a "primary mac" is used as the primary key/unique
@@ -46,7 +49,7 @@ set one of the macs of a host to primary.
 The `macaddressassociation` API route works the same on this version as on
 1.6, using the same friendly field names (`hostID`, `mac`, `primary`,
 `description`, `pending`, `clientIgnore`, `imageIgnore`) mapped onto the
-underlying `hostMAC` table. See [[1.5/kb/integrations/api|the 1.5 API page]]
+underlying `hostMAC` table. See [[kb/integrations/api|the 1.5 API page]]
 for how to authenticate — this version uses the token-pair or Basic auth
 methods, not a Bearer token.
 
@@ -162,7 +165,7 @@ Add-FogHostMac -hostid 123 -macaddress "12:34:56:78:90" -primary -forceupdate
 >[!tip]
 >You can set the description field on Windows hosts with the API so that this
 >output is more helpful in these scenarios. See also
->[[1.5/management/web/hosts#Multiple MAC Address Support|Multiple MAC Address Support]].
+>[[management/web/hosts#Multiple MAC Address Support|Multiple MAC Address Support]].
 
 ### Fix no Primary Mac in the database
 

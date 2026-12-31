@@ -52,5 +52,5 @@ system on the next read.
 
 ## See also
 
-- [[management/web/storage-sync|Storage Sync]] — how the primary group
+- [Storage Sync](https://docs.fogproject.org/en/latest/management/web/storage-sync/) — how the primary group
   controls replication.

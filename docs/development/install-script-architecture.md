@@ -23,11 +23,11 @@ Linux distribution. It intentionally does **not** repeat what's already
 documented for end users:
 
 - For running the installer and what it asks you, see
-  [[1.6/installation/server/install-fog-server|Install FOG Server]].
+  [Install FOG Server](https://docs.fogproject.org/en/latest/installation/server/install-fog-server/).
 - For every CLI flag, see
-  [[1.6/installation/server/command-line-options|Fog installer command line options]].
+  [Fog installer command line options](https://docs.fogproject.org/en/latest/installation/server/command-line-options/).
 - For the persisted settings file the installer reads/writes, see
-  [[1.6/management/server/install-fogsettings|The .fogsettings file]].
+  [The .fogsettings file](https://docs.fogproject.org/en/latest/management/server/install-fogsettings/).
 
 ## Where the code lives
 
@@ -351,7 +351,7 @@ reading before changing the surrounding code:
   merge-not-overwrite behavior), which is what makes "just run the installer
   again" a reasonable first troubleshooting step.
 - See the full flag reference at
-  [[1.6/installation/server/command-line-options|Fog installer command line options]].
+  [Fog installer command line options](https://docs.fogproject.org/en/latest/installation/server/command-line-options/).
 
 ## Candidates for cleanup
 
@@ -367,9 +367,9 @@ dependency-reduction angle of this installer.
 
 ## Related
 
-- [[1.6/installation/server/install-fog-server|Install FOG Server]] — the user-facing installation
+- [Install FOG Server](https://docs.fogproject.org/en/latest/installation/server/install-fog-server/) — the user-facing installation
   walkthrough this page's internals sit behind.
-- [[1.6/installation/server/command-line-options|Fog installer command line options]] — every CLI
+- [Fog installer command line options](https://docs.fogproject.org/en/latest/installation/server/command-line-options/) — every CLI
   flag.
-- [[1.6/management/server/install-fogsettings|The .fogsettings file]] — the format `writeUpdateFile()`
+- [The .fogsettings file](https://docs.fogproject.org/en/latest/management/server/install-fogsettings/) — the format `writeUpdateFile()`
   produces and every later run reads back.

@@ -40,7 +40,7 @@ the same subnet. In a routed network, many subnets have neither.
 To send a broadcast to a remote subnet (a "directed broadcast"), the routers
 must forward it. Most network equipment disables this by default, because
 attackers used it for amplification attacks. The
-`wolbroadcast` [[1.6/management/web/plugins|plugin]] depends on this router
+`wolbroadcast` [plugin](https://docs.fogproject.org/en/latest/management/web/plugins/) depends on this router
 feature, so it cannot help where the network team keeps it off.
 
 The relay needs no network change. A subnet with FOG hosts on it usually has

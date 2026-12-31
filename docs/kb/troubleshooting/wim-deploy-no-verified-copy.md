@@ -63,4 +63,4 @@ If the wait does not end, check the service on the node:
 a refusal message in place of the wait screen.
 
 See [[kb/troubleshooting/deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]]
-and [[1.6/management/web/images#Integrity verification|Integrity verification]].
+and [Integrity verification](https://docs.fogproject.org/en/latest/management/web/images/#integrity-verification).

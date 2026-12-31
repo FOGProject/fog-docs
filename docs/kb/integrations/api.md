@@ -2,8 +2,10 @@
 title: "API (1.5)"
 aliases:
     - "API (1.5)"
+    - 1.5/kb/integrations/api
+    - api-1.5
 description: FOG 1.5 REST API usage — the token-pair and HTTP Basic authentication methods, and practical examples
-context_id: "api-1.5"
+context_id: api
 tags:
     - kb
     - integrations
@@ -205,5 +207,5 @@ related objects (`?expand=…`), or the `pluginItems` envelope — every list
 endpoint returns the full result set in one response, with only scalar
 foreign keys (`imageID` and the like), and there is no self-describing API
 documentation page. Those are all FOG 1.6 additions; see
-[[1.5/kb/integrations/api-expansion-and-pagination|API Pagination, Expansion & Plugin Items (1.5)]]
+[[kb/integrations/api-expansion-and-pagination|API Pagination, Expansion & Plugin Items (1.5)]]
 for what that means in practice.

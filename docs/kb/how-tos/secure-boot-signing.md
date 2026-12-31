@@ -2,8 +2,11 @@
 title: Secure Boot - signing FOS with your own key (1.5)
 aliases:
     - Secure Boot - signing FOS with your own key (1.5)
+    - 1.5/kb/how-tos/secure-boot-signing
+    - secure-boot-signing-versions
+    - secure-boot-signing-1.5
 description: How FOG 1.5 signs FOS kernels for UEFI Secure Boot, and where to go to enroll a client, bring your own certificate, or dig into the mechanics
-context_id: secure-boot-signing-1.5
+context_id: secure-boot-signing
 tags:
     - how-to
     - secure-boot
@@ -14,7 +17,7 @@ tags:
 ---
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/kb/how-tos/secure-boot-signing|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/kb/how-tos/secure-boot-signing/) of this page for FOG 1.6.
 
 # Secure Boot: signing FOS with your own key (1.5)
 
@@ -37,8 +40,8 @@ tags:
 >That split means rotating the signing key — see [Rotating or removing a
 >key](#rotating-or-removing-a-key) — normally doesn't require re-enrolling
 >anything. For the full picture of how this fits alongside FOG's other
->certificates, see [[1.5/kb/reference/pki-zones|FOG's Certificate Zones (1.5)]] and
->[[1.5/kb/reference/pki-glossary|the PKI glossary (1.5)]]. If you're recovering from
+>certificates, see [[kb/reference/pki-zones|FOG's Certificate Zones (1.5)]] and
+>[[kb/reference/pki-glossary|the PKI glossary (1.5)]]. If you're recovering from
 >a much earlier build that predates this split, see
 >[the old flat MOK](#the-old-flat-mok) below.
 >
@@ -48,7 +51,7 @@ tags:
 >If your server has `httpproto=https` set, the installer does not stage the
 >signed Secure Boot chain at all — there's nothing here for a client to
 >enroll or boot through. See
->[[1.5/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]]
+>[[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]]
 >for why. Everything on this page assumes `httpproto=http` (the default).
 
 FOG does not ship signed FOS kernels, and cannot. If your estate mandates UEFI
@@ -119,7 +122,7 @@ and still get FOG's boot behavior — which is the approach FOG takes.
 The alternative the firmware already provides is **MOK** (Machine Owner Key):
 a per-machine list of extra certificates that *you*, as the physical owner of
 the machine, choose to trust. That is what
-[[1.5/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]] uses.
+[[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]] uses.
 
 >[!info] Why enrollment usually cannot be automated
 >MOK enrollment requires a human at the physical console pressing keys. That
@@ -195,7 +198,7 @@ directory it was itself loaded from; named `ipxe-shimx64.efi`, it loads
 `ipxe.efi`. Whichever you pick, the second-stage file has to be sitting beside
 it under exactly that name. Serving the signed chain and signing the kernels
 is covered in
-[[1.5/kb/reference/secure-boot-technical-details|Secure Boot technical details (1.5)]].
+[[kb/reference/secure-boot-technical-details|Secure Boot technical details (1.5)]].
 
 ---
 
@@ -205,7 +208,7 @@ is covered in
 >FOG 1.6 offers a choice between Setup Mode enrollment (unattended, on
 >firmware that supports it) and MOK enrollment. **FOG 1.5 has only MOK
 >enrollment** — see
->[[1.5/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]], Routes A
+>[[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]], Routes A
 >and B, both requiring a person at the console once per machine. Neither
 >requires turning Secure Boot off.
 
@@ -222,7 +225,7 @@ is covered in
 >client needs re-enrolling a second time for no reason. Enrolling once, on
 >the server you intend to keep, is strictly less work than enrolling now and
 >potentially again later. See
->[[1.5/installation/server/migrating-fog-server|Migrating FOG Server (1.5)]].
+>[[installation/server/migrating-fog-server|Migrating FOG Server (1.5)]].
 
 On the FOG server, nothing. `sbsigntool` (`sbsigntools` on RHEL/Rocky/Alma/
 Fedora and Arch) is part of the installer's baseline package set, alongside
@@ -250,7 +253,7 @@ Every install with `httpproto=http` stages them at `/tftpboot/secureboot/`:
 Two complete chains, so you can switch between them with nothing but a DHCP
 change. `snponly` is the default and the right first choice; `ipxe` is the
 fallback for firmware whose own network stack does not work — see
-[[1.5/kb/reference/secure-boot-technical-details|Secure Boot technical details (1.5)]]
+[[kb/reference/secure-boot-technical-details|Secure Boot technical details (1.5)]]
 for which to use and how to serve it.
 
 Nothing is served from this directory unless you point DHCP at it, so its
@@ -343,7 +346,7 @@ full stop.
 ### Bringing your own key
 
 Want to sign with a key you already control instead of FOG's auto-generated
-one? See [[1.5/kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]] —
+one? See [[kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]] —
 it covers generating a leaf and getting a CA/leaf split by hand. Unlike 1.6,
 1.5 has no `--secureboot-ca-cert` flag, so an admin-supplied key is always a
 flat leaf unless you do the CA/leaf split yourself.
@@ -373,7 +376,7 @@ self-signed `MOK.key`/`MOK.pem` pair predating the CA/leaf split, two things:
 Note this is distinct from a **deliberately** supplied flat key
 (`--secure-boot-key`/`--secure-boot-cert`, with no `--secureboot-ca-cert`
 equivalent to turn it into a CA on 1.5) — that one stays flat by design; see
-[[1.5/kb/reference/pki-glossary#flat-mok|Flat MOK]] in the glossary.
+[[kb/reference/pki-glossary#flat-mok|Flat MOK]] in the glossary.
 
 ---
 
@@ -392,7 +395,7 @@ any client**:
 This re-issues the leaf from the Secure Boot CA and re-signs the kernels.
 Nothing is re-enrolled in firmware, because what's enrolled is the CA, not
 this leaf — see
-[[1.5/kb/reference/pki-zones#secure-boot|Secure Boot (1.5)]]. This is the
+[[kb/reference/pki-zones#secure-boot|Secure Boot (1.5)]]. This is the
 case to reach for on a normal schedule; the two cases below are the
 disruptive ones.
 
@@ -412,7 +415,7 @@ That one run re-signs the FOS kernels with your key and republishes the
 enrollment kit — `MOK.der` and the fingerprint on the **Secure Boot** page —
 from your certificate, in the same pass. This always switches you to the
 **flat model** (see
-[[1.5/kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]] — there
+[[kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]] — there
 is no `--secureboot-ca-cert` on 1.5 to avoid it), so every already-enrolled
 client needs re-enrolling — see the danger box below. The paths are recorded
 in `.fogsettings`, so every later upgrade keeps using them without the flags
@@ -447,7 +450,7 @@ That produces a new CA and leaf and re-signs the kernels with the new leaf.
 >step or something to do mid-troubleshooting.
 
 To remove trust for a certificate from a single MOK-enrolled machine, see
-[[1.5/kb/how-tos/secure-boot-mok-enrollment#withdrawing-a-key-from-one-machine|Withdrawing a key from one machine (1.5)]].
+[[kb/how-tos/secure-boot-mok-enrollment#withdrawing-a-key-from-one-machine|Withdrawing a key from one machine (1.5)]].
 
 ### If the private key is compromised
 
@@ -469,7 +472,7 @@ would put a root password; see [The signing key](#the-signing-key).
   unaffected and need none of this.
 - **HTTPS and Secure Boot cannot be combined on this line.** See the danger
   box near the top of this page and
-  [[1.5/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]].
+  [[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]].
 - **One visit per machine, always.** There is no supported way to enroll a
   MOK without physical presence — that is the security property, not an
   oversight. FOG 1.5 has no Setup Mode alternative to remove it.
@@ -521,10 +524,10 @@ would put a root password; see [The signing key](#the-signing-key).
 
 ## See also
 
-- [[1.5/kb/reference/secure-boot-trust-stores|The two trust stores (1.5)]] — `db` vs `MokList`, and which one your boot path consults
-- [[1.5/kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]] — Routes A and B
-- [[1.5/kb/reference/secure-boot-technical-details|Secure Boot technical details (1.5)]] — serving the signed chain, signing kernels, signing your own FOS builds
-- [[1.5/kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]]
-- [[1.5/kb/reference/pki-zones|FOG's Certificate Zones (1.5)]]
-- [[1.5/kb/reference/pki-glossary|PKI & Secure Boot Glossary (1.5)]]
-- [[1.5/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]] — why HTTPS and Secure Boot can't be combined on this line
+- [[kb/reference/secure-boot-trust-stores|The two trust stores (1.5)]] — `db` vs `MokList`, and which one your boot path consults
+- [[kb/how-tos/secure-boot-mok-enrollment|MOK enrollment (1.5)]] — Routes A and B
+- [[kb/reference/secure-boot-technical-details|Secure Boot technical details (1.5)]] — serving the signed chain, signing kernels, signing your own FOS builds
+- [[kb/reference/bringing-your-own-ca|Bringing your own CA (1.5)]]
+- [[kb/reference/pki-zones|FOG's Certificate Zones (1.5)]]
+- [[kb/reference/pki-glossary|PKI & Secure Boot Glossary (1.5)]]
+- [[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]] — why HTTPS and Secure Boot can't be combined on this line

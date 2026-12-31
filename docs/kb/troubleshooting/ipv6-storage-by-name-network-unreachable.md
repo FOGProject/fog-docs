@@ -45,4 +45,4 @@ Set the storage node's IP address in FOG to the IPv6 address, not the name. FOG 
 
 ## Related
 
-- [[ipv6-network-boot|IPv6 Network Boot]]
+- [IPv6 Network Boot](https://docs.fogproject.org/en/latest/kb/how-tos/ipv6-network-boot/)

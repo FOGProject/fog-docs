@@ -131,4 +131,4 @@ Ramdisk) Update**. A script that runs a file from a share reopens the hole.
 
 - [[kb/how-tos/post-init-scripts|Post-init Scripts]]
 - [[kb/how-tos/post-download-scripts|Post Download Scripts]]
-- [[management/web/post-download-scripts-editor|Post-download Scripts Editor]]
+- [Post-download Scripts Editor](https://docs.fogproject.org/en/latest/management/web/post-download-scripts-editor/)

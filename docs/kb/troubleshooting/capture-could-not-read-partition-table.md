@@ -38,7 +38,7 @@ the table does not deploy. There are two common reasons:
 ## Fix
 
 - **A table that FOS does not support:** use an image with the
-  [[1.6/management/web/images|image type]] **Raw**, and capture that disk alone. Raw
+  [image type](https://docs.fogproject.org/en/latest/management/web/images/) **Raw**, and capture that disk alone. Raw
   copies the whole disk, so it needs more time and space.
 - **A disk with a read error:** check the disk, and replace it if necessary. Then
   start the capture again.

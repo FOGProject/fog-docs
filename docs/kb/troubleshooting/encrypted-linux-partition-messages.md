@@ -54,7 +54,7 @@ passphrase opened this partition, FOS did not ask for it. The end is then
 
 | Message | Cause | What to do |
 |---|---|---|
-| `Three wrong passphrases for /dev/sda3, so the capture stops. Capture again. For a raw copy, press Enter at the passphrase, or type nothing.` | The passphrase is wrong, Caps Lock is on, or the keyboard layout is another one | Look at the layout in the prompt. Set [[1.6/management/web/config#Boot Image Key Map\|FOG_KEYMAP]] if it is wrong. Then capture again |
+| `Three wrong passphrases for /dev/sda3, so the capture stops. Capture again. For a raw copy, press Enter at the passphrase, or type nothing.` | The passphrase is wrong, Caps Lock is on, or the keyboard layout is another one | Look at the layout in the prompt. Set [FOG_KEYMAP](https://docs.fogproject.org/en/latest/management/web/config/#boot-image-key-map) if it is wrong. Then capture again |
 | `Nobody finished typing the passphrase for /dev/sda3, for example 5 minutes without a key, so the capture stops. Check that no key of the keyboard is stuck, then capture again. For a raw copy, press Enter at the passphrase, or type nothing.` | Somebody pressed a key and did not finish, or a key is stuck | Check the keyboard. Capture again, and type the passphrase, or do not touch the keyboard |
 | `FOS could not open the encrypted partition /dev/sda3. This is not a wrong passphrase (cryptsetup exit code 4). Restart the computer, then capture again. If it fails again, press Enter at the passphrase for a raw copy.` | `cryptsetup`, the program that opens the partition, failed. The `Info:` line has the reason. The number can be another one | Do what the message says |
 

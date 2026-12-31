@@ -77,7 +77,7 @@ three different levels, applied in order of most to least specific:
 >never got them.
 >
 >Nothing changes on FOG 1.5, where the group page is the only way to do this.
->See [[1.6/management/web/groups#Settings that are no longer on the group page|Group Management]].
+>See [Group Management](https://docs.fogproject.org/en/latest/management/web/groups/#settings-that-are-no-longer-on-the-group-page).
 
 To set up a single host to use AD:
 

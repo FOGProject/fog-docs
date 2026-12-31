@@ -20,7 +20,7 @@ tags:
 In FOG 1.9 and later, every signed-in page shows which FOG server you are on.
 Use it when you manage more than one FOG server, for example a production
 server and a test server, or a server that pulls images from another one
-([[remote-fog-servers|Remote FOG Servers]]). The web pages of two FOG servers
+([Remote FOG Servers](https://docs.fogproject.org/en/latest/management/web/remote-fog-servers/)). The web pages of two FOG servers
 look the same, so a change can go to the wrong one.
 
 ## What the page shows
@@ -78,5 +78,5 @@ upgrade.
 
 ## See also
 
-- [[remote-fog-servers|Remote FOG Servers]]
+- [Remote FOG Servers](https://docs.fogproject.org/en/latest/management/web/remote-fog-servers/)
 - [[config|FOG Configuration]]

@@ -116,7 +116,7 @@ A machine that is not registered can pick **Deploy Image** or **Join Multicast S
 
 An init (FOS) older than the 1.6.1 release cannot report for these tasks. The run still shows in Active Tasks. After 24 hours, FOG moves the task to the state *No Report*. The reason is "FOS sent no report within 24 hours". *No Report* does not mean that the imaging failed. It means that FOS did not report. To fix this, update FOS. The installer pulls the latest FOS release.
 
-To refuse imaging for machines that are not registered, see [[1.6/management/fos/using-fog-boot-menu#Requiring registration before imaging|Requiring registration before imaging]]. For the report view, see [[1.6/management/web/reports#Unregistered machines in the Imaging Report|Unregistered machines in the Imaging Report]].
+To refuse imaging for machines that are not registered, see [Requiring registration before imaging](https://docs.fogproject.org/en/latest/management/fos/using-fog-boot-menu/#requiring-registration-before-imaging). For the report view, see [Unregistered machines in the Imaging Report](https://docs.fogproject.org/en/latest/management/web/reports/#unregistered-machines-in-the-imaging-report).
 
 ### Change Shutdown after deploy on a running task
 
@@ -139,7 +139,7 @@ FOS reads the new value when the host finishes the task. Some sources always shu
 
 An older FOS ignores the change and uses the value that the task had when the host booted. A task that started before the server update also keeps that value.
 
-For a multicast session, use the switch on the session page. See [[1.6/management/web/multicast#Change Shutdown after deploy|Change Shutdown after deploy]].
+For a multicast session, use the switch on the session page. See [Change Shutdown after deploy](https://docs.fogproject.org/en/latest/management/web/multicast/#change-shutdown-after-deploy).
 
 ### Choose the target disk at the client
 
@@ -182,7 +182,7 @@ The option is only for a Deploy of one host that starts now. FOG refuses it for 
 
 For a WIM image, the WinPE script shows the menu, not FOS. The menu and the stops
 above are for FOS. For the WinPE menu, see
-[[management/web/wim-imaging#Choose the target disk at the computer|Choose the target disk at the computer]].
+[Choose the target disk at the computer](https://docs.fogproject.org/en/latest/management/web/wim-imaging/#choose-the-target-disk-at-the-computer).
 Use the option for a WIM image only when a person is at the computer. A stop
 leaves the computer at a command prompt, also when the FOG Agent started the
 task.
@@ -207,7 +207,7 @@ FOS shows no menu in these cases. It deploys to the disk that it picks by its no
 -   The computer has one disk. A single USB disk deploys with no typed `yes`.
 -   The host has a **Host Primary Disk**. An explicit choice of the administrator wins. For a computer that is not registered, `FOG_NONREG_DEVICE` does the same.
 -   The image is of the type *Multiple Partition Image - All Disks*.
--   The deploy is an unattended Boot PIN. An unattended PIN never asks. See [[1.6/management/web/images#Unattended deploy|Unattended deploy]].
+-   The deploy is an unattended Boot PIN. An unattended PIN never asks. See [Unattended deploy](https://docs.fogproject.org/en/latest/management/web/images/#unattended-deploy).
 -   The task is a capture, a multicast deploy or a scheduled task.
 
 The checkbox on the Deploy task, `diskselect=1`, always shows the menu. It also overrides a **Host Primary Disk**.
@@ -221,7 +221,7 @@ An older FOS ignores `diskselect=multi`. It shows no menu and deploys to the usu
 >[!info] Applies to FOG 1.9 and later
 
 An image with the engine **WIM (WinPE)** has its own task limits. See
-[[wim-imaging|WIM Imaging Through WinPE]].
+[WIM Imaging Through WinPE](https://docs.fogproject.org/en/latest/management/web/wim-imaging/).
 
 - The task is **Deploy**, **Deploy - No Snapins** or **Capture**. No other task type works.
 - The task is unicast.
@@ -436,14 +436,14 @@ FOS checks every physical disk. The member disks of a software RAID are included
 
 The task writes nothing to any disk. A failing disk is recorded, and the task still completes.
 
-The result shows on the **Disk Health** tab of the host. See [[1.6/management/web/hosts#Disk Health tab|Disk Health tab]] and [[disk-health-check|Disk Health Check Before Deploy]].
+The result shows on the **Disk Health** tab of the host. See [Disk Health tab](https://docs.fogproject.org/en/latest/management/web/hosts/#disk-health-tab) and [Disk Health Check Before Deploy](https://docs.fogproject.org/en/latest/kb/reference/disk-health-check/).
 
 ### Performance Test
 
 >[!info]
 >Applies to FOG 1.6 and later.
 
-This advanced task times the disk, the network and the decompression of a host, or of every host of a group. It names the slowest stage. It needs no image and changes nothing on the disk. The result shows on the **Performance** tab of the host. See [[slow-imaging-performance|Slow Imaging — How to Measure Where the Time Goes]] and [[1.6/management/web/hosts#Performance tab|Performance tab]].
+This advanced task times the disk, the network and the decompression of a host, or of every host of a group. It names the slowest stage. It needs no image and changes nothing on the disk. The result shows on the **Performance** tab of the host. See [[slow-imaging-performance|Slow Imaging — How to Measure Where the Time Goes]] and [Performance tab](https://docs.fogproject.org/en/latest/management/web/hosts/#performance-tab).
 
 ### Firmware Inventory
 
@@ -464,7 +464,7 @@ Two cases store nothing:
 - A 32-bit (x86) FOS has no fwupd. The task completes and prints "this FOS build has no fwupdtool".
 - FOG does not store a device that fwupd reports with no name or ID.
 
-The result shows on the **Firmware** tab of the host. Each run replaces the previous list. See [[1.6/management/web/hosts#Firmware tab|Firmware tab]].
+The result shows on the **Firmware** tab of the host. Each run replaces the previous list. See [Firmware tab](https://docs.fogproject.org/en/latest/management/web/hosts/#firmware-tab).
 
 ### Firmware Update
 
@@ -472,17 +472,17 @@ The result shows on the **Firmware** tab of the host. Each run replaces the prev
 >Applies to FOG 1.7 and later, with FOS from the Latest release that includes fos#244. An older FOS init does not know the `fwupdate` mode. It stops with "Unknown mode", installs nothing, and stores nothing.
 >An older FOS does not send the report token, so the server refuses its report posts. The task still runs, but the host's report data stays as it was. Update FOS; the installer pulls the latest FOS release.
 
-This task installs firmware updates on a host. It is an advanced task of a host. Start it from the **Advanced** tasks of the host. The boot menu can also start this task and the Firmware Inventory task. See [[1.6/management/fos/using-fog-boot-menu#Firmware Inventory and Firmware Update|Firmware Inventory and Firmware Update]] in the boot menu page.
+This task installs firmware updates on a host. It is an advanced task of a host. Start it from the **Advanced** tasks of the host. The boot menu can also start this task and the Firmware Inventory task. See [Firmware Inventory and Firmware Update](https://docs.fogproject.org/en/latest/management/fos/using-fog-boot-menu/#firmware-inventory-and-firmware-update) in the boot menu page.
 
 The task installs the updates that fwupd offers for the devices of the host. When the setting `FOG_FIRMWARE_APPROVAL` is `off` (the default), starting the task is the approval, and the task installs every offered update except an excluded one.
 
 When the setting is `required`, the task installs only a release that an administrator approved on the **Firmware** page. The page is in the main menu. A release is one version of a device firmware, shown with its device name. To approve a release, select its row and click **Approve selected**, below the list on the left. To block a release, open the menu of that button and click **Exclude selected**. To remove a decision, click the red **Clear selected**. An excluded release is never installed, in either mode. FOS gets the list of decisions from the server and skips a release that is not approved. The server also refuses to send the CAB file of such a release. The permission `firmware.approve` is needed to approve, exclude or clear.
 
-A hardware model can make this rule stricter for its hosts, never looser. In FOG 1.8 and later, see [[management/web/hardware-models#Firmware policy|Firmware policy]].
+A hardware model can make this rule stricter for its hosts, never looser. In FOG 1.8 and later, see [Firmware policy](https://docs.fogproject.org/en/latest/management/web/hardware-models/#firmware-policy).
 
 Under `required`, the first Firmware Update task on a host flashes nothing. FOS reports the releases it is offered, and they appear on the **Firmware** page. Approve the releases you want, then run the task again.
 
-To let firmware tasks start only during set hours, or to limit how many hosts update at once, see [[1.6/management/web/config#Firmware update window and limit|Firmware update window and limit]].
+To let firmware tasks start only during set hours, or to limit how many hosts update at once, see [Firmware update window and limit](https://docs.fogproject.org/en/latest/management/web/config/#firmware-update-window-and-limit).
 
 #### Find hosts with outdated firmware
 
@@ -491,8 +491,8 @@ The **Host devices** table on the **Firmware** page lists each device of each ho
 - **Offered** is a newer release that fwupd offered for the device. A device with two offered releases shows two rows. A device with no offered release shows one row with Offered empty.
 - **Decision** is the decision on the **Firmware** page for the offered release: `approved`, `excluded`, or empty.
 - **Manufacturer** and **Model** come from the host's inventory. A host with no inventory shows `(blank)`.
-- **Hardware model** is the model of the host, in FOG 1.8 and later. See [[management/web/hardware-models|Hardware Models]].
-- **Other Tag #1** and **Other Tag #2** are hidden by default, in FOG 1.9 and later. Use **Column Visibility** to show them. See [[1.6/management/web/hosts#Hardware model and asset tag columns|Hardware model and asset tag columns]].
+- **Hardware model** is the model of the host, in FOG 1.8 and later. See [Hardware Models](https://docs.fogproject.org/en/latest/management/web/hardware-models/).
+- **Other Tag #1** and **Other Tag #2** are hidden by default, in FOG 1.9 and later. Use **Column Visibility** to show them. See [Hardware model and asset tag columns](https://docs.fogproject.org/en/latest/management/web/hosts/#hardware-model-and-asset-tag-columns).
 
 Type in the box under a column header to filter that column. In FOG 1.9 and later, click **Column search** first to show the boxes. For example, type `Dell` under Manufacturer and `7090` under Model. In FOG 1.9 and later, the main search box looks for the full text in one column, so `Dell 7090` does not find a maker and a model that are in two columns. Select **Update offered only** to show only the devices with an offered release. Click a host name to open the host's Firmware tab.
 
@@ -532,7 +532,7 @@ FOS cannot apply a capsule itself. FOS stages the capsule on the disk of the hos
 2. FOS stages the capsule on the ESP, but only for a device that takes capsule updates from disk. fwupd shows this as "(Updated via capsule-on-disk)" in the summary of the device.
 3. FOS writes the marker file `\EFI\fog\fwupdate-staged` on the ESP. The file lists each staged device and its target version.
 4. FOS sends the scan to the server, and unmounts the ESP.
-5. With [[1.6/management/web/config#Technician confirmation for intermediate reboots|technician confirmation]] enabled and a compatible FOS build, the client waits for Enter before it reboots. This also applies to Firmware Update [[1.6/management/web/config#After the deploy|after a deploy]] and to a capsule staged by **Update firmware first** before unicast or multicast deployment. With the setting off, the standalone Firmware Update task keeps its existing five-minute prompt, and the after-deploy update reboots without waiting. The task stays open for verification on the next PXE boot.
+5. With [technician confirmation](https://docs.fogproject.org/en/latest/management/web/config/#technician-confirmation-for-intermediate-reboots) enabled and a compatible FOS build, the client waits for Enter before it reboots. This also applies to Firmware Update [after a deploy](https://docs.fogproject.org/en/latest/management/web/config/#after-the-deploy) and to a capsule staged by **Update firmware first** before unicast or multicast deployment. With the setting off, the standalone Firmware Update task keeps its existing five-minute prompt, and the after-deploy update reboots without waiting. The task stays open for verification on the next PXE boot.
 6. The firmware applies the capsule at start-up. The host must then network boot (PXE) again.
 7. The host returns to the same task. FOS finds the marker and scans the host. FOS then judges each marked device: the target version is "Done", and any other version is "failed: the firmware did not apply the capsule".
 8. FOS sends the result to the server, removes the marker and ends the task. See [[#How the task ends|How the task ends]].
@@ -552,7 +552,7 @@ FOS skips a capsule, and prints the reason, in these cases. The other updates st
 | `skipped: the firmware does not take capsule updates from disk` | The summary of the device has no "(Updated via capsule-on-disk)" text. |
 | `skipped: this pass checks the capsules staged before the reboot; run the task again` | The run after the reboot only checks the staged capsules. Start the task again to stage another capsule. |
 
-See [[kb/troubleshooting/firmware-update-capsule-skipped-or-not-applied|Firmware Update Skips a Capsule or the Capsule Is Not Applied]].
+See [Firmware Update Skips a Capsule or the Capsule Is Not Applied](https://docs.fogproject.org/en/latest/kb/troubleshooting/firmware-update-capsule-skipped-or-not-applied/).
 
 #### How it works
 
@@ -622,7 +622,7 @@ To use it, do these steps:
 
 - Go to **FOG Configuration → FOG Settings**. Open the category **Firmware**. Turn on `FOG_FIRMWARECACHE_NODES`.
 - Make sure the network scope of the host names the node. Use **Site storage nodes** on the scope, or give the node an **IP Address** (**General** tab) inside the scope. An extra address on the **Addresses** tab does not count for firmware files. See [[management/web/network#Storage nodes for a scope|Storage nodes for a scope]].
-- On the node, check **Serve images over HTTPS**. See [[1.6/management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]].
+- On the node, check **Serve images over HTTPS**. See [Serve images over HTTPS](https://docs.fogproject.org/en/latest/management/web/storage-node/#serve-images-over-https-16).
 
 The setting applies to the same tasks as the cache on the FOG server: Firmware Update, Deploy with **Update firmware first**, and Secure Boot dbx Update.
 
@@ -671,7 +671,7 @@ On the FOG server that has internet access:
 
 On the server that will be offline:
 
-1. Pull the cache from the other server. See [[management/web/remote-fog-servers#Pull the firmware cache|Pull the firmware cache]].
+1. Pull the cache from the other server. See [Pull the firmware cache](https://docs.fogproject.org/en/latest/management/web/remote-fog-servers/#pull-the-firmware-cache).
 2. Go to **FOG Configuration → FOG Settings**. Open the category **Firmware**. Turn on `FOG_FIRMWARECACHE_OFFLINE`.
 3. If `FOG_FIRMWARE_APPROVAL` is `required` on this server, run a Firmware Update task on its hosts, then approve the releases on the **Firmware** page. A pull does not copy approvals or hardware model policies.
 4. Read the status at the top of the **Firmware** page. It shows the date of the metadata, the number of CAB files, and if offline mode is on. Under it is a list of the approved releases whose CAB file is missing or invalid.
@@ -692,11 +692,11 @@ FOS checks the files, not the FOG server.
 - FOS checks the LVFS PKCS#7 signature of the metadata with `jcat-tool`. If no LVFS signature verifies, FOS installs nothing.
 - FOS checks the SHA-256 of each CAB file against the signed metadata before it installs. If the check fails, FOS does not install the update.
 
-If FOS prints "No firmware updates: no LVFS signature on the metadata verified", see [[kb/troubleshooting/firmware-update-no-lvfs-signature-verified|Firmware Update Refused - No LVFS Signature Verified]].
+If FOS prints "No firmware updates: no LVFS signature on the metadata verified", see [Firmware Update Refused - No LVFS Signature Verified](https://docs.fogproject.org/en/latest/kb/troubleshooting/firmware-update-no-lvfs-signature-verified/).
 
 #### After the update
 
-FOS scans the host again and sends the inventory. The **Firmware** tab of the host then shows the new versions. A device that needs a reboot to finish shows as pending reboot in the task output on the host console. The tab has no column for it. See [[1.6/management/web/hosts#Firmware tab|Firmware tab]].
+FOS scans the host again and sends the inventory. The **Firmware** tab of the host then shows the new versions. A device that needs a reboot to finish shows as pending reboot in the task output on the host console. The tab has no column for it. See [Firmware tab](https://docs.fogproject.org/en/latest/management/web/hosts/#firmware-tab).
 
 To see what a host has before you update it, run the Firmware Inventory task. See [[management/web/tasks#Firmware Inventory|Firmware Inventory]].
 
@@ -710,12 +710,12 @@ A Deploy task can install the firmware updates before it writes the disk. Select
 
 - The box shows only for a Deploy task, and only to a user whose role grants both the Deploy task and `tasktype.30`. The server refuses the option from any other user, in the web UI and in the API.
 - The box is not offered for a multicast deploy, and not for a scheduled deploy. In FOG 1.9 and later, a multicast deploy can update firmware first with the setting in the next point.
-- In FOG 1.9 and later, an administrator can turn this on for every deploy, also for multicast. The box then reads **Wait for the firmware update window**: a deploy without it does not wait. See [[1.6/management/web/config#Firmware updates before or after every deploy|Firmware updates before every deploy]].
+- In FOG 1.9 and later, an administrator can turn this on for every deploy, also for multicast. The box then reads **Wait for the firmware update window**: a deploy without it does not wait. See [Firmware updates before every deploy](https://docs.fogproject.org/en/latest/management/web/config/#firmware-updates-before-or-after-every-deploy).
 - The host installs the same updates as a Firmware Update task, with the same approval rule (`FOG_FIRMWARE_APPROVAL`, or the stricter firmware policy of its hardware model in FOG 1.8 and later).
 
 What the host does:
 
-1. The host checks in for the deploy. The firmware update window and limit hold it, as they hold a Firmware Update task. See [[1.6/management/web/config#Firmware update window and limit|Firmware update window and limit]].
+1. The host checks in for the deploy. The firmware update window and limit hold it, as they hold a Firmware Update task. See [Firmware update window and limit](https://docs.fogproject.org/en/latest/management/web/config/#firmware-update-window-and-limit).
 2. FOS installs the approved updates and sends the inventory.
 3. If FOS staged a BIOS/UEFI capsule, the host reboots. The firmware installs the capsule during startup. The host must then network boot (PXE) again. It returns to the same Deploy task, and FOS checks the result and sends the inventory again.
 4. FOS deploys the image.
@@ -753,7 +753,7 @@ FOS refuses the task in these cases. It changes nothing on the host. A refusal i
 
 A FOG server with no `MOK.der` serves no Secure Boot chain. FOS then skips the shim check and prints "FOG serves no Secure Boot chain; no shim to check". A server that serves `MOK.der` but not the shims gets the refusal "cannot check FOG's Secure Boot shim; update the FOG server". An older FOG server publishes no shims.
 
-The task prints each refusal as a line that starts with `refused:`. The task also prints `skipped:` when fwupd finds no Secure Boot dbx on the host, and `failed:` when a step fails. See [[kb/troubleshooting/secure-boot-dbx-update-refused|Secure Boot dbx Update Refused]] for every message.
+The task prints each refusal as a line that starts with `refused:`. The task also prints `skipped:` when fwupd finds no Secure Boot dbx on the host, and `failed:` when a step fails. See [Secure Boot dbx Update Refused](https://docs.fogproject.org/en/latest/kb/troubleshooting/secure-boot-dbx-update-refused/) for every message.
 
 #### Permission
 
@@ -773,7 +773,7 @@ The task only listens. It sends nothing to the switch. It changes nothing on the
 
 The task runs only when you start it. It never runs during a deploy.
 
-The result shows on the **Network Discovery** tab of the host. Each run replaces the previous result. See [[1.6/management/web/hosts#Network Discovery tab|Network Discovery tab]].
+The result shows on the **Network Discovery** tab of the host. Each run replaces the previous result. See [Network Discovery tab](https://docs.fogproject.org/en/latest/management/web/hosts/#network-discovery-tab).
 
 #### Permission
 
@@ -795,7 +795,7 @@ This task will load an application that can be used to recover lost files from t
 >Both virus-scan task types are gone in 1.6, and the upgrade drops the table
 >behind them. On 1.6 the scan had no working endpoint to report to, so it
 >scanned and discarded every result. See
->[[1.6/kb/reference/virus-scan-removed|The virus scan is gone in 1.6]] for
+>[The virus scan is gone in 1.6](https://docs.fogproject.org/en/latest/kb/reference/virus-scan-removed/) for
 >what the upgrade removes and what to do instead. The description below
 >applies to **FOG 1.5**.
 
@@ -833,9 +833,9 @@ delete the task, or when the archive removes that generation. For a multicast,
 each computer gets its own record.
 
 The audit log gets the same fact as a `task.deploy.source` event. See
-[[1.6/management/web/images#Audit events|Audit events]]. To deploy an older
+[Audit events](https://docs.fogproject.org/en/latest/management/web/images/#audit-events). To deploy an older
 copy, see
-[[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]].
+[Deploy an archived generation](https://docs.fogproject.org/en/latest/management/web/images/#deploy-an-archived-generation).
 
 ## Fields that show and hide
 

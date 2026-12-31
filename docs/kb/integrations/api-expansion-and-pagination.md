@@ -2,8 +2,10 @@
 title: "API Pagination, Expansion & Plugin Items (1.5)"
 aliases:
     - "API Pagination, Expansion & Plugin Items (1.5)"
+    - 1.5/kb/integrations/api-expansion-and-pagination
+    - api-expansion-and-pagination-1.5
 description: FOG 1.5's REST API has no pagination, relation expansion, or pluginItems envelope — what that means and what to use instead
-context_id: "api-expansion-and-pagination-1.5"
+context_id: api-expansion-and-pagination
 tags:
     - kb
     - integrations
@@ -46,11 +48,11 @@ this page for what they do there.
 
 - **Paginate client-side**, if you need to: fetch the full list and page
   through it in your own code, or use `/fog/<class>/search/<term>` (see
-  [[1.5/kb/integrations/api|the 1.5 API page]]) to narrow the result set
+  [[kb/integrations/api|the 1.5 API page]]) to narrow the result set
   before you fetch it.
 - **Fetch related objects with a second call.** Read the scalar id (e.g.
   `imageID`) off the first response, then `GET /fog/image/<id>` for the
   details.
 
-See [[1.5/kb/integrations/api|API (1.5)]] for authentication and the rest of
+See [[kb/integrations/api|API (1.5)]] for authentication and the rest of
 this version's API.

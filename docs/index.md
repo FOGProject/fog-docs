@@ -5,6 +5,7 @@ context_id: home
 aliases:
     - home
     - Fog Docs Home Page
+    - fog-1-5-differences-home
 tags:
     - home
     - index
@@ -12,22 +13,14 @@ tags:
     - in-progress
 ---
 
-# Welcome to the Fog Project documentation!
+# FOG 1.5 documentation
 
-> [!NOTE]
-> This documentation is under construction
-> We are slowly moving from wiki.fogproject.org to here
-> Once all existing docs are moved over we'll start updating the docs 
-
-> [!warning]
-> While we are migrating content there will be occasional changes to links and paths
-> You will find that all (or at least most) pages have a `permalink` link below their labels/tags at the top of the page. This link is based on the markdown file name that creates the page and the last part of its full link. It is a shorter and permanent link to that given page, even if it moves to a new home. 
-> For example, This page https://docs.fogproject.org/en/latest/management/web/dashboard/
-> has a permalink of https://docs.fogproject.org/en/latest/dashboard 
-> So even if the web management section moved elsewhere in the site, that permalink will get you to where ever that page is now.
-
-
-
+> [!warning] These are the docs for FOG 1.5
+> They are frozen: they get no more changes. For FOG 1.6 and later, go to the
+> [current docs](https://docs.fogproject.org/en/latest/).
+>
+> Some pages also describe newer releases. A note such as "Applies to FOG 1.6 and later"
+> marks a part that FOG 1.5 does not have.
 
 ## Getting Started — standing up your first server
 

@@ -133,7 +133,7 @@ imaging use:
 >installer removes that file now.) A server updated only by a web-tree copy does
 >not have the file yet. Run `installfog.sh` or `updatefog.sh` once, and the
 >DHCP, DNS and RA rows show the real value. See
->[[1.6/management/server/install-fogsettings#`DHCP_` — FOG acting as a DHCP server|the DHCP settings]].
+>[the DHCP settings](https://docs.fogproject.org/en/latest/management/server/install-fogsettings/#dhcp_--fog-acting-as-a-dhcp-server).
 
 ## DHCP Leases
 
@@ -224,7 +224,7 @@ themselves are on the Reservations page. See [[management/web/network#Reservatio
 A site can get its addresses from a DHCP server that FOG did not set up, for
 example Windows Server DHCP. A script on that server sends its leases to FOG.
 FOG never connects to that server and stores no credential for it. To set up
-the script, see [[kb/how-tos/import-leases-from-an-external-dhcp-server|Import leases from an external DHCP server]].
+the script, see [Import leases from an external DHCP server](https://docs.fogproject.org/en/latest/kb/how-tos/import-leases-from-an-external-dhcp-server/).
 
 An imported lease shows on this page like any other lease, with these
 differences:
@@ -451,7 +451,7 @@ has an IPv4 address, except the FOG interface.
 | Router | Optional. Inside the subnet and outside the range. |
 | DNS | Optional, 1 to 4 IPv4 addresses, comma separated. Empty sends the Primary network's DNS servers. |
 | Lease time | Optional, 300 to 2592000 seconds. Empty uses the Primary network's lease time. |
-| Registration profile | Optional. The [[management/web/registration-profiles#A profile for each network\|registration profile]] for unregistered clients on this subnet. FOG then refuses that profile on other subnets. |
+| Registration profile | Optional. The [registration profile](https://docs.fogproject.org/en/latest/management/web/registration-profiles/#a-profile-for-each-network) for unregistered clients on this subnet. FOG then refuses that profile on other subnets. |
 | Site storage nodes | Optional. The storage nodes that clients on this subnet deploy from. Empty uses every node whose address is in the subnet. See [[#Storage nodes for a scope]]. |
 | Site nodes from storage group | Optional (FOG 1.8). A storage group whose enabled nodes are the site nodes, read at each boot. Use it or **Site storage nodes**, not both. See [[#Storage nodes for a scope]]. |
 | Serve boot files from site nodes | Checkbox, off by default. An iPXE client in the scope loads the FOS kernel and init from a site node. See [[#Boot files from site nodes]]. |
@@ -525,7 +525,7 @@ The **site storage nodes** of a scope are one of these:
 >pin for it or it is the FOG server itself. A NAS has no pin, so the list names
 >it with the box on. For all the cases where a scope does not choose a node by
 >an extra address, see
->[[1.6/management/web/storage-node#Image deploys and captures from an extra address|Image deploys and captures from an extra address]].
+>[Image deploys and captures from an extra address](https://docs.fogproject.org/en/latest/management/web/storage-node/#image-deploys-and-captures-from-an-extra-address).
 
 Choose the nodes when they are on another network than the clients, for
 example a server VLAN.
@@ -652,7 +652,7 @@ The **Boot files** column of the scope list shows the state:
 
 A client that booted over HTTP loads the files from the node over HTTP. A client that booted over HTTPS uses a node only when both of these are true:
 
-- The node has **Serve images over HTTPS** on. See [[1.6/management/web/storage-node#Serve images over HTTPS (1.6)|Serve images over HTTPS]].
+- The node has **Serve images over HTTPS** on. See [Serve images over HTTPS](https://docs.fogproject.org/en/latest/management/web/storage-node/#serve-images-over-https-16).
 - The node has a certificate that FOG issued, and the main server proved the files over HTTPS with the node's pin.
 
 Otherwise the client loads from the main server over HTTPS. FOG never moves a client from HTTPS to HTTP. HTTPS to a node over IPv6 is off, so an IPv6 client uses a node over HTTP only.
@@ -671,7 +671,7 @@ Some TLS proxies send none of the `HTTPS`, `X-Forwarded-Proto` and `Forwarded` h
 
 >[!info] Applies to FOG 1.8 and later
 
-The same checkbox, **Serve boot files from site nodes**, also covers WinPE boot media. See [[management/web/winpe-media|WinPE Boot Media]]. A site node copies each set of media that an iPXE menu entry uses. A client in the scope loads the three files (`bcd`, `boot.sdi` and `boot.wim`) from the node. The main server is the fallback. `wimboot` itself always comes from the main server.
+The same checkbox, **Serve boot files from site nodes**, also covers WinPE boot media. See [WinPE Boot Media](https://docs.fogproject.org/en/latest/management/web/winpe-media/). A site node copies each set of media that an iPXE menu entry uses. A client in the scope loads the three files (`bcd`, `boot.sdi` and `boot.wim`) from the node. The main server is the fallback. `wimboot` itself always comes from the main server.
 
 Everything is off by default. A default install changes nothing, and clients load WinPE from the main server with no error. FOG uses a node for WinPE media only when all of these are true:
 
@@ -733,7 +733,7 @@ The page says so above the list.
 A site-only scope gives a subnet the features that are not DHCP:
 
 - [[#Storage nodes for a scope|Site storage nodes]].
-- A [[management/web/registration-profiles#A profile for each network|registration profile]].
+- A [registration profile](https://docs.fogproject.org/en/latest/management/web/registration-profiles/#a-profile-for-each-network).
 - [[kb/customization/ipxe#Menu items for one network|Menu items for one network]].
 
 The form shows only the name, description, IP version, VLAN, network, prefix,
@@ -1106,7 +1106,7 @@ Two examples follow the table, with this server's address and boot files:
 - **ISC dhcpd example**: a `next-server` line and the `class` blocks that the
   installer writes when FOG serves DHCP.
 - **dnsmasq ProxyDHCP example**: the configuration from
-  [[1.6/installation/network-setup/proxy-dhcp|ProxyDHCP with dnsmasq]], for a
+  [ProxyDHCP with dnsmasq](https://docs.fogproject.org/en/latest/installation/network-setup/proxy-dhcp/), for a
   network where you cannot change the DHCP server.
 
 Every site uses the same values. Clients load the boot file from the main
@@ -1119,7 +1119,7 @@ The card leaves out the examples in two cases, and shows one line that says
 why: the installer recorded no address for this server, or it recorded no
 boot file names.
 
-[[1.6/installation/network-setup/dhcp-server-settings|DHCP server settings]]
+[DHCP server settings](https://docs.fogproject.org/en/latest/installation/network-setup/dhcp-server-settings/)
 shows how to set the options on Windows DHCP and other servers.
 
 ## PXE Health
@@ -1536,7 +1536,7 @@ The page also checks the values against each other:
   advertisements on, it also needs SLAAC, so that the other clients get an
   address. With this option, only iPXE and UEFI PXE clients get a DHCPv6
   address. Other clients use SLAAC. See
-  [[kb/how-tos/ipv6-network-boot#DHCPv6 addresses for network boot clients only|DHCPv6 addresses for network boot clients only]].
+  [DHCPv6 addresses for network boot clients only](https://docs.fogproject.org/en/latest/kb/how-tos/ipv6-network-boot/#dhcpv6-addresses-for-network-boot-clients-only).
 
 On Kea, clearing the IPv6 range stops and disables `kea-dhcp6`, and moves its
 configuration to `<file>.<timestamp>`. FOG does this only when it wrote that

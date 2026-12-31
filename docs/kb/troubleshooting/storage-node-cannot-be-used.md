@@ -38,7 +38,7 @@ A page that made the task can also show
 
 An enabled storage node has an empty required setting, or a password that this FOG server
 cannot open. The password can be unreadable after a restore of the database without the
-`stored.key` file, see [[stored-key-missing|Stored Secret Key Missing or Wrong]].
+`stored.key` file, see [Stored Secret Key Missing or Wrong](https://docs.fogproject.org/en/latest/kb/troubleshooting/stored-key-missing/).
 
 Before the fix, one such node stopped each job that asks all storage nodes, also when the
 other nodes were good.

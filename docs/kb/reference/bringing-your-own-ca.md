@@ -2,8 +2,11 @@
 title: Bringing Your Own CA (1.5)
 aliases:
     - Bringing Your Own CA (1.5)
+    - 1.5/kb/reference/bringing-your-own-ca
+    - bringing-your-own-ca-versions
+    - bringing-your-own-ca-1.5
 description: How to replace FOG 1.5's own Web or Secure Boot certificates with a CA or key you supply, per zone
-context_id: bringing-your-own-ca-1.5
+context_id: bringing-your-own-ca
 tags:
     - reference
     - security
@@ -14,15 +17,15 @@ tags:
 ---
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/kb/reference/bringing-your-own-ca|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/kb/reference/bringing-your-own-ca/) of this page for FOG 1.6.
 
 # Bringing your own CA (1.5)
 
 FOG generates its own certificates by default, but each zone described in
-[[1.5/kb/reference/pki-zones|FOG's Certificate Zones (1.5)]] can be replaced
+[[kb/reference/pki-zones|FOG's Certificate Zones (1.5)]] can be replaced
 independently with a CA or key you already run. This page is the reference
 for doing that on the 1.5 line; see
-[[1.5/kb/reference/pki-glossary|the PKI glossary (1.5)]] if a term here is
+[[kb/reference/pki-glossary|the PKI glossary (1.5)]] if a term here is
 unfamiliar.
 
 >[!info] Version support
@@ -44,7 +47,7 @@ unfamiliar.
 ```
 
 This works identically to the 1.6 line — see
-[[1.6/kb/reference/bringing-your-own-ca#web-zone|the 1.6 version of this section]]
+[the 1.6 version of this section](https://docs.fogproject.org/en/latest/kb/reference/bringing-your-own-ca/#web-zone)
 for the same commands and gotchas. There is no `--external-ca` predecessor
 distinction to worry about on 1.5; `--web-ca-*` is the only mechanism.
 
@@ -60,7 +63,7 @@ it always hands the installer a **leaf with no CA above it** — the flat
 model. That certificate becomes both the signer and the thing you enroll,
 same as FOG's own default before the CA/leaf split existed. Rotating a flat
 key later means re-enrolling every machine — see
-[[1.5/kb/how-tos/secure-boot-signing#rotating-or-removing-a-key|Rotating or removing a key (1.5)]].
+[[kb/how-tos/secure-boot-signing#rotating-or-removing-a-key|Rotating or removing a key (1.5)]].
 
 ### Generating a leaf yourself
 
@@ -145,7 +148,7 @@ machine needs to be touched again — the same benefit FOG's own auto-generated
 key already gets automatically. Since 1.5 has no `--secureboot-ca-cert` to do
 this for you, doing it with your own CA means signing and publishing by
 hand — follow
-[[1.5/kb/reference/secure-boot-technical-details#signing-the-fos-kernels|signing the FOS kernels (1.5)]]
+[[kb/reference/secure-boot-technical-details#signing-the-fos-kernels|signing the FOS kernels (1.5)]]
 with `--addcert` added to the `sbsign` call, and enroll the CA's certificate
 rather than a leaf.
 
@@ -162,7 +165,7 @@ Nor does any of this extend to HTTPS. Kernel/shim trust and iPXE's TLS root
 store are two unrelated mechanisms — enrolling a CA here changes nothing
 about which HTTPS servers a Secure Boot client will fetch from, and on 1.5
 HTTPS netboot and Secure Boot cannot be used together at all regardless —
-see [[1.5/kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]].
+see [[kb/reference/netboot-transport-and-pki|Netboot Transport and PKI (1.5)]].
 
 >[!warning] Generate a fresh key — do not reuse the MOK you already have
 >If this machine has ever built a DKMS module, it already has a MOK, and it is
@@ -189,7 +192,7 @@ deliberately not replaceable by bringing your own CA, same as on 1.6. It's
 anchored at the certificate every fog-client has already pinned, so
 replacing it means re-deploying trust to every registered machine by some
 other means (GPO, client reinstall) — there's no built-in path for it. See
-[[1.5/kb/reference/pki-glossary#client-communication-keypair|Client Communication keypair (1.5)]].
+[[kb/reference/pki-glossary#client-communication-keypair|Client Communication keypair (1.5)]].
 
 ## `pathlen:0` CAs
 
@@ -200,7 +203,7 @@ Boot on its self-signed key. Nothing is silently broken.
 
 ## See also
 
-- [[1.5/kb/reference/pki-zones|FOG's Certificate Zones (1.5)]]
-- [[1.5/kb/reference/pki-glossary|PKI & Secure Boot Glossary (1.5)]]
-- [[1.5/kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]]
-- [[1.5/kb/reference/netboot-transport-and-pki|Netboot transport and PKI (1.5)]] — why replacing the CA doesn't change what iPXE must trust, and why HTTPS netboot and Secure Boot can't coexist on 1.5
+- [[kb/reference/pki-zones|FOG's Certificate Zones (1.5)]]
+- [[kb/reference/pki-glossary|PKI & Secure Boot Glossary (1.5)]]
+- [[kb/how-tos/secure-boot-signing|Secure Boot signing (1.5)]]
+- [[kb/reference/netboot-transport-and-pki|Netboot transport and PKI (1.5)]] — why replacing the CA doesn't change what iPXE must trust, and why HTTPS netboot and Secure Boot can't coexist on 1.5

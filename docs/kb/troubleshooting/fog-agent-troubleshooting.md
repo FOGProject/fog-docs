@@ -415,7 +415,7 @@ before the UTC storage change with a non-UTC time zone, the join wait could
 also end early or late by the zone offset. Both are fixed in FOG 1.6.1
 (fogproject#2125). On an earlier version,
 check the host's **Active Directory** tab for the rejoin result. The
-[[1.6/management/web/reports#The Directory Membership Join column|Join column]]
+[Join column](https://docs.fogproject.org/en/latest/management/web/reports/#the-directory-membership-join-column)
 table lists every value.
 
 **Directory: the log repeats "directory rejoin: blocked

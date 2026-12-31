@@ -90,7 +90,7 @@ For now we will say 'N' here.
 >printers and hands them to every member, including hosts added after the
 >fact. On 1.5 a host had to be a member at the moment somebody pressed the
 >group's buttons, so answering 'N' here and joining later meant the machine
->quietly got nothing. See [[1.6/management/web/groups|Group Management]].
+>quietly got nothing. See [Group Management](https://docs.fogproject.org/en/latest/management/web/groups/).
 
 ### Snapins
 
@@ -206,7 +206,7 @@ a raw copy of the encrypted partition deploys as before, without a question.
    Type it again:
 ```
 
-The second line is missing when the deploy uses [[kb/reference/https-deploy|HTTPS]].
+The second line is missing when the deploy uses [HTTPS](https://docs.fogproject.org/en/latest/kb/reference/https-deploy/).
 
 ![[luks-deploy-prompt.png|FOS asks for a new passphrase twice, then tests the encryption]]
 
@@ -221,7 +221,7 @@ You have three tries. One passphrase is for all encrypted partitions of the imag
 >[!warning] The keyboard has the US layout in FOS
 >Linux on the computer can use another layout. The same keys then give another
 >passphrase, and the disk does not open. Set
->[[1.6/management/web/config#Boot Image Key Map|FOG_KEYMAP]] to the layout of your
+>[FOG_KEYMAP](https://docs.fogproject.org/en/latest/management/web/config/#boot-image-key-map) to the layout of your
 >keyboards before the deploy, or use only letters and digits that are on the same keys
 >in both layouts.
 

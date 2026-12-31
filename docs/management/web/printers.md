@@ -247,7 +247,7 @@ A printer shared through a linux CUPS setup
 >those machines again. The **host** side is still a direct assignment that
 >belongs to that machine and is unaffected by any group. A host that gets the
 >same printer both ways installs it once. See
->[[1.6/management/web/groups|Group Management]].
+>[Group Management](https://docs.fogproject.org/en/latest/management/web/groups/).
 -   In the hosts section find the host you would like to add a printer
     to, click on the edit button associated with that host.
 -   In the host menu, click on the **Printers** button.

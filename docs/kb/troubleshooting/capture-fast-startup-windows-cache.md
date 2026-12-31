@@ -97,7 +97,7 @@ Update FOS to Latest, or shut Windows down fully:
 - **On this PC:** open **Control Panel → Power Options → Choose what the power
   buttons do**, and clear **Turn on fast startup**.
 - **On every PC that you deploy:** turn on the image option
-  [[1.6/management/web/images#Turn off Fast Startup|Turn off Fast Startup]] (FOG 1.9 and later).
+  [Turn off Fast Startup](https://docs.fogproject.org/en/latest/management/web/images/#turn-off-fast-startup) (FOG 1.9 and later).
   It changes only the deployed PCs, not the source PC.
 
 For a BitLocker partition the message is different. See

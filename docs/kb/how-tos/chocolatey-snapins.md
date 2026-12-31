@@ -243,6 +243,6 @@ the snapin log is Chocolatey's own return code, and its meaning is
 
 - [[snapins|Snapin Management]] — creating snapins generally, and the
   Normal vs Snapin Pack distinction
-- [[1.6/management/web/groups|Group Management]] — granting a snapin to every
+- [Group Management](https://docs.fogproject.org/en/latest/management/web/groups/) — granting a snapin to every
   host in a group, including hosts added later
 - [[fog-client-example-tasks|Example tasks with the FOG client]]

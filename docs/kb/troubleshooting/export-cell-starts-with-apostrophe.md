@@ -51,4 +51,4 @@ spreadsheet or in a text editor. Do this only for a file that you trust.
 
 ## See also
 
-- [[1.6/management/web/reports#Exporting|Exporting]]
+- [Exporting](https://docs.fogproject.org/en/latest/management/web/reports/#exporting)

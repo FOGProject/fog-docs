@@ -202,7 +202,7 @@ your own configuration.
 |---|---|
 | Extra directives, headers, `location`/`Directory` blocks | Keep them outside the markers; never touched |
 | Extra hostnames / DNS aliases | Use `--extra-server-name` (repeatable) so they land in both the vhost **and** the certificate SAN |
-| Primary hostname | Use `--hostname`; remembered in [[1.6/management/server/install-fogsettings\|the `.fogsettings` file]] |
+| Primary hostname | Use `--hostname`; remembered in [the `.fogsettings` file](https://docs.fogproject.org/en/latest/management/server/install-fogsettings/) |
 | Custom certificate paths | Point the vhost's cert directives at your paths **outside** the block, or replace the files FOG already references |
 
 On the first run after upgrading into this scheme, a vhost with no markers is
@@ -249,7 +249,7 @@ kernel carries its old signature and the signing key may have rotated.
 
 The kernel and init update pages list what is actually on disk, on the **Local
 files** tab. To mark a file in FOG 1.9 and later, tick it and click
-[[1.6/management/web/config#Work on the ticked files|Keep selected]]. In FOG 1.8
+[Keep selected](https://docs.fogproject.org/en/latest/management/web/config/#work-on-the-ticked-files). In FOG 1.8
 and earlier, click **Keep** on its row. Marking a file copies it into
 `/opt/fog/customizations/kernel-backups/keep/`, and a later run puts it back if
 it has gone missing from the live tree. Unmark it and the copy is removed.
@@ -320,7 +320,7 @@ Only those two filenames are looked for. FOG does not guess among other names,
 because guessing wrong would repoint your vhost without telling you. If your
 files are named something else, or live somewhere else entirely, record the
 paths instead — see
-[[1.6/management/server/install-fogsettings|.fogsettings]] and the
+[.fogsettings](https://docs.fogproject.org/en/latest/management/server/install-fogsettings/) and the
 [[kb/reference/pki-zones|PKI zones reference]].
 
 **Renewal is yours.** FOG never renews a certificate it did not issue. Point

@@ -22,7 +22,7 @@ deploy.
 FOS does this only when the FOG server sends `cleanbootentries=1`. Any other
 value is off. The additional `cleanorphanedbootentries=1` flag extends the
 check when conservative cleanup is enabled. To turn it on for an image, select
-[[1.6/management/web/images#Remove dead UEFI boot entries|Remove dead UEFI boot entries]].
+[Remove dead UEFI boot entries](https://docs.fogproject.org/en/latest/management/web/images/#remove-dead-uefi-boot-entries).
 
 FOS does not create, repair, rename or reorder entries. It only
 removes dead entries. A failed cleanup never fails a deploy.

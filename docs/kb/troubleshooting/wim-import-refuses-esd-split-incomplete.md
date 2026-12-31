@@ -73,4 +73,4 @@ complete copy of it.
 
 Copy the new `image.wim` to the image folder and click **Read file** again. The
 new file holds one edition, so its index is 1. See
-[[management/web/wim-imaging#Import an existing WIM file|Import an existing WIM file]].
+[Import an existing WIM file](https://docs.fogproject.org/en/latest/management/web/wim-imaging/#import-an-existing-wim-file).

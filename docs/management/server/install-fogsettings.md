@@ -2,8 +2,11 @@
 title: The .fogsettings file (1.5)
 aliases:
     - The .fogsettings file (1.5)
+    - 1.5/management/server/install-fogsettings
+    - install-fogsettings-versions
+    - install-fogsettings-1.5
 description: What .fogsettings holds on FOG 1.5, how each flat key gets its value, what every setting means, and which of them are safe to edit by hand
-context_id: install-fogsettings-1.5
+context_id: install-fogsettings
 tags:
     - install
     - settings
@@ -18,7 +21,7 @@ tags:
 ---
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/management/server/install-fogsettings|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/management/server/install-fogsettings/) of this page for FOG 1.6.
 
 # The .fogsettings file
 
@@ -33,7 +36,7 @@ work instead of asking eighty questions again.
 - **Format:** shell. The installer *sources* it, so it is `key='value'`, one per
   line. A stray quote breaks the next install rather than being ignored.
 - **Permissions:** `0600 root:root` — it holds two cleartext passwords, `password`
-  and `snmysqlpass`. See [[1.5/management/server/install-fogsettings#Security|Security]].
+  and `snmysqlpass`. See [[management/server/install-fogsettings#Security|Security]].
 
 >[!warning] Do not paste this file into a forum post or a bug report
 >It contains your `fogproject` account password (`password`, also the FTP account
@@ -48,7 +51,7 @@ prefix and no fixed naming convention; names accumulated one feature at a time
 over the file's history, which is why some read as one long word
 (`storageLocationCapture`) and others are all lowercase
 (`snmysqlpass`). FOG 1.6 renamed all of these into nine `CATEGORY_snake_case`
-namespaces — see [[1.6/management/server/install-fogsettings#The 1.6 rename|the 1.6 version of this page]]
+namespaces — see [the 1.6 version of this page](https://docs.fogproject.org/en/latest/management/server/install-fogsettings/#the-16-rename)
 if you are planning an upgrade.
 
 **One flag covers both the web UI and netboot.** `httpproto` is the only
@@ -97,7 +100,7 @@ Two steps then finish the run:
 
 1. `.fogsettings` is set to `0600`, owned by the FOG system account.
 2. Nothing else is written. FOG 1.5 has no companion public file — see
-   [[1.5/management/server/install-fogsettings#Security|Security]] below.
+   [[management/server/install-fogsettings#Security|Security]] below.
 
 ## Settings reference
 
@@ -149,7 +152,7 @@ predates most of these.
 | `docroot` | The web server's document root |
 | `webroot` | The URL path FOG is served under — `/fog/`, or `/` to serve at the site root |
 | `php_ver` | The PHP version found |
-| `httpproto` | `http` or `https` — covers both the web UI and netboot; see [[1.5/management/server/install-fogsettings#Flat key names\|Flat key names]] above |
+| `httpproto` | `http` or `https` — covers both the web UI and netboot; see [[management/server/install-fogsettings#Flat key names\|Flat key names]] above |
 | `sendreports` | `Y`/`N` — send OS name, OS version and FOG version to the project. Anonymous version telemetry, nothing else |
 
 ### Boot / TFTP
@@ -196,7 +199,7 @@ predates most of these.
 | `secureboot` | `1`/`0`. On by default. `--no-secure-boot` turns it off, and the choice is remembered so an upgrade cannot silently re-enable it |
 | `secureBootMokCert` | The Secure Boot **certificate authority** — what gets enrolled in firmware |
 | `secureBootKey`, `secureBootCert` | The **signing** keypair beneath that authority — what actually signs the FOS kernels. Rotating these needs no firmware trip |
-| `sbNameConstraints` | On by default. Adds name constraints to the Secure Boot authority. `--no-sb-name-constraints` turns it off. **This is the opposite of FOG 1.6**, which removed both the setting and the constraints entirely — see [[1.6/management/server/install-fogsettings#No name constraints in this zone\|the 1.6 version of this page]] |
+| `sbNameConstraints` | On by default. Adds name constraints to the Secure Boot authority. `--no-sb-name-constraints` turns it off. **This is the opposite of FOG 1.6**, which removed both the setting and the constraints entirely — see [the 1.6 version of this page](https://docs.fogproject.org/en/latest/management/server/install-fogsettings/#no-name-constraints-in-this-zone) |
 | `catrust` | `1`/`0`. On by default: anchor FOG's own CA in this server's own trust store, so HTTPS calls the server makes to itself verify. `--no-ca-trust` turns it off |
 
 ### Settings only you can set
@@ -228,7 +231,7 @@ API itself, or the database).
 
 >[!warning] Never copy `.fogsettings` between servers
 >The credentials in it belong to the machine that generated them. To move a
->server, follow [[1.5/installation/server/migrating-fog-server|Migrating FOG Server]].
+>server, follow [[installation/server/migrating-fog-server|Migrating FOG Server]].
 
 ## Editing it by hand
 
@@ -245,6 +248,6 @@ Before you edit:
 
 ## Related
 
-- [[1.5/installation/server/install-fog-server|Install FOG Server]] — the install itself
-- [[1.6/management/server/install-fogsettings|The .fogsettings file]] — the FOG 1.6 version of this page, including the full old-name → new-name rename table
-- [[1.5/installation/server/migrating-fog-server|Migrating FOG Server]]
+- [[installation/server/install-fog-server|Install FOG Server]] — the install itself
+- [The .fogsettings file](https://docs.fogproject.org/en/latest/management/server/install-fogsettings/) — the FOG 1.6 version of this page, including the full old-name → new-name rename table
+- [[installation/server/migrating-fog-server|Migrating FOG Server]]

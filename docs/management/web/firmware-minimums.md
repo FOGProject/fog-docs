@@ -16,7 +16,7 @@ tags:
 > [!info] FOG 1.9 with deployment firmware verification
 > The FOG server and the FOG Operating System (FOS) boot image must both support deployment firmware verification. Check the release notes for the supported pairing before configuring a minimum. An older FOS boot image can continue to deploy models with no minimum.
 
-A [[hardware-models|hardware model]] can require a minimum installed firmware version for each device GUID. FOG compares versions in the format reported by fwupd. If several devices in the same computer report one required GUID, all of them must meet the minimum.
+A [hardware model](https://docs.fogproject.org/en/latest/management/web/hardware-models/) can require a minimum installed firmware version for each device GUID. FOG compares versions in the format reported by fwupd. If several devices in the same computer report one required GUID, all of them must meet the minimum.
 
 The check uses the final scan from the current deployment attempt. A firmware inventory gathered earlier is useful when choosing settings. Every new attempt needs its own final scan. FOG enforces minimums whether firmware updates are off, scheduled after deployment, or attempted before deployment.
 

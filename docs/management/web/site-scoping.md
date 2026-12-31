@@ -3,8 +3,11 @@ title: "Site Scoping (1.5)"
 aliases:
     - "Site Scoping (1.5)"
     - "Site Plugin (1.5)"
+    - 1.5/management/web/site-scoping
+    - site-scoping-versions
+    - site-scoping-1.5
 description: How the Site plugin restricts what a FOG 1.5 user can see to their own hosts and users
-context_id: "site-scoping-1.5"
+context_id: site-scoping
 tags:
     - management
     - users
@@ -18,14 +21,14 @@ tags:
 # Site Scoping (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/management/web/site-scoping|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/management/web/site-scoping/) of this page for FOG 1.6.
 
 ## Overview
 
 On 1.5, restricting what a user can see by location is a separate plugin
 called **Site**, not something built into FOG. It has to be installed and
 activated like any other plugin before there is anything to configure — see
-[[1.5/management/web/plugins|Plugins]].
+[[management/web/plugins|Plugins]].
 
 The plugin is much simpler than the current line's core Sites feature: it
 scopes **hosts and users only**, it has no roles or grants to layer onto, and
@@ -96,4 +99,4 @@ screens are, not just the pages they click through.
 
 FOG 1.6 replaces this plugin with Sites built into core, with roles, grants,
 a catch-all site and user-group support the plugin never had. See
-[[1.6/management/web/site-scoping|Site Scoping]] for that model.
+[Site Scoping](https://docs.fogproject.org/en/latest/management/web/site-scoping/) for that model.

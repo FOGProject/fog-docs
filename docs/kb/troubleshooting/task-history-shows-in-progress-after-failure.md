@@ -47,5 +47,5 @@ sent.
 
 ## See also
 
-- [[1.6/management/web/hosts|Hosts]]
+- [Hosts](https://docs.fogproject.org/en/latest/management/web/hosts/)
 - [[management/web/tasks|Tasks]]

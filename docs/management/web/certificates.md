@@ -29,7 +29,7 @@ tags:
 FOG uses certificates for three unrelated jobs — the web server, the encrypted
 fog-client check-in, and the signature on the FOS kernels. They are issued by
 separate CAs beneath one anchor, so replacing any one of them leaves the other
-two alone. [[1.6/kb/reference/pki-zones|FOG PKI Infrastructure]] explains the
+two alone. [FOG PKI Infrastructure](https://docs.fogproject.org/en/latest/kb/reference/pki-zones/) explains the
 split; this page is about the screen.
 
 ## What it is for
@@ -126,7 +126,7 @@ The **Web server certificate** tab has the line **TLS pin for remote FOG
 servers**. It shows the pin of the key that this server's web address serves. The
 admin of another FOG server compares this pin with the pin that the other server
 read. Then the admin confirms the pin and saves an API token. See
-[[remote-fog-servers|Remote FOG Servers]].
+[Remote FOG Servers](https://docs.fogproject.org/en/latest/management/web/remote-fog-servers/).
 
 If the web server does not serve HTTPS on this address, the line says that the
 pin is not available.
@@ -231,14 +231,14 @@ already capture; `/opt` is for a package's own static files.
 documentation, renewal cron entries and recorded certificate paths need no
 changes. The move happens once, automatically, on the next installer run.
 
-See [[1.6/kb/reference/pki-zones|FOG PKI Infrastructure]] for the layout beneath
+See [FOG PKI Infrastructure](https://docs.fogproject.org/en/latest/kb/reference/pki-zones/) for the layout beneath
 it.
 
 ## See also
 
-- [[1.6/kb/reference/pki-zones|FOG PKI Infrastructure]] — the zones, and what lives where
-- [[1.6/kb/reference/bringing-your-own-ca|Bringing your own CA]]
+- [FOG PKI Infrastructure](https://docs.fogproject.org/en/latest/kb/reference/pki-zones/) — the zones, and what lives where
+- [Bringing your own CA](https://docs.fogproject.org/en/latest/kb/reference/bringing-your-own-ca/)
 - [[lets-encrypt-setup|Let's Encrypt with FOG]]
 - [[external-ca-lets-encrypt|External CA & Let's Encrypt certificates]]
 - [[roles|Roles & Permissions]] — granting `system.pki`
-- [[1.6/management/server/install-fogsettings|.fogsettings reference]]
+- [.fogsettings reference](https://docs.fogproject.org/en/latest/management/server/install-fogsettings/)

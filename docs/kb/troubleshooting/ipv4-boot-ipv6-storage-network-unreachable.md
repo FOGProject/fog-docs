@@ -45,6 +45,6 @@ Use one of these:
 
 ## Related
 
-- [[1.6/management/web/multicast#Multicast IP family|Multicast IP family]]
-- [[ipv6-network-boot|IPv6 network boot]]
+- [Multicast IP family](https://docs.fogproject.org/en/latest/management/web/multicast/#multicast-ip-family)
+- [IPv6 network boot](https://docs.fogproject.org/en/latest/kb/how-tos/ipv6-network-boot/)
 - [[ipv6-storage-by-name-network-unreachable|IPv6 Client Cannot Mount Storage by Name — Network is unreachable]]

@@ -68,7 +68,7 @@ From agent v0.1.53, a WIM task on Windows adds the folder `winpe` to the state
 directory. It holds the staged WinPE, about 500 MB. SYSTEM can write to it, and
 Administrators can read it. The agent deletes it when the task ends. A WIM
 capture leaves it out of the image. See
-[[wim-imaging#Start WinPE without a network boot|Start WinPE without a network boot]].
+[Start WinPE without a network boot](https://docs.fogproject.org/en/latest/management/web/wim-imaging/#start-winpe-without-a-network-boot).
 
 Self-update adds three things beside the binary: a record of what an update
 replaced and by when the replacement must prove itself, the highest release
@@ -127,7 +127,7 @@ agent binary. That is why the server may hand over the bytes or nominate a
 mirror at all: the transport is bandwidth and privacy, not a trust decision.
 
 Where the FOG certificate authorities sit relative to each other is on
-[[1.6/kb/reference/pki-zones|FOG PKI Infrastructure]].
+[FOG PKI Infrastructure](https://docs.fogproject.org/en/latest/kb/reference/pki-zones/).
 
 ## Credential profiles
 

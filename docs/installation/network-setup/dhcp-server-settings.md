@@ -1,11 +1,14 @@
 ---
 title: "DHCP Server Settings (1.5)"
-context_id: "dhcp-server-settings-1.5"
+context_id: dhcp-server-settings
 description: The required settings for your DHCP server to point to a FOG 1.5 server on network boot
 aliases:
     - "DHCP Server Settings (1.5)"
     - "Configuring DHCP Options 66 and 67 (1.5)"
     - "Other DHCP server than Fog (1.5)"
+    - 1.5/installation/network-setup/dhcp-server-settings
+    - dhcp-server-settings-versions
+    - dhcp-server-settings-1.5
 tags:
     - pxe
     - ipxe
@@ -23,14 +26,14 @@ tags:
 # DHCP Server Settings (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/installation/network-setup/dhcp-server-settings|1.6 version]] of
+>See the [1.6 version](https://docs.fogproject.org/en/latest/installation/network-setup/dhcp-server-settings/) of
 >this page for FOG 1.6.
 
 If you do not use FOG to provide DHCP services in your network (which is a very common and completely supported configuration), then you need to configure the existing DHCP server to use fog as the tftp server to get the pxe boot files from, and you need to configure what boot file to use.
 
 > [!info]
 > If you do not have access to your DHCP server, or are using a device that isn't capable of specifying option 066 and 067 (next server and file name) you can use ProxyDHCP instead
-> The most popular ProxyDHCP method with fog is dnsmasq. This article will walk you through that: [[1.5/installation/network-setup/proxy-dhcp|Proxy DHCP with DNSMasq (1.5)]]
+> The most popular ProxyDHCP method with fog is dnsmasq. This article will walk you through that: [[installation/network-setup/proxy-dhcp|Proxy DHCP with DNSMasq (1.5)]]
 
 These two DHCP options must be set:
 
@@ -48,7 +51,7 @@ Set option 67, also called 'Bootfile Name' to the ipxe boot file that works best
 >`kea-dhcp4.conf`/`dhcpd.conf` written for a 1.6 server works unchanged for a
 >1.5 server. What differs is **how the UEFI boot script reaches the client**
 >for FOG's own (non-Secure-Boot) builds — see
->[[1.5/installation/network-setup/dhcp-server-settings#How UEFI clients get their boot script (1.5)|How UEFI clients get their boot script (1.5)]]
+>[[installation/network-setup/dhcp-server-settings#How UEFI clients get their boot script (1.5)|How UEFI clients get their boot script (1.5)]]
 >below.
 
 For modern UEFI environments, use the signed chain (you simply enter this
@@ -71,7 +74,7 @@ file name into the dhcp setting):
 >installed with `-S`/`--force-https` (or you answered yes to the installer's
 >HTTPS prompt), the `secureboot/` files above are never staged at all, and
 >you should point DHCP at FOG's own builds below instead. See
->[[1.5/installation/server/command-line-options#HTTPS and the -S flag|HTTPS and the -S flag (1.5)]].
+>[[installation/server/command-line-options#HTTPS and the -S flag|HTTPS and the -S flag (1.5)]].
 
 The alternative is FOG's own builds, in the TFTP root rather than under
 `secureboot/`:
@@ -99,7 +102,7 @@ You can find other pxe boot files in you `/tftpboot` directory on your fogserver
 
 On FOG 1.6, every UEFI binary is built without its iPXE boot script compiled
 in, so it fetches a plain-text `autoexec.ipxe` over TFTP and runs that — see
-the [[1.6/installation/network-setup/dhcp-server-settings#How UEFI clients get their boot script|1.6 version of this section]].
+the [1.6 version of this section](https://docs.fogproject.org/en/latest/installation/network-setup/dhcp-server-settings/#how-uefi-clients-get-their-boot-script).
 **1.5 works the other way round for FOG's own builds:**
 
 | Binary | Script | Editable without a rebuild? |
@@ -132,7 +135,7 @@ script-less ones there.)
 >power-save. That flag — and the automatic BIOS/UEFI handling behind it —
 >doesn't exist on 1.5's installer. If your switches need this, configure the
 >delay in your DHCP server or switch settings instead; see
->[[1.5/installation/server/command-line-options|Fog installer command line options (1.5)]]
+>[[installation/server/command-line-options|Fog installer command line options (1.5)]]
 >for the full 1.5 option list.
 
 ## Examples of DHCP server configurations

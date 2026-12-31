@@ -51,7 +51,7 @@ The usual reasons:
 - The replicator is replacing files of the copy on that node, or did so and
   the node has not verified it yet. The copy is **Pending**. Wait for the
   transfer to end and for the node to check the image. See
-  [[1.6/management/web/images#Repair from a verified copy|Repair from a verified copy]].
+  [Repair from a verified copy](https://docs.fogproject.org/en/latest/management/web/images/#repair-from-a-verified-copy).
 - A node's copy is **Failed** or **Unavailable**.
 - The FOGImageVerify service does not run on the node.
 - `IMAGEVERIFYVALIDDAYS` is set, and the copy is **Expired**. FOG refuses an
@@ -63,7 +63,7 @@ The usual reasons:
 - Open the image and click the **Integrity** tab. Find the state of each node.
 - For an image captured before this feature, click **Verify Image** on a copy
   you trust. See
-  [[1.6/management/web/images#An image captured before this feature|An image captured before this feature]].
+  [An image captured before this feature](https://docs.fogproject.org/en/latest/management/web/images/#an-image-captured-before-this-feature).
 - For a **Stale** or **Pending** node, wait for the node to check the image,
   or click **Verify Image**.
 - For a **Failed** node, let replication copy the image again, then verify it.
@@ -72,4 +72,4 @@ The usual reasons:
 - To deploy without the check, set `IMAGEVERIFYDEPLOYPOLICY` to `warn` or
   `off` in **FOG Configuration → FOG Settings**.
 
-See [[1.6/management/web/images#Deploy policy|Deploy policy]].
+See [Deploy policy](https://docs.fogproject.org/en/latest/management/web/images/#deploy-policy).

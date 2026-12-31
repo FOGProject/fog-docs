@@ -3,8 +3,11 @@ title: "Install FOG Server (1.5)"
 aliases:
     - "Install FOG Server (1.5)"
     - "FOG Server Installation (1.5)"
+    - 1.5/installation/server/install-fog-server
+    - install-fog-server-versions
+    - install-fog-server-1.5
 description: Instructions for installing FOG 1.5 on an existing Linux server — the stable/dev-branch choice, the installer prompts, and the manual update process
-context_id: "install-fog-server-1.5"
+context_id: install-fog-server
 tags:
     - install
     - fogserver
@@ -19,7 +22,7 @@ tags:
 # Install FOG server (1.5)
 
 >[!info] This page describes FOG 1.5.
->See the [[1.6/installation/server/install-fog-server|1.6 version]] of this page for FOG 1.6.
+>See the [1.6 version](https://docs.fogproject.org/en/latest/installation/server/install-fog-server/) of this page for FOG 1.6.
 
 Before rushing into installing FOG you want to make sure you check the [[requirements]]
 The installation instructions here assume that you have a freshly installed server available that only contains the minimal set of packages.
@@ -73,7 +76,7 @@ release.
 > --channel stable` or `patches`, now moves a server to 1.6. That is a one-way
 > move: once a server's database has the 1.6 schema applied it cannot go back
 > to 1.5. The last 1.5 release is the tag `1.5.10.2534`; to stay on it, run
-> `git checkout 1.5.10.2534`. See [[1.6/installation/server/install-fog-server|the 1.6 install page]] for 1.6.
+> `git checkout 1.5.10.2534`. See [the 1.6 install page](https://docs.fogproject.org/en/latest/installation/server/install-fog-server/) for 1.6.
 
 If you want the latest and greatest for 1.5.x, would like to contribute to
 testing new features, or were instructed to install the dev-branch version to
@@ -199,7 +202,7 @@ installer **must be done as root**.
 ```
 
 >[!tip]
->The installer also has various switches for running silently and more, see [[1.5/installation/server/command-line-options#Fog installer command line options (1.5)|Fog installer command line options (1.5)]]
+>The installer also has various switches for running silently and more, see [[installation/server/command-line-options#Fog installer command line options (1.5)|Fog installer command line options (1.5)]]
 
 Before all the components are installed, you are asked several questions
 to make sure the setup suits your situation and is ready to use right
@@ -212,14 +215,14 @@ Prompt  | Description
 **SELinux** | *this only applies to RedHat based installs* **FOG supports SELinux enforcing, and leaving it on is the default.** The installer labels its own directories, ships a small policy module for the ports the web tier needs, and has been tested capturing, deploying and replicating under enforcing. You are still asked, and can still choose permissive.
 **Local Firewall** | **The installer configures your firewall rather than asking you to switch it off.** It opens only the ports your install actually uses, on firewalld and ufw, and prints the exact commands for raw `iptables` (which it deliberately does not modify — see below). You can still choose to disable the firewall, or to leave it alone and configure it yourself. For the port list, the manual steps for all three backends, and how to restrict FOG to one subnet, see [[firewall\|Firewall configuration for a FOG server]].
 **OS Selection** | The installer tries to guess the distribution you're running. Just confirm the selection if it's correct, otherwise choose the apropriate option.
-**Installation mode** | With the same installer you can install a normal FOG server (called master node) or a FOG storage node — answer `s` here to install a storage node instead of a full server. For what a storage node is and how to manage one, see [[1.5/management/web/storage-node\|Storage Node Management]]. As we're installing a full FOG server here, choose `N` here.
+**Installation mode** | With the same installer you can install a normal FOG server (called master node) or a FOG storage node — answer `s` here to install a storage node instead of a full server. For what a storage node is and how to manage one, see [[management/web/storage-node\|Storage Node Management]]. As we're installing a full FOG server here, choose `N` here.
 **Default Network interface** | The installer needs to know which network interface will be used for hosting PXE booting as well as sending images via unicast and multicast. If the installer guessed the right interface, then choose n(o) to proceed, using the pre-selected network interface. Otherwise, choose y(es) and type in the name of the network interface (like eth0, ens192).
-**DHCP Service** | You have the option to run a DHCP service on the FOG server itself or, if you already have a DHCP server in your network, then you can answer n(o) to the following three questions. For more information on configuring an existing DHCP server to work with FOG, see [[1.5/installation/network-setup/dhcp-server-settings\|DHCP Server Settings]]. The questions on DHCP are in reverse order; the settings first, and finally if you really want to enable DHCP on your FOG server.
+**DHCP Service** | You have the option to run a DHCP service on the FOG server itself or, if you already have a DHCP server in your network, then you can answer n(o) to the following three questions. For more information on configuring an existing DHCP server to work with FOG, see [[installation/network-setup/dhcp-server-settings\|DHCP Server Settings]]. The questions on DHCP are in reverse order; the settings first, and finally if you really want to enable DHCP on your FOG server.
 **DHCP Router address** | If you're going to run a DHCP server on this FOG server, then type y(es) and type in the router (or default gateway) address that the DHCP server will advertise. If you have an existing DHCP server on your network, choose N here.
 **DHCP handle DNS** | If you're going to run a DHCP server on this FOG server, then type y(es) to advertise DNS server IPs to the clients and type in the IP address of the local DNS server. If you have an existing DHCP server on your network, choose n(o) here.
 **Activate DHCP** | If you want to run a DHCP server on this FOG server, then choose y(es). Otherwise choose n(o).
 **Internationalization support** | If you want the FOG web UI to provide additional languages, choose y(es) here.
-**HTTPS Support** | A single question: *"Would you like to enable secure HTTPS on your FOG server?"* — the default is **no**, and the installer tells you to read <https://wiki.fogproject.org/HTTPS> before answering yes. Unlike 1.6, 1.5 has no separate controls for the web UI protocol, the netboot protocol, and whether iPXE gets rebuilt — one **yes** here turns on all three at once: the web UI moves to HTTPS, HTTP is redirected to HTTPS, and iPXE is recompiled locally with this server's CA embedded (a 10–25 minute build). It also means the **signed Secure Boot chain is skipped** for this install — FOG cannot recompile a binary that's already signed by Microsoft, so choosing HTTPS trades the pre-signed shim for a locally-built, unsigned one. See [[1.5/installation/server/command-line-options#HTTPS and the -S flag\|HTTPS and the -S flag]] for the full detail and how to reach it non-interactively.
+**HTTPS Support** | A single question: *"Would you like to enable secure HTTPS on your FOG server?"* — the default is **no**, and the installer tells you to read <https://wiki.fogproject.org/HTTPS> before answering yes. Unlike 1.6, 1.5 has no separate controls for the web UI protocol, the netboot protocol, and whether iPXE gets rebuilt — one **yes** here turns on all three at once: the web UI moves to HTTPS, HTTP is redirected to HTTPS, and iPXE is recompiled locally with this server's CA embedded (a 10–25 minute build). It also means the **signed Secure Boot chain is skipped** for this install — FOG cannot recompile a binary that's already signed by Microsoft, so choosing HTTPS trades the pre-signed shim for a locally-built, unsigned one. See [[installation/server/command-line-options#HTTPS and the -S flag\|HTTPS and the -S flag]] for the full detail and how to reach it non-interactively.
 **Hostname** | This host name is used in the FOG web UI. Review the auto-detected hostname; choose n(o) to accept the suggested hostname, or y(es) to enter the correct hostname.
 **Summary** | The installer prints out all options as chosen. If you are sure everything is correct, choose y(es) to proceed installing. Choosing n(o) will terminate the installer, and you will need to restart the process, answering all the questions again.
 
@@ -288,7 +291,7 @@ The next time you start the installer, it will skip all questions (except for a 
 
 In this way you can easily re-install or update a Fog server.
 
-For an overview of all settings in the .fogsettings file, see [[1.5/management/server/install-fogsettings|The .fogsettings file]]
+For an overview of all settings in the .fogsettings file, see [[management/server/install-fogsettings|The .fogsettings file]]
 
 ## Install errors
 

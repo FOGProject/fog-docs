@@ -339,8 +339,8 @@ If nobody types within 60 seconds, FOS copies the whole partition.
 >default, **the files also cross the network without encryption**.
 >
 >Protect the server and the storage nodes. Use a network that you trust, or turn on
->[[1.6/management/web/storage-node#Accept captures over HTTPS|Accept captures over HTTPS]]
->and [[kb/reference/https-deploy|HTTPS Image Deploy]]. If the image must stay
+>[Accept captures over HTTPS](https://docs.fogproject.org/en/latest/management/web/storage-node/#accept-captures-over-https)
+>and [HTTPS Image Deploy](https://docs.fogproject.org/en/latest/kb/reference/https-deploy/). If the image must stay
 >encrypted, press Enter at the passphrase. FOS then copies the whole partition.
 
 **Check:** `lsblk -f` shows `crypto_LUKS` for an encrypted partition. This command
@@ -389,7 +389,7 @@ on the screen.
 | You press Ctrl-C | Nothing changes, and FOS makes the raw copy after the 60 seconds. To stop the capture, turn the computer off |
 
 **The keyboard has the US layout**, unless you set another one in
-[[1.6/management/web/config#Boot Image Key Map|FOG_KEYMAP]]. The prompt shows the
+[FOG_KEYMAP](https://docs.fogproject.org/en/latest/management/web/config/#boot-image-key-map). The prompt shows the
 layout. On a German keyboard with the US layout, for example, `y` and `z` are
 swapped.
 

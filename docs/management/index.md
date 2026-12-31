@@ -1,5 +1,8 @@
 ---
 title: Management
+aliases:
+    - 1.5/management/index
+    - management-home-1-5
 description: index page for Management
 context_id: management-home
 tags:

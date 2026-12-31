@@ -34,7 +34,7 @@ The paths on this page are for a FOG program folder of `/opt/fog`.
 
 This includes a plugin in `lib/plugins` of the web folder that did not come with FOG, and a symbolic link there to a folder of your own. A root service names such a plugin in its log when it starts.
 
-Put your plugin in `/opt/fog/plugins` and approve it. See [[1.6/management/web/plugins#Approving a plugin for the FOG services|Approving a plugin for the FOG services]].
+Put your plugin in `/opt/fog/plugins` and approve it. See [Approving a plugin for the FOG services](https://docs.fogproject.org/en/latest/management/web/plugins/#approving-a-plugin-for-the-fog-services).
 
 ## What is in the copy
 

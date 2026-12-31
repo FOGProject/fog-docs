@@ -70,4 +70,4 @@ Settings → API System**:
 
 The limit of the boot menu has no setting.
 
-See [[kb/integrations/api-write-safety#Rate limits|rate limits]] for the API.
+See [rate limits](https://docs.fogproject.org/en/latest/kb/integrations/api-write-safety/#rate-limits) for the API.

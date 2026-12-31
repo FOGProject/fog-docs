@@ -68,4 +68,4 @@ install it with your package manager first.
 ## See also
 
 - [[management/web/network|Network]]
-- [[1.6/installation/network-setup/dhcp-server-settings|DHCP Server Settings]]
+- [DHCP Server Settings](https://docs.fogproject.org/en/latest/installation/network-setup/dhcp-server-settings/)

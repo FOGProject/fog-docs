@@ -52,4 +52,4 @@ only. Search the same log for `FOG API` at the time of the message.
 
 ## See also
 
-- [[kb/integrations/api-problems#The request id|API Errors: the request id]]
+- [API Errors: the request id](https://docs.fogproject.org/en/latest/kb/integrations/api-problems/#the-request-id)

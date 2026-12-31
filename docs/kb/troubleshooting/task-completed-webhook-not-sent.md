@@ -53,5 +53,5 @@ webhook.
 
 ## See also
 
-- [[kb/integrations/webhooks|Webhooks]]
+- [Webhooks](https://docs.fogproject.org/en/latest/kb/integrations/webhooks/)
 - [[management/web/tasks|Tasks]]
