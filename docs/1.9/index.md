@@ -446,8 +446,9 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   Creation** is off afterward. The audit log says so. Turn it on again if FOG may
   create the account. Before, it was on.
 - In [[1.6/management/web/config#Recently Deleted|Recently Deleted]], a deleted
-  user or user group whose saved copy cannot be read is shown only to a user with
-  no site limit. Only such a user can delete it permanently.
+  user, user group, host or host group whose saved copy cannot be read is shown
+  only to a user with no site limit. Only such a user can permanently delete the
+  user or the user group.
 
 ## Management
 
