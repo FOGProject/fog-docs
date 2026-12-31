@@ -1461,6 +1461,12 @@ Under **Require Verified**:
   first. See [An image captured before this feature](#an-image-captured-before-this-feature).
 - A multicast session needs a verified copy on the master node of its storage
   group. The sender does not start without one.
+- A named multicast session without a verified copy is refused when it is
+  created, on the **Multicast Image** page and in the API. An API edit or bulk
+  edit that changes its image or storage group is refused in the same way. An
+  edit that changes neither is not checked, so you can still cancel a waiting
+  session. When a site node sends a session that the API creates or edits, FOG
+  checks the copy on that node.
 - The server checks when the task is created and again when the client boots
   and checks in. At creation, FOG refuses the task only when no storage group
   of the image has a verified copy. A verified copy in another group can serve
