@@ -36,6 +36,7 @@ or github issues to report the problem and get help.
 - [[site-user-group-grant-not-removed|Site Granted To User Groups — Remove Selected Shows No Dialog]] — fixed on dev-branch
 - [[power-schedule-created-twice|A Power Schedule Is Created Twice, or a Power Action Is Sent Twice]] — fixed on dev-branch
 - [[dialog-cancel-still-sends|Cancel in a Dialog Does Nothing, or the Action Still Runs]] — fixed on dev-branch
+- [[keyboard-focus-lost-after-menu-dialog|The Keyboard Focus Goes to the Top of the Page After a Dialog]] — fixed on the Beta line (1.9)
 - [[internal-error-quote-the-reference|A Page Says "An internal error occurred. Quote the reference"]]
 - [[storage-node-ipv6-shows-offline|Storage Node With an IPv6 Address Shows Offline]] — fixed on dev-branch
 - [[storage-node-update-loses-ipxe-files|A Storage Node Loses Its Custom iPXE Files After an Update]]
