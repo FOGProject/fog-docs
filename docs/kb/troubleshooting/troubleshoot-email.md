@@ -14,7 +14,7 @@ tags:
 # Troubleshooting email
 
 FOG sends an email when an image task completes, if `FOG_EMAIL_ACTION` is on.
-The settings are described in [[1.6/management/web/config#Email Settings]].
+The settings are described in [[management/web/config#Email Settings]].
 
 ## Test first
 
@@ -88,7 +88,7 @@ deliver it. Common reasons:
   `noreply@fogserver.com`, is not a real domain. Set `FOG_FROM_EMAIL` to an
   address on your own domain.
 - The relay refuses the bounce address. FOG does not set it, so it is the web
-  server account. See [[1.6/management/web/config#Bounce address]].
+  server account. See [[management/web/config#Bounce address]].
 
 **Fix:** read the mail server log for the refusal, for example
 `journalctl -u postfix`.

@@ -14,9 +14,10 @@ export const SectionShortcuts = (opts) => {
 
     const currentSlug = fileData && fileData.slug
     const items = links.map((link) => {
-      const topSegment = link.target.split("/")[0]
+      // `sections` names other top-level folders that belong to this pill.
+      const segments = [link.target.split("/")[0], ...(link.sections || [])]
       const isActive =
-        !!currentSlug && (currentSlug === topSegment || currentSlug.startsWith(topSegment + "/"))
+        !!currentSlug && segments.some((s) => currentSlug === s || currentSlug.startsWith(s + "/"))
       const href = resolveRelative(currentSlug || "index", link.target)
       return h(
         "li",

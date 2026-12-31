@@ -18,7 +18,7 @@ tags:
 
 ## Symptom
 
-You [[1.6/management/web/images#Move an image to another storage pool|move an image to another storage pool]].
+You [[management/web/images#Move an image to another storage pool|move an image to another storage pool]].
 The **Move Image** tab shows **Stopped** and this text:
 
 ```

@@ -23,7 +23,7 @@ tags:
 # Capture Refused — An Image in Recently Deleted Has Its Files in That Folder
 
 An image in
-[[1.6/management/web/config#Recently Deleted|Recently Deleted]] keeps its files
+[[management/web/config#Recently Deleted|Recently Deleted]] keeps its files
 for a restore. FOG does not let another image write over them.
 
 For a refused snapin upload, see

@@ -62,7 +62,7 @@ port on every storage node to the master. If sshd listens on a port other than
 port. This setting is the default for all nodes. In FOG 1.6.1 and later,
 a node can have its own **SSH Port** and **FTP Port**. Open
 the port of each node, not the global port. The FTP port is the control port
-only. The passive data range stays as it is. See [[1.6/management/web/storage-node#SSH access to storage nodes (1.6)|SSH access to storage nodes]].
+only. The passive data range stays as it is. See [[management/web/storage-node#SSH access to storage nodes (1.6)|SSH access to storage nodes]].
 
 ### Why 3306 is *not* opened
 

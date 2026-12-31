@@ -1,5 +1,9 @@
 ---
 title: Gestion
+aliases:
+    - 1.6/management/index
+    - management-home-1-6
+    - Management (1.6)
 description: page d'index de la Gestion
 context_id: management-home
 tags:

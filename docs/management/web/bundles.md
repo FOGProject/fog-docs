@@ -218,7 +218,7 @@ general, see [[site-scoping|Site Scoping]].
 
 ## See also
 
-- [[1.6/management/web/groups|Group Management]] — what a group grants to its
+- [[management/web/groups|Group Management]] — what a group grants to its
   members.
 - [[software|Software Management]], [[snapins|Snapin Management]] and
   [[printers|Printer Management]] — create the items that a bundle holds.

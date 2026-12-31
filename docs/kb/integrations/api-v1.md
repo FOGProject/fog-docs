@@ -37,7 +37,7 @@ examples on this page use the unversioned spelling.
 | 1.8 | HTTPS for every credential and session on `/api/v1` |
 | 1.9 (Beta) | Tokens stored as hashes, a `Deprecation` header on unversioned routes, HTTP Basic and the token pair, trace ids, metrics and version 2 |
 
-FOG 1.5 has its own page: [[1.5/kb/integrations/api|API (1.5)]].
+FOG 1.5 has its own page: [API (1.5)](https://docs.fogproject.org/en/1.5/kb/integrations/api/).
 
 The rest of this page starts with authentication.
 
@@ -269,7 +269,7 @@ you, do not hold."
 
 >[!info] Availability
 >API tokens are available from FOG 1.6.0. On older servers, and on 1.5.x, use
->the token pair below — see the [[1.5/kb/integrations/api|1.5 version]] of
+>the token pair below — see the [1.5 version](https://docs.fogproject.org/en/1.5/kb/integrations/api/) of
 >this page. Both older methods still work. FOG 1.9 (Beta) deprecates them: it
 >answers them with a `Deprecation` header, and an administrator can refuse
 >them. Use an API token for anything new.
@@ -285,7 +285,7 @@ you, do not hold."
 >[!info] FOG 1.6
 >This section, and HTTP Basic below, work exactly the same on FOG 1.5, which
 >has no Bearer token option — see the
->[[1.5/kb/integrations/api|1.5 version]] of this page.
+>[1.5 version](https://docs.fogproject.org/en/1.5/kb/integrations/api/) of this page.
 
 The original scheme, and the one to use on 1.5.x. **Both** headers are required
 together.
@@ -537,7 +537,7 @@ Here are some core GET calls:
 | `/fog/task/active` | Returns a list of pending and active tasks. |
 | `/fog/multicastsession/current` | Returns a list of active multicast sessions. |
 | `/fog/host` | Returns a list of all the registered hosts. |
-| `/fog/<class>/export` | Returns the export document that the class's **JSON (All)** button writes. `POST /fog/<class>/import` reads one back. See [[1.6/kb/reference/csv_import_export#through-the-api\|Import and export through the API]]. |
+| `/fog/<class>/export` | Returns the export document that the class's **JSON (All)** button writes. `POST /fog/<class>/import` reads one back. See [[kb/reference/csv_import_export#through-the-api\|Import and export through the API]]. |
 | `/fog/<class>/search/<term>` | Returns the records of `<class>` whose name contains the term (hosts also match on MAC address, storage nodes on node hostname, settings on value), e.g. `/fog/host/search/<term>` for hosts or `/fog/image/search/<term>` for images. The term is matched literally: `%` and `_` are not wildcards. A whole-number term also matches the id exactly. |
 | `/fog/unisearch?q=<term>&limit=<n>` | Searches every class at once and returns the matches grouped by class, each as `id` and `name`. `limit` caps the rows **per class**, not overall; omit it or pass `0` for no cap. Within a class, names that start with the term sort first. Both fields may be sent as POST body fields instead. Also reachable as `/fog/search?q=`. This is what the sidebar search box in the web UI calls. |
 | `/fog/unisearch/<term>/<n>` | The older path form of the call above. A term containing `/`, `?`, `#` or `%` cannot travel in a path segment, so prefer `?q=`. |
@@ -593,7 +593,7 @@ After you made space, send the request with a new
 gets the old refusal again.
 
 The rules are in
-[[1.6/management/web/storage-node#How FOG chooses a pool for a new image|How FOG chooses a pool for a new image]].
+[[management/web/storage-node#How FOG chooses a pool for a new image|How FOG chooses a pool for a new image]].
 
 #### Creating a task (deploy, capture, etc.)
 
@@ -647,7 +647,7 @@ task with a `taskTypeID` key, for example:
 >[!warning] 21 and 22 no longer exist
 >They were the two virus-scan types, and the 1.6 upgrade deletes them —
 >queueing either now fails. See
->[[1.6/kb/reference/virus-scan-removed|The virus scan is gone in 1.6]].
+>[[kb/reference/virus-scan-removed|The virus scan is gone in 1.6]].
 
 >[!note] Assign an image first
 >You must assign an image to the host (and the image must be enabled) before
@@ -729,7 +729,7 @@ A group must also name the image that owns the generation, in `imageID`:
 
 A multicast needs a capture manifest for the generation. It always starts a new
 session. See
-[[1.6/management/web/multicast#Multicast an archived generation|Multicast an archived generation]].
+[[management/web/multicast#Multicast an archived generation|Multicast an archived generation]].
 
 | Answer | Cause |
 |---|---|
@@ -740,7 +740,7 @@ session. See
 
 In version 2, send it to `POST /hosts/{id}/tasks` or `POST /groups/{id}/tasks`.
 A group names the image in `imageId`. There, a string answers `422`. See
-[[1.6/management/web/images#Deploy an archived generation|Deploy an archived generation]].
+[[management/web/images#Deploy an archived generation|Deploy an archived generation]].
 
 #### Join a multicast session by name
 
@@ -749,7 +749,7 @@ A group names the image in `imageId`. There, a string answers `422`. See
 A Multi-Cast task of a host with `"sessionjoin": true` joins the session that
 `taskName` names. The session must send the image of the host. An archived
 session and a current session follow
-[[1.6/management/web/multicast#Which session a name joins|one order]]. If no
+[[management/web/multicast#Which session a name joins|one order]]. If no
 session matches, a new session starts. The task is refused when no current
 session matches and an archived session of another image has the name. A group
 task that names an archived session of an image that it deploys answers `400`.
@@ -772,7 +772,7 @@ To be sure of the generation, send `generation` and not the session name.
 >Creating or editing an active scheduled task of that kind answers `400` when the
 >hosts use two or more storage groups, even with `splitByStorageGroup` set to
 >`true`. See
->[[1.6/management/web/multicast#One task for hosts at several sites|Multicast Sessions]].
+>[[management/web/multicast#One task for hosts at several sites|Multicast Sessions]].
 
 ### PUT
 
@@ -808,7 +808,7 @@ PATCH needs the same permission as PUT, and the same token scope. It takes
 >Applies to FOG 1.7 and later.
 
 A boot PIN lets a technician join one multicast session at the iPXE boot menu
-with only a PIN. See [[1.6/management/web/multicast#Join by PIN|Join by PIN]]
+with only a PIN. See [[management/web/multicast#Join by PIN|Join by PIN]]
 for the whole feature. Both routes need the `task.task` permission. The session
 request also needs the Multi-Cast task type.
 
@@ -843,7 +843,7 @@ An id that does not exist answers `404`. A session that was canceled, finished,
 or started answers `409`.
 
 Request a PIN for an image. See
-[[1.6/management/web/images#Deploy Image by PIN|Deploy Image by PIN]]. The
+[[management/web/images#Deploy Image by PIN|Deploy Image by PIN]]. The
 request needs the Deploy task type, not Multi-Cast:
 
 ```
@@ -983,7 +983,7 @@ An error answers with a JSON body of the form `{"error": "<message>"}`.
 | `404 Not Found` | No route matches the path, for example `GET /fog/host/abc`. |
 | `405 Method Not Allowed` | The path exists, but not for this HTTP verb. The `Allow` header lists the verbs that work. |
 | `409 Conflict` | A create or an edit uses a name that exists. FOG removes spaces at the start and end of a name before it saves, so `" lab"` conflicts with `lab`. |
-| `409 Conflict` | A delete is refused because another record still refers to the object. See [[1.6/kb/reference/referential-integrity\|Referential Integrity]]. |
+| `409 Conflict` | A delete is refused because another record still refers to the object. See [[kb/reference/referential-integrity\|Referential Integrity]]. |
 | `409 Conflict` | An edit sets a unique value that another object holds (FOG 1.7.2 and later). It answered `500` before. |
 
 An unrouted path answered `501 Not Implemented` in earlier 1.6 builds. It now

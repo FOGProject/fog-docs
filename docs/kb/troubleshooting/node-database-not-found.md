@@ -35,8 +35,8 @@ fallback works only while the node's grant on the main database lasts.
 
 - Update the FOG server to the same release as the node.
 - For an external database, run the grants that the installer prints. See
-  [[1.6/management/web/storage-node#External database|External database]].
+  [[management/web/storage-node#External database|External database]].
 - Update the node again if it still reads the main database.
 
 See
-[[1.6/management/web/storage-node#Storage node database access (1.8)|Storage node database access]].
+[[management/web/storage-node#Storage node database access (1.8)|Storage node database access]].

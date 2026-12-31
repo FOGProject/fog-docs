@@ -1,5 +1,9 @@
 ---
 title: Installation
+aliases:
+    - 1.6/installation/index
+    - installation-home-1-6
+    - Installation (1.6)
 description: page d'index de l'installation
 context_id: installation-home
 tags:

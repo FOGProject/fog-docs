@@ -33,14 +33,14 @@ Start at [[kb/integrations/api|the API page]]. FOG 1.8 added:
 - [[management/web/winpe-media|WinPE Boot Media]]: upload the three files that
   `wimboot` needs, and boot Windows PE from an iPXE menu entry. A site node
   can serve the files to its scope
-- [[1.6/management/web/multicast#Site storage nodes in one storage group|Multicast Sessions]]:
+- [[management/web/multicast#Site storage nodes in one storage group|Multicast Sessions]]:
   a site storage node sends the multicast for its site's hosts
 - [[management/web/network#Boot files from site nodes|Boot files from site nodes]]:
   an iPXE client loads the FOS kernel and init from a site node of its scope,
   after the main server proves the node's files
-- [[1.6/management/web/storage-node#The report key of a node|Storage node report key]]:
+- [[management/web/storage-node#The report key of a node|Storage node report key]]:
   a storage node signs its image archive and restore results with its own key,
   and the main server makes the change
-- [[1.6/management/web/storage-node#Storage node database access (1.8)|Storage node database access]]:
+- [[management/web/storage-node#Storage node database access (1.8)|Storage node database access]]:
   a storage node writes nothing to the database and reads only masked views.
   Update the FOG server first

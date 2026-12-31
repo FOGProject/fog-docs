@@ -11,9 +11,9 @@ import { resolveRelative } from "@quartz-community/utils"
 //
 // TOP_ORDER / EXPLICIT_ORDER MUST stay in sync with the Explorer plugin's
 // sortFn in quartz.config.yaml. The sortFn is a string inside YAML, so the two
-// cannot share a module -- the duplication is structural. See VERSIONING.md
-// for the check that compares them.
-const TOP_ORDER = ["installation", "management", "kb", "development", "1.5", "1.6", "1.7", "1.8", "1.9"]
+// cannot share a module -- the duplication is structural. scripts/check-nav.mjs
+// compares them.
+const TOP_ORDER = ["installation", "management", "kb", "development", "1.6", "1.7", "1.8", "1.9"]
 const EXPLICIT_ORDER = {
   "installation/network-setup": ["dhcp-server-settings", "proxy-dhcp", "secure-boot-netboot"],
   "installation/server": [
@@ -82,30 +82,6 @@ const EXPLICIT_ORDER = {
     "agent-self-update",
     "agent-wake-relay",
   ],
-  "1.5/management/web": ["plugins", "ldap", "site-scoping", "hosts", "groups", "reports", "storage-node", "config", "images", "multicast", "languages"],
-  "1.5/kb/reference": [
-    "pki-zones",
-    "netboot-transport-and-pki",
-    "pki-glossary",
-    "bringing-your-own-ca",
-    "secure-boot-trust-stores",
-    "secure-boot-technical-details",
-    "csv_import_export",
-    "ping-hosts-service",
-    "referential-integrity",
-  ],
-  "1.6/management/web": ["plugins", "ldap", "site-scoping", "hosts", "groups", "reports", "storage-node", "config", "images", "multicast", "languages"],
-  "1.6/kb/reference": [
-    "pki-zones",
-    "netboot-transport-and-pki",
-    "pki-glossary",
-    "bringing-your-own-ca",
-    "secure-boot-trust-stores",
-    "secure-boot-technical-details",
-    "csv_import_export",
-    "ping-hosts-service",
-    "referential-integrity",
-  ],
 }
 
 class TrieNode {
@@ -172,13 +148,9 @@ function flatten(node, out) {
   for (const child of children) flatten(child, out)
 }
 
-// Mirrors the Explorer's filterFn in quartz.config.yaml. The 1.5/1.6 trees are
-// not in the sidebar, so Previous/Next must not walk into them either --
-// otherwise "Next" from the last Development page steps into a tree the reader
-// cannot see in the nav. Pages inside those trees get no Previous/Next of their
-// own, which is right: they are reached deliberately from a chooser, not by
-// reading the site in order.
-const VERSION_TREES = ["1.5", "1.6", "1.7", "1.8", "1.9"]
+// Mirrors the Explorer's filterFn in quartz.config.yaml. The release pages are
+// not in the sidebar, so Previous/Next must not walk into them either.
+const VERSION_TREES = ["1.6", "1.7", "1.8", "1.9"]
 const inVersionTree = (slug) =>
   VERSION_TREES.some((v) => slug === v || slug.startsWith(v + "/"))
 
@@ -186,7 +158,7 @@ const inVersionTree = (slug) =>
 // index and must never be a Previous/Next target. It only surfaced once the
 // version trees stopped being the last thing in reading order, at which point
 // "Next" on the final Development page read "Not Found".
-const NOT_A_DESTINATION = new Set(["404", "tags"])
+const NOT_A_DESTINATION = new Set(["404", "tags", "whats-new"])
 
 function buildOrderedList(allFiles) {
   const visible = allFiles.filter(

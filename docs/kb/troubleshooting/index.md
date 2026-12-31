@@ -2,6 +2,9 @@
 title: Troubleshooting
 aliases:
     - Troubleshooting
+    - 1.6/kb/troubleshooting/index
+    - troubleshooting-home-1-6
+    - Troubleshooting (1.6)
 description: index page for Troubleshooting articles
 context_id: troubleshooting-home
 tags:
@@ -30,6 +33,7 @@ or github issues to report the problem and get help.
 - [[storage-node-certificate-name-refused|Storage Node Certificate Refused — Name Outside the Web CA]]
 - [[ipxe-https-chain-permission-denied-wrong-clock|iPXE HTTPS Chain Fails with "Permission denied (0216eb8f)"]] — a wrong clock; fixed on dev-branch
 - [[ipxe-menu-needs-https-boot|iPXE Menu Says "This menu item needs HTTPS boot"]] — FOG 1.6 and later
+- [[task-does-not-start-mac|The Task Does Not Start - The Host Has No MAC Address That FOG Can Use]] — new messages on dev-branch
 - [[debug-task-invalid-os-id-0|Debug Task Shows "Invalid OS ID (0)" and Is Marked Failed]] — fixed on dev-branch
 - [[fos-refuses-scripts-storage-node-boot|FOS Refuses Its Scripts When a Host Boots From a Storage Node]] — fixed on dev-branch
 - [[storage-node-https-unable-to-verify-first-certificate|Storage Node HTTPS Fails — Unable to Verify the First Certificate]] — fixed on dev-branch
@@ -60,6 +64,7 @@ or github issues to report the problem and get help.
 - [[deploys-wait-behind-firmware-window|Deploys Wait Behind a Deploy That Waits for the Firmware Window]] — fixed on dev-branch
 - [[snapin-recopied-every-pass|Snapin Is Deleted and Copied Again on Every Replication Pass]] — fixed in FOG 1.7.0
 - [[deploy-refused-no-verified-copy|Deploy Refused — No Verified Copy]] — FOG 1.7.0 and later
+- [[core-hook-does-not-run|A Hook in the Web Folder Is Set to Active but Does Not Run]] — fixed on dev-branch
 - [[plugin-list-could-not-be-read|The List of Plugins Could Not Be Read From the Database]]
 - [[edit-page-another-user-changed|Save Refused — Another User Changed It Since You Opened This Page]] — FOG 1.7.1 and later
 - [[list-details-cut-off-on-a-phone|The Details of a List Row Are Cut Off on a Phone]] — fixed on dev-branch
@@ -85,6 +90,7 @@ or github issues to report the problem and get help.
 - [[log-viewer-servicemaster-wrong-time|Log Viewer Shows the Wrong Time for servicemaster.log]] — fixed on dev-branch
 - [[no-disk-intel-raid-mode|FOS Finds No Disk on an Intel Machine in RAID Mode]] — fixed in FOS kernels built after 2026-12-01
 - [[wake-up-completes-queued-snapin-task|A Wake-up Task Completes the Host's Queued Snapin Task]] — fixed in FOG 1.7.2
+- [[surface-restarts-after-nbp-download|New Surface Restarts After "NBP file downloaded successfully"]] — workaround on dev-branch
 - [[black-screen-after-init-xz|Black Screen After init.xz at a Network Boot]] — a setting on the hardware model in FOG 1.9 and later
 - [[canceled-wipe-still-erases|A Canceled Wipe Still Erases the Disk]] — fixed in FOS Latest 20261230-105020 and 20261230-135141
 - [[task-waits-for-enter|A Task Waits for Enter Before It Restarts or Shuts Down]] — fixed in FOS Latest 20261230-091327
@@ -98,12 +104,12 @@ or github issues to report the problem and get help.
 - [[storage-node-edit-field-is-required|Storage Node Cannot Be Renamed Because of "Field is required"]] — fixed on `dev-branch`, FOG 1.8
 - [[storage-node-interface-card-does-not-open|Interface Card of a Storage Node Does Not Open]] — fixed on `dev-branch`, FOG 1.8
 - [[snapin-queued-capture-refused|Capture Refused — Host Has Queued Snapins]] — FOG 1.6 and later
-- [[database-schema-update|Database Schema Updates]] — differs between FOG 1.5 and 1.6
+- [[database-schema-update|Database Schema Updates]]
 - [[schema-update-shows-completed-after-an-error|Schema Update Page Shows Completed After an Error]] — fixed in FOG 1.8.0
 - [[updatefog-channel-switch-pathspec|updatefog.sh Cannot Check Out the Branch of Another Channel]] — fixed on dev-branch
 - [[another-fog-installation-is-running|Another FOG Installation or Update Is Running]] — on dev-branch and in FOG 1.9
 - [[git-pull-insufficient-permission-after-sudo|git pull Fails With "insufficient permission for adding an object to repository database"]]
-- [[primary-mac-address-issues|Primary Mac Address Issues]] — differs between FOG 1.5 and 1.6
+- [[primary-mac-address-issues|Primary Mac Address Issues]]
 - [[concurrent-edits-lost|Concurrent Edits Silently Lost]]
 - [[import-storage-group-not-found|Imported Snapin Is Not Replicated — Storage Group Not Found]]
 - [[software-installs-and-uninstalls-repeatedly|Software Installs and Uninstalls on Every Check]] — FOG 1.6 and later

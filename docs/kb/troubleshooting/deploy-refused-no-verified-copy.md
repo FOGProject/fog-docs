@@ -51,7 +51,7 @@ The usual reasons:
 - The replicator is replacing files of the copy on that node, or did so and
   the node has not verified it yet. The copy is **Pending**. Wait for the
   transfer to end and for the node to check the image. See
-  [[1.6/management/web/images#Repair from a verified copy|Repair from a verified copy]].
+  [[management/web/images#Repair from a verified copy|Repair from a verified copy]].
 - The storage group has more than one master node, so FOG does not check a new
   capture. The message then also says
   `FOG does not check this image, because the storage group has more than one master node. Keep only one master node.`
@@ -67,7 +67,7 @@ The usual reasons:
 - Open the image and click the **Integrity** tab. Find the state of each node.
 - For an image captured before this feature, click **Verify Image** on a copy
   you trust. See
-  [[1.6/management/web/images#An image captured before this feature|An image captured before this feature]].
+  [[management/web/images#An image captured before this feature|An image captured before this feature]].
 - For a **Stale** or **Pending** node, wait for the node to check the image,
   or click **Verify Image**.
 - For a **Failed** node, let replication copy the image again, then verify it.
@@ -76,4 +76,4 @@ The usual reasons:
 - To deploy without the check, set `IMAGEVERIFYDEPLOYPOLICY` to `warn` or
   `off` in **FOG Configuration → FOG Settings**.
 
-See [[1.6/management/web/images#Deploy policy|Deploy policy]].
+See [[management/web/images#Deploy policy|Deploy policy]].

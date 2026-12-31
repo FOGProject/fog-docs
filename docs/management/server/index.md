@@ -2,6 +2,9 @@
 title: FOG Linux Server Management
 aliases:
     - FOG Linux Server Management
+    - 1.6/management/server/index
+    - server-management-home-1-6
+    - Server Management (1.6)
 description: index page for FOG Linux Server Management
 context_id: server-management-home
 tags:
@@ -13,6 +16,6 @@ tags:
 
 Articles related to managing FOG linux server services and its dependent services via the linux shell.
 
-- [[install-fogsettings|The .fogsettings file]] — differs between FOG 1.5 and 1.6
+- [[install-fogsettings|The .fogsettings file]]
 - [[supported-customizations|Supported customizations]] — what survives an install or update, and where to put things so they do (FOG 1.6 and later)
 - [[fog-share|Share a Folder with SMB or NFS]] — share a folder with Windows and Linux computers, read-only or writable for named SMB users (FOG 1.9 and later)

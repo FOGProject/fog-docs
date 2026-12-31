@@ -30,7 +30,7 @@ success.
 Update to a FOG version that has the fix. The confirm button then reads
 **Update MAC List**, and the dialog stays open after a failure and shows the
 reason. See
-[[1.6/management/web/config#MAC Address List|MAC Address List]] for each message.
+[[management/web/config#MAC Address List|MAC Address List]] for each message.
 
 The fix only shows the reason. The server must still reach the site.
 

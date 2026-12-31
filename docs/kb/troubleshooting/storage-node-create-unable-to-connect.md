@@ -44,7 +44,7 @@ FOG 1.7.2, through fogproject#2866 (issue fogproject#2841).
 
 Adding a node now runs the same checks as updating one, and names the step
 that failed. See the table in
-[[1.6/management/web/storage-node#The check when you save a node|The check when you save a node]].
+[[management/web/storage-node#The check when you save a node|The check when you save a node]].
 
 ## Workaround
 

@@ -2,6 +2,8 @@
 title: Problèmes d'adresse MAC principale
 aliases:
     - Primary Mac Address Issues
+    - 1.6/kb/troubleshooting/primary-mac-address-issues
+    - primary-mac-address-issues-versions
 description: page d'index des problèmes d'adresse MAC principale
 context_id: primary-mac-address-issues
 tags:

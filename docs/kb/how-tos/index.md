@@ -2,6 +2,9 @@
 title: How To Guides
 aliases:
     - How To Guides
+    - 1.6/kb/how-tos/index
+    - how-tos-home-1-6
+    - How-Tos (1.6)
 description: index page for How To Guides
 context_id: how-to-guides-home
 tags:
@@ -45,5 +48,5 @@ Secure Boot and booting without PXE:
 - [[fos-static-ip|Give FOS a static IP address]]
 - [[import-leases-from-an-external-dhcp-server|Import leases from an external DHCP server]]
 - [[secure-boot-setup-mode-enrollment|Secure Boot: Setup Mode enrollment]]
-- [[secure-boot-mok-enrollment|Secure Boot: MOK enrollment]] — differs between FOG 1.5 and 1.6
-- [[secure-boot-signing|Secure Boot: signing FOS with your own key]] — differs between FOG 1.5 and 1.6
+- [[secure-boot-mok-enrollment|Secure Boot: MOK enrollment]]
+- [[secure-boot-signing|Secure Boot: signing FOS with your own key]]

@@ -151,4 +151,4 @@ time to compare, turn off replication of the item first.
 ([#4582](https://github.com/FOGProject/fogproject/issues/4582)).
 
 See also
-[[1.6/management/web/storage-node#One master node for each storage group|One master node for each storage group]].
+[[management/web/storage-node#One master node for each storage group|One master node for each storage group]].

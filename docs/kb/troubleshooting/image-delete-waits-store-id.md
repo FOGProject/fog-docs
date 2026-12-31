@@ -38,7 +38,7 @@ not hold a delete.
 
 Open the storage node, then the **Storage Pools** tab. The **Image stores** card shows the state
 of each folder. See
-[[1.6/management/web/storage-node#Image stores and their IDs|Image stores and their IDs]].
+[[management/web/storage-node#Image stores and their IDs|Image stores and their IDs]].
 
 - **The share or the disk is not mounted:** mount it. The next pass deletes the files.
 - **The node or the share hangs:** repair it. FOG asks again after 10 minutes.
