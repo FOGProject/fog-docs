@@ -116,7 +116,7 @@ A deploy that starts directly after a registration also powers off or restarts a
 A debug task opens the debug shell first. Type `fog` to start the task. If the server then refuses, no task runs, and FOS shows the text from the server.
 
 >[!warning] A debug task waits for a person
->The task does not start until someone types `fog` at the computer. `isdebug=yes` or `mode=debug` in the global kernel arguments or in the kernel arguments of the host also opens the debug shell, so a normal deploy that you start on such a host from the stick waits there too.
+>The task does not start until someone types `fog` at the computer. `isdebug=yes` in the global kernel arguments or in the kernel arguments of the host also opens the debug shell, so a normal deploy that you start on such a host from the stick waits there too.
 
 ## What works in which Secure Boot state
 
