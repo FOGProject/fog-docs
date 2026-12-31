@@ -234,6 +234,9 @@ new pending host, or it failed with HTTP 500.
   **Approve** refuses it with `enrollment is not bound to a host`.
 - **The agent reports more than 64 addresses:** the request waits the same way.
   This can happen on a computer with many virtual network interfaces.
+  It cannot be approved later. Remove interfaces that the computer does not need,
+  deny the request, and enroll again with a new key. See
+  [[kb/troubleshooting/fog-agent-troubleshooting#Starting over on one machine|Starting over on one machine]].
 
 The error log of the web server names the addresses. To solve it:
 
@@ -245,7 +248,7 @@ The error log of the web server names the addresses. To solve it:
 3. Wait until the agent asks again, up to five minutes. The request then shows
    the host under **Host in FOG**.
 4. Check that it is the right host, then approve the request. An enrollment
-   token does not approve it.
+   token does not approve it, also when you already approved the pending host.
 
 If FOG answers `This request names another host now. Load the page again and
 check it.`, the request changed after the page was loaded.
