@@ -30,3 +30,9 @@ is new.
 - [[kb/integrations/api-v1#Image stores|API routes for the image stores]], with
   the [[kb/integrations/api-problems#Codes|problem codes]]
   `image_store.invalid` and `image_store.not_found`.
+
+## Tasks
+
+- [[management/web/tasks#When a host already has a task|A dialog for tasks that
+  are in the way]] when you start a deploy or a capture. It lists them, and lets
+  you cancel a task or leave a host out without a new form.

@@ -83,6 +83,32 @@ A multicast image send transmits one image to many machines at once. It can be s
 
 See [Multicast Sessions](multicast.md) for how sessions are created and joined, and for the settings that control how many can run at once.
 
+### When a host already has a task
+
+>[!info] Applies to FOG 1.10 and later
+
+A host can have only one imaging task at a time. When you start a deploy or a capture and a task is in the way, FOG creates nothing. It opens a dialog above the task form and keeps the form with all your options.
+
+The dialog lists each task that is in the way, with its host, type, state and the time it was created. Click the number of a task to open it in **Active Tasks**. Select one or more rows, then use the buttons:
+
+| Button | What it does |
+|---|---|
+| **Cancel selected tasks** | Asks first and says what stops, for example a capture that runs. Then it cancels the selected tasks. |
+| **Leave selected hosts out** | Takes the hosts of the selected rows out of the new task. Their tasks go on. The form then shows how many hosts get the task. |
+| **Cancel their queued tasks and include them** | Only for a group, and only when no task in the list has started. It cancels the queued tasks and creates the new task for all hosts. It does not ask again. |
+| **Leave out all busy hosts** | Only for more than one host. For a group, it creates the task for the other hosts at once. For hosts that you ticked in the list of hosts, it only takes the busy ones out. |
+| **Close** | Changes nothing. |
+
+Canceling a task or leaving out selected hosts does not create the new task. Review the form, then click **Retry task creation**. FOG checks the hosts again.
+
+- A task that changed after the dialog opened is not canceled. FOG says that the task changed. Retry to see its state now.
+- A task that you may not see has no row. The dialog then says that other tasks are also in the way.
+- **Cancel selected tasks** needs the `task.task` permission.
+- A snapin task of the host is not in the way: a deploy cancels it, as [[management/web/tasks#Queued snapins, Deploy and Capture|Queued snapins, Deploy and Capture]] says.
+- A task for a later time does not ask. The quick deploy button in the list of hosts does not open the dialog.
+
+In the API v2, send `reportTaskConflicts` as `true` with the new task. The answer is then a 409 with the tasks that are in the way.
+
 ### Queued snapins, Deploy and Capture
 
 >[!info] FOG 1.6 and later
