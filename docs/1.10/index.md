@@ -27,6 +27,13 @@ is new.
 ## Storage nodes
 
 - [[management/web/storage-node#Replication address|A replication address]] on
-  a storage node, for the pull of images over HTTPS on a separate network. The
-  master does not yet accept a pull from that address. Read the warning in that
-  section before you set it.
+  a storage node, for the pull of images over HTTPS on a separate network.
+
+## Image stores
+
+- [[management/web/image-stores|Image Stores]], a page in **Infrastructure** that
+  lists each image store with the folders of the storage nodes that lead to it,
+  and lets you rename a store.
+- [[kb/integrations/api-v1#Image stores|API routes for the image stores]], with
+  the [[kb/integrations/api-problems#Codes|problem codes]]
+  `image_store.invalid` and `image_store.not_found`.
