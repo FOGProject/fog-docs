@@ -121,6 +121,27 @@ only these:
 
 A hidden object answers `404`, as an object that does not exist.
 
+### Task health
+
+>[!info] Applies to FOG 1.10 and later
+
+Authenticated reads of `GET /tasks` and `GET /tasks/{id}` return a read-only
+`health` object for each visible task. The existing task permissions and site
+scope apply. Include `health` in the `fields` list when using a field selection.
+
+| Field | Meaning |
+|---|---|
+| `lastProgressAt` | Server time of the last observed increase in reported bytes, in UTC, or `null` |
+| `lastProgressAgeSeconds` | Age of that observation in seconds, or `null` |
+| `warning` | `no_progress` after 600 seconds without byte progress in a confirmed active transfer, otherwise `null` |
+| `lastProgressReportAt` | Server time of the last valid progress report in UTC, or `null` |
+
+Use `lastProgressReportAt` to distinguish a transfer that keeps reporting the
+same byte count from one that has stopped reporting. The API uses the same
+assessment as [[management/web/tasks#A deployment that stops making progress|Active Tasks]].
+A task without compatible FOS transfer evidence can have all four fields set
+to `null`.
+
 ## Field names
 
 Names are camelCase, and an acronym is a word: `imageId`, `adDomain`. Related

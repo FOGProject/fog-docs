@@ -17,6 +17,13 @@ applies to 1.10. This page gathers the pages that describe what is new in 1.10.
 Each page below has an "Applies to FOG 1.10 and later" note on the section that
 is new.
 
+## Tasks
+
+- [[management/web/tasks#A deployment that stops making progress|Task Health]]
+  warns when a confirmed deployment transfer stops making progress. Active
+  Tasks, the Dashboard, and API v2 show the assessment with a compatible FOS
+  build.
+
 ## Storage nodes
 
 - [[management/web/storage-node#Replication address|A replication address]] on
