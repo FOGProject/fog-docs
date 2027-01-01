@@ -1225,10 +1225,9 @@ The master and the node must both be registered by IP address.
 - A master registered by host name stores no pin, so its nodes stay on FTP.
 - A node registered by host name does not pull, even with the box on. The
   master keeps pushing images to it with FTP, as before.
-- The master accepts a pull only from the node's registered IP address. See
-  also [[#Replication address|Replication address]]. A node
+- The master accepts a pull only from the node's registered IP address. A node
   behind NAT cannot pull, because the master sees the NAT address. FOG cannot
-  detect NAT.
+  detect NAT. See also [[#Replication address|Replication address]].
 
 Leave **Pull images over HTTPS** off on a node behind NAT. With the box on,
 its pulls fail, and the master does not push the image with FTP.
@@ -1286,6 +1285,10 @@ this message, with the registered address in it:
 [[kb/reference/https-deploy#Replication over HTTPS|HTTPS Image Deploy]] has the
 details.
 
+In FOG 1.10 and later, a node sends a pull from its replication address instead
+when it and its master both have one. See
+[[#Replication address|Replication address]].
+
 ### Replication address
 
 >[!info] Applies to FOG 1.10 and later
@@ -1315,10 +1318,13 @@ The two settings are on the **General** tab of the node's edit page, under
 The node must still meet every condition in
 [[#When a node pulls over HTTPS|When a node pulls over HTTPS]]. The node sends
 its requests from its replication address, so that address must be an address of
-the node itself. If it is not, curl cannot bind to it, and the **Integrity** tab
-shows this message:
+the node itself. If it is not, curl cannot bind to it. With the fallback off,
+the pull fails, and the **Integrity** tab shows this message:
 
-    cannot send from <address>, the replication address of this node, because it is not an address of this machine
+    cannot send from <address>, the replication address of this node, because it is not an address of this machine (<error>)
+
+With the fallback on, the request goes over the normal network instead. See
+[[#When the replication network fails|When the replication network fails]].
 
 #### Addresses that FOG refuses
 
@@ -1335,22 +1341,23 @@ the API and on an import. It refuses:
   is `Another storage node already uses this address.` It does not name that
   node.
 
-An empty field is accepted. In the API the fields are `replicationIP` and
-`replicationFallback`. In the v2 API they are `replicationIp` and
+An empty field is accepted. In the unversioned API the fields are `replicationIP` and
+`replicationFallback`. In the v2 API they are named `replicationIp` and
 `replicationFallback`. The export and the import have them too.
 
 #### When the pull uses the normal network
 
-If only the master has a replication address, the pull works as before. If only
-the pulling node has one, or one address is IPv4 and the other IPv6, the pull
-also works as before. In those two cases the node log gives the reason once a
-day:
+If only the master has a replication address, the pull works as before.
+
+The pull also works as before if only the pulling node has one, or if one
+address is IPv4 and the other IPv6. In these two cases the node log gives the
+reason once a day:
 
     Storage node <node> has a replication address, but the master of its storage group has none. The pull uses the normal network.
     The replication addresses of storage node <node> and of the master of its storage group are not both IPv4 or both IPv6. The pull uses the normal network.
 
-If the replication settings cannot be read from the database, the pull also uses
-the normal network, also with the fallback off.
+If the replication settings cannot be read from the database, the pull uses the
+normal network, even with the fallback off.
 
 #### When the replication network fails
 
