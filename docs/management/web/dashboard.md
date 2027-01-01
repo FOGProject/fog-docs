@@ -233,6 +233,16 @@ type, the status and the progress.
 -   The card shows only to a user who may view tasks (the `task.view`
     permission). For other users it is not on the dashboard.
 
+### Deployment progress warnings
+
+>[!info] Applies to FOG 1.10 and later, with a FOS build that supports Task Health
+
+The card shows **No progress for …** below the progress bar when a confirmed
+deployment transfer has made no progress for 600 seconds. When reports also
+stop, it adds **No report since …**. The warning clears on refresh after
+progress resumes. See [[management/web/tasks#A deployment that stops making progress|Task progress warnings]]
+for how FOG assesses the transfer.
+
 ## Imaging Over the Last
 
 -   This graph shows how many machines were imaged each day.

@@ -279,6 +279,39 @@ FOG does not show the line for these tasks:
 
 An older FOS can cause the line while its task only waits in the queue.
 
+### A deployment that stops making progress
+
+>[!info] Applies to FOG 1.10 and later, with a FOS build that supports Task Health
+
+For a deployment with a confirmed active transfer, **Active Tasks** shows
+**No progress for 10 min** below the progress bar after 600 seconds without an
+increase in reported bytes. The Dashboard's **Active tasks** card shows the same
+warning. The threshold is fixed.
+
+If FOG has also received no valid progress report for 600 seconds, it appends
+**No report since …** with the last report time in UTC. A new report with the
+same byte count can clear that extra text. When the reported bytes increase
+again, the whole warning clears on the next refresh.
+
+FOG assesses each multicast receiver's task separately. One warning applies to
+that receiver. The other receivers can still make progress in the same session.
+
+The timer needs evidence that payload bytes have already moved in the current
+transfer segment. Queueing, preparation, verification, firmware updates,
+reboots, and interactive waits are outside this assessment. A task whose FOS
+has never sent a valid progress report has no transfer warning. The warning
+does not cancel the task, change its state, or release a storage-node slot.
+
+Use FOG Core and FOS builds that both support Task Health. With an older FOS
+build, FOG continues to show the progress that the client can report. Without
+the new transfer evidence it shows no Task Health warning. A newer FOS also
+keeps its existing progress reporting when Core does not support Task Health.
+Capture, debug tasks, hostless deployments, and deployments that run in WinPE
+are outside this assessment.
+
+API clients can read the assessment through
+[[kb/integrations/api-v2#Task health|API v2 task health]].
+
 ### Force a queued task to start
 
 >[!info] Applies to FOG 1.7.0 and later
