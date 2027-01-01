@@ -13,7 +13,7 @@ import { resolveRelative } from "@quartz-community/utils"
 // sortFn in quartz.config.yaml. The sortFn is a string inside YAML, so the two
 // cannot share a module -- the duplication is structural. scripts/check-nav.mjs
 // compares them.
-const TOP_ORDER = ["installation", "management", "kb", "development", "1.6", "1.7", "1.8", "1.9"]
+const TOP_ORDER = ["installation", "management", "kb", "development", "1.6", "1.7", "1.8", "1.9", "1.10"]
 const EXPLICIT_ORDER = {
   "installation/network-setup": ["dhcp-server-settings", "proxy-dhcp", "secure-boot-netboot"],
   "installation/server": [
@@ -150,7 +150,7 @@ function flatten(node, out) {
 
 // Mirrors the Explorer's filterFn in quartz.config.yaml. The release pages are
 // not in the sidebar, so Previous/Next must not walk into them either.
-const VERSION_TREES = ["1.6", "1.7", "1.8", "1.9"]
+const VERSION_TREES = ["1.6", "1.7", "1.8", "1.9", "1.10"]
 const inVersionTree = (slug) =>
   VERSION_TREES.some((v) => slug === v || slug.startsWith(v + "/"))
 
