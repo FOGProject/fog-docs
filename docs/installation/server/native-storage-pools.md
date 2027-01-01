@@ -71,6 +71,10 @@ pair and the expected filesystem. If the table shows **Not mounted**, restore
 the expected mount and refresh. For administrator-managed exports, check the
 live NFS options as well as the configuration file.
 
+In FOG 1.10 and later, FOG attaches a new pool at once when its folder is an
+image store that another storage node uses. See
+[[management/web/image-stores#When you add a storage pool on a known store|When you add a storage pool on a known store]].
+
 ### Overlapping folders
 
 FOG refuses equal or nested storage folders on the same machine, including
@@ -113,6 +117,12 @@ and keeps its staged files while it waits. Free space on the affected disk or
 lower its configured minimum. If free space is unknown, FOG logs the condition
 and lets work proceed. The threshold does not reserve space, and existing
 deployments, deletions, and in-sync copies retain their usual behavior.
+
+>[!info] Applies to FOG 1.10 and later
+>When the folder of a pool is part of an
+>[[management/web/image-stores#Minimum free space|image store]], a new minimum
+>goes to every pool of that store. A user who cannot see every storage node of
+>the store cannot change it.
 
 ## Choose a pool for a new image
 

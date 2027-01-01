@@ -26,7 +26,12 @@ is new.
 
 - [[management/web/image-stores|Image Stores]], a page in **Infrastructure** that
   lists each image store with the folders of the storage nodes that lead to it,
-  and lets you rename a store.
+  and lets you change the name of a store.
+- [[management/web/image-stores#Minimum free space|One minimum of free space]] for
+  all storage pools of an image store. After the update, the largest one counts.
+  A user who cannot see every storage node of a store cannot change it.
+- [[management/web/image-stores#When you add a storage pool on a known store|A storage pool on a known image store]]
+  is attached at once.
 - [[kb/integrations/api-v1#Image stores|API routes for the image stores]], with
   the [[kb/integrations/api-problems#Codes|problem codes]]
   `image_store.invalid` and `image_store.not_found`.
