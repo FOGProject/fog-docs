@@ -73,7 +73,8 @@ flowchart LR
   means a security bug, data loss, or that FOG cannot install, boot or image. Users of the
   current release must not wait for 1.9.0 for these.
 - **A new feature or a major change** is for the release after 1.9. It goes into
-  `working-1.10` when that branch exists. Until then it waits as a draft pull request.
+  `working-1.10`. A maintainer creates that branch while the candidate is out. Before
+  that, the work waits as a draft pull request.
 
 ### Always
 
