@@ -1325,6 +1325,32 @@ the pull fails, and the **Integrity** tab shows this message:
 With the fallback on, the request goes over the normal network instead. See
 [[#When the replication network fails|When the replication network fails]].
 
+#### Set up a replication network
+
+Set the address of the master first. A node that has an address while its master
+has none stops its pulls, and a master that has one alone changes nothing. So in
+this order, the image copies never stop:
+
+1. Give each server its address on the separate network, in the operating system.
+   Use IPv4 on all of them, or IPv6 on all of them.
+2. From each storage node, check that the web server of the master answers on
+   that address. Use the port of its web server, usually 443.
+3. In FOG, open the storage node that is the master of the group. Enter its
+   **Replication Address** and select **Update**.
+4. Open one other storage node of the group. Enter its **Replication Address** and
+   select **Update**.
+5. Wait for the next replication of that node, and check its **Integrity** tab and
+   its log.
+6. Do the same for each other node of the group.
+
+Leave **Use the normal network when the replication network fails** off when the
+copies must never use the normal network. Turn it on when a late copy is worse
+than a copy over the normal network.
+
+To stop the use of the separate network, empty the field on the nodes first, and
+on the master last. Before you make another node the master, check that it has a
+replication address.
+
 #### Addresses that FOG refuses
 
 FOG checks a replication address when you change it, on the edit page, through
@@ -1344,19 +1370,28 @@ An empty field is accepted. In the unversioned API the fields are `replicationIP
 `replicationFallback`. In the v2 API they are named `replicationIp` and
 `replicationFallback`. The export and the import have them too.
 
-#### When the pull uses the normal network
+#### When only one of them has an address
 
-If only the master has a replication address, the pull works as before.
+If only the master has a replication address, the pull uses the normal network, as
+before.
 
-The pull also works as before if only the pulling node has one, or if one
-address is IPv4 and the other IPv6. In these two cases the node log gives the
-reason once a day:
+If only the node has one, or if one address is IPv4 and the other IPv6, the
+fallback setting of the node decides.
 
-    Storage node <node> has a replication address, but the master of its storage group has none. The pull uses the normal network.
-    The replication addresses of storage node <node> and of the master of its storage group are not both IPv4 or both IPv6. The pull uses the normal network.
+With the fallback off, the pull stops and copies nothing. The **Integrity** tab
+and the node log show one of these messages:
 
-If the replication settings cannot be read from the database, the pull uses the
-normal network, even with the fallback off.
+    Storage node <node> has a replication address, but the master of its storage group has none. The fallback to the normal network is off, so nothing was copied.
+    The replication addresses of storage node <node> and of the master of its storage group are not both IPv4 or both IPv6. The fallback to the normal network is off, so nothing was copied.
+
+Set the address of the master, or correct the one that has the other IP version.
+The next replication then copies the images.
+
+With the fallback on, the pull uses the normal network. The node log shows the
+same reason once a day.
+
+If the replication settings cannot be read from the database, the pull copies
+nothing, also with the fallback on. The next request reads them again.
 
 #### When the replication network fails
 
