@@ -79,6 +79,8 @@ The steps are in the **Enroll a computer** card, under **The computer is in Setu
 3. Schedule the task **Enroll Secure Boot** for the host or the group.
 4. The computer starts FOS, enrolls the keys and finishes. Secure Boot can turn
    on at the next start. If it does not, turn it on in the firmware.
+   FOS asks the FOG server before it changes a key. If you cancel the task first,
+   or the server gives no answer, no key changes.
 
 >[!warning] Secure Boot off is not Setup Mode
 >A computer with Secure Boot off still has its platform key and refuses the new

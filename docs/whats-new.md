@@ -15,6 +15,7 @@ These docs are for FOG 1.6 and later. A feature that is newer than FOG 1.6 has a
 
 | Release | Released | What changed |
 |---|---|---|
+| FOG 1.10 | Not yet | [[1.10/index\|FOG 1.10 Changes]] |
 | FOG 1.9 | Not yet. It is a release candidate and a Beta | [[1.9/index\|FOG 1.9 Changes]] |
 | FOG 1.8 | 2026-12-17 | [[1.8/index\|FOG 1.8 Changes]] |
 | FOG 1.7 | 2026-12-10 | [[1.7/index\|FOG 1.7 Changes]] |

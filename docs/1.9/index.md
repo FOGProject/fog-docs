@@ -21,6 +21,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- A deploy, a capture or a multicast of one host is refused while a wipe, a
+  firmware update or another task runs on that host. Before, FOG canceled that
+  task without a question. Cancel it first if the host was turned off during the
+  task. See
+  [[deploy-cancels-running-task|A Deploy Cancels a Wipe or a Firmware Update That Runs]].
 - A [[management/web/tasks#How the task ends|Firmware Update task]] that
   installed nothing, although an update was there, now ends as **Failed** with
   the reason in the task log. Before, it ended as Complete. The same applies

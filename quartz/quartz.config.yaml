@@ -152,7 +152,7 @@ plugins:
         # and not a pill. The FOG 1.5 docs are their own Read the Docs version.
         - text: What's new
           target: whats-new
-          sections: ["1.6", "1.7", "1.8", "1.9"]
+          sections: ["1.6", "1.7", "1.8", "1.9", "1.10"]
         - text: Tags
           target: tags/index
     layout:
@@ -174,7 +174,7 @@ plugins:
           if (node.slugSegment === "tags") return false
           if (node.slugSegments.length === 1) {
             if (node.slugSegment === "whats-new") return false
-            if (node.slugSegment === "1.6" || node.slugSegment === "1.7" || node.slugSegment === "1.8" || node.slugSegment === "1.9") return false
+            if (node.slugSegment === "1.6" || node.slugSegment === "1.7" || node.slugSegment === "1.8" || node.slugSegment === "1.9" || node.slugSegment === "1.10") return false
           }
           return true
         }
@@ -190,7 +190,7 @@ plugins:
       # scripts/check-nav.mjs compares them.
       sortFn: |
         (a, b) => {
-          const topOrder = ["installation", "management", "kb", "development", "1.6", "1.7", "1.8", "1.9"]
+          const topOrder = ["installation", "management", "kb", "development", "1.6", "1.7", "1.8", "1.9", "1.10"]
           const rank = (n) => {
             const idx = topOrder.indexOf(n.slugSegment)
             return idx === -1 ? topOrder.length : idx

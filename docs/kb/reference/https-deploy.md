@@ -161,6 +161,9 @@ on the node.
   is not, curl cannot bind to it, and the pull fails with a message that names
   the address:
   `cannot send from 10.0.0.7, the registered address of this node, because it is not an address of this machine`
+- In FOG 1.10 and later, a node and its master can each have a
+  [[management/web/storage-node#Replication address|replication address]] for
+  the pull. Read the warning there before you set one.
 - The node signs each request with the storage node database password and the
   time. Keep the clocks of the master and the node within five minutes of each
   other.
