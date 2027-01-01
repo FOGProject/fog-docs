@@ -8,6 +8,7 @@ context_id: api-v1
 tags:
     - 1_7-changes
     - 1_9-changes
+    - 1_10-changes
     - in-progress
     - kb
     - updating-content

@@ -50,11 +50,7 @@ makes it from the first folder in the list that you can see, so two users can
 see two different automatic names for one store.
 
 A name that a person sets is only a label, and every user who sees the store
-sees it.
-
->[!warning]
->Do not put anything in a name that some of these users must not read, such as
->the name or the path of a storage node that they cannot see.
+sees it, also a user who cannot see all of its storage nodes.
 
 ## Rename a store
 

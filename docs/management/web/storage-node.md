@@ -1229,7 +1229,8 @@ The master and the node must both be registered by IP address.
   master keeps pushing images to it with FTP, as before.
 - The master accepts a pull only from the node's registered IP address. A node
   behind NAT cannot pull, because the master sees the NAT address. FOG cannot
-  detect NAT. See also [[#Replication address|Replication address]].
+  detect NAT. In FOG 1.10 and later, the master also accepts the node's
+  [[#Replication address|replication address]].
 
 Leave **Pull images over HTTPS** off on a node behind NAT. With the box on,
 its pulls fail, and the master does not push the image with FTP.
@@ -1275,9 +1276,9 @@ to FOG 1.7.2 and later, and to `dev-branch` now.
 
 The node signs each request with the storage node database password and the
 time. The master also checks that the request comes from the node's registered
-address. In FOG 1.10 and later, it also accepts the node's
-[[#Replication address|replication address]]. So the node sends each request from its registered address, also when
-it has more than one network address.
+address. So the node sends each request from its registered address, also when
+it has more than one network address. In FOG 1.10 and later, the master also
+accepts the node's replication address, as described at the end of this section.
 
 The registered address must be an address of the node itself. If it is not,
 curl cannot bind to it, and the pull fails. The **Integrity** tab then shows
