@@ -13,7 +13,7 @@ tags:
 # FOG 1.9 Changes
 
 FOG 1.9 is not released yet. You can test it as a release candidate
-(`updatefog.sh --channel rc`) or as a Beta (`working-1.9`). See
+(`updatefog.sh --channel rc`). The `beta` channel is now FOG 1.10. See
 [[development/release-flow|Release Flow]]. It continues
 the 1.8 line, so everything in the 1.6, 1.7 and 1.8 docs applies to 1.9. This
 page gathers the pages that describe what is new in 1.9. Each page below has

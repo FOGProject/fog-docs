@@ -28,7 +28,7 @@ pre-release such as `1.9.0-RC-2` is out, and the release `1.9.0` is not.
 | `master` | none | The last full release, and nothing after it | `1.8.1` | 1.8.1 |
 | `stable` | `stable` | The last full release, with the fixes and small improvements since then. A new build comes out on the 11th of each month | `1.8.1.1299` | 1.8.1-Stable |
 | `dev-branch` | `patches` | The fixes and small improvements for the current release. The next build of `stable` comes from here. While a release candidate is out, it gets severe fixes only | `1.8.1.1410` | 1.8.1-Patches |
-| `working-*` | `beta` follows the newest one | The next release: new features, major changes, and changes that can break something. While its release candidate is out, it takes the fixes for that candidate | `1.9.0-beta.6981` | 1.9.0-Beta |
+| `working-*` | `beta` follows the newest one | The next release: new features, major changes, and changes that can break something. While its release candidate is out, it takes the fixes for that candidate | `1.9.0-beta.6981` | 1.9.0-Beta. While its release candidate is out: 1.9.0-RC-Patches |
 | `rc-*` | `rc` | A release candidate: the next release, ready for a last test | `1.9.0-RC-1` | 1.9.0-RC-1 |
 
 An `rc-*` branch starts with the first release candidate. After the release it moves to
@@ -73,7 +73,8 @@ flowchart LR
   means a security bug, data loss, or that FOG cannot install, boot or image. Users of the
   current release must not wait for 1.9.0 for these.
 - **A new feature or a major change** is for the release after 1.9. It goes into
-  `working-1.10` when that branch exists. Until then it waits as a draft pull request.
+  `working-1.10`. A maintainer creates that branch while the candidate is out. Before
+  that, the work waits as a draft pull request.
 
 ### Always
 
@@ -108,7 +109,7 @@ gets fixes until no important problem is left.
 | `1.8.0`, `1.9.0` | A new release with new features. It comes from an `rc-*` or a `working-*` branch |
 | `1.8.1` | A named release from `dev-branch`. The maintainer makes one when `dev-branch` holds more than small fixes |
 | `1.8.1.1299` | Release 1.8.1 with 1299 commits after it, on `stable` or `dev-branch` |
-| `1.9.0-beta.6981` | A build of `working-1.9`. The number only goes up |
+| `1.9.0-beta.6981` | A build of `working-1.9`. The number only goes up. The web interface shows `1.9.0-Beta`, or `1.9.0-RC-Patches` while a 1.9.0 release candidate is out: the build has the fixes for the next candidate |
 | `1.9.0-RC-1` | The first candidate of 1.9.0 |
 
 [Version Sync Automation](version-sync-automation.md) describes how FOG makes the
