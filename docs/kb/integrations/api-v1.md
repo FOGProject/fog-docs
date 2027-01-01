@@ -905,11 +905,17 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" \
 
 - `path` is the folder on the node. Only `POST` takes it, and it cannot change later.
 - `minFree` is the minimum free space in bytes. Send a whole number, not a text.
+  In FOG 1.10 and later, a `PATCH` of a pool on an
+  [[management/web/image-stores|image store]] gives the value to every pool of
+  that store. It answers `403` when you cannot see every storage node of the store.
 - `sharedFilesystem` on `POST` is `true` when you confirm that the folder is on
   the system disk of the node, or on the disk of another folder of FOG. Without
   it, FOG refuses such a folder with `409`.
 - `notice` in the answer of a `PATCH` or a `DELETE` tells you what you must
   still do on the node. It is null when there is nothing to do.
+- In FOG 1.10 and later, `notice` in the answer of a `POST` tells you whether FOG
+  attached the folder to an image store, or why not. It is null when no other
+  folder is attached to that store.
 - A node that does not answer is not an error. The state of its pools is `unknown`.
 - `state.detail` is a sentence when the folder of the pool overlaps another
   folder of the same machine. This can happen when two storage node records
@@ -921,7 +927,7 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" \
 
 >[!info] Applies to FOG 1.10 and later
 
-These routes list, read and rename the
+These routes list, read and change the
 [[management/web/image-stores|image stores]]. They exist on `/api/v1` and on the
 unversioned routes, not on version 2.
 
@@ -929,7 +935,7 @@ unversioned routes, not on version 2.
 |---|---|---|
 | `GET /imagestore` | Lists the stores, in the order of their names, as `{"stores": [...]}`. | `storagenode.view` |
 | `GET /imagestore/<id>` | Reads one store. | `storagenode.view` |
-| `PATCH /imagestore/<id>` | Renames a store. Answers the store. | `storagenode.view` and `storagenode.edit` |
+| `PATCH /imagestore/<id>` | Changes `name`, `minFree` or both. Answers the store. | `storagenode.view` and `storagenode.edit` |
 
 A store has these fields:
 
@@ -938,18 +944,22 @@ A store has these fields:
 | `id` | The ID of the store. |
 | `name` | The name that a person set. Without one it is the storage node and the path of the first folder in `folders`. |
 | `named` | `true` when a person set the name. |
+| `minFree` | The minimum free space in bytes, `0` for none. Every storage pool of the store has it. |
 | `folders` | The folders that lead to the store, of the storage nodes that you can see. Each has `nodeID`, `nodeName`, `nodeEnabled` and `path`. |
 
-The body of a `PATCH` has the key `name` and no other:
+The body of a `PATCH` has the key `name`, the key `minFree` or both, and no other:
 
 ```json
-{"name": "Main NAS"}
+{"name": "Main NAS", "minFree": 53687091200}
 ```
 
 - The name is one line of text of at most 250 characters, with no emoji. FOG
   removes the spaces around it.
 - An empty text, or the automatic name, brings the automatic name back.
-- A bad body or name answers `400` `image_store.invalid`.
+- `minFree` is a whole number. A new value answers `403` when you cannot see every
+  storage node of the store.
+- A bad body, name or minimum answers `400` `image_store.invalid`. So does a
+  minimum for a store with no storage pool.
 - A store that does not exist answers `404` `image_store.not_found`. So does a
   store whose storage nodes you cannot see.
 - No route adds or deletes a store. FOG finds the stores itself.

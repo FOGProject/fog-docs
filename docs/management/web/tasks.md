@@ -250,6 +250,48 @@ for WIM imaging**. The message is
 `No complete WinPE media is set to "Use for WIM imaging".` See
 [[kb/troubleshooting/wim-no-media-flagged|No WinPE media is set to Use for WIM imaging]].
 
+### See the screen of a computer during a task
+
+>[!info] Applies to FOG 1.10 and later
+
+While FOS works on a task, the task list shows the text screen of that computer.
+It needs a FOS release from January 2027 or newer with Linux 7.3.
+
+1. Open **Tasks** and then **Active Tasks**.
+2. Point at the screen icon in the **Status** column for a small preview.
+3. Click the icon for the large view.
+
+The screen is new about every 3 seconds while you look at it, and every 15 seconds
+when nobody does. It is a picture of text. You cannot type in it.
+
+**Recent** keeps the last screen of a task that ended, so you can read an error
+there. FOG deletes it 7 days after FOS sent it.
+
+There is no screen for:
+
+- A debug task.
+- A computer that is not registered.
+- The post-download scripts of a deploy, and an error in them.
+
+**Who can see it:** each user who may see the task. They need `task.view`, and the
+host must be in one of their sites. The same rule is in the API:
+`GET /api/v2/tasks/{id}/screen`.
+
+>[!warning] The output of your own post-init scripts is on the screen too
+> A script that shows a password or a key must hide it first:
+>
+> ```bash
+> touch /tmp/fog.noscreen
+> # show the secret here
+> clear
+> rm -f /tmp/fog.noscreen
+> ```
+>
+> FOS sends nothing while that file exists.
+
+FOS itself does this for the one-time Secure Boot password. It clears a typed
+product key from the screen before the deploy starts.
+
 ### A task whose computer never reported back
 
 >[!info] Applies to FOG 1.9 and later
