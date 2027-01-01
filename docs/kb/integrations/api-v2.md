@@ -254,12 +254,13 @@ version 1 route, and the same site limits apply.
 | `GET /agent-tokens` | `host.view` | `GET /agent/tokens` | The list |
 | `POST /agent-tokens` | `host.create` | `POST /agent/token` | 201, with `token` |
 | `DELETE /agent-tokens/{id}` | `host.delete` | `DELETE /agent/token/{id}` | 204 |
-| `GET /agent-enrollments` | `host.view` | `GET /agent/enrollments` | The pending requests |
+| `GET /agent-enrollments` | `host.view` | `GET /agent/enrollments` | The pending requests. In FOG 1.10 and later, `filter[state]=denied` lists the denied ones |
 | `POST /agent-enrollments/{id}/actions/approve` and `/deny` | `host.edit` | `POST /agent/enrollment/{id}/{action}` | 200. The approval accepts an optional `hostId`: the host for a request with no host, see [[kb/reference/host-identity#When the MACs fit two hosts equally\|Host Identity]] |
+| `POST /agent-enrollments/{id}/actions/allow-again` | `host.edit` | `POST /agent/enrollment/{id}/allow-again` | 200. New in FOG 1.10. Moves a denied request back to pending. The body has the `decisionVersion` of the request from the denied list. A 409 says that it changed. See [[installation/client/install-fog-agent#Allow a denied agent again\|Allow a denied agent again]] |
 | `POST /hosts/{id}/actions/remove-agent-seat` | `host.edit` | `POST /host/{id}/seat/remove` | 204 |
 
 A token with a list of scopes also needs the agent scope by name:
-`agent.enroll` for a new agent token, `agent.approve` for approve and deny, and
+`agent.enroll` for a new agent token, `agent.approve` for approve, deny and allow-again, and
 `agent.revoke` for a token delete and a seat removal. `agent.*` covers all
 three.
 

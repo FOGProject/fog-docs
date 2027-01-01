@@ -964,6 +964,32 @@ The body of a `PATCH` has the key `name`, the key `minFree` or both, and no othe
   store whose storage nodes you cannot see.
 - No route adds or deletes a store. FOG finds the stores itself.
 
+## Agent requests
+
+>[!info] Applies to FOG 1.10 and later
+
+`/api/v1` has the requests of new agents. An older version answers `404` there,
+and has the list, `approve` and `deny` on the unversioned routes only. The agent
+tokens stay on the unversioned routes and on version 2.
+
+| Route | What it does | Needs |
+|---|---|---|
+| `GET /agent/enrollments` | Lists the requests that wait. With `?state=denied`, lists the denied ones. | `host.view` |
+| `POST /agent/enrollment/<id>/approve` | Approves a request that waits. | `host.edit` |
+| `POST /agent/enrollment/<id>/deny` | Denies a request that waits. | `host.edit` |
+| `POST /agent/enrollment/<id>/allow-again` | Moves a denied request back to the ones that wait. `/api/v1` only. | `host.edit` |
+
+`allow-again` needs the `decisionVersion` of the request from the denied list:
+
+```json
+{"decisionVersion": "42:9f86d081884c7d659a2feaa0c55ad015"}
+```
+
+A request that is not denied, or that changed after you read it, answers `409`.
+Read the list again. An API token with a list of scopes also needs
+`agent.approve` for the three actions. What happens after it:
+[[installation/client/install-fog-agent#Allow a denied agent again|Allow a denied agent again]].
+
 ## Fields you leave out of a create
 
 When you create an object, a field that the request leaves out takes the

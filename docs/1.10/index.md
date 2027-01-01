@@ -21,6 +21,9 @@ is new.
 
 - [[management/web/tasks#See the screen of a computer during a task|The screen of a computer]]
   in the task list, while FOS works on it, and its last screen after the task ended.
+- [[management/web/tasks#When a host already has a task|A dialog for tasks that
+  are in the way]] when you start a deploy or a capture. It lists them, and lets
+  you cancel a task or leave a host out without a new form.
 
 ## Storage nodes
 
@@ -41,8 +44,10 @@ is new.
   the [[kb/integrations/api-problems#Codes|problem codes]]
   `image_store.invalid` and `image_store.not_found`.
 
-## Tasks
+## FOG agent
 
-- [[management/web/tasks#When a host already has a task|A dialog for tasks that
-  are in the way]] when you start a deploy or a capture. It lists them, and lets
-  you cancel a task or leave a host out without a new form.
+- [[installation/client/install-fog-agent#Allow a denied agent again|Allow Again]]
+  for an agent that was denied. Pending Agents has a tab with the denied
+  requests. Someone must still approve the agent afterward.
+- [[kb/integrations/api-v1#Agent requests|The requests of new agents]] on
+  `/api/v1`, which answered 404 there before.
