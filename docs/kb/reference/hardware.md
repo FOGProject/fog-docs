@@ -37,6 +37,20 @@ brand-new machine isn't recognized, the usual fix is a newer kernel — see
 [[manual-kernel-upgrade|Manual Kernel Upgrade]], or
 [[compile-fos-kernel|Compile the FOS Kernel]] to build your own.
 
+## Hardware that Linux 7.3 no longer supports
+
+FOS Latest uses Linux 7.3 from January 2027. Linux itself removed the support for:
+
+-   Alteon AceNIC and 3Com 3C985 network cards
+-   Neterion Xframe network cards
+-   Packet Engines Hamachi and Yellowfin network cards
+-   Dave DNET, WIZnet W5300 and Xircom CardBus network cards
+-   UMC 486 processors
+
+A computer with one of these needs an older FOS release, such as
+`20270101-191130`. The older releases stay available. See
+[[manual-kernel-upgrade|Manual Kernel Upgrade]].
+
 ## Community compatibility list
 
 The most up-to-date, real-world list of what works is maintained by the community

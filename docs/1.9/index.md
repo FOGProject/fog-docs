@@ -21,6 +21,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- FOS Latest uses Linux 7.3 from January 2027. Before, it used Linux 6.18. Linux
+  removed the drivers of some old network cards, and `mount -t ntfs` no longer works
+  in your own scripts. See
+  [[kb/reference/hardware#Hardware that Linux 7.3 no longer supports|Hardware that Linux 7.3 no longer supports]].
 - A deploy of one partition (**Partition N only** on the image) changes only that
   partition. The disk keeps its own identifiers, and the types and identifiers of
   all partitions. Before, FOS wrote the values of the image to all of them. If you
