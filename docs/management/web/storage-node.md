@@ -500,7 +500,9 @@ above its minimum, and `/images` has 50 GB.
 An image store is a folder that holds images: the image folder of a storage node, and
 each of its storage pools. FOG gives each one a unique ID, so it can tell when two
 storage nodes use one folder of a NAS. FOGFileDeleter writes the ID, so a new store has
-none for a short time.
+none for a short time. In FOG 1.10 and later, the
+[[management/web/image-stores|Image Stores]] page lists the stores that your
+storage nodes lead to, with their names.
 
 | File in the image folder | What it is |
 |---|---|
@@ -1227,7 +1229,8 @@ The master and the node must both be registered by IP address.
   master keeps pushing images to it with FTP, as before.
 - The master accepts a pull only from the node's registered IP address. A node
   behind NAT cannot pull, because the master sees the NAT address. FOG cannot
-  detect NAT. See also [[#Replication address|Replication address]].
+  detect NAT. In FOG 1.10 and later, the master also accepts the node's
+  [[#Replication address|replication address]].
 
 Leave **Pull images over HTTPS** off on a node behind NAT. With the box on,
 its pulls fail, and the master does not push the image with FTP.
@@ -1274,7 +1277,8 @@ to FOG 1.7.2 and later, and to `dev-branch` now.
 The node signs each request with the storage node database password and the
 time. The master also checks that the request comes from the node's registered
 address. So the node sends each request from its registered address, also when
-it has more than one network address.
+it has more than one network address. In FOG 1.10 and later, the master also
+accepts the node's replication address, as described at the end of this section.
 
 The registered address must be an address of the node itself. If it is not,
 curl cannot bind to it, and the pull fails. The **Integrity** tab then shows
@@ -1299,13 +1303,8 @@ are IPv4 or both are IPv6, the pull over HTTPS goes between those two
 addresses. Only the pull over HTTPS uses them. With no replication address set,
 nothing changes.
 
->[!warning] The master refuses these pulls
->The master does not yet accept a pull from a replication address. When a node
->and its master both have one, of the same family, the master answers 403 and
->the node's pulls fail. The fallback does not help, because the master did
->answer. The master does not push the image with FTP either. Until this changes,
->leave **Replication Address** empty on the master of a group that has a node
->which pulls over HTTPS.
+The master accepts a signed pull from the registered address of the node and
+from its replication address.
 
 The two settings are on the **General** tab of the node's edit page, under
 **Pull images over HTTPS**:

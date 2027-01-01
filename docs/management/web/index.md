@@ -49,6 +49,7 @@ Documentation related to how to use the web management ui.
 - [[groups|Group Management]]
 - [[images|Image Management]]
 - [[storage-node|Storage Node Management]]
+- [[image-stores|Image Stores]] — FOG 1.10 and later
 - [[remote-fog-servers|Remote FOG Servers]] — FOG 1.7.2 and later
 - [[snapins|Snapin Management]]
 - [[software|Software Management]] — FOG 1.6 and later

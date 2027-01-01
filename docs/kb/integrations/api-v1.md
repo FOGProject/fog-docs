@@ -8,6 +8,7 @@ context_id: api-v1
 tags:
     - 1_7-changes
     - 1_9-changes
+    - 1_10-changes
     - in-progress
     - kb
     - updating-content
@@ -915,6 +916,43 @@ $ curl -s -X POST -H "Authorization: Bearer $TOKEN" \
   prove to be one machine after you added the pool. Deploys and captures do not
   stop. Move one of the two folders, because a delete in one can remove files of
   the other.
+
+## Image stores
+
+>[!info] Applies to FOG 1.10 and later
+
+These routes list, read and rename the
+[[management/web/image-stores|image stores]]. They exist on `/api/v1` and on the
+unversioned routes, not on version 2.
+
+| Route | What it does | Needs |
+|---|---|---|
+| `GET /imagestore` | Lists the stores, in the order of their names, as `{"stores": [...]}`. | `storagenode.view` |
+| `GET /imagestore/<id>` | Reads one store. | `storagenode.view` |
+| `PATCH /imagestore/<id>` | Renames a store. Answers the store. | `storagenode.view` and `storagenode.edit` |
+
+A store has these fields:
+
+| Field | Meaning |
+|---|---|
+| `id` | The ID of the store. |
+| `name` | The name that a person set. Without one it is the storage node and the path of the first folder in `folders`. |
+| `named` | `true` when a person set the name. |
+| `folders` | The folders that lead to the store, of the storage nodes that you can see. Each has `nodeID`, `nodeName`, `nodeEnabled` and `path`. |
+
+The body of a `PATCH` has the key `name` and no other:
+
+```json
+{"name": "Main NAS"}
+```
+
+- The name is one line of text of at most 250 characters, with no emoji. FOG
+  removes the spaces around it.
+- An empty text, or the automatic name, brings the automatic name back.
+- A bad body or name answers `400` `image_store.invalid`.
+- A store that does not exist answers `404` `image_store.not_found`. So does a
+  store whose storage nodes you cannot see.
+- No route adds or deletes a store. FOG finds the stores itself.
 
 ## Fields you leave out of a create
 
