@@ -211,6 +211,10 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
   later than in FOG 1.8.
 - [[kb/integrations/api-versioning#The unversioned routes are frozen|API versioning]]:
   every answer on the unversioned API prefix carries a `Deprecation` header
+- [[management/web/plugins#Notification plugins move into FOG in 1.10|The API of the Slack, ntfy and Pushbullet plugins]]
+  gets a new address in FOG 1.10, because notifications become a part of FOG.
+  Nothing changes in 1.9. A script that uses these addresses needs a change before
+  you upgrade to 1.10.
 - [[management/web/images#Old files of a failed capture (FOG 1.9)|Files of a failed capture]]:
   the files of a capture over HTTPS that failed are deleted after 7 days. Before,
   they stayed until you deleted them. The 7 days count from the last change in

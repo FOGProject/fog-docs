@@ -295,11 +295,11 @@ this page for how it differs on the older line.
 | **helloworld** | A skeleton example plugin — the reference for people writing their own |
 | **ldap** | Authenticate FOG users against an LDAP or Active Directory server. Needs your distribution's `php-ldap` package. See [[management/web/ldap\|LDAP Authentication]] |
 | **location** | Point hosts at the storage node local to their site, for sites with more than one place to fetch an image from. FOG 1.8 and earlier. See [[#Location and OU are retired in FOG 1.9\|Location and OU are retired in FOG 1.9]] |
-| **ntfy** | Notifications via ntfy.sh or your own ntfy server |
+| **ntfy** | Notifications via ntfy.sh or your own ntfy server. Moves into FOG in 1.10. See [[#Notification plugins move into FOG in 1.10\|Notification plugins move into FOG in 1.10]] |
 | **oidc** | Sign in to FOG with an OpenID Connect identity provider (Entra ID, Keycloak, Okta, ...). See [[oidc\|OpenID Connect Sign-in]] |
 | **ou** | Predefine Active Directory OUs and associate them with hosts. Directory Groups replaces it. See [[directory-groups\|Directory Groups]]. FOG 1.8 and earlier. See [[#Location and OU are retired in FOG 1.9\|Location and OU are retired in FOG 1.9]] |
-| **pushbullet** | Pushbullet notifications |
-| **slack** | Slack notifications |
+| **pushbullet** | Pushbullet notifications. Moves into FOG in 1.10. See [[#Notification plugins move into FOG in 1.10\|Notification plugins move into FOG in 1.10]] |
+| **slack** | Slack notifications. Moves into FOG in 1.10. See [[#Notification plugins move into FOG in 1.10\|Notification plugins move into FOG in 1.10]] |
 | **subnetgroup** | Assign hosts to groups automatically based on their IP subnet |
 | **taskstateedit** | Create and edit FOG's task states |
 | **tasktypeedit** | Create and edit FOG's task types |
@@ -456,6 +456,29 @@ Full Host Registration does not ask for an OU. Set the OU on the host, or use
 >set (it still has `accesscontrol` and `site`, since 1.6's roles and core
 >Sites replace them). See the [1.5 version](https://docs.fogproject.org/en/1.5/management/web/plugins/) of
 >this page.
+
+### Notification plugins move into FOG in 1.10
+
+>[!info] Planned for FOG 1.10. Nothing changes in FOG 1.9
+
+Notifications become a part of FOG, so the **slack**, **ntfy** and
+**pushbullet** plugins are retired in FOG 1.10.
+
+- **Your setup:** the upgrade to 1.10 moves each active setup, and it reports a
+  setup that it cannot move.
+- **The API:** it stays, but FOG itself has it and no longer a plugin. So its
+  addresses change. This matters only when a script of yours adds, reads or
+  changes these setups through the API.
+
+| Address in FOG 1.9 | In FOG 1.10 |
+|---|---|
+| `/api/v2/ext/slack-accounts` | `/api/v2/notification-channels` |
+| `/api/v2/ext/ntfy-topics` | `/api/v2/notification-channels` |
+| `/api/v2/ext/pushbullet-accounts` | `/api/v2/notification-channels` |
+| `slack`, `ntfy` and `pushbullet` in version 1 and in the addresses without a version | `/api/v2/notification-channels` |
+
+The old addresses stop in FOG 1.10. The fields of the new one are not final. The
+documentation of FOG 1.10 will describe them.
 
 ### Subnet lists of a subnet group
 

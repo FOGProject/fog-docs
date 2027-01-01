@@ -238,6 +238,11 @@ change. If you generated your client, generate it again.
 while the plugin is on. The plugins that FOG ships follow this same policy. The
 author of any other plugin decides about the fields of that plugin.
 
+**One exception: notifications.** The Slack, ntfy and Pushbullet plugins become a
+part of FOG in 1.10. Their API stays, but at an address of FOG itself, and the
+addresses of the plugins stop in 1.10. See
+[[management/web/plugins#Notification plugins move into FOG in 1.10|Notification plugins move into FOG in 1.10]].
+
 Write your client for this:
 
 - Accept a field that you do not know.
