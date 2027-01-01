@@ -9,6 +9,7 @@ context_id: storage-node
 tags:
     - 1_7-changes
     - 1_9-changes
+    - 1_10-changes
     - storage
     - storage-node
     - management
@@ -1224,7 +1225,8 @@ The master and the node must both be registered by IP address.
 - A master registered by host name stores no pin, so its nodes stay on FTP.
 - A node registered by host name does not pull, even with the box on. The
   master keeps pushing images to it with FTP, as before.
-- The master accepts a pull only from the node's registered IP address. A node
+- The master accepts a pull only from the node's registered IP address. See
+  also [[#Replication address|Replication address]]. A node
   behind NAT cannot pull, because the master sees the NAT address. FOG cannot
   detect NAT.
 
@@ -1283,6 +1285,88 @@ this message, with the registered address in it:
 
 [[kb/reference/https-deploy#Replication over HTTPS|HTTPS Image Deploy]] has the
 details.
+
+### Replication address
+
+>[!info] Applies to FOG 1.10 and later
+
+A storage node can have a second address, on a separate network for image
+copies. When a node and the master of its storage group both have one, and both
+are IPv4 or both are IPv6, the pull over HTTPS goes between those two
+addresses. Only the pull over HTTPS uses them. With no replication address set,
+nothing changes.
+
+>[!warning] The master refuses these pulls
+>The master does not yet accept a pull from a replication address. When a node
+>and its master both have one, of the same family, the master answers 403 and
+>the node's pulls fail. The fallback does not help, because the master did
+>answer. The master does not push the image with FTP either. Until this changes,
+>leave **Replication Address** empty on the master of a group that has a node
+>which pulls over HTTPS.
+
+The two settings are on the **General** tab of the node's edit page, under
+**Pull images over HTTPS**:
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Replication Address** | One IPv4 or IPv6 address of this node on the separate network. Set it on the node and on the master. Leave it empty to use the normal network. Not shown for external storage. | Empty |
+| **Use the normal network when the replication network fails** | Lets the pull of this node use the normal network when no connection can be made on the replication network. Shown on a node that is not the master or external storage, when **Pull images over HTTPS** is checked and **Replication Address** is not empty. | Off |
+
+The node must still meet every condition in
+[[#When a node pulls over HTTPS|When a node pulls over HTTPS]]. The node sends
+its requests from its replication address, so that address must be an address of
+the node itself. If it is not, curl cannot bind to it, and the **Integrity** tab
+shows this message:
+
+    cannot send from <address>, the replication address of this node, because it is not an address of this machine
+
+#### Addresses that FOG refuses
+
+FOG checks a replication address when you change it, on the edit page, through
+the API and on an import. It refuses:
+
+- A host name. The message is
+  `The replication address must be an IPv4 or IPv6 address, not a hostname`.
+- An address that no storage node can use, such as a loopback or link-local
+  address.
+- The **IP Address** of this node. The message is
+  `The replication address must not be the address that this storage node is registered with.`
+- An address that a node with another **IP Address** already uses. The message
+  is `Another storage node already uses this address.` It does not name that
+  node.
+
+An empty field is accepted. In the API the fields are `replicationIP` and
+`replicationFallback`. In the v2 API they are `replicationIp` and
+`replicationFallback`. The export and the import have them too.
+
+#### When the pull uses the normal network
+
+If only the master has a replication address, the pull works as before. If only
+the pulling node has one, or one address is IPv4 and the other IPv6, the pull
+also works as before. In those two cases the node log gives the reason once a
+day:
+
+    Storage node <node> has a replication address, but the master of its storage group has none. The pull uses the normal network.
+    The replication addresses of storage node <node> and of the master of its storage group are not both IPv4 or both IPv6. The pull uses the normal network.
+
+If the replication settings cannot be read from the database, the pull also uses
+the normal network, also with the fallback off.
+
+#### When the replication network fails
+
+With the fallback off, a pull that cannot connect on the replication network
+fails.
+
+With the fallback on, the node sends the request once more on the normal network
+when no connection was made: the connection failed or timed out, or the node
+could not send from its replication address. The rest of that image then uses
+the normal network. The next image tries the replication network again. The node
+log shows this line:
+
+    Storage node <node>: no connection to the master at <address> on the replication network (<error>). The rest of this image uses the normal network.
+
+An answer from the master, a wrong certificate and a transfer that is cut off do
+not fall back.
 
 ### Chunk replication
 
