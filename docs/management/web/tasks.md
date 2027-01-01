@@ -83,6 +83,32 @@ A multicast image send transmits one image to many machines at once. It can be s
 
 See [Multicast Sessions](multicast.md) for how sessions are created and joined, and for the settings that control how many can run at once.
 
+### When a host already has a task
+
+>[!info] Applies to FOG 1.10 and later
+
+A host can have only one imaging task at a time. When you start a deploy or a capture and a task is in the way, FOG creates nothing. It opens a dialog above the task form and keeps the form with all your options.
+
+The dialog lists each task that is in the way, with its host, type, state and the time it was created. Click the number of a task to open it in **Active Tasks**. Select one or more rows, then use the buttons:
+
+| Button | What it does |
+|---|---|
+| **Cancel selected tasks** | Asks first and says what stops, for example a capture that runs. Then it cancels the selected tasks. |
+| **Leave selected hosts out** | Takes the hosts of the selected rows out of the new task. Their tasks go on. The form then shows how many hosts get the task. |
+| **Cancel their queued tasks and include them** | Only for a group, and only when a task in the way is still queued. It cancels the queued tasks and creates the new task for those hosts at once. A task that already runs goes on, and its host is left out. It does not ask again. |
+| **Leave out all busy hosts** | Only for more than one host. For a group, it creates the task for the other hosts at once. For hosts that you ticked in the list of hosts, it only takes the busy ones out. |
+| **Close** | Changes nothing. |
+
+Canceling a task or leaving out selected hosts does not create the new task. Review the form, then click **Retry task creation**. FOG checks the hosts again.
+
+- A task that changed after the dialog opened is not canceled. FOG says that the task changed. Retry to see its state now.
+- A task that you may not see has no row. The dialog then says that other tasks are also in the way.
+- **Cancel selected tasks** needs the `task.task` permission.
+- A snapin task of the host is not in the way: a deploy cancels it, as [[management/web/tasks#Queued snapins, Deploy and Capture|Queued snapins, Deploy and Capture]] says.
+- A task for a later time does not ask. The quick deploy button in the list of hosts does not open the dialog.
+
+In the API v2, send `reportTaskConflicts` as `true` with the new task. The answer is then a 409 with the tasks that are in the way.
+
 ### Queued snapins, Deploy and Capture
 
 >[!info] FOG 1.6 and later
@@ -249,6 +275,48 @@ FOG also refuses a new WIM task when no complete WinPE media is set to **Use
 for WIM imaging**. The message is
 `No complete WinPE media is set to "Use for WIM imaging".` See
 [[kb/troubleshooting/wim-no-media-flagged|No WinPE media is set to Use for WIM imaging]].
+
+### See the screen of a computer during a task
+
+>[!info] Applies to FOG 1.10 and later
+
+While FOS works on a task, the task list shows the text screen of that computer.
+It needs a FOS release from January 2027 or newer with Linux 7.3.
+
+1. Open **Tasks** and then **Active Tasks**.
+2. Point at the screen icon in the **Status** column for a small preview.
+3. Click the icon for the large view.
+
+The screen is new about every 3 seconds while you look at it, and every 15 seconds
+when nobody does. It is a picture of text. You cannot type in it.
+
+**Recent** keeps the last screen of a task that ended, so you can read an error
+there. FOG deletes it 7 days after FOS sent it.
+
+There is no screen for:
+
+- A debug task.
+- A computer that is not registered.
+- The post-download scripts of a deploy, and an error in them.
+
+**Who can see it:** each user who may see the task. They need `task.view`, and the
+host must be in one of their sites. The same rule is in the API:
+`GET /api/v2/tasks/{id}/screen`.
+
+>[!warning] The output of your own post-init scripts is on the screen too
+> A script that shows a password or a key must hide it first:
+>
+> ```bash
+> touch /tmp/fog.noscreen
+> # show the secret here
+> clear
+> rm -f /tmp/fog.noscreen
+> ```
+>
+> FOS sends nothing while that file exists.
+
+FOS itself does this for the one-time Secure Boot password. It clears a typed
+product key from the screen before the deploy starts.
 
 ### A task whose computer never reported back
 

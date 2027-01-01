@@ -161,7 +161,7 @@ Version 1 serves these by fixed routes. Version 2 makes them resources.
 | `DELETE /bootpin/{id}` | `DELETE /boot-pins/{id}` |
 | `GET /agent/tokens`, `POST /agent/token`, `DELETE /agent/token/{id}` | `GET`, `POST /agent-tokens`, `DELETE /agent-tokens/{id}` |
 | `GET /agent/enrollments` | `GET /agent-enrollments`, limited to your sites |
-| `POST /agent/enrollment/{id}/{action}` | `POST /agent-enrollments/{id}/actions/approve` or `/deny` |
+| `POST /agent/enrollment/{id}/{action}` | `POST /agent-enrollments/{id}/actions/approve`, `/deny`, or `/allow-again` in FOG 1.10 and later |
 | `POST /host/{id}/seat/remove` | `POST /hosts/{id}/actions/remove-agent-seat` |
 
 The permissions are the same as in version 1. The bodies differ in three

@@ -284,7 +284,8 @@ reason is shown:
 Approving issues the certificate, which the agent collects on its next
 attempt, every five minutes while pending. Denying pins the key as refused.
 A denied agent keeps asking hourly and keeps being refused until it is
-enrolled with a new key, which means deleting its state directory.
+enrolled with a new key, which means deleting its state directory. In FOG 1.10
+and later, you can also [[#Allow a denied agent again|allow it again]].
 
 Once enrolled, every request is mutual TLS and the certificate maps to the
 host record. Renames, address changes and DHCP moves do not touch it. The
@@ -292,6 +293,33 @@ certificate lasts one year and the agent renews it over its existing
 session inside the last 120 days. If the host is deleted from FOG, or a
 different key is approved for the same OS of that host, the old certificate
 stops working at once and the agent goes back to pending.
+
+### Allow a denied agent again
+
+>[!info] Applies to FOG 1.10 and later
+
+An agent that someone denied by mistake does not need a new key:
+
+1. Open **Host Management → Pending Agents** and select the **Denied** tab.
+2. Select one or more requests.
+3. Click **Allow Again**, and confirm.
+4. Open the **Pending** tab, select the same requests, and approve them.
+
+**Allow Again** only moves the request back to **Pending**. It issues no
+certificate. Someone must still click **Approve**: an enrollment token, a recent
+deploy or another FOG server never approves such a request.
+
+- The agent keeps its key and its host. You do nothing on the computer.
+- A denied agent asks once an hour. So it can take up to an hour until it
+  collects its certificate after the approval.
+- The audit log records who allowed the request again.
+- You need the same permission as for **Approve** and **Deny**.
+- When another person changed the request in the meantime, FOG changes nothing and
+  asks you to load the page again.
+
+A program can do the same with the API, see
+[[kb/integrations/api-v1#Agent requests|version 1]] or
+[[kb/integrations/api-v2#Webhooks, boot PINs and agents|version 2]].
 
 ## Several FOG servers on one name
 

@@ -392,6 +392,7 @@ echo " * example.sh: no Windows partition found"
   Windows did not shut down cleanly, read-only and reports no error, so your
   changes fail. One user also reported a `sed -i` on an `ntfs3` mount that
   hung, so the task never finished. The same write through `ntfs-3g` worked.
+  `mount -t ntfs` does not work at all with the FOS releases that use Linux 7.3.
 
 ## Post-init scripts
 
