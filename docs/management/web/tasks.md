@@ -95,7 +95,7 @@ The dialog lists each task that is in the way, with its host, type, state and th
 |---|---|
 | **Cancel selected tasks** | Asks first and says what stops, for example a capture that runs. Then it cancels the selected tasks. |
 | **Leave selected hosts out** | Takes the hosts of the selected rows out of the new task. Their tasks go on. The form then shows how many hosts get the task. |
-| **Cancel their queued tasks and include them** | Only for a group, and only when no task in the list has started. It cancels the queued tasks and creates the new task for all hosts. It does not ask again. |
+| **Cancel their queued tasks and include them** | Only for a group, and only when a task in the way is still queued. It cancels the queued tasks and creates the new task for those hosts at once. A task that already runs goes on, and its host is left out. It does not ask again. |
 | **Leave out all busy hosts** | Only for more than one host. For a group, it creates the task for the other hosts at once. For hosts that you ticked in the list of hosts, it only takes the busy ones out. |
 | **Close** | Changes nothing. |
 
