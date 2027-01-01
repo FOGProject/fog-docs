@@ -21,6 +21,17 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 
 ## Behavior changes
 
+- A deploy of one partition (**Partition N only** on the image) changes only that
+  partition. The disk keeps its own identifiers, and the types and identifiers of
+  all partitions. Before, FOS wrote the values of the image to all of them. If you
+  restore the partitions of an image one by one, for example the EFI partition and
+  then Windows, or if a Linux starts with `PARTUUID`, the boot files can name the
+  identifiers of the image, and the computer may not start. Deploy the whole image
+  once: after that, the disk has them. See [[management/web/images|Images]].
+- **Enroll Secure Boot** changes no key when the FOG server does not answer, or
+  when the task was canceled or replaced. The screen says so. If the server did not
+  answer, the task runs again at the next network boot. Before, FOS enrolled
+  anyway.
 - A deploy, a capture or a multicast of one host is refused while a wipe, a
   firmware update or another task runs on that host. Before, FOG canceled that
   task without a question. Cancel it first if the host was turned off during the
