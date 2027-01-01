@@ -155,7 +155,8 @@ on the node.
 
 ### Limits
 
-- The master accepts a request only from the node's registered address. The
+- The master accepts a request only from the node's registered address, and in
+  FOG 1.10 and later also from its replication address. The
   node sends from that address, also when it has more than one network
   address. The registered address must be an address of the node itself. If it
   is not, curl cannot bind to it, and the pull fails with a message that names
@@ -163,8 +164,7 @@ on the node.
   `cannot send from 10.0.0.7, the registered address of this node, because it is not an address of this machine`
 - In FOG 1.10 and later, a node and its master can each have a
   [[management/web/storage-node#Replication address|replication address]] for
-  the pull. Read the warning there before you set one.
-- The node signs each request with the storage node database password and the
+  the pull.- The node signs each request with the storage node database password and the
   time. Keep the clocks of the master and the node within five minutes of each
   other.
 

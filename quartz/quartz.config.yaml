@@ -205,7 +205,7 @@ plugins:
             "kb/troubleshooting": ["database-schema-update", "primary-mac-address-issues"],
             "management/fos": ["using-fog-boot-menu"],
             "management/server": ["install-fogsettings", "supported-customizations", "fog-share"],
-            "management/web": ["users", "roles", "oidc", "local-login", "ad-integration", "ldap", "site-scoping", "audit-log", "groups", "hosts", "images", "storage-node", "snapins", "printers", "tasks", "multicast", "reports", "dashboard", "service", "config", "network", "certificates", "plugins", "fog-agent", "agent-self-update", "agent-wake-relay"],
+            "management/web": ["users", "roles", "oidc", "local-login", "ad-integration", "ldap", "site-scoping", "audit-log", "groups", "hosts", "images", "storage-node", "image-stores", "snapins", "printers", "tasks", "multicast", "reports", "dashboard", "service", "config", "network", "certificates", "plugins", "fog-agent", "agent-self-update", "agent-wake-relay"],
           }
 
           if (!a.isFolder && !b.isFolder) {

@@ -67,6 +67,7 @@ const EXPLICIT_ORDER = {
     "hosts",
     "images",
     "storage-node",
+    "image-stores",
     "snapins",
     "printers",
     "tasks",
