@@ -94,6 +94,7 @@ or github issues to report the problem and get help.
 - [[surface-restarts-after-nbp-download|New Surface Restarts After "NBP file downloaded successfully"]] — workaround on dev-branch
 - [[black-screen-after-init-xz|Black Screen After init.xz at a Network Boot]] — a setting on the hardware model in FOG 1.9 and later
 - [[canceled-wipe-still-erases|A Canceled Wipe Still Erases the Disk]] — fixed in FOS Latest 20261230-105020 and 20261230-135141
+- [[deploy-cancels-running-task|A Deploy Cancels a Wipe or a Firmware Update That Runs]] — fixed on `dev-branch`
 - [[task-waits-for-enter|A Task Waits for Enter Before It Restarts or Shuts Down]] — fixed in FOS Latest 20261230-091327
 - [[full-windows-partition-not-expanded|Windows Is Not Expanded to a Larger Disk]] — fixed in FOS Latest 20261230-135141
 - [[check-tasks-use-only-one-disk|Disk Surface Test, Test Disk or File Recovery Uses Only One Disk]] — fixed in FOS Latest 20261203-135316
