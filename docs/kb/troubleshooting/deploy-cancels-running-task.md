@@ -42,8 +42,11 @@ Nothing is canceled and nothing is created.
   Cancel it in **Active Tasks**, then start the deploy.
 - A task that still waits is replaced, as before. A snapin task is replaced too,
   also when it runs.
-- **Enroll Secure Boot**, **Debug** and **Memtest** show as queued while they run.
-  A deploy still replaces them.
+- **Debug** and **Memtest** show as queued while they run. A deploy still replaces
+  them.
+- **Enroll Secure Boot** shows as **In-Progress** while it runs, and a deploy does
+  not replace it. This needs a FOS release from after 1 January 2027. With an
+  older one the task shows as queued, and a deploy still replaces it.
 
 ## Workaround for older versions
 
