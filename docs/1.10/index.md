@@ -17,6 +17,11 @@ applies to 1.10. This page gathers the pages that describe what is new in 1.10.
 Each page below has an "Applies to FOG 1.10 and later" note on the section that
 is new.
 
+## Tasks
+
+- [[management/web/tasks#See the screen of a computer during a task|The screen of a computer]]
+  in the task list, while FOS works on it, and its last screen after the task ended.
+
 ## Storage nodes
 
 - [[management/web/storage-node#Replication address|A replication address]] on
