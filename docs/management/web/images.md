@@ -407,6 +407,13 @@ save the image again.
         master boot record, none of the partition contents.
     -   **Partition _N_ only** — a single specific partition (1 through 10).
 
+>[!note] A deploy of one partition writes only that partition
+>The partition table, and the types and identifiers of all partitions, stay as
+>they are on the disk. A FOS older than 2027-01-01 also wrote the identifiers
+>and the types of all partitions from the image. On a disk with another layout
+>than the image, Windows can then hide a data partition. Its data is still
+>there: set the partition type back, for example with `gdisk`, to see it again.
+
 -   Most images use **Everything**; the other options are for special cases
     where you only need part of a disk.
 
