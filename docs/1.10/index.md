@@ -22,6 +22,11 @@ is new.
 - [[management/web/storage-node#Replication address|A replication address]] on
   a storage node, for the pull of images over HTTPS on a separate network.
 
+## Storage Sync
+
+- [[management/web/storage-sync#Operation counts and next planned check|Background Operations]]
+  shows authorized counts by state and the next planned image verification check.
+
 ## Image stores
 
 - [[management/web/image-stores|Image Stores]], a page in **Infrastructure** that

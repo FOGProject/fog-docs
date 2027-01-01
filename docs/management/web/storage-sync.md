@@ -5,6 +5,7 @@ context_id: storage-sync
 tags:
     - 1_7-changes
     - 1_9-changes
+    - 1_10-changes
     - storage
     - storage-node
     - post-download
@@ -805,6 +806,48 @@ node, or for an image that is being moved, does not get this reason.
 FOG reads this from the settings each time it reads the rows. So the reason
 goes away at the next read after you turn on the pool. The **Integrity** tab of
 the image [[management/web/images#A storage pool that is turned off|says the same]].
+
+#### Operation counts and next planned check
+
+>[!info] Applies to FOG 1.10 and later
+
+The summary above the table counts records you have permission to see. The
+counts cover all authorized records, including rows beyond the table limit.
+The **Operation** filter also selects the summary row. The **Status** filter
+and search only filter the detail table.
+
+![[storage-sync-background-operations-summary.png|Background Operations summary showing counts and the next planned verification check]]
+
+| Column | Meaning |
+|---|---|
+| **Queued** | The service has a recorded request or pending work. A current request can take precedence over a previous result for the same record. |
+| **Running (last reported)** | The service last recorded a running phase. The worker's current activity is unconfirmed. |
+| **Completed** | The latest applicable result or a retained request or generation records success. |
+| **Failed** | The latest applicable result or retained request records a failure. The detail table can show other conditions such as pauses, refusals and expired observations. |
+
+Each record can count in one column. The unit depends on the operation.
+
+| Operation | What it counts |
+|---|---|
+| Remote Image Synchronization | One link to a remote image. An eligible pull request, recorded pull or move, confirmed last success, or explicit failure can count. Paused and unresolved links remain visible as detail states where permitted. |
+| Image Integrity Verification | One image and storage node pair. An open check can count as queued. Current, applicable verification results count as completed or failed. |
+| Image Archive | One retained archive generation. Pending generations count as queued and archived generations count as completed. A broken archive remains a detail state. |
+| Image Restore | One restore request. Reconstruction and placement are running phases. |
+| Chunk Index Generation and Storage Node Image Replication | The detail rows show index availability or copy observations. Execution counts are unavailable. |
+
+**0** means that the operation can supply that count and no authorized
+records match. **Not available** means that the operation cannot supply that
+count. The summary describes recorded states and retained results and can
+change as FOG updates or removes records.
+
+**Next planned check** shows the next trigger of the configured image
+verification schedule in your display time zone. FOG shows it when the
+schedule is valid and enabled and you can see an eligible image and storage
+node pair. The service decides when the check actually starts. Other
+operations show **Not available** in this column.
+
+The summary and table refresh together while the tab is open. If a refresh
+fails, the previous counts and planned time are cleared.
 
 #### Filters, limit and refresh
 
