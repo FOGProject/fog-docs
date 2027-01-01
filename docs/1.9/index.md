@@ -540,8 +540,11 @@ an "Applies to FOG 1.9 and later" note on the section that is new.
 - **Active Tasks** shows the elapsed time and the time left, the size that is copied,
   and the speed in columns of their own. Before, they were in the **Progress**
   column. A narrow window folds them into the details of the row.
-- **Task Management** has one **Pause Reload** button, beside the tabs. It stops
-  the refresh of every tab. Before, each tab had its own.
+- **Task Management** has its tabs in a list on the left, as the Overview pages
+  do. **Active Tasks** is open at the start.
+- **Pause** is a button after **Refresh** in each list of **Task Management**. It
+  stops the automatic refresh of all the lists, and then reads **Continue**.
+  **Refresh** still works. Before, each tab had its own **Pause Reload**.
 - Each block of commands or example text on a page has a **Copy** button
 - Group any sortable list by one of its columns; FOG remembers it for you. See
   [[management/web/list-layout#Group a list by a column|Group a list by a column]].
