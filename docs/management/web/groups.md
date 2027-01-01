@@ -510,6 +510,11 @@ Deploy that registration creates when you answer **y** to *Would you like to
 deploy image to this computer now?*. A custom task type with `type=up` or
 `type=down` counts as an imaging task.
 
+>[!info] FOG 1.10 and later
+>The dialog is new. It also lets you cancel one task or leave out one host. See
+>[[management/web/tasks#When a host already has a task|When a host already has a task]].
+>The table below describes FOG 1.7 to 1.9.
+
 If a member has a task, FOG creates nothing yet. It shows **Some hosts already
 have a task**, with a list of each host, its task, and the task's state. You
 choose:
