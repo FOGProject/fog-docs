@@ -276,7 +276,7 @@ The channels map to branches like this:
 | Channel | Branch | What it is |
 |---|---|---|
 | `stable` | `stable` | the last release, then a new build with its fixes each month |
-| `patches` | `dev-branch` | the fixes for the last release, before the monthly build |
+| `patches` | `dev-branch` | the fixes for the last release, before the monthly build. While a release candidate is out, severe fixes only |
 | `beta` | the newest `working-*` | a development line, when one is open |
 | `rc` | the newest `rc-*` | the current release candidate, if one is published |
 
