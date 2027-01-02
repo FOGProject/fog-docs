@@ -30,6 +30,14 @@ is new.
 - [[management/web/storage-node#Replication address|A replication address]] on
   a storage node, for the pull of images over HTTPS on a separate network.
 
+## Host identity
+
+- [[kb/reference/host-identity#The modes|A new server identifies hosts by their hardware]]:
+  `FOG_HOST_IDENTIFY_SMBIOS` starts on **Register**. A server that you update keeps
+  its value. After a new mainboard with another serial number, a computer starts as
+  not registered, and its task waits. Use
+  [[management/fos/using-fog-boot-menu#Replace Existing Host|Replace Existing Host]] then.
+
 ## Image stores
 
 - [[management/web/image-stores|Image Stores]], a page in **Infrastructure** that
