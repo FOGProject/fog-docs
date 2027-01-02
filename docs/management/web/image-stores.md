@@ -70,6 +70,27 @@ A storage node that pulls over HTTPS asks its master node for this proof. When
 the master node does not answer, the node changes nothing and asks again in the
 next pass.
 
+## Checks, sizes and deletes
+
+The files of a store are read once, not once for each storage node.
+
+| Work | Who does it | When that node is off |
+| --- | --- | --- |
+| Image Verify | The master node reads the files. Each other node of the store takes its result, after the proof with a small file. | The other node reads the files itself, at the latest after about a day. |
+| Chunk index | The master node. | Another node of the store. |
+| Image size | The master node is measured. | FOG measures through another node of the store. |
+| Delete | The first node that answers deletes the files. The others find nothing to do. | Its part of the delete waits until it answers. |
+
+- A node waits for a check that the master node still has to do: up to 6 hours
+  after a capture or a repair, and up to 24 hours for the schedule. Then it reads
+  the files itself. Until it has a result, the image is not **Verified** on this
+  node. With Require Verified on, the node does not deploy the image in that time.
+- When you start a check of one node by hand, that node always reads the files.
+- The master node must serve images over HTTPS, which is on by default. When it
+  is off, each node reads the files itself. The node does not need **Pull images
+  over HTTPS**.
+- When the master node does not use the store, its nodes each read the files.
+
 ## Names
 
 A store that nobody named has an automatic name, `<storage node>: <path>`. FOG

@@ -40,6 +40,10 @@ is new.
   A user who cannot see every storage node of a store cannot change it.
 - [[management/web/image-stores#When you add a storage pool on a known store|A storage pool on a known image store]]
   is attached at once.
+- [[management/web/image-stores#Checks, sizes and deletes|Image Verify reads a shared store once]].
+  The other storage nodes of the store take the result of the master node. After
+  a capture, a node waits up to 6 hours for that result before it reads the files
+  itself. Before, each node read all the files.
 - [[kb/integrations/api-v1#Image stores|API routes for the image stores]], with
   the [[kb/integrations/api-problems#Codes|problem codes]]
   `image_store.invalid` and `image_store.not_found`.
