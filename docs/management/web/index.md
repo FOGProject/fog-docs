@@ -42,6 +42,7 @@ Documentation related to how to use the web management ui.
 - [[site-scoping|Site Scoping]]
 - [[audit-log|Audit Log]]
 - [[webhooks|Webhooks]] — FOG 1.9 and later
+- [[client-certificates|Client Certificates]] — FOG 1.10 and later
 
 **Imaging Objects**
 
