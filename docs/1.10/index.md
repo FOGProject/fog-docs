@@ -17,6 +17,13 @@ applies to 1.10. This page gathers the pages that describe what is new in 1.10.
 Each page below has an "Applies to FOG 1.10 and later" note on the section that
 is new.
 
+## The web interface
+
+- The address of a page names the open tab, for example
+  `?node=host&sub=edit&id=42#host-software`. Back, Forward, a reload, a bookmark
+  and a link that you send open the same tab again. Text that you did not save
+  does not come back.
+
 ## Tasks
 
 - [[management/web/tasks#See the screen of a computer during a task|The screen of a computer]]
