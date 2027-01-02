@@ -37,6 +37,12 @@ is new.
 - [[management/web/storage-node#Replication address|A replication address]] on
   a storage node, for the pull of images over HTTPS on a separate network.
 
+## Client certificates
+
+- [[management/web/client-certificates|Client Certificates]], a list of the CA
+  certificates that the computers must trust, with a permission of its own. Only
+  a role with full access has it after the update.
+
 ## Host identity
 
 - [[kb/reference/host-identity#The modes|A new server identifies hosts by their hardware]]:
