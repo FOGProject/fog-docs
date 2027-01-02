@@ -85,8 +85,13 @@ The files of a store are read once, not once for each storage node.
   after a capture or a repair, and up to 24 hours for the schedule. Then it reads
   the files itself. Until it has a result, the image is not **Verified** on this
   node. With Require Verified on, the node does not deploy the image in that time.
-- When you start a check by hand, the node always reads the files. So if the master
-  node goes off after a capture, click **Verify** to skip the wait.
+- When you start a check by hand, the node always reads the files.
+- After a capture, only the master node can record the list of the new files. So if
+  the master node goes off before it checked the new version, the other nodes cannot
+  show it as **Verified**, also not when you click **Verify**. They show
+  `There is no manifest yet.` Start the FOGImageVerify service of the master node again.
+- A node takes the result for a new version at its next full pass, by default once an
+  hour.
 - The master node must serve images over HTTPS, which is on by default. When it
   is off, each node reads the files itself. The node does not need **Pull images
   over HTTPS**.
