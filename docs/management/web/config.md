@@ -1016,7 +1016,7 @@ opinion.
 > Other Settings → FOG Settings → General Settings → FOG_HOST_IDENTIFY_SMBIOS
 
 - **Off - MAC address only** - the firmware values are ignored entirely.
-- **Log - MAC decides, log disagreements** *(default)* - the MAC still decides
+- **Log - MAC decides, log disagreements** *(default before FOG 1.10)* - the MAC still decides
   every question. Whenever the firmware would have answered differently, one
   line is written to the web server error log naming both answers. This mode
   changes no behaviour; it exists so you can find out what your own hardware
@@ -1026,7 +1026,12 @@ opinion.
   firmware names exactly one host is attached to that host rather than
   registering as a duplicate. Overrides are still logged.
 
-Leave it on **Log** until your own error log tells you your hardware is
+- **Register - enforce, and a machine on another host's MAC registers as new**
+  *(default on a new server, FOG 1.10 and later)* - see
+  [[kb/reference/host-identity#Many computers on one network adapter|Many computers on one network adapter]].
+
+A server that you update keeps its mode. On a server in **Log**, leave it
+there until your own error log tells you your hardware is
 trustworthy, then switch. Going back is the same single change.
 
 ### Values to ignore

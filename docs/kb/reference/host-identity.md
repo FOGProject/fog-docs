@@ -240,15 +240,18 @@ the firmware one.
 | Mode | UI label | What it does |
 |---|---|---|
 | `off` | Off - MAC address only | The SMBIOS values are ignored. FOG behaves exactly as 1.5 did. |
-| `log` **(default)** | Log - MAC decides, log disagreements | The MAC's answer stands. Every time the firmware would have answered differently, one line goes to the web server error log naming both. |
+| `log` **(default before 1.10)** | Log - MAC decides, log disagreements | The MAC's answer stands. Every time the firmware would have answered differently, one line goes to the web server error log naming both. |
 | `enforce` | Enforce - firmware identity wins | A unique firmware match wins over the MAC at boot, and attaches an unknown MAC to a firmware-identified host at registration. Every override is still logged. |
-| `register` | Register - enforce, and a machine on another host's MAC registers as new | As `enforce`. Also, a computer on the MAC of another host, whose hardware shows that it is not that host, is treated as an unregistered computer. See [[#Many computers on one network adapter]]. |
+| `register` **(default on a new server, 1.10 and later)** | Register - enforce, and a machine on another host's MAC registers as new | As `enforce`. Also, a computer on the MAC of another host, whose hardware shows that it is not that host, is treated as an unregistered computer. See [[#Many computers on one network adapter]]. |
 
 A missing or unrecognised setting is treated as `off`, so an install whose
 schema has not been updated yet behaves exactly as it did before the setting
 existed.
 
-**FOG ships in `log`.** That is deliberate, and it is the whole point of the
+**A new server with FOG 1.10 or later starts in `register`.** A server that you update
+keeps the mode that it has.
+
+**FOG 1.6 to 1.9 ships in `log`.** That is deliberate, and it is the whole point of the
 design: there is no lab anywhere that can enumerate what every vendor writes
 into SMBIOS, so your own fleet is the lab. Log mode turns each install into a
 reporter without changing a single decision it makes.
@@ -318,7 +321,13 @@ In the modes `off` and `log`, the MAC address decides, as before.
 
 A new mainboard brings a new UUID. When the computer has no usable serial number
 and keeps its network adapter, the mode `register` takes it for another computer.
-To connect it to its host again:
+The same happens when the new mainboard has another serial number.
+
+In FOG 1.9 and later, use
+[[management/fos/using-fog-boot-menu#Replace Existing Host|Replace Existing Host]]
+in the boot menu of that computer. The host keeps its name, image and history.
+
+In an older version, connect it to its host again in this way:
 
 1. Set `FOG_HOST_IDENTIFY_SMBIOS` to **Enforce**.
 2. Create a **Hardware Inventory** task on the host, and start the computer from
